@@ -19,7 +19,6 @@
 
 /* LOADER.CPP */
 
-typedef struct Queue Queue;
 
 /* The worker owns a table of read-request slots (its requests array); all of them start on the available list. */
 /**
@@ -122,7 +121,7 @@ void Cartridge_ReadChunksAndWait(struct CartridgeReadWorker *cartridgeReadWorker
  * @hazard When no request slot is free the rest is dropped without error, and the reply is never sent.
  */
 void Cartridge_SubmitReadChunks(struct CartridgeReadWorker *worker, u32 source, s32 length, void *destination,
-    Queue *queue, s32 value, s32 direct) {
+    OSMesgQueue *queue, s32 value, s32 direct) {
     s32 remaining;
     s32 chunk_length;
     Chunk *chunk;

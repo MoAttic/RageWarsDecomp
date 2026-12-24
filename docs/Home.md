@@ -535,10 +535,10 @@
     - [AUDIOMGR](Source/Engine/Audio/AUDIOMGR.md): 1 type, 5 functions
     - [RAXPlayer](Source/Engine/Audio/RAXPlayer.md): 1 type, 9 functions
     - [T2SoundElement](Source/Engine/Audio/T2SoundElement.md): 0 types, 32 functions
-    - [audioworld](Source/Engine/Audio/audioworld.md): 3 types, 74 functions
+    - [audioworld](Source/Engine/Audio/audioworld.md): 2 types, 74 functions
     - [channel](Source/Engine/Audio/channel.md): 7 types, 60 functions
     - [decoder](Source/Engine/Audio/decoder.md): 1 type, 25 functions
-    - [sequencer](Source/Engine/Audio/sequencer.md): 4 types, 13 functions
+    - [sequencer](Source/Engine/Audio/sequencer.md): 2 types, 13 functions
     - [soundinfo](Source/Engine/Audio/soundinfo.md): 0 types, 14 functions
   - Cache
     - [cache](Source/Engine/Cache/cache.md): 5 types, 80 functions
@@ -546,7 +546,7 @@
     - [hashtable](Source/Engine/Cache/hashtable.md): 1 type, 5 functions
     - [heap](Source/Engine/Cache/heap.md): 3 types, 8 functions
     - [list](Source/Engine/Cache/list.md): 0 types, 14 functions
-    - [loader](Source/Engine/Cache/loader.md): 1 type, 7 functions
+    - [loader](Source/Engine/Cache/loader.md): 0 types, 7 functions
     - [mutex](Source/Engine/Cache/mutex.md): 1 type, 2 functions
   - Cinema
     - [cinema](Source/Engine/Cinema/cinema.md): 0 types, 36 functions

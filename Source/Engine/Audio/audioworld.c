@@ -1098,7 +1098,7 @@ void Audio_StopAudioByMask(GameAudioContext *context, s32 matchMask) {
         record = &context->pool;
     }
     Audio_StopVoicesByFlags(record, matchMask);
-    AudioWorld_RecyclePendingSoundsByFlags((struct Lists *)&context->pendingSounds, matchMask);
+    AudioWorld_RecyclePendingSoundsByFlags(&context->pendingSounds, matchMask);
     contextLock = &context->lock;
     releaseInterruptMask = __osDisableInt();
     lockClaimCount = ((MenuRules *)(contextLock))->locked - 1;
@@ -1522,24 +1522,24 @@ void Audio_StopContextDialog(int contextAddress) {
 }
 
 /**
- * Sorts a table of words into ascending unsigned order.
+ * Sorts the sounds of an instrument into ascending address order.
  *
- * @behavior Exchanges out-of-order pairs in place, quadratic in the count.
- * @param table Table with count and entries.
+ * @behavior Exchanges out-of-order pairs of the sound array in place, quadratic in the sound count.
+ * @param instrument Instrument whose sound array is sorted.
  */
-void Audio_SortTableEntries(SortTable *table) {
+void Audio_SortTableEntries(ALInstrument *instrument) {
     int i;
     int j;
-    u32 right;
-    u32 left;
+    ALSound *right;
+    ALSound *left;
 
-    for (i = 0; i < table->count; i++) {
-        for (j = i + 1; j < table->count; j++) {
-            right = table->entries[j];
-            left = table->entries[i];
-            if (right < left) {
-                table->entries[i] = right;
-                table->entries[j] = left;
+    for (i = 0; i < instrument->soundCount; i++) {
+        for (j = i + 1; j < instrument->soundCount; j++) {
+            right = instrument->soundArray[j];
+            left = instrument->soundArray[i];
+            if ((u32)right < (u32)left) {
+                instrument->soundArray[i] = right;
+                instrument->soundArray[j] = left;
             }
         }
     }
@@ -2076,21 +2076,21 @@ void AudioWorld_RecyclePendingSoundsByTrack(AudioPendingSoundListOwner *listNode
 /**
  * Discards the pending sounds whose flags match a mask.
  *
- * @behavior Moves matching nodes from the first list to the second.
- * @param lists Pending and unused lists.
+ * @behavior Moves matching nodes from the channel set's free link list to its active link list.
+ * @param set Channel set holding both lists.
  * @param matchingFlags Flag mask.
  */
-void AudioWorld_RecyclePendingSoundsByFlags(Lists *lists, s32 matchingFlags) {
+void AudioWorld_RecyclePendingSoundsByFlags(ChannelSet *set, s32 matchingFlags) {
     AudioPendingFlagsNode *channelCursor;
     AudioPendingFlagsNode *next;
     AudioPendingFlagsNode *sourceSentinel;
     AudioPendingFlagsNode *iterationSentinel;
     AudioPendingFlagsNode *destinationSentinel;
 
-    channelCursor = lists->first.next;
-    sourceSentinel = &lists->first;
+    channelCursor = ((AudioPendingFlagsNode *)&set->free)->next;
+    sourceSentinel = (AudioPendingFlagsNode *)&set->free;
     if (channelCursor != sourceSentinel) {
-        destinationSentinel = &lists->second;
+        destinationSentinel = (AudioPendingFlagsNode *)&set->active;
         iterationSentinel = sourceSentinel;
         do {
             next = channelCursor->next;
@@ -2099,11 +2099,11 @@ void AudioWorld_RecyclePendingSoundsByFlags(Lists *lists, s32 matchingFlags) {
 
                 channelCursor->prev->next = next;
                 channelCursor->next->prev = channelCursor->prev;
-                prev = lists->second.prev;
+                prev = ((AudioPendingFlagsNode *)&set->active)->prev;
                 channelCursor->next = destinationSentinel;
                 channelCursor->prev = prev;
-                lists->second.prev->next = channelCursor;
-                lists->second.prev = channelCursor;
+                ((AudioPendingFlagsNode *)&set->active)->prev->next = channelCursor;
+                ((AudioPendingFlagsNode *)&set->active)->prev = channelCursor;
             }
             channelCursor = next;
         } while (channelCursor != iterationSentinel);

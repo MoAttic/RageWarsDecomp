@@ -4,21 +4,11 @@
 
 # loader
 
-Source: `Include/Engine/Cache/loader.h`, `Source/Engine/Cache/loader.c`
+Source: `Source/Engine/Cache/loader.c`
 
 ## Data
 
-### struct Queue
-
-```c
-struct Queue
-```
-
-Message storage view for a cartridge read queue.
-
-Behavior:
-
-- Skips the 0x14 byte queue header and exposes four word slots holding the queued items.
+None.
 
 ## Functions
 
@@ -63,7 +53,7 @@ Parameters:
 ### Cartridge_SubmitReadChunks
 
 ```c
-void Cartridge_SubmitReadChunks(struct CartridgeReadWorker *worker, u32 source, s32 length, void *destination, Queue *queue, s32 value, s32 direct);
+void Cartridge_SubmitReadChunks(struct CartridgeReadWorker *worker, u32 source, s32 length, void *destination, OSMesgQueue *queue, s32 value, s32 direct);
 ```
 
 Pointer hazard: When no request slot is free the rest is dropped without error, and the reply is never sent.
@@ -161,6 +151,6 @@ Parameters:
 
 ## Related
 
-- Uses: [cartridge_dma_and_audio_timing_views](../../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [types](../../../Include/types.md), [textload](../textload.md)
-- Used By: [AUDIOMGR](../Audio/AUDIOMGR.md), [audioworld](../Audio/audioworld.md), [vhandler](../Virtual/vhandler.md)
+- Uses: [cartridge_dma_and_audio_timing_views](../../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [textload](../textload.md)
+- Used By: none
 - Related Blobs: none

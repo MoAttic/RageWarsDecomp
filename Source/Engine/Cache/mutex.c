@@ -43,5 +43,5 @@ void Mutex_WaitUntilReleased(Object *obj) {
  */
 void Mutex_InitializeQueueLock(MenuRules *menuRules) {
     menuRules->locked = 0;
-    osCreateMesgQueue(menuRules, &menuRules->message, 1);
+    osCreateMesgQueue(&menuRules->queue, &menuRules->message, 1);
 }

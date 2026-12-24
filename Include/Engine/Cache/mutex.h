@@ -1,16 +1,16 @@
 #ifndef ENGINE_CACHE_MUTEX_H
 #define ENGINE_CACHE_MUTEX_H
 #include "types.h"
+#include "Pr/os_message.h"
 /**
- * Lock queue view for the resource heap mutex.
+ * Recursive lock made of a message queue, its single message slot and a depth count.
  *
- * @behavior Skips 0x18 bytes of queue header, then holds the single-message backing store pointer and the
- *    locked flag that Mutex_InitializeQueueLock initializes.
+ * @behavior A task that raises the depth above one blocks on the queue until the holder posts to it.
  */
 struct MenuRules {
-    char pad0[0x18];
-    void *message; /* osCreateMesgQueue single-message backing store */
-    s32 locked;
+    OSMesgQueue queue; /* queue on which waiters block */
+    OSMesg message; /* single message backing store of the queue */
+    s32 locked; /* number of holders and waiters, zero when free */
 };
 typedef struct MenuRules MenuRules;
 void Mutex_InitializeQueueLock(struct MenuRules *menuRules);

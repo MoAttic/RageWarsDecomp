@@ -2,21 +2,19 @@
 #define ENGINE_AUDIO_AUDIOMGR_H
 #include "Data/Overlays/Debug/constants_addresses.h"
 #include "types.h"
+#include <Pr/sched.h>
 #include "Engine/defs.h"
 #include "Common/cartridgereadworker.h"
 
 /**
- * Audio task queued for one frame.
+ * Audio work of one frame, as the frame renderer fills it.
  *
- * @behavior Holds an owner, a task id, a 64 byte payload, and a base pointer with an offset.
+ * @behavior Holds the sample buffer, its sample count and the scheduler task that runs the frame's command list.
  */
 struct AudioFrameTask {
-    void *owner;
-    s16 id;
-    char pad6[2];
-    char payload[64];
-    void *base;
-    s32 offset;
+    s16 *samples; /* buffer the audio interface plays */
+    s16 frameSamples; /* samples rendered into the buffer */
+    OSScTask task; /* scheduler task of the frame's audio command list */
 };
 typedef struct AudioFrameTask AudioFrameTask;
 

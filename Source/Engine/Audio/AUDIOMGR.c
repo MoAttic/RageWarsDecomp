@@ -176,24 +176,24 @@ s32 Audiomgr_RenderAudioFrame(AudioFrameTask *audioTask, u32 workerArgument)
     s32 value;
     void *item;
     Sound_RetireCompletedSampleWindows(audioTask);
-    value = osVirtualToPhysical(audioTask->owner);
-    audioTask->id = (u16)g_audioSamplesPerFrame;
+    value = osVirtualToPhysical(audioTask->samples);
+    audioTask->frameSamples = (u16)g_audioSamplesPerFrame;
     SoundElement_AcquireContextLock();
-    item = alAudioFrame(g_audioCommandBuffers[g_audioCommandBufferIndex], &completed, value, audioTask->id);
+    item = alAudioFrame(g_audioCommandBuffers[g_audioCommandBufferIndex], &completed, value, audioTask->frameSamples);
     SoundElement_ReleaseContextLock();
     if (completed != 0)
     {
-        audioTask->base = g_audioCommandBuffers[g_audioCommandBufferIndex];
-        audioTask->offset = ((((s32) item) - ((s32) g_audioCommandBuffers[g_audioCommandBufferIndex])) >> 3) << 3;
+        audioTask->task.list.t.data_ptr = (u64 *)g_audioCommandBuffers[g_audioCommandBufferIndex];
+        audioTask->task.list.t.data_size = ((((s32) item) - ((s32) g_audioCommandBuffers[g_audioCommandBufferIndex])) >> 3) << 3;
         osWritebackDCacheAll();
-        Sched_SendSchedulerTask(&g_systemScheduler, audioTask->payload);
+        Sched_SendSchedulerTask(&g_systemScheduler, (s32)&audioTask->task);
         g_audioCommandBufferIndex ^= 1;
         SoundElement_UpdateContext();
         osRecvMesg(&g_audioTaskCompletionQueue, &event, 1);
-        osAiSetNextBuffer(audioTask->owner, audioTask->id << 2);
+        osAiSetNextBuffer(audioTask->samples, audioTask->frameSamples << 2);
         return 1;
     }
-    if (completed || audioTask->id)
+    if (completed || audioTask->frameSamples)
     {
         return 0;
     }

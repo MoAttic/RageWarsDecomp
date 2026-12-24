@@ -4,21 +4,9 @@
 
 # audioworld
 
-Source: `Include/Engine/Audio/audioworld.h`, `Source/Engine/Audio/audioworld.c`
+Source: `Source/Engine/Audio/audioworld.c`
 
 ## Data
-
-### struct SortTable
-
-```c
-struct SortTable
-```
-
-Short table of 32-bit values that is sorted in place.
-
-Behavior:
-
-- Skips a 14 byte header, then holds the 16-bit entry count and the entries.
 
 ### struct AudioBankHeader
 
@@ -963,18 +951,18 @@ Parameters:
 ### Audio_SortTableEntries
 
 ```c
-void Audio_SortTableEntries(SortTable *table);
+void Audio_SortTableEntries(ALInstrument *instrument);
 ```
 
-Sorts a table of words into ascending unsigned order.
+Sorts the sounds of an instrument into ascending address order.
 
 Behavior:
 
-- Exchanges out-of-order pairs in place, quadratic in the count.
+- Exchanges out-of-order pairs of the sound array in place, quadratic in the sound count.
 
 Parameters:
 
-- `table`: Table with count and entries.
+- `instrument`: Instrument whose sound array is sorted.
 
 ### Audio_FindVoiceSlotById
 
@@ -1317,18 +1305,18 @@ Parameters:
 ### AudioWorld_RecyclePendingSoundsByFlags
 
 ```c
-void AudioWorld_RecyclePendingSoundsByFlags(Lists *lists, s32 matchingFlags);
+void AudioWorld_RecyclePendingSoundsByFlags(ChannelSet *set, s32 matchingFlags);
 ```
 
 Discards the pending sounds whose flags match a mask.
 
 Behavior:
 
-- Moves matching nodes from the first list to the second.
+- Moves matching nodes from the channel set's free link list to its active link list.
 
 Parameters:
 
-- `lists`: Pending and unused lists.
+- `set`: Channel set holding both lists.
 - `matchingFlags`: Flag mask.
 
 ### AudioWorld_HasPendingSoundWithKey
@@ -1373,6 +1361,6 @@ Parameters:
 
 ## Related
 
-- Uses: [list_and_channel_views](../../../Include/Audio/list_and_channel_views.md), [listnode](../../../Include/Common/listnode.md), [self](../../../Include/Common/self.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [small_records](../../../Include/Common/small_records.md), [vector4f](../../../Include/Common/vector4f.md), [channel_layouts](../../../Include/Engine/Audio/channel_layouts.md), [cartridge_dma_and_audio_timing_views](../../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [types](../../../Include/types.md), [RAXPlayer](RAXPlayer.md), [channel](channel.md), [loader](../Cache/loader.md), [Source/Engine/session](../session.md)
+- Uses: [self](../../../Include/Common/self.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [vector4f](../../../Include/Common/vector4f.md), [channel_layouts](../../../Include/Engine/Audio/channel_layouts.md), [cartridge_dma_and_audio_timing_views](../../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [types](../../../Include/types.md), [RAXPlayer](RAXPlayer.md), [channel](channel.md), [Source/Engine/session](../session.md)
 - Used By: none
 - Related Blobs: none

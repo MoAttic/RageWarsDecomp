@@ -173,29 +173,29 @@ block_44:
  * @hazard The heap allocations are not checked.
  */
 void Audio_InitializeMusicPlayer(struct AudioStateD844 *state, struct AudioRootD844 *root) {
-    struct AudioParamsD844 params;
+    ALSeqpConfig params;
     void *player;
-    state->root = root;
-    state->mode = 16;
-    state->index = -1;
-    state->flags = 0;
-    params.count38 = 20;
-    params.count1C = 192;
-    params.kind = 20;
-    params.context = &state->root->heap;
+    state->track.context = (GameAudioContext *)root;
+    state->track.playbackState = 16;
+    state->track.requestedSequence = -1;
+    state->track.playbackFlags = 0;
+    params.maxVoices = 20;
+    params.maxEvents = 192;
+    params.maxChannels = 20;
+    params.heap = state->track.context->frames;
     params.initOsc = 0;
     params.updateOsc = 0;
     params.stopOsc = 0;
-    player = alHeapDBAlloc(0, 0, &state->root->heap, 1, 124);
-    state->player = player;
+    player = alHeapDBAlloc(0, 0, state->track.context->frames, 1, 124);
+    state->track.sequencePlayer = (s32)player;
     alCSPNew(player, &params);
-    state->allocation = alHeapDBAlloc(0, 0, &state->root->heap, 1, 248);
-    state->timer = 50;
-    state->counter = 0;
-    state->first = k_musicPlayerInitialUnitValue_de;
-    state->second = k_musicPlayerInitialMiddleValue_de;
-    state->third = k_musicPlayerInitialUnitValue_de;
-    state->fourth = k_musicPlayerInitialUnitValue_de;
+    state->track.sequence = alHeapDBAlloc(0, 0, state->track.context->frames, 1, 248);
+    state->track.baseVolume = 50;
+    state->track.gainOverride = 0;
+    state->track.fadeDuration = k_musicPlayerInitialUnitValue_de;
+    state->track.fadeStep = k_musicPlayerInitialMiddleValue_de;
+    state->track.overrideGain = k_musicPlayerInitialUnitValue_de;
+    state->track.targetGain = k_musicPlayerInitialUnitValue_de;
 }
 
 /**
@@ -292,16 +292,16 @@ s32 Audio_LoadMusicSequence(Track *state, s32 index) {
 void Audio_FadeOutMusic(MusicFadeState *musicState) {
     f32 fadeDuration;
 
-    fadeDuration = musicState->fadeDuration;
-    musicState->fadeMode = 2;
-    musicState->playbackState = 32;
-    musicState->currentMidiVolume = (s32) (musicState->volume * 32767.0f);
+    fadeDuration = musicState->track.fadeDuration;
+    musicState->track.playbackFlags = 2;
+    musicState->track.playbackState = 32;
+    musicState->track.fadeStartVolume = (s32) (musicState->track.currentVolume * 32767.0f);
     if (!(fadeDuration >= 0.1f)) {
         fadeDuration = 0.1f;
     }
-    musicState->fadeDuration = fadeDuration;
-    musicState->requestedSequence = 0;
-    musicState->fadeStep = (f32) ((f32) musicState->currentMidiVolume / (fadeDuration * 60.0f));
+    musicState->track.fadeDuration = fadeDuration;
+    musicState->track.requestedSequence = 0;
+    musicState->track.fadeStep = (f32) ((f32) musicState->track.fadeStartVolume / (fadeDuration * 60.0f));
 }
 
 /**
@@ -333,8 +333,8 @@ void Audio_DisableMusicGainOverride(Track *track) {
  * @param a Address of the music track state.
  */
 void Audio_StopMusic(s32 a) {
-    (((struct MusicStopState *) ((s8 *) a))->stopSentinel) = -1;
-    alCSPStop((((struct MusicStopState *) ((s8 *) a))->sequencePlayer));
+    ((Track *)a)->requestedSequence = -1;
+    alCSPStop(((Track *)a)->sequencePlayer);
 }
 
 /* TRACK_SEQUENCE_AND_VOLUME.CPP */

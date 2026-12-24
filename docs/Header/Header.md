@@ -2292,7 +2292,7 @@ Page: [compressed_motion](../Source/Engine/Anim/compressed_motion.md)
 
 Page: [AUDIOMGR](../Source/Engine/Audio/AUDIOMGR.md)
 
-- [AUDIOMGR struct AudioFrameTask](../Source/Engine/Audio/AUDIOMGR.md#struct-audioframetask): Audio task queued for one frame.
+- [AUDIOMGR struct AudioFrameTask](../Source/Engine/Audio/AUDIOMGR.md#struct-audioframetask): Audio work of one frame, as the frame renderer fills it.
 
 ## Include/Engine/Audio/RAXPlayer.h
 
@@ -2305,12 +2305,6 @@ Page: [RAXPlayer](../Source/Engine/Audio/RAXPlayer.md)
 Page: [audio](../Include/Engine/Audio/audio.md)
 
 - [audio struct FftTables](../Include/Engine/Audio/audio.md#struct-ffttables): Tables of a complex FFT.
-
-## Include/Engine/Audio/audioworld.h
-
-Page: [audioworld](../Source/Engine/Audio/audioworld.md)
-
-- [audioworld struct SortTable](../Source/Engine/Audio/audioworld.md#struct-sorttable): Short table of 32-bit values that is sorted in place.
 
 ## Include/Engine/Audio/channel.h
 
@@ -2337,10 +2331,8 @@ Page: [channel_layouts](../Include/Engine/Audio/channel_layouts.md)
 
 Page: [sequencer](../Source/Engine/Audio/sequencer.md)
 
-- [sequencer struct MusicFadeState](../Source/Engine/Audio/sequencer.md#struct-musicfadestate): Fade state of a music track.
-- [sequencer struct MusicStopState](../Source/Engine/Audio/sequencer.md#struct-musicstopstate): Stop state view of a music track.
-- [sequencer struct AudioParamsD844](../Source/Engine/Audio/sequencer.md#struct-audioparamsd844): Creation parameters of the music sequence player.
-- [sequencer struct AudioStateD844](../Source/Engine/Audio/sequencer.md#struct-audiostated844): State of the music player.
+- [sequencer struct MusicFadeState](../Source/Engine/Audio/sequencer.md#struct-musicfadestate): Music track as the fade out call names it.
+- [sequencer struct AudioStateD844](../Source/Engine/Audio/sequencer.md#struct-audiostated844): Music track as the player initialization names it.
 
 ## Include/Engine/Cache/cache.h
 
@@ -2359,17 +2351,11 @@ Page: [heap](../Source/Engine/Cache/heap.md)
 - [heap struct Heap](../Source/Engine/Cache/heap.md#struct-heap): A first-fit heap over a byte range.
 - [heap struct HeapFreeBlockList](../Source/Engine/Cache/heap.md#struct-heapfreeblocklist): A heap record as the front and back allocators see it.
 
-## Include/Engine/Cache/loader.h
-
-Page: [loader](../Source/Engine/Cache/loader.md)
-
-- [loader struct Queue](../Source/Engine/Cache/loader.md#struct-queue): Message storage view for a cartridge read queue.
-
 ## Include/Engine/Cache/mutex.h
 
 Page: [mutex](../Source/Engine/Cache/mutex.md)
 
-- [mutex struct MenuRules](../Source/Engine/Cache/mutex.md#struct-menurules): Lock queue view for the resource heap mutex.
+- [mutex struct MenuRules](../Source/Engine/Cache/mutex.md#struct-menurules): Recursive lock made of a message queue, its single message slot and a depth count.
 
 ## Include/Engine/Cache/mutex_layouts.h
 

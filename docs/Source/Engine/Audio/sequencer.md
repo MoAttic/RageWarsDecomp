@@ -14,35 +14,11 @@ Source: `Include/Engine/Audio/sequencer.h`, `Source/Engine/Audio/sequencer.c`
 struct MusicFadeState
 ```
 
-Fade state of a music track.
+Music track as the fade out call names it.
 
 Behavior:
 
-- After an 0x18 byte header it holds the playback state, the fade mode, the current MIDI volume, the base volume, the requested sequence, the volume, the fade duration and the per frame fade step.
-
-### struct MusicStopState
-
-```c
-struct MusicStopState
-```
-
-Stop state view of a music track.
-
-Behavior:
-
-- Exposes the sequence player at offset 0x14 and the stop sentinel at 0x28.
-
-### struct AudioParamsD844
-
-```c
-struct AudioParamsD844
-```
-
-Creation parameters of the music sequence player.
-
-Behavior:
-
-- Holds the voice and update counts, the kind, the heap context and three value words.
+- Wraps the track record, so a fade out changes the playback state, fade flags, volumes and fade step of the track itself.
 
 ### struct AudioStateD844
 
@@ -50,11 +26,11 @@ Behavior:
 struct AudioStateD844
 ```
 
-State of the music player.
+Music track as the player initialization names it.
 
 Behavior:
 
-- Holds the root, the allocation and player pointers, the mode, flags, timer, index, counter and four float parameters.
+- Wraps the track record that initialization fills with its player, sequence object and default gains.
 
 ## Functions
 

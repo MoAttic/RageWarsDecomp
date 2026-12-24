@@ -3,6 +3,7 @@
 #include "Common/small_records.h"
 extern int g_audioContextInitialized;
 #include "types.h"
+#include "Pr/libaudio.h"
 #include "Common/sharedplayer.h"
 #include "Common/listnode.h"
 #include "Audio/list_and_channel_views.h"
@@ -14,30 +15,13 @@ extern int g_audioContextInitialized;
 
 
 struct LinkPair;
-struct SortTable;
-
-struct SortTable;
-
-typedef struct SortTable SortTable;
-
 struct GameAudioContext;
 
 extern void *Audio_GetMetadataSectionFiveEntry(struct GameAudioContext *audioContext, int entryIndex);
 
 extern s32 Audio_ChooseWeightedSoundVariant(struct GameAudioContext *scene, s16 id, s16 avoid);
 
-/**
- * Short table of 32-bit values that is sorted in place.
- *
- * @behavior Skips a 14 byte header, then holds the 16-bit entry count and the entries.
- */
-struct SortTable {
-    char reservedHeader[0xE];
-    s16 count;
-    u32 entries[1];
-};
-
-extern void Audio_SortTableEntries(struct SortTable *table);
+extern void Audio_SortTableEntries(ALInstrument *instrument);
 
 extern float g_audioLevelMaximum;
 
@@ -71,8 +55,7 @@ struct ChannelSet;
 void AudioWorld_InitializePendingSoundPool(struct ChannelSet *set, s32 owner);
 struct Vec3Words;
 s32 AudioWorld_QueuePrioritizedSound(struct ChannelSet *manager, void *desc, struct Vec3Words *position, s32 volume, s32 extra);
-struct Lists;
-void AudioWorld_RecyclePendingSoundsByFlags(struct Lists *lists, s32 matchingFlags);
+void AudioWorld_RecyclePendingSoundsByFlags(struct ChannelSet *set, s32 matchingFlags);
 struct AudioPendingSoundListOwner;
 void AudioWorld_RecyclePendingSoundsExceptKey(struct AudioPendingSoundListOwner *channelOwner, s32 retainedKey);
 extern s8 SoundInfo_GetPriority(void *);
