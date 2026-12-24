@@ -9,7 +9,7 @@ struct MatrixF;
  */
 struct PlayerEffectTimerSet {
     char pad[0x1248];
-    Timer timers[5];
+    Timer timers[5]; /**< Effect timers. */
 };
 extern void Playerai_StopPrimaryAttachedSound(void *);
 void Playerai_StartTransitionState(void *player, s32 transitionParameter);

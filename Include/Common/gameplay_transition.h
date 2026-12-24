@@ -22,40 +22,42 @@ struct Shared_PickupAmmoDefinition;
 
 typedef struct Shared_GlobalPlayers Shared_GlobalPlayers;
 /**
+ * The header of the global player list.
  * @behavior Global player list header holding the player array pointer, the player count, controller bytes and the effects byte.
  */
 struct Shared_GlobalPlayers {
-    s32 unused; /* 0x0 */
-    char *players; /* 0x4 */
-    s32 count; /* 0x8 */
-    char controller[20]; /* 0xC */
-    char effects; /* 0x20 */
-    char pad21[0x3];
+    u32 pad0;
+    char *players; /**< First player record. */
+    s32 count; /**< Number of players. */
+    char controller[20]; /**< Controller bytes. */
+    char effects; /**< Effects byte. */
 };
 
 typedef struct Shared_PickupAmmoDefinition Shared_PickupAmmoDefinition;
 /**
+ * One ammo pickup.
  * @behavior Ammo pickup definition holding a lookup id, the label slot naming the item, a message id, three ammo drop amounts and the apply entry.
  */
 struct Shared_PickupAmmoDefinition {
-    void **labelSlot; /* entry of g_pickupLabelDirectory naming the ammo item */
-    s16 id; /* lookup key */
-    s16 sharedMessageId;
+    void **labelSlot; /**< Entry of g_pickupLabelDirectory naming the ammo item. */
+    s16 id; /**< Lookup key. */
+    s16 sharedMessageId; /**< Message shown on pickup. */
     s16 unusedAfterMessageId[2];
-    s16 firstAmmoDrop;
-    s16 secondAmmoDrop;
-    s16 thirdAmmoDrop;
+    s16 firstAmmoDrop; /**< First ammo drop amount. */
+    s16 secondAmmoDrop; /**< Second ammo drop amount. */
+    s16 thirdAmmoDrop; /**< Third ammo drop amount. */
     s16 unusedAfterAmmoDrops;
-    void *applyEntry; /* g_pickup_ApplyAmmoBundleEntry */
+    void *applyEntry; /**< Apply entry of the pickup. */
 };
 extern struct Shared_PickupAmmoDefinition g_pickupAmmoDefinitions[16]; /* item records, looked up by id */
 
 typedef struct Shared_HeightBonuses Shared_HeightBonuses;
 /**
+ * The height bonuses of a spawn.
  * @behavior Height bonus pair holding the spawn height and the projectile height.
  */
 struct Shared_HeightBonuses {
-    f32 spawn; /* 0x0 */
-    f32 projectile; /* 0x4 */
+    f32 spawn; /**< Height added at spawn. */
+    f32 projectile; /**< Height added to projectiles. */
 };
 #endif

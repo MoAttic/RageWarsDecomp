@@ -36,9 +36,9 @@ s32 Reselect_ChooseWeightedAttackBehavior(WeightSource *weights) {
     s32 total;
     s32 value;
 
-    first = (s32)weights->first;
-    second = (s32)weights->second;
-    third = (s32)weights->third;
+    first = (s32)weights->intelligence.closeAttackComfort;
+    second = (s32)weights->intelligence.mediumAttackComfort;
+    third = (s32)weights->intelligence.farAttackComfort;
     first_end = 0;
     if (first > 0) {
         first_end = first;

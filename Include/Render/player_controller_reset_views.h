@@ -12,6 +12,8 @@ struct RouteCursorState;
 #include "Common/small_records.h"
 #include "Common/sharedplayer.h"
 #include "Common/vector4f.h"
+#include "Common/actor_definition.h"
+#include "Common/mtx.h"
 
 struct CMatrix4;
 
@@ -29,10 +31,10 @@ struct Cursor;
  * @behavior Animation code reads the state, clip, frame and previous frame of the cursor from this record.
  */
 struct Cursor {
-    s8 state;
-    u8 clip;
-    s16 frame;
-    s16 previous;
+    s8 state; /**< Cursor state. */
+    u8 clip; /**< Clip being played. */
+    s16 frame; /**< Current frame. */
+    s16 previous; /**< Frame before the last advance. */
 };
 
 extern float g_playerInitialMotionScale;
@@ -45,34 +47,31 @@ struct RouteCursorState;
 #include "Engine/particle.h"
 
 /**
- * Compact animation state of a player.
- * @behavior Animation code reads the state, active flag, cursor, flags and clip from this record.
+ * An actor definition header being reset to its defaults.
+ * @behavior Initialization zeroes the kind, character and first selector, opens the gate and sets the send selector to -1.
  */
 typedef struct CompactAnimationState {
-    s32 state;
-    s32 active;
-    u8 padBeforeCursor[4];
-    s16 cursor;
-    u8 flags;
-    u8 reservedF[3];
-    s8 clip;
-    u8 unusedAfterClip;
+    ActorDefinitionHeader definition; /**< The header being reset. */
 } CompactAnimationState;
 
 /**
  * Sprite driven by an animation.
- * @behavior Animation code reads the model, matrices, scale, pitch, yaw, position and active flag of the sprite from this record.
+ * @behavior Animation code reads the model, matrices, scale, pitch, yaw, position and active flag from this
+ * record, which lies over a player's HUD effect block.
  */
 typedef struct AnimationSprite {
-    u8 padBeforeModel[8];
-    s32 model;
-    u8 reservedC[4];
-    u8 matrices[2][0x40];
-    f32 scaleX, scaleY, scaleZ;
-    f32 pitch, yaw;
-    u8 padBeforePosition[4];
-    CVector3 position;
-    s32 active;
+    s32 slot; /**< Effect slot. */
+    s32 owner; /**< Effect owner. */
+    s32 model; /**< Model to draw; 0 draws nothing. */
+    Mtx matrices[2]; /**< Fixed point transforms, one per display buffer. */
+    f32 scaleX; /**< Scale x. */
+    f32 scaleY; /**< Scale y. */
+    f32 scaleZ; /**< Scale z. */
+    f32 pitch; /**< Pitch angle. */
+    f32 yaw; /**< Yaw angle. */
+    s32 phase; /**< Effect phase. */
+    CVector3 position; /**< Position. */
+    s32 active; /**< Nonzero while shown. */
 } AnimationSprite;
 
 

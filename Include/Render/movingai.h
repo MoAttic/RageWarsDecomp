@@ -5,60 +5,58 @@
 typedef struct PathMotionWaypoint PathMotionWaypoint;
 typedef struct Rec Rec;
 typedef struct PathMotionInterpolationState PathMotionInterpolationState;
+struct GameplayCamera;
 /**
- * Interpolation state of a path follower.
- * @behavior Path motion reads and writes the next position, the path cursor, the angles, the direction blend, the speed and the pause time through this layout.
+ * The motion state of a path follower with its path interpolation words laid over it.
+ * @behavior Path motion keeps the next position in motion.carried, the path cursor in motion.routeMode, the two
+ * extra angles in motion.yaw and motion.pitch and its direction blend, speed and pause in the overlay at 0x140.
  */
 struct PathMotionInterpolationState {
-    char pad0[0x54];
-    f32 nextPositionX;
-    f32 nextPositionY;
-    f32 nextPositionZ;
-    char pad5C[0x34];
-    u8 pathCursor;
-    char pad94[0x9F];
-    f32 secondaryAngle;
-    f32 tertiaryAngle;
-    char pad138[0x4];
-    f32 previousDirectionX;
-    f32 previousDirectionY;
-    f32 previousDirectionZ;
-    f32 directionBlend;
-    f32 directionX;
-    f32 directionY;
-    f32 directionZ;
-    f32 initialSecondaryAngle;
-    f32 initialHeading;
-    f32 initialTertiaryAngle;
-    f32 movementSpeed;
-    f32 pauseRemaining;
+    union {
+        ActorMotionState motion; /**< The follower's motion state. */
+        struct {
+            u8 pad0[0x140];
+            CVector3 previousDirection; /**< Direction of travel on the previous step. */
+            f32 directionBlend; /**< Blend from the previous direction to the new one, 0 to 1. */
+            CVector3 direction; /**< Direction of travel. */
+            f32 initialSecondaryAngle; /**< Secondary angle when the segment began. */
+            f32 initialHeading; /**< Heading when the segment began. */
+            f32 initialTertiaryAngle; /**< Tertiary angle when the segment began. */
+            f32 movementSpeed; /**< Current speed along the path. */
+            f32 pauseRemaining; /**< Time left to wait at a waypoint. */
+        };
+    };
 };
 /**
- * Record with two pointers.
- * @behavior Moving actors read two linked pointers through this layout.
+ * The per actor draw context handed to a draw callback.
+ * @behavior The animated variant draw stores the variant model in first and second before drawing its shadow.
  */
 struct Rec {
-    char pad0[0xC];
-    void *a;
-    void *b;
+    s32 visible; /**< Nonzero when the actor is visible. */
+    s32 hasSecond; /**< Nonzero when a second model variant is loaded. */
+    struct GameplayCamera *camera; /**< Camera being drawn. */
+    void *first; /**< Model variant to draw. */
+    void *second; /**< Second model variant to draw. */
+    f32 *offset; /**< Three component draw offset. */
 };
 /**
  * One waypoint of a path.
- * @behavior Path motion reads the waypoint's position, heading, flags, arrival radius, blend rate, target speed, angles and pause from this record.
+ * @behavior Path motion reads the waypoint's position, heading, flags, arrival radius, blend rate, target speed,
+ * angles and pause from this record.
  */
 struct PathMotionWaypoint {
-    Triple pos;
-    char pad8[0x4];
-    f32 headingDegrees;
-    WaypointFlags flags;
-    char pad14[0x4];
-    f32 arrivalRadius;
-    f32 directionBlendRate;
-    f32 targetSpeed;
-    f32 secondaryAngleDegrees;
-    f32 tertiaryAngleDegrees;
-    f32 speedCurvePhase;
-    f32 pauseDuration;
+    Triple pos; /**< World position. */
+    s32 room; /**< Room the point lies in. */
+    f32 headingDegrees; /**< Heading to face, in degrees. */
+    WaypointFlags flags; /**< Which values the segment applies. */
+    char pad18[0x4];
+    f32 arrivalRadius; /**< Distance at which the point counts as reached. */
+    f32 directionBlendRate; /**< Direction blend added per step. */
+    f32 targetSpeed; /**< Speed to reach on the segment. */
+    f32 secondaryAngleDegrees; /**< Secondary angle to reach, in degrees. */
+    f32 tertiaryAngleDegrees; /**< Tertiary angle to reach, in degrees. */
+    f32 speedCurvePhase; /**< Phase of the speed easing curve. */
+    f32 pauseDuration; /**< Time to wait at the point. */
 };
 extern int MovingAI_GetDeviceHealth(void *ownerActor, struct Dest *deviceState);
 extern void MovingAI_DisableTriggerActor(struct Trigger *trigger);

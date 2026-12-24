@@ -1,5 +1,5 @@
 #include "Common/game_session.h"
-#include "Common/shared_voidcallback.h"
+#include "Common/rec.h"
 #include "Common/breakable_hits.h"
 #include "Common/animationtriggerdefinition.h"
 #include "types.h"
@@ -261,16 +261,16 @@ void DamageAI_RequestCurrentActorState(LevelActor *actor, void *requestContext) 
 
 /**
  * Runs the update callback of the actor's current state.
- * @behavior Calls `callbackOwner->hook->callback(callbackContext, callbackOwner)` when both pointers are set.
+ * @behavior Calls `callbackOwner->hooks->onStep(callbackContext, callbackOwner)` when both pointers are set.
  * @param callbackContext Actor passed to the callback.
  * @param callbackOwner State record whose current state entry holds the callback.
  */
-void DamageAI_InvokeOwnerCallback(void *callbackContext, Shared_CallbackOwner *callbackOwner) {
-    void *callbackHook = callbackOwner->hook;
+void DamageAI_InvokeOwnerCallback(void *callbackContext, ActorMotionState *callbackOwner) {
+    void *callbackHook = callbackOwner->hooks;
     if (callbackHook != 0) {
-        FuncPtr fn = ((Shared_CallbackHook *)(callbackHook))->callback;
+        FuncPtr fn = ((ActorMotionHooks *)(callbackHook))->onStep;
         if (fn != 0) {
-            ((void (*)(void *, Shared_CallbackOwner *))fn)(callbackContext, callbackOwner);
+            ((void (*)(void *, ActorMotionState *))fn)(callbackContext, callbackOwner);
         }
     }
 }

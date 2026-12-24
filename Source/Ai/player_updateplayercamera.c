@@ -1725,7 +1725,7 @@ s32 Player_AddAmmo(void *player, s32 slot, s32 amount) {
     if (slot == -1) {
         cap = 0;
     } else if (g_gameSettings.controllerMode != 1) {
-        cap = ((Desc *)((Player *)(player))->definition)->caps[slot];
+        cap = ((Desc *)((Player *)(player))->definition)->intelligence.ammoMax[slot];
     } else {
         cap = g_baseAmmoCapacities[slot];
         if (((Player *)(player))->computer == 0) {
@@ -1794,7 +1794,7 @@ s32 Player_IsAmmoPickupBelowCapacity(void *context, s32 pickupType) {
         cap = 0;
     } else {
         if (g_gameSettings.controllerMode != 1) {
-            base = ((Desc *)((Player *)(context))->definition)->caps[slot];
+            base = ((Desc *)((Player *)(context))->definition)->intelligence.ammoMax[slot];
         } else {
             base = g_baseAmmoCapacities[slot];
             if (((Player *)(context))->computer == 0) {

@@ -326,8 +326,8 @@ void PlayerMatrix_ActivateMotion(struct Shared_Actor *actor) {
  * @hazard The level and actor indices are not range checked here.
  */
 void PlayerMatrix_EnableEventActor(void *event) {
-    ActorMotionEvent *actorMotionEvent = event;
-    Scene_SetLevelActorStateBit(&g_world, actorMotionEvent->id, actorMotionEvent->key, 1);
+    struct Trigger *actorMotionEvent = event;
+    Scene_SetLevelActorStateBit(&g_world, actorMotionEvent->owner, actorMotionEvent->actor, 1);
 }
 
 /**
@@ -347,8 +347,8 @@ void PlayerMatrix_DeactivateMotion(struct Shared_Actor *actor) {
  * @hazard The level and actor indices are not range checked here.
  */
 void PlayerMatrix_DisableEventActor(void *event) {
-    ActorMotionEvent *actorMotionEvent = event;
-    Scene_SetLevelActorStateBit(&g_world, actorMotionEvent->id, actorMotionEvent->key, 0);
+    struct Trigger *actorMotionEvent = event;
+    Scene_SetLevelActorStateBit(&g_world, actorMotionEvent->owner, actorMotionEvent->actor, 0);
 }
 
 /**

@@ -3,17 +3,21 @@
 #include "types.h"
 #include "Common/mtx.h"
 #include "Common/runtime_declarations.h"
+#include "Common/aiprofile.h"
 #include "Menu/gfx.h"
 typedef struct Player1680 Player1680;
 /**
- * Player fields used by the frag tag selection.
- * @behavior The frag tag selection reads the camera mount and the view matrices through this layout.
+ * A player record with the per view matrices at its tail laid over it.
+ * @behavior Eye marker code reads the camera through player and writes the view matrix of the current buffer.
  */
 struct Player1680 {
-    char pad0[0x5DC];
-    struct GameplayCamera *mount;
-    char pad5E0[0x1640 - 0x5E0];
-    CMatrix4 views[1];
+    union {
+        struct Player player; /**< The player record. */
+        struct {
+            u8 pad0[0x1640];
+            CMatrix4 views[1]; /**< Fixed point view matrices, one per display buffer. */
+        };
+    };
 };
 
 #endif

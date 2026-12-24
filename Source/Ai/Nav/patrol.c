@@ -74,7 +74,7 @@ void Nav_UpdatePatrolRoute(PatrolActor *actor)
  * @param actor Actor whose player holds the patrol bot.
  */
 void Nav_ResetPatrolRouteSelection(RouteChaseActor *actor) {
-    RouteChaseBot *bot = actor->player->bot;
-    bot->closeAttackState = 0;
-    bot->resetWord224 = -1;
+    RouteChaseBot *bot = (RouteChaseBot *)((Player *)actor->actor.controller)->controller;
+    bot->brain.state = 0;
+    bot->brain.patrolRoute = -1;
 }

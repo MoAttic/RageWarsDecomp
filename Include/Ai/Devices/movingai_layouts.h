@@ -1,15 +1,13 @@
 #ifndef AI_DEVICES_MOVINGAI_LAYOUTS_H
 #define AI_DEVICES_MOVINGAI_LAYOUTS_H
 #include "types.h"
+#include "Common/rec.h"
 
 /**
  * Sound option of a triggered motion.
- * @behavior A triggered motion picks its sound from the kind and variant stored here.
+ * @behavior A triggered motion picks its sound from its stage (motion.state) and mode (motion.mode).
  */
 struct TriggeredMotionSoundOption {
-    char pad0[0x34];
-    s8 variant;
-    char pad35[2];
-    s8 kind;
+    ActorMotionState motion; /**< The actor's motion state. */
 };
 #endif

@@ -32,7 +32,7 @@ s32 Nav_CollectEnemyTargets(AiController *brain) {
     for (; i < 8; i++) {
         other = Playerai_GetPlayerByIndex(world, i);
         if (other != NULL && other != (Player *)brain->player
-            && (rules->teams == 0 || other->profile->team != ((Player *)brain->player)->profile->team)
+            && (rules->match.teams == 0 || other->profile->team != ((Player *)brain->player)->profile->team)
             && (other->health >> 8) > 0) {
             brain->candidates[count] = (AiTarget *)other;
             brain->candidateDistances[count] = Graphu64_GetPointDistance(&((Player *)brain->player)->pos, &other->pos);

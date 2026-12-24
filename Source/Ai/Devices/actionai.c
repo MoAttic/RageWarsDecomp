@@ -432,15 +432,15 @@ void Actionai_DisableTrigger(Trigger *trigger) {
 
 /**
  * Draws an action object fading out as its current state ages.
- * @behavior Computes `k_actionFadeMaximum - input->strength * k_actionFadeStrengthScale`, clamped below at 0, stores
+ * @behavior Computes `k_actionFadeMaximum - input->motion.timer * k_actionFadeStrengthScale`, clamped below at 0, stores
  * it as the model fill alpha, sets `g_menuModelFillEnabled` to 1 and draws the actor through
  * Gobjinst_DrawActorModelWithViewEffects.
  * @param actor Actor to draw.
- * @param input The actor's state record; `strength` (offset 0x40) is the state timer.
+ * @param input The actor's state record; `motion.timer` (offset 0x40) drives the fade.
  * @param lookup Draw settings passed to the model draw.
  */
 void Actionai_DrawFadedActor(LevelActor *actor, struct ActionFadeInput *input, Lookup *lookup) {
-    f32 remaining = k_actionFadeMaximum - input->strength * k_actionFadeStrengthScale;
+    f32 remaining = k_actionFadeMaximum - input->motion.timer * k_actionFadeStrengthScale;
     g_menuModelFillEnabled = 1;
     if (remaining < 0.0f) {
         remaining = 0.0f;

@@ -962,9 +962,9 @@ s32 Barrel_GetImpactSlot(void *actorObject)
 /**
  * Spawns a particle effect group on behalf of an actor, with velocity and rotation chosen by the actor's kind.
  * @behavior Kinds 0 and 2 use zero velocity and a fixed rotation; kind 1 uses the vector at offset 0x1C, the aim
- *    quaternion and eventValue (spawn flags 3 for render mode 5, else 1); kind 3 uses that vector and the ground
+ *    quaternion and lock-on word (spawn flags 3 for render mode 5, else 1); kind 3 uses that vector and the ground
  *    rotation. Calls Particle_SpawnEffectGroup on g_actorParticleEffectSystem at input. For a kind 1 actor of
- *    type 1036 it then decrements eventCount, not below 0.
+ *    type 1036 it then decrements activeCount, not below 0.
  * @param actor Actor that owns and sources the effect.
  * @param kind Effect group id.
  * @param input World spawn position.
@@ -986,7 +986,7 @@ void Barrel_SpawnActorEffect(void *actor, s32 kind, Triple input, s32 spawnFlags
     InstHdr_CopyActorPositionAndModel(actor, *(CVector3 *)&input, (CVector3 *)&copiedInput, &actorField, 0, mode);
     eventValue = 0;
 
-    switch (((CActor_t *)actor)->type) {
+    switch (((CActor_t *)actor)->actor.kind) {
     case 0:
     case 2:
         position.x = position.y = position.z = 0.0f;
@@ -996,16 +996,16 @@ void Barrel_SpawnActorEffect(void *actor, s32 kind, Triple input, s32 spawnFlags
 
     case 1:
         typedActor = actor;
-        position = typedActor->position;
+        position = typedActor->actor.position1;
         rotation = Gobjinst_BuildActorAimQuaternion(typedActor);
-        eventValue = typedActor->eventValue;
+        eventValue = (s32)typedActor->actor.lockOn;
         if (Gobjinst_GetModelRenderMode(typedActor) == 5) {
             mode = 3;
         }
         break;
 
     case 3:
-        position = ((CActor_t *)actor)->position;
+        position = ((CActor_t *)actor)->actor.position1;
         rotation = Simpinst_BuildGroundRotation(actor);
         break;
     }
@@ -1013,12 +1013,12 @@ void Barrel_SpawnActorEffect(void *actor, s32 kind, Triple input, s32 spawnFlags
     Particle_SpawnEffectGroup((struct EffectSystem *)&g_actorParticleEffectSystem[0], actor, actor, 0, eventValue, kind,
                   position, rotation, *(CVector3 *)&copiedInput, 0, -1, mode);
 
-    if ((((CActor_t *)actor)->type == 1) && (typedActor->objectId == 1036)) {
-        value = typedActor->eventCount - 1;
+    if ((((CActor_t *)actor)->actor.kind == 1) && (typedActor->actor.type == 1036)) {
+        value = typedActor->activeCount - 1;
         if (value < 0) {
             value = 0;
         }
-        typedActor->eventCount = value;
+        typedActor->activeCount = value;
     }
 }
 
@@ -1043,41 +1043,41 @@ void Barrel_FillDamagePacket(void *packet, s32 damageSource, s32 damage, f32 rad
 
 
 /**
- * Runs one frame of an actor's controller, honoring its hit delay timer.
- * @behavior Stops the looping sound when aux word 3 is -1. While timer is nonzero it decrements it, sets
+ * Runs one frame of an actor's controller, honoring its hit delay.
+ * @behavior Stops the looping sound when sound word 3 is -1. While hitDelay is nonzero it decrements it, sets
  *    g_frameElapsedTime to 0 and returns. Otherwise, for an active source with a kind, copies position, adds the
- *    elapsed time to value, applies platform motion for flag 0x10000, runs callback and
- *    Actor_UpdateActorStateAnimation, and saves old position and height (before these when kind is 2, else after).
+ *    elapsed time to motion.timer, applies platform motion for flag 0x10000, runs callback and
+ *    Actor_UpdateActorStateAnimation, and saves position and height (before these when kind is 2, else after).
  * @param src Actor being updated.
  * @param dst Its controller state record.
- * @note The timer path zeroes the global frame time and does not restore it here.
+ * @note The hit delay path zeroes the global frame time and does not restore it here.
  */
 void Barrel_UpdateActorController(SourceBarrelUpdateActorController *src, DestBarrelUpdateActorController *dst) {
-    if ((dst->aux != 0) && (dst->aux[3] == -1)) {
+    if ((dst->soundWords != 0) && (dst->soundWords[3] == -1)) {
         Barrel_StopActorLoopingSound(src, dst);
     }
-    if (dst->timer != 0) {
-        dst->timer--;
+    if (dst->hitDelay != 0) {
+        dst->hitDelay--;
         g_frameElapsedTime = 0.0f;
         return;
     }
-    if ((src->active != 0) && (src->kind != 0)) {
-        if (*src->kind == 2) {
-            dst->old_position = src->position;
-            dst->height = src->height;
+    if ((((ActorMotionState *)&src->actor.behaviorFlags)->table != 0) && (src->actor.definition != 0)) {
+        if (src->actor.definition->kind == 2) {
+            dst->motion.position = src->actor.position0;
+            dst->motion.height = src->actor.yaw;
         }
-        dst->position = src->position;
-        dst->value += g_frameElapsedTime;
-        if (src->flags & 0x10000) {
+        dst->motion.carried = src->actor.position0;
+        dst->motion.timer += g_frameElapsedTime;
+        if (src->actor.flags & 0x10000) {
             Actor_ApplySupportingPlatformMotion(src, dst);
         }
-        if (dst->callback != 0) {
-            dst->callback(src, dst);
+        if (dst->motion.update != 0) {
+            ((void (*)(SourceBarrelUpdateActorController *, DestBarrelUpdateActorController *))dst->motion.update)(src, dst);
         }
         Actor_UpdateActorStateAnimation(src, dst);
-        if (*src->kind != 2) {
-            dst->old_position = src->position;
-            dst->height = src->height;
+        if (src->actor.definition->kind != 2) {
+            dst->motion.position = src->actor.position0;
+            dst->motion.height = src->actor.yaw;
         }
     }
 }
@@ -1242,27 +1242,27 @@ clamp:
 
 /**
  * Classifies a target into one of the eight tracking kind codes for a route chase bot.
- * @behavior Returns 6 when node is 0; 4 or 3 for no target (routeReady set or not); 2 for the bot's own target;
+ * @behavior Returns 6 when the node is 0; 4 or 3 for no target (top byte of the first goal slot set or not); 2 for the bot's own target;
  *    5 for definition kind 5; 7 for type 1615; 1 (only with g_world.visibilityEnabled clear) for a player in
  *    controller mode 2 owned by actor, or when actor has renderFlags bit 2 and is not type 202; otherwise 0.
  * @param actor Actor doing the tracking.
- * @param routeChaseBot Record supplying node, routeReady and target.
+ * @param routeChaseBot Record supplying the node, goal slots and chased object.
  * @param target Target to classify, or null.
  * @return The kind code, 0 to 7.
  */
 s32 Cbarrel_ClassifyTrackTarget(LevelActor *actor, RouteChaseBot *routeChaseBot, LevelActor *target) {
     void *controller;
 
-    if (routeChaseBot->node == 0) {
+    if (routeChaseBot->brain.currentNode == 0) {
         return 6;
     }
     if (target == 0) {
-        if (routeChaseBot->routeReady != 0) {
+        if ((routeChaseBot->brain.goalSlotsB[0] >> 24) != 0) {
             return 4;
         }
         return 3;
     }
-    if (target == routeChaseBot->target) {
+    if (target == (LevelActor *)routeChaseBot->controller.routeObject) {
         return 2;
     }
     if (target->definition->kind == 5) {

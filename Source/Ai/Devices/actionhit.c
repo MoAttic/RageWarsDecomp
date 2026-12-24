@@ -1,6 +1,6 @@
 #include "Ai/Devices/Actionhit/actionhit.h"
 #include "Common/game_session.h"
-#include "Common/shared_voidcallback.h"
+#include "Common/rec.h"
 #include "Common/listheader.h"
 #include "Level/actionhit.h"
 #include "Common/animationtriggerdefinition.h"
@@ -158,16 +158,16 @@ void Action_ToggleActorState(void *actor, void *requestContext) {
 
 /**
  * Runs the update callback of the actor's current state.
- * @behavior Calls `callbackOwner->hook->callback(callbackContext, callbackOwner)` when both pointers are set.
+ * @behavior Calls `callbackOwner->hooks->onStep(callbackContext, callbackOwner)` when both pointers are set.
  * @param callbackContext Actor passed to the callback.
  * @param callbackOwner State record whose current state entry holds the callback.
  */
-void Action_InvokeOwnerCallback(void *callbackContext, Shared_CallbackOwner *callbackOwner) {
-    Shared_CallbackHook *obj = callbackOwner->hook;
+void Action_InvokeOwnerCallback(void *callbackContext, ActorMotionState *callbackOwner) {
+    ActorMotionHooks *obj = callbackOwner->hooks;
     if (obj != 0) {
-        Shared_VoidCallback fn = obj->callback;
+        void (*fn)(void *, void *) = obj->onStep;
         if (fn != 0) {
-            ((void (*)(void *, Shared_CallbackOwner *))fn)(callbackContext, callbackOwner);
+            ((void (*)(void *, ActorMotionState *))fn)(callbackContext, callbackOwner);
         }
     }
 }

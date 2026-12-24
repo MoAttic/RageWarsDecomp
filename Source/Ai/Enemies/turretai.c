@@ -380,14 +380,14 @@ s32 Turret_TrackTarget(NavActor *actor, Rider *riderState) {
     actorKind = actor->player.objectId;
     switch (actorKind) {                              /* irregular */
     case 1035:
-        Barrel_UpdateTrackGoals(&actor->actor, riderState, (struct BarrelTargetInfo *)&work.result.workspace, 0, 1);
+        Barrel_UpdateTrackGoals(&actor->actor, riderState, &work.result.targetInfo, 0, 1);
         break;
     case 1036:
-        AI_DynTurretGetTargetInfo(&actor->player, riderState, &work.result.result);
+        AI_DynTurretGetTargetInfo(&actor->player, riderState, (struct Result *)&work.result.targetInfo);
         break;
     }
     target = riderState->target;
-    if ((target != NULL) && (work.result.result.distance <= turret->m_SightRadius)) {
+    if ((target != NULL) && (work.result.targetInfo.m_XZDistFrom <= turret->m_SightRadius)) {
         heightScale = k_turretAimHeightScale;
         work.origin.v = actor->player.pos;
         desiredSpeed = Gobjinst_GetActorHeight(&actor->player);
@@ -406,8 +406,8 @@ s32 Turret_TrackTarget(NavActor *actor, Rider *riderState) {
         Graphu64_SubtractVectors(&work.relative.v, &work.destination.v, &work.origin.v);
         desiredSpeed = Graphu64_GetVerticalAngle(&work.relative.v.x);
         aimError = Barrel_GetSignedAngleToPoint(&actor->actor, work.destination.v);
-        work.result.workspace.projection = aimError;
-        if (work.result.result.distance <= turret->range) {
+        work.result.targetInfo.m_DeltaAngle = aimError;
+        if (work.result.targetInfo.m_XZDistFrom <= turret->range) {
             fireCone = turret->m_FireAngle * heightScale;
             if (aimError < 0.0f) {
                 if (!(-aimError < fireCone)) {

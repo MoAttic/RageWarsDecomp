@@ -52,6 +52,7 @@
 #include "Common/ai_behaviour_types.h"
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Gfx/player_updatefragtagselection_data.h"
+#include "Ai/playerai.h"
 #include "Common/track_spline.h"
 #include "Insthdr/insthdr_getactorshadowradius.h"
 #include "Data/Gfxdata/audio_decodeframe_data.h"
@@ -1316,9 +1317,9 @@ s32 CCollision_SweepPoint(char *, CVector3, CVector3, s32);
 
 /**
  * Updates a player's aim point, target lock and crosshair positions for the frame.
- * @behavior Casts aim rays from the view, writing aim, target and aim2 and, when enabled, the sight matrices.
+ * @behavior Casts aim rays from the view, writing aimPoint, aimTarget and aimPoint2 and, when enabled, the sight matrices.
  * Chooses the crosshair icon from the weapon and fire mode. Weapons 1 and 18 lock a target through a lockState
- * machine with a delay; other weapons with an active controller only bend player->rotation. Springs the smooth and
+ * machine with a delay; other weapons with auto aim on only bend player->rotation. Springs the smooth and
  * out positions toward the aim and writes aimModelResource and lockedAimModelResource.
  * @param player Aiming player.
  * @hazard Reads g_collisionCurrentActor->vecF0 for the dot normal even when the sweep reported no hit.
@@ -1335,16 +1336,16 @@ void Playerai_UpdateAimAndLockMarker(AimPlayer *player) {
     AimOutput probeLow;
     CQuatern probeHigh;
     CVector3 direction;
-    AimActor *lockedTarget, *probeTarget;
+    LevelActor *lockedTarget, *probeTarget;
     CVector3 *aimOffsetOutput, *smoothPosition, *outputPosition, *unusedAimOffset, *smoothVelocity, *outputVelocity;
     f32 smoothingFactor, springAcceleration, springDamping, hitDistance, lockElapsed, targetSwitchDelay, initialLockDelay;
     s16 selectedWeapon, unusedWeaponVariant;
     s32 aimIcon;
     s32 unusedWeaponFlags, allowFallbackLock, lockedIcon;
-    AimActor *rayHitActor, *target;
+    LevelActor *rayHitActor, *target;
     GameplayCamera *view;
     lockedTarget = NULL;
-    view = player->view;
+    view = player->player.camera;
     springAcceleration = g_playerAimSpringAcceleration;
     springDamping = g_playerAimSpringDamping;
     if (view) { switch (view->bobSuppressed) { case 1: Player_BuildPlayerViewTransform(player, matrix); Player_GetPlayerViewTranslation(player, &current.x); break;
@@ -1356,29 +1357,29 @@ void Playerai_UpdateAimAndLockMarker(AimPlayer *player) {
     localForward.z = g_playerAimProbeDistance;
     Graphu64_TransformPoint(matrix, &localForward, &desired);
     if (CCollision_SweepPoint((char *)player, current, desired, (intptr_t) &g_particleCollisionProbeResult) != 0) {
-        player->aim = (*(CVector3 *)&g_collisionCurrentActor->vecE4);
-        player->normal = (*(CVector3 *)&g_collisionCurrentActor->vecF0);
-        player->target = g_collisionCurrentActor->instance0;
+        player->player.aimPoint = (*(CVector3 *)&g_collisionCurrentActor->vecE4);
+        player->player.aimNormal = (*(CVector3 *)&g_collisionCurrentActor->vecF0);
+        player->player.aimTarget = g_collisionCurrentActor->instance0;
     } else {
-        player->aim = desired;
-        player->target = NULL;
+        player->player.aimPoint = desired;
+        player->player.aimTarget = NULL;
     }
     localForward.x = 0.0f;
     localForward.y = 0;
     localForward.z = g_playerAimLockProbeDistance;
     Graphu64_TransformPoint(matrix, &localForward, &desired);
-    if (player->enabled != 0) {
+    if (player->player.overlay != 0) {
         if ((CCollision_SweepPoint((char *)player, current, desired, (intptr_t) &g_playerCollisionProbe) != 0)
                 && (rayHitActor = g_collisionCurrentActor->instance0, (rayHitActor != NULL))) {
             if (rayHitActor->kind == 1) {
                 if (rayHitActor->flags & 0x300000) {
-                    Graphu64_SubtractVectors((CVector3 *)&aimRotation, &rayHitActor->pos, &player->worldPosition);
+                    Graphu64_SubtractVectors((CVector3 *)&aimRotation, &rayHitActor->position0, &player->player.pos);
                     hitDistance = Gu_Sqrtf((aimRotation.x * aimRotation.x) + (aimRotation.y * aimRotation.y) + (aimRotation.z * aimRotation.z));
                     direction = localForward;
                     Graphu64_NormalizeVec3(&direction);
                     Graphu64_ScaleVector(&probeLow.xyz, &direction, hitDistance);
                     Graphu64_TransformPoint(matrix, &probeLow.xyz, (CVector3 *)&probeHigh);
-                    player->aim2 = (*(CVector3 *)&probeHigh);
+                    player->player.aimPoint2 = (*(CVector3 *)&probeHigh);
                     Player_BuildAimMarkerMatrices((void *)player, (CVector3 *)&probeHigh, &(*(CVector3 *)&g_collisionCurrentActor->vecF0));
                 } else {
                     goto block_14;
@@ -1389,18 +1390,18 @@ void Playerai_UpdateAimAndLockMarker(AimPlayer *player) {
         } else {
 block_14:
 block_15:
-            player->aim2 = player->aim;
-            Player_BuildAimMarkerMatrices((void *)player, &player->aim, &(*(CVector3 *)&g_collisionCurrentActor->vecF0));
+            player->player.aimPoint2 = player->player.aimPoint;
+            Player_BuildAimMarkerMatrices((void *)player, &player->player.aimPoint, &(*(CVector3 *)&g_collisionCurrentActor->vecF0));
         }
     } else {
-        player->aim2 = desired;
+        player->player.aimPoint2 = desired;
     }
-    if (player->selectedWeapon == 1 && player->weaponActionMode == 2) {
+    if (player->player.selectedAction == 1 && player->player.gear == 2) {
         aimIcon = 710;
     } else {
-        weapon = g_weaponInfoByType[player->selectedWeapon]; aimIcon = weapon->idle;
+        weapon = g_weaponInfoByType[player->player.selectedAction]; aimIcon = weapon->idleIcon;
     }
-    selectedWeapon = player->selectedWeapon;
+    selectedWeapon = player->player.selectedAction;
     lockedIcon = aimIcon + 100;
     allowFallbackLock = 1;
     if ((selectedWeapon == 1) || (selectedWeapon == 18)) {
@@ -1410,7 +1411,7 @@ block_15:
         targetSwitchDelay = 0.0f;
         initialLockDelay = 0.0f;
     }
-    switch (player->selectedWeapon) {
+    switch (player->player.selectedAction) {
     case 7:
         if (player->alternateAimMode != 0) {
             aimIcon = 740;
@@ -1434,21 +1435,21 @@ block_15:
     }
     aimRotation = Gobjinst_BuildActorAimQuaternion((char *)player);
     player->rotation = aimRotation;
-    probeLow.xyz = player->aim;
+    probeLow.xyz = player->player.aimPoint;
     probeLow.xyz.x -= g_playerAimProbeRadius;
-    (*(CVector3 *)&probeHigh) = player->aim;
+    (*(CVector3 *)&probeHigh) = player->player.aimPoint;
     (*(CVector3 *)&probeHigh).x += g_playerAimProbeRadius;
-    probeLow.xyz = player->aim;
+    probeLow.xyz = player->player.aimPoint;
     probeLow.xyz.z -= g_playerAimProbeRadius;
-    (*(CVector3 *)&probeHigh) = player->aim;
+    (*(CVector3 *)&probeHigh) = player->player.aimPoint;
     (*(CVector3 *)&probeHigh).z += g_playerAimProbeRadius;
-    probeLow.xyz = player->aim;
+    probeLow.xyz = player->player.aimPoint;
     probeLow.xyz.y -= g_playerAimProbeRadius;
-    (*(CVector3 *)&probeHigh) = player->aim;
+    (*(CVector3 *)&probeHigh) = player->player.aimPoint;
     (*(CVector3 *)&probeHigh).y += g_playerAimProbeRadius;
     if (lockedTarget == NULL) {
         aimResult.xyz = desired;
-        if ((player->controller->active != 0) && (allowFallbackLock != 0)) {
+        if ((player->player.options->autoAim != 0) && (allowFallbackLock != 0)) {
             probeHigh = Playerai_ComputeAimRotation(player, &probeTarget, &probeLow.words);
             if (probeTarget != NULL) {
                 player->rotation = probeHigh;
@@ -1480,7 +1481,7 @@ block_15:
     Graphu64_AddVec3(smoothPosition, smoothPosition, smoothVelocity);
     Graphu64_ScaleVector(smoothVelocity, smoothVelocity, springDamping * smoothingFactor);
     if (lockedTarget != NULL) {
-        weapon = g_weaponInfoByType[player->selectedWeapon]; player->lockedAimModelResource = weapon->locked+100;
+        weapon = g_weaponInfoByType[player->player.selectedAction]; player->lockedAimModelResource = weapon->lockedIcon+100;
     } else {
         player->lockedAimModelResource = lockedIcon;
     }
@@ -1515,17 +1516,17 @@ block_15:
                     player->lockState = 1;
                     player->lockTimer = 0.0f;
                 }
-                if (player->selectedWeapon == 18) {
-                    aimResult.xyz = lockedTarget->focus;
+                if (player->player.selectedAction == 18) {
+                    aimResult.xyz = lockedTarget->attachmentPosition;
                 } else {
-                    aimResult.xyz = lockedTarget->pos;
-                    aimResult.xyz.y = aimResult.xyz.y + lockedTarget->height;
+                    aimResult.xyz = lockedTarget->position0;
+                    aimResult.xyz.y = aimResult.xyz.y + lockedTarget->eyeHeight;
                     aimResult.xyz.y += Gobjinst_GetActorHeight(lockedTarget) * g_playerAimTargetHeightScale;
                 }
-                if (player->selectedWeapon == 1 && player->weaponActionMode == 2) {
+                if (player->player.selectedAction == 1 && player->player.gear == 2) {
                     aimIcon = 711;
                 } else {
-                    weapon = g_weaponInfoByType[player->selectedWeapon]; aimIcon = weapon->locked;
+                    weapon = g_weaponInfoByType[player->player.selectedAction]; aimIcon = weapon->lockedIcon;
                 }
             } else {
                 goto reset_position;
@@ -2806,7 +2807,7 @@ void Playerai_UpdateTravelSequence(Player *player, void *body) {
     f32 yaw, targetYaw, distance, otherDistance, alternate, duration, t;
     CVector3 pos;
     Player_UpdateViewAngles(player, body, &g_playerAirViewAngleParameters);
-    if (((struct TravelTarget *)player->effectModel) != 0) {
+    if (((struct RegionSet *)player->effectModel) != 0) {
         player->travelElapsed += g_frameElapsedTime;
         yaw = player->heading;
         targetYaw = player->modelDistance;
@@ -2831,12 +2832,12 @@ void Playerai_UpdateTravelSequence(Player *player, void *body) {
         }
         player->actorParts[1].yaw = yaw;
         player->heading = yaw;
-        duration = (f32)(((struct TravelTarget *)player->effectModel)->duration * 15);
+        duration = (f32)(((struct RegionSet *)player->effectModel)->jumpPadTime * 15);
         if (player->travelElapsed < duration) {
             t = player->travelElapsed / duration;
-            pos.x = player->effectPosition.x + (((struct TravelTarget *)player->effectModel)->pos.x - player->effectPosition.x) * t;
-            pos.z = player->effectPosition.z + (((struct TravelTarget *)player->effectModel)->pos.z - player->effectPosition.z) * t;
-            pos.y = player->effectPosition.y + (((struct TravelTarget *)player->effectModel)->pos.y - player->effectPosition.y) * t + ((struct TravelTarget *)player->effectModel)->height * ((t - t * t) * g_playerTravelArcHeightScale);
+            pos.x = player->effectPosition.x + (((struct RegionSet *)player->effectModel)->jumpPadEnd.x - player->effectPosition.x) * t;
+            pos.z = player->effectPosition.z + (((struct RegionSet *)player->effectModel)->jumpPadEnd.z - player->effectPosition.z) * t;
+            pos.y = player->effectPosition.y + (((struct RegionSet *)player->effectModel)->jumpPadEnd.y - player->effectPosition.y) * t + ((struct RegionSet *)player->effectModel)->jumpPadHeight * ((t - t * t) * g_playerTravelArcHeightScale);
             player->previousPosition = pos;
             return;
         }
@@ -3167,7 +3168,7 @@ void Player_UpdateWorldPlayers(struct WorldWeaponsUpdateWorldPlayers *world) {
         for (player = world->players; player != 0; player = player->next) {
             ContPad_BuildControllerState((struct ControllerInput *)player->tuning, (Player *)player);
             g_frameElapsedTime = frameTime;
-            if (rules->teams != 0 || rules->teamRule != 0) {
+            if (rules->match.teams != 0 || rules->match.teamRule != 0) {
                 Playerai_BuildEyeMarkerTransform(player);
             }
             if (g_gameSession.clockPaused == 0) {
@@ -4336,17 +4337,17 @@ f32 Playerai_GetSequenceFade(Player *rampState) {
 }
 
 /**
- * Selects the fire mode value of a weapon for the player's action mode.
- * @behavior Returns weaponClass when weaponActionMode is 1, otherwise alternateClass, from
+ * Selects the fire mode value of a weapon for the player's gear.
+ * @behavior Returns weaponClass when gear is 1, otherwise alternateClass, from
  * g_weaponInfoByType[weaponId].
- * @param aimPlayer Player with the action mode.
+ * @param aimPlayer Player with the gear.
  * @param weaponId Weapon table index.
  * @return The selected fire mode value.
  * @hazard weaponId is not bounds checked.
  */
 s32 Playerai_GetWeaponFireMode(AimPlayer *aimPlayer, s32 weaponId) {
     void *weaponInfo = g_weaponInfoByType[weaponId];
-    if (aimPlayer->weaponActionMode == 1) {
+    if (aimPlayer->player.gear == 1) {
         return (s32)((WeaponInfo *)weaponInfo)->weaponClass;
     }
     return (s32)((WeaponInfo *)weaponInfo)->alternateClass;
@@ -5417,8 +5418,8 @@ void Playerai_ApplyPeriodicDamage(void *player, s32 damageSource, s32 period, s3
 static inline void getEye(Player1680 *player, CVector3 *pos) {
     Matrix frame;
 
-    if (player->mount != 0) {
-        *pos = player->mount->position;
+    if (player->player.camera != 0) {
+        *pos = player->player.camera->position;
     } else {
         Player_BuildPlayerViewTransform(player, &frame);
         Graphu64_GetMatrixTranslation(&frame, pos);

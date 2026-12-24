@@ -1,5 +1,5 @@
 #include "Common/packed_callback_symbols.h"
-#include "Common/shared_voidcallback.h"
+#include "Common/rec.h"
 #include "Common/listheader.h"
 #include "Render/movingai.h"
 #include "Ai/Player/player_getammocapacity.h"
@@ -359,16 +359,16 @@ void MovingAI_InitializeDeviceHealth(LevelActor *actor, Dest *deviceState) {
 
 /**
  * Runs the update callback of the actor's current state.
- * @behavior Calls `callbackOwner->hook->callback(callbackContext, callbackOwner)` when both pointers are set.
+ * @behavior Calls `callbackOwner->hooks->onStep(callbackContext, callbackOwner)` when both pointers are set.
  * @param callbackContext Actor passed to the callback.
  * @param callbackOwner State record whose current state entry holds the callback.
  */
-void MovingAI_InvokeOwnerCallback(void *callbackContext, Shared_CallbackOwner *callbackOwner) {
-    Shared_CallbackHook *obj = callbackOwner->hook;
+void MovingAI_InvokeOwnerCallback(void *callbackContext, ActorMotionState *callbackOwner) {
+    ActorMotionHooks *obj = callbackOwner->hooks;
     if (obj != 0) {
-        Shared_VoidCallback fn = obj->callback;
+        void (*fn)(void *, void *) = obj->onStep;
         if (fn != 0) {
-            ((void (*)(void *, Shared_CallbackOwner *))fn)(callbackContext, callbackOwner);
+            ((void (*)(void *, ActorMotionState *))fn)(callbackContext, callbackOwner);
         }
     }
 }
@@ -523,7 +523,7 @@ void Triggered_SetPairedDefinitionBytes(LevelActor *actor, int unusedContext, Tr
 /**
  * Draws every model variant of a multi-variant actor with its shadow.
  * @behavior For each index below the signed count at `stateE7`, requests that model variant; when it is available,
- * stores it in `info->a` and `info->b`, draws the shadow and draws the model with the actor's matrices, lighting
+ * stores it in `info->first` and `info->second`, draws the shadow and draws the model with the actor's matrices, lighting
  * and render pass.
  * @param actor Level actor to draw.
  * @param renderContext Passed to the shadow draw.
@@ -538,8 +538,8 @@ void Triggered_DrawAnimatedVariants(char *actor, void *renderContext, Rec *info)
     for (i = 0; i < linkedStateCount; i++) {
         child = Gobjinst_RequestAnimatedModelVariant(actor, i);
         if (child != 0) {
-            info->a = child;
-            info->b = child;
+            info->first = child;
+            info->second = child;
             GameObject_DrawActorShadow(actor, renderContext, info);
             Geometry_DrawModelResource(child, ((LevelActor *)actor)->animationMatrices, 1,
                 &((LevelActor *)actor)->lighting[g_lightingBufferIndex], 0, ((LevelActor *)actor)->renderPass);
@@ -796,9 +796,9 @@ struct Cursor;
  * @behavior Within 10.24 times the target's arrival radius (at least 3), advances the route cursor, saves the
  * current direction and angles as blend origins and returns. Otherwise blends the direction (curved when next
  * point flag 2 is set) and normalizes it. With point flag 1 the actor brakes, pauses for `pauseDuration * 15` and
- * accelerates again; without it the speed eases toward `targetSpeed`. `motionState` bit 8 forces speed 0. Writes
- * `nextPosition` (position plus direction, speed and frame time). Point flag 8 sets the yaw toward its heading,
- * else the actor turns toward `nextPosition`; flags 4 and 0x10 drive the two other angles.
+ * accelerates again; without it the speed eases toward `targetSpeed`. actor `motionState` bit 8 forces speed 0. Writes
+ * `motion.carried` (position plus direction, speed and frame time). Point flag 8 sets the yaw toward its heading,
+ * else the actor turns toward `motion.carried`; flags 4 and 0x10 drive the two other angles.
  * @param actor Path actor; only its yaw is written here directly or through the turn helper.
  * @param pathState Path interpolation state of the actor.
  * @hazard The route cursor's point pointers are not NULL checked.
@@ -833,7 +833,7 @@ void Triggered_AdvancePathMotion(LevelActor *actor, PathMotionInterpolationState
     PathMotionWaypoint *segmentNode;
     void *pathCursor;
     PathMotionWaypoint *targetNode;
-    pathCursor = (void *) &pathState->pathCursor;
+    pathCursor = (void *) &pathState->motion.routeMode;
     targetNode = Playerai_GetRouteCursorPoint(pathCursor);
     initial = targetNode->pos;
     Graphu64_SubtractVectors(&vec0, &initial, &actor->position0);
@@ -848,12 +848,12 @@ void Triggered_AdvancePathMotion(LevelActor *actor, PathMotionInterpolationState
         pathState->directionBlend = 0.0f;
         segmentNode->flags.half = (u16) (segmentNode->flags.half & 0x7FFF);
         Playerai_AdvanceRouteCursor(pathCursor);
-        pathState->previousDirectionX = (f32) pathState->directionX;
-        pathState->previousDirectionY = (f32) pathState->directionY;
-        pathState->previousDirectionZ = (f32) pathState->directionZ;
-        pathState->initialSecondaryAngle = (f32) pathState->secondaryAngle;
+        pathState->previousDirection.x = (f32) pathState->direction.x;
+        pathState->previousDirection.y = (f32) pathState->direction.y;
+        pathState->previousDirection.z = (f32) pathState->direction.z;
+        pathState->initialSecondaryAngle = (f32) pathState->motion.yaw;
         arg0_2 = actor->yaw;
-        pathState->initialTertiaryAngle = (f32) pathState->tertiaryAngle;
+        pathState->initialTertiaryAngle = (f32) pathState->motion.pitch;
         pathState->initialHeading = (f32) arg0_2;
         return;
     }
@@ -875,10 +875,10 @@ void Triggered_AdvancePathMotion(LevelActor *actor, PathMotionInterpolationState
         }
         Graphu64_NormalizeVec3(&vec1);
         ;
-        vec1.x = pathState->previousDirectionX + pathState->directionBlend * (vec1.x - pathState->previousDirectionX);
-        segmentDirectionY = pathState->previousDirectionY;
+        vec1.x = pathState->previousDirection.x + pathState->directionBlend * (vec1.x - pathState->previousDirection.x);
+        segmentDirectionY = pathState->previousDirection.y;
         vec1.y = segmentDirectionY + pathState->directionBlend * (vec1.y - segmentDirectionY);
-        segmentDirectionZ = pathState->previousDirectionZ;
+        segmentDirectionZ = pathState->previousDirection.z;
         vec1.z = segmentDirectionZ + pathState->directionBlend * (vec1.z - segmentDirectionZ);
         Graphu64_NormalizeVec3(&vec1);
         if (pathState->directionBlend >= 1.0f) {
@@ -887,20 +887,20 @@ void Triggered_AdvancePathMotion(LevelActor *actor, PathMotionInterpolationState
     } else {
         Graphu64_NormalizeVec3(&vec0);
         ;
-        vec1.x = pathState->previousDirectionX + blendRate * (vec0.x - pathState->previousDirectionX);
-        previousDirectionY = pathState->previousDirectionY;
+        vec1.x = pathState->previousDirection.x + blendRate * (vec0.x - pathState->previousDirection.x);
+        previousDirectionY = pathState->previousDirection.y;
         vec1.y = previousDirectionY + blendRate * (vec0.y - previousDirectionY);
-        previousDirectionZ = pathState->previousDirectionZ;
+        previousDirectionZ = pathState->previousDirection.z;
         vec1.z = previousDirectionZ + blendRate * (vec0.z - previousDirectionZ);
         Graphu64_NormalizeVec3(&vec1);
         block_17:
-        pathState->previousDirectionX = vec1.x;
-        pathState->previousDirectionY = vec1.y;
-        pathState->previousDirectionZ = vec1.z;
+        pathState->previousDirection.x = vec1.x;
+        pathState->previousDirection.y = vec1.y;
+        pathState->previousDirection.z = vec1.z;
     }
-    pathState->directionX = vec1.x;
-    pathState->directionY = vec1.y;
-    pathState->directionZ = vec1.z;
+    pathState->direction.x = vec1.x;
+    pathState->direction.y = vec1.y;
+    pathState->direction.z = vec1.z;
     half = segmentNode->flags.half;
     if (half & 1) {
         if (pathState->movementSpeed > 0.0f && !(half & 0x8000)) {
@@ -932,10 +932,10 @@ void Triggered_AdvancePathMotion(LevelActor *actor, PathMotionInterpolationState
         movementSpeed = 0.0f;
     }
     pathState->movementSpeed = movementSpeed;
-    pathState->nextPositionX = (f32) (actor->position0.x + vec1.x * movementSpeed * g_frameElapsedTime);
-    pathState->nextPositionY = (f32) (actor->position0.y + vec1.y * movementSpeed * g_frameElapsedTime);
+    pathState->motion.carried.x = (f32) (actor->position0.x + vec1.x * movementSpeed * g_frameElapsedTime);
+    pathState->motion.carried.y = (f32) (actor->position0.y + vec1.y * movementSpeed * g_frameElapsedTime);
     pauseOrDirectionZ = vec1.z;
-    pathState->nextPositionZ = (f32) (actor->position0.z + pauseOrDirectionZ * movementSpeed * g_frameElapsedTime);
+    pathState->motion.carried.z = (f32) (actor->position0.z + pauseOrDirectionZ * movementSpeed * g_frameElapsedTime);
     if (segmentNode->flags.half & 8) {
         if ((segmentNode->flags.word & 0x420000) == 0x420000) {
             initialHeading = pathState->initialHeading;
@@ -945,27 +945,27 @@ void Triggered_AdvancePathMotion(LevelActor *actor, PathMotionInterpolationState
             actor->yaw = (f32) (currentHeading + (segmentNode->headingDegrees * 0.017453294f - currentHeading) * 0.1f);
         }
     } else {
-        Barrel_ApplyClampedTurn(actor, (s32) pathState, 10.0f, Barrel_GetSignedAngleToPoint(actor, *(CVector3 *) &pathState->nextPositionX));
+        Barrel_ApplyClampedTurn(actor, (s32) pathState, 10.0f, Barrel_GetSignedAngleToPoint(actor, pathState->motion.carried));
     }
     if (segmentNode->flags.half & 4) {
         if ((segmentNode->flags.word & 0x220000) == 0x220000) {
             initialSecondaryAngle = pathState->initialSecondaryAngle;
-            pathState->secondaryAngle =
+            pathState->motion.yaw =
                 (f32) (initialSecondaryAngle + pathState->directionBlend * (segmentNode->secondaryAngleDegrees * 0.017453294f - initialSecondaryAngle));
         } else {
-            currentSecondaryAngle = pathState->secondaryAngle;
-            pathState->secondaryAngle = (f32) (currentSecondaryAngle + (segmentNode->secondaryAngleDegrees * 0.017453294f - currentSecondaryAngle) * 0.1f);
+            currentSecondaryAngle = pathState->motion.yaw;
+            pathState->motion.yaw = (f32) (currentSecondaryAngle + (segmentNode->secondaryAngleDegrees * 0.017453294f - currentSecondaryAngle) * 0.1f);
         }
     }
     if (segmentNode->flags.half & 0x10) {
         if ((segmentNode->flags.word & 0x820000) == 0x820000) {
             initialTertiaryAngle = pathState->initialTertiaryAngle;
-            pathState->tertiaryAngle =
+            pathState->motion.pitch =
                 (f32) (initialTertiaryAngle + pathState->directionBlend * (segmentNode->tertiaryAngleDegrees * 0.017453294f - initialTertiaryAngle));
             return;
         }
-        currentTertiaryAngle = (*pathState).tertiaryAngle;
-        pathState->tertiaryAngle = (f32) (currentTertiaryAngle + (segmentNode->tertiaryAngleDegrees * 0.017453294f - currentTertiaryAngle) * 0.1f);
+        currentTertiaryAngle = pathState->motion.pitch;
+        pathState->motion.pitch = (f32) (currentTertiaryAngle + (segmentNode->tertiaryAngleDegrees * 0.017453294f - currentTertiaryAngle) * 0.1f);
     }
 }
 
@@ -980,15 +980,15 @@ void Triggered_PathMotionNoOp(u8 *platform, void *player) {
 
 /**
  * Chooses the sound of a triggered motion from its stage and mode.
- * @behavior Reads `kind` (offset 0x37) and `variant` (offset 0x34) of the option record.
+ * @behavior Reads the stage `motion.state` (offset 0x37) and mode `motion.mode` (offset 0x34) of the option record.
  * @param context Unused.
  * @param option The actor's state record viewed as sound options.
- * @return For kind 0: 21110 when variant is 1 or 3, else 21100. Kinds 1 and 2: 21140. Kind 3: 21120. Kind 4:
- * 21130. Any other kind: 21100.
+ * @return For stage 0: 21110 when the mode is 1 or 3, else 21100. Stages 1 and 2: 21140. Stage 3: 21120. Stage 4:
+ * 21130. Any other stage: 21100.
  */
 s32 Triggered_SelectMotionSound(void *context, struct TriggeredMotionSoundOption *option) {
     s32 result;
-    switch (option->kind) {
+    switch (option->motion.state) {
     case 3:
         return 21120;
     case 1:
@@ -996,7 +996,7 @@ s32 Triggered_SelectMotionSound(void *context, struct TriggeredMotionSoundOption
         return 21140;
     case 0:
         result = 21100;
-        switch (option->variant) {
+        switch (option->motion.mode) {
         case 0:
         case 2:
             return 21100;

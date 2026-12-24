@@ -2,21 +2,17 @@
 #define AI_PLAYER_UPDATEFRAGTAGSELECTION_H
 #include "types.h"
 #include "Common/small_records.h"
+#include "Common/level_actor.h"
 
 struct Block;
 /**
- * A world block with its flags and value.
- * @behavior The frag tag selection reads a block's flags and value through this layout.
+ * The second actor part of a player, the one that holds the weapon.
+ * @behavior The frag tag selection sets flags on the part's actor.
  */
 struct Block {
-    u8 pad000[0x100];
-    s32 flags;
-    u8 pad104[0x1DC];
-    s32 value;
+    LevelActor actor; /**< The actor record of the part. */
 };
 typedef struct Block Block;
-
-#include "types.h"
 
 struct Round;
 struct Root;

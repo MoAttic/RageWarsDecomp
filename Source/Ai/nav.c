@@ -13,12 +13,14 @@
 #include "Engine/defs.h"
 #include "Render/rangenode.h"
 #include "Math/doublebits.h"
-#include "Common/gameplay_reaction_rules.h"
+#include "Common/session_state.h"
 #include "Ai/Player/scaled_updatetargetpitch.h"
 #if defined(VERSION_DE)
 #endif
 #include "Ai/Nav/farthest.h"
-#include "Ai/Nav/searchnode.h"
+#include "Ai/nav_symbols.h"
+#include "Common/small_records.h"
+#include "Common/navigation_node_and_route_views.h"
 #include "Fx/target.h"
 #include "Game/weaponselect.h"
 #include "Particle/particle_releaseownerlistoneeffects.h"
@@ -318,7 +320,7 @@ s32 Nav_AppendDirectionalRouteStage(SelectionNavAppendDirectionalRouteStage *sel
  * Splices the end node of a scored kind 6 link into the route queue and sets an aim point beside it.
  * @behavior Picks a stage with a positive `distance`, checks that its end node is linked from both
  * `brain.selection` and the queued node after it, inserts it after `brain.selection` in `brain.recentNodes`, and
- * stores in `brain.home` its point plus the mean of `brain.directions` times the search node's `radius`. Sets
+ * stores in `brain.home` its point plus the mean of `brain.directions` times the search node's `wait` value. Sets
  * `brain.lastNode` and increments `brain.stage`. On failure clears `brain.matches` and adds 20 to `brain.stage`.
  * @param sel Route state with the stage table, route queue and directions.
  * @return 0 when the node was inserted, otherwise 1.
@@ -328,7 +330,7 @@ s32 Nav_AppendDirectionalRouteStage(SelectionNavAppendDirectionalRouteStage *sel
  */
 s32 Nav_InsertPickupRouteNode(SelectionNavAppendDirectionalRouteStage *sel) {
     CVector3 avg;
-    Shared_PickupGoalNode *info;
+    NavigationSearchNode *info;
     CVector3 *node;
     CNavData *list;
     s32 next;
@@ -388,9 +390,9 @@ s32 Nav_InsertPickupRouteNode(SelectionNavAppendDirectionalRouteStage *sel) {
     avg.y = avg.y * inv;
     avg.z = avg.z * inv;
     info = Portal_FindSearchNode(list, sel->brain.stages[best].to);
-    avg.x = avg.x * info->radius;
-    avg.y = avg.y * info->radius;
-    avg.z = avg.z * info->radius;
+    avg.x = avg.x * info->wait;
+    avg.y = avg.y * info->wait;
+    avg.z = avg.z * info->wait;
     node = Portal_GetGraphPoint(list, sel->brain.stages[best].to);
     sel->brain.home.x = node->x + avg.x;
     sel->brain.home.y = node->y + avg.y;
@@ -892,7 +894,7 @@ void *const g_navBallisticArcCodePointer[1] = {
 
 /**
  * Rolls whether a computer player should go after the marker while nobody holds it.
- * @behavior Returns 0 when the squads rule is off, the player's profile has bonus set or a player holds the marker.
+ * @behavior Returns 0 when the team rule is off, the player's profile has bonus set or a player holds the marker.
  * Otherwise returns 1 when a random value from 0 to g_teamMarkerSeekRandomRange exceeds aggression times
  * g_teamMarkerAggressionScale plus g_teamMarkerSeekBaseThreshold.
  * @param controller AI controller; its first word is the player.
@@ -904,7 +906,7 @@ s32 Nav_ShouldSeekUnclaimedTeamMarker(void **controller) {
     f32 seekThreshold;
 
     base = (char *)&g_gameSettings.counters;
-    if (((Shared_MatchRules *)base)->squads == 0) {
+    if (((GameRules *)base)->teamRule == 0) {
         return 0;
     }
     if (((Player *)*controller)->profile->bonus != 0) {
@@ -1213,7 +1215,7 @@ const unsigned int k_RoutecostData[2] = {
 s32 Nav_SelectPickupGoal(AiController *controller) {
     s32 buffer[30];
     s32 count;
-    Shared_PickupGoalNode *record;
+    NavigationSearchNode *record;
     CNavData *base;
     u32 sel;
     s32 *key;
@@ -1285,7 +1287,7 @@ s32 Nav_SelectPickupGoal(AiController *controller) {
             if (sel != -1U) {
                 record = Portal_FindSearchNode(base, sel);
                 controller->mode = base->result;
-                controller->routeObject = (struct Player *)record->goal;
+                controller->routeObject = record->object;
                 Route_ReconstructSearchPath(base, controller->queue, 4);
                 return 1;
             }
@@ -1314,7 +1316,7 @@ int Nav_SelectPickupGoalEu(void *self) {
     AiController *controller = self;
     s32 buffer[30];
     s32 count;
-    Shared_PickupGoalNode *record;
+    NavigationSearchNode *record;
     CNavData *base;
     u32 sel;
     s32 *key;
@@ -1386,7 +1388,7 @@ int Nav_SelectPickupGoalEu(void *self) {
             if (sel != -1U) {
                 record = Portal_FindSearchNode(base, sel);
                 controller->mode = base->result;
-                controller->routeObject = (struct Player *)record->goal;
+                controller->routeObject = record->object;
                 Route_ReconstructSearchPath(base, controller->queue, 4);
                 return 1;
             }
@@ -1521,16 +1523,16 @@ s32 Nav_SelectChaseObjectGoal(void *controller) {
     }
     data[0] = 1619;
     if (Nav_AddPickupGoalsByObjectIds(data) == 0) {
-        ((RouteChaseBot *)controller)->target = 0;
-        ((RouteChaseBot *)controller)->targetId = -1;
+        ((RouteChaseBot *)controller)->controller.routeObject = 0;
+        ((RouteChaseBot *)controller)->controller.routeState = -1;
         return 1;
     }
     value = -1;
     ((CNavData *)global)->result = value;
-    Route_SearchPathByKey(global, ((RouteChaseBot *)controller)->node);
+    Route_SearchPathByKey(global, ((RouteChaseBot *)controller)->brain.currentNode);
     current = ((CNavData *)global)->result;
     if (current != value) {
-        ((RouteChaseBot *)controller)->goal = current;
+        ((RouteChaseBot *)controller)->brain.destination = current;
         Route_ReconstructSearchPath(global, &((AiController *)controller)->queue[0], 4);
     }
     return 1;
@@ -3299,8 +3301,8 @@ struct CNavData_t;
 
 /**
  * DE build of the object chase update: runs to the object's goal node, touches the object, then moves on.
- * @behavior targetId -1 gives state 2; no target only runs a handler step. Off the goal node and over 102.4 units
- * from it, follows the route; else enters state 8 if arrived, or aims dest at the object. Within 51.2 units sets
+ * @behavior A route state of -1 gives state 2; no target only runs a handler step. Off the goal node and over 102.4 units
+ * from it, follows the route; else enters state 8 if arrived, or aims the destination at the object. Within 51.2 units sets
  * arrived, empties the queue and picks a new goal two links from the old one.
  * @param actor Actor whose player holds the chase bot.
  * @hazard A node with no outgoing links makes path[pathLength - 1] read before the array.
@@ -3308,7 +3310,7 @@ struct CNavData_t;
 void Nav_UpdateObjectArrivalChase(RouteChaseActor *actor)
 {
     s32 path[64];
-    RouteChaseBot *bot = actor->player->bot;
+    RouteChaseBot *bot = (RouteChaseBot *)((Player *)actor->actor.controller)->controller;
     CNavData *graph = &g_navigationGraph;
     f32 dist;
     s32 i;
@@ -3316,40 +3318,40 @@ void Nav_UpdateObjectArrivalChase(RouteChaseActor *actor)
     s32 start;
     s32 none;
 
-    if (bot->targetId == -1) {
+    if (bot->controller.routeState == -1) {
         Scaled_SetBehaviourState(bot, 2);
         return;
     }
-    if (bot->target == 0) {
+    if (bot->controller.routeObject == 0) {
         Nav_RunBehaviorHandler(bot);
         return;
     }
-    dist = Scaled_DistanceToNode(bot, bot->goal);
-    if (bot->node != bot->goal && g_Nav_ResetPatrolRouteSelectionConstants[0] < dist) {
+    dist = Scaled_DistanceToNode(bot, bot->brain.destination);
+    if (bot->brain.currentNode != bot->brain.destination && g_Nav_ResetPatrolRouteSelectionConstants[0] < dist) {
         Nav_SteerAlongRoute(bot);
-    } else if (bot->arrived != 0) {
+    } else if (bot->brain.arrived != 0) {
         Scaled_SetBehaviourState(bot, 8);
     } else {
-        bot->dest = bot->target->pos;
+        bot->controller.destination = bot->controller.routeObject->pos;
     }
     Nav_RunBehaviorHandler(bot);
-    if (bot->target != 0) {
+    if (bot->controller.routeObject != 0) {
         Nav_UpdateTargetSteering(bot);
-        if (Graphu64_GetPointDistance(&bot->self->pos, &bot->target->pos) < g_Nav_ResetPatrolRouteSelectionConstants[1] && bot->arrived == 0) {
-            bot->arrived = 1;
+        if (Graphu64_GetPointDistance(&bot->controller.player->pos, &bot->controller.routeObject->pos) < g_Nav_ResetPatrolRouteSelectionConstants[1] && bot->brain.arrived == 0) {
+            bot->brain.arrived = 1;
             none = -1;
             for (i = 63; i >= 0; i--) {
                 path[i] = none;
             }
-            Portal_CollectDirectedNeighbors(graph, bot->goal, bot->goal, path, 0);
+            Portal_CollectDirectedNeighbors(graph, bot->brain.destination, bot->brain.destination, path, 0);
             start = path[0];
             none = -1;
             for (i = 63; i >= 0; i--) {
                 path[i] = none;
             }
-            pathLength = Portal_CollectDirectedNeighbors(graph, start, bot->goal, path, 0);
+            pathLength = Portal_CollectDirectedNeighbors(graph, start, bot->brain.destination, path, 0);
             Scaled_ClearNodeQueue(bot);
-            bot->goal = path[pathLength - 1];
+            bot->brain.destination = path[pathLength - 1];
         }
     }
 }
@@ -3368,8 +3370,8 @@ struct CNavData_t;
 
 /**
  * Non DE build of the object chase update: runs to the object's goal node, touches the object, then moves on.
- * @behavior targetId -1 gives state 2; no target only runs a handler step. Off the goal node and farther than
- * g_objectChaseRouteDistanceLimit, follows the route; else enters state 8 if arrived, or aims dest at the object.
+ * @behavior A route state of -1 gives state 2; no target only runs a handler step. Off the goal node and farther than
+ * g_objectChaseRouteDistanceLimit, follows the route; else enters state 8 if arrived, or aims the destination at the object.
  * Within g_objectChaseArrivalDistance sets arrived, empties the queue and picks a goal two links away.
  * @param actor Actor whose player holds the chase bot.
  * @hazard A node with no outgoing links makes path[pathLength - 1] read before the array.
@@ -3377,7 +3379,7 @@ struct CNavData_t;
 void Nav_UpdateObjectArrivalChase(RouteChaseActor *actor)
 {
     s32 path[64];
-    RouteChaseBot *bot = actor->player->bot;
+    RouteChaseBot *bot = (RouteChaseBot *)((Player *)actor->actor.controller)->controller;
     CNavData *graph = &g_navigationGraph;
     f32 dist;
     s32 i;
@@ -3385,40 +3387,40 @@ void Nav_UpdateObjectArrivalChase(RouteChaseActor *actor)
     s32 start;
     s32 none;
 
-    if (bot->targetId == -1) {
+    if (bot->controller.routeState == -1) {
         Scaled_SetBehaviourState(bot, 2);
         return;
     }
-    if (bot->target == 0) {
+    if (bot->controller.routeObject == 0) {
         Nav_RunBehaviorHandler(bot);
         return;
     }
-    dist = Scaled_DistanceToNode(bot, bot->goal);
-    if (bot->node != bot->goal && g_objectChaseRouteDistanceLimit < dist) {
+    dist = Scaled_DistanceToNode(bot, bot->brain.destination);
+    if (bot->brain.currentNode != bot->brain.destination && g_objectChaseRouteDistanceLimit < dist) {
         Nav_SteerAlongRoute(bot);
-    } else if (bot->arrived != 0) {
+    } else if (bot->brain.arrived != 0) {
         Scaled_SetBehaviourState(bot, 8);
     } else {
-        bot->dest = bot->target->pos;
+        bot->controller.destination = bot->controller.routeObject->pos;
     }
     Nav_RunBehaviorHandler(bot);
-    if (bot->target != 0) {
+    if (bot->controller.routeObject != 0) {
         Nav_UpdateTargetSteering(bot);
-        if (Graphu64_GetPointDistance(&bot->self->pos, &bot->target->pos) < g_objectChaseArrivalDistance && bot->arrived == 0) {
-            bot->arrived = 1;
+        if (Graphu64_GetPointDistance(&bot->controller.player->pos, &bot->controller.routeObject->pos) < g_objectChaseArrivalDistance && bot->brain.arrived == 0) {
+            bot->brain.arrived = 1;
             none = -1;
             for (i = 63; i >= 0; i--) {
                 path[i] = none;
             }
-            Portal_CollectDirectedNeighbors(graph, bot->goal, bot->goal, path, 0);
+            Portal_CollectDirectedNeighbors(graph, bot->brain.destination, bot->brain.destination, path, 0);
             start = path[0];
             none = -1;
             for (i = 63; i >= 0; i--) {
                 path[i] = none;
             }
-            pathLength = Portal_CollectDirectedNeighbors(graph, start, bot->goal, path, 0);
+            pathLength = Portal_CollectDirectedNeighbors(graph, start, bot->brain.destination, path, 0);
             Scaled_ClearNodeQueue(bot);
-            bot->goal = path[pathLength - 1];
+            bot->brain.destination = path[pathLength - 1];
         }
     }
 }

@@ -5,16 +5,14 @@
 #include "Common/runtime_declarations.h"
 #include "Common/resident_event_handler.h"
 #include "Common/box_contact.h"
+#include "Ai/player_updateplayercamera.h"
 typedef struct WeightSource WeightSource;
 /**
- * Three weights of an attack choice.
- * @behavior Attack selection reads the first, second and third weight from this layout.
+ * The character intelligence read to choose an attack.
+ * @behavior Attack selection weighs the close, medium and far attack comfort of the character.
  */
 struct WeightSource {
-    char pad[0x2C];
-    f32 first;
-    f32 second;
-    f32 third;
+    PlayerIntelligence intelligence; /**< Intelligence block of the character definition. */
 };
 extern void Attack_SelectWeightedAttackBehavior(void *brainAddress);
 #endif

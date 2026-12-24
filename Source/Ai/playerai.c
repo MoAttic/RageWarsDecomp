@@ -165,16 +165,16 @@ void *Playerai_GetRouteCursorNextPoint(Cursor *cursor) {
 }
 
 /**
- * Sets a compact animation state record to its defaults.
- * @behavior Writes active = 1, state = 0, cursor = 0, flags = 0 and clip = -1.
- * @param record Record to initialize.
+ * Sets an actor definition header to its defaults.
+ * @behavior Writes gate = 1, kind = 0, character = 0, first = 0 and send = -1.
+ * @param record Header to initialize.
  */
 void Playerai_InitializeCompactAnimationState(CompactAnimationState *record) {
-    record->active = 1;
-    record->state = 0;
-    record->cursor = 0;
-    record->flags = 0;
-    record->clip = -1;
+    record->definition.gate = 1;
+    record->definition.kind = 0;
+    record->definition.character = 0;
+    record->definition.first = 0;
+    record->definition.send = -1;
 }
 
 /**
@@ -376,7 +376,7 @@ void Playerai_ApplyDamagePacket(struct Shared_ReactionActor *attacker, void *dam
     s32 signedKillHistoryCursor;
     s32 hasSpecialSourceFlag;
     s32 clampedHealth;
-    struct Shared_ReactionSource *damageSource;
+    Player *damageSource;
     struct Shared_ReactionPlayer *damagedPlayer;
     struct Shared_ReactionPlayer *creditedPlayer;
     u16 *sourceHandle;
@@ -392,14 +392,14 @@ void Playerai_ApplyDamagePacket(struct Shared_ReactionActor *attacker, void *dam
     u8 sourceKind;
     struct Shared_ReactionObjectKind *interactionObject;
     struct Shared_ReactionPlayer *projectileOwner;
-    struct Shared_ReactionSource *reaction_source;
-    struct Shared_ReactionAttribution *attributionSource;
+    Player *reaction_source;
+    Player *attributionSource;
     struct Shared_ReactionPlayerIndex *attributed_actor;
     s32 projectile_present;
     struct Shared_ReactionStatistics *victimKillStatistics;
     struct Shared_ReactionStatistics *killerTeamStatistics;
     struct Shared_ReactionFlags *sourceFlags;
-    struct Shared_ReactionObjectStatistics *actorStatisticsNode;
+    NavigationSearchNode *actorStatisticsNode;
 
     struct Shared_ReactionStatistics *suicideStatistics;
     struct Shared_ReactionStatistics *suicideScoreStatistics;
@@ -529,7 +529,7 @@ block_47:
                 sourceKind = damageSource->kind;
                 if (sourceKind != 1) {
                     if (sourceKind == 2) {
-                        projectileOwner = damageSource->projectileOwner;
+                        projectileOwner = (struct Shared_ReactionPlayer *)damageSource->projectileOwner;
                         reaction_source = damageSource;
                         if (projectileOwner != 0) {
                             if (projectileOwner->category == 1) {
@@ -539,15 +539,15 @@ block_47:
                                     creditedPlayer = projectileOwner->player;
                                 }
                             }
-                            projectileType = reaction_source->type;
+                            projectileType = (u16)reaction_source->actorParts[0].modelIndex;
                             if (((projectileType == 1003) || (projectileType == 1046)) && (wasAlive != 0) && (Playerai_IsPlayerInactive(damagedPlayer) != 0)) {
                                 specialHitStatistics = (void *)creditedPlayer->statistics;
                                 specialHitStatistics->special_hits = (u16) (specialHitStatistics->special_hits + 1);
                             }
                             facingSine = Gu_Sinf(attacker->heading);
                             sourceForwardProjection =
-                                ((damagedPlayer->positionX - reaction_source->positionX) * -facingSine)
-                                + ((damagedPlayer->positionZ - reaction_source->positionZ) * -Math_Cosf(attacker->heading));
+                                ((damagedPlayer->positionX - reaction_source->pos.x) * -facingSine)
+                                + ((damagedPlayer->positionZ - reaction_source->pos.z) * -Math_Cosf(attacker->heading));
                             if (sourceForwardProjection < g_playerDamageRearProjectionThreshold) {
 
                                 damagedPlayer->hitDirection = 1;
@@ -560,8 +560,8 @@ block_47:
                         }
                     }
                 } else {
-                    if (damageSource->flags & 0x300000) {
-                        creditedPlayer = damageSource->player;
+                    if (damageSource->weaponFlags & 0x300000) {
+                        creditedPlayer = (struct Shared_ReactionPlayer *)damageSource->linkedPlayer;
                     }
 block_69:
                     damagedPlayer->hitDirection = 0;
@@ -576,7 +576,7 @@ block_69:
                     do {
                       if (!projectile_present) { break; }
                       if (attributionSource->kind == 2) {
-                        hitCounterIndex = attributionSource->type;
+                        hitCounterIndex = (u16)attributionSource->actorParts[0].modelIndex;
                         switch (hitCounterIndex) {
                             case 1028:
                             case 1039:
@@ -593,8 +593,8 @@ block_69:
                         }
                     }
                     } while (0);
-                    if ((attributionSource != 0) && (attributionSource->kind == 1) && (attributionSource->flags & 0x300000)) {
-                        attributed_actor = attributionSource->creditedPlayer;
+                    if ((attributionSource != 0) && (attributionSource->kind == 1) && (attributionSource->weaponFlags & 0x300000)) {
+                        attributed_actor = (struct Shared_ReactionPlayerIndex *)attributionSource->linkedPlayer;
                         if (!(packet->damageFlags & 0x100000)) {
                             hitCounterIndex = attributed_actor->profileIndex;
 block_86:
@@ -675,9 +675,9 @@ block_88:
                                 victimDeathStatistics = (void *)damagedPlayer->statistics;
                                 victimDeathStatistics->deaths_other = (u16) (victimDeathStatistics->deaths_other + 1);
                                 actorStatisticsNode = Portal_FindSearchNode(&g_navigationGraph, damagedPlayer->botRecord->searchNodeKey);
-                                actorStatisticsNode->primaryReactionCount = (s32) (actorStatisticsNode->primaryReactionCount + 1);
+                                actorStatisticsNode->ticks = (s32) (actorStatisticsNode->ticks + 1);
                                 actorStatisticsNode = Portal_FindSearchNode(&g_navigationGraph, creditedPlayer->botRecord->searchNodeKey);
-                                actorStatisticsNode->secondaryReactionCount = (s32) (actorStatisticsNode->secondaryReactionCount + 1);
+                                actorStatisticsNode->delay = (s32) (actorStatisticsNode->delay + 1);
                                 if (damagedPlayer->statistics->isHuman == 1) {
                                     CGameStatus *counters = &g_playerViewRenderContext.game.counters;
                                     if (counters->m_bFragTagOn != 0) {
@@ -981,9 +981,9 @@ static __inline__ s32 containsFire(s16 **entries, s32 effect) {
  * Fires a weapon effect for a player, spending ammo, advancing the fire animation and counting the shot.
  * @behavior Returns for states below 2, 16 and 17. Ammo is spent when the effect matches the weapon's fire
  * records, or for weapons 0 and 16 (which spend none); an emptied weapon whose slot type is 3 or 7 is removed.
- * That path also advances the fire animation or consumes its timer and clears firing. Always spawns the group
- * with Particle_SpawnEffectGroup, decrements shots for effects 1044 and 1069 and increments g_playerCountedShots
- * except for weapons 9, 20 and 21. Some effect ids leave weaponActionMode set to 1.
+ * That path also advances the fire animation or consumes its timer and clears animationDone. Always spawns the group
+ * with Particle_SpawnEffectGroup, decrements effectResetFlag for effects 1044 and 1069 and increments g_playerCountedShots
+ * except for weapons 9, 20 and 21. Some effect ids leave gear set to 1.
  * @param aimPlayer Firing player.
  * @param effect Effect group id.
  */
@@ -998,92 +998,92 @@ void Playerai_DispatchWeaponFireEffect(AimPlayer *aimPlayer, s32 effect) {
     s32 value; void *extra; f32 timer;
     f32 amount;
     s16 *ammo;
-    weapon = aimPlayer->view;
-    if (aimPlayer->state < 2 || (s16)aimPlayer->state == 16 || (s16)aimPlayer->state == 17) return;
+    weapon = aimPlayer->player.camera;
+    if ((u16)aimPlayer->player.pose < 2 || (s16)(u16)aimPlayer->player.pose == 16 || (s16)(u16)aimPlayer->player.pose == 17) return;
     aim = Gobjinst_BuildActorAimQuaternion(aimPlayer);
     if (effect == 1081 || effect == 1220 || effect == 1074 || effect == 1251 ||
-        effect == 1049 || effect == 1235 || effect == 1061 || effect == 1226) aimPlayer->weaponActionMode = 2;
-    mode = Playerai_GetWeaponFireMode(aimPlayer, aimPlayer->selectedWeapon);
+        effect == 1049 || effect == 1235 || effect == 1061 || effect == 1226) aimPlayer->player.gear = 2;
+    mode = Playerai_GetWeaponFireMode(aimPlayer, aimPlayer->player.selectedAction);
     if (effect == 1081 || effect == 1220 || effect == 1074 || effect == 1251 ||
-        effect == 1049 || effect == 1235 || effect == 1061 || effect == 1226) aimPlayer->weaponActionMode = 1;
+        effect == 1049 || effect == 1235 || effect == 1061 || effect == 1226) aimPlayer->player.gear = 1;
     if (mode) {
-        WeaponInfo *table = g_weaponInfoByType[aimPlayer->selectedWeapon];
-        if (!aimPlayer->controlled && g_playerWeaponClassMode == 1) entries = &table->weaponClass;
+        WeaponInfo *table = g_weaponInfoByType[aimPlayer->player.selectedAction];
+        if (!aimPlayer->player.computer && g_playerWeaponClassMode == 1) entries = &table->weaponClass;
         else entries = table->computerClasses;
         if (containsFire(entries, effect)) goto fire;
     }
-    if (aimPlayer->selectedWeapon != 0 && aimPlayer->selectedWeapon != 16) goto spawn;
+    if (aimPlayer->player.selectedAction != 0 && aimPlayer->player.selectedAction != 16) goto spawn;
 fire:
     if (weapon) aim = aimPlayer->rotation;
-    if (aimPlayer->selectedWeapon != 0 && aimPlayer->selectedWeapon != 16) {
-        ammo = &aimPlayer->ammo[mode[0]];
+    if (aimPlayer->player.selectedAction != 0 && aimPlayer->player.selectedAction != 16) {
+        ammo = &aimPlayer->player.ammo[mode[0]];
         *ammo -= (u16)mode[3];
         if (*ammo < 0) *ammo = 0;
         if (*ammo == 0) {
-            if (aimPlayer->weapons[aimPlayer->selectedWeapon][1] == 3 || aimPlayer->weapons[aimPlayer->selectedWeapon][1] == 7) {
-                aimPlayer->weapons[aimPlayer->selectedWeapon][0] = 0;
-                aimPlayer->weapons[aimPlayer->selectedWeapon][1] = -1;
+            if (aimPlayer->player.actions[aimPlayer->player.selectedAction][1] == 3 || aimPlayer->player.actions[aimPlayer->player.selectedAction][1] == 7) {
+                aimPlayer->player.actions[aimPlayer->player.selectedAction][0] = 0;
+                aimPlayer->player.actions[aimPlayer->player.selectedAction][1] = -1;
             }
         }
     }
-    if (aimPlayer->equippedKind == 17) {
-        if (aimPlayer->animation == 4100) {timer = aimPlayer->animationTimer; amount = g_playerWeaponFireDurations[0];}
-        else if (aimPlayer->animation == 4000) {timer = aimPlayer->animationTimer; amount = g_playerWeaponFireDurations[1];}
+    if (aimPlayer->player.state == 17) {
+        if (aimPlayer->player.animation == 4100) {timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[0];}
+        else if (aimPlayer->player.animation == 4000) {timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[1];}
         else {
-            if (aimPlayer->weaponKind == 8) aimPlayer->animation = 4100;
-            else aimPlayer->animation = 4000;
+            if (aimPlayer->player.state48C == 8) aimPlayer->player.animation = 4100;
+            else aimPlayer->player.animation = 4000;
             goto clear;
         }
         goto consume;
     }
-    if (aimPlayer->animation == 1) aimPlayer->animation = 4400;
-    else if (aimPlayer->animation == 4400) { timer = aimPlayer->animationTimer; amount = g_playerWeaponFireDurations[2]; goto consume; }
-    else if (aimPlayer->animation == 2600) aimPlayer->animation = 4405;
-    else if (aimPlayer->animation == 4405) { timer = aimPlayer->animationTimer; amount = g_playerWeaponFireDurations[3]; goto consume; }
-    else if (aimPlayer->animation == 20) aimPlayer->animation = 4420;
-    else if (aimPlayer->animation == 4420) { timer = aimPlayer->animationTimer; amount = g_playerWeaponFireDurations[4]; goto consume; }
-    else if (aimPlayer->selectedWeapon == 0 && aimPlayer->weaponKind == 8) aimPlayer->animation = 24158;
+    if (aimPlayer->player.animation == 1) aimPlayer->player.animation = 4400;
+    else if (aimPlayer->player.animation == 4400) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[2]; goto consume; }
+    else if (aimPlayer->player.animation == 2600) aimPlayer->player.animation = 4405;
+    else if (aimPlayer->player.animation == 4405) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[3]; goto consume; }
+    else if (aimPlayer->player.animation == 20) aimPlayer->player.animation = 4420;
+    else if (aimPlayer->player.animation == 4420) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[4]; goto consume; }
+    else if (aimPlayer->player.selectedAction == 0 && aimPlayer->player.state48C == 8) aimPlayer->player.animation = 24158;
     else {
-            if (aimPlayer->animation == 24158) { timer = aimPlayer->animationTimer; amount = g_playerWeaponFireDurations[5]; goto consume; }
-        if ((u32)(aimPlayer->animation - 24100) < 3) aimPlayer->animation = 24150;
-        else if (aimPlayer->animation == 24150) { timer = aimPlayer->animationTimer; amount = g_playerWeaponFireDurations[7]; goto consume; }
-        else if (aimPlayer->animation == 24105) aimPlayer->animation = 24153;
-        else if (aimPlayer->animation == 24153) { timer = aimPlayer->animationTimer; amount = g_playerWeaponFireDurations[7]; goto consume; }
-        else if (aimPlayer->animation == 24106) aimPlayer->animation = 24154;
-        else if (aimPlayer->animation == 24154) { timer = aimPlayer->animationTimer; amount = g_playerWeaponFireDurations[6]; goto consume; }
-        else if (aimPlayer->animation == 24107) aimPlayer->animation = 24155;
-        else if (aimPlayer->animation == 24155) { timer = aimPlayer->animationTimer; amount = g_playerWeaponFireDurations[7]; goto consume; }
-        else if (aimPlayer->animation == 24108) aimPlayer->animation = 24156;
+            if (aimPlayer->player.animation == 24158) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[5]; goto consume; }
+        if ((u32)(aimPlayer->player.animation - 24100) < 3) aimPlayer->player.animation = 24150;
+        else if (aimPlayer->player.animation == 24150) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[7]; goto consume; }
+        else if (aimPlayer->player.animation == 24105) aimPlayer->player.animation = 24153;
+        else if (aimPlayer->player.animation == 24153) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[7]; goto consume; }
+        else if (aimPlayer->player.animation == 24106) aimPlayer->player.animation = 24154;
+        else if (aimPlayer->player.animation == 24154) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[6]; goto consume; }
+        else if (aimPlayer->player.animation == 24107) aimPlayer->player.animation = 24155;
+        else if (aimPlayer->player.animation == 24155) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[7]; goto consume; }
+        else if (aimPlayer->player.animation == 24108) aimPlayer->player.animation = 24156;
         else {
-                    if (aimPlayer->animation == 24156) { timer = aimPlayer->animationTimer; amount = g_playerWeaponFireDurations[7]; goto consume; }
-            if (aimPlayer->animation == 24109) aimPlayer->animation = 24157;
-            else if (aimPlayer->animation == 24157) { timer = aimPlayer->animationTimer; amount = g_playerWeaponFireDurations[7]; goto consume; }
-            else { aimPlayer->firing = 0; goto spawn; }
+                    if (aimPlayer->player.animation == 24156) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[7]; goto consume; }
+            if (aimPlayer->player.animation == 24109) aimPlayer->player.animation = 24157;
+            else if (aimPlayer->player.animation == 24157) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[7]; goto consume; }
+            else { aimPlayer->player.animationDone = 0; goto spawn; }
         }
     }
     goto clear;
 ordinary:
-    timer = aimPlayer->animationTimer; amount = g_playerWeaponFireDurations[7];
+    timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[7];
 consume:
-    if (!(amount <= timer)) { aimPlayer->firing = 0; goto spawn; }
-    aimPlayer->animationTimer = timer-amount;
+    if (!(amount <= timer)) { aimPlayer->player.animationDone = 0; goto spawn; }
+    aimPlayer->player.idleTime = timer-amount;
 clear:
-    aimPlayer->firing = 0;
+    aimPlayer->player.animationDone = 0;
 spawn:
     if (weapon && weapon->bobSuppressed != 1) direction = weapon->position;
     else Player_GetPlayerViewTranslation(aimPlayer, &direction.x);
-    position = aimPlayer->position;
+    position = aimPlayer->player.actorParts[0].position1;
     extra = 0;
     if (aimPlayer->lockState == 2) extra = aimPlayer->lockedTarget;
     Particle_SpawnEffectGroup(&g_actorParticleEffectSystem, aimPlayer, aimPlayer, 0, extra, effect, position, aim,
-                     direction, &aimPlayer->aim, -1, (aimPlayer->movementFlags&0x1000)?5:1);
+                     direction, &aimPlayer->player.aimPoint, -1, (aimPlayer->player.movementFlags&0x1000)?5:1);
     if (effect == 1044 || effect == 1069) {
-        s32 shots = aimPlayer->shots - 1;
+        s32 shots = aimPlayer->player.effectResetFlag - 1;
         if (shots < 0) shots = 0;
-        aimPlayer->shots = shots;
+        aimPlayer->player.effectResetFlag = shots;
     }
-    if (aimPlayer->selectedWeapon != 9 && aimPlayer->selectedWeapon != 21 && aimPlayer->selectedWeapon != 20)
-        g_playerCountedShots[aimPlayer->playerIndex]++;
+    if (aimPlayer->player.selectedAction != 9 && aimPlayer->player.selectedAction != 21 && aimPlayer->player.selectedAction != 20)
+        g_playerCountedShots[aimPlayer->player.slot]++;
 }
 
 /* Resets a player record for a new round: clears the ammo and the 22 action slots, marks every action but the first
@@ -2203,9 +2203,9 @@ void Playerai_StopInactivePlayerSounds(char *game) {
                 base = &((ObjRecV5 *)(actor))->actorBlock;
                 old_value = ((ObjRecV5 *)actor)->controllerState;
                 saved_value = g_frameElapsedTime;
-                ((ObjRecV5 *)actor)->actorBlock.flags |= 0x200;
-                base->value = 16;
-                base->flags &= 0xFFFDFFFF;
+                ((ObjRecV5 *)actor)->actorBlock.actor.flags |= 0x200;
+                base->actor.renderFlags = 16;
+                base->actor.flags &= 0xFFFDFFFF;
                 Gobjinst_UpdateActorController(base);
                 if (((ObjRecV5 *)(actor))->cooldown <= 0.0f) {
                     Gobjinst_UpdateActorRootDisplacement((char *)base);
