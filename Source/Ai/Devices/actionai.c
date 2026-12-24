@@ -200,8 +200,6 @@ struct RibbonWorld;
 #include "Ai/Devices/actionai_layouts.h"
 
 
-/** Run the object's optional update hook, then copy one of two byte pairs into the record header. */
-
 /**
  * Runs the current state's update callback, then loads the actor's team and render pass bytes from its definition.
  * @behavior Calls `hooks->onStep(ownerRecord, eventRecord)` when both are set. Then writes `ownerRecord[1]` and

@@ -418,9 +418,6 @@ const unsigned int k_movingaiConstants[3] = {
 };
 #endif
 
-/** For each of the object's child slots, attach the child to the record and spawn its effect. */
-
-
 /**
  * Plays the animation a trigger names on its target and marks the target off.
  * @behavior Starts animation kind `trigger->trackArgument` through MovingAI_RequestMotionAnimation, sets actor

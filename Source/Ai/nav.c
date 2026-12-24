@@ -396,8 +396,6 @@ s32 Nav_InsertPickupRouteNode(SelectionNavAppendDirectionalRouteStage *sel) {
     return 0;
 }
 
-/** Find the first of an object's four nodes that starts a type-6 link, record it and return 0; return 1 when none does. */
-
 /**
  * Sets the aim point to the inserted node's position offset by the average of the stored direction vectors.
  * @behavior Averages the first count entries of points, scales the average by g_pointCentroidUnitScale and by the
@@ -1074,9 +1072,6 @@ void *const k_PickupgoalData[2] = {
     (void *)&Weapon_FireStateEnterCallbackEntry_label1120, (void *)&Weapon_FireStateEnterCallbackEntry_label948,
 };
 #endif
-
-/** Reset the float field of each occupied player slot's table entry to the default value. */
-
 
 /**
  * Picks a stepping stone goal node while the destination node has no relation to the current one.

@@ -185,10 +185,6 @@ void Weapon_ApplySwitchAndRequestIdle(void *actor, void *fireState) {
 #endif
 
 #if !(defined(VERSION_EU) || defined(VERSION_EU_X))
-/** Check whether a human player in mode 1 may select a weapon; when refused play the refusal sound and post a notice. */
-
-
-
 /**
  * Decides whether a lone human player may fire the selected weapon (non-European builds).
  * @behavior A stunned player is refused; computer players, and any game where g_gameSettings.players is not 1,
@@ -734,7 +730,6 @@ void Weapon_SetDelayAndRequestAlternateFireState(void *actor, struct Shared_Part
     Actor_RequestActorState(actor, particle, 8);
 }
 
-/** Perform the no-op callback. */
 /**
  * Fills an alternate fire callback slot with no work.
  * @behavior Does nothing.

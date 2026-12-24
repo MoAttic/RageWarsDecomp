@@ -318,9 +318,6 @@ void Action_RaiseMotionSpeed(void *ownerActor, char *object, float value) {
     }
 }
 
-/** Report whether the actor on the given cell is within the scaled trigger distance. */
-
-
 /**
  * Tests whether the actor's current animation has reached a given fraction of its length.
  * @behavior Passes when `actor->forced` (the animation count at 0xE6) is 1. Otherwise both the current and next

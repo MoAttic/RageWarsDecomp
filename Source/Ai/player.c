@@ -3105,8 +3105,6 @@ void Playerai_InitializePlayerHealth(Player *player) {
     *(s8 *)&player->playerId = -1;
 }
 
-/** Allocate and clear the player array and its per-player state blocks, linking each player to its block. */
-
 /**
  * Allocates one zeroed block holding the player records and their AI records and links them.
  * @behavior Allocates from the resource cache, stores handle, count and players in the list, clears both arrays and
@@ -3927,14 +3925,6 @@ void *Playerai_FindTransientPlayer(struct Context *context) {
     }
     return 0;
 }
-
-/** Start the round-end sequence once no menu or transition is active and any player is flagged. */
-
-
-
-
-/** Return the capacity for an item slot: the player's own value, or in mode 1 the base value plus the character's bonus. */
-
 
 /**
  * Finds the player closest to a world point.
@@ -5010,9 +5000,6 @@ void Playerai_AddReactionReserve(void *actorObject, f32 amount, void *source) {
     }
 }
 
-/** Start the actor effect and attach optional source-specific resources; the European cartridges pick
-    each resource from a per-language table. */
-
 /**
  * Arms the delayed effect of a source on a player and tells the victim about it.
  * @behavior Ignored while pending is nonzero. Plays sound 2885, sets pending and effectSource, and posts a start
@@ -5418,16 +5405,6 @@ void Playerai_ApplyPeriodicDamage(void *player, s32 damageSource, s32 period, s3
     ((((Player *)(player))->ammo[2]) =
         ((((Player *)(player))->ammo[2]) - 1 < 0) ? 0 : (((Player *)(player))->ammo[2]) - 1);
 }
-
-
-/** Set up a player's starting lives from the game mode and character, then reset its respawn state. */
-
-
-
-
-
-
-
 
 
 /**
@@ -6288,9 +6265,6 @@ void Player_AbsorbImpact(void *player, LevelActor *actor) {
     }
 }
 
-/** Scales the floats of the first object and the float of the second by g_playerMotionDamping. */
-
-
 /**
  * Halve the player's movement speeds on entering the float states.
  * @behavior Multiplies stick, lateralSpeed and the actor's vertical velocity by g_playerMotionDamping (0.5). It is
@@ -6385,7 +6359,6 @@ void Player_ResetObjectVelocity(void *ownerActor, void *object) {
     actor->position1.z = 0.0f;
 }
 
-/** Perform no operation. */
 /**
  * Empty update handler of state 16.
  * @behavior Does nothing.
@@ -6393,7 +6366,6 @@ void Player_ResetObjectVelocity(void *ownerActor, void *object) {
 void Player_EmptyHandlerAfterResetObjectVelocity_de(void) {
 }
 
-/** Perform no operation. */
 /**
  * Empty entry handler of state 17.
  * @behavior Does nothing.
@@ -6463,7 +6435,6 @@ void Player_ResetStunFlags(void *actorState) {
     actor->weaponFlags |= 0x01000000;
 }
 
-/** Perform the no-op callback. */
 /**
  * Empty update handler of state 20.
  * @behavior Does nothing.
@@ -6569,7 +6540,6 @@ void Playerai_UpdateRoundEndViewAngles(s32 player, s32 body) {
     Player_UpdateViewAngles(player, body, &g_playerAirViewAngleParameters);
 }
 
-/** Perform no operation. */
 /**
  * Empty entry handler of state 41.
  * @behavior Does nothing.
@@ -7150,7 +7120,6 @@ void Playerai_UpdateSurfaceHeightEffect(void *surface, CVector3 *position) {
     SoundElement_SetClampedAudioLevel(0.0f);
 }
 
-/** Perform no work for callers. */
 /**
  * Empty hook placed after the surface height effect.
  * @behavior Does nothing.
@@ -7271,9 +7240,6 @@ s32 Playerai_TryEnterLandedState(void *player, LevelActor *actor) {
     return 0;
 }
 
-/** Update the object's state code from identity, mode, and height bounds. */
-
-
 /**
  * Pick the movement animation from the forward speed without cutting off animation 4420.
  * @behavior Sets animation 2210 for g_fragTagModelId in all cases. Otherwise, unless animation 4420 is unfinished,
@@ -7305,7 +7271,6 @@ void Playerai_SelectMovementAnimation(Player *object) {
     }
 }
 
-/** Empty adjacent entry point included in Playerai_SelectMovementAnimation's Splat span. */
 /**
  * Empty hook placed after the movement animation choice.
  * @behavior Does nothing.
@@ -7384,7 +7349,6 @@ void Playerai_ReleasePlayerResource(ResourceLoadState *resourceLoadState) {
     }
 }
 
-/** Preserve the empty hook. */
 /**
  * Empty hook placed after the player resource release.
  * @behavior Does nothing.
