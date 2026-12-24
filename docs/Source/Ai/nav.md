@@ -224,7 +224,7 @@ Splices the end node of a scored kind 6 link into the route queue and sets an ai
 
 Behavior:
 
-- Picks a stage with a positive `distance`, checks that its end node is linked from both `brain.selection` and the queued node after it, inserts it after `brain.selection` in `brain.recentNodes`, and stores in `brain.home` its point plus the mean of `brain.directions` times the search node's `radius`. Sets `brain.lastNode` and increments `brain.stage`. On failure clears `brain.matches` and adds 20 to `brain.stage`.
+- Picks a stage with a positive `distance`, checks that its end node is linked from both `brain.selection` and the queued node after it, inserts it after `brain.selection` in `brain.recentNodes`, and stores in `brain.home` its point plus the mean of `brain.directions` times the search node's `wait` value. Sets `brain.lastNode` and increments `brain.stage`. On failure clears `brain.matches` and adds 20 to `brain.stage`.
 
 Parameters:
 
@@ -325,7 +325,7 @@ Rolls whether a computer player should go after the marker while nobody holds it
 
 Behavior:
 
-- Returns 0 when the squads rule is off, the player's profile has bonus set or a player holds the marker. Otherwise returns 1 when a random value from 0 to g_teamMarkerSeekRandomRange exceeds aggression times g_teamMarkerAggressionScale plus g_teamMarkerSeekBaseThreshold.
+- Returns 0 when the team rule is off, the player's profile has bonus set or a player holds the marker. Otherwise returns 1 when a random value from 0 to g_teamMarkerSeekRandomRange exceeds aggression times g_teamMarkerAggressionScale plus g_teamMarkerSeekBaseThreshold.
 
 Parameters:
 
@@ -1235,7 +1235,7 @@ DE build of the object chase update: runs to the object's goal node, touches the
 
 Behavior:
 
-- targetId -1 gives state 2; no target only runs a handler step. Off the goal node and over 102.4 units from it, follows the route; else enters state 8 if arrived, or aims dest at the object. Within 51.2 units sets arrived, empties the queue and picks a new goal two links from the old one.
+- A route state of -1 gives state 2; no target only runs a handler step. Off the goal node and over 102.4 units from it, follows the route; else enters state 8 if arrived, or aims the destination at the object. Within 51.2 units sets arrived, empties the queue and picks a new goal two links from the old one.
 
 Parameters:
 
@@ -1363,6 +1363,6 @@ Note: With fewer than two nodes the goal is set to node index 1.
 
 ## Related
 
-- Uses: [farthest](../../Include/Ai/Nav/farthest.md), [searchnode](../../Include/Ai/Nav/searchnode.md), [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [shared_pickupgoalnode](../../Include/Ai/shared_pickupgoalnode.md), [gameplay_reaction_rules](../../Include/Common/gameplay_reaction_rules.md), [output](../../Include/Common/output.md), [weaponselect](../../Include/Game/weaponselect.md), [doublebits](../../Include/Math/doublebits.md), [rangenode](../../Include/Render/rangenode.md), [events](../Engine/events.md), [Source/Engine/session](../Engine/session.md)
+- Uses: [farthest](../../Include/Ai/Nav/farthest.md), [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [navigation_node_and_route_views](../../Include/Common/navigation_node_and_route_views.md), [output](../../Include/Common/output.md), [session_state](../../Include/Common/session_state.md), [small_records](../../Include/Common/small_records.md), [weaponselect](../../Include/Game/weaponselect.md), [doublebits](../../Include/Math/doublebits.md), [rangenode](../../Include/Render/rangenode.md), [events](../Engine/events.md), [Source/Engine/session](../Engine/session.md)
 - Used By: none
 - Related Blobs: none

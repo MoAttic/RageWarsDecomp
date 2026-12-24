@@ -20,53 +20,17 @@ Behavior:
 
 - An aim result is read as a position, a full quaternion or four words.
 
-### struct AimActor
-
-```c
-struct AimActor
-```
-
-Actor fields used for aiming.
-
-Behavior:
-
-- Aiming reads the actor's kind, position, height, flags and focus point through this layout.
-
-### struct AimController
-
-```c
-struct AimController
-```
-
-Controller field used for aiming.
-
-Behavior:
-
-- Aiming reads whether the controller is active through this layout.
-
 ### struct AimWeapon
 
 ```c
 struct AimWeapon
 ```
 
-Weapon fields used for aiming.
+Crosshair icons a weapon shows.
 
 Behavior:
 
-- Aiming reads the weapon's idle and locked values through this layout.
-
-### struct AimPlayer
-
-```c
-struct AimPlayer
-```
-
-Player fields used for aiming.
-
-Behavior:
-
-- Aiming reads and writes the player's weapons, ammo, lock state, target and aim vectors through this layout.
+- Aiming picks the idle icon without a lock target and the locked icon with one.
 
 ## Functions
 

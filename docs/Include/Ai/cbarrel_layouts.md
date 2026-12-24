@@ -14,11 +14,11 @@ Source: `Include/Ai/cbarrel_layouts.h`
 struct CActor_t
 ```
 
-Actor record fields that the barrel code reads for targeting and event counts.
+A level actor with the counter of live effects laid over it.
 
 Behavior:
 
-- The barrel code reads an actor's type, position, object id and event counters through this layout.
+- Effect spawning reads the source through actor and counts activeCount down for turret objects.
 
 ### struct SourceBarrelUpdateActorController
 
@@ -26,11 +26,11 @@ Behavior:
 struct SourceBarrelUpdateActorController
 ```
 
-Source actor fields read when an actor controller is updated.
+The actor whose controller is updated.
 
 Behavior:
 
-- The controller update reads the source actor's position, kind, height, flags and active word through this layout.
+- The controller update reads the actor's position, definition kind, yaw, flags and behaviour table.
 
 ### struct DestBarrelUpdateActorController
 
@@ -38,11 +38,11 @@ Behavior:
 struct DestBarrelUpdateActorController
 ```
 
-Destination actor fields written when an actor controller is updated.
+The controller state of an updated actor, with its hit delay and auxiliary words laid over it.
 
 Behavior:
 
-- The controller update stores the destination actor's positions, height, timer and callback through this layout.
+- The controller update stores positions, height and elapsed time in motion and runs its update hook.
 
 ## Functions
 
@@ -52,6 +52,6 @@ None.
 
 ## Related
 
-- Uses: [types](../types.md)
+- Uses: [level_actor](../Common/level_actor.md), [rec](../Common/rec.md), [types](../types.md)
 - Used By: [cbarrel](../../Source/Ai/cbarrel.md)
 - Related Blobs: none

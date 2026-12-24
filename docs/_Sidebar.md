@@ -29,7 +29,6 @@
     - [player_layouts](Include/Ai/player_layouts.md)
     - [player_updatefragtagselection](Include/Ai/player_updatefragtagselection.md)
     - [playerai_updatedelayeddamage__player](Include/Ai/playerai_updatedelayeddamage__player.md)
-    - [shared_pickupgoalnode](Include/Ai/shared_pickupgoalnode.md)
     - [weapon_fire_state_table_row](Include/Ai/weapon_fire_state_table_row.md)
     - Devices
       - [actionai_layouts](Include/Ai/Devices/actionai_layouts.md)
@@ -41,7 +40,6 @@
     - Nav
       - [farthest](Include/Ai/Nav/farthest.md)
       - [nav_controller_states](Include/Ai/Nav/nav_controller_states.md)
-      - [searchnode](Include/Ai/Nav/searchnode.md)
       - Patrol
         - [patrol](Include/Ai/Nav/Patrol/patrol.md)
     - Playerai
@@ -110,7 +108,6 @@
     - [game_session](Include/Common/game_session.md)
     - [gameplay_camera](Include/Common/gameplay_camera.md)
     - [gameplay_movement](Include/Common/gameplay_movement.md)
-    - [gameplay_reaction_rules](Include/Common/gameplay_reaction_rules.md)
     - [gameplay_reactions](Include/Common/gameplay_reactions.md)
     - [gameplay_settings](Include/Common/gameplay_settings.md)
     - [gameplay_sound_table](Include/Common/gameplay_sound_table.md)
@@ -212,7 +209,6 @@
     - [shared_optionsscreen](Include/Common/shared_optionsscreen.md)
     - [shared_particleinstance](Include/Common/shared_particleinstance.md)
     - [shared_scratch](Include/Common/shared_scratch.md)
-    - [shared_voidcallback](Include/Common/shared_voidcallback.md)
     - [sharedplayer](Include/Common/sharedplayer.md)
     - [sky_layers](Include/Common/sky_layers.md)
     - [small_records](Include/Common/small_records.md)
@@ -415,7 +411,6 @@
     - [player_inventory](Include/Weapons/player_inventory.md)
     - [weapon_switch_actions](Include/Weapons/weapon_switch_actions.md)
   - World
-    - [actor_motion_event](Include/World/actor_motion_event.md)
     - [collision_records](Include/World/collision_records.md)
 - Source
   - [achieve](Source/achieve.md)

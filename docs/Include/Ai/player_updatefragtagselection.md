@@ -14,11 +14,11 @@ Source: `Include/Ai/player_updatefragtagselection.h`
 struct Block
 ```
 
-A world block with its flags and value.
+The second actor part of a player, the one that holds the weapon.
 
 Behavior:
 
-- The frag tag selection reads a block's flags and value through this layout.
+- The frag tag selection sets flags on the part's actor.
 
 ## Functions
 
@@ -28,6 +28,6 @@ None.
 
 ## Related
 
-- Uses: [small_records](../Common/small_records.md), [types](../types.md)
+- Uses: [level_actor](../Common/level_actor.md), [small_records](../Common/small_records.md), [types](../types.md)
 - Used By: [frag_tag_scores](../Common/frag_tag_scores.md)
 - Related Blobs: none

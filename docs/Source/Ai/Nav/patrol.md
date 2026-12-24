@@ -48,6 +48,6 @@ Parameters:
 
 ## Related
 
-- Uses: [Include/Ai/Nav/Patrol/patrol](../../../Include/Ai/Nav/Patrol/patrol.md), [shared_pickupgoalnode](../../../Include/Ai/shared_pickupgoalnode.md), [route_chase_records](../../../Include/Common/route_chase_records.md), [self](../../../Include/Common/self.md)
+- Uses: [Include/Ai/Nav/Patrol/patrol](../../../Include/Ai/Nav/Patrol/patrol.md), [route_chase_records](../../../Include/Common/route_chase_records.md), [self](../../../Include/Common/self.md)
 - Used By: none
 - Related Blobs: none

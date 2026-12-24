@@ -14,7 +14,7 @@ Source: `Include/Common/gameplay_transition.h`
 struct Shared_GlobalPlayers
 ```
 
-No docblock yet.
+The header of the global player list.
 
 Behavior:
 
@@ -26,7 +26,7 @@ Behavior:
 struct Shared_PickupAmmoDefinition
 ```
 
-No docblock yet.
+One ammo pickup.
 
 Behavior:
 
@@ -38,7 +38,7 @@ Behavior:
 struct Shared_HeightBonuses
 ```
 
-No docblock yet.
+The height bonuses of a spawn.
 
 Behavior:
 

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](actor_motion_event.md) | [Up](../../Home.md) | [Next](../../Source/achieve.md)
+[Prev](../Weapons/weapon_switch_actions.md) | [Up](../../Home.md) | [Next](../../Source/achieve.md)
 
 # collision_records
 

@@ -251,7 +251,7 @@ Updates a player's aim point, target lock and crosshair positions for the frame.
 
 Behavior:
 
-- Casts aim rays from the view, writing aim, target and aim2 and, when enabled, the sight matrices. Chooses the crosshair icon from the weapon and fire mode. Weapons 1 and 18 lock a target through a lockState machine with a delay; other weapons with an active controller only bend player->rotation. Springs the smooth and out positions toward the aim and writes aimModelResource and lockedAimModelResource.
+- Casts aim rays from the view, writing aimPoint, aimTarget and aimPoint2 and, when enabled, the sight matrices. Chooses the crosshair icon from the weapon and fire mode. Weapons 1 and 18 lock a target through a lockState machine with a delay; other weapons with auto aim on only bend player->rotation. Springs the smooth and out positions toward the aim and writes aimModelResource and lockedAimModelResource.
 
 Parameters:
 
@@ -1259,15 +1259,15 @@ s32 Playerai_GetWeaponFireMode(AimPlayer *aimPlayer, s32 weaponId);
 
 Pointer hazard: weaponId is not bounds checked.
 
-Selects the fire mode value of a weapon for the player's action mode.
+Selects the fire mode value of a weapon for the player's gear.
 
 Behavior:
 
-- Returns weaponClass when weaponActionMode is 1, otherwise alternateClass, from g_weaponInfoByType[weaponId].
+- Returns weaponClass when gear is 1, otherwise alternateClass, from g_weaponInfoByType[weaponId].
 
 Parameters:
 
-- `aimPlayer`: Player with the action mode.
+- `aimPlayer`: Player with the gear.
 - `weaponId`: Weapon table index.
 
 Returns: The selected fire mode value.
@@ -3574,6 +3574,6 @@ Returns: Number of trailing spaces, equal to length for an all space text.
 
 ## Related
 
-- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [Include/Ai/player_layouts](../../Include/Ai/player_layouts.md), [playerai_updatedelayeddamage__player](../../Include/Ai/playerai_updatedelayeddamage__player.md), [ai_behaviour_types](../../Include/Common/ai_behaviour_types.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [output](../../Include/Common/output.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [player_action_and_pose_views](../../Include/Common/player_action_and_pose_views.md), [track_spline](../../Include/Common/track_spline.md), [audio](../../Include/Engine/Audio/audio.md), [Include/Frontend/frontend](../../Include/Frontend/frontend.md), [player_updatefragtagselection_data](../../Include/Gfx/player_updatefragtagselection_data.md), [pak_load](../../Include/Menu/pak_load.md), [shared_reactioninteraction](../../Include/Render/shared_reactioninteraction.md), [weapon_initializechargeandstartupcues_data](../../Include/Render/weapon_initializechargeandstartupcues_data.md), [weapon_switch_actions](../../Include/Weapons/weapon_switch_actions.md), [cbarrel](cbarrel.md), [cteamselect](cteamselect.md), [player_updateplayercamera](player_updateplayercamera.md), [instcol](../Engine/Unicol/instcol.md), [contpad](../Engine/contpad.md), [gregion](../Engine/gregion.md), [Source/Engine/session](../Engine/session.md)
+- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [Include/Ai/player_layouts](../../Include/Ai/player_layouts.md), [playerai_updatedelayeddamage__player](../../Include/Ai/playerai_updatedelayeddamage__player.md), [ai_behaviour_types](../../Include/Common/ai_behaviour_types.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [output](../../Include/Common/output.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [player_action_and_pose_views](../../Include/Common/player_action_and_pose_views.md), [track_spline](../../Include/Common/track_spline.md), [audio](../../Include/Engine/Audio/audio.md), [Include/Frontend/frontend](../../Include/Frontend/frontend.md), [player_updatefragtagselection_data](../../Include/Gfx/player_updatefragtagselection_data.md), [pak_load](../../Include/Menu/pak_load.md), [shared_reactioninteraction](../../Include/Render/shared_reactioninteraction.md), [weapon_initializechargeandstartupcues_data](../../Include/Render/weapon_initializechargeandstartupcues_data.md), [weapon_switch_actions](../../Include/Weapons/weapon_switch_actions.md), [cbarrel](cbarrel.md), [cteamselect](cteamselect.md), [player_updateplayercamera](player_updateplayercamera.md), [playerai](playerai.md), [instcol](../Engine/Unicol/instcol.md), [contpad](../Engine/contpad.md), [gregion](../Engine/gregion.md), [Source/Engine/session](../Engine/session.md)
 - Used By: none
 - Related Blobs: none

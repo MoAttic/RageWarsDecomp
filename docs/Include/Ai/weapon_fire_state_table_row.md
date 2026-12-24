@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](shared_pickupgoalnode.md) | [Up](../../Home.md) | [Next](Devices/actionai_layouts.md)
+[Prev](playerai_updatedelayeddamage__player.md) | [Up](../../Home.md) | [Next](Devices/actionai_layouts.md)
 
 # weapon_fire_state_table_row
 

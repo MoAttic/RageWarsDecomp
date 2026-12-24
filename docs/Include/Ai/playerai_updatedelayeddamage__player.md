@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](player_updatefragtagselection.md) | [Up](../../Home.md) | [Next](shared_pickupgoalnode.md)
+[Prev](player_updatefragtagselection.md) | [Up](../../Home.md) | [Next](weapon_fire_state_table_row.md)
 
 # playerai_updatedelayeddamage__player
 

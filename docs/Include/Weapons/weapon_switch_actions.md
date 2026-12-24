@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](player_inventory.md) | [Up](../../Home.md) | [Next](../World/actor_motion_event.md)
+[Prev](player_inventory.md) | [Up](../../Home.md) | [Next](../World/collision_records.md)
 
 # weapon_switch_actions
 

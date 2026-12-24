@@ -26,11 +26,11 @@ Behavior:
 struct CompactAnimationState
 ```
 
-Compact animation state of a player.
+An actor definition header being reset to its defaults.
 
 Behavior:
 
-- Animation code reads the state, active flag, cursor, flags and clip from this record.
+- Initialization zeroes the kind, character and first selector, opens the gate and sets the send selector to -1.
 
 ### struct AnimationSprite
 
@@ -42,7 +42,7 @@ Sprite driven by an animation.
 
 Behavior:
 
-- Animation code reads the model, matrices, scale, pitch, yaw, position and active flag of the sprite from this record.
+- Animation code reads the model, matrices, scale, pitch, yaw, position and active flag from this record, which lies over a player's HUD effect block.
 
 ## Functions
 
@@ -52,6 +52,6 @@ None.
 
 ## Related
 
-- Uses: [route_cursor](../Common/route_cursor.md), [sharedplayer](../Common/sharedplayer.md), [small_records](../Common/small_records.md), [vector4f](../Common/vector4f.md), [types](../types.md), [particle](../../Source/Engine/particle.md), [Source/Engine/scene](../../Source/Engine/scene.md)
+- Uses: [actor_definition](../Common/actor_definition.md), [mtx](../Common/mtx.md), [route_cursor](../Common/route_cursor.md), [sharedplayer](../Common/sharedplayer.md), [small_records](../Common/small_records.md), [vector4f](../Common/vector4f.md), [types](../types.md), [particle](../../Source/Engine/particle.md), [Source/Engine/scene](../../Source/Engine/scene.md)
 - Used By: [playerai_playerai](../Ai/Playerai/playerai_playerai.md), [gobjinst](../../Source/Engine/Instance/gobjinst.md)
 - Related Blobs: none

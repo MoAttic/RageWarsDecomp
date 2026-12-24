@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](gameplay_reaction_rules.md) | [Up](../../Home.md) | [Next](gameplay_settings.md)
+[Prev](gameplay_movement.md) | [Up](../../Home.md) | [Next](gameplay_settings.md)
 
 # gameplay_reactions
 

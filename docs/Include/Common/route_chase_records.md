@@ -8,41 +8,17 @@ Source: `Include/Common/route_chase_records.h`
 
 ## Data
 
-### struct RouteChaseThing
-
-```c
-struct RouteChaseThing
-```
-
-No docblock yet.
-
-Behavior:
-
-- Chase target record from the legacy US revision C that exposes the world position at offset 0x8.
-
 ### struct RouteChaseBot
 
 ```c
 struct RouteChaseBot
 ```
 
-No docblock yet.
+The computer player state read by the chase and patrol steps.
 
 Behavior:
 
-- Chase bot record that tracks the current route node, goal, destination, target and arrival state at measured offsets.
-
-### struct RouteChasePlayer
-
-```c
-struct RouteChasePlayer
-```
-
-No docblock yet.
-
-Behavior:
-
-- Chase view of a player that reaches the controlling RouteChaseBot at offset 0x1454.
+- Chase code uses brain for the node, goal, patrol route and arrival words and controller for the destination vector and chased object; both views cover one record.
 
 ### struct RouteChaseActor
 
@@ -50,11 +26,11 @@ Behavior:
 struct RouteChaseActor
 ```
 
-No docblock yet.
+A level actor that belongs to a computer player.
 
 Behavior:
 
-- Chase view of an actor that reaches its RouteChasePlayer at offset 0x1D8.
+- Chase code reaches the player through the actor's controller link and the bot through that player.
 
 ## Functions
 
@@ -64,6 +40,6 @@ None.
 
 ## Related
 
-- Uses: [sharedplayer](sharedplayer.md), [types](../types.md)
+- Uses: [ai_behaviour_types](ai_behaviour_types.md), [brain](brain.md), [level_actor](level_actor.md), [types](../types.md)
 - Used By: [Source/Ai/Nav/patrol](../../Source/Ai/Nav/patrol.md), [cbarrel](../../Source/Ai/cbarrel.md)
 - Related Blobs: none

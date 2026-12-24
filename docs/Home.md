@@ -31,10 +31,9 @@
   - [cbarrel_layouts](Include/Ai/cbarrel_layouts.md): 3 types, 0 functions
   - [early_movement](Include/Ai/early_movement.md): 3 types, 0 functions
   - [nav_behavior_callback_rows](Include/Ai/nav_behavior_callback_rows.md): 1 type, 0 functions
-  - [player_layouts](Include/Ai/player_layouts.md): 1 type, 0 functions
+  - [player_layouts](Include/Ai/player_layouts.md): 2 types, 0 functions
   - [player_updatefragtagselection](Include/Ai/player_updatefragtagselection.md): 1 type, 0 functions
   - [playerai_updatedelayeddamage__player](Include/Ai/playerai_updatedelayeddamage__player.md): 1 type, 0 functions
-  - [shared_pickupgoalnode](Include/Ai/shared_pickupgoalnode.md): 1 type, 0 functions
   - [weapon_fire_state_table_row](Include/Ai/weapon_fire_state_table_row.md): 1 type, 0 functions
   - Devices
     - [actionai_layouts](Include/Ai/Devices/actionai_layouts.md): 1 type, 0 functions
@@ -46,7 +45,6 @@
   - Nav
     - [farthest](Include/Ai/Nav/farthest.md): 1 type, 0 functions
     - [nav_controller_states](Include/Ai/Nav/nav_controller_states.md): 2 types, 0 functions
-    - [searchnode](Include/Ai/Nav/searchnode.md): 1 type, 0 functions
     - Patrol
       - [patrol](Include/Ai/Nav/Patrol/patrol.md): 1 type, 0 functions
   - Playerai
@@ -115,7 +113,6 @@
   - [game_session](Include/Common/game_session.md): 1 type, 0 functions
   - [gameplay_camera](Include/Common/gameplay_camera.md): 12 types, 0 functions
   - [gameplay_movement](Include/Common/gameplay_movement.md): 10 types, 1 function
-  - [gameplay_reaction_rules](Include/Common/gameplay_reaction_rules.md): 1 type, 0 functions
   - [gameplay_reactions](Include/Common/gameplay_reactions.md): 8 types, 0 functions
   - [gameplay_settings](Include/Common/gameplay_settings.md): 1 type, 0 functions
   - [gameplay_sound_table](Include/Common/gameplay_sound_table.md): 1 type, 3 functions
@@ -204,7 +201,7 @@
   - [rg](Include/Common/rg.md): 1 type, 0 functions
   - [round_session](Include/Common/round_session.md): 1 type, 0 functions
   - [round_state_variants](Include/Common/round_state_variants.md): 0 types, 8 functions
-  - [route_chase_records](Include/Common/route_chase_records.md): 4 types, 0 functions
+  - [route_chase_records](Include/Common/route_chase_records.md): 2 types, 0 functions
   - [route_cursor](Include/Common/route_cursor.md): 1 type, 0 functions
   - [runtime_declarations](Include/Common/runtime_declarations.md): 75 types, 0 functions
   - [scene_switch](Include/Common/scene_switch.md): 4 types, 0 functions
@@ -217,7 +214,6 @@
   - [shared_optionsscreen](Include/Common/shared_optionsscreen.md): 4 types, 0 functions
   - [shared_particleinstance](Include/Common/shared_particleinstance.md): 15 types, 0 functions
   - [shared_scratch](Include/Common/shared_scratch.md): 1 type, 0 functions
-  - [shared_voidcallback](Include/Common/shared_voidcallback.md): 2 types, 0 functions
   - [sharedplayer](Include/Common/sharedplayer.md): 30 types, 0 functions
   - [sky_layers](Include/Common/sky_layers.md): 3 types, 0 functions
   - [small_records](Include/Common/small_records.md): 17 types, 0 functions
@@ -416,11 +412,10 @@
 - WeaponStateTables
   - [weapon_state_tables](Include/WeaponStateTables/weapon_state_tables.md): 1 type, 0 functions
 - Weapons
-  - [aim_types](Include/Weapons/aim_types.md): 5 types, 0 functions
+  - [aim_types](Include/Weapons/aim_types.md): 2 types, 0 functions
   - [player_inventory](Include/Weapons/player_inventory.md): 2 types, 0 functions
   - [weapon_switch_actions](Include/Weapons/weapon_switch_actions.md): 2 types, 0 functions
 - World
-  - [actor_motion_event](Include/World/actor_motion_event.md): 1 type, 0 functions
   - [collision_records](Include/World/collision_records.md): 2 types, 0 functions
 
 ### Source
@@ -451,8 +446,8 @@
   - [early_actor_states](Source/Ai/early_actor_states.md): 1 type, 0 functions
   - [nav](Source/Ai/nav.md): 0 types, 76 functions
   - [player](Source/Ai/player.md): 2 types, 204 functions
-  - [player_updateplayercamera](Source/Ai/player_updateplayercamera.md): 2 types, 17 functions
-  - [playerai](Source/Ai/playerai.md): 3 types, 37 functions
+  - [player_updateplayercamera](Source/Ai/player_updateplayercamera.md): 3 types, 17 functions
+  - [playerai](Source/Ai/playerai.md): 1 type, 37 functions
   - [weapon](Source/Ai/weapon.md): 0 types, 37 functions
   - [weaponai](Source/Ai/weaponai.md): 0 types, 40 functions
   - [weaponshake](Source/Ai/weaponshake.md): 0 types, 1 function

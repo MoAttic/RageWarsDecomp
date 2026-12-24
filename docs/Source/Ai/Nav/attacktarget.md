@@ -53,6 +53,6 @@ Returns: 1 when accepted, otherwise 0.
 
 ## Related
 
-- Uses: [shared_pickupgoalnode](../../../Include/Ai/shared_pickupgoalnode.md)
+- Uses: none
 - Used By: none
 - Related Blobs: none

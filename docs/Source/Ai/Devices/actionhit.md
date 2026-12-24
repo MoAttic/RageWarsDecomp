@@ -91,14 +91,14 @@ Parameters:
 ### Action_InvokeOwnerCallback
 
 ```c
-void Action_InvokeOwnerCallback(void *callbackContext, Shared_CallbackOwner *callbackOwner);
+void Action_InvokeOwnerCallback(void *callbackContext, ActorMotionState *callbackOwner);
 ```
 
 Runs the update callback of the actor's current state.
 
 Behavior:
 
-- Calls `callbackOwner->hook->callback(callbackContext, callbackOwner)` when both pointers are set.
+- Calls `callbackOwner->hooks->onStep(callbackContext, callbackOwner)` when both pointers are set.
 
 Parameters:
 
@@ -308,6 +308,6 @@ Returns: 1 when the test passes, otherwise 0.
 
 ## Related
 
-- Uses: [animationtriggerdefinition](../../../Include/Common/animationtriggerdefinition.md), [game_session](../../../Include/Common/game_session.md), [listheader](../../../Include/Common/listheader.md), [shared_voidcallback](../../../Include/Common/shared_voidcallback.md), [world](../../../Include/Common/world.md), [types](../../../Include/types.md), [events](../../Engine/events.md)
+- Uses: [animationtriggerdefinition](../../../Include/Common/animationtriggerdefinition.md), [game_session](../../../Include/Common/game_session.md), [listheader](../../../Include/Common/listheader.md), [rec](../../../Include/Common/rec.md), [world](../../../Include/Common/world.md), [types](../../../Include/types.md), [events](../../Engine/events.md)
 - Used By: none
 - Related Blobs: none

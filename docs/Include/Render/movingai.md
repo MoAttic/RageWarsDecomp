@@ -14,11 +14,11 @@ Source: `Include/Render/movingai.h`
 struct PathMotionInterpolationState
 ```
 
-Interpolation state of a path follower.
+The motion state of a path follower with its path interpolation words laid over it.
 
 Behavior:
 
-- Path motion reads and writes the next position, the path cursor, the angles, the direction blend, the speed and the pause time through this layout.
+- Path motion keeps the next position in motion.carried, the path cursor in motion.routeMode, the two extra angles in motion.yaw and motion.pitch and its direction blend, speed and pause in the overlay at 0x140.
 
 ### struct Rec
 
@@ -26,11 +26,11 @@ Behavior:
 struct Rec
 ```
 
-Record with two pointers.
+The per actor draw context handed to a draw callback.
 
 Behavior:
 
-- Moving actors read two linked pointers through this layout.
+- The animated variant draw stores the variant model in first and second before drawing its shadow.
 
 ### struct PathMotionWaypoint
 

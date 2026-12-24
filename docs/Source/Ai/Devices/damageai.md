@@ -109,14 +109,14 @@ Parameters:
 ### DamageAI_InvokeOwnerCallback
 
 ```c
-void DamageAI_InvokeOwnerCallback(void *callbackContext, Shared_CallbackOwner *callbackOwner);
+void DamageAI_InvokeOwnerCallback(void *callbackContext, ActorMotionState *callbackOwner);
 ```
 
 Runs the update callback of the actor's current state.
 
 Behavior:
 
-- Calls `callbackOwner->hook->callback(callbackContext, callbackOwner)` when both pointers are set.
+- Calls `callbackOwner->hooks->onStep(callbackContext, callbackOwner)` when both pointers are set.
 
 Parameters:
 
@@ -221,6 +221,6 @@ Returns: The 32-bit value.
 
 ## Related
 
-- Uses: [animationtriggerdefinition](../../../Include/Common/animationtriggerdefinition.md), [breakable_hits](../../../Include/Common/breakable_hits.md), [game_session](../../../Include/Common/game_session.md), [shared_voidcallback](../../../Include/Common/shared_voidcallback.md), [world](../../../Include/Common/world.md), [types](../../../Include/types.md)
+- Uses: [animationtriggerdefinition](../../../Include/Common/animationtriggerdefinition.md), [breakable_hits](../../../Include/Common/breakable_hits.md), [game_session](../../../Include/Common/game_session.md), [rec](../../../Include/Common/rec.md), [world](../../../Include/Common/world.md), [types](../../../Include/types.md)
 - Used By: none
 - Related Blobs: none

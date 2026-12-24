@@ -14,11 +14,11 @@ Source: `Include/Game/attack_selectweightedattackbehavior.h`
 struct WeightSource
 ```
 
-Three weights of an attack choice.
+The character intelligence read to choose an attack.
 
 Behavior:
 
-- Attack selection reads the first, second and third weight from this layout.
+- Attack selection weighs the close, medium and far attack comfort of the character.
 
 ## Functions
 
@@ -28,6 +28,6 @@ None.
 
 ## Related
 
-- Uses: [box_contact](../Common/box_contact.md), [resident_event_handler](../Common/resident_event_handler.md), [runtime_declarations](../Common/runtime_declarations.md), [sharedplayer](../Common/sharedplayer.md), [types](../types.md)
+- Uses: [box_contact](../Common/box_contact.md), [resident_event_handler](../Common/resident_event_handler.md), [runtime_declarations](../Common/runtime_declarations.md), [sharedplayer](../Common/sharedplayer.md), [types](../types.md), [player_updateplayercamera](../../Source/Ai/player_updateplayercamera.md)
 - Used By: [attack](../../Source/Ai/Nav/attack.md), [reselect](../../Source/Ai/Nav/reselect.md)
 - Related Blobs: none

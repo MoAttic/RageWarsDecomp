@@ -18,7 +18,7 @@ Sound option of a triggered motion.
 
 Behavior:
 
-- A triggered motion picks its sound from the kind and variant stored here.
+- A triggered motion picks its sound from its stage (motion.state) and mode (motion.mode).
 
 ## Functions
 
@@ -28,6 +28,6 @@ None.
 
 ## Related
 
-- Uses: [types](../../types.md)
+- Uses: [rec](../../Common/rec.md), [types](../../types.md)
 - Used By: [Source/Ai/Devices/movingai](../../../Source/Ai/Devices/movingai.md)
 - Related Blobs: none

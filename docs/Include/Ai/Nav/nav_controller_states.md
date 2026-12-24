@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](farthest.md) | [Up](../../../Home.md) | [Next](searchnode.md)
+[Prev](farthest.md) | [Up](../../../Home.md) | [Next](Patrol/patrol.md)
 
 # nav_controller_states
 

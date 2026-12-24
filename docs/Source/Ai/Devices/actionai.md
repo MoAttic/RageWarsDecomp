@@ -286,12 +286,12 @@ Draws an action object fading out as its current state ages.
 
 Behavior:
 
-- Computes `k_actionFadeMaximum - input->strength * k_actionFadeStrengthScale`, clamped below at 0, stores it as the model fill alpha, sets `g_menuModelFillEnabled` to 1 and draws the actor through Gobjinst_DrawActorModelWithViewEffects.
+- Computes `k_actionFadeMaximum - input->motion.timer * k_actionFadeStrengthScale`, clamped below at 0, stores it as the model fill alpha, sets `g_menuModelFillEnabled` to 1 and draws the actor through Gobjinst_DrawActorModelWithViewEffects.
 
 Parameters:
 
 - `actor`: Actor to draw.
-- `input`: The actor's state record; `strength` (offset 0x40) is the state timer.
+- `input`: The actor's state record; `motion.timer` (offset 0x40) drives the fade.
 - `lookup`: Draw settings passed to the model draw.
 
 ---

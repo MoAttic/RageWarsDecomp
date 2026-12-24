@@ -43,5 +43,5 @@ None.
 ## Related
 
 - Uses: [vector](vector.md), [types](../types.md)
-- Used By: [actorrec](actorrec.md), [ai_behaviour_types](ai_behaviour_types.md), [self](self.md), [weaponselect](../Game/weaponselect.md)
+- Used By: [actorrec](actorrec.md), [ai_behaviour_types](ai_behaviour_types.md), [route_chase_records](route_chase_records.md), [self](self.md), [weaponselect](../Game/weaponselect.md)
 - Related Blobs: none

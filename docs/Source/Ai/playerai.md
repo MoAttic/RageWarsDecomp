@@ -8,41 +8,17 @@ Source: `Include/Ai/playerai.h`, `Source/Ai/playerai.c`
 
 ## Data
 
-### struct Shared_ReactionSource
+### struct AimPlayer
 
 ```c
-struct Shared_ReactionSource
+struct AimPlayer
 ```
 
-The source of a reaction, such as a hit, with its kind, type and position.
+A player record with the aim and lock-on state laid over it.
 
 Behavior:
 
-- A hit reaction reads where the source stands and what kind it is through this layout.
-
-### struct Shared_ReactionAttribution
-
-```c
-struct Shared_ReactionAttribution
-```
-
-Who a reaction is credited to, with its kind, type and flags.
-
-Behavior:
-
-- Credit for a hit is worked out from the kind, type and flags stored here.
-
-### struct Shared_ReactionObjectStatistics
-
-```c
-struct Shared_ReactionObjectStatistics
-```
-
-Counts of the reactions an object has caused.
-
-Behavior:
-
-- Scoring reads how many primary and secondary reactions an object caused through this layout.
+- Aiming reads the player through player and keeps its crosshair springs and target lock in the overlay at 0x788, where the player record names the words after the controller reset that clears them.
 
 ## Functions
 
@@ -128,15 +104,15 @@ Returns: Pointer into the route's point table.
 void Playerai_InitializeCompactAnimationState(CompactAnimationState *record);
 ```
 
-Sets a compact animation state record to its defaults.
+Sets an actor definition header to its defaults.
 
 Behavior:
 
-- Writes active = 1, state = 0, cursor = 0, flags = 0 and clip = -1.
+- Writes gate = 1, kind = 0, character = 0, first = 0 and send = -1.
 
 Parameters:
 
-- `record`: Record to initialize.
+- `record`: Header to initialize.
 
 ### Playerai_EmptyWeaponEffectHook
 
@@ -314,7 +290,7 @@ Fires a weapon effect for a player, spending ammo, advancing the fire animation 
 
 Behavior:
 
-- Returns for states below 2, 16 and 17. Ammo is spent when the effect matches the weapon's fire records, or for weapons 0 and 16 (which spend none); an emptied weapon whose slot type is 3 or 7 is removed. That path also advances the fire animation or consumes its timer and clears firing. Always spawns the group with Particle_SpawnEffectGroup, decrements shots for effects 1044 and 1069 and increments g_playerCountedShots except for weapons 9, 20 and 21. Some effect ids leave weaponActionMode set to 1.
+- Returns for states below 2, 16 and 17. Ammo is spent when the effect matches the weapon's fire records, or for weapons 0 and 16 (which spend none); an emptied weapon whose slot type is 3 or 7 is removed. That path also advances the fire animation or consumes its timer and clears animationDone. Always spawns the group with Particle_SpawnEffectGroup, decrements effectResetFlag for effects 1044 and 1069 and increments g_playerCountedShots except for weapons 9, 20 and 21. Some effect ids leave gear set to 1.
 
 Parameters:
 
@@ -711,6 +687,6 @@ Note: At squared distance at or below g_playerForceMarkerMaximumDistance the uns
 
 ## Related
 
-- Uses: [Include/Achieve/achieve](../../Include/Achieve/achieve.md), [Include/Ai/Nav/Patrol/patrol](../../Include/Ai/Nav/Patrol/patrol.md), [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [approachlocation](../../Include/Common/approachlocation.md), [gameplay_reactions](../../Include/Common/gameplay_reactions.md), [integerstate2c](../../Include/Common/integerstate2c.md), [menu_ui_providers](../../Include/Common/menu_ui_providers.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [player_score_table](../../Include/Common/player_score_table.md), [self](../../Include/Common/self.md), [shared_debugfield](../../Include/Common/shared_debugfield.md), [sharedplayer](../../Include/Common/sharedplayer.md), [vector4f](../../Include/Common/vector4f.md), [material_color_and_fog_views](../../Include/Render/material_color_and_fog_views.md), [rangenode](../../Include/Render/rangenode.md), [shared_reactioninteraction](../../Include/Render/shared_reactioninteraction.md), [weapon_switch_actions](../../Include/Weapons/weapon_switch_actions.md), [types](../../Include/types.md), [cteamselect](cteamselect.md), [contpad](../Engine/contpad.md), [Source/Engine/session](../Engine/session.md), [pakinterfacescreen](../Ui/Tsmos/Screens/pakinterfacescreen.md)
-- Used By: none
+- Uses: [Include/Achieve/achieve](../../Include/Achieve/achieve.md), [Include/Ai/Nav/Patrol/patrol](../../Include/Ai/Nav/Patrol/patrol.md), [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [aiprofile](../../Include/Common/aiprofile.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [approachlocation](../../Include/Common/approachlocation.md), [gameplay_reactions](../../Include/Common/gameplay_reactions.md), [integerstate2c](../../Include/Common/integerstate2c.md), [menu_ui_providers](../../Include/Common/menu_ui_providers.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [player_score_table](../../Include/Common/player_score_table.md), [self](../../Include/Common/self.md), [shared_debugfield](../../Include/Common/shared_debugfield.md), [sharedplayer](../../Include/Common/sharedplayer.md), [vector4f](../../Include/Common/vector4f.md), [player_settings_text](../../Include/Menu/player_settings_text.md), [material_color_and_fog_views](../../Include/Render/material_color_and_fog_views.md), [rangenode](../../Include/Render/rangenode.md), [shared_reactioninteraction](../../Include/Render/shared_reactioninteraction.md), [weapon_switch_actions](../../Include/Weapons/weapon_switch_actions.md), [types](../../Include/types.md), [cteamselect](cteamselect.md), [contpad](../Engine/contpad.md), [Source/Engine/session](../Engine/session.md), [pakinterfacescreen](../Ui/Tsmos/Screens/pakinterfacescreen.md)
+- Used By: [Source/Ai/player](player.md)
 - Related Blobs: none

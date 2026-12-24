@@ -29,5 +29,5 @@ None.
 ## Related
 
 - Uses: [sharedplayer](sharedplayer.md), [types](../types.md)
-- Used By: [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md), [vector4f](vector4f.md), [player_updatefragtagselection_data](../Gfx/player_updatefragtagselection_data.md)
+- Used By: [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md), [vector4f](vector4f.md), [player_updatefragtagselection_data](../Gfx/player_updatefragtagselection_data.md), [player_controller_reset_views](../Render/player_controller_reset_views.md)
 - Related Blobs: none

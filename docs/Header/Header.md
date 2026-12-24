@@ -66,7 +66,7 @@ Page: [movingai_layouts](../Include/Ai/Devices/movingai_layouts.md)
 
 Page: [turretai_layouts](../Include/Ai/Enemies/turretai_layouts.md)
 
-- [turretai_layouts struct NavResult](../Include/Ai/Enemies/turretai_layouts.md#struct-navresult): The result of a turret's target search.
+- [turretai_layouts struct NavResult](../Include/Ai/Enemies/turretai_layouts.md#struct-navresult): The stack space of a turret's target search.
 
 ## Include/Ai/Nav/Patrol/patrol.h
 
@@ -86,12 +86,6 @@ Page: [nav_controller_states](../Include/Ai/Nav/nav_controller_states.md)
 
 - [nav_controller_states struct NavControllerStateRecord](../Include/Ai/Nav/nav_controller_states.md#struct-navcontrollerstaterecord): One state of the navigation controller.
 - [nav_controller_states struct NavActorHandlerTable](../Include/Ai/Nav/nav_controller_states.md#struct-navactorhandlertable): The navigation handler directory, followed by the head of the controller state table and its first state.
-
-## Include/Ai/Nav/searchnode.h
-
-Page: [searchnode](../Include/Ai/Nav/searchnode.md)
-
-- [searchnode struct ObjRecAt28V2](../Include/Ai/Nav/searchnode.md#struct-objrecat28v2): An object record with its state word.
 
 ## Include/Ai/Playerai/playerai_playerai.h
 
@@ -116,9 +110,9 @@ Page: [cbarrel](../Source/Ai/cbarrel.md)
 
 Page: [cbarrel_layouts](../Include/Ai/cbarrel_layouts.md)
 
-- [cbarrel_layouts struct CActor_t](../Include/Ai/cbarrel_layouts.md#struct-cactor_t): Actor record fields that the barrel code reads for targeting and event counts.
-- [cbarrel_layouts struct SourceBarrelUpdateActorController](../Include/Ai/cbarrel_layouts.md#struct-sourcebarrelupdateactorcontroller): Source actor fields read when an actor controller is updated.
-- [cbarrel_layouts struct DestBarrelUpdateActorController](../Include/Ai/cbarrel_layouts.md#struct-destbarrelupdateactorcontroller): Destination actor fields written when an actor controller is updated.
+- [cbarrel_layouts struct CActor_t](../Include/Ai/cbarrel_layouts.md#struct-cactor_t): A level actor with the counter of live effects laid over it.
+- [cbarrel_layouts struct SourceBarrelUpdateActorController](../Include/Ai/cbarrel_layouts.md#struct-sourcebarrelupdateactorcontroller): The actor whose controller is updated.
+- [cbarrel_layouts struct DestBarrelUpdateActorController](../Include/Ai/cbarrel_layouts.md#struct-destbarrelupdateactorcontroller): The controller state of an updated actor, with its hit delay and auxiliary words laid over it.
 
 ## Include/Ai/cteamselect.h
 
@@ -149,39 +143,33 @@ Page: [nav_behavior_callback_rows](../Include/Ai/nav_behavior_callback_rows.md)
 
 Page: [Include/Ai/player_layouts](../Include/Ai/player_layouts.md)
 
-- [Include/Ai/player_layouts struct TravelTarget](../Include/Ai/player_layouts.md#struct-traveltarget): The travel target of a scripted player move.
+- [Include/Ai/player_layouts struct RegionColor](../Include/Ai/player_layouts.md#struct-regioncolor): A color of a level region.
+- [Include/Ai/player_layouts struct RegionSet](../Include/Ai/player_layouts.md#struct-regionset): The attributes of a level region, as the level data stores them.
 
 ## Include/Ai/player_updatefragtagselection.h
 
 Page: [player_updatefragtagselection](../Include/Ai/player_updatefragtagselection.md)
 
-- [player_updatefragtagselection struct Block](../Include/Ai/player_updatefragtagselection.md#struct-block): A world block with its flags and value.
+- [player_updatefragtagselection struct Block](../Include/Ai/player_updatefragtagselection.md#struct-block): The second actor part of a player, the one that holds the weapon.
 
 ## Include/Ai/player_updateplayercamera.h
 
 Page: [player_updateplayercamera](../Source/Ai/player_updateplayercamera.md)
 
-- [player_updateplayercamera struct Desc](../Source/Ai/player_updateplayercamera.md#struct-desc): A character description with its ammo caps.
+- [player_updateplayercamera struct PlayerIntelligence](../Source/Ai/player_updateplayercamera.md#struct-playerintelligence): The intelligence block of a player character definition.
+- [player_updateplayercamera struct Desc](../Source/Ai/player_updateplayercamera.md#struct-desc): A character definition: the common intelligence header followed by the player block.
 
 ## Include/Ai/playerai.h
 
 Page: [playerai](../Source/Ai/playerai.md)
 
-- [playerai struct Shared_ReactionSource](../Source/Ai/playerai.md#struct-shared_reactionsource): The source of a reaction, such as a hit, with its kind, type and position.
-- [playerai struct Shared_ReactionAttribution](../Source/Ai/playerai.md#struct-shared_reactionattribution): Who a reaction is credited to, with its kind, type and flags.
-- [playerai struct Shared_ReactionObjectStatistics](../Source/Ai/playerai.md#struct-shared_reactionobjectstatistics): Counts of the reactions an object has caused.
+- [playerai struct AimPlayer](../Source/Ai/playerai.md#struct-aimplayer): A player record with the aim and lock-on state laid over it.
 
 ## Include/Ai/playerai_updatedelayeddamage__player.h
 
 Page: [playerai_updatedelayeddamage__player](../Include/Ai/playerai_updatedelayeddamage__player.md)
 
 - [playerai_updatedelayeddamage__player struct Slot](../Include/Ai/playerai_updatedelayeddamage__player.md#struct-slot): One damage packet slot of twenty four bytes.
-
-## Include/Ai/shared_pickupgoalnode.h
-
-Page: [shared_pickupgoalnode](../Include/Ai/shared_pickupgoalnode.md)
-
-- [shared_pickupgoalnode struct Shared_PickupGoalNode](../Include/Ai/shared_pickupgoalnode.md#struct-shared_pickupgoalnode): A pickup goal node of the navigation graph.
 
 ## Include/Ai/weapon_fire_state_table_row.h
 
@@ -781,12 +769,6 @@ Page: [gameplay_movement](../Include/Common/gameplay_movement.md)
 - [gameplay_movement struct Shared_Voice](../Include/Common/gameplay_movement.md#struct-shared_voice): No docblock yet.
 - [gameplay_movement strideSound](../Include/Common/gameplay_movement.md#stridesound): Reads the sound value of a word table entry: the low half of the encoded word, sign extended.
 
-## Include/Common/gameplay_reaction_rules.h
-
-Page: [gameplay_reaction_rules](../Include/Common/gameplay_reaction_rules.md)
-
-- [gameplay_reaction_rules struct Shared_MatchRules](../Include/Common/gameplay_reaction_rules.md#struct-shared_matchrules): No docblock yet.
-
 ## Include/Common/gameplay_reactions.h
 
 Page: [gameplay_reactions](../Include/Common/gameplay_reactions.md)
@@ -819,9 +801,9 @@ Page: [gameplay_sound_table](../Include/Common/gameplay_sound_table.md)
 
 Page: [gameplay_transition](../Include/Common/gameplay_transition.md)
 
-- [gameplay_transition struct Shared_GlobalPlayers](../Include/Common/gameplay_transition.md#struct-shared_globalplayers): No docblock yet.
-- [gameplay_transition struct Shared_PickupAmmoDefinition](../Include/Common/gameplay_transition.md#struct-shared_pickupammodefinition): No docblock yet.
-- [gameplay_transition struct Shared_HeightBonuses](../Include/Common/gameplay_transition.md#struct-shared_heightbonuses): No docblock yet.
+- [gameplay_transition struct Shared_GlobalPlayers](../Include/Common/gameplay_transition.md#struct-shared_globalplayers): The header of the global player list.
+- [gameplay_transition struct Shared_PickupAmmoDefinition](../Include/Common/gameplay_transition.md#struct-shared_pickupammodefinition): One ammo pickup.
+- [gameplay_transition struct Shared_HeightBonuses](../Include/Common/gameplay_transition.md#struct-shared_heightbonuses): The height bonuses of a spawn.
 
 ## Include/Common/geometry_blend_and_instance_views.h
 
@@ -1572,10 +1554,8 @@ Page: [round_state_variants](../Include/Common/round_state_variants.md)
 
 Page: [route_chase_records](../Include/Common/route_chase_records.md)
 
-- [route_chase_records struct RouteChaseThing](../Include/Common/route_chase_records.md#struct-routechasething): No docblock yet.
-- [route_chase_records struct RouteChaseBot](../Include/Common/route_chase_records.md#struct-routechasebot): No docblock yet.
-- [route_chase_records struct RouteChasePlayer](../Include/Common/route_chase_records.md#struct-routechaseplayer): No docblock yet.
-- [route_chase_records struct RouteChaseActor](../Include/Common/route_chase_records.md#struct-routechaseactor): No docblock yet.
+- [route_chase_records struct RouteChaseBot](../Include/Common/route_chase_records.md#struct-routechasebot): The computer player state read by the chase and patrol steps.
+- [route_chase_records struct RouteChaseActor](../Include/Common/route_chase_records.md#struct-routechaseactor): A level actor that belongs to a computer player.
 
 ## Include/Common/route_cursor.h
 
@@ -1759,13 +1739,6 @@ Page: [shared_particleinstance](../Include/Common/shared_particleinstance.md)
 Page: [shared_scratch](../Include/Common/shared_scratch.md)
 
 - [shared_scratch struct Shared_Scratch](../Include/Common/shared_scratch.md#struct-shared_scratch): No docblock yet.
-
-## Include/Common/shared_voidcallback.h
-
-Page: [shared_voidcallback](../Include/Common/shared_voidcallback.md)
-
-- [shared_voidcallback struct Shared_CallbackHook](../Include/Common/shared_voidcallback.md#struct-shared_callbackhook): No docblock yet.
-- [shared_voidcallback struct Shared_CallbackOwner](../Include/Common/shared_voidcallback.md#struct-shared_callbackowner): No docblock yet.
 
 ## Include/Common/sharedplayer.h
 
@@ -2869,13 +2842,13 @@ Page: [us_screen_message_data](../Include/Fx/us_screen_message_data.md)
 
 Page: [attack_selectweightedattackbehavior](../Include/Game/attack_selectweightedattackbehavior.md)
 
-- [attack_selectweightedattackbehavior struct WeightSource](../Include/Game/attack_selectweightedattackbehavior.md#struct-weightsource): Three weights of an attack choice.
+- [attack_selectweightedattackbehavior struct WeightSource](../Include/Game/attack_selectweightedattackbehavior.md#struct-weightsource): The character intelligence read to choose an attack.
 
 ## Include/Game/player_rules.h
 
 Page: [player_rules](../Include/Game/player_rules.md)
 
-- [player_rules struct Rules](../Include/Game/player_rules.md#struct-rules): Match rule fields.
+- [player_rules struct Rules](../Include/Game/player_rules.md#struct-rules): The match rules.
 
 ## Include/Game/soundinfo.h
 
@@ -2903,7 +2876,7 @@ Page: [weaponselect](../Include/Game/weaponselect.md)
 
 Page: [player_updatefragtagselection_data](../Include/Gfx/player_updatefragtagselection_data.md)
 
-- [player_updatefragtagselection_data struct Player1680](../Include/Gfx/player_updatefragtagselection_data.md#struct-player1680): Player fields used by the frag tag selection.
+- [player_updatefragtagselection_data struct Player1680](../Include/Gfx/player_updatefragtagselection_data.md#struct-player1680): A player record with the per view matrices at its tail laid over it.
 
 ## Include/Io/controller_request.h
 
@@ -3374,8 +3347,8 @@ Page: [material_color_and_fog_views](../Include/Render/material_color_and_fog_vi
 
 Page: [Include/Render/movingai](../Include/Render/movingai.md)
 
-- [Include/Render/movingai struct PathMotionInterpolationState](../Include/Render/movingai.md#struct-pathmotioninterpolationstate): Interpolation state of a path follower.
-- [Include/Render/movingai struct Rec](../Include/Render/movingai.md#struct-rec): Record with two pointers.
+- [Include/Render/movingai struct PathMotionInterpolationState](../Include/Render/movingai.md#struct-pathmotioninterpolationstate): The motion state of a path follower with its path interpolation words laid over it.
+- [Include/Render/movingai struct Rec](../Include/Render/movingai.md#struct-rec): The per actor draw context handed to a draw callback.
 - [Include/Render/movingai struct PathMotionWaypoint](../Include/Render/movingai.md#struct-pathmotionwaypoint): One waypoint of a path.
 
 ## Include/Render/particle_spawninterpolatedtrail.h
@@ -3390,7 +3363,7 @@ Page: [particle_spawninterpolatedtrail](../Include/Render/particle_spawninterpol
 Page: [player_controller_reset_views](../Include/Render/player_controller_reset_views.md)
 
 - [player_controller_reset_views struct Cursor](../Include/Render/player_controller_reset_views.md#struct-cursor): Animation cursor.
-- [player_controller_reset_views struct CompactAnimationState](../Include/Render/player_controller_reset_views.md#struct-compactanimationstate): Compact animation state of a player.
+- [player_controller_reset_views struct CompactAnimationState](../Include/Render/player_controller_reset_views.md#struct-compactanimationstate): An actor definition header being reset to its defaults.
 - [player_controller_reset_views struct AnimationSprite](../Include/Render/player_controller_reset_views.md#struct-animationsprite): Sprite driven by an animation.
 
 ## Include/Render/rangenode.h
@@ -3627,10 +3600,7 @@ Page: [weapon_state_tables](../Include/WeaponStateTables/weapon_state_tables.md)
 Page: [aim_types](../Include/Weapons/aim_types.md)
 
 - [aim_types struct AimOutput](../Include/Weapons/aim_types.md#struct-aimoutput): Result of an aim computation.
-- [aim_types struct AimActor](../Include/Weapons/aim_types.md#struct-aimactor): Actor fields used for aiming.
-- [aim_types struct AimController](../Include/Weapons/aim_types.md#struct-aimcontroller): Controller field used for aiming.
-- [aim_types struct AimWeapon](../Include/Weapons/aim_types.md#struct-aimweapon): Weapon fields used for aiming.
-- [aim_types struct AimPlayer](../Include/Weapons/aim_types.md#struct-aimplayer): Player fields used for aiming.
+- [aim_types struct AimWeapon](../Include/Weapons/aim_types.md#struct-aimweapon): Crosshair icons a weapon shows.
 
 ## Include/Weapons/player_inventory.h
 
@@ -3645,12 +3615,6 @@ Page: [weapon_switch_actions](../Include/Weapons/weapon_switch_actions.md)
 
 - [weapon_switch_actions struct SourceWeaponApplyScaledSideYaw](../Include/Weapons/weapon_switch_actions.md#struct-sourceweaponapplyscaledsideyaw): The yaw source of a weapon event, seen up to its speed.
 - [weapon_switch_actions struct Event](../Include/Weapons/weapon_switch_actions.md#struct-event): A side yaw event of a weapon.
-
-## Include/World/actor_motion_event.h
-
-Page: [actor_motion_event](../Include/World/actor_motion_event.md)
-
-- [actor_motion_event struct ActorMotionEvent](../Include/World/actor_motion_event.md#struct-actormotionevent): Event of an actor motion.
 
 ## Include/World/collision_records.h
 

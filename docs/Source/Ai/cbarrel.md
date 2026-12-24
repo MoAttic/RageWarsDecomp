@@ -341,7 +341,7 @@ Spawns a particle effect group on behalf of an actor, with velocity and rotation
 
 Behavior:
 
-- Kinds 0 and 2 use zero velocity and a fixed rotation; kind 1 uses the vector at offset 0x1C, the aim quaternion and eventValue (spawn flags 3 for render mode 5, else 1); kind 3 uses that vector and the ground rotation. Calls Particle_SpawnEffectGroup on g_actorParticleEffectSystem at input. For a kind 1 actor of type 1036 it then decrements eventCount, not below 0.
+- Kinds 0 and 2 use zero velocity and a fixed rotation; kind 1 uses the vector at offset 0x1C, the aim quaternion and lock-on word (spawn flags 3 for render mode 5, else 1); kind 3 uses that vector and the ground rotation. Calls Particle_SpawnEffectGroup on g_actorParticleEffectSystem at input. For a kind 1 actor of type 1036 it then decrements activeCount, not below 0.
 
 Parameters:
 
@@ -377,18 +377,18 @@ Parameters:
 void Barrel_UpdateActorController(SourceBarrelUpdateActorController *src, DestBarrelUpdateActorController *dst);
 ```
 
-Runs one frame of an actor's controller, honoring its hit delay timer.
+Runs one frame of an actor's controller, honoring its hit delay.
 
 Behavior:
 
-- Stops the looping sound when aux word 3 is -1. While timer is nonzero it decrements it, sets g_frameElapsedTime to 0 and returns. Otherwise, for an active source with a kind, copies position, adds the elapsed time to value, applies platform motion for flag 0x10000, runs callback and Actor_UpdateActorStateAnimation, and saves old position and height (before these when kind is 2, else after).
+- Stops the looping sound when sound word 3 is -1. While hitDelay is nonzero it decrements it, sets g_frameElapsedTime to 0 and returns. Otherwise, for an active source with a kind, copies position, adds the elapsed time to motion.timer, applies platform motion for flag 0x10000, runs callback and Actor_UpdateActorStateAnimation, and saves position and height (before these when kind is 2, else after).
 
 Parameters:
 
 - `src`: Actor being updated.
 - `dst`: Its controller state record.
 
-Note: The timer path zeroes the global frame time and does not restore it here.
+Note: The hit delay path zeroes the global frame time and does not restore it here.
 
 ### Barrel_ComputeTargetOffset
 
@@ -477,12 +477,12 @@ Classifies a target into one of the eight tracking kind codes for a route chase 
 
 Behavior:
 
-- Returns 6 when node is 0; 4 or 3 for no target (routeReady set or not); 2 for the bot's own target; 5 for definition kind 5; 7 for type 1615; 1 (only with g_world.visibilityEnabled clear) for a player in controller mode 2 owned by actor, or when actor has renderFlags bit 2 and is not type 202; otherwise 0.
+- Returns 6 when the node is 0; 4 or 3 for no target (top byte of the first goal slot set or not); 2 for the bot's own target; 5 for definition kind 5; 7 for type 1615; 1 (only with g_world.visibilityEnabled clear) for a player in controller mode 2 owned by actor, or when actor has renderFlags bit 2 and is not type 202; otherwise 0.
 
 Parameters:
 
 - `actor`: Actor doing the tracking.
-- `routeChaseBot`: Record supplying node, routeReady and target.
+- `routeChaseBot`: Record supplying the node, goal slots and chased object.
 - `target`: Target to classify, or null.
 
 Returns: The kind code, 0 to 7.
@@ -835,5 +835,5 @@ Note: Despite their names, the two limit globals are passed as the sound volume.
 ## Related
 
 - Uses: [cbarrel_layouts](../../Include/Ai/cbarrel_layouts.md), [output](../../Include/Common/output.md), [route_chase_records](../../Include/Common/route_chase_records.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [sharedplayer](../../Include/Common/sharedplayer.md), [audio](../../Include/Engine/Audio/audio.md), [pak_load](../../Include/Menu/pak_load.md), [teammenu](../../Include/Menu/teammenu.md), [types](../../Include/types.md), [insthdr](../Engine/Instance/insthdr.md)
-- Used By: [collision_ray](../../Include/Anim/collision_ray.md), [Source/Ai/player](player.md), [events](../Engine/events.md), [Source/Engine/scene](../Engine/scene.md)
+- Used By: [turretai_layouts](../../Include/Ai/Enemies/turretai_layouts.md), [collision_ray](../../Include/Anim/collision_ray.md), [Source/Ai/player](player.md), [events](../Engine/events.md), [Source/Engine/scene](../Engine/scene.md)
 - Related Blobs: none

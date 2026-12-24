@@ -14,11 +14,11 @@ Source: `Include/Gfx/player_updatefragtagselection_data.h`
 struct Player1680
 ```
 
-Player fields used by the frag tag selection.
+A player record with the per view matrices at its tail laid over it.
 
 Behavior:
 
-- The frag tag selection reads the camera mount and the view matrices through this layout.
+- Eye marker code reads the camera through player and writes the view matrix of the current buffer.
 
 ## Functions
 
@@ -28,6 +28,6 @@ None.
 
 ## Related
 
-- Uses: [mtx](../Common/mtx.md), [runtime_declarations](../Common/runtime_declarations.md), [types](../types.md)
+- Uses: [aiprofile](../Common/aiprofile.md), [mtx](../Common/mtx.md), [runtime_declarations](../Common/runtime_declarations.md), [types](../types.md)
 - Used By: [Source/Ai/player](../../Source/Ai/player.md), [Source/Frontend/widget](../../Source/Frontend/widget.md)
 - Related Blobs: none

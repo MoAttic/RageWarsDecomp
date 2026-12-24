@@ -8,17 +8,29 @@ Source: `Include/Ai/player_layouts.h`
 
 ## Data
 
-### struct TravelTarget
+### struct RegionColor
 
 ```c
-struct TravelTarget
+struct RegionColor
 ```
 
-The travel target of a scripted player move.
+A color of a level region.
 
 Behavior:
 
-- A travel sequence moves the player toward the position and height of its target for the given duration.
+- Each channel runs from 0 to 255.
+
+### struct RegionSet
+
+```c
+struct RegionSet
+```
+
+The attributes of a level region, as the level data stores them.
+
+Behavior:
+
+- A jump pad travel moves the player toward jumpPadEnd along an arc of jumpPadHeight over jumpPadTime.
 
 ## Functions
 
@@ -28,6 +40,6 @@ None.
 
 ## Related
 
-- Uses: [types](../types.md)
+- Uses: [vector](../Common/vector.md), [types](../types.md)
 - Used By: [Source/Ai/player](../../Source/Ai/player.md)
 - Related Blobs: none

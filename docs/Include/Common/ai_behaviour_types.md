@@ -137,5 +137,5 @@ None.
 ## Related
 
 - Uses: [aiprofile](aiprofile.md), [brain](brain.md), [resident_event_handler](resident_event_handler.md), [sharedplayer](sharedplayer.md), [vector4f](vector4f.md), [rom_callback_word](../Data/rom_callback_word.md), [types](../types.md)
-- Used By: [farthest](../Ai/Nav/farthest.md), [integerstate2c](integerstate2c.md), [attack](../../Source/Ai/Nav/attack.md), [behaviour](../../Source/Ai/Nav/behaviour.md), [targetfollow](../../Source/Ai/Nav/targetfollow.md), [Source/Ai/player](../../Source/Ai/player.md), [Source/Ai/weapon](../../Source/Ai/weapon.md), [weaponai](../../Source/Ai/weaponai.md)
+- Used By: [farthest](../Ai/Nav/farthest.md), [integerstate2c](integerstate2c.md), [route_chase_records](route_chase_records.md), [attack](../../Source/Ai/Nav/attack.md), [behaviour](../../Source/Ai/Nav/behaviour.md), [targetfollow](../../Source/Ai/Nav/targetfollow.md), [Source/Ai/player](../../Source/Ai/player.md), [Source/Ai/weapon](../../Source/Ai/weapon.md), [weaponai](../../Source/Ai/weaponai.md)
 - Related Blobs: none

@@ -287,14 +287,14 @@ Parameters:
 ### MovingAI_InvokeOwnerCallback
 
 ```c
-void MovingAI_InvokeOwnerCallback(void *callbackContext, Shared_CallbackOwner *callbackOwner);
+void MovingAI_InvokeOwnerCallback(void *callbackContext, ActorMotionState *callbackOwner);
 ```
 
 Runs the update callback of the actor's current state.
 
 Behavior:
 
-- Calls `callbackOwner->hook->callback(callbackContext, callbackOwner)` when both pointers are set.
+- Calls `callbackOwner->hooks->onStep(callbackContext, callbackOwner)` when both pointers are set.
 
 Parameters:
 
@@ -483,7 +483,7 @@ Draws every model variant of a multi-variant actor with its shadow.
 
 Behavior:
 
-- For each index below the signed count at `stateE7`, requests that model variant; when it is available, stores it in `info->a` and `info->b`, draws the shadow and draws the model with the actor's matrices, lighting and render pass.
+- For each index below the signed count at `stateE7`, requests that model variant; when it is available, stores it in `info->first` and `info->second`, draws the shadow and draws the model with the actor's matrices, lighting and render pass.
 
 Parameters:
 
@@ -539,7 +539,7 @@ Steers a path-following actor toward its route point, blending direction, speed 
 
 Behavior:
 
-- Within 10.24 times the target's arrival radius (at least 3), advances the route cursor, saves the current direction and angles as blend origins and returns. Otherwise blends the direction (curved when next point flag 2 is set) and normalizes it. With point flag 1 the actor brakes, pauses for `pauseDuration * 15` and accelerates again; without it the speed eases toward `targetSpeed`. `motionState` bit 8 forces speed 0. Writes `nextPosition` (position plus direction, speed and frame time). Point flag 8 sets the yaw toward its heading, else the actor turns toward `nextPosition`; flags 4 and 0x10 drive the two other angles.
+- Within 10.24 times the target's arrival radius (at least 3), advances the route cursor, saves the current direction and angles as blend origins and returns. Otherwise blends the direction (curved when next point flag 2 is set) and normalizes it. With point flag 1 the actor brakes, pauses for `pauseDuration * 15` and accelerates again; without it the speed eases toward `targetSpeed`. actor `motionState` bit 8 forces speed 0. Writes `motion.carried` (position plus direction, speed and frame time). Point flag 8 sets the yaw toward its heading, else the actor turns toward `motion.carried`; flags 4 and 0x10 drive the two other angles.
 
 Parameters:
 
@@ -575,14 +575,14 @@ Chooses the sound of a triggered motion from its stage and mode.
 
 Behavior:
 
-- Reads `kind` (offset 0x37) and `variant` (offset 0x34) of the option record.
+- Reads the stage `motion.state` (offset 0x37) and mode `motion.mode` (offset 0x34) of the option record.
 
 Parameters:
 
 - `context`: Unused.
 - `option`: The actor's state record viewed as sound options.
 
-Returns: For kind 0: 21110 when variant is 1 or 3, else 21100. Kinds 1 and 2: 21140. Kind 3: 21120. Kind 4: 21130. Any other kind: 21100.
+Returns: For stage 0: 21110 when the mode is 1 or 3, else 21100. Stages 1 and 2: 21140. Stage 3: 21120. Stage 4: 21130. Any other stage: 21100.
 
 ### Triggered_TestActorStateCallback
 
@@ -638,6 +638,6 @@ Parameters:
 
 ## Related
 
-- Uses: [Include/Ai/Devices/Movingai/movingai](../../../Include/Ai/Devices/Movingai/movingai.md), [movingai_layouts](../../../Include/Ai/Devices/movingai_layouts.md), [animationtriggerdefinition](../../../Include/Common/animationtriggerdefinition.md), [listheader](../../../Include/Common/listheader.md), [shared_voidcallback](../../../Include/Common/shared_voidcallback.md), [world](../../../Include/Common/world.md), [pak_load](../../../Include/Menu/pak_load.md), [Include/Render/movingai](../../../Include/Render/movingai.md), [track_drawtrackoverlay](../../../Include/Track/track_drawtrackoverlay.md), [types](../../../Include/types.md), [gregion](../../Engine/gregion.md), [Source/Engine/session](../../Engine/session.md)
+- Uses: [Include/Ai/Devices/Movingai/movingai](../../../Include/Ai/Devices/Movingai/movingai.md), [movingai_layouts](../../../Include/Ai/Devices/movingai_layouts.md), [animationtriggerdefinition](../../../Include/Common/animationtriggerdefinition.md), [listheader](../../../Include/Common/listheader.md), [rec](../../../Include/Common/rec.md), [world](../../../Include/Common/world.md), [pak_load](../../../Include/Menu/pak_load.md), [Include/Render/movingai](../../../Include/Render/movingai.md), [track_drawtrackoverlay](../../../Include/Track/track_drawtrackoverlay.md), [types](../../../Include/types.md), [gregion](../../Engine/gregion.md), [Source/Engine/session](../../Engine/session.md)
 - Used By: none
 - Related Blobs: none

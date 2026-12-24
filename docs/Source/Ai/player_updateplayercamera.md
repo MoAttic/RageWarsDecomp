@@ -8,17 +8,29 @@ Source: `Include/Ai/player_updateplayercamera.h`, `Source/Ai/player_updateplayer
 
 ## Data
 
+### struct PlayerIntelligence
+
+```c
+struct PlayerIntelligence
+```
+
+The intelligence block of a player character definition.
+
+Behavior:
+
+- Computer players read their skill, comfort ranges, weapon lists, body size and ammo caps from it.
+
 ### struct Desc
 
 ```c
 struct Desc
 ```
 
-A character description with its ammo caps.
+A character definition: the common intelligence header followed by the player block.
 
 Behavior:
 
-- Ammo limits of a character come from the four caps stored here.
+- Ammo limits of a character come from intelligence.ammoMax.
 
 ### struct ViewTuning
 
@@ -352,6 +364,6 @@ Parameters:
 
 ## Related
 
-- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [playerai_updatedelayeddamage__player](../../Include/Ai/playerai_updatedelayeddamage__player.md), [shared_pickupgoalnode](../../Include/Ai/shared_pickupgoalnode.md), [game_session](../../Include/Common/game_session.md), [gameplay_camera](../../Include/Common/gameplay_camera.md), [player_action_and_pose_views](../../Include/Common/player_action_and_pose_views.md), [small_records](../../Include/Common/small_records.md), [types](../../Include/types.md), [cteamselect](cteamselect.md), [insthdr](../Engine/Instance/insthdr.md), [PLTFMCOL](../Engine/Unicol/PLTFMCOL.md), [instcol](../Engine/Unicol/instcol.md), [gregion](../Engine/gregion.md)
-- Used By: [multiplayeroptions](../../Include/Common/multiplayeroptions.md), [Source/Ai/player](player.md), [Source/Menu/pak](../Menu/pak.md)
+- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [playerai_updatedelayeddamage__player](../../Include/Ai/playerai_updatedelayeddamage__player.md), [game_session](../../Include/Common/game_session.md), [gameplay_camera](../../Include/Common/gameplay_camera.md), [player_action_and_pose_views](../../Include/Common/player_action_and_pose_views.md), [small_records](../../Include/Common/small_records.md), [vector](../../Include/Common/vector.md), [types](../../Include/types.md), [cteamselect](cteamselect.md), [insthdr](../Engine/Instance/insthdr.md), [PLTFMCOL](../Engine/Unicol/PLTFMCOL.md), [instcol](../Engine/Unicol/instcol.md), [gregion](../Engine/gregion.md)
+- Used By: [multiplayeroptions](../../Include/Common/multiplayeroptions.md), [attack_selectweightedattackbehavior](../../Include/Game/attack_selectweightedattackbehavior.md), [Source/Ai/player](player.md), [Source/Menu/pak](../Menu/pak.md)
 - Related Blobs: none
