@@ -14,23 +14,11 @@ Source: `Include/Common/player_join_requests.h`
 struct PlayerJoinRequestEntry
 ```
 
-No docblock yet.
+One pending request for a computer player, with the choices the request menu edits.
 
 Behavior:
 
-- Holds one pending join request with its id, variant words and a short name string.
-
-### struct RequestDrawScreen
-
-```c
-struct RequestDrawScreen
-```
-
-No docblock yet.
-
-Behavior:
-
-- Holds the join request draw screen with its three root nodes, the selected row, a timer and a row count.
+- Holds what is copied into a player slot when the match is seated. A negative id marks an empty request.
 
 ### struct RequestDrawPair
 
@@ -38,11 +26,11 @@ Behavior:
 struct RequestDrawPair
 ```
 
-No docblock yet.
+A pair of image values that the join request rows show for one rank.
 
 Behavior:
 
-- Pairs two model indices that the join request draw code looks up together.
+- Gives the two images of a request row, looked up by the request's rank.
 
 ### struct CourseOptionsScreen
 
@@ -50,11 +38,11 @@ Behavior:
 struct CourseOptionsScreen
 ```
 
-No docblock yet.
+The course options screen, which also lists the join requests on its three rows.
 
 Behavior:
 
-- Holds the course options screen with its course tree handle, mode, three option rows, selected row, timer and step.
+- Holds the screen's course tree, row widgets and the selected row that the join request menus edit.
 
 ## Functions
 

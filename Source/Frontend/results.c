@@ -72,9 +72,9 @@ s32 Results_AnimateResultsOptionsScreen(void *element, void *eventId, s32 delta)
         }
         return 0;
     case 3:
-        if (g_trialCatalogueScreen->wordA58 == 0) {
+        if (g_trialCatalogueScreen->controllerStateActivated == 0) {
             Tsmos_ActivateControllerState();
-            g_trialCatalogueScreen->wordA58 = 1;
+            g_trialCatalogueScreen->controllerStateActivated = 1;
         }
         break;
     case 4:
@@ -922,7 +922,7 @@ s32 Results_ShowResultsPlayerModels(void) {
     i = 0;
     statusOffset = 0;
     previewOffset = 32;
-    g_trialCatalogueScreen->wordA58 = 0;
+    g_trialCatalogueScreen->controllerStateActivated = 0;
 next:
     status = (struct Status *)((char *)g_playerSettings + statusOffset);
     if (status->active == 1) {
@@ -1112,7 +1112,7 @@ void Results_RefreshTrialCharacterPreview(void) {
         trialSelection = g_trialCatalogueScreen->selection;
         entry = &((Shared_Game *)&g_gameSettings)->playerSettings[g_trialCatalogueScreen->player];
         Results_FillTrialPresetWeaponRows(trialSelection);
-        kind = ((PreviewRecord *)Scene_GetBlLevelData(&g_world, trialSelection))->kind;
+        kind = ((PreviewRecord *)Scene_GetBlLevelData(&g_world, trialSelection))->character;
         entry->character = kind;
         portraitIndex = Key_FindKeyIndex((s8)kind);
         scale.x = g_characterPortraitRecords[portraitIndex].scale[0];

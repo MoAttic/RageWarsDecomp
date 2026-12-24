@@ -14,7 +14,7 @@ Source: `Include/Frontend/results_player_panels.h`
 struct ResultsPlayerPanel
 ```
 
-One player's panel on the equipment and results screen, with its preview transform, state, selection, values and item widget.
+One player's panel on the equipment and results screen, with its preview, state, selection, values and item widget.
 
 Behavior:
 

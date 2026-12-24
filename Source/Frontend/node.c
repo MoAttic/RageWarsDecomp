@@ -1335,7 +1335,7 @@ void *Node_GetBankTileTexture(u8 which, s32 group, s32 pass) {
     tile = &((NodeBank *)g_frontendResourceState.Font)[group].tiles[index];
     slot = &slots[index];
     code = 0;
-    if (tile->fmt == 0 || tile->siz == 0) {
+    if (tile->width == 0 || tile->height == 0) {
         return 0;
     }
     texture = &slot->texture;
@@ -1373,7 +1373,7 @@ void *Node_GetBankTileTexture(u8 which, s32 group, s32 pass) {
         XStdio_SeekStream(g_frontendResourceState.In, g_frontendResourceState.Header.CharData + bank->image->base, 0);
         XStdio_ReadStream(((NodeBank *)g_frontendResourceState.Font)[group].offsets[0], size, 1, g_frontendResourceState.In);
         do {
-            sizes[i] = bank->tiles[i].wid * bank->tiles[i].siz;
+            sizes[i] = bank->tiles[i].stride * bank->tiles[i].height;
             sizes[i] = sizes[i] * code / 8;
             bank->offsets[i] = bank->offsets[0] + (bank->tiles[i].offset - bank->image->base);
             i += 1;
@@ -1388,7 +1388,7 @@ void *Node_GetBankTileTexture(u8 which, s32 group, s32 pass) {
                 Tile *big = &((NodeBank *)g_frontendResourceState.Font)[group].tiles[i];
 
                 Frontend_ClearOwnedImage(&scratch);
-                Frontend_ConfigureOwnedImage((struct Config *)&scratch, kind, big->fmt, big->siz, big->wid, big->siz, 0, sizes[i],
+                Frontend_ConfigureOwnedImage((struct Config *)&scratch, kind, big->width, big->height, big->stride, big->height, 0, sizes[i],
                               (int)((NodeBank *)g_frontendResourceState.Font)[group].offsets[i], 0, image->depth * 2,
                               (int)((NodeBank *)g_frontendResourceState.Font)[group].listsByPass[pass], image->depth);
                 Image_SwizzleImage(&scratch);
@@ -1400,8 +1400,8 @@ void *Node_GetBankTileTexture(u8 which, s32 group, s32 pass) {
         g_frontendResourceState.In = 0;
         bank->loaded = 1;
     }
-    bytes = tile->wid * tile->siz * code >> 3;
-    Frontend_ConfigureOwnedImage((struct Config *)texture, kind, tile->fmt, tile->siz, tile->wid, tile->siz, 0,
+    bytes = tile->stride * tile->height * code >> 3;
+    Frontend_ConfigureOwnedImage((struct Config *)texture, kind, tile->width, tile->height, tile->stride, tile->height, 0,
                   bytes, (int)((NodeBank *)g_frontendResourceState.Font)[group].offsets[which], 0,
                   image->depth * 2, (int)((NodeBank *)g_frontendResourceState.Font)[group].listsByPass[pass], image->depth);
     Smp_SetImageStateWord(0);

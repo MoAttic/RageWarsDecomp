@@ -14,7 +14,7 @@ Source: `Include/Frontend/text_render.h`
 struct TextWidget
 ```
 
-Text widget payload following the common widget bounds and transform.
+A text widget: the common tree links, bounds and transform followed by the text styles and string.
 
 Behavior:
 
@@ -26,7 +26,7 @@ Behavior:
 struct TextSprite
 ```
 
-One queued glyph, with resolved position, dimensions and packed colour.
+One queued glyph, with its resolved position, dimensions and packed colour.
 
 Behavior:
 

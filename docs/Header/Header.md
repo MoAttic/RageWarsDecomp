@@ -901,9 +901,7 @@ Page: [integerstate2c](../Include/Common/integerstate2c.md)
 
 Page: [label](../Include/Common/label.md)
 
-- [label struct Object49C](../Include/Common/label.md#struct-object49c): No docblock yet.
-- [label struct ProfileStatisticsScreen](../Include/Common/label.md#struct-profilestatisticsscreen): No docblock yet.
-- [label struct MenuFrontendRefreshUnlockedFocusLabel](../Include/Common/label.md#struct-menufrontendrefreshunlockedfocuslabel): No docblock yet.
+- [label struct ProfileStatisticsScreen](../Include/Common/label.md#struct-profilestatisticsscreen): The player record screen block, which overlays the focus menu block and adds the text of the five statistics.
 
 ## Include/Common/legacy_collision_actor.h
 
@@ -1075,10 +1073,9 @@ Page: [menu_match_globals](../Include/Common/menu_match_globals.md)
 
 Page: [menu_model_preview](../Include/Common/menu_model_preview.md)
 
-- [menu_model_preview struct Pulse](../Include/Common/menu_model_preview.md#struct-pulse): No docblock yet.
-- [menu_model_preview struct MenuModelItem](../Include/Common/menu_model_preview.md#struct-menumodelitem): No docblock yet.
-- [menu_model_preview struct MenuModelScreen](../Include/Common/menu_model_preview.md#struct-menumodelscreen): No docblock yet.
-- [menu_model_preview struct ObjectB8](../Include/Common/menu_model_preview.md#struct-objectb8): No docblock yet.
+- [menu_model_preview struct Pulse](../Include/Common/menu_model_preview.md#struct-pulse): Pulsing highlight state that refers to a light or menu widget and keeps the current animation phase.
+- [menu_model_preview struct MenuModelItem](../Include/Common/menu_model_preview.md#struct-menumodelitem): A model shown in a menu preview, 0xBC bytes, with its placement, motion, model and draw matrices.
+- [menu_model_preview struct MenuModelScreen](../Include/Common/menu_model_preview.md#struct-menumodelscreen): The camera record that menu model previews draw with, seen through the fields they read.
 
 ## Include/Common/menu_options_and_results.h
 
@@ -1375,7 +1372,7 @@ Page: [pak_menu](../Include/Common/pak_menu.md)
 
 Page: [pak_player_panel](../Include/Common/pak_player_panel.md)
 
-- [pak_player_panel struct LinkedProfileOwnerRecord](../Include/Common/pak_player_panel.md#struct-linkedprofileownerrecord): No docblock yet.
+- [pak_player_panel struct LinkedProfileOwnerRecord](../Include/Common/pak_player_panel.md#struct-linkedprofileownerrecord): A 400 byte saved profile read from the profile's time word on, so it ends with the next profile's name.
 
 ## Include/Common/pak_profile_load.h
 
@@ -1440,10 +1437,9 @@ Page: [player_item_inventory](../Include/Common/player_item_inventory.md)
 
 Page: [player_join_requests](../Include/Common/player_join_requests.md)
 
-- [player_join_requests struct PlayerJoinRequestEntry](../Include/Common/player_join_requests.md#struct-playerjoinrequestentry): No docblock yet.
-- [player_join_requests struct RequestDrawScreen](../Include/Common/player_join_requests.md#struct-requestdrawscreen): No docblock yet.
-- [player_join_requests struct RequestDrawPair](../Include/Common/player_join_requests.md#struct-requestdrawpair): No docblock yet.
-- [player_join_requests struct CourseOptionsScreen](../Include/Common/player_join_requests.md#struct-courseoptionsscreen): No docblock yet.
+- [player_join_requests struct PlayerJoinRequestEntry](../Include/Common/player_join_requests.md#struct-playerjoinrequestentry): One pending request for a computer player, with the choices the request menu edits.
+- [player_join_requests struct RequestDrawPair](../Include/Common/player_join_requests.md#struct-requestdrawpair): A pair of image values that the join request rows show for one rank.
+- [player_join_requests struct CourseOptionsScreen](../Include/Common/player_join_requests.md#struct-courseoptionsscreen): The course options screen, which also lists the join requests on its three rows.
 
 ## Include/Common/player_pool_and_inode_cache_views.h
 
@@ -1584,12 +1580,12 @@ Page: [results_text](../Include/Common/results_text.md)
 
 Page: [resultsoptionsscreen](../Include/Common/resultsoptionsscreen.md)
 
-- [resultsoptionsscreen struct ResultsOptionsScreen](../Include/Common/resultsoptionsscreen.md#struct-resultsoptionsscreen): No docblock yet.
-- [resultsoptionsscreen struct PlayerSettingsOptionRow](../Include/Common/resultsoptionsscreen.md#struct-playersettingsoptionrow): No docblock yet.
-- [resultsoptionsscreen struct Pair](../Include/Common/resultsoptionsscreen.md#struct-pair): No docblock yet.
-- [resultsoptionsscreen struct ResultsOptionEntry](../Include/Common/resultsoptionsscreen.md#struct-resultsoptionentry): No docblock yet.
-- [resultsoptionsscreen struct TableFrontendMarkLinkedTrialsAvailable](../Include/Common/resultsoptionsscreen.md#struct-tablefrontendmarklinkedtrialsavailable): No docblock yet.
-- [resultsoptionsscreen struct RecordFrontendFillTrialPresetWeaponRows](../Include/Common/resultsoptionsscreen.md#struct-recordfrontendfilltrialpresetweaponrows): No docblock yet.
+- [resultsoptionsscreen struct ResultsOptionsScreen](../Include/Common/resultsoptionsscreen.md#struct-resultsoptionsscreen): The results options screen, with its preview panels, sliding side panels, cursor, text buffers and banner state.
+- [resultsoptionsscreen struct PlayerSettingsOptionRow](../Include/Common/resultsoptionsscreen.md#struct-playersettingsoptionrow): The portrait record of one character, 0x70 bytes, with its preview placement for each of four players.
+- [resultsoptionsscreen struct Pair](../Include/Common/resultsoptionsscreen.md#struct-pair): Two 32-bit values followed by a third word that reads as one id or as two halfwords.
+- [resultsoptionsscreen struct ResultsOptionEntry](../Include/Common/resultsoptionsscreen.md#struct-resultsoptionentry): One 28 byte node of the trial catalogue, with its widget id and stage selection.
+- [resultsoptionsscreen struct TableFrontendMarkLinkedTrialsAvailable](../Include/Common/resultsoptionsscreen.md#struct-tablefrontendmarklinkedtrialsavailable): A link table row that lists the first trial and up to three follow-up trials that unlock together.
+- [resultsoptionsscreen struct RecordFrontendFillTrialPresetWeaponRows](../Include/Common/resultsoptionsscreen.md#struct-recordfrontendfilltrialpresetweaponrows): The level data preset of a trial, seen from its weapon list.
 
 ## Include/Common/rg.h
 
@@ -2799,7 +2795,7 @@ Page: [frontend_dispatchplayercountevent](../Include/Frontend/frontend_dispatchp
 Page: [frontend_drawmodelpreview](../Include/Frontend/frontend_drawmodelpreview.md)
 
 - [frontend_drawmodelpreview struct PreviewActorDefinition](../Include/Frontend/frontend_drawmodelpreview.md#struct-previewactordefinition): The 0x188 byte actor definition a model preview copies in to describe the actor it shows.
-- [frontend_drawmodelpreview struct ModelPreviewActor](../Include/Frontend/frontend_drawmodelpreview.md#struct-modelpreviewactor): The stripped down level actor a model preview embeds, with its position, motion, transform, animation and render state.
+- [frontend_drawmodelpreview struct ModelPreviewActor](../Include/Frontend/frontend_drawmodelpreview.md#struct-modelpreviewactor): The 0x2E8 byte level actor a model preview embeds, laid out as LevelActor so the object functions can drive it.
 - [frontend_drawmodelpreview struct ModelPreview](../Include/Frontend/frontend_drawmodelpreview.md#struct-modelpreview): A model preview with its actor kind, actor definition copy, embedded actor, position, facing, angle and pitch.
 
 ## Include/Frontend/game_options_labels.h
@@ -2841,11 +2837,11 @@ Page: [menuimage](../Source/Frontend/menuimage.md)
 
 Page: [node_layouts](../Include/Frontend/node_layouts.md)
 
-- [node_layouts struct NodeTexture](../Include/Frontend/node_layouts.md#struct-nodetexture): The 0x20 byte texture block embedded in a texture slot.
-- [node_layouts struct TextureSlot](../Include/Frontend/node_layouts.md#struct-textureslot): One loaded texture slot with its use stamp, flags and texture block.
-- [node_layouts struct Tile](../Include/Frontend/node_layouts.md#struct-tile): One tile of a bank image with its data offset, format, size and width.
-- [node_layouts struct BankImage](../Include/Frontend/node_layouts.md#struct-bankimage): The header of one bank image with its depth, metadata, base and size.
-- [node_layouts struct NodeBank](../Include/Frontend/node_layouts.md#struct-nodebank): A node bank holding 96 tiles and their data offsets, the texture slots and lists of each pass, and the current image.
+- [node_layouts struct NodeTexture](../Include/Frontend/node_layouts.md#struct-nodetexture): The 0x20 byte image record of a glyph texture, as the image functions build and release it.
+- [node_layouts struct TextureSlot](../Include/Frontend/node_layouts.md#struct-textureslot): One loaded glyph texture with its use stamp, flags and image record.
+- [node_layouts struct Tile](../Include/Frontend/node_layouts.md#struct-tile): One glyph tile of a bank with its data offset and size.
+- [node_layouts struct BankImage](../Include/Frontend/node_layouts.md#struct-bankimage): The archive record of one bank with its palette size and data span.
+- [node_layouts struct NodeBank](../Include/Frontend/node_layouts.md#struct-nodebank): A 0x49C byte bank of 96 glyph tiles with their data pointers, texture slots and colour lists per pass.
 
 ## Include/Frontend/player_menu_records.h
 
@@ -2868,13 +2864,13 @@ Page: [playmodemenu_state](../Include/Frontend/playmodemenu_state.md)
 
 Page: [results_layouts](../Include/Frontend/results_layouts.md)
 
-- [results_layouts struct PreviewRecord](../Include/Frontend/results_layouts.md#struct-previewrecord): Partial view of a results preview record whose kind byte sits at offset 4.
+- [results_layouts struct PreviewRecord](../Include/Frontend/results_layouts.md#struct-previewrecord): The leading fields of a trial's level data preset, up to the character the preview shows.
 
 ## Include/Frontend/results_player_panels.h
 
 Page: [results_player_panels](../Include/Frontend/results_player_panels.md)
 
-- [results_player_panels struct ResultsPlayerPanel](../Include/Frontend/results_player_panels.md#struct-resultsplayerpanel): One player's panel on the equipment and results screen, with its preview transform, state, selection, values and item widget.
+- [results_player_panels struct ResultsPlayerPanel](../Include/Frontend/results_player_panels.md#struct-resultsplayerpanel): One player's panel on the equipment and results screen, with its preview, state, selection, values and item widget.
 - [results_player_panels struct FourPlayerResultsScreen](../Include/Frontend/results_player_panels.md#struct-fourplayerresultsscreen): The four player equipment and results screen, with four player panels, the shared arrows and state, and four badge models.
 
 ## Include/Frontend/results_setup_text.h
@@ -2897,14 +2893,14 @@ Page: [screen](../Include/Frontend/screen.md)
 
 Page: [text_render](../Include/Frontend/text_render.md)
 
-- [text_render struct TextWidget](../Include/Frontend/text_render.md#struct-textwidget): Text widget payload following the common widget bounds and transform.
-- [text_render struct TextSprite](../Include/Frontend/text_render.md#struct-textsprite): One queued glyph, with resolved position, dimensions and packed colour.
+- [text_render struct TextWidget](../Include/Frontend/text_render.md#struct-textwidget): A text widget: the common tree links, bounds and transform followed by the text styles and string.
+- [text_render struct TextSprite](../Include/Frontend/text_render.md#struct-textsprite): One queued glyph, with its resolved position, dimensions and packed colour.
 
 ## Include/Frontend/widget_layouts.h
 
 Page: [widget_layouts](../Include/Frontend/widget_layouts.md)
 
-- [widget_layouts struct DraftWidget](../Include/Frontend/widget_layouts.md#struct-draftwidget): A draft widget with parent, next and child links, an id, type, flags, bounds and the normal, selected and disabled states.
+- [widget_layouts struct DraftWidget](../Include/Frontend/widget_layouts.md#struct-draftwidget): A widget with tree links, id, type, flags, bounds, transform and the normal, selected and disabled states.
 
 ## Include/Fx/eu_screen_message_setup.h
 

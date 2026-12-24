@@ -14,7 +14,7 @@ Source: `Include/Frontend/widget_layouts.h`
 struct DraftWidget
 ```
 
-A draft widget with parent, next and child links, an id, type, flags, bounds and the normal, selected and disabled states.
+A widget with tree links, id, type, flags, bounds, transform and the normal, selected and disabled states.
 
 Behavior:
 

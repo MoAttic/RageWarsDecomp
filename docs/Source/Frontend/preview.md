@@ -135,7 +135,7 @@ Parameters:
 ### Preview_SetPreviewTransformUpdate
 
 ```c
-void Preview_SetPreviewTransformUpdate(struct Object49C *object, s32 value);
+void Preview_SetPreviewTransformUpdate(struct ModelPreview *preview, s32 value);
 ```
 
 Controls whether a preview reapplies root motion and pitch on every draw.
@@ -146,7 +146,7 @@ Behavior:
 
 Parameters:
 
-- `object`: preview, viewed by its flag offset.
+- `preview`: preview to update.
 - `value`: nonzero to recompute on every draw.
 
 ### Preview_SelectPreviewModel

@@ -14,11 +14,11 @@ Source: `Include/Frontend/results_layouts.h`
 struct PreviewRecord
 ```
 
-Partial view of a results preview record whose kind byte sits at offset 4.
+The leading fields of a trial's level data preset, up to the character the preview shows.
 
 Behavior:
 
-- Lets the results screen read what kind of preview a record holds.
+- Lets the results screen read which character a trial uses.
 
 ## Functions
 

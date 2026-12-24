@@ -14,11 +14,11 @@ Source: `Include/Common/menu_model_preview.h`
 struct Pulse
 ```
 
-No docblock yet.
+Pulsing highlight state that refers to a light or menu widget and keeps the current animation phase.
 
 Behavior:
 
-- Pulsing highlight state that refers to a light or menu widget and keeps the current animation phase.
+- Lets a menu screen pulse one widget without a timer of its own.
 
 ### struct MenuModelItem
 
@@ -26,11 +26,11 @@ Behavior:
 struct MenuModelItem
 ```
 
-No docblock yet.
+A model shown in a menu preview, 0xBC bytes, with its placement, motion, model and draw matrices.
 
 Behavior:
 
-- Model shown in a menu preview, with scale, position, rotation and rotation speed vectors, a model handle and two transform matrices.
+- Holds what a menu screen needs to place, spin and draw one model, and screens keep each one in a 0xC0 byte slot.
 
 ### struct MenuModelScreen
 
@@ -38,23 +38,11 @@ Behavior:
 struct MenuModelScreen
 ```
 
-No docblock yet.
+The camera record that menu model previews draw with, seen through the fields they read.
 
 Behavior:
 
-- Menu model preview screen holding the heading, camera matrix, viewport width and height and two matrices.
-
-### struct ObjectB8
-
-```c
-struct ObjectB8
-```
-
-No docblock yet.
-
-Behavior:
-
-- Object view exposing a single integer value at offset 0xB8.
+- Supplies the view rotation, viewport size and projection matrices that place preview models on screen.
 
 ## Functions
 

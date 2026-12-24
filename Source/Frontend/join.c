@@ -62,7 +62,7 @@ s32 Frontend_SelectPreviousJoinModel(void *element, void *eventId, void *eventPa
         *g_rewardItemTiers[variant][id].text
 #endif
     );
-    g_joinRequestEntries[g_courseOptionsScreen->selection].variantC = variant;
+    g_joinRequestEntries[g_courseOptionsScreen->selection].seatVariant = variant;
     Join_UpdateJoinRequestDisplay(g_courseOptionsScreen->selection);
     SoundElement_PlayFlatSound(3713);
     return 0;
@@ -112,7 +112,7 @@ s32 Frontend_SelectNextJoinModel(void *element, void *eventId, void *eventPayloa
         *g_rewardItemTiers[variant][id].text
 #endif
     );
-    g_joinRequestEntries[g_courseOptionsScreen->selection].variantC = variant;
+    g_joinRequestEntries[g_courseOptionsScreen->selection].seatVariant = variant;
     id = g_courseOptionsScreen->selection;
     Join_UpdateJoinRequestDisplay(id);
     SoundElement_PlayFlatSound(3713);
@@ -137,7 +137,7 @@ enum { DRAW_ICON=909, DRAW_NAME=911, DRAW_VARIANT=910, DRAW_FIRST=912, DRAW_SECO
  */
 void Join_UpdateJoinRequestDisplay(s32 index) {
     void *window;
-    RequestDrawScreen *screen;
+    struct CourseOptionsScreen *screen;
     MenuWidget *widget;
     s32 model;
     char *name;
@@ -145,9 +145,9 @@ void Join_UpdateJoinRequestDisplay(s32 index) {
     void *widgetObject;
     void *variantObject;
     char ***variantSlot;
-    screen = (RequestDrawScreen *)g_courseOptionsScreen;
-    window = screen->roots[index];
-    if (screen->count < index || g_joinRequestEntries[index].id < 0) {
+    screen = g_courseOptionsScreen;
+    window = screen->rows[index];
+    if (screen->step < index || g_joinRequestEntries[index].id < 0) {
         Widget_SetWidgetFlag08(window, 0);
     } else {
         widgetObject = Node_FindWidgetByResourceId(window, DRAW_ICON);
@@ -182,11 +182,11 @@ void Join_UpdateJoinRequestDisplay(s32 index) {
         widgetObject = Node_FindWidgetByResourceId(window, DRAW_FIRST);
         widget = widgetObject;
         widget->alpha = 125;
-        widget->value = g_joinRequestDrawPairs[g_joinRequestEntries[index].word8].first;
+        widget->value = g_joinRequestDrawPairs[g_joinRequestEntries[index].rank].first;
         widgetObject = Node_FindWidgetByResourceId(window, DRAW_SECOND);
         widget = widgetObject;
         widget->alpha = 125;
-        widget->value = g_joinRequestDrawPairs[g_joinRequestEntries[index].word8].second;
+        widget->value = g_joinRequestDrawPairs[g_joinRequestEntries[index].rank].second;
     }
 }
 
@@ -214,8 +214,8 @@ void Join_SeatJoinRequests(void) {
                 player->slot = slot;
                 player->character = g_joinRequestEntries[i].id;
                 player->team = g_joinRequestEntries[i].variant;
-                player->rank = g_joinRequestEntries[i].word8;
-                player->variant = g_joinRequestEntries[i].variantC;
+                player->rank = g_joinRequestEntries[i].rank;
+                player->variant = g_joinRequestEntries[i].seatVariant;
                 XPlus_CopyString(player->name, (u8 *)g_joinRequestEntries[i].name);
                 slot--;
             }
@@ -356,9 +356,9 @@ void Join_RandomizeJoinRequestEntries(s32 count, s32 level) {
     }
     for (i = 0; i < count; i++) {
         tier = points[i] / 10;
-        g_joinRequestEntries[i].word8 = 4;
+        g_joinRequestEntries[i].rank = 4;
         g_joinRequestEntries[i].variant = tier;
-        g_joinRequestEntries[i].variantC = tier;
+        g_joinRequestEntries[i].seatVariant = tier;
         do {
             pick = Graphu64_NextRandom() % 17;
             g_joinRequestEntries[i].id = g_rewardItemTiers[tier][pick].id;
@@ -429,9 +429,9 @@ void Join_RandomizeJoinRequestEntries(s32 count, s32 level) {
     }
     for (i = 0; i < count; i++) {
         tier = points[i] / 10;
-        g_joinRequestEntries[i].word8 = 4;
+        g_joinRequestEntries[i].rank = 4;
         g_joinRequestEntries[i].variant = tier;
-        g_joinRequestEntries[i].variantC = tier;
+        g_joinRequestEntries[i].seatVariant = tier;
         do {
             pick = Graphu64_NextRandom() % 17;
             g_joinRequestEntries[i].id = g_rewardItemTiers[tier][pick].id;
@@ -451,8 +451,8 @@ void Join_ResetJoinRequestEntries(void) {
     for (i = 0; i < 3; i++) {
         g_joinRequestEntries[i].id = -1;
         g_joinRequestEntries[i].variant = 0;
-        g_joinRequestEntries[i].word8 = 0;
-        g_joinRequestEntries[i].variantC = 0;
+        g_joinRequestEntries[i].rank = 0;
+        g_joinRequestEntries[i].seatVariant = 0;
     }
 }
 /**
@@ -1164,7 +1164,7 @@ s32 Join_SelectPreviousUsJoinModel(void *sender, void *context, void *argument, 
     g_joinRequestEntries[g_courseOptionsScreen->selection].id = id;
     XPlus_CopyString(g_joinRequestEntries[g_courseOptionsScreen->selection].name,
                     *g_rewardItemTiers[variant][id].text);
-    g_joinRequestEntries[g_courseOptionsScreen->selection].variantC = variant;
+    g_joinRequestEntries[g_courseOptionsScreen->selection].seatVariant = variant;
     Join_UpdateJoinRequestDisplay(g_courseOptionsScreen->selection);
     SoundElement_PlayFlatSound(3713);
     return 0;
@@ -1211,7 +1211,7 @@ s32 CJoinCharacter_CycleModelSelection(void *element, void *eventId, void *event
     g_joinRequestEntries[g_courseOptionsScreen->selection].variant = variant;
     g_joinRequestEntries[g_courseOptionsScreen->selection].id = id;
     XPlus_CopyString(g_joinRequestEntries[g_courseOptionsScreen->selection].name, *g_rewardItemTiers[variant][id].text);
-    g_joinRequestEntries[g_courseOptionsScreen->selection].variantC = variant;
+    g_joinRequestEntries[g_courseOptionsScreen->selection].seatVariant = variant;
     id = g_courseOptionsScreen->selection;
     Join_UpdateJoinRequestDisplay(id);
     SoundElement_PlayFlatSound(3713);

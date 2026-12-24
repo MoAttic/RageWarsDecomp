@@ -8,41 +8,17 @@ Source: `Include/Common/label.h`
 
 ## Data
 
-### struct Object49C
-
-```c
-struct Object49C
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of an overlay object that exposes the value word at offset 0x49C.
-
 ### struct ProfileStatisticsScreen
 
 ```c
 struct ProfileStatisticsScreen
 ```
 
-No docblock yet.
+The player record screen block, which overlays the focus menu block and adds the text of the five statistics.
 
 Behavior:
 
-- Profile statistics screen holding a handle, an index and the formatted kills, wins, deaths, score and count text buffers.
-
-### struct MenuFrontendRefreshUnlockedFocusLabel
-
-```c
-struct MenuFrontendRefreshUnlockedFocusLabel
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a menu used to refresh the unlocked focus label, exposing the focused widget, its label and the player index.
+- Keeps the screen's root, menu widgets, preview model, transition state and formatted statistics, which the focus functions read and fill.
 
 ## Functions
 

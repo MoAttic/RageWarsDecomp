@@ -18,7 +18,7 @@ The 0x188 byte actor definition a model preview copies in to describe the actor 
 
 Behavior:
 
-- Gives the preview its actor kind, flags and bounds, which the preview's embedded actor is built from.
+- Gives the preview its actor kind, flags, bounds and scale, which the preview's embedded actor is built from.
 
 ### struct ModelPreviewActor
 
@@ -26,7 +26,7 @@ Behavior:
 struct ModelPreviewActor
 ```
 
-The stripped down level actor a model preview embeds, with its position, motion, transform, animation and render state.
+The 0x2E8 byte level actor a model preview embeds, laid out as LevelActor so the object functions can drive it.
 
 Behavior:
 
@@ -52,6 +52,6 @@ None.
 
 ## Related
 
-- Uses: [label](../Common/label.md)
+- Uses: [label](../Common/label.md), [route_cursor](../Common/route_cursor.md)
 - Used By: [equip](../../Source/Frontend/equip.md), [Source/Frontend/player](../../Source/Frontend/player.md), [preview](../../Source/Frontend/preview.md), [Source/Frontend/results](../../Source/Frontend/results.md), [Source/Menu/character](../../Source/Menu/character.md), [character_unlocks](../../Source/Menu/character_unlocks.md), [Source/menu](../../Source/menu.md)
 - Related Blobs: none

@@ -14,11 +14,11 @@ Source: `Include/Common/pak_player_panel.h`
 struct LinkedProfileOwnerRecord
 ```
 
-No docblock yet.
+A 400 byte saved profile read from the profile's time word on, so it ends with the next profile's name.
 
 Behavior:
 
-- Views a 400 byte profile record that is linked to an owner and exposes its id, kind, slot and place.
+- Matches a profile to its owner by id and owner kind, and callers MUST step through records 400 bytes apart.
 
 ## Functions
 

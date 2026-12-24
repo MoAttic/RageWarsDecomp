@@ -52,7 +52,7 @@ Returns: the stored model id; 0 or less means no model.
 ### Model_SetPreviewRenderFlags
 
 ```c
-void Model_SetPreviewRenderFlags(struct ObjectB8 *object, s32 value);
+void Model_SetPreviewRenderFlags(struct MenuModelItem *object, s32 value);
 ```
 
 Writes the render flags word at offset 0xB8 of a preview record.

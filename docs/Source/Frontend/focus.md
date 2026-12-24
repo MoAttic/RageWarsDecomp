@@ -15,14 +15,14 @@ None.
 ### Focus_GetStatisticsScreen
 
 ```c
-static __inline__ MenuFrontendRefreshUnlockedFocusLabel *Focus_GetStatisticsScreen(void);
+static __inline__ ProfileStatisticsScreen *Focus_GetStatisticsScreen(void);
 ```
 
-Views the profile statistics screen block as a focus label screen.
+Views the profile statistics screen block with its statistics fields.
 
 Behavior:
 
-- Returns the global screen pointer retyped; no side effects.
+- Returns the global screen pointer retyped; no side effects. Callers MAY use the result only while the screen is allocated.
 
 Returns: the block, or null when the screen is not allocated.
 

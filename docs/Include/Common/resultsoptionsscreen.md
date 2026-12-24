@@ -14,11 +14,11 @@ Source: `Include/Common/resultsoptionsscreen.h`
 struct ResultsOptionsScreen
 ```
 
-No docblock yet.
+The results options screen, with its preview panels, sliding side panels, cursor, text buffers and banner state.
 
 Behavior:
 
-- State of the results options screen that holds its two sliding panels, focus item, heading and time text and banner blink timers.
+- Holds everything the trial catalogue screen animates and edits between its creation and release.
 
 ### struct PlayerSettingsOptionRow
 
@@ -26,11 +26,11 @@ Behavior:
 struct PlayerSettingsOptionRow
 ```
 
-No docblock yet.
+The portrait record of one character, 0x70 bytes, with its preview placement for each of four players.
 
 Behavior:
 
-- Row of the player settings options that stores a portrait image id and per-slot scale, distance, position and light values.
+- Gives a preview its portrait image and each player its scale, distance, position and light values.
 
 ### struct Pair
 
@@ -38,11 +38,11 @@ Behavior:
 struct Pair
 ```
 
-No docblock yet.
+Two 32-bit values followed by a third word that reads as one id or as two halfwords.
 
 Behavior:
 
-- Record of two 32-bit values followed by a third word that can be read as one id or as a high and low halfword pair.
+- Carries a keyed value pair whose third word callers MAY read whole or by half.
 
 ### struct ResultsOptionEntry
 
@@ -50,11 +50,11 @@ Behavior:
 struct ResultsOptionEntry
 ```
 
-No docblock yet.
+One 28 byte node of the trial catalogue, with its widget id and stage selection.
 
 Behavior:
 
-- One 28-byte unlock node of the trial catalogue that stores an id and two linked values.
+- Maps a catalogue cursor position to its widget and to the stage it selects.
 
 ### struct TableFrontendMarkLinkedTrialsAvailable
 
@@ -62,11 +62,11 @@ Behavior:
 struct TableFrontendMarkLinkedTrialsAvailable
 ```
 
-No docblock yet.
+A link table row that lists the first trial and up to three follow-up trials that unlock together.
 
 Behavior:
 
-- Link table row that lists the first trial and up to three follow-up trials that become available together.
+- Tells which trials become available when the first one is finished.
 
 ### struct RecordFrontendFillTrialPresetWeaponRows
 
@@ -74,11 +74,11 @@ Behavior:
 struct RecordFrontendFillTrialPresetWeaponRows
 ```
 
-No docblock yet.
+The level data preset of a trial, seen from its weapon list.
 
 Behavior:
 
-- Trial preset record whose eight halfword items supply the weapon rows that the frontend fills in.
+- Supplies the weapon rows that the frontend lists for a trial.
 
 ## Functions
 

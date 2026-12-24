@@ -34,8 +34,8 @@ s32 Model_GetModelRecordCount(s32 *record) {
  * @param object preview record.
  * @param value flags word to store.
  */
-void Model_SetPreviewRenderFlags(struct ObjectB8 *object, s32 value) {
-    object->value = value;
+void Model_SetPreviewRenderFlags(struct MenuModelItem *object, s32 value) {
+    object->flags = value;
 }
 
 /**

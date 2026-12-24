@@ -18,7 +18,7 @@ typedef struct FrontendModelHeader {
  * @param expected character the actor definition must have.
  */
 void Preview_SelectMatchingPreviewModel(ModelPreview *preview, s32 id, s32 extra, s32 expected) {
-    ModelPreviewActor *previewState = &preview->sub190;
+    ModelPreviewActor *previewState = &preview->actor;
     Shared_World *scene = &g_world;
     struct SceneModelIdTable *list = scene->modelIds;
     s32 count = list->count;
@@ -72,7 +72,7 @@ void Preview_DrawModelPreview(ModelPreview *self) {
     ModelPreviewActor *draw;
     s32 saved;
     view = g_fallbackScreenMessageEmitter;
-    draw = &self->sub190;
+    draw = &self->actor;
     if (self->modelLoaded != 0) {
         saved = g_geometryFogEffectEnabled;
         g_geometryFogEffectEnabled = 0;
@@ -148,7 +148,7 @@ void *Preview_InitModelPreview(ModelPreview *self, s32 id, s32 modelKind, s32 pr
     gSPMatrix(g, &view->matrices[g_lightingBufferIndex], G_MTX_LOAD | G_MTX_PROJECTION);
     self->updatePose = 1;
     self->pitchDegrees = pitchDegrees;
-    draw = &self->sub190;
+    draw = &self->actor;
     source = Scene_FindActorDefinition(&g_world, id, modelKind);
     if (source == 0) {
         self->modelLoaded = 0;
@@ -157,15 +157,15 @@ void *Preview_InitModelPreview(ModelPreview *self, s32 id, s32 modelKind, s32 pr
     self->angleDegrees = scale;
     self->actorKind = id;
     self->modelLoaded = 1;
-    self->copy4 = *source;
+    self->definition = *source;
     self->position = position;
     self->facing = facing;
-    self->copy4.kind = 0;
-    self->copy4.gate = 0;
-    self->copy4.flags = 0;
-    self->copy4.boundsA = 0;
-    self->copy4.boundsB = 0;
-    self->copy4.presetFloat = 10240.0f;
+    self->definition.kind = 0;
+    self->definition.gate = 0;
+    self->definition.flags = 0;
+    self->definition.boundsA = 0;
+    self->definition.boundsB = 0;
+    self->definition.presetFloat = 10240.0f;
     ratio = view->width / (f32)g_hudReferenceViewportWidth;
     scales.x = self->position.x * ratio;
     scales.z = self->position.z * ratio;
@@ -173,13 +173,13 @@ void *Preview_InitModelPreview(ModelPreview *self, s32 id, s32 modelKind, s32 pr
     draw->scale = scales;
     local70 = self->facing;
     Graphu64_TransformPoint(&view->camera, &local70, &local80);
-    Gobjinst_InitializeActor(draw, -1, previewModelId, g_defaultCameraSurfaceType, &self->copy4, -1, 0, self->angleDegrees * 0.017453294f, local80, 0,
+    Gobjinst_InitializeActor(draw, -1, previewModelId, g_defaultCameraSurfaceType, &self->definition, -1, 0, self->angleDegrees * 0.017453294f, local80, 0,
                      self->position, local60, 0);
     Gobjinst_DispatchActorTypeUpdate(draw);
     if (self->actorKind == 9) {
         Preview_SelectPreviewModel(self, previewModelId, extra, modelKind);
     }
-    return &self->copy4;
+    return &self->definition;
 }
 
 /**
@@ -215,11 +215,11 @@ void Preview_SetPreviewAngle(ModelPreview *preview, s32 angle) {
 /**
  * Controls whether a preview reapplies root motion and pitch on every draw.
  * @behavior Writes the pose update flag. With zero the pose is recomputed only while no animation is pending.
- * @param object preview, viewed by its flag offset.
+ * @param preview preview to update.
  * @param value nonzero to recompute on every draw.
  */
-void Preview_SetPreviewTransformUpdate(struct Object49C *object, s32 value) {
-    object->value = value;
+void Preview_SetPreviewTransformUpdate(struct ModelPreview *preview, s32 value) {
+    preview->updatePose = value;
 }
 
 /**
@@ -231,7 +231,7 @@ void Preview_SetPreviewTransformUpdate(struct Object49C *object, s32 value) {
  * @param expected character the actor definition must have.
  */
 void Preview_SelectPreviewModel(ModelPreview *preview, s32 id, s32 extra, s32 expected) {
-    preview->sub190.type = 0xFFFF;
+    preview->actor.type = 0xFFFF;
     Preview_SelectMatchingPreviewModel(preview, id, extra, expected);
 }
 

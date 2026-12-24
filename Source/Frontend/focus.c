@@ -6,11 +6,11 @@
 
 /* unit FOCUS.CPP */
 /**
- * Views the profile statistics screen block as a focus label screen.
- * @behavior Returns the global screen pointer retyped; no side effects.
+ * Views the profile statistics screen block with its statistics fields.
+ * @behavior Returns the global screen pointer retyped; no side effects. Callers MAY use the result only while the screen is allocated.
  * @return the block, or null when the screen is not allocated.
  */
-static __inline__ MenuFrontendRefreshUnlockedFocusLabel *Focus_GetStatisticsScreen(void) {
+static __inline__ ProfileStatisticsScreen *Focus_GetStatisticsScreen(void) {
     void *block = g_profileStatisticsScreen;
     return block;
 }
@@ -52,7 +52,7 @@ void Focus_UpdateFocusCaption(void) {
     }
     for (index = 0; index < 50; index++) {
         if (g_focusUnlockEntries[index].id == Focus_GetStatisticsScreen()->focus->resource) {
-            if (Defs_TestBit(&g_profileUnlockFlagBase[Focus_GetStatisticsScreen()->player], index) == 1) {
+            if (Defs_TestBit(&g_profileUnlockFlagBase[Focus_GetStatisticsScreen()->index], index) == 1) {
                 text = 0;
                 count = 0;
                 switch (index) {
@@ -128,20 +128,20 @@ void Focus_RefreshProfileStatistics(void) {
  */
 void Focus_RefreshUnlockedFocusLabel(void) {
     s32 i;
-    if (((MenuFrontendRefreshUnlockedFocusLabel *) g_profileStatisticsScreen)->focus == 0) {
-        ((MenuFrontendRefreshUnlockedFocusLabel *) g_profileStatisticsScreen)->label->text = g_focusUnlockLabelText + 4;
+    if (((ProfileStatisticsScreen *) g_profileStatisticsScreen)->focus == 0) {
+        ((ProfileStatisticsScreen *) g_profileStatisticsScreen)->label->text = g_focusUnlockLabelText + 4;
         return;
     }
     for (i = 0; i < 50; i++) {
-        if (g_focusUnlockEntries[i].id == ((MenuFrontendRefreshUnlockedFocusLabel *) g_profileStatisticsScreen)->focus->resource) {
-            if (Defs_TestBit(&g_profileUnlockFlagBase[((MenuFrontendRefreshUnlockedFocusLabel *) g_profileStatisticsScreen)->player], i) == 1) {
+        if (g_focusUnlockEntries[i].id == ((ProfileStatisticsScreen *) g_profileStatisticsScreen)->focus->resource) {
+            if (Defs_TestBit(&g_profileUnlockFlagBase[((ProfileStatisticsScreen *) g_profileStatisticsScreen)->index], i) == 1) {
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
-                ((MenuFrontendRefreshUnlockedFocusLabel *) g_profileStatisticsScreen)->label->text = g_focusUnlockEntries[i].text[0];
+                ((ProfileStatisticsScreen *) g_profileStatisticsScreen)->label->text = g_focusUnlockEntries[i].text[0];
 #elif defined(VERSION_EU) || defined(VERSION_EU_X)
-                ((MenuFrontendRefreshUnlockedFocusLabel *) g_profileStatisticsScreen)->label->text = g_focusUnlockEntries[i].text[g_frontendScreenStatus.settings.language];
+                ((ProfileStatisticsScreen *) g_profileStatisticsScreen)->label->text = g_focusUnlockEntries[i].text[g_frontendScreenStatus.settings.language];
 #endif
             } else {
-                ((MenuFrontendRefreshUnlockedFocusLabel *) g_profileStatisticsScreen)->label->text = g_focusUnlockLabelText + 4;
+                ((ProfileStatisticsScreen *) g_profileStatisticsScreen)->label->text = g_focusUnlockLabelText + 4;
             }
             return;
         }

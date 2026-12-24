@@ -126,7 +126,7 @@
   - [heap_arena](Include/Common/heap_arena.md): 5 types, 0 functions
   - [hud_effects](Include/Common/hud_effects.md): 14 types, 0 functions
   - [integerstate2c](Include/Common/integerstate2c.md): 8 types, 0 functions
-  - [label](Include/Common/label.md): 3 types, 0 functions
+  - [label](Include/Common/label.md): 1 type, 0 functions
   - [legacy_collision_actor](Include/Common/legacy_collision_actor.md): 4 types, 0 functions
   - [lens_flare](Include/Common/lens_flare.md): 3 types, 0 functions
   - [level](Include/Common/level.md): 1 type, 0 functions
@@ -146,7 +146,7 @@
   - [material_tree](Include/Common/material_tree.md): 3 types, 0 functions
   - [memory_stream_buffer](Include/Common/memory_stream_buffer.md): 1 type, 0 functions
   - [menu_match_globals](Include/Common/menu_match_globals.md): 2 types, 0 functions
-  - [menu_model_preview](Include/Common/menu_model_preview.md): 4 types, 0 functions
+  - [menu_model_preview](Include/Common/menu_model_preview.md): 3 types, 0 functions
   - [menu_options_and_results](Include/Common/menu_options_and_results.md): 3 types, 0 functions
   - [menu_overlay](Include/Common/menu_overlay.md): 7 types, 0 functions
   - [menu_screen_elements](Include/Common/menu_screen_elements.md): 7 types, 0 functions
@@ -185,7 +185,7 @@
   - [pickup_entry_tables](Include/Common/pickup_entry_tables.md): 9 types, 0 functions
   - [player_action_and_pose_views](Include/Common/player_action_and_pose_views.md): 3 types, 0 functions
   - [player_item_inventory](Include/Common/player_item_inventory.md): 1 type, 0 functions
-  - [player_join_requests](Include/Common/player_join_requests.md): 4 types, 0 functions
+  - [player_join_requests](Include/Common/player_join_requests.md): 3 types, 0 functions
   - [player_pool_and_inode_cache_views](Include/Common/player_pool_and_inode_cache_views.md): 3 types, 0 functions
   - [player_score_table](Include/Common/player_score_table.md): 4 types, 0 functions
   - [probe](Include/Common/probe.md): 7 types, 0 functions

@@ -29,5 +29,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [level_actor](level_actor.md), [player_controller_reset_views](../Render/player_controller_reset_views.md)
+- Used By: [level_actor](level_actor.md), [frontend_drawmodelpreview](../Frontend/frontend_drawmodelpreview.md), [player_controller_reset_views](../Render/player_controller_reset_views.md)
 - Related Blobs: none
