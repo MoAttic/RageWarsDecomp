@@ -666,7 +666,7 @@ s32 PAKInterface_ActivatePlayerPanelAction(s32 element, s32 eventId, s32 playerE
         case 729:
 #endif
             i = g_pakProfileScreenState->players[playerIndex].slot;
-            if (XPlus_ParseDecimalInteger(g_pakProfileScreenState->players[playerIndex].names[i].text) > 0) {
+            if (XPlus_ParseDecimalInteger(g_pakProfileScreenState->players[playerIndex].noteTexts[i].size) > 0) {
                 g_pakProfileScreenState->players[playerIndex].state = 8;
                 PAKInterface_RefreshPlayerPanel(playerIndex);
             }
@@ -688,7 +688,7 @@ s32 PAKInterface_ActivatePlayerPanelAction(s32 element, s32 eventId, s32 playerE
 #else
                 if (XPlus_CompareStringsIgnoreCase((u8 *)g_pakProfileGameNameFixed,
 #endif
-                                     g_pakProfileScreenState->players[playerIndex].names[g_pakProfileScreenState->players[playerIndex].slot].code) == 0) {
+                                     g_pakProfileScreenState->players[playerIndex].noteTexts[g_pakProfileScreenState->players[playerIndex].slot].name) == 0) {
                     for (j = 0; j < 4; j++) {
                         found = Frontend_FindProfileOwner(g_pakProfileScreenState->players[playerIndex].profile, g_pakProfileScreenState->players[playerIndex].records[j].owner);
                         if (found != -1) {
@@ -1550,7 +1550,7 @@ case22_selected:
         selectionOrLabel = g_pakProfileScreenState->players[playerIndex].slot;
         notePanelOrLabel = Node_FindWidgetByResourceId(g_pakProfileScreenState->players[playerIndex].menuWidget, UI_CASE_8_2CB);
 
-        ((MenuWidget *)notePanelOrLabel)->text = g_pakProfileScreenState->players[playerIndex].names[selectionOrLabel].code;
+        ((MenuWidget *)notePanelOrLabel)->text = g_pakProfileScreenState->players[playerIndex].noteTexts[selectionOrLabel].name;
         goto block_84;
     case 9:
 
@@ -2081,24 +2081,24 @@ s_pakNoteSizeFormatEuropean,
         /* the hub EC30 returns the item view; Label is this unit's text-bearing view of it */
         item = (Label *)Node_FindWidgetByResourceId(g_pakProfileScreenState->players[player].menuWidget, PAK_RESOURCE_2D8);
         if (Note_GetFreePages(player, &size) == 0) {
-            XStdio_FormatBuffer(g_pakProfileScreenState->players[player].freeText,
+            XStdio_FormatBuffer(g_pakProfileScreenState->players[player].totalTexts[2],
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 s_pakNoteSizeFormatEuropean,
 #else
 g_noteInfoIntFormat,
 #endif
  size);
-            item->text = g_pakProfileScreenState->players[player].freeText;
+            item->text = g_pakProfileScreenState->players[player].totalTexts[2];
             item = (Label *)Node_FindWidgetByResourceId(g_pakProfileScreenState->players[player].menuWidget, PAK_RESOURCE_2D7);
             size = PAKInterface_GetRecordsNoteSize();
-            XStdio_FormatBuffer(g_pakProfileScreenState->players[player].usedText,
+            XStdio_FormatBuffer(g_pakProfileScreenState->players[player].totalTexts[1],
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 s_pakNoteSizeFormatEuropean,
 #else
 g_noteInfoIntFormat,
 #endif
  Note_BytesToPakPages(size));
-            item->text = g_pakProfileScreenState->players[player].usedText;
+            item->text = g_pakProfileScreenState->players[player].totalTexts[1];
         } else {
             failed = 1;
         }
@@ -4764,7 +4764,7 @@ void PAKInterface_ReassignLocalProfiles(void) {
  * @note The link always records panel 0, whatever player is passed. No C code calls it.
  */
 s32 PAKInterface_JoinChosenProfile(s32 player) {
-    struct RecordPAKInterfaceReassignLocalProfiles *record;
+    struct Profile *record;
     s32 chosen;
     s32 place;
     s32 found;
@@ -4791,7 +4791,7 @@ s32 PAKInterface_JoinChosenProfile(s32 player) {
             }
             record = &g_localPlayerProfiles[found];
             XPlus_CopyBytes(record, g_pakProfileScreenState->players[player].slots[chosen], 400);
-            record->owner = player;
+            record->player = player;
             g_pakProfileScreenState->players[player].sub = 0;
             place = -1;
             PAKInterface_RelabelSlotRows(place);
@@ -4809,15 +4809,15 @@ s32 PAKInterface_JoinChosenProfile(s32 player) {
  * @param player Player index, 0 to 3.
  */
 void PAKInterface_CopyActiveProfilesToPakSlots(s32 player) {
-    struct MatchSetupGlobals *globals;
+    struct Shared_Game *globals;
     s32 i;
     s32 size;
 
     size = 400;
-    globals = (MatchSetupGlobals *)&g_gameSettings;
+    globals = &g_gameSettings;
     for (i = 0; i < 4; i++) {
         if (g_profileSlotEnabledFlags[i * 400] == 0 && g_profileSlotIndices[i][0] == player &&
-            globals->status[i].active == 1 && globals->status[i].m_IsBot == 0) {
+            globals->slots[i].enabled == 1 && globals->slots[i].controller == 0) {
             XPlus_CopyBytes(g_pakProfileScreenState->players[player].slots[g_profileSlotResetFlags[i * 400]],
                           &g_localPlayerProfiles[i], size);
         }
@@ -4831,12 +4831,12 @@ void PAKInterface_CopyActiveProfilesToPakSlots(s32 player) {
  * @param player Player index, 0 to 3; menuWidget MUST contain the four rows.
  */
 void PAKInterface_LabelActiveProfileRows(s32 player) {
-    struct MatchSetupGlobals *globals;
+    struct Shared_Game *globals;
     s32 row;
     s32 id;
     s32 i;
     row = 0;
-    globals = (MatchSetupGlobals *)&g_gameSettings;
+    globals = &g_gameSettings;
     for (i = 0; i < 4; i++) {
         switch (row) {
         case 0:
@@ -4877,7 +4877,7 @@ void PAKInterface_LabelActiveProfileRows(s32 player) {
             break;
         }
         if (g_profileSlotEnabledFlags[i * 400] == 0 && g_profileSlotIndices[i][0] == player &&
-            globals->status[i].active == 1 && globals->status[i].m_IsBot == 0) {
+            globals->slots[i].enabled == 1 && globals->slots[i].controller == 0) {
             Node_FindWidgetByResourceId(g_pakProfileScreenState->players[player].menuWidget, id)->text = &g_localPlayerProfiles[i];
             row++;
         }

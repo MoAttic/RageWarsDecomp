@@ -155,7 +155,7 @@
   - [motion_step](Include/Common/motion_step.md): 2 types, 0 functions
   - [mtx](Include/Common/mtx.md): 1 type, 0 functions
   - [multiplayeroptions](Include/Common/multiplayeroptions.md): 7 types, 0 functions
-  - [name](Include/Common/name.md): 13 types, 0 functions
+  - [name](Include/Common/name.md): 9 types, 0 functions
   - [navigation_actor_search_views](Include/Common/navigation_actor_search_views.md): 9 types, 0 functions
   - [navigation_graph](Include/Common/navigation_graph.md): 5 types, 5 functions
   - [navigation_node_and_route_views](Include/Common/navigation_node_and_route_views.md): 2 types, 0 functions

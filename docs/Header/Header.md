@@ -1089,16 +1089,12 @@ Page: [name](../Include/Common/name.md)
 - [name struct Name](../Include/Common/name.md#struct-name): No docblock yet.
 - [name struct PakDisplayName](../Include/Common/name.md#struct-pakdisplayname): No docblock yet.
 - [name struct PakNoteText](../Include/Common/name.md#struct-paknotetext): No docblock yet.
-- [name struct PakProfilePanelState](../Include/Common/name.md#struct-pakprofilepanelstate): No docblock yet.
+- [name struct PakProfilePanelState](../Include/Common/name.md#struct-pakprofilepanelstate): The pak profile panel of one player: menu state, profile records, note and name lists and the name entry cursor.
 - [name struct PakMenuLink](../Include/Common/name.md#struct-pakmenulink): No docblock yet.
 - [name struct PakSavePacket](../Include/Common/name.md#struct-paksavepacket): No docblock yet.
 - [name struct PakMenuController](../Include/Common/name.md#struct-pakmenucontroller): No docblock yet.
-- [name struct Char](../Include/Common/name.md#struct-char): No docblock yet.
-- [name struct RecordPAKInterfaceReassignLocalProfiles](../Include/Common/name.md#struct-recordpakinterfacereassignlocalprofiles): No docblock yet.
-- [name struct Shared_Item](../Include/Common/name.md#struct-shared_item): No docblock yet.
-- [name struct MatchSetupGlobals](../Include/Common/name.md#struct-matchsetupglobals): No docblock yet.
-- [name struct ItemFrontendRelabelSlotRows](../Include/Common/name.md#struct-itemfrontendrelabelslotrows): No docblock yet.
-- [name struct Blk](../Include/Common/name.md#struct-blk): No docblock yet.
+- [name struct Shared_Item](../Include/Common/name.md#struct-shared_item): A name entry letter widget: the widget header, three navigation links and the next letter.
+- [name struct ItemFrontendRelabelSlotRows](../Include/Common/name.md#struct-itemfrontendrelabelslotrows): One frontend slot row widget and its label child.
 
 ## Include/Common/navigation_actor_search_views.h
 

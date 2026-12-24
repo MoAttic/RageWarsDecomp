@@ -50,11 +50,11 @@ Behavior:
 struct PakProfilePanelState
 ```
 
-No docblock yet.
+The pak profile panel of one player: menu state, profile records, note and name lists and the name entry cursor.
 
 Behavior:
 
-- Holds the per player pak profile panel: menu state, four profile records, note and name lists, and name entry cursor.
+- Each player MUST drive only its own panel.
 
 ### struct PakMenuLink
 
@@ -92,53 +92,17 @@ Behavior:
 
 - Holds the pak and name-entry menu block in Scene memory that g_pakProfileScreenState points to.
 
-### struct Char
-
-```c
-struct Char
-```
-
-No docblock yet.
-
-Behavior:
-
-- Holds a single text character followed by one padding byte.
-
-### struct RecordPAKInterfaceReassignLocalProfiles
-
-```c
-struct RecordPAKInterfaceReassignLocalProfiles
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a 400 byte profile record and exposes its owner byte, which the pak interface rewrites when local profiles are reassigned.
-
 ### struct Shared_Item
 
 ```c
 struct Shared_Item
 ```
 
-No docblock yet.
+A name entry letter widget: the widget header, three navigation links and the next letter.
 
 Behavior:
 
-- Represents one linked list menu item with a label widget, flags and a pointer to the next item.
-
-### struct MatchSetupGlobals
-
-```c
-struct MatchSetupGlobals
-```
-
-No docblock yet.
-
-Behavior:
-
-- Holds the match setup globals, exposing an array of eight list screen records that track per slot status.
+- Letters MUST be read from the label child in next link order.
 
 ### struct ItemFrontendRelabelSlotRows
 
@@ -146,23 +110,11 @@ Behavior:
 struct ItemFrontendRelabelSlotRows
 ```
 
-No docblock yet.
+One frontend slot row widget and its label child.
 
 Behavior:
 
-- Views one frontend item slot row and exposes the label widget that is relabeled.
-
-### struct Blk
-
-```c
-struct Blk
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the pak note screen block and exposes its panel state, selected note, note scroll offset and name entry phase and timer.
+- Relabelling MUST change the label text only.
 
 ## Functions
 

@@ -257,9 +257,9 @@ s32 Frontend_CreatePakProfileScreen(void *screen) {
             XPlus_FillMemory(g_pakProfileScreenState->players[i].noteTexts[j].name, 0, 20);
             XPlus_FillMemory(g_pakProfileScreenState->players[i].noteTexts[j].size, 0, 10);
         }
-        XPlus_FillMemory(g_pakProfileScreenState->players[i].codes[2], 0, 10);
-        XPlus_FillMemory(g_pakProfileScreenState->players[i].codes[1], 0, 10);
-        XPlus_FillMemory(g_pakProfileScreenState->players[i].codes[0], 0, 10);
+        XPlus_FillMemory(g_pakProfileScreenState->players[i].totalTexts[2], 0, 10);
+        XPlus_FillMemory(g_pakProfileScreenState->players[i].totalTexts[1], 0, 10);
+        XPlus_FillMemory(g_pakProfileScreenState->players[i].totalTexts[0], 0, 10);
         g_pakProfileScreenState->players[i].slot = 0;
         g_pakProfileScreenState->players[i].choice = 0;
         for (j = 0; j < 4; j++) {
