@@ -8,18 +8,6 @@ Source: `Include/Common/effectcontribution.h`
 
 ## Data
 
-### struct EffectContribution
-
-```c
-struct EffectContribution
-```
-
-No docblock yet.
-
-Behavior:
-
-- Accumulates the scale, weight and displacement that one effect contributes, and is reset per effect id.
-
 ### struct Shade
 
 ```c

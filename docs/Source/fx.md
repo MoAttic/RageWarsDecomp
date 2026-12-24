@@ -375,19 +375,21 @@ Parameters:
 ### Fx_ResetEffectContribution
 
 ```c
-void Fx_ResetEffectContribution(EffectContribution *contribution, s32 effectId);
+void Fx_ResetEffectContribution(Animator *contribution, s32 effectId);
 ```
 
 Resets an effect contribution record.
 
 Behavior:
 
-- The record starts with the initial scale, the effect id and no weight or color.
+- The record starts with the initial scale, the effect id, no script and no weight or color.
 
 Parameters:
 
 - `contribution`: Record to reset.
 - `effectId`: Effect the record is for.
+
+Note: The effect id is kept in the animator's first word, which the animator itself does not read.
 
 ### Fx_SetAnimatorScript
 
@@ -409,7 +411,7 @@ Parameters:
 ### Fx_ApplyEffectContribution
 
 ```c
-void Fx_ApplyEffectContribution(EffectContribution *effectContribution);
+void Fx_ApplyEffectContribution(Animator *effectContribution);
 ```
 
 Copies an effect contribution into the menu model fill color.

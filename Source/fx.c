@@ -774,19 +774,20 @@ void Fx_DetachEffectOwner(RibbonWorld *owner, int object) {
  * Resets an effect contribution record.
  * @param contribution Record to reset.
  * @param effectId Effect the record is for.
- * @behavior The record starts with the initial scale, the effect id and no weight or color.
+ * @behavior The record starts with the initial scale, the effect id, no script and no weight or color.
+ * @note The effect id is kept in the animator's first word, which the animator itself does not read.
  */
-void Fx_ResetEffectContribution(EffectContribution *contribution, s32 effectId)
+void Fx_ResetEffectContribution(Animator *contribution, s32 effectId)
 {
-  contribution->scale = (f32) g_effectContributionInitialScale[0];
-  contribution->id = effectId;
-  contribution->state = 0;
-  contribution->stateC = 0;
-  contribution->state10 = 0;
-  contribution->weight = 0;
-  contribution->x = 0;
-  contribution->y = 0;
-  contribution->z = 0;
+  contribution->value = (f32) g_effectContributionInitialScale[0];
+  contribution->reservedWord = effectId;
+  contribution->mode = 0;
+  contribution->loop = 0;
+  contribution->script = 0;
+  contribution->alpha = 0;
+  contribution->rgb[0] = 0;
+  contribution->rgb[1] = 0;
+  contribution->rgb[2] = 0;
 }
 
 /**
@@ -807,18 +808,18 @@ void Fx_SetAnimatorScript(void *animator, int scriptAddress) {
  * @param effectContribution Contribution to apply.
  * @behavior The menu model fill takes the contribution's color when it has weight, and black otherwise, plus its weight and scale.
  */
-void Fx_ApplyEffectContribution(EffectContribution *effectContribution) {
-    if (effectContribution->weight != 0.0f) {
-        g_menuModelFillColor[0] = effectContribution->x;
-        g_menuModelFillColor[1] = effectContribution->y;
-        g_menuModelFillColor[2] = effectContribution->z;
+void Fx_ApplyEffectContribution(Animator *effectContribution) {
+    if (effectContribution->alpha != 0.0f) {
+        g_menuModelFillColor[0] = effectContribution->rgb[0];
+        g_menuModelFillColor[1] = effectContribution->rgb[1];
+        g_menuModelFillColor[2] = effectContribution->rgb[2];
     } else {
         g_menuModelFillColor[0] = 0.0f;
         g_menuModelFillColor[1] = 0.0f;
         g_menuModelFillColor[2] = 0.0f;
     }
-    g_menuModelFillColor[3] = effectContribution->weight;
-    g_menuModelFillColor[4] = effectContribution->scale;
+    g_menuModelFillColor[3] = effectContribution->alpha;
+    g_menuModelFillColor[4] = effectContribution->value;
 }
 
 /**

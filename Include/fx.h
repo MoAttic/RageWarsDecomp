@@ -7,7 +7,6 @@
 #include "Common/hud_effects.h"
 #include "System/timed_effect_and_item_menu_views.h"
 
-struct EffectContribution;
 struct GameImage;
 struct GameSprite;
 struct Morph;
@@ -16,9 +15,12 @@ struct RibbonSegment;
  * Scratch space with a seven float matrix.
  * @behavior The effect drawing builds its matrix in the scratch after a leading gap.
  */
-typedef struct { char padding[144]; f32 matrix[7]; } DrawMatrixScratch;
+typedef struct {
+    char padding[144]; /* leading stack space that no code reads or writes */
+    f32 matrix[7]; /* floats the red particle quad draw sets and never reads back */
+} DrawMatrixScratch;
 
-extern void Fx_ApplyEffectContribution(struct EffectContribution *effectContribution);
+extern void Fx_ApplyEffectContribution(struct Animator *effectContribution);
 extern void Fx_SetAnimatorScript(void *animator, int scriptAddress);
 
 void Linked_BuildColoredRibbonVertices(struct RibbonActor *actor, struct RibbonSegment *clock, Vtx *vertices, struct Morph *morph);
@@ -29,12 +31,12 @@ extern void Fx_ConfigureSpriteImage(struct GameImage * image, struct GameImage *
  * @behavior The sprite code reads the header, the two data pointers and the flags of an image through this layout.
  */
 typedef struct GameImage {
-    char pad0[8];
-    struct ImageHeader *header;
-    s32 primaryData;
-    s32 secondaryData;
-    char pad14[0x3C - 0x14];
-    s32 flags;
+    u8 pad0[8]; /* 0x00: not read by the sprite code */
+    struct ImageHeader *header; /* 0x08: image header with the pixel data behind it */
+    s32 primaryData; /* 0x0C: address of the first image plane */
+    s32 secondaryData; /* 0x10: address of the second image plane */
+    u8 pad14[0x3C - 0x14]; /* 0x14: not read by the sprite code */
+    s32 flags; /* 0x3C: bit 1 is set when the second plane is separate */
 } GameImage;
 
 struct RibbonActor;
