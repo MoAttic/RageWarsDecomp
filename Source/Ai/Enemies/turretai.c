@@ -10,6 +10,7 @@
 #include "Engine/actor_state_bits.h"
 #include "Animpool/animpool_spawndescribedsceneeffect.h"
 #include "Common/breakable_hits.h"
+#include "Rsp/random_direction_and_affine_math.h"
 
 /* Debug function records left in the retail image. */
 

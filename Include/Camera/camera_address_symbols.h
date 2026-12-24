@@ -15,7 +15,6 @@ typedef struct Shared_CameraModeCallback CameraModeCallbackEntry;
 extern u8 g_playerSequenceSavedViewBytes[4];
 extern struct MenuModelScreen g_fallbackScreenMessageEmitter[];
 extern CameraModeCallbackEntry g_cameraModeCallbacks[];
-extern f32 Gu_Sqrtf(float value);
 extern FuncPtr g_cameraGameplayModeCallbacks[][2];
 extern s32 g_hudReferenceViewportWidth;
 extern s32 g_skyLayerDescriptorCount;

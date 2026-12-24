@@ -1,4 +1,5 @@
 #include "Engine/Unicol/plane.h"
+#include "Rsp/random_direction_and_affine_math.h"
 
 /* CCOLLISION_COPYPOSITIONANDGETMODELFLAGS.CPP */
 

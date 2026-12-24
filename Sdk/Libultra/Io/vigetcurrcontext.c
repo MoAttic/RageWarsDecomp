@@ -1,4 +1,5 @@
-#include "System/sound_context_music_and_voice_control.h"
+#include "Common/soundinfo.h"
+#include "Common/osviscale.h"
 #include <Pr/os_internal_reg.h>
 
 /** Returns __osViCurr. */

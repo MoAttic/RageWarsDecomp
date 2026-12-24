@@ -13,4 +13,5 @@ s32 Frontend_RefreshMatchSlotsOnZeroEvent(void *first, void *second, void *third
 s32 Frontend_RefreshMatchSlotsOnZeroEventAlt(void *first, void *second, void *third, s32 fourth);
 s32 Frontend_ResetMatchOptionOnEvent(s32 element, s32 eventId, u32 eventData, s32 eventValue);
 s32 Frontend_ReturnMatchOptionsEventZero(void);
+extern s32 Frontend_CreateMatchOptions(void *root);
 #endif

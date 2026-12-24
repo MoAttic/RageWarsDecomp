@@ -27,6 +27,8 @@
 #include "Fx/fx_drawboundedparticlequads.h"
 #include "Gsky/gsky_getfloorsurfaceshake.h"
 #include "Common/font_style_and_glyph_operations.h"
+#include "Rsp/random_direction_and_affine_math.h"
+#include "Render/setn64_updatefadetransition.h"
 
 /**
  * Samples one shake axis: a random value within the amplitude for mode 0, a sine of the scaled angle for mode 1, otherwise zero.
@@ -625,12 +627,9 @@ void Graphu64_MultiplyMatrices(f32 *, f32 *, f32 *);
 
 
 
-void MatrixFromQuaternion(f32 *, f32 *);
-
 int Tsmos_IsFrontendActive(void);
 int Tsmos_GetMenuModelFlag(void);
 
-f32 Gu_Sqrtf(f32);
 void Menu_UpdateDialogList(struct MessageList *list);
 
 typedef struct Lights CameraFrameLights;

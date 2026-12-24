@@ -223,4 +223,5 @@ extern const char g_gridBoundsAndSectionsIndexText[];
 extern const unsigned char s_skyLayersText[];
 extern const unsigned char s_visibilityText[];
 extern const char g_loadSavePersistentData[];
+extern void Scene_UpdateActorVisibility(struct Shared_World *world);
 #endif

@@ -1,5 +1,7 @@
 #include "types.h"
-#include "Menu/Gfx/rect.h"
+#include "Common/texture.h"
+#include "Common/resident_event_handler.h"
+#include "Menu/Gfx/printf.h"
 #include "Ui/XFiles/x_plus.h"
 #include "Menu/Gfx/Printf/gfxdata_symbols.h"
 #include "Common/triple.h"

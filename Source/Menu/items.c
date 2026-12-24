@@ -9,6 +9,7 @@
 #include "Common/cache_allocateresource.h"
 #include "Menu/menu.h"
 #include "Menu/pak_load.h"
+#include "Cache/cache_allocateresourceat.h"
 
 #if defined(VERSION_DE) || defined(VERSION_US)
 /**

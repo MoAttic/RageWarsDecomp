@@ -29,5 +29,5 @@ None.
 ## Related
 
 - Uses: [runtime_declarations](runtime_declarations.md), [types](../types.md), [N64_Eng](../../Source/Ui/Quag/N64_Eng.md)
-- Used By: none
+- Used By: [Source/Frontend/widget](../../Source/Frontend/widget.md), [combine](../../Source/Menu/Gfx/combine.md), [gfx](../../Source/Menu/gfx.md)
 - Related Blobs: none

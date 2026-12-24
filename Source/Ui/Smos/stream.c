@@ -38,8 +38,6 @@ void StreamBufferAppend(StreamBuffer *streamBuffer, const void *sourceData, s32 
     streamBuffer->writePosition = (streamBuffer->writePosition) + byteCount;
 }
 
-void Cache_DrainAndCompactResources(s32);
-
 s32 Cache_WaitForResourceLoads(struct ResourceLoadWorker *resourceLoadWorker);
 
 /**

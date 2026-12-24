@@ -15,6 +15,7 @@
 #include "Audio/voice.h"
 #include "Engine/Audio/audio.h"
 #include "Gobjinst/gameobject_loadmodel.h"
+#include "Rsp/random_direction_and_affine_math.h"
 
 typedef struct CAIMovementInfo {
     CVector3 first;

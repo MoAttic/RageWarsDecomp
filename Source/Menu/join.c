@@ -7,7 +7,8 @@
 #if ((defined(VERSION_EU_X)))
 #include "Common/player_join_requests.h"
 #endif
-#include "Menu/join_layouts.h"
+#include "Frontend/frontend.h"
+#include "types.h"
 #if ((defined(VERSION_EU_X)))
 #endif
 #if ((defined(VERSION_EU_X)))
@@ -28,7 +29,7 @@
  */
 s32 Menu_CreateEuxJoinOptions(void *window) {
     struct CourseOptionsScreen *screen;
-    EuxDrawItem *item;
+    struct MenuWidget *item;
     s32 i;
 
     screen = Cache_AllocateMemory(32);

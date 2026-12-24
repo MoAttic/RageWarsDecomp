@@ -8,9 +8,7 @@ struct CacheResourceNode;
 #include "types.h"
 #include "Engine/scene.h"
 #include "Common/world.h"
-extern void *Cache_AcquireResourceNodeWithEviction(s32 cacheContext, s32 flags);
 extern s32 Heap_AllocateAtAddress(s8 *, void *, s32);
-extern void Cache_InsertResourceByAddress(s32 cacheContext, void *object);
 extern void Cache_TouchResource(void *cacheContext, void *resource);
 
 extern OSMesgQueue g_resourceHeapLockQueue;

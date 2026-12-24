@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](pak_menu_entries.md) | [Up](../../../Home.md) | [Next](snapshot_layouts.md)
+[Prev](pak_menu_entries.md) | [Up](../../../Home.md) | [Next](snapshot_payload.md)
 
 # save_snapshot
 

@@ -165,6 +165,6 @@ Parameters:
 
 ## Related
 
-- Uses: [song_player_views](../../../Include/Audio/song_player_views.md), [audio_context](../../../Include/Common/audio_context.md), [self](../../../Include/Common/self.md), [soundvoicepool](../../../Include/Common/soundvoicepool.md), [rangenode](../../../Include/Render/rangenode.md), [types](../../../Include/types.md), [Source/Engine/session](../session.md)
+- Uses: [song_player_views](../../../Include/Audio/song_player_views.md), [audio_context](../../../Include/Common/audio_context.md), [audio_loaddecodedsamples](../../../Include/Common/audio_loaddecodedsamples.md), [lldivresult](../../../Include/Common/lldivresult.md), [self](../../../Include/Common/self.md), [soundvoicepool](../../../Include/Common/soundvoicepool.md), [rangenode](../../../Include/Render/rangenode.md), [types](../../../Include/types.md), [Source/Engine/session](../session.md)
 - Used By: [externs](../../../Include/Audio/externs.md), [audioworld](audioworld.md)
 - Related Blobs: none

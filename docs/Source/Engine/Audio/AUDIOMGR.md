@@ -105,6 +105,6 @@ Returns: 1 when a frame was queued, otherwise 0.
 
 ## Related
 
-- Uses: [cartridgereadworker](../../../Include/Common/cartridgereadworker.md), [heap](../Cache/heap.md), [loader](../Cache/loader.md)
+- Uses: [cartridgereadworker](../../../Include/Common/cartridgereadworker.md), [types](../../../Include/types.md), [heap](../Cache/heap.md), [loader](../Cache/loader.md)
 - Used By: none
 - Related Blobs: none

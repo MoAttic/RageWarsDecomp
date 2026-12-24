@@ -4,7 +4,8 @@
 #include "Engine/session.h"
 #include "Ovlgame/ovlgame_initializeplayerpool.h"
 #include "Cache/cache.h"
-#include "System/sound_context_music_and_voice_control.h"
+#include "Common/soundinfo.h"
+#include "Common/osviscale.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Ai/Player/playerai_findtransientplayer.h"
 #include "Ai/Player/player_startplayeranimation.h"
@@ -29,17 +30,14 @@
 #include "Menu/Items/Scene/scene_updatependingobjects.h"
 #include "Render/rangenode.h"
 #include "Ovlgame/scene_dispatchandrecyclequeuedtriggers.h"
-#include "Engine/scene_loadlevelresources.h"
+#include "Common/world.h"
+#include "Common/scene_frame_and_effect_updates.h"
+#include "Menu/Items/Scene/scene_loadlevelresources.h"
 #include "Menu/Items/Scene/scene_findactortriggerrange.h"
 #include "Cbarrel/barrel_spawnflaggedeffects.h"
 #include "Engine/Audio/T2soundelement/sound_context_control.h"
-
-extern void Cache_DrainAndCompactResources(s32 unusedHeap);
-
-
-
-
-
+#include "Rsp/random_direction_and_affine_math.h"
+#include "Engine/ppdecom.h"
 
 extern char g_sceneCollisionStorage;
 /**
@@ -742,9 +740,6 @@ void Scene_InitPreview(Shared_World *world, s32 level) {
 /* Loads a selected resource into the shared buffer and releases the temporary allocation. */
 struct Shared_World;
 /* extern */
-extern s32 Control_IsSnapshotActive(void); /* extern */
-
-
 /**
  * Loads the persistent preview resource into the shared note buffer when no snapshot is active.
  * @param previewToLoad World that supplies the preview resource keys.

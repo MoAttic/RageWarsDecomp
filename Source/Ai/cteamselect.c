@@ -327,7 +327,7 @@ typedef struct CWeapon_t {
     s8 m_bHolding;
     s8 m_nWeaponSlot;
 } CWeapon;
-#include "Ai/cteamselect_layouts.h"
+#include "types.h"
 /**
  * Fills the first eight wheel slots from the weapons the player holds in them, with their info, ammo state and rotation, and selects the current weapon.
  * @param barrel Weapon wheel to fill.

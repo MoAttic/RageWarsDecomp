@@ -39,7 +39,9 @@
 #include "Render/setn64_updatefadetransition.h"
 #include "Audio/sprintf.H"
 #include "Ui/XFiles/x_plus.h"
-#include "Ovlgame/note_releaserenderbuffers.h"
+#include "Common/pak_profile_load.h"
+#include "Ovlgame/render_buffer_resources.h"
+#include "Menu/Pak/note.h"
 #include "Resmgr/tsmos_updatefrontend.h"
 #include "Texture/cartridge_dma_and_audio_timing_views.h"
 #include "Common/packed_callback_symbols.h"
@@ -158,6 +160,7 @@
 #include "Engine/scene_grid_and_geometry_operations.h"
 #include "Engine/Instance/simpinst.h"
 #include "Engine/engine_address_symbols.h"
+#include "Graphu64/graphu64_buildlookatmatrix.h"
 
 /* SETN64.CPP */
 

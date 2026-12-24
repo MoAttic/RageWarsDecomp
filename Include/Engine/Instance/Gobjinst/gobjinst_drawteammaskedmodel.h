@@ -24,8 +24,6 @@
 extern char g_GameObject_BuildLitActorResourceAddress;
 extern char s_actorLitModelResourceTag;
 extern char g_actorParticleEffectSystem[];
-extern void GameObject_DrawActorShadow(char *obj, s32 shadowContext, char *info);
-
 extern s32 Gastate_GetAnimationEventEntries(void *animationState);
 
 extern CQuatern Gobjinst_BuildActorAimQuaternion(char *actor);

@@ -4,7 +4,8 @@
 
 
 
-#include "Data/Ammo/slider_dim_event_record.h"
+#include "Data/rest_source_records.h"
+#include "Data/Gfxdata/smpframeanim_dispatchevent_data.h"
 
 
 SliderDimEventRecordUsRev1Layout g_sliderDimEventRecordUsRevision = {

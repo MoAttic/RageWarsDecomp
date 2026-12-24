@@ -667,6 +667,6 @@ Parameters:
 
 ## Related
 
-- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [ai_behaviour_types](../../Include/Common/ai_behaviour_types.md), [pak_load](../../Include/Menu/pak_load.md), [weapon_initializechargeandstartupcues_data](../../Include/Render/weapon_initializechargeandstartupcues_data.md), [channel](../Engine/Audio/channel.md)
+- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [ai_behaviour_types](../../Include/Common/ai_behaviour_types.md), [sharedplayer](../../Include/Common/sharedplayer.md), [vector4f](../../Include/Common/vector4f.md), [pak_load](../../Include/Menu/pak_load.md), [weapon_initializechargeandstartupcues_data](../../Include/Render/weapon_initializechargeandstartupcues_data.md), [types](../../Include/types.md), [channel](../Engine/Audio/channel.md)
 - Used By: none
 - Related Blobs: none

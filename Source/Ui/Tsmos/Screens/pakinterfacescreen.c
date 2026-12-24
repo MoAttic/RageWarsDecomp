@@ -3,14 +3,13 @@
 #include "Ui/ui_address_symbols.h"
 #include "Frontend/frontend.h"
 #include "Ai/playerprofile.h"
-#include "Menu/note_readnotedata.h"
+#include "types.h"
+#include "Menu/Pak/note.h"
 #include "Menu/menu.h"
-#include "Ui/pakinterface_saveplayerrecords.h"
+#include "Ui/Tsmos/Screens/pakinterfacescreen.h"
 #include "Common/pak_preview_selection.h"
 #include "Rsp/random_direction_and_affine_math.h"
 #include "Menu/Pak/profile.h"
-#include "Note/note_readnoteinfo.h"
-#include "Menu/pak_allocaterenderbuffers.h"
 #include "Menu/pak_load.h"
 #include "Ui/XFiles/x_plus.h"
 #include "Ui/XFiles/x_stdio.h"
@@ -4561,7 +4560,6 @@ void PAKInterface_ScrollNoteList(s32 player, s32 direction) {
 }
 
 #include "Common/pak_save_text.h"
-#include "Note/pak_allocaterenderbuffers.h"
 
 /* The save view of the menu block: the four staged player records, then the profile and
  * checksum stored behind them, written to the pak as one note. */

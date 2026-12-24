@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](join_layouts.md) | [Up](../../Home.md) | [Next](menu_advancefademeter.md)
+[Prev](image_and_display_command_views.md) | [Up](../../Home.md) | [Next](menu_advancefademeter.md)
 
 # levelselect_types
 

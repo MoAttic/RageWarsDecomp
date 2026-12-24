@@ -367,6 +367,6 @@ Parameters:
 
 ## Related
 
-- Uses: [game_session](../../Include/Common/game_session.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [player_item_inventory](../../Include/Common/player_item_inventory.md), [Include/Menu/Misc/cmenuprofile_opentimedplayerdialog](../../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md), [built_menu](../../Include/Menu/built_menu.md), [player_settings_text](../../Include/Menu/player_settings_text.md), [initial_layouts](../../Include/Multi/initial_layouts.md)
+- Uses: [game_session](../../Include/Common/game_session.md), [osviscale](../../Include/Common/osviscale.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [player_item_inventory](../../Include/Common/player_item_inventory.md), [Include/Menu/Misc/cmenuprofile_opentimedplayerdialog](../../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md), [built_menu](../../Include/Menu/built_menu.md), [player_settings_text](../../Include/Menu/player_settings_text.md), [initial_layouts](../../Include/Multi/initial_layouts.md)
 - Used By: [item](item.md), [variable](variable.md), [Source/Ovlgame/player](../Ovlgame/player.md)
 - Related Blobs: none

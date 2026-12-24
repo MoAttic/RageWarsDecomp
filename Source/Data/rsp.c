@@ -1,7 +1,8 @@
 #include "Data/Rsp/scenariosetup_hidearenacataloguewidgets_data.h"
 #include "Data/data_address_symbols.h"
 #include "Common/runtime_declarations.h"
-#include "common.h"
+#include "Menu/floatconvert.h"
+#include "types.h"
 #include "Pr/os_vi.h"
 
 /* TRACK_DRAWTRACKOVERLAY_DATA.CPP */

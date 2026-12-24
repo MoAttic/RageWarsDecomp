@@ -3059,12 +3059,6 @@ Page: [save_snapshot](../Include/Menu/Pak/save_snapshot.md)
 - [save_snapshot struct SaveSnapshot](../Include/Menu/Pak/save_snapshot.md#struct-savesnapshot): The Controller Pak game snapshot, a header, the player block, the world copy and a name.
 - [save_snapshot struct SaveSnapshotTrailer](../Include/Menu/Pak/save_snapshot.md#struct-savesnapshottrailer): The checksum word that follows a snapshot and its note data.
 
-## Include/Menu/Pak/snapshot_layouts.h
-
-Page: [snapshot_layouts](../Include/Menu/Pak/snapshot_layouts.md)
-
-- [snapshot_layouts struct PakThresholdLabel](../Include/Menu/Pak/snapshot_layouts.md#struct-pakthresholdlabel): Partial view of a threshold label whose text list sits at offset 0x14.
-
 ## Include/Menu/Pak/snapshot_payload.h
 
 Page: [snapshot_payload](../Include/Menu/Pak/snapshot_payload.md)
@@ -3113,12 +3107,6 @@ Page: [image_and_display_command_views](../Include/Menu/image_and_display_comman
 
 - [image_and_display_command_views struct Command](../Include/Menu/image_and_display_command_views.md#struct-command): One display list command of two words.
 - [image_and_display_command_views struct Vtx10](../Include/Menu/image_and_display_command_views.md#struct-vtx10): A 16 byte display list vertex, read either with a colour or with a normal.
-
-## Include/Menu/join_layouts.h
-
-Page: [join_layouts](../Include/Menu/join_layouts.md)
-
-- [join_layouts struct EuxDrawItem](../Include/Menu/join_layouts.md#struct-euxdrawitem): Partial view of a join screen draw item whose alpha byte sits at offset 0x10.
 
 ## Include/Menu/levelselect_types.h
 
@@ -3171,12 +3159,6 @@ Page: [option_and_text_layer_views](../Include/Menu/option_and_text_layer_views.
 - [option_and_text_layer_views struct TextBoundsData](../Include/Menu/option_and_text_layer_views.md#struct-textboundsdata): Partial view of a text object whose measured width, height and position sit from offset 0x29C.
 - [option_and_text_layer_views struct TextBoundsFont](../Include/Menu/option_and_text_layer_views.md#struct-textboundsfont): The font cell of a text bounds query, with its kind, width and height.
 - [option_and_text_layer_views struct TextBoundsBox](../Include/Menu/option_and_text_layer_views.md#struct-textboundsbox): Partial view of a text box whose width and height sit at offsets 0x24 and 0x28.
-
-## Include/Menu/option_layouts.h
-
-Page: [option_layouts](../Include/Menu/option_layouts.md)
-
-- [option_layouts struct OptionRowEux](../Include/Menu/option_layouts.md#struct-optionroweux): Partial view of an option row of the second European build with its id and its text list at offset 0x14.
 
 ## Include/Menu/optioneditstate.h
 
@@ -3246,12 +3228,6 @@ Page: [pak_prompt_lines](../Include/Menu/pak_prompt_lines.md)
 Page: [pak_records](../Include/Menu/pak_records.md)
 
 - [pak_records struct EntryPakCreateMenuFromParameters](../Include/Menu/pak_records.md#struct-entrypakcreatemenufromparameters): One 0x24 byte menu entry that leads with its type.
-
-## Include/Menu/paktext_layouts.h
-
-Page: [paktext_layouts](../Include/Menu/paktext_layouts.md)
-
-- [paktext_layouts struct PakRangeTextEu](../Include/Menu/paktext_layouts.md#struct-pakrangetexteu): Partial view of a pak range label of the European builds whose text list sits at offset 0x14.
 
 ## Include/Menu/player_settings_text.h
 
@@ -3810,12 +3786,6 @@ Page: [fx](../Source/fx.md)
 Page: [Source/menu](../Source/menu.md)
 
 - [Source/menu struct MenuDrawEventArgs](../Source/menu.md#struct-menudraweventargs): Arguments of a menu draw event.
-
-## Include/menu_layouts.h
-
-Page: [menu_layouts](../Include/menu_layouts.md)
-
-- [menu_layouts struct PakOperationLabelItem](../Include/menu_layouts.md#struct-pakoperationlabelitem): Menu item that shows the label of a pak operation.
 
 ## Include/onscrn.h
 

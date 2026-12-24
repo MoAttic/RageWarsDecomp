@@ -58,6 +58,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [teammenu](../../../Include/Menu/teammenu.md)
+- Uses: [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [pak_records](../../../Include/Menu/pak_records.md), [teammenu](../../../Include/Menu/teammenu.md)
 - Used By: none
 - Related Blobs: none

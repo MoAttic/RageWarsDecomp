@@ -423,7 +423,6 @@ extern u32 g_gameSettingsOptionFlags;
 extern CMenuFontInfo g_menuFontStyles[];
 extern Gfx *g_displayListCursor;
 extern s32 g_lightingBufferIndex, g_hudReferenceViewportWidth, g_gameLoopFrameCount;
-extern u8 *Menu_GetDynamicItemText(struct TextBoundsText *);
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
 extern FieldRow g_titleButtonEventActorKinds[];
 extern TitleButtonColumnEventHandler g_titleButtonEventHandlers;

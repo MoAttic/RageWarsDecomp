@@ -21,6 +21,7 @@
 #include "Engine/events.h"
 #include "System/contact_effect.h"
 #include "Engine/geometry.h"
+#include "Engine/ppdecom.h"
 
 /* GEOMETRY_SETUPMATERIAL.CPP */
 

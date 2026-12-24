@@ -8,6 +8,7 @@
 #include "Engine/Cinema/cinema.h"
 #include "Common/game_session.h"
 #include "Engine/Cinema/sequence.h"
+#include "Cache/cache_allocateresourceat.h"
 
 /* CCINEMA_RESETSEQUENCECONTEXT.CPP */
 

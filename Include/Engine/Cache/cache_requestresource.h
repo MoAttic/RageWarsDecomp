@@ -21,6 +21,5 @@
 struct Manager;
 struct ResourceLoadRequest;
 extern struct Manager g_resourceRequestManager;
-extern s32 g_resourceRecencyList;
 extern struct CartridgeReadWorker g_cartridgeReadWorker;
 #endif

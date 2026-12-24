@@ -41,7 +41,5 @@ void CPlatformCollision_ProcessRiderMotion(struct ActorCPlatformCollisionProcess
 struct ActorCPlatformCollisionTraceShape;
 struct PlatformCollisionEntryOwner;
 void CPlatformCollision_TraceShape(struct ActorCPlatformCollisionTraceShape *actor, struct PlatformCollisionEntryOwner *owner);
-extern f32 InstHdr_GetActorBaseOffset(void *);
 extern s32 Unicol_SweepActorMotion(void *, CVector3, CVector3, struct CCollisionInfo2_t *, f32, f32, f32, f32);
-extern void MatrixFromQuaternion(f32 *q, f32 *m);
 #endif

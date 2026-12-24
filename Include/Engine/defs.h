@@ -1,7 +1,7 @@
 #ifndef ENGINE_DEFS_H
 #define ENGINE_DEFS_H
 #include "Data/Overlays/Debug/constants_addresses.h"
-#include "Defs/defs.h"
+#include "types.h"
 #include "types.h"
 #include "Common/lightdata.h"
 #include "Common/objb.h"
@@ -30,4 +30,6 @@ extern u8 g_menuResidentRegionStart[];
 extern char g_resourceWordRequestLabel;
 extern u32 osMemSize;
 extern int Defs_IsAddressInStaticRanges(u32 callback);
+extern void Defs_SetBitValue(u8 *bitArray, s32 index, s32 found);
+extern u32 Defs_GetMemorySize(void);
 #endif

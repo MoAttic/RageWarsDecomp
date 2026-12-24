@@ -277,6 +277,6 @@ Returns: the rotation speed vector by value.
 
 ## Related
 
-- Uses: [frontend_drawmodelpreview](../../Include/Frontend/frontend_drawmodelpreview.md), [Source/Engine/session](../Engine/session.md)
+- Uses: [resident_event_handler](../../Include/Common/resident_event_handler.md), [texture](../../Include/Common/texture.md), [frontend_drawmodelpreview](../../Include/Frontend/frontend_drawmodelpreview.md), [types](../../Include/types.md), [Source/Engine/session](../Engine/session.md)
 - Used By: none
 - Related Blobs: none

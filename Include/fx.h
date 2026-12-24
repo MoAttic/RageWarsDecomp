@@ -40,5 +40,4 @@ typedef struct GameImage {
 struct RibbonActor;
 struct CROMSwoosh_t;
 extern s32 Fx_SelectAnimationFrame(struct RibbonActor *state, struct CROMSwoosh_t *definition, s32 *frame_count);
-extern void Fx_AddParticleRibbonSamples(RibbonWorld *ribbonWorld, Shared_Particle *particle, FixedPointMatrix *packedMatrixWords);
 #endif

@@ -5,6 +5,7 @@
 #include "Control/control.h"
 #include "Menu/built_menu.h"
 #include "Common/shared_gameslot.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 #if defined(VERSION_EU)
 unsigned int g_confirmationDialogCallbackAddressWordsEu[1] = {
@@ -90,7 +91,6 @@ s32 Confirming_SelectToggleRowText(struct MenuBuildEntry *row) {
 #endif
 
 /* note: Clears eight status bytes and selects the first available profile. */
-void SoundElement_DisableMusicGainOverride(void);
 unsigned int Control_IsAButtonPressed(struct ControllerProfile *profile);
 
 /**

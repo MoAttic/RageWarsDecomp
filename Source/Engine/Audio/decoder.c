@@ -1,5 +1,8 @@
 #include "Engine/Audio/audio.h"
-#include "Engine/Audio/Decoder/audio_nextdecodedsampleblock.h"
+#include "Common/lldivresult.h"
+#include "Common/runtime_declarations.h"
+#include "Common/audio_loaddecodedsamples.h"
+#include "Engine/Audio/decoder.h"
 #include "Data/Rsp/g_bossactivtext.h"
 #include "Data/Overlays/Weaponslot/linktables_addresses.h"
 #ifdef VERSION_DE

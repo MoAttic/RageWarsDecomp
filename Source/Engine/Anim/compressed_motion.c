@@ -14,6 +14,7 @@
 #include "Engine/cache.h"
 #include "Engine/Cinema/cinema.h"
 #include "Engine/folded_constants.h"
+#include "Engine/ppdecom.h"
 
 /* POLYTRAK2_SAMPLEROTATIONTRACK.CPP */
 

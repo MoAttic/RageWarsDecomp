@@ -149,5 +149,5 @@ None.
 ## Related
 
 - Uses: [menu_screen_elements](menu_screen_elements.md), [resident_event_handler](resident_event_handler.md), [sharedplayer](sharedplayer.md), [Include/Frontend/frontend](../Frontend/frontend.md), [types](../types.md)
-- Used By: [runtime_declarations](runtime_declarations.md), [frontend_address_symbols](../Frontend/frontend_address_symbols.md), [text_render](../Frontend/text_render.md)
+- Used By: [runtime_declarations](runtime_declarations.md), [frontend_address_symbols](../Frontend/frontend_address_symbols.md), [text_render](../Frontend/text_render.md), [Source/Frontend/game](../../Source/Frontend/game.md), [match_options](../../Source/Frontend/match_options.md), [menu_choice](../../Source/Frontend/menu_choice.md), [Source/Frontend/player](../../Source/Frontend/player.md)
 - Related Blobs: none

@@ -12,6 +12,7 @@
 #include "Ui/XFiles/x_plus.h"
 #include "Engine/tengine.h"
 #include "Scene/cache_allocateresourceat.h"
+#include "Engine/ppdecom.h"
 #if defined(VERSION_US_REV1)
 #endif
 #if defined(VERSION_US_REV1)

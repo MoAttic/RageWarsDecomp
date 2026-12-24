@@ -25,7 +25,6 @@
 #include "Engine/defs.h"
 #include "Menu/Items/Scene/scene_updatependingobjects.h"
 #include "Menu/Pak/note.h"
-#include "Note/pak_allocaterenderbuffers.h"
 #include "Common/game_session.h"
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))
 #endif
@@ -34,6 +33,7 @@
 #include "Pickup/pickup_cancollect.h"
 #include "Menu/Pak/profile_preview_and_line_text.h"
 #include "Menu/menu_event_handlers.h"
+#include "Cache/cache_allocateresourceat.h"
 
 static __inline__ void pakShow_timerCancelpendingoperation(MenuPakBeginProfileLoad *menu) {
     s32 channel;

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](pak_prompt_lines.md) | [Up](../../Home.md) | [Next](paktext_layouts.md)
+[Prev](pak_prompt_lines.md) | [Up](../../Home.md) | [Next](player_settings_text.md)
 
 # pak_records
 
@@ -29,5 +29,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [items](../../Source/Menu/items.md), [Source/Menu/pak](../../Source/Menu/pak.md)
+- Used By: [Source/Menu/Items/player](../../Source/Menu/Items/player.md), [status](../../Source/Menu/Pak/status.md), [items](../../Source/Menu/items.md), [Source/Menu/pak](../../Source/Menu/pak.md)
 - Related Blobs: none

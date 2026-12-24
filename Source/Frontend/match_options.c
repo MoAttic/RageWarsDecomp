@@ -4,12 +4,13 @@
 #include "Frontend/frontend_activatematchoptionaction.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Ui/Tsmos/Smp/smp_button.h"
-#include "Smp/smp_button.h"
+#include "types.h"
+#include "Menu/scroll.h"
 #include "N64eng/n64eng.h"
-#include "MatchOptions/frontend_creatematchoptions.h"
 #include "Common/level_goal.h"
 #include "Frontend/menuimage.h"
-#include "Widget/widget_findwidgetatpoint.h"
+#include "Frontend/widget_findwidgetatpoint.h"
+#include "Common/widget_tree.h"
 #include "Frontend/options_list_declarations.h"
 
 /* unit FRONTEND_ACTIVATEMATCHOPTIONACTION.CPP */

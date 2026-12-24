@@ -53,5 +53,5 @@ None.
 ## Related
 
 - Uses: [label](../Common/label.md)
-- Used By: [preview](../../Source/Frontend/preview.md), [Source/Menu/character](../../Source/Menu/character.md), [character_unlocks](../../Source/Menu/character_unlocks.md), [Source/menu](../../Source/menu.md)
+- Used By: [equip](../../Source/Frontend/equip.md), [Source/Frontend/player](../../Source/Frontend/player.md), [preview](../../Source/Frontend/preview.md), [Source/Frontend/results](../../Source/Frontend/results.md), [Source/Menu/character](../../Source/Menu/character.md), [character_unlocks](../../Source/Menu/character_unlocks.md), [Source/menu](../../Source/menu.md)
 - Related Blobs: none

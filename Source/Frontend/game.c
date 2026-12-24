@@ -16,10 +16,13 @@
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
 #endif
 #if defined(VERSION_DE)
-#include "System/sound_context_music_and_voice_control.h"
+#include "Common/soundinfo.h"
+#include "Common/osviscale.h"
 #include "Smp/smp_slider.h"
-#include "Widget/widget_findwidgetatpoint.h"
-#include "Defs/defs.h"
+#include "Frontend/widget_findwidgetatpoint.h"
+#include "types.h"
+#include "Common/widget_tree.h"
+#include "Engine/defs.h"
 /* Localized label pointers for the memory-mode list (rev1 g_optionsResolutionLoRezChoiceLabels..g_optionsResolutionLetterboxChoiceLabels). */
 /**
  * Builds the German options screen: allocates its state, slides in the tabs, wraps the buttons, creates the resolution list and gamma slider, and locks widgets by controller mode.
@@ -329,7 +332,6 @@ s32 Frontend_DispatchOptionsPageEvent(void *menuActor, s32 eventKind, s32 eventD
 
 #if !(defined(VERSION_EU) || defined(VERSION_EU_X))
 #include "Frontend/game_options_labels.h"
-#include "Defs/defs.h"
 
 /**
  * Builds the compact game options screen: the blood mode list when present, the resolution list limited by memory size, the gamma slider and wrapped buttons.

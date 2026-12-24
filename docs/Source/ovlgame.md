@@ -216,6 +216,6 @@ Parameters:
 
 ## Related
 
-- Uses: [effectcontribution](../Include/Common/effectcontribution.md), [pakqueuestate](../Include/Common/pakqueuestate.md), [Include/Common/results](../Include/Common/results.md), [rg](../Include/Common/rg.md), [runtime_declarations](../Include/Common/runtime_declarations.md), [scene_dispatchandrecyclequeuedtriggers](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [types](../Include/types.md), [Source/Engine/session](Engine/session.md)
+- Uses: [effectcontribution](../Include/Common/effectcontribution.md), [pakqueuestate](../Include/Common/pakqueuestate.md), [player_score_table](../Include/Common/player_score_table.md), [Include/Common/results](../Include/Common/results.md), [rg](../Include/Common/rg.md), [runtime_declarations](../Include/Common/runtime_declarations.md), [scene_dispatchandrecyclequeuedtriggers](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [types](../Include/types.md), [Source/Engine/session](Engine/session.md)
 - Used By: none
 - Related Blobs: none

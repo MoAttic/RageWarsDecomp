@@ -19,4 +19,6 @@ extern void Audio_DeallocateVoiceSlot(struct Voice *voiceRecord);
 extern void SoundVoicePool_RetireFinishedSounds(void *soundVoicePool);
 extern void SoundVoicePool_StopAll(void *soundVoicePool);
 extern void SoundVoicePool_GetGlobalStateNoOp(void);
+extern s32 Audio_GetVoiceSoundState(struct VoicePool *voicePool, s16 slotIndex);
+extern void Audio_PlayVoiceSound(struct VoicePool *base, s16 index);
 #endif

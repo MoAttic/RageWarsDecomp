@@ -14,5 +14,4 @@ extern s32 Menu_HandleEuxExtraOptionsChoice(void);
 extern s32 Menu_HandleGermanExtraOptionsChoice(void);
 extern s32 Menu_HandleExtraOptionsChoice(void);
 extern s32 Menu_ConfirmExtraOptions(void);
-extern s32 Menu_DispatchExtraOptionsEvent(void *object, s32 event, s32 eventData, s32 eventValue, s32 eventContext);
 #endif

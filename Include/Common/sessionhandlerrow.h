@@ -71,8 +71,6 @@ extern f32 g_sessionFrameFadeMaximum;
 extern void Cache_SelectResourceSlot(s32,s32);
 extern void SetN64_CommitSessionInputs(void *);
 
-extern int Control_IsSnapshotActive(void);
-
 extern char g_buildVersionTextBuffer[];
 extern char g_buildVersionFormat[];
 extern const char g_buildTimestampText[];

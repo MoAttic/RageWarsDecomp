@@ -18,6 +18,7 @@
 
 typedef struct ContactNode ContactNode;
 #include "Engine/events_layouts.h"
+#include "Rsp/random_direction_and_affine_math.h"
 static inline void dispatchEffect(void *object, void *source, s32 effect, CVector3 position, ContactEffectStyle style) {
     if (g_effectCallbackFlags[effect].handler != 0) {
         g_effectCallbackFlags[effect].handler(object, source, effect, position, style);

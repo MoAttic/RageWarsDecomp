@@ -11,11 +11,14 @@
 #include "Common/game_player_and_menu_state.h"
 #include "Gobjinst/player_drawtintedplayer_data.h"
 #include "Engine/session.h"
-#include "Link/link_dispatchmatchingtriggers.h"
+#include "Ai/player_symbols.h"
+#include "Engine/trigger_links.h"
 #include "Insthdr/insthdr_getactorshadowradius.h"
 #include "System/contact_effect.h"
 #include "Rsp/random_direction_and_affine_math.h"
-#include "Common/gameplay_round_rules.h"
+#include "types.h"
+#include "Common/sharedplayer.h"
+#include "Common/vector4f.h"
 #include "Common/animation_pool.h"
 #include "Ai/Enemies/turretai.h"
 #include "Gobjinst/gobjinst_requestanimatedmodelvariant.h"
@@ -1926,8 +1929,6 @@ void Gobjinst_DrawVisibleCachedActor(SceneObject *object, struct GameplayCamera 
 
 extern char g_actorParticleEffectSystem[];
 
-extern void GameObject_DrawActorShadow(char *obj, s32 shadowContext, char *info);
-
 extern s32 Geometry_GetViewEffect(void);
 
 struct EffectSystem; extern int Particle_GetLastSpawnedEffect(struct EffectSystem *effectSystem);
@@ -2726,9 +2727,6 @@ void Gobjinst_RotatePoseMatrixBuffers(void *actorRenderState) {
 }
 
 extern s32 g_lightingBufferIndex;
-extern void GameObject_DrawActorShadow(char *obj, s32 shadowContext, char *info);
-
-
 /**
  * Draws an actor's model with its team mask.
  *

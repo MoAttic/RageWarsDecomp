@@ -27,4 +27,5 @@ extern FuncPtr g_stdioTellCallback;
 extern FuncPtr g_stdioEndCallback;
 
 extern s32 XStdio_FormatBuffer(void *goal, s32 fmt0, ...);
+extern void XStdio_CloseStream(s32 handle);
 #endif

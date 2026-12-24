@@ -2,7 +2,8 @@
 #define FRONTEND_WIDGET_FINDWIDGETATPOINT_H
 #include "Menu/widget_records.h"
 #include "Frontend/frontend.h"
-#include "Widget/widget_findwidgetatpoint.h"
+#include "types.h"
+#include "Common/widget_tree.h"
 #include "Common/widget_tree.h"
 extern s32 Widget_AnySiblingFlag40(struct WidgetNode *node);
 extern s32 Widget_CollectSiblingFlags(struct WidgetNode *node);
@@ -17,4 +18,5 @@ extern void Widget_SetWidgetFlag40(void *object, int enabled);
 extern s32 Widget_ListHasFlag100(struct WidgetNode *node);
 extern void Widget_DrawVisibleSiblings(Widget *, sm_dldc);
 extern void Widget_DrawVisibleWidgetClipped(Widget *, sm_dldc);
+extern void Widget_SetWidgetFlag100(void *record, s32 enable);
 #endif

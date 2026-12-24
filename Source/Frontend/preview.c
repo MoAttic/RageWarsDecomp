@@ -56,11 +56,10 @@ void Preview_SelectMatchingPreviewModel(ModelPreview *preview, s32 id, s32 extra
         }
     }
 }
-#include "Menu/Gfx/rect.h"
-void Gobjinst_UpdateActorRootDisplacement(struct Actor36 *actor);
-
-void Gobjinst_RotatePoseMatrixBuffers(void *actorRenderState);
-
+#include "Common/texture.h"
+#include "types.h"
+#include "Common/resident_event_handler.h"
+#include "Menu/Gfx/combine.h"
 /**
  * Draws a loaded preview model with fog off: sets the projection and render state, poses the actor at its transformed position and angle and draws it.
  * @param self preview to draw.

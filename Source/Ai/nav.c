@@ -31,6 +31,7 @@
 #include "Common/player_sequence_state.h"
 #include "Ai/Nav/roam.h"
 #include "Ai/weaponselect.h"
+#include "Rsp/random_direction_and_affine_math.h"
 
 /* Stores an id in the first free (-1) of the object's 64 id slots and flags the node with that
    id in the object's list as active. */

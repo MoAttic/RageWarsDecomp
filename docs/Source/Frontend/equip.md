@@ -138,6 +138,6 @@ Returns: always zero.
 
 ## Related
 
-- Uses: [player_join_requests](../../Include/Common/player_join_requests.md), [ovl1_j](../../Include/Pakinterfacescreen/ovl1_j.md)
+- Uses: [player_join_requests](../../Include/Common/player_join_requests.md), [frontend_drawmodelpreview](../../Include/Frontend/frontend_drawmodelpreview.md), [ovl1_j](../../Include/Pakinterfacescreen/ovl1_j.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

@@ -4,7 +4,7 @@
 
 
 
-#include "Data/Ammo/slider_dim_event_record.h"
+#include "Data/rest_source_records.h"
 
 
 s32 g_CinemaSetplaybackflag[4] = {

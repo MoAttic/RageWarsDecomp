@@ -73,7 +73,7 @@ Returns: zero.
 ### Menu_UpdateOptionToggleLabel
 
 ```c
-s32 Menu_UpdateOptionToggleLabel(OptionRowEux *row);
+s32 Menu_UpdateOptionToggleLabel(struct MenuBuildEntry *row);
 ```
 
 Refreshes the label of an option toggle row.
@@ -92,6 +92,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [rg](../../Include/Common/rg.md), [option_layouts](../../Include/Menu/option_layouts.md)
+- Uses: [rg](../../Include/Common/rg.md), [built_menu](../../Include/Menu/built_menu.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

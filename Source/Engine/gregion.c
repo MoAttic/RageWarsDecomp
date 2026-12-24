@@ -3,6 +3,7 @@
 #include "Engine/scene_drawopaqueactors.h"
 #include "Graphu64/graphu64_buildlookatmatrix.h"
 #include "Engine/folded_constants.h"
+#include "Rsp/random_direction_and_affine_math.h"
 
 /* GREGION.CPP */
 

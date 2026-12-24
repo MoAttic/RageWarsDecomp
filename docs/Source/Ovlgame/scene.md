@@ -434,6 +434,6 @@ Parameters:
 
 ## Related
 
-- Uses: [farthest](../../Include/Ai/Nav/farthest.md), [game_player_and_menu_state](../../Include/Common/game_player_and_menu_state.md), [level_spawn](../../Include/Common/level_spawn.md), [game_and_player_options](../../Include/Menu/Items/game_and_player_options.md), [ovlgame_initializeplayerpool](../../Include/Ovlgame/ovlgame_initializeplayerpool.md), [scene_dispatchandrecyclequeuedtriggers](../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [rangenode](../../Include/Render/rangenode.md), [aim_types](../../Include/Weapons/aim_types.md), [Source/Engine/Cache/cache](../Engine/Cache/cache.md), [Source/Engine/scene](../Engine/scene.md), [Source/Engine/session](../Engine/session.md)
+- Uses: [farthest](../../Include/Ai/Nav/farthest.md), [game_player_and_menu_state](../../Include/Common/game_player_and_menu_state.md), [level_spawn](../../Include/Common/level_spawn.md), [osviscale](../../Include/Common/osviscale.md), [world](../../Include/Common/world.md), [game_and_player_options](../../Include/Menu/Items/game_and_player_options.md), [ovlgame_initializeplayerpool](../../Include/Ovlgame/ovlgame_initializeplayerpool.md), [scene_dispatchandrecyclequeuedtriggers](../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [rangenode](../../Include/Render/rangenode.md), [aim_types](../../Include/Weapons/aim_types.md), [Source/Engine/Cache/cache](../Engine/Cache/cache.md), [Source/Engine/scene](../Engine/scene.md), [Source/Engine/session](../Engine/session.md)
 - Used By: none
 - Related Blobs: none

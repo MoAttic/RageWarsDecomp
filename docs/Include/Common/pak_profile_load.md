@@ -41,5 +41,5 @@ None.
 ## Related
 
 - Uses: [sharedplayer](sharedplayer.md), [types](../types.md)
-- Used By: [pak_load](../Menu/pak_load.md)
+- Used By: [pak_load](../Menu/pak_load.md), [Source/Engine/session](../../Source/Engine/session.md), [note](../../Source/Menu/Pak/note.md)
 - Related Blobs: none

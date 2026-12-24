@@ -10,6 +10,7 @@
 #include "Common/cache_allocateresource.h"
 #include "Engine/Cache/loader.h"
 #include "Engine/defs.h"
+#include "Cache/cache_allocateresourceat.h"
 
 /* Initializes the game state: clears the whole state block and fills its slot and lookup tables
    with 0xFF, resets the 24 player entries and queue slots, sets up the three lists and the stream

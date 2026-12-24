@@ -1,4 +1,5 @@
 #include "Common/triple.h"
+#include "Rsp/random_direction_and_affine_math.h"
 
 /* lookat.CPP */
 void guLookAt(Mtx *out, f32 ex, f32 ey, f32 ez, f32 ax, f32 ay, f32 az, f32 ux, f32 uy, f32 uz)

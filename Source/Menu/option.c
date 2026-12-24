@@ -1,6 +1,7 @@
 #include "Menu/Option/menu_setselectedlevellabel_symbols.h"
 #include "Common/rg.h"
-#include "Menu/option_layouts.h"
+#include "Menu/built_menu.h"
+#include "types.h"
 
 /**
  * Refreshes an option row that depends on an unlock.
@@ -95,63 +96,63 @@ s32 Menu_SetSelectedLevelLabel(SelectedLevelLabelItem *label) {
  * @return zero.
  * @behavior Sets the row text to the enabled or disabled label of the toggle that the row id names.
  */
-s32 Menu_UpdateOptionToggleLabel(OptionRowEux *row) {
-    switch (row->id) {
+s32 Menu_UpdateOptionToggleLabel(struct MenuBuildEntry *row) {
+    switch (row->index) {
     case 2:
     default:
         if (g_gameSettings.menuToggles[0] != 0) {
-            row->text = &g_menuToggleChargeDartRifleEnabledText;
+            row->table = &g_menuToggleChargeDartRifleEnabledText;
         } else {
-            row->text = &g_menuToggleChargeDartRifleDisabledText;
+            row->table = &g_menuToggleChargeDartRifleDisabledText;
         }
         break;
     case 3:
         if (g_gameSettings.menuToggles[1] != 0) {
-            row->text = &g_menuToggleFirestormEnabledText;
+            row->table = &g_menuToggleFirestormEnabledText;
         } else {
-            row->text = &g_menuToggleFirestormDisabledText;
+            row->table = &g_menuToggleFirestormDisabledText;
         }
         break;
     case 4:
         if (g_gameSettings.menuToggles[2] != 0) {
-            row->text = &g_menuToggleAssaultRifleEnabledText;
+            row->table = &g_menuToggleAssaultRifleEnabledText;
         } else {
-            row->text = &g_menuToggleAssaultRifleDisabledText;
+            row->table = &g_menuToggleAssaultRifleDisabledText;
         }
         break;
     case 5:
         if (g_gameSettings.menuToggles[3] != 0) {
-            row->text = &g_menuTogglePlasmaRifleEnabledText;
+            row->table = &g_menuTogglePlasmaRifleEnabledText;
         } else {
-            row->text = &g_menuTogglePlasmaRifleDisabledText;
+            row->table = &g_menuTogglePlasmaRifleDisabledText;
         }
         break;
     case 6:
         if (g_gameSettings.menuToggles[4] != 0) {
-            row->text = &g_menuToggleCerebralBoreEnabledText;
+            row->table = &g_menuToggleCerebralBoreEnabledText;
         } else {
-            row->text = &g_menuToggleCerebralBoreDisabledText;
+            row->table = &g_menuToggleCerebralBoreDisabledText;
         }
         break;
     case 7:
         if (g_gameSettings.menuToggles[5] != 0) {
-            row->text = &g_menuToggleGrenadeLauncherEnabledText;
+            row->table = &g_menuToggleGrenadeLauncherEnabledText;
         } else {
-            row->text = &g_menuToggleGrenadeLauncherDisabledText;
+            row->table = &g_menuToggleGrenadeLauncherDisabledText;
         }
         break;
     case 8:
         if (g_gameSettings.menuToggles[6] != 0) {
-            row->text = &g_menuToggleScorpionLauncherEnabledText;
+            row->table = &g_menuToggleScorpionLauncherEnabledText;
         } else {
-            row->text = &g_menuToggleScorpionLauncherDisabledText;
+            row->table = &g_menuToggleScorpionLauncherDisabledText;
         }
         break;
     case 9:
         if (g_gameSettings.menuToggles[8] != 0) {
-            row->text = &g_menuToggleTorpedoLauncherEnabledText;
+            row->table = &g_menuToggleTorpedoLauncherEnabledText;
         } else {
-            row->text = &g_menuToggleTorpedoLauncherDisabledText;
+            row->table = &g_menuToggleTorpedoLauncherDisabledText;
         }
         break;
     }

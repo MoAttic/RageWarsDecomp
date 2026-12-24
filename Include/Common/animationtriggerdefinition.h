@@ -13,7 +13,8 @@ struct Player;
 #include "Common/audio_callbacks.h"
 #include "Common/vector4f.h"
 #include "Cbarrel/barrel_spawnflaggedeffects.h"
-#include "Link/link_dispatchmatchingtriggers.h"
+#include "Ai/player_symbols.h"
+#include "Engine/trigger_links.h"
 /**
  * @behavior Animation trigger definition. Holds flags, an enabled word, animation ids and minimum and maximum delay bounds, where movement definitions carry event masks instead.
  */

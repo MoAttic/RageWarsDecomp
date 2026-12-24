@@ -27,7 +27,4 @@ void PitchMatrixLocal(struct CMatrix4 *matrixStorage, f32 pitchAngle);
 void RollMatrix(struct CMatrix4 *matrixStorage, f32 rollAngle);
 void ScaleMatrixLocal(struct Matrix *matrix, f32 sx, f32 sy, f32 sz);
 void TranslateMatrix(char *object, float x, float y, float z);
-extern void MatrixFromQuaternion(f32 *q, f32 *m);
-
-
 #endif

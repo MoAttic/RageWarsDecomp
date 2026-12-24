@@ -470,7 +470,7 @@ Returns: zero.
 ### Snapshot_UpdateThresholdLabel
 
 ```c
-s32 Snapshot_UpdateThresholdLabel(PakThresholdLabel *label);
+s32 Snapshot_UpdateThresholdLabel(struct MenuBuildEntry *label);
 ```
 
 Refreshes the rank threshold label of the loaded profile.
@@ -489,6 +489,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [game_session](../../../Include/Common/game_session.md), [pak_save_text](../../../Include/Common/pak_save_text.md), [snapshot_layouts](../../../Include/Menu/Pak/snapshot_layouts.md), [snapshot_payload](../../../Include/Menu/Pak/snapshot_payload.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [pak_load](../../../Include/Menu/pak_load.md), [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md)
+- Uses: [game_session](../../../Include/Common/game_session.md), [pak_save_text](../../../Include/Common/pak_save_text.md), [snapshot_payload](../../../Include/Menu/Pak/snapshot_payload.md), [built_menu](../../../Include/Menu/built_menu.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [pak_load](../../../Include/Menu/pak_load.md), [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md), [types](../../../Include/types.md)
 - Used By: none
 - Related Blobs: none

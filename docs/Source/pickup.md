@@ -473,6 +473,6 @@ Returns: The group from 1 to 6, or 0 for the group end codes.
 
 ## Related
 
-- Uses: [Include/Ai/Weapon/weapon](../Include/Ai/Weapon/weapon.md), [animationtriggerdefinition](../Include/Common/animationtriggerdefinition.md), [game_player_and_menu_state](../Include/Common/game_player_and_menu_state.md), [pickup_applyspecialpickup_symbols](../Include/Pickup/pickup_applyspecialpickup_symbols.md), [pickup_definitions](../Include/Pickup/pickup_definitions.md), [pickup_trailing_text](../Include/Pickup/pickup_trailing_text.md), [pickup_layouts](../Include/pickup_layouts.md), [Source/Engine/session](Engine/session.md)
+- Uses: [Include/Ai/Weapon/weapon](../Include/Ai/Weapon/weapon.md), [animationtriggerdefinition](../Include/Common/animationtriggerdefinition.md), [game_player_and_menu_state](../Include/Common/game_player_and_menu_state.md), [osviscale](../Include/Common/osviscale.md), [pickup_applyspecialpickup_symbols](../Include/Pickup/pickup_applyspecialpickup_symbols.md), [pickup_definitions](../Include/Pickup/pickup_definitions.md), [pickup_trailing_text](../Include/Pickup/pickup_trailing_text.md), [pickup_layouts](../Include/pickup_layouts.md), [Source/Engine/session](Engine/session.md)
 - Used By: none
 - Related Blobs: none

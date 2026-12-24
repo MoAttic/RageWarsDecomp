@@ -11,4 +11,5 @@ struct EntryPakCreateMenuFromParameters {
     char pad[0x22];
 };
 
+extern unsigned char g_controllerPakPreviewNameLastCharacter;
 #endif

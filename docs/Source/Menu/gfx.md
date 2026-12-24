@@ -228,6 +228,6 @@ Returns: the elapsed time as a double.
 
 ## Related
 
-- Uses: none
+- Uses: [rectangle_draw](../../Include/Common/rectangle_draw.md), [resident_event_handler](../../Include/Common/resident_event_handler.md), [texture](../../Include/Common/texture.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

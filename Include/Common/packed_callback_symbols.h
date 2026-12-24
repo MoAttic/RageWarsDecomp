@@ -837,10 +837,6 @@ extern OSPiHandle g_diskPiHandle;
 
 extern float g_particleAveragePositionConstants;
 
-s32 Ppdecom_UnpackResource(void **handle, s32 retainUncompressed);
-
-
-
 /* Measured 4-byte access at 0x14; storage view, complete object unknown. */
 
 /* Measured 4-byte access at 0x18; storage view, complete object unknown. */

@@ -442,6 +442,6 @@ Returns: always zero.
 
 ## Related
 
-- Uses: [game_session](../../Include/Common/game_session.md), [menulistscreen](../../Include/Common/menulistscreen.md), [widget_texture_retention](../../Include/Common/widget_texture_retention.md), [game_options_labels](../../Include/Frontend/game_options_labels.md), [menu_advancefademeter](../../Include/Menu/menu_advancefademeter.md), [menuimage](menuimage.md)
+- Uses: [game_session](../../Include/Common/game_session.md), [menulistscreen](../../Include/Common/menulistscreen.md), [osviscale](../../Include/Common/osviscale.md), [widget_texture_retention](../../Include/Common/widget_texture_retention.md), [widget_tree](../../Include/Common/widget_tree.md), [game_options_labels](../../Include/Frontend/game_options_labels.md), [menu_advancefademeter](../../Include/Menu/menu_advancefademeter.md), [types](../../Include/types.md), [menuimage](menuimage.md)
 - Used By: none
 - Related Blobs: none

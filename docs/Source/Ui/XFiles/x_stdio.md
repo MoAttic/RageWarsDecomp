@@ -586,6 +586,6 @@ Parameters:
 
 ## Related
 
-- Uses: [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md), [engine_data_source](../../../Include/System/engine_data_source.md), [stdarg](../../../Include/stdarg.md)
+- Uses: [resident_event_handler](../../../Include/Common/resident_event_handler.md), [texture](../../../Include/Common/texture.md), [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md), [engine_data_source](../../../Include/System/engine_data_source.md), [stdarg](../../../Include/stdarg.md), [types](../../../Include/types.md)
 - Used By: none
 - Related Blobs: none

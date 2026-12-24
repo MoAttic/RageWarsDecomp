@@ -3,7 +3,9 @@
 #include "Frontend/widget_drawtextwidget.h"
 #include "Menu/localized_game_option_choices.h"
 #include "Common/frontend_clock_state.h"
-#include "Smp/smp_button.h"
+#include "types.h"
+#include "Menu/scroll.h"
+#include "Ui/Tsmos/Smp/smp_button.h"
 #include "Smp/smp_slider.h"
 #include "Engine/Audio/T2soundelement/sound_context_control.h"
 #include "Engine/Audio/T2SoundElement.h"
@@ -21,7 +23,8 @@
 #endif
 #include "Render/rangenode.h"
 #include "Common/game_session.h"
-#include "System/sound_context_music_and_voice_control.h"
+#include "Common/soundinfo.h"
+#include "Common/osviscale.h"
 #include "Frontend/options_list_declarations.h"
 #include "Frontend/menuimage.h"
 #if ((defined(VERSION_DE)))
@@ -54,7 +57,7 @@
 #include "Common/statepair.h"
 #include "Ui/ui_address_symbols.h"
 #include "menu.h"
-#include "menu_layouts.h"
+#include "Menu/built_menu.h"
 #if ((defined(VERSION_DE)))
 #endif
 #if ((defined(VERSION_DE)))
@@ -75,7 +78,7 @@
  * @return zero.
  * @behavior Sets the row text to the label of the current load stage, and to the default label for a stage outside the known ones.
  */
-s32 Menu_SelectPakOperationActionLabel(PakOperationLabelItem *labelItem) {
+s32 Menu_SelectPakOperationActionLabel(struct MenuBuildEntry *labelItem) {
     switch (g_frontendResourceLoadStage) {
     case 0:
     default:

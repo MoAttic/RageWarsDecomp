@@ -36,4 +36,5 @@ extern int SoundElement_CountOwnerVoices(int owner);
 
 s32 Sound_HasActiveOrPendingSound(struct GameAudioContext *, s32);
 extern s32 SoundElement_PlaySoundAtPosition(s16 track, CVector3 soundPosition, s32 position, s32 ownerId);
+extern void SoundElement_DisableMusicGainOverride(void);
 #endif

@@ -12,5 +12,4 @@ void Gobjinst_DrawModelWithProjection(void *actor, struct Camera *camera, f32 *t
 s32 Gobjinst_GetModelRenderMode(void *typedActor);
 struct LevelActor;
 void Gobjinst_UpdateActorController(struct LevelActor *base);
-extern void MatrixFromQuaternion(f32 *q, f32 *m);
 #endif

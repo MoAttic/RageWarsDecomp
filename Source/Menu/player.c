@@ -11,7 +11,9 @@
 #include "Common/player_join_requests.h"
 #include "Menu/Player/player_selectnextalternateplayersettingsentry_symbols.h"
 #include "Ai/player.h"
-#include "Smp/smp_button.h"
+#include "types.h"
+#include "Menu/scroll.h"
+#include "Ui/Tsmos/Smp/smp_button.h"
 #include "Smp/smp_slider.h"
 #include "Engine/Audio/T2SoundElement.h"
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))

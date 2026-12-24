@@ -13,6 +13,8 @@
 #include "Menu/Items/Scene/scene_buildcachedgeometry.h"
 #include "Menu/menu_item_views.h"
 #include "Common/track_spline.h"
+#include "Rsp/random_direction_and_affine_math.h"
+#include "Engine/ppdecom.h"
 
 /**
  * Computes the second derivatives of a natural cubic spline.

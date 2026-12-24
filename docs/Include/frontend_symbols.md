@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](data_overlay_sn_records.md) | [Up](../Home.md) | [Next](menu_layouts.md)
+[Prev](data_overlay_sn_records.md) | [Up](../Home.md) | [Next](pickup_layouts.md)
 
 # frontend_symbols
 

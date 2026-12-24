@@ -29,5 +29,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [Source/Engine/session](../../Source/Engine/session.md)
+- Used By: [Source/Engine/session](../../Source/Engine/session.md), [note](../../Source/Menu/Pak/note.md)
 - Related Blobs: none

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](menu_layouts.md) | [Up](../Home.md) | [Next](stdarg.md)
+[Prev](frontend_symbols.md) | [Up](../Home.md) | [Next](stdarg.md)
 
 # pickup_layouts
 

@@ -1,5 +1,6 @@
 #include "Menu/teammenu.h"
-#include "Link/link_dispatchmatchingtriggers.h"
+#include "Ai/player_symbols.h"
+#include "Engine/trigger_links.h"
 #include "Track/track_drawtrackoverlay.h"
 #include "Common/viewflags.h"
 #include "Menu/track_loadtracksequence.h"

@@ -1,4 +1,6 @@
-#include "System/sound_context_music_and_voice_control.h"
+#include "Common/soundinfo.h"
+#include "Common/osviscale.h"
+#include "Engine/Audio/T2SoundElement.h"
 #include "Multi/initial.h"
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Menu/Pak/menu_createmenufromtemplate.h"

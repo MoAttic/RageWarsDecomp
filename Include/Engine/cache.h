@@ -21,5 +21,4 @@ typedef struct HashNode HashNode;
 
 struct CacheResourceNode;
 extern void Cache_LockResource(void *cacheContext, struct CacheResourceNode *resource);
-extern void Cache_DrainAndCompactResources(s32 unusedHeap);
 #endif

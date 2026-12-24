@@ -19,12 +19,11 @@
 #include "Menu/menu_address_symbols.h"
 #include "Menu/Misc/playerstate.h"
 #include "Common/shared_gameslot.h"
+#include "Ai/player.h"
 
 /* Advances the frame timer g_profileConfirmationElapsedTime by g_frameElapsedTime and, once it reaches
    threshold g_profileGameSpeedPreview, clears a flag at g_gameSettings.counters+0x24 and reports the
    round over through Playerai_EndRound on the menu root g_playerViewRenderContext. */
-void Playerai_EndRound(void *roundContext);
-
 /**
  * Marks the player slots that the pressed controllers claim.
  * @behavior Clears the active flag of all eight player slots, then gives each slot to the controllers that press the confirm button, in controller order.

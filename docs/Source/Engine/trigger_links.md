@@ -383,6 +383,6 @@ Returns: Nonzero when the trigger may fire.
 
 ## Related
 
-- Uses: [gameplay_sound_table](../../Include/Common/gameplay_sound_table.md), [navigation_node_and_route_views](../../Include/Common/navigation_node_and_route_views.md), [rec](../../Include/Common/rec.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [trigger_and_float_value_operations](../../Include/Common/trigger_and_float_value_operations.md), [track_drawtrackoverlay](../../Include/Track/track_drawtrackoverlay.md), [link](link.md)
+- Uses: [gameplay_sound_table](../../Include/Common/gameplay_sound_table.md), [navigation_node_and_route_views](../../Include/Common/navigation_node_and_route_views.md), [osviscale](../../Include/Common/osviscale.md), [rec](../../Include/Common/rec.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [trigger_and_float_value_operations](../../Include/Common/trigger_and_float_value_operations.md), [track_drawtrackoverlay](../../Include/Track/track_drawtrackoverlay.md), [link](link.md)
 - Used By: none
 - Related Blobs: none

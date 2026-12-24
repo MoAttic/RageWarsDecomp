@@ -85,8 +85,6 @@ extern void Weaponai_InitializeSwitchAndRequestIdle(void *actor, void *weaponFir
 
 
 extern void Playerai_StartPrimaryAttachedSound(struct Player *actor, s32 soundId);
-extern void YawMatrixLocal(void *, f32);
-
 extern float g_playerSwimConstants;
 
 extern void Weaponai_DrawRedMarkerQuad(void *, void *);

@@ -186,6 +186,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [player_join_requests](../../Include/Common/player_join_requests.md), [menu_advancefademeter](../../Include/Menu/menu_advancefademeter.md), [rangenode](../../Include/Render/rangenode.md)
+- Uses: [player_join_requests](../../Include/Common/player_join_requests.md), [menu_advancefademeter](../../Include/Menu/menu_advancefademeter.md), [scroll](../../Include/Menu/scroll.md), [rangenode](../../Include/Render/rangenode.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

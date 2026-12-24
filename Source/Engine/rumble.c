@@ -5,6 +5,7 @@
 #include "Ai/Nav/Patrol/patrol.h"
 #include "Engine/rumble.h"
 #include "Control/control_cycleactorsnapshotmode.h"
+#include "Rsp/random_direction_and_affine_math.h"
 
 /* RUMBLE.CPP */
 

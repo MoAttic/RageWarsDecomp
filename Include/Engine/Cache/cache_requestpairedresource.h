@@ -18,11 +18,8 @@
 #include "Common/heap_arena.h"
 struct Manager;
 struct ResourceLoadRequest;
-extern s32 g_resourceRecencyList;
 extern void *Cache_AcquireLoadRequestWithEviction(s32 cacheContext, s32 flags);
 extern struct ResourceLoadRequest *Cache_FinalizeResourceLoad(s32 cacheContext, struct ResourceLoadRequest *request, s32 dropReference);
 extern void Cache_AcknowledgeResourceSlotRelease(s32 cacheContext, s32 request);
-extern void Cache_DetachResourceRequest(void *cacheContext, void *resourceCacheEntry);
-extern void Cache_ReleasePendingResourceEntry(s32 cacheContext, s32 entryAddress);
 extern struct Manager g_resourceRequestManager;
 #endif

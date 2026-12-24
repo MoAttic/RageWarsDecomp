@@ -102,6 +102,6 @@ Returns: The result of Menu_TryCreateMenu.
 
 ## Related
 
-- Uses: [initial](initial.md)
+- Uses: [osviscale](../../Include/Common/osviscale.md), [initial](initial.md)
 - Used By: none
 - Related Blobs: none

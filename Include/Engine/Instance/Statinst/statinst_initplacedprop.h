@@ -7,7 +7,7 @@
 #include "Common/packed_callback_symbols.h"
 #include "Common/propgeometry.h"
 #include "types.h"
-#include "common.h"
+#include "Menu/floatconvert.h"
 #include "Engine/scene_drawtransitioncoloroverlay.h"
 #include "Game/builddirectionmatrix.h"
 #include "Insthdr/insthdr_getactorshadowradius.h"
@@ -15,5 +15,4 @@ struct ObjA;
 struct PlacedPropRecord;
 extern s32 g_gameFrameCounter;
 
-extern void MatrixFromQuaternion(f32 *q, f32 *m);
 #endif

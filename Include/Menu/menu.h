@@ -2,7 +2,8 @@
 #define MENU_MENU_H
 #include "types.h"
 #include "data_overlay_layouts.h"
-#include "Common/menu_initializeoptionsscene.h"
+#include "Common/level_actor.h"
+#include "Menu/optionscene.h"
 #include "Menu/Pak/note.h"
 #include "Menu/extraoptions.h"
 #include "Menu/gfx.h"

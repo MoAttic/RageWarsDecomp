@@ -221,6 +221,6 @@ Returns: the chosen character.
 
 ## Related
 
-- Uses: [level_goal](../../Include/Common/level_goal.md), [player_join_requests](../../Include/Common/player_join_requests.md), [stagepreset](../../Include/Common/stagepreset.md), [Include/Frontend/frontend](../../Include/Frontend/frontend.md)
+- Uses: [level_goal](../../Include/Common/level_goal.md), [player_join_requests](../../Include/Common/player_join_requests.md), [stagepreset](../../Include/Common/stagepreset.md), [Include/Frontend/frontend](../../Include/Frontend/frontend.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

@@ -659,6 +659,6 @@ Parameters:
 
 ## Related
 
-- Uses: [pakqueuestate](../../../Include/Common/pakqueuestate.md), [pak_directory_views](../../../Include/Menu/pak_directory_views.md), [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md)
+- Uses: [pak_profile_load](../../../Include/Common/pak_profile_load.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [pak_directory_views](../../../Include/Menu/pak_directory_views.md), [render_buffer_resources](../../../Include/Ovlgame/render_buffer_resources.md), [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md), [types](../../../Include/types.md)
 - Used By: none
 - Related Blobs: none

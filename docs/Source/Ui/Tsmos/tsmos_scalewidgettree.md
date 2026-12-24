@@ -45,6 +45,6 @@ Parameters:
 
 ## Related
 
-- Uses: none
+- Uses: [resident_event_handler](../../../Include/Common/resident_event_handler.md), [texture](../../../Include/Common/texture.md), [types](../../../Include/types.md)
 - Used By: none
 - Related Blobs: none

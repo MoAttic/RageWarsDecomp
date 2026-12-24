@@ -12,6 +12,7 @@
 #include "Ai/portal_isnodemovementblocked.h"
 #include "Engine/Unicol/instcol.h"
 #include "Ai/Nav/farthest.h"
+#include "Rsp/random_direction_and_affine_math.h"
 
 /* Resets a player controller: marks the active, requested and committed selections empty, sets the
    request kind to 0xB, clears the four link words to -1, resets the stage counters
@@ -175,7 +176,6 @@ void Nav_UpdateComputerPlayerStatus(Brain *brain) {
 
 f32 Graphu64_GetPointDistance(f32 *a, f32 *b);
 f32 Nav_SteerTowardPoint(AiController *, CVector3 *, f32, f32);
-float Gu_Sqrtf(float);
 void *Portal_GetStridedTableEntry(struct CNavData_t *object, int index);
 struct CNavData_t; int Portal_FindLinkIndex(struct CNavData_t *graph, int from, int to);
 s32 Scaled_AdvanceNodeQueue(AiController *);

@@ -2,7 +2,7 @@
 #define COMMON_TRIGGER_AND_FLOAT_VALUE_OPERATIONS_H
 #include "types.h"
 #include "Common/runtime_declarations.h"
-#include "common.h"
+#include "Menu/floatconvert.h"
 #include "Engine/trigger_links.h"
 
 

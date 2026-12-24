@@ -43,7 +43,7 @@ typedef struct Cursor Cursor;
 
 struct RouteCursorState;
 #include "Common/route_cursor.h"
-#include "Particle/particle_updatesystem.h"
+#include "Engine/particle.h"
 
 /**
  * Compact animation state of a player.

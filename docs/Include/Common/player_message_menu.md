@@ -29,5 +29,5 @@ None.
 ## Related
 
 - Uses: [sharedplayer](sharedplayer.md), [pak_profile_prompt_views](../Menu/pak_profile_prompt_views.md), [types](../types.md)
-- Used By: [pak_save_text](pak_save_text.md), [runtime_declarations](runtime_declarations.md), [pak_load](../Menu/pak_load.md)
+- Used By: [pak_save_text](pak_save_text.md), [runtime_declarations](runtime_declarations.md), [pak_load](../Menu/pak_load.md), [prompt](../../Source/Menu/Pak/prompt.md)
 - Related Blobs: none

@@ -49,4 +49,5 @@ extern s32 Insthdr_GetModelPropertyFlag2(void *obj);
 
 
 extern s32 InstHdr_HasEnabledMotionHooks(void *actor);
+extern f32 InstHdr_GetActorBaseOffset(void *actorStorage);
 #endif

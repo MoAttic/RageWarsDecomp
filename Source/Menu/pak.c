@@ -33,6 +33,7 @@
 #include "Common/shared_menureply.h"
 #include "Engine/scene_drawopaqueactors.h"
 #include "Frontend/player.h"
+#include "Cache/cache_allocateresourceat.h"
 
 float g_menuTextDefaultScale = 1.0f;
 

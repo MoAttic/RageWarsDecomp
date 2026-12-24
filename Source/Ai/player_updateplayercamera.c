@@ -32,7 +32,8 @@
 #include "Gsky/gsky_setplayerviewinputs.h"
 #include "Insthdr/insthdr_getactorshadowradius.h"
 #include "itemmenu.h"
-#include "Link/link_dispatchmatchingtriggers.h"
+#include "Ai/player_symbols.h"
+#include "Engine/trigger_links.h"
 #include "Particle/particle_releaseownerlistoneeffects.h"
 #include "Playerai/playerai__playerai.h"
 #include "Engine/Audio/T2SoundElement.h"
@@ -46,6 +47,8 @@
 #include "Frontend/player.h"
 #include "Engine/trigger_links.h"
 #include "Ai/ai_functions.h"
+#include "Rsp/random_direction_and_affine_math.h"
+#include "Engine/Instance/insthdr.h"
 
 /* Draws a player's HUD for one frame unless the game state is 8 or 11: ticks the HUD animations,
    draws the health counter and its hurt flash (four corner sprites in an environment colour that

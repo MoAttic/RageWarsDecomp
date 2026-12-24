@@ -34,5 +34,6 @@ extern Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset
 extern char alRaw16Pull_Address;
 extern char Audio_LoadDecodedSamples_Address;
 
-#include "Audio/audio_decodetransformblock.h"
+#include "Common/audio_loaddecodedsamples.h"
+#include "Engine/Audio/decoder.h"
 #endif

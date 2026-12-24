@@ -3,7 +3,6 @@
 #include "types.h"
 #include "Common/packedmeshmaterial.h"
 
-extern void PpDecom_SelectionSortRange(u32 lo, u32 hi, s32 width, s32 (*compare)(u32, u32), void (*swap)(u32, u32));
-
 extern void CResource_UnpackRequest(s32 argument, s32 request);
+extern s32 Ppdecom_UnpackResource(void **handle, s32 retainUncompressed);
 #endif

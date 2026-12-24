@@ -751,4 +751,5 @@ extern s32 PAKInterface_HandlePakMenuConfirm(s32 element, s32 eventId, s32 packe
 extern s32 PAKInterface_HandleNextPanelSelection(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s32 selectionPressed, s32 fifth);
 extern s32 PAKInterface_MoveNameCursorForward(s32 unusedA, s32 unusedB, s32 index, s32 mode);
 extern s32 PAKInterface_MoveNameCursorBackward(s32 element, s32 eventId, s32 playerEntryId, s32 selectionPressed);
+extern s32 PAKInterface_SavePlayerRecords(s32 channel);
 #endif

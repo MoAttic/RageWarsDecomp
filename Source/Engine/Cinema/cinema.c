@@ -4,6 +4,7 @@
 #include "Menu/track.h"
 #include "Ui/XFiles/x_plus.h"
 #include "Common/viewflags.h"
+#include "Cache/cache_allocateresourceat.h"
 
 /* CINEMA.CPP */
 

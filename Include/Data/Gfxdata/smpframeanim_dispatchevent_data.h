@@ -40,7 +40,6 @@ extern char g_SmpSlider_DimSliderItemsAddress[];
 extern s32 SmpFlicker_DestroyController(void *allocation);
 extern s32 SmpFlicker_UpdateFlicker(struct FlickerUpdateState *flicker);
 extern s32 SmpFrameAnim_DestroyController(void *allocation);
-extern s32 SmpFrameAnim_UpdateFrameSequence(struct FrameSequence *sequence, s32 eventId, s32 elapsed);
 extern s32 SmpList_DestroyController(void *allocation);
 extern s32 SmpList_HandleDecrementInput(struct SliderStepRecord *menu, void *second, void *third, s32 active, s32 fifth);
 extern s32 SmpList_HandleIncrementInput(struct SliderStepRecord *menu, void *second, void *third, s32 active, s32 fifth);

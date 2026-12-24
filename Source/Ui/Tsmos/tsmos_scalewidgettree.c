@@ -1,6 +1,9 @@
 #include "Ui/ui_address_symbols.h"
 #include "Frontend/node_getimagetexture.h"
-#include "Menu/Gfx/rect.h"
+#include "Common/texture.h"
+#include "types.h"
+#include "Common/resident_event_handler.h"
+#include "Menu/Gfx/init.h"
 #include "Resmgr/frame_heap_lifetime.h"
 
 /**

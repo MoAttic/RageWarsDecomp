@@ -2,7 +2,10 @@
 #include "types.h"
 #include "Common/cache_allocateresource.h"
 #include "Achieve/achieve_match_setup.h"
-#include "Engine/scene_loadlevelresources.h"
+#include "Common/world.h"
+#include "Common/scene_frame_and_effect_updates.h"
+#include "Menu/Items/Scene/scene_loadlevelresources.h"
+#include "Engine/scene.h"
 #include "Engine/scene_grid_and_geometry_operations.h"
 #include "Weapons/player_updatefragtagselection.h"
 #include "Voice/voice.h"
@@ -73,6 +76,9 @@
 #if defined(VERSION_US)
 #endif
 #include "System/engine_data_source.h"
+#include "Rsp/random_direction_and_affine_math.h"
+#include "Engine/ppdecom.h"
+#include "Render/setn64_updatefadetransition.h"
 #if defined(VERSION_US)
 #endif
 #if defined(VERSION_US)
@@ -150,23 +156,6 @@ void Scene_UpdateAndDrawWorld(void *world) {
     Scene_UnlockActiveSectionResources(state);
     Scene_DrawTransitionColorOverlay(state);
 }
-
-
-
-
-extern void Gobjinst_UpdateActorRootDisplacement(struct Actor36 *actor);
-extern s32 SetN64_IsModeThirteen(void);
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -502,9 +491,6 @@ void Scene_CollectLevelSwitches(Shared_World *world) {
 
 #include "Portal/portal__player.h"
 struct CNavData_t; extern s32 Portal_FindNearestPointIndex(struct CNavData_t *pointSet, void *point);
-
-
-extern void Cache_DrainAndCompactResources(s32);
 
 
 extern s32 Cache_WaitForResourceLoads(struct ResourceLoadWorker *resourceLoadWorker);
@@ -3644,8 +3630,6 @@ Player *Scene_FindNearestObjectToFirstPlayer(Shared_World *world) {
 
 
 
-
-extern void Gobjinst_RotatePoseMatrixBuffers(void *actorRenderState);
 
 extern s32 InstHdr_HasEnabledMotionHooks(void *actor);
 

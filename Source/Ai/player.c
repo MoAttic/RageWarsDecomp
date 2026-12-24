@@ -75,6 +75,8 @@
 #include "Common/cache_allocateresource.h"
 #include "Frontend/player.h"
 #include "Engine/trigger_links.h"
+#include "Rsp/random_direction_and_affine_math.h"
+#include "ai.h"
 
 /* Player state, projectiles, effects and linked-actor transitions. */
 /* Apply player transitions, regional control gates, and localized linked-actor notifications. */

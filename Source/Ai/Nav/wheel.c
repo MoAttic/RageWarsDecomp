@@ -3,6 +3,7 @@
 #include "Engine/Unicol/PLTFMCOL.h"
 #include "Engine/Unicol/instcol.h"
 #include "Ai/ai_functions.h"
+#include "Engine/Instance/insthdr.h"
 #if defined(VERSION_US_REV1)
 #endif
 

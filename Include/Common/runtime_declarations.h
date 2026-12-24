@@ -74,7 +74,7 @@ extern OSDevMgr __osPiDevMgr;
 #include "Common/label.h"
 #include "Common/characterselectionroot.h"
 #include "Common/shared_particleinstance.h"
-#include "Common/menu_initializeoptionsscene.h"
+#include "Menu/optionscene.h"
 #include "Common/weapon_unlock_presets.h"
 #include "Common/resultsoptionsscreen.h"
 #include "Common/match_settings.h"

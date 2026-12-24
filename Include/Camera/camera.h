@@ -44,6 +44,5 @@ extern void Gsky_GetFloorSurfaceShake(void*,CVector3*);
 
 extern void Gsky_SetDamageEffect(void *, s32, s32);
 #include "types.h"
-extern s32 SetN64_IsModeThirteen(void);
 #include "Engine/Cinema/sequence.h"
 #endif

@@ -14,7 +14,8 @@
 #include "Common/lldivresult.h"
 #include "types.h"
 #include "types.h"
-#include "System/sound_context_music_and_voice_control.h"
+#include "Common/osviscale.h"
+#include "Engine/Audio/T2SoundElement.h"
 #include "Common/soundinfo.h"
 #include "Engine/Audio/AUDIOMGR.h"
 #include <platform_sdk.h>

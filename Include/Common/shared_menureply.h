@@ -12,7 +12,6 @@
 struct Shared_MenuReply;
 struct Shared_OptionsScreen;
 int Cinema_IsSequenceInWindow(void);
-void Cache_SetResourceActivityState(unsigned int);
 void Menu_SetFocusedElement(s32);
 void Tsmos_ActivateControllerState(void);
 #include "Smp/smp_flicker.h"

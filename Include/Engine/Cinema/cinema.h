@@ -33,5 +33,4 @@ extern s32 Cinema_IsSequenceIdle(void);
 
 
 
-extern void Cache_ReleaseResource(void *cacheContext, void *resource);
 #endif

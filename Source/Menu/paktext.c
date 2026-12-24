@@ -9,7 +9,8 @@
 #include "Menu/Pak/profile.h"
 #include "Menu/menu_event_handlers.h"
 #endif
-#include "Menu/paktext_layouts.h"
+#include "Menu/built_menu.h"
+#include "types.h"
 #include "Menu/built_menu.h"
 
 #if defined(VERSION_DE)
@@ -221,7 +222,7 @@ const unsigned int k_widgetPackedHalfwords[1] = {
  * @return zero.
  * @behavior Picks the range text from the rank score bands starting at 50, 150, 300, and so on.
  */
-s32 Menu_FormatLocalizedPakSizeRange(PakRangeTextEu *entry) {
+s32 Menu_FormatLocalizedPakSizeRange(struct MenuBuildEntry *entry) {
     u32 v = g_pakProfileRankScore;
     char *src = 0;
     char *dst;
@@ -239,7 +240,7 @@ s32 Menu_FormatLocalizedPakSizeRange(PakRangeTextEu *entry) {
     else if (v - 4500 < 2000) src = g_pakRankSizeTexts[9][g_languageIndex];
     else if (v - 6500 < 3499) src = g_pakRankSizeTexts[10][g_languageIndex];
     else if ((s32)v >= 9999) src = g_pakRankSizeTexts[11][g_languageIndex];
-    dst = entry->text[g_languageIndex];
+    dst = ((char **)entry->table)[g_languageIndex];
     dst += Menu_CountLineChars(entry) - 11;
     if (src != 0) {
         for (i = 0; i < 11; i++) {

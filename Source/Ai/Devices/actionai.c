@@ -15,6 +15,7 @@
 #include "Engine/actor_state_bits.h"
 #include "Engine/Audio/T2SoundElement.h"
 #include "Camera/camera.h"
+#include "Rsp/random_direction_and_affine_math.h"
 
 
 #if defined(VERSION_EU_X)

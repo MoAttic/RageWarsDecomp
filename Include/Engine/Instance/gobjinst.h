@@ -174,4 +174,5 @@ struct Actor36;
 extern void Gobjinst_DispatchActorTypeUpdate(char *actor);
 extern void Gobjinst_RotatePoseMatrixBuffers(void *actorRenderState);
 extern void Gobjinst_UpdateActorRootDisplacement(struct Actor36 *actor);
+extern void GameObject_DrawActorShadow(char *obj, s32 shadowContext, char *info);
 #endif

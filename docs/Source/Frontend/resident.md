@@ -150,6 +150,6 @@ Returns: the handler's result, or zero when none matches.
 
 ## Related
 
-- Uses: [game_session](../../Include/Common/game_session.md), [menu_match_globals](../../Include/Common/menu_match_globals.md), [statepair](../../Include/Common/statepair.md), [menuimage](menuimage.md)
+- Uses: [game_session](../../Include/Common/game_session.md), [menu_match_globals](../../Include/Common/menu_match_globals.md), [osviscale](../../Include/Common/osviscale.md), [statepair](../../Include/Common/statepair.md), [menuimage](menuimage.md)
 - Used By: none
 - Related Blobs: none

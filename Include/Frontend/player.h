@@ -13,7 +13,4 @@ extern s32 Player_DrawFourPlayerResults(void *window, void *item, s32 event);
 extern s32 Player_StartFourPlayerResults(void);
 extern s32 Player_UpdateFourPlayerResults(void);
 
-extern void Gobjinst_UpdateActorRootDisplacement(struct Actor36 *actor);
-
-extern void Gobjinst_RotatePoseMatrixBuffers(void *actorRenderState);
 #endif

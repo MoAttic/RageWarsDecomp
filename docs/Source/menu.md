@@ -33,7 +33,7 @@ No docblock yet.
 ### Menu_SelectPakOperationActionLabel
 
 ```c
-s32 Menu_SelectPakOperationActionLabel(PakOperationLabelItem *labelItem);
+s32 Menu_SelectPakOperationActionLabel(struct MenuBuildEntry *labelItem);
 ```
 
 Chooses the action label of the pak operation row.
@@ -482,6 +482,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [callback](../Include/Common/callback.md), [game_session](../Include/Common/game_session.md), [player_join_requests](../Include/Common/player_join_requests.md), [statepair](../Include/Common/statepair.md), [frontend_drawmodelpreview](../Include/Frontend/frontend_drawmodelpreview.md), [game_options_labels](../Include/Frontend/game_options_labels.md), [scroll](../Include/Menu/scroll.md), [rangenode](../Include/Render/rangenode.md), [menu_layouts](../Include/menu_layouts.md), [types](../Include/types.md), [menuimage](Frontend/menuimage.md), [N64_Eng](Ui/Quag/N64_Eng.md), [TSMOS](Ui/Tsmos/TSMOS.md)
+- Uses: [callback](../Include/Common/callback.md), [game_session](../Include/Common/game_session.md), [osviscale](../Include/Common/osviscale.md), [player_join_requests](../Include/Common/player_join_requests.md), [statepair](../Include/Common/statepair.md), [frontend_drawmodelpreview](../Include/Frontend/frontend_drawmodelpreview.md), [game_options_labels](../Include/Frontend/game_options_labels.md), [built_menu](../Include/Menu/built_menu.md), [scroll](../Include/Menu/scroll.md), [rangenode](../Include/Render/rangenode.md), [types](../Include/types.md), [menuimage](Frontend/menuimage.md), [N64_Eng](Ui/Quag/N64_Eng.md), [TSMOS](Ui/Tsmos/TSMOS.md)
 - Used By: [Source/Frontend/menu](Frontend/menu.md), [Source/Frontend/player](Frontend/player.md), [slider](Menu/Event/slider.md), [Source/Menu/Event/widget](Menu/Event/widget.md), [math_controller_events](Ui/Smos/Controller/math_controller_events.md), [SM_SMngr](Ui/Smos/SM_SMngr.md), [Source/Ui/Smos/menu](Ui/Smos/menu.md), [smp_overlay](Ui/Tsmos/Smp/smp_overlay.md), [tsmos_updatefrontend](Ui/Tsmos/tsmos_updatefrontend.md), [smos_screen_events](Ui/smos_screen_events.md), [Source/frontend](frontend.md)
 - Related Blobs: none

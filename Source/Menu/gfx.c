@@ -1,7 +1,11 @@
-#include "Menu/Gfx/gfx_drawclippedgradientquad.h"
+#include "Common/texture.h"
+#include "Common/rectangle_draw.h"
+#include "Menu/Gfx/combine.h"
 #include "Menu/Gfx/rect_symbols.h"
 #include "Common/sitype.h"
-#include "Menu/Gfx/rect.h"
+#include "types.h"
+#include "Common/resident_event_handler.h"
+#include "Menu/gfx.h"
 #include "Menu/gfx.h"
 
 static inline void sync_rect(void) {

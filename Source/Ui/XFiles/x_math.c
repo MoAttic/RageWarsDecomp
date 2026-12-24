@@ -4,6 +4,7 @@
 #include "Ui/XFiles/x_math.h"
 #include "Resmgr/resmgr_string_memory.h"
 #include "Common/ballisticparams.h"
+#include "Rsp/random_direction_and_affine_math.h"
 
 /**
  * Scales a double by 2 to the shift, like ldexp, by adding the shift to its exponent, saturating on overflow and flushing to zero or building a denormal on underflow.

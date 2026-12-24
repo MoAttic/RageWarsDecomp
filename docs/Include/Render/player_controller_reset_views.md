@@ -52,6 +52,6 @@ None.
 
 ## Related
 
-- Uses: [route_cursor](../Common/route_cursor.md), [sharedplayer](../Common/sharedplayer.md), [small_records](../Common/small_records.md), [vector4f](../Common/vector4f.md), [types](../types.md), [Source/Engine/scene](../../Source/Engine/scene.md)
+- Uses: [route_cursor](../Common/route_cursor.md), [sharedplayer](../Common/sharedplayer.md), [small_records](../Common/small_records.md), [vector4f](../Common/vector4f.md), [types](../types.md), [particle](../../Source/Engine/particle.md), [Source/Engine/scene](../../Source/Engine/scene.md)
 - Used By: [playerai_playerai](../Ai/Playerai/playerai_playerai.md), [gobjinst](../../Source/Engine/Instance/gobjinst.md)
 - Related Blobs: none

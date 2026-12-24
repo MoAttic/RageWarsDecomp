@@ -11,6 +11,7 @@
 #include "Engine/Unicol/plane.h"
 #include "Scene/cache_allocatememory.h"
 #include "Engine/Unicol/unicol.h"
+#include "Engine/Instance/insthdr.h"
 
 /* UNICOL.CPP */
 

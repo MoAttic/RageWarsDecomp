@@ -117,8 +117,8 @@ s32 Results_AnimateResultsOptionsScreen(void *element, void *eventId, s32 delta)
 /* unit RESULTS_RENDERRESULTSOPTIONSPREVIEW.CPP */
 #include "Frontend/results.h"
 #include "Menu/menu.h"
-#include "Preview/frontend_drawmodelpreview.h"
-#include "Defs/defs.h"
+#include "Frontend/frontend_drawmodelpreview.h"
+#include "Engine/defs.h"
 #include "Common/playerprofiles.h"
 
 /* Draw callback of the results screen g_trialCatalogueScreen: on draw event 1 in states 3, 8 or 9 it resets
@@ -766,7 +766,6 @@ static inline s32 resultsRes(s32 id) {
 }
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1) || defined(VERSION_EU) || defined(VERSION_DE) || defined(VERSION_EU_X)
-void Defs_SetBitValue(u8 *bits, s32 bitIndex, s32 found);
 void Results_SelectSuggestedTrial(void);
 void Frontend_InitMenuImage(s32 *record, s32 first, s32 second, s32 third, s32 fourth);
 

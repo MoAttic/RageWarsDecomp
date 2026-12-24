@@ -1,5 +1,7 @@
 #include "Common/game_session.h"
-#include "System/sound_context_music_and_voice_control.h"
+#include "Common/soundinfo.h"
+#include "Common/osviscale.h"
+#include "Engine/Audio/T2SoundElement.h"
 #include "options.h"
 #include "Smp/smp_slider.h"
 #include "Engine/Audio/T2soundelement/sound_context_control.h"

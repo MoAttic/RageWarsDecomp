@@ -4,7 +4,8 @@
 #include "Rsp/random_direction_and_affine_math.h"
 #include "Common/level_goal.h"
 #include "Frontend/frontend.h"
-#include "System/sound_context_music_and_voice_control.h"
+#include "Common/soundinfo.h"
+#include "Common/osviscale.h"
 #include "Achieve/achieve.h"
 #include "Ui/Tsmos/TSMOS.h"
 #include "Ui/XFiles/x_plus.h"
@@ -731,7 +732,8 @@ void Stage_PlaceStageOpponents(void) {
 
 /* unit SCREEN.CPP */
 #include "Common/packed_callback_symbols.h"
-#include "Defs/defs.h"
+#include "types.h"
+#include "Engine/defs.h"
 
 /* Selects the video mode and applies framebuffer and display configuration; the mode-to-word-array cast preserves configuration-store and mode-load scheduling. */
 void Frontend_SetVideoModeAndViewports(unsigned, int, int, int, int, int);

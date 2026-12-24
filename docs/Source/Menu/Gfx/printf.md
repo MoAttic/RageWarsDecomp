@@ -96,6 +96,6 @@ Returns: the number of characters written.
 
 ## Related
 
-- Uses: [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md), [types](../../../Include/types.md)
+- Uses: [resident_event_handler](../../../Include/Common/resident_event_handler.md), [texture](../../../Include/Common/texture.md), [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md), [types](../../../Include/types.md)
 - Used By: none
 - Related Blobs: none

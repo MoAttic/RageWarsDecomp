@@ -93,7 +93,7 @@ Returns: zero.
 ### Menu_FormatLocalizedPakSizeRange
 
 ```c
-s32 Menu_FormatLocalizedPakSizeRange(PakRangeTextEu *entry);
+s32 Menu_FormatLocalizedPakSizeRange(struct MenuBuildEntry *entry);
 ```
 
 Writes the size range of the loaded profile into a field in the selected language.
@@ -112,6 +112,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [built_menu](../../Include/Menu/built_menu.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [paktext_layouts](../../Include/Menu/paktext_layouts.md)
+- Uses: [built_menu](../../Include/Menu/built_menu.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

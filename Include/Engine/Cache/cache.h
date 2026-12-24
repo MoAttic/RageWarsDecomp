@@ -141,4 +141,6 @@ extern void Cache_WaitForResourceSlotRelease(s32 slot);
 extern struct CacheResourceNode *Cache_AllocateResourceNodeStorage(s32 pool, s32 byteCount, u32 allocationFlags, const void *evicted);
 
 extern OSMesgQueue g_resourceHeapLockQueue;
+extern void *Cache_AcquireResourceNodeWithEviction(s32 cacheContext, s32 flags);
+extern void Cache_InsertResourceByAddress(s32 cacheContext, void *object);
 #endif

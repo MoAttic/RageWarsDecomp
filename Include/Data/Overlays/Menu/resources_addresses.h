@@ -19,4 +19,5 @@ extern char g_node_SelectNextGridColumnEntry[];
 extern char g_node_SelectNextGridRowEntry[];
 extern char g_node_SelectPreviousGridColumnEntry[];
 extern char g_node_SelectPreviousGridRowEntry[];
+extern char g_pixelFormatPointerWordsCodeTarget[];
 #endif

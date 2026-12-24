@@ -18,4 +18,5 @@ void Plane_BuildBoxFace2(struct Quad *quad, struct CVector3_t *points);
 void Plane_BuildBoxFace3(struct Quad *quad, struct CVector3_t *points);
 void Plane_BuildBoxFace4(struct Quad *quad, struct CVector3_t *points);
 void Plane_BuildBoxFace5(struct Quad *quad, struct CVector3_t *points);
+extern s32 CCollision_IntersectFrontPlaneFraction(void *poly, void *start, void *segmentEnd, f32 *outputFraction);
 #endif

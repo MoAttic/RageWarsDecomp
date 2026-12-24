@@ -74,6 +74,6 @@ Returns: one when handled.
 
 ## Related
 
-- Uses: [gameplay_camera](../../../Include/Common/gameplay_camera.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [pak_load](../../../Include/Menu/pak_load.md), [scene_dispatchandrecyclequeuedtriggers](../../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md)
+- Uses: [gameplay_camera](../../../Include/Common/gameplay_camera.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [player_message_menu](../../../Include/Common/player_message_menu.md), [pak_load](../../../Include/Menu/pak_load.md), [pak_profile_prompt_views](../../../Include/Menu/pak_profile_prompt_views.md), [scene_dispatchandrecyclequeuedtriggers](../../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [types](../../../Include/types.md)
 - Used By: none
 - Related Blobs: none

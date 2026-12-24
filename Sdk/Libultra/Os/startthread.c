@@ -1,7 +1,8 @@
 #include "../../Include/thread_queue.h"
 #include "Common/packed_callback_symbols.h"
 #include "Common/os_timer_nodes.h"
-#include "Common/__osdispatchthread.h"
+#include "types.h"
+#include "Common/runtime_declarations.h"
 
 /* 802C0840_3.CPP */
 

@@ -24,7 +24,5 @@ extern f32 g_collisionSlackThresholdFactors_de[];
 
 extern f32 g_collisionSlackThresholdFactors_de[];
 
-extern s32 CCollision_IntersectFrontPlaneFraction(void *poly, void *start, void *segmentEnd, f32 *outputFraction);
-
 extern void CInstanceCollision_TraceInteractiveActors(char *obj);
 #endif

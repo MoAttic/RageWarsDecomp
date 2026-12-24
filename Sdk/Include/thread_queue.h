@@ -8,4 +8,5 @@
 extern void *__osPopThread(void *queue);
 extern void __osEnqueueThread(void *queue, void *thread);
 
+extern void __osDispatchThread(void);
 #endif

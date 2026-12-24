@@ -257,6 +257,6 @@ Returns: always zero.
 
 ## Related
 
-- Uses: [level_goal](../../Include/Common/level_goal.md), [menulistscreen](../../Include/Common/menulistscreen.md), [archivedata](../../Include/Frontend/archivedata.md), [menuimage](menuimage.md)
+- Uses: [level_goal](../../Include/Common/level_goal.md), [menulistscreen](../../Include/Common/menulistscreen.md), [widget_tree](../../Include/Common/widget_tree.md), [archivedata](../../Include/Frontend/archivedata.md), [scroll](../../Include/Menu/scroll.md), [types](../../Include/types.md), [menuimage](menuimage.md)
 - Used By: none
 - Related Blobs: none

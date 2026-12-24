@@ -62,7 +62,6 @@ extern char g_roundStartModeSpecificDialogTable[], g_playerMenuDialogTable[], g_
 extern u8 g_savedPlayerModelLighting[];
 extern u8 g_savedSecondaryMenuByteOptions[];
 extern u8 g_sceneLightDirection[];
-extern f32 Gu_Sqrtf(f32);
 extern char g_menuPaged_Menu_DrawMenuItemLabel[];
 extern char g_Snapshot_BeginProfileSavePackedAddress[];
 extern char g_Snapshot_BeginProfileLoadPackedAddress[];

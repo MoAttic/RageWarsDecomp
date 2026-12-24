@@ -15,7 +15,10 @@
 #include "Weapons/player_movement_interfaces.h"
 #include "Menu/pak_load.h"
 #include "Ai/playerprofile.h"
-#include "Player/player_getammocapacity.h"
+#include "types.h"
+#include "Common/player_score_table.h"
+#include "Data/WeaponCallbacks/playerai_initializeplayerhealth.h"
+#include "Ai/player.h"
 #include "Common/stagepreset.h"
 #include "Common/playerprofiles.h"
 #include "Menu/Items/game_and_player_options.h"
@@ -73,6 +76,8 @@
 
 #include "Menu/menu.h"
 #include "Achieve/achieve.h"
+#include "Common/resourcelockstate.h"
+#include "ai.h"
 /**
  * Initializes a player actor and its weapon part: sets the callbacks and flag bits, starts the weapon state and copies the placed scale into the actor.
  * @param player Player actor whose two parts are initialized.
@@ -515,8 +520,6 @@ void Player_UpdateRunEndPlayer(struct Player *player)
    0x34 to 0x40. */
 
 /* Refreshes every instance owned by the holder and clears their pending flag. */
-
-s32 SetN64_IsModeThirteen(void);
 
 /**
  * Initializes the player pool lists, allocates the players and sets up every player slot from the game settings.

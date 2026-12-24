@@ -14,6 +14,9 @@
 #include "Sched/sky_postscreenmessage.h"
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Camera/camera_postscreenmessage.h"
+#include "Common/resourcelockstate.h"
+#include "Common/frontend_clock_state.h"
+#include "Rsp/random_direction_and_affine_math.h"
 
 /* Stores its parameters into the camera's view-input fields, then refreshes the camera's ground reference and picks its surface value from the ground under it. */
 
@@ -1268,7 +1271,6 @@ void Sky_InitializeLensFlareState(LensFlareEffectState *effectState) {
 /* 80238670.CPP */
 extern s32 g_hudReferenceViewportWidth;
 extern Gfx *g_displayListCursor;
-extern f32 Gu_Sqrtf(f32);
 /**
  * Draws a chain of up to seven flare sprites from a screen position toward the screen center, fading with the distance from the edge.
  * @param actor Clip view that supplies the hidden flag.

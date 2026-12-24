@@ -10,10 +10,11 @@
 #include "Engine/Audio/T2SoundElement.h"
 
 /* unit PLAYER.CPP */
-#include "Widget/widget_findwidgetatpoint.h"
+#include "Frontend/widget_findwidgetatpoint.h"
+#include "Common/widget_tree.h"
 #include "Frontend/frontend.h"
 #include "Preview/preview.h"
-#include "Preview/frontend_drawmodelpreview.h"
+#include "Frontend/frontend_drawmodelpreview.h"
 #include "menu.h"
 #include "Menu/menu.h"
 #include "Common/self.h"

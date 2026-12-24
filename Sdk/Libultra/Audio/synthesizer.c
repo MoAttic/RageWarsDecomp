@@ -4,7 +4,6 @@
 #include "../../Include/al_globals.h"
 #include "../../Include/Libultra.h"
 #include "Reverb/reverb.c.h"
-#include "Synthesizer/synthesizer_data.h"
 #include "../../Include/Libultra/Audio/auxbus.h"
 #include "../../Include/Libultra/Audio/drvrnew.h"
 #include "../../Include/Libultra/Audio/save.h"

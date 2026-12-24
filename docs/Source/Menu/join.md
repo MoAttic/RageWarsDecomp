@@ -34,6 +34,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [player_join_requests](../../Include/Common/player_join_requests.md), [join_layouts](../../Include/Menu/join_layouts.md)
+- Uses: [player_join_requests](../../Include/Common/player_join_requests.md), [Include/Frontend/frontend](../../Include/Frontend/frontend.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

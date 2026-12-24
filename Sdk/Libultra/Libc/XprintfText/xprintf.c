@@ -3,7 +3,6 @@
 #include "Common/lldivresult.h"
 #include "../../../Include/Printf/_LDTOB.H"
 #include "stdarg.h"
-#include "Libc/libc_formatinteger_data.h"
 
 /* 800C7C68.CPP */
 

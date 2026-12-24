@@ -21,4 +21,5 @@ extern void*__allocParam(void);
 extern void __freeParam(void*parameterStorage);
 extern void _freePVoice(s32 synthesizer, s32 listLink);
 extern s32 _timeToSamples(ALSynth*synth, s32 microseconds);
+extern const char s_audioSynthesizerText[];
 #endif

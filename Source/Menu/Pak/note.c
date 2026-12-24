@@ -9,12 +9,15 @@
 #include "Menu/Pak/Note/note_readnoteinfo_symbols.h"
 #include "Ui/XFiles/x_plus.h"
 #include "Engine/Cinema/cinema.h"
-#include "Menu/pak_allocaterenderbuffers.h"
+#include "types.h"
+#include "Menu/Pak/note.h"
 #include "Engine/cache_allocateresourceat.h"
 #include "Menu/Pak/Note/pak_allocaterenderbuffers_symbols.h"
-#include "Ovlgame/note_releaserenderbuffers.h"
+#include "Common/pak_profile_load.h"
+#include "Ovlgame/render_buffer_resources.h"
 #include "Menu/Pak/note.h"
 #include "Resmgr/resmgr_string_memory.h"
+#include "Cache/cache_allocateresourceat.h"
 
 /* Refreshes the cached directory of the Controller Pak on channel ch: when the directory buffer
    exists it reads the state of each of the 16 notes through osPfsFileState (osPfsFileState),

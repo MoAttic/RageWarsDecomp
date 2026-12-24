@@ -12,4 +12,7 @@ extern void Rect_SetPackedColor(u32 color);
 extern void Rect_EmitTextureRect(s32 left, s32 top, s32 right, s32 bottom, f32 startU, f32 startV, f32 endU, f32 endV);
 extern f64 Gfx_GetNormalizedCounter(void);
 extern f64 Gfx_GetConvertedCounterRatio(void);
+#if (!(defined(VERSION_EU_X) || defined(VERSION_US_REV1)))
+extern double Libc_SignedLongLongToDouble(s64 value);
+#endif
 #endif

@@ -14,11 +14,6 @@
 #include <Pr/os_internal_si.h>
 #include "Scene/cache_allocateresourceat.h"
 extern OSMesgQueue g_resourceHeapLockQueue;
-extern void *Cache_AcquireResourceNodeWithEviction(s32 cacheContext, s32 flags);
-extern void Cache_InsertResourceByAddress(s32 cacheContext, void *object);
-extern void Cache_ReleasePendingResourceEntry(s32 cacheContext, s32 entryAddress);
-
-
 struct CacheResourceNode;
 extern struct CacheResourceNode *Cache_AllocatePinnedResourceBlock(s32 unusedFirst, s32 unusedSecond, s32 byteCount);
 #endif

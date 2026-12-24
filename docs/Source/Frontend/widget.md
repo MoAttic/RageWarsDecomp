@@ -545,6 +545,6 @@ Parameters:
 
 ## Related
 
-- Uses: [widget_texture_retention](../../Include/Common/widget_texture_retention.md), [widget_layouts](../../Include/Frontend/widget_layouts.md), [player_updatefragtagselection_data](../../Include/Gfx/player_updatefragtagselection_data.md)
+- Uses: [rectangle_draw](../../Include/Common/rectangle_draw.md), [resident_event_handler](../../Include/Common/resident_event_handler.md), [texture](../../Include/Common/texture.md), [widget_texture_retention](../../Include/Common/widget_texture_retention.md), [widget_layouts](../../Include/Frontend/widget_layouts.md), [player_updatefragtagselection_data](../../Include/Gfx/player_updatefragtagselection_data.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

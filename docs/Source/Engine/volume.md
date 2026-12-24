@@ -1073,6 +1073,6 @@ Returns: Success value.
 
 ## Related
 
-- Uses: [gameplay_sound_table](../../Include/Common/gameplay_sound_table.md), [texture_request](../../Include/Common/texture_request.md), [pak_menu_entries](../../Include/Menu/Pak/pak_menu_entries.md), [built_menu](../../Include/Menu/built_menu.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [pak_preview_views](../../Include/Menu/pak_preview_views.md), [menu_handlesessionoptionpage](../../Include/Ovlgame/menu_handlesessionoptionpage.md), [rangenode](../../Include/Render/rangenode.md), [cteamselect](../Ai/cteamselect.md), [Source/Engine/session](session.md)
+- Uses: [gameplay_sound_table](../../Include/Common/gameplay_sound_table.md), [osviscale](../../Include/Common/osviscale.md), [texture_request](../../Include/Common/texture_request.md), [pak_menu_entries](../../Include/Menu/Pak/pak_menu_entries.md), [built_menu](../../Include/Menu/built_menu.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [pak_preview_views](../../Include/Menu/pak_preview_views.md), [menu_handlesessionoptionpage](../../Include/Ovlgame/menu_handlesessionoptionpage.md), [rangenode](../../Include/Render/rangenode.md), [cteamselect](../Ai/cteamselect.md), [Source/Engine/session](session.md)
 - Used By: none
 - Related Blobs: none

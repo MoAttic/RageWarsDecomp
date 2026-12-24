@@ -1,7 +1,8 @@
 #ifndef ENGINE_AUDIO_AUDIOMGR_H
 #define ENGINE_AUDIO_AUDIOMGR_H
 #include "Data/Overlays/Debug/constants_addresses.h"
-#include "Defs/defs.h"
+#include "types.h"
+#include "Engine/defs.h"
 #include "Common/cartridgereadworker.h"
 
 /**

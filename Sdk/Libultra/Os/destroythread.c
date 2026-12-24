@@ -1,4 +1,6 @@
-#include "Common/__osdispatchthread.h"
+#include "types.h"
+#include "Common/runtime_declarations.h"
+#include "../../Include/thread_queue.h"
 #include "../../Include/Libultra.h"
 
 extern OsThreadQueueNode *__osActiveQueue;

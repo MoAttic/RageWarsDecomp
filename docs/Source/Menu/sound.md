@@ -86,6 +86,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [player_join_requests](../../Include/Common/player_join_requests.md), [menu_advancefademeter](../../Include/Menu/menu_advancefademeter.md), [rangenode](../../Include/Render/rangenode.md)
+- Uses: [osviscale](../../Include/Common/osviscale.md), [player_join_requests](../../Include/Common/player_join_requests.md), [menu_advancefademeter](../../Include/Menu/menu_advancefademeter.md), [rangenode](../../Include/Render/rangenode.md)
 - Used By: none
 - Related Blobs: none

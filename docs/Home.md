@@ -16,7 +16,6 @@
 - [data_overlay_layouts](Include/data_overlay_layouts.md): 3 types, 0 functions
 - [data_overlay_sn_records](Include/data_overlay_sn_records.md): 2 types, 0 functions
 - [frontend_symbols](Include/frontend_symbols.md): 1 type, 0 functions
-- [menu_layouts](Include/menu_layouts.md): 1 type, 0 functions
 - [pickup_layouts](Include/pickup_layouts.md): 1 type, 0 functions
 - [stdarg](Include/stdarg.md): 0 types, 2 functions
 - [types](Include/types.md): 4 types, 0 functions
@@ -330,14 +329,12 @@
   - [frame_sequence](Include/Menu/frame_sequence.md): 1 type, 0 functions
   - [handle_unlocked_level_selection_body](Include/Menu/handle_unlocked_level_selection_body.md): 0 types, 2 functions
   - [image_and_display_command_views](Include/Menu/image_and_display_command_views.md): 2 types, 0 functions
-  - [join_layouts](Include/Menu/join_layouts.md): 1 type, 0 functions
   - [levelselect_types](Include/Menu/levelselect_types.md): 2 types, 0 functions
   - [menu_advancefademeter](Include/Menu/menu_advancefademeter.md): 2 types, 0 functions
   - [menu_box](Include/Menu/menu_box.md): 1 type, 0 functions
   - [menu_createmenufromparameters](Include/Menu/menu_createmenufromparameters.md): 1 type, 0 functions
   - [menu_item_views](Include/Menu/menu_item_views.md): 3 types, 0 functions
   - [option_and_text_layer_views](Include/Menu/option_and_text_layer_views.md): 13 types, 0 functions
-  - [option_layouts](Include/Menu/option_layouts.md): 1 type, 0 functions
   - [optioneditstate](Include/Menu/optioneditstate.md): 4 types, 0 functions
   - [options_types](Include/Menu/options_types.md): 1 type, 0 functions
   - [pak_directory_views](Include/Menu/pak_directory_views.md): 1 type, 0 functions
@@ -346,7 +343,6 @@
   - [pak_profile_prompt_views](Include/Menu/pak_profile_prompt_views.md): 6 types, 0 functions
   - [pak_prompt_lines](Include/Menu/pak_prompt_lines.md): 1 type, 0 functions
   - [pak_records](Include/Menu/pak_records.md): 1 type, 0 functions
-  - [paktext_layouts](Include/Menu/paktext_layouts.md): 1 type, 0 functions
   - [player_settings_text](Include/Menu/player_settings_text.md): 3 types, 0 functions
   - [playersettings](Include/Menu/playersettings.md): 9 types, 0 functions
   - [scene_resource_preview_and_collision_views](Include/Menu/scene_resource_preview_and_collision_views.md): 7 types, 0 functions
@@ -370,7 +366,6 @@
   - Pak
     - [pak_menu_entries](Include/Menu/Pak/pak_menu_entries.md): 1 type, 0 functions
     - [save_snapshot](Include/Menu/Pak/save_snapshot.md): 4 types, 0 functions
-    - [snapshot_layouts](Include/Menu/Pak/snapshot_layouts.md): 1 type, 0 functions
     - [snapshot_payload](Include/Menu/Pak/snapshot_payload.md): 3 types, 0 functions
 - Multi
   - [initial_layouts](Include/Multi/initial_layouts.md): 2 types, 0 functions

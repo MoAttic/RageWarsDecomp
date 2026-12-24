@@ -1,4 +1,6 @@
-#include "System/sound_context_music_and_voice_control.h"
+#include "Common/soundinfo.h"
+#include "Common/osviscale.h"
+#include "Engine/Audio/T2SoundElement.h"
 #include "Common/shared_menureply.h"
 #include "Frontend/menuimage.h"
 #include "Common/game_session.h"

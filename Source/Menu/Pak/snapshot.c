@@ -8,14 +8,12 @@
 #include "Common/pak_preview_selection.h"
 #include "Menu/pak_load.h"
 #include "Menu/menu.h"
-#include "Menu/pak_allocaterenderbuffers.h"
+#include "types.h"
+#include "Menu/Pak/note.h"
 #include "Menu/Pak/menu_createmenufromtemplate.h"
-#include "Note/note_readnoteinfo.h"
 #include "Ui/XFiles/x_plus.h"
 #include "Menu/Pak/Snapshot/snapshot_checkstatusprompt_symbols.h"
 #include "Menu/Pak/note.h"
-#include "Note/pak_allocaterenderbuffers.h"
-#include "Menu/note_readnotedata.h"
 #include "Common/game_session.h"
 #include "Menu/Pak/snapshot_payload.h"
 #include "Engine/defs.h"
@@ -30,7 +28,8 @@
 #include "Menu/Pak/profile.h"
 #include "Menu/Pak/Snapshot/snapshot_restoresaveblock_symbols.h"
 #include "Menu/Pak/Snapshot/snapshot_checkeuropeansaveavailability_symbols.h"
-#include "Menu/Pak/snapshot_layouts.h"
+#include "Menu/built_menu.h"
+#include "Cache/cache_allocateresourceat.h"
 
 const char g_pakSingleSaveBlockName[18] = "Single Save Block";
 
@@ -1705,7 +1704,7 @@ s32 Snapshot_UpdateScoreTitle(PakNoteTextEntry *item) {
  * @return zero.
  * @behavior Picks the threshold text from the same score bands as the rank title and copies it into the label.
  */
-s32 Snapshot_UpdateThresholdLabel(PakThresholdLabel *label) {
+s32 Snapshot_UpdateThresholdLabel(struct MenuBuildEntry *label) {
     u32 v = g_pakLoadedProfile.values[2];
     char *src = 0;
     char *dst;
@@ -1722,7 +1721,7 @@ s32 Snapshot_UpdateThresholdLabel(PakThresholdLabel *label) {
     else if (v >= 4500 && v < 6500) src = g_pakRankThresholdTexts[9];
     else if (v >= 6500 && v < 9999) src = g_pakRankThresholdTexts[10];
     else if ((s32)v >= 9999) src = g_pakRankThresholdTexts[11];
-    dst = *label->text;
+    dst = *(char **)label->table;
     dst += 8;
     if (src != 0) {
         i = 0;

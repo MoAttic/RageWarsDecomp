@@ -31,5 +31,4 @@ extern void Statinst_DispatchAttachmentEvents(void *object, s32 all);
 extern void Statinst_InitializePlacedProp(struct ObjA *prop, struct PackedPlacedPropDefinition *record, s32 owner, char *segments, f32 spacing);
 extern void Statinst_InitPlacedProp(struct ObjA *prop, struct PlacedPropRecord *record, s32 owner, char *segments);
 
-extern void MatrixFromQuaternion(f32 *q, f32 *m);
 #endif

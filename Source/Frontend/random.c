@@ -231,7 +231,8 @@ void Random_ReplaceTextOccurrences(char *text, char *find, char *replacement) {
 
 /* Applies the selected rule settings and refreshes the menu state. */
 
-#include "Random/random_chooserandomcharacter.h"
+#include "types.h"
+#include "Common/stagepreset.h"
 #include "Ovlgame/match.h"
 #include "Common/stagepreset.h"
 /**

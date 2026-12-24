@@ -10,6 +10,7 @@
 #include "Textload/textload_readtextureanimationinfo.h"
 #include "Texture/textload_loadtextureframe.h"
 #include "Texture/cartridge_dma_and_audio_timing_views.h"
+#include "Rsp/random_direction_and_affine_math.h"
 
 /* Interpolates morph vertex positions and shades between two key frames. */
 

@@ -6,7 +6,8 @@
 #include "Achieve/modelpreviewscreen.h"
 #include "Pakinterfacescreen/ovl1_j.h"
 #include "Common/player_join_requests.h"
-#include "Preview/frontend_drawmodelpreview.h"
+#include "types.h"
+#include "Frontend/frontend_drawmodelpreview.h"
 
 /* unit EQUIP_ACTIVATEEQUIPMENTPANEL.CPP */
 

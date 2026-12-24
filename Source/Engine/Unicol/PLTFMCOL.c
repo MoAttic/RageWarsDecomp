@@ -5,6 +5,7 @@
 #include "Game/builddirectionmatrix.h"
 #include "Insthdr/insthdr_getactorshadowradius.h"
 #include "Plane/ccollision_intersectfrontplanepoint.h"
+#include "Engine/Instance/insthdr.h"
 
 /* PLTFMCOL.CPP */
 

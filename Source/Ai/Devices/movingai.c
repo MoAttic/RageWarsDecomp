@@ -21,6 +21,7 @@
 #include "Track/track_drawtrackoverlay.h"
 #include "Ai/Devices/Movingai/movingai.h"
 #include "Gobjinst/player_drawtintedplayer_data.h"
+#include "Rsp/random_direction_and_affine_math.h"
 
 /**
  * Picks a random trigger delay between the definition's minimum and maximum, shortened by the session option in local play.

@@ -1,6 +1,7 @@
 #include "Achieve/achieve_match_setup.h"
 #include "Common/playerprofiles.h"
-#include "Defs/defs.h"
+#include "types.h"
+#include "Engine/defs.h"
 
 /* unit ACHIEVEMENT.CPP */
 /**

@@ -1,5 +1,7 @@
 #include "Menu/Items/game_and_player_options.h"
-#include "System/sound_context_music_and_voice_control.h"
+#include "Common/soundinfo.h"
+#include "Common/osviscale.h"
+#include "Engine/Audio/T2SoundElement.h"
 #include "../../../Sdk/Include/Audio/sprintf.H"
 #include "Menu/Pak/menu_createmenufromtemplate.h"
 #include "Ai/player.h"
@@ -26,7 +28,7 @@
 #include "../../../Sdk/Include/Pfs/PLAYER_CONFIGUREANDPROBECONTROLLERPAK.H"
 #include "Menu/menu_event_handlers.h"
 #include "Menu/Pak/pak_menu_entries.h"
-#include "Menu/pak_action_prompt.h"
+#include "Menu/pak_records.h"
 #include "Ovlgame/menu_handlesessionoptionpage.h"
 
 /* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
