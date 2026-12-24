@@ -8,6 +8,7 @@ struct Player;
 #include "Common/pak_menu.h"
 #include "Common/sharedplayer.h"
 #include "Common/textlayermetrics.h"
+#include "Common/gameplay_camera.h"
 
 extern int g_geometryTexturePerspectiveOverride;
 
@@ -58,13 +59,7 @@ struct FrontendScreenViewport;
  * @behavior Views a frontend screen viewport as a linked list node, exposing its width, height and x and y position.
  */
 struct FrontendScreenViewport {
-    int unused;
-    struct FrontendScreenViewport *next;
-    char pad[0x294];
-    float width;
-    float height;
-    int x;
-    int y;
+    GameplayCamera camera;
 };
 
 /**

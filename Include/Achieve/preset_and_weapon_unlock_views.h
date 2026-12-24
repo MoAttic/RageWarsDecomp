@@ -9,7 +9,10 @@ typedef struct PresetTable PresetTable;
  * @behavior The preset reader finds the rows of presets behind the table header through this layout.
  */
 struct PresetTable {
-    char pad0[0x16];
+    u16 reservedHalf;
+    u16 challengeNumber;
+    u8 characterKind;
+    u16 weaponItemIds[8];
     PresetRow rows[1];
 };
 #endif

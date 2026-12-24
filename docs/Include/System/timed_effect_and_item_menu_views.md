@@ -40,6 +40,6 @@ None.
 
 ## Related
 
-- Uses: [hud_effects](../Common/hud_effects.md), [runtime_declarations](../Common/runtime_declarations.md)
+- Uses: [hud_effects](../Common/hud_effects.md), [runtime_declarations](../Common/runtime_declarations.md), [animation_frame_and_ribbon_views](../Render/animation_frame_and_ribbon_views.md)
 - Used By: [fx](../../Source/fx.md)
 - Related Blobs: none

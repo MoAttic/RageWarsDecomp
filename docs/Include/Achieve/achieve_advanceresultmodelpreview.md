@@ -28,6 +28,6 @@ None.
 
 ## Related
 
-- Uses: [menulistscreen](../Common/menulistscreen.md), [resident_event_handler](../Common/resident_event_handler.md), [types](../types.md)
+- Uses: [menulistscreen](../Common/menulistscreen.md), [resident_event_handler](../Common/resident_event_handler.md), [runtime_declarations](../Common/runtime_declarations.md), [types](../types.md)
 - Used By: [Source/Achieve/results](../../Source/Achieve/results.md)
 - Related Blobs: none

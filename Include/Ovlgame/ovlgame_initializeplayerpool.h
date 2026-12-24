@@ -1,15 +1,13 @@
 #ifndef OVLGAME_OVLGAME_INITIALIZEPLAYERPOOL_H
 #define OVLGAME_OVLGAME_INITIALIZEPLAYERPOOL_H
 #include "types.h"
+#include "Common/aiprofile.h"
 /**
  * Player fields used to activate a spawn.
  * @behavior Spawn activation reads the part and the two effect blocks of the player through this layout.
  */
 struct PlayerSpawnActivationActor {
-    char pad[0x2E8];
-    char firstEffect[368]; /* 0x2E8 */
-    char secondEffect[384]; /* 0x458 */
-    struct Part *part;
+    struct Player player;
 };
 /**
  * A 0x44-byte record: three leading words, two lists of 0x16DC/0x16E0-linked nodes, four trailing words.

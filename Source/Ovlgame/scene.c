@@ -971,18 +971,18 @@ void Scene_DispatchSelectedEntityKinds(Level *level) {
     ItemOvlSceneDispatchSelectedEntityKinds *item;
 
     Cinema_ClearPlaybackFlag();
-    n = level->counts[0];
+    n = level->world.recordCount;
     for (i = 0; i < n; i++) {
-        item = &level->items[0][i];
-        if (item->kind == 1 || item->kind == 4 || item->kind == 2 || item->kind == 10) {
-            Scene_DispatchEnabledEntityTrigger(level, item);
+        item = (ItemOvlSceneDispatchSelectedEntityKinds *)&level->world.recordArray[i];
+        if (item->trigger.active == 1 || item->trigger.active == 4 || item->trigger.active == 2 || item->trigger.active == 10) {
+            Scene_DispatchEnabledEntityTrigger(&level->world, (void *)item);
         }
     }
-    n = level->counts[1];
+    n = level->world.alternateRecordCount;
     for (i = 0; i < n; i++) {
-        item = &level->items[1][i];
-        if (item->kind == 1 || item->kind == 4 || item->kind == 2 || item->kind == 10) {
-            Scene_DispatchEnabledEntityTrigger(level, item);
+        item = (ItemOvlSceneDispatchSelectedEntityKinds *)&level->world.alternateRecordArray[i];
+        if (item->trigger.active == 1 || item->trigger.active == 4 || item->trigger.active == 2 || item->trigger.active == 10) {
+            Scene_DispatchEnabledEntityTrigger(&level->world, (void *)item);
         }
     }
     Cinema_SetPlaybackFlag();
@@ -996,12 +996,12 @@ void Scene_DispatchAndRecycleQueuedTriggers(SceneTriggerQueueOwner *scene) {
     EntryOvlSceneDispatchAndRecycleQueuedTriggers *entry;
     EntryOvlSceneDispatchAndRecycleQueuedTriggers *next;
 
-    entry = scene->active;
+    entry = scene->world.activeTriggerTimers.head;
     while (entry != 0) {
         next = entry->next;
         Link_DispatchTrigger(entry->handle);
-        List_RemoveIntrusive(&scene->active, entry);
-        List_PrependIntrusive(&scene->spare, entry);
+        List_RemoveIntrusive(&scene->world.activeTriggerTimers, entry);
+        List_PrependIntrusive(&scene->world.freeTriggerTimers, entry);
         entry = next;
     }
 }
@@ -1066,18 +1066,18 @@ void Scene_ScaleDefinitionFields(s32 requestOwner, void ***handle) {
         count = *(s32 *) obj;
         for (i = 0; i < count; i++) {
             ent = SetN64_GetPackSection(obj, i);
-            switch (ent->kind) {
+            switch (ent->header.kind) {
             case 1:
-                ent->scaledValueA = ent->scaledValueA * scale;
-                ent->scaledValueB = ent->scaledValueB * scale;
-                ent->scaledValueC = ent->scaledValueC * scale;
-                ent->scaledValueD = ent->scaledValueD * scale;
-                ent->scaledValueE = ent->scaledValueE * scale;
-                ent->scaledValueF = ent->scaledValueF * scale;
+                ent->bodyRadius = ent->bodyRadius * scale;
+                ent->bodyHeight = ent->bodyHeight * scale;
+                ent->inactiveHeight = ent->inactiveHeight * scale;
+                ent->typeOneExtent = ent->typeOneExtent * scale;
+                ent->typeOneExtentB = ent->typeOneExtentB * scale;
+                ent->typeOneExtentC = ent->typeOneExtentC * scale;
                 break;
             case 11:
-                ent->scaledKind11ValueA = ent->scaledKind11ValueA * scale;
-                ent->scaledKind11ValueB = ent->scaledKind11ValueB * scale;
+                ent->kind11CollisionReach = ent->kind11CollisionReach * scale;
+                ent->kind11CollisionExtent = ent->kind11CollisionExtent * scale;
                 break;
             case 0:
             case 2:
@@ -1125,7 +1125,7 @@ void Scene_ResolveFrameItemReferences(SceneTriggerQueueOwner *scene, void ***han
                 do {
                     index = slot->item;
                     if (index != -1) {
-                        bank = SetN64_GetPackSection(scene->modelBankData, 2);
+                        bank = SetN64_GetPackSection(scene->world.modelSections, 2);
                         items = bank->items;
                         if ((index < 0) || (index >= bank->count)) {
                             item = 0;
@@ -1141,7 +1141,7 @@ void Scene_ResolveFrameItemReferences(SceneTriggerQueueOwner *scene, void ***han
                 } while (j < inner);
             }
         }
-        scene->frameResourceData = obj;
+        scene->world.routeCount = obj;
     }
 }
 

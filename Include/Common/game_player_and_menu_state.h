@@ -11,9 +11,13 @@ struct Player;
 struct GamePlayerAndMenuState {
     struct Player * entries; /* player records */
     s32 count;
-    u8 pad8[0x14];
-    struct Player * players; /* active players, linked through next */
-    u8 pad20[0x24];
+    IntrusiveList freePlayers;
+    IntrusiveList activePlayers; /* active players, linked through next */
+    s32 enteredAddonSaveLocation;
+    s32 addonSaveLocationMenuEnabled;
+    s32 teamTriangleTimer;
+    s32 triangleSpin;
+    s32 alignmentWord;
     MenuMatchGlobals game __attribute__((packed, aligned(4))); /* g_frontendScreenStatus. The menu owner follows the player list directly, so it is not aligned to eight bytes. */
 };
 

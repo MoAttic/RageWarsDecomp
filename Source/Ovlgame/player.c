@@ -808,9 +808,9 @@ void Player_InitializePlayerFromRecord(char *player, s32 slot, struct Shared_Pla
  * @behavior A player becomes active, is reset for the round and appears at the session's spawn point.
  */
 void Player_ActivatePlayerAtSpawn(struct PlayerSpawnActivationActor *actor, s32 character) {
-    actor->part->active = 1;
+    actor->player.profile->loadFlagFirst = 1;
     Player_ResetPlayerForRound(actor, character, 1);
-    Actor_RequestActorState(&actor->firstEffect, &actor->secondEffect, 2);
+    Actor_RequestActorState((void *)&actor->player.actorParts[1], (void *)&actor->player.weaponSelectionContext, 2);
     Player_PlacePlayerAtSpawnPoint(actor, g_gameSession.selector, 0, 1);
 }
 

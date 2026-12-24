@@ -100,7 +100,7 @@ void Initial_ProbeMenuControllerPak(struct Shared_PakMenu *menu)
 void Initial_EnableMenuControllerPak(void *menu) {
     ControllerPakDialogContext *item = menu;
 
-    Control_EnableControllerPak(item->controller->controllerPort);
+    Control_EnableControllerPak(((struct PakMenuSlot *)item->menu.input)->controllerPort);
     g_pakPlayerMessagePending = 0;
 }
 
@@ -114,8 +114,8 @@ struct List;
  * @return Always 1.
  */
 s32 Initial_OpenDialogWithControllerPak(void *owner, ControllerPakDialogContext *dialog) {
-    Control_EnableControllerPak(dialog->controller->controllerPort);
-    Menu_OpenDialog(&g_matchEndingTeamWheelClose, &g_controllerPakEnabledDialogResource, dialog->player, (s32) dialog->controller, 0);
+    Control_EnableControllerPak(((struct PakMenuSlot *)dialog->menu.input)->controllerPort);
+    Menu_OpenDialog(&g_matchEndingTeamWheelClose, &g_controllerPakEnabledDialogResource, dialog->menu.player, (s32) dialog->menu.input, 0);
     return 1;
 }
 
@@ -205,11 +205,11 @@ void Initial_SelectInitialController(void *owner, struct MenuBuildState *menu) {
         globals->playerSettings[i].enabled = 0;
     }
     i = 0;
-    settings = &g_playerPartnerNameFallback;
+    settings = (struct Part *)&g_playerPartnerNameFallback;
     for (; i < 4; i++) {
         profile = &g_controllerProfiles[i];
         if (Control_IsAButtonPressed(profile) != 0) {
-            settings->active = 1;
+            settings->profile.loadFlagFirst = 1;
             g_gameSettings.defaults.slot = i;
             menu->input = profile;
             break;
@@ -229,12 +229,12 @@ void Initial_SelectInitialController(void *owner, struct MenuBuildState *menu) {
  */
 s32 Initial_UpdateMultiplayerAvailability(void *owner, MultiplayerAvailabilityItem *item) {
     if (Control_CountConnectedControllers() < 2) {
-        item->widget->flags &= 0xFEFFFFFF;
-        if (item->availability == 2) {
-            item->availability = 1;
+        item->menu.entries[2].flags &= 0xFEFFFFFF;
+        if (item->menu.selected == 2) {
+            item->menu.selected = 1;
         }
     } else {
-        item->widget->flags |= 0x01000000;
+        item->menu.entries[2].flags |= 0x01000000;
     }
     return 0;
 }
@@ -361,7 +361,7 @@ s32 Initial_OpenInitialDialog(void *first, void *second, void *third) {
  */
 void Initial_ResetPlayerGameOverTimer(HolderMultiResetPlayerGameOverTimer *holder) {
     g_gameSettings.counters.m_GameOverTimer = 120.0f;
-    holder->owner->flags &= 0xFBFFFFFF;
+    holder->menu.entries[1].flags &= 0xFBFFFFFF;
 }
 #endif
 

@@ -1426,7 +1426,6 @@ Page: [pickup_entry_tables](../Include/Common/pickup_entry_tables.md)
 
 Page: [player_action_and_pose_views](../Include/Common/player_action_and_pose_views.md)
 
-- [player_action_and_pose_views struct EntryPlayerHasLinkedWorldFlagSix](../Include/Common/player_action_and_pose_views.md#struct-entryplayerhaslinkedworldflagsix): No docblock yet.
 - [player_action_and_pose_views struct PlayerRangedPitchLimits](../Include/Common/player_action_and_pose_views.md#struct-playerrangedpitchlimits): No docblock yet.
 - [player_action_and_pose_views struct Actor126](../Include/Common/player_action_and_pose_views.md#struct-actor126): No docblock yet.
 - [player_action_and_pose_views struct Object126](../Include/Common/player_action_and_pose_views.md#struct-object126): No docblock yet.
@@ -3347,7 +3346,6 @@ Page: [initial](../Source/Multi/initial.md)
 
 Page: [initial_layouts](../Include/Multi/initial_layouts.md)
 
-- [initial_layouts struct FlagOwnerMultiResetPlayerGameOverTimer](../Include/Multi/initial_layouts.md#struct-flagownermultiresetplayergameovertimer): Owner whose flags the game over timer reset changes.
 - [initial_layouts struct HolderMultiResetPlayerGameOverTimer](../Include/Multi/initial_layouts.md#struct-holdermultiresetplayergameovertimer): Holder of the game over timer owner.
 
 ## Include/Multi/player_slots.h

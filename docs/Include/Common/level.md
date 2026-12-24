@@ -28,6 +28,6 @@ None.
 
 ## Related
 
-- Uses: [types](../types.md)
+- Uses: [world](world.md), [types](../types.md)
 - Used By: [scene_dispatchandrecyclequeuedtriggers](../Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [Source/Menu/level](../../Source/Menu/level.md)
 - Related Blobs: none

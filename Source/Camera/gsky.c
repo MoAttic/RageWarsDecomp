@@ -204,9 +204,9 @@ void Gsky_GetMaskedEffectColor(ThreeChannels *threeChannels, s8 *red, s8 *green,
         *blue = 0;
         return;
     }
-    *red = threeChannels->first & 0xF8;
-    *green = threeChannels->second & 0xF8;
-    *blue = threeChannels->third & 0xF8;
+    *red = threeChannels->camera.clearRed & 0xF8;
+    *green = threeChannels->camera.clearGreen & 0xF8;
+    *blue = threeChannels->camera.clearBlue & 0xF8;
 }
 
 /**

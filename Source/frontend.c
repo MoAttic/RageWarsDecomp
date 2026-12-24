@@ -1055,19 +1055,19 @@ void Frontend_SetVideoModeAndViewports(unsigned width, int viewportHeight, int o
     Frontend_SetVideoViewport(width, viewportHeight, offsetX, offsetY, borderX, borderY);
     node = &((struct VideoViewList *)&g_gameplayCameraList)->defaultView;
     if (node) {
-        node->width = g_hudReferenceViewportWidth;
+        node->camera.viewWidth = g_hudReferenceViewportWidth;
         height = g_hudReferenceViewportHeight;
-        node->x = 0;
-        node->y = 0;
-        node->height = height;
+        node->camera.viewLeft = 0;
+        node->camera.viewTop = 0;
+        node->camera.viewHeight = height;
     }
     node = ((struct VideoViewList *)&g_gameplayCameraList)->head;
     while (node) {
-        node->x = 0;
-        node->y = 0;
-        node->width = g_hudReferenceViewportWidth;
-        node->height = g_hudReferenceViewportHeight;
-        node = node->next;
+        node->camera.viewLeft = 0;
+        node->camera.viewTop = 0;
+        node->camera.viewWidth = g_hudReferenceViewportWidth;
+        node->camera.viewHeight = g_hudReferenceViewportHeight;
+        node = (FrontendScreenViewport *)node->camera.next;
     }
 }
 

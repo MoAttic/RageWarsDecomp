@@ -11,6 +11,5 @@ struct SpecialPickupDefinition {
     s16 id;
     s16 sound;
     s16 event;
-    char padA[0x2];
 };
 #endif

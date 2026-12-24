@@ -228,7 +228,7 @@ completion_reward_done:
     ((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->item24 = Node_FindWidgetByResourceId(menu, 628 + PREVIEW_ID_SHIFT);
     ((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->ready = 1;
     g_frontendScreenStatus.status[7] = 1;
-    g_resultsModelPreviewScreen->started = 0;
+    g_resultsModelPreviewScreen->preview.started = 0;
     Tsmos_DeactivateControllerState();
     return 0;
 }
@@ -455,9 +455,9 @@ void Achieve_SelectPostResultScreen(void) {
 void CPlayerPreview_ResetSelectionMessageState(void) {
     struct SelectionMessageScreen *state = g_resultsModelPreviewScreen;
 
-    state->first = -1;
-    state->second = -1;
-    state->third = 0;
+    state->preview.rows[0].model = -1;
+    state->preview.rows[1].model = -1;
+    state->preview.selected = 0;
 }
 
 /**
@@ -496,15 +496,15 @@ s32 Achieve_UpdateResultsScreen(void *window, void *callbackContext, s32 event) 
     if (event != 1) {
         return 0;
     }
-    state = Frontend_GetMenuImageState((Shared_OptionsScreen *)&g_resultsModelPreviewScreen->rules);
+    state = Frontend_GetMenuImageState((Shared_OptionsScreen *)&g_resultsModelPreviewScreen->preview);
     if (state == event) {
-        Frontend_DrawMenuImage(&g_resultsModelPreviewScreen->rules);
-        Frontend_AdvanceMenuImageTransition(&g_resultsModelPreviewScreen->rules);
-        if (Frontend_GetMenuImageState((Shared_OptionsScreen *)&g_resultsModelPreviewScreen->rules) != 2) {
+        Frontend_DrawMenuImage(&g_resultsModelPreviewScreen->preview);
+        Frontend_AdvanceMenuImageTransition(&g_resultsModelPreviewScreen->preview);
+        if (Frontend_GetMenuImageState((Shared_OptionsScreen *)&g_resultsModelPreviewScreen->preview) != 2) {
             return 0;
         }
-        if (g_resultsModelPreviewScreen->rules.locked != 0) {
-            if (g_resultsModelPreviewScreen->rules.locked != state) {
+        if (g_resultsModelPreviewScreen->preview.cursor != 0) {
+            if (g_resultsModelPreviewScreen->preview.cursor != state) {
                 return 0;
             }
             Frontend_RequestScreenMode(0);
@@ -557,8 +557,8 @@ s32 Achieve_UpdateResultSelectionMessage(void *window) {
     if (g_selectionMessageStage > 0) {
         return 0;
     }
-    if (g_resultsModelPreviewScreen->started == 0) {
-        g_resultsModelPreviewScreen->started = 1;
+    if (g_resultsModelPreviewScreen->preview.started == 0) {
+        g_resultsModelPreviewScreen->preview.started = 1;
 #if defined(VERSION_DE)
         Menu_SetFocusedElement(Widget_ListHasFlag100(Node_FindWidgetByResourceId(window, 623)) == 0 ? 623 : 622);
 #elif defined(VERSION_EU) || defined(VERSION_US) || defined(VERSION_US_REV1)
@@ -582,14 +582,14 @@ s32 Achieve_UpdateResultSelectionMessage(void *window) {
     if (marked == 1) {
         pair[0] = 0;
         if (pair[-1] != -1) {
-            Widget_SetWidgetFlag08(g_resultsModelPreviewScreen->item, 0);
-            g_resultsModelPreviewScreen->busy = 0;
+            Widget_SetWidgetFlag08(g_resultsModelPreviewScreen->preview.item24, 0);
+            g_resultsModelPreviewScreen->preview.ready = 0;
             MarkMenuEventHandled();
             SmXlate_SwitchScreen(pair[-1]);
             return 0;
         }
-        Widget_SetWidgetFlag08(g_resultsModelPreviewScreen->item, 1);
-        g_resultsModelPreviewScreen->busy = marked;
+        Widget_SetWidgetFlag08(g_resultsModelPreviewScreen->preview.item24, 1);
+        g_resultsModelPreviewScreen->preview.ready = marked;
     }
     return 0;
 }
@@ -609,12 +609,12 @@ enum { MSG_BACK = 632, MSG_HIDE = 631, MSG_LEAVE = 636 };
  */
 s32 Achieve_HandleResultsMenuChoice(void) {
     MarkMenuEventHandled();
-    if (Frontend_GetMenuImageState((Shared_OptionsScreen *)&g_resultsModelPreviewScreen->rules) != 1) {
+    if (Frontend_GetMenuImageState((Shared_OptionsScreen *)&g_resultsModelPreviewScreen->preview) != 1) {
         g_frontendScreenStatus.status[7] = 0;
         switch (Menu_GetFocusedElementId()) {
         case MSG_HIDE:
             Frontend_StartMenuImageTransition(g_resultsModelPreviewScreen);
-            g_resultsModelPreviewScreen->rules.locked = 0;
+            g_resultsModelPreviewScreen->preview.cursor = 0;
             break;
         case MSG_BACK:
             PAKInterface_SetScreenPhase(5);

@@ -2,6 +2,7 @@
 #define MULTI_INITIAL_H
 #include "Menu/built_menu.h"
 #include "Common/player_item_inventory.h"
+#include "Common/aiprofile.h"
 typedef struct ControllerPakDialogContext ControllerPakDialogContext;
 typedef struct MultiplayerAvailabilityItem MultiplayerAvailabilityItem;
 
@@ -13,29 +14,21 @@ struct PakMenuSlot;
  * @behavior The item availability code reads the player, fade and alpha through this layout.
  */
 struct HolderMultiIsPlayerItemAvailable {
-    char pad[0x1C];
-    struct Player *player;
-    char pad20[0x30 - 0x20];
-    f32 fade;
-    f32 alpha;
+    struct MenuBuildState menu;
 };
 /**
  * Menu item of multiplayer availability.
  * @behavior The availability code reads the availability state and the item widget through this layout.
  */
 struct MultiplayerAvailabilityItem {
-    s16 availability;
-    u8 pad2[10];
-    struct Flagged *widget;
+    struct MenuBuildState menu;
 };
 /**
  * Context of the controller pak dialogs.
  * @behavior The pak dialogs read the player and the controller port through this layout.
  */
 struct ControllerPakDialogContext {
-    u8 pad0[0x1C];
-    s32 player;
-    struct PakMenuSlot *controller;
+    struct MenuBuildState menu;
 };
 extern s32 Initial_RequestTransitionWithPakDisabled(void *owner, struct MenuBuildState *dialog);
 extern s32 Initial_OpenDialogAfterTimerReset(void *owner, struct Arg1Struct *dialog);
@@ -51,8 +44,7 @@ extern s32 Initial_RequestSessionTransition(void);
  * @behavior Setup code reads whether the part is active through this layout.
  */
 struct Part {
-    char pad[0x78];
-    u8 active;
+    AiProfile profile;
 };
 
 #endif

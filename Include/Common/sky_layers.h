@@ -22,10 +22,7 @@ struct Host;
  * @behavior Partial view of a sky host actor exposing its stalled flag at offset 0x24 and its speed.
  */
 struct Host {
-    char pad0[0x24];
-    s32 stalled;
-    char pad28[0x104];
-    f32 speed;
+    GameplayCamera camera;
 };
 
 
@@ -44,7 +41,7 @@ struct CROMSkyLayer {
     f32 fadeDepth;
     f32 hostScale;
     f32 throttleRate;
-    char pad24[4];
+    s32 reservedWord;
     u8 alpha;
     u8 flags;
 };
@@ -54,22 +51,7 @@ struct Effect;
  * @behavior Sky effect instance with its definition pointer, mask, resource, two angles, timer, velocity, scale and offsets.
  */
 struct Effect {
-    char pad00[0xC];
-    s16 *definition;
-    s16 mask;
-    char pad12[2];
-    s32 resource; /* 0x14: initialized from the effect definition */
-    char pad18[4];
-    s32 angle0;
-    s32 angle1;
-    char pad24[0x1E4];
-    s32 timer;
-    s32 velocity;
-    char pad210[4];
-    f32 scale;
-    f32 offset0;
-    f32 offset1;
-    f32 offset2;
+    SkyLayerRuntime layer;
 };
 
 struct Host;

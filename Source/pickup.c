@@ -392,7 +392,7 @@ case_BD7:
                 listMenuData->m_CTFMode = 0;
                 listMenuData->m_CTFPlayerWithFlag = 1;
                 recipient->profile->bonus = 1U;
-                linkedPlayer = g_gamePlayerAndMenuState.players;
+                linkedPlayer = g_gamePlayerAndMenuState.activePlayers.head;
                 handled = 1;
                 if (linkedPlayer != 0) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)

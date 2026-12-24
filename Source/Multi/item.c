@@ -42,7 +42,7 @@ void Multi_DrawPlayerItemAvailability(struct MenuBuildEntry *item, MenuOptionBox
     struct MenuBuildItem *def = item->definition;
     s32 type = def->availabilityKind;
     s32 index = def->availabilitySlot;
-    struct Player *player = context->player;
+    struct Player *player = (struct Player *)context->menu.player;
     s32 available = 0;
     switch (type) {
     case 4350:
@@ -64,14 +64,14 @@ void Multi_DrawPlayerItemAvailability(struct MenuBuildEntry *item, MenuOptionBox
     }
     if (g_multiplayerItemRenderState != 5) {
         g_multiplayerItemRenderState = 5;
-        Onscrn_SetupSpriteMode((s32)(context->fade * (context->alpha * g_playerItemAlphaScale[0])));
+        Onscrn_SetupSpriteMode((s32)(context->menu.openA * (context->menu.openB * g_playerItemAlphaScale[0])));
     }
     gDPPipeSync(g_displayListCursor++);
     gDPSetCycleType(g_displayListCursor++, G_CYC_2CYCLE);
     if (available) {
-        gDPSetEnvColor(g_displayListCursor++, 255, 255, 255, (s32)(context->fade * (context->alpha * g_playerItemAlphaScale[1])));
+        gDPSetEnvColor(g_displayListCursor++, 255, 255, 255, (s32)(context->menu.openA * (context->menu.openB * g_playerItemAlphaScale[1])));
     } else {
-        gDPSetEnvColor(g_displayListCursor++, 50, 50, 50, (s32)(context->fade * (context->alpha * g_playerItemDisabledAlphaScale)));
+        gDPSetEnvColor(g_displayListCursor++, 50, 50, 50, (s32)(context->menu.openA * (context->menu.openB * g_playerItemDisabledAlphaScale)));
     }
     OnScreen_DrawSpriteResource(item->resource, 0, box->left, box->top, box->scaleX, box->scaleY, 1);
 }
@@ -96,7 +96,7 @@ s32 Multi_IsPlayerItemAvailable(struct MenuBuildEntry *item, struct HolderMultiI
     struct MenuBuildItem *def = item->definition;
     s32 type = def->availabilityKind;
     s32 index = def->availabilitySlot;
-    struct Player *player = holder->player;
+    struct Player *player = (struct Player *)holder->menu.player;
     s32 result = 0;
 
     switch (type) {

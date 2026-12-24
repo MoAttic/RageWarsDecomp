@@ -8,18 +8,6 @@ Source: `Include/Common/player_action_and_pose_views.h`
 
 ## Data
 
-### struct EntryPlayerHasLinkedWorldFlagSix
-
-```c
-struct EntryPlayerHasLinkedWorldFlagSix
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays a linked world object to expose the flag halfword at offset 0x52 that Playerai_HasLinkedWorldFlagSix tests.
-
 ### struct PlayerRangedPitchLimits
 
 ```c
@@ -64,6 +52,6 @@ None.
 
 ## Related
 
-- Uses: [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [types](../types.md)
+- Uses: [actor_definition](actor_definition.md), [aiprofile](aiprofile.md), [level_actor](level_actor.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [types](../types.md)
 - Used By: [Source/Ai/player](../../Source/Ai/player.md), [player_updateplayercamera](../../Source/Ai/player_updateplayercamera.md), [ai](../../Source/ai.md)
 - Related Blobs: none

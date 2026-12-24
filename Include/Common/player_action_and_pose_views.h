@@ -8,6 +8,9 @@ struct Player;
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
+#include "Common/actor_definition.h"
+#include "Common/aiprofile.h"
+#include "Common/level_actor.h"
 
 extern f32 Playerai_EvaluateCubicComplement(f32 curveInput);
 
@@ -21,17 +24,6 @@ struct Config;
 
 struct Shared_PoseContext;
 extern void Playerai_ApplyRangedPitchToMatrix(void *matrix, struct Shared_PoseContext *poseEvent);
-
-struct EntryPlayerHasLinkedWorldFlagSix;
-/**
- * @behavior Overlays a linked world object to expose the flag halfword at offset 0x52 that Playerai_HasLinkedWorldFlagSix tests.
- */
-struct EntryPlayerHasLinkedWorldFlagSix {
-    char pad[0x52];
-    u16 flags;
-};
-
-
 
 struct Object126;
 typedef struct Object126 Object126;
@@ -84,11 +76,9 @@ struct PlayerRangedPitchLimits;
  * @behavior Overlays a pitch limit record to expose its first and last event indices and the pitch divisor.
  */
 struct PlayerRangedPitchLimits {
-    char pad0[0x18];
+    ActorDefinitionHeader header;
     s8 firstEventIndex;
-    char pad18[0x19 - 0x18 - sizeof(s8)];
     s8 lastEventIndex;
-    char pad19[0x1A - 0x19 - sizeof(s8)];
     s8 pitchDivisor;
 };
 
@@ -117,14 +107,7 @@ struct Actor126;
  * @behavior Overlays an actor record to expose its flags, a value at offset 0x1D4, its state halfword at 652 and an offset value at 0x728.
  */
 struct Actor126 {
-    u8 pad0[0x100];
-    s32 flags;
-    u8 pad104[0xD0];
-    f32 forceMarkerOffset;
-    u8 pad1D8[0x47A];
-    s16 state652;
-    u8 pad654[0xD4];
-    f32 offset728;
+    struct Player player;
 };
 
 
@@ -147,12 +130,7 @@ struct Object126;
  * @behavior Overlays a positioned object to expose its x and y coordinates and its angle.
  */
 struct Object126 {
-    u8 pad0[0x1C];
-    f32 x;
-    u8 pad20[4];
-    f32 y;
-    u8 pad28[0x44];
-    f32 angle;
+    LevelActor actor;
 };
 
 extern void Playerai_OffsetActorForForceMarker(struct Actor126 *actor, struct Object126 *positionedObject);

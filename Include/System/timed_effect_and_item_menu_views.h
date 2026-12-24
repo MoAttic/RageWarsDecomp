@@ -2,22 +2,14 @@
 #define SYSTEM_TIMED_EFFECT_AND_ITEM_MENU_VIEWS_H
 #include "Common/hud_effects.h"
 #include "Common/runtime_declarations.h"
+#include "Render/animation_frame_and_ribbon_views.h"
 struct EffectColorContribution;
 /**
  * Color contribution of a timed effect.
  * @behavior The effect code reads the alpha, auxiliary alpha and color channels through this layout.
  */
 struct EffectColorContribution {
-    char pad0[0x14];
-    f32 auxiliaryAlpha;
-    char pad14[0x24 - 0x14 - sizeof(f32)];
-    f32 alpha;
-    char pad24[0x34 - 0x24 - sizeof(f32)];
-    f32 red;
-    char pad34[0x38 - 0x34 - sizeof(f32)];
-    f32 green;
-    char pad38[0x3C - 0x38 - sizeof(f32)];
-    f32 blue;
+    struct Animator animator;
 };
 
 /**

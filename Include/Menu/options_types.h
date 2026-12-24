@@ -10,7 +10,11 @@ typedef struct Shared_OptionsScreen Shared_OptionsScreen;
  * @behavior Holds the whole state of the options screen and its message mode, which the options code reads and updates as the player moves through pages.
  */
 struct Shared_OptionsScreen {
-    u32 unknown00[7];
+    s32 imageResource;
+    s32 imageColor[3];
+    s32 imageStep;
+    s32 imageFrame;
+    s32 imageState;
     union { s32 cursor; s32 shown; s32 choice; };
     struct MenuWidget *leftTab;
     s32 leftStep;

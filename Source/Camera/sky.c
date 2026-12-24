@@ -409,17 +409,17 @@ void Sky_DrawDepthSortedSceneEffects(Scene *scene, GameplayCamera *view) {
  */
 void Sky_InitializeEffect(Effect *effect, s16 *definition, s16 mask, f32 scale,
                    f32 offset0, f32 offset1, f32 offset2) {
-    effect->definition = definition;
-    effect->mask = mask;
-    Textload_LocateTextureResource(&effect->resource, *definition);
-    effect->angle0 = 0;
-    effect->angle1 = 0;
-    effect->timer = 0;
-    effect->velocity = 0;
-    effect->scale = scale;
-    effect->offset0 = offset0;
-    effect->offset1 = offset1;
-    effect->offset2 = offset2;
+    effect->layer.descriptor = (struct CROMSkyLayer *)definition;
+    effect->layer.mask = mask;
+    Textload_LocateTextureResource(effect->layer.texture, *definition);
+    effect->layer.offsetS = 0;
+    effect->layer.offsetT = 0;
+    effect->layer.throttle = 0;
+    effect->layer.phase = 0;
+    effect->layer.phaseScale = scale;
+    effect->layer.textureScale = offset0;
+    effect->layer.trim = offset1;
+    effect->layer.opacity = offset2;
 }
 
 /**
@@ -476,10 +476,10 @@ s32 Sky_UpdateRotor(Rotor *rotor, s32 mask, f32 fallback, s32 boosting, f32 boos
         rotor->angleB = angle - wrap;
     }
     speed = descriptor->baseSpeed + rotor->trim;
-    if (boosting != 0 && host->stalled == 0) {
+    if (boosting != 0 && host->camera.bobSuppressed == 0) {
         speed += boost;
     } else if (descriptor->flags & 1) {
-        speed += host->speed * descriptor->hostScale;
+        speed += host->camera.position.y * descriptor->hostScale;
     } else if (descriptor->flags & 2) {
         speed += fallback;
     }

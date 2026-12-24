@@ -64,6 +64,6 @@ None.
 
 ## Related
 
-- Uses: [pak_menu](pak_menu.md), [sharedplayer](sharedplayer.md), [textlayermetrics](textlayermetrics.md), [types](../types.md)
+- Uses: [gameplay_camera](gameplay_camera.md), [pak_menu](pak_menu.md), [sharedplayer](sharedplayer.md), [textlayermetrics](textlayermetrics.md), [types](../types.md)
 - Used By: [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md), [frontend_address_symbols](../Frontend/frontend_address_symbols.md), [common](../../Source/Data/common.md)
 - Related Blobs: none

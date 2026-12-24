@@ -39,10 +39,8 @@ struct Animator {
     f32 alphaFrom;
     f32 alphaTo;
     f32 colourDuration;
-    f32 rgb[3];
-    char pad40[4];
-    f32 rgbFrom[3];
-    char pad50[4];
+    f32 rgb[4];
+    f32 rgbFrom[4];
     f32 rgbTo[3];
 };
 #endif

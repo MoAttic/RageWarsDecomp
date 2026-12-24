@@ -2,6 +2,7 @@
 #define CAMERA_FADE_AND_COLOR_BLEND_VIEWS_H
 #include "Common/viewflags.h"
 #include "Common/sharedplayer.h"
+#include "Common/gameplay_camera.h"
 typedef struct LensFlareEffectState LensFlareEffectState;
 typedef struct ThreeChannels ThreeChannels;
 typedef struct Overlay Overlay;
@@ -22,9 +23,29 @@ typedef struct ColorBlendRecord {
     u8 heldColor[4];
     u32 n, heldN;
     f32 a, b, heldA, heldB;
-    u8 reservedBytes[4];
+    f32 surfaceHeight;
     f32 period;
-    u8 reservedBytes1[0x64 - 0x28];
+    s16 modelIndex;
+    f32 blend;
+    f32 speedFactor;
+    CVector3 effectOffset;
+    s32 reservedWordA;
+    u32 collisionFlags;
+    s32 reservedWordB;
+    u32 collisionOptions;
+    u16 sound;
+    u16 materialFlags;
+    s32 reservedWordC;
+    u8 byte58;
+    u8 byte59;
+    u8 reservedByteA;
+    u8 reservedByteB;
+    u8 reservedByteC;
+    u8 currentStrength;
+    u8 unusedAfterCurrentStrength;
+    s8 currentX;
+    s8 currentY;
+    s8 currentZ;
 } ColorBlendRecord;
 /**
  * A screen overlay with its fade timings.
@@ -33,14 +54,18 @@ typedef struct ColorBlendRecord {
 struct Overlay {
     char pad0[0x538];
     f32 timer;
-    char pad53C[8];
+    s32 fogNear;
+    s32 reservedWord;
     u32 state;
-    char pad548[2];
+    s8 damageEffectMode;
+    s8 damageEffectDelay;
     u8 alphaMax;
     u8 fadeIn;
     u8 hold;
     u8 fadeOut;
-    char pad54E[3];
+    u8 fadeRed;
+    u8 fadeGreen;
+    u8 fadeBlue;
     u8 alpha;
 };
 /**
@@ -69,10 +94,7 @@ struct LensFlareEffectState {
  * @behavior A screen effect takes its red, green and blue values from these three bytes.
  */
 struct ThreeChannels {
-    char pad0[0x520];
-    u8 first;
-    u8 second;
-    u8 third;
+    GameplayCamera camera;
 };
 /**
  * A rotation of four floats that can also be read as four words.

@@ -12,6 +12,7 @@
 #include "Render/weapon_initializechargeandstartupcues_data.h"
 #include "Common/player_sequence_state.h"
 #include "Common/player_action_and_pose_views.h"
+#include "Camera/fade_and_color_blend_views.h"
 #include "Sound/playerai_sequence_waits.h"
 #include "Engine/scene_drawopaqueactors.h"
 #include "Insthdr/insthdr_getactorshadowradius.h"
@@ -746,20 +747,20 @@ void Playerai_OffsetActorForForceMarker(Actor126 *actor, Object126 *positionedOb
     f32 sine;
     f32 cosine;
 
-    actor->flags |= 0x800000;
-    actor->forceMarkerOffset = k_playeraiForceMarkerActorOffset;
-    if (actor->state652 == 15) {
+    actor->player.weaponFlags |= 0x800000;
+    actor->player.actorParts[0].holdTime = k_playeraiForceMarkerActorOffset;
+    if (actor->player.previous == 15) {
         object = positionedObject;
-        object_angle = object->angle;
+        object_angle = object->actor.yaw;
         angle = g_playerForceMarkerTilt;
         sine = Gu_Sinf(object_angle + angle);
-        cosine = Math_Cosf(object->angle + angle);
+        cosine = Math_Cosf(object->actor.yaw + angle);
         sine *= g_playerForceMarkerBasisScale;
         cosine *= g_playerForceMarkerBasisScale;
-        object->x += sine;
-        object->y += cosine;
-        object->angle += actor->offset728;
-        actor->offset728 = 0.0f;
+        object->actor.position1.x += sine;
+        object->actor.position1.z += cosine;
+        object->actor.yaw += actor->player.kickYaw;
+        actor->player.kickYaw = 0.0f;
     }
 }
 
@@ -1041,11 +1042,11 @@ void Playerai_ApplyRangedPitchToMatrix(void *matrix, Shared_PoseContext *poseEve
  * @behavior A nonzero result means the linked world record carries the flag, and an unlinked object never does.
  */
 s32 Playerai_HasLinkedWorldFlagSix(struct LevelActor *object) {
-    struct EntryPlayerHasLinkedWorldFlagSix *entry;
+    ColorBlendRecord *entry;
 
     if (object->model != 0) {
         entry = Scene_GetModelRecordByIndexPointer(&g_world, object->modelIds);
-        if (entry != 0 && (entry->flags & 0x40)) {
+        if (entry != 0 && (entry->materialFlags & 0x40)) {
             return 1;
         }
     }

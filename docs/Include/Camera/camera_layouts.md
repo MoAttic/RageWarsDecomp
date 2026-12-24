@@ -28,6 +28,6 @@ None.
 
 ## Related
 
-- Uses: [types](../types.md)
+- Uses: [gameplay_camera](../Common/gameplay_camera.md), [types](../types.md)
 - Used By: [camera](../../Source/Camera/camera.md)
 - Related Blobs: none

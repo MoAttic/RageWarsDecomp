@@ -138,9 +138,9 @@ struct ProjectedMarkTransform {
     union {
         Mtx matrix;
         struct {
-            char pad0[0x18];
-            s16 position[3];
-        };
+            s16 integerPart[4][4];
+            u16 fractionPart[4][4];
+        } fixed;
     };
 };
 
@@ -231,7 +231,6 @@ struct CItem {
     s32 resource;
     u8 key;
     unsigned char generation;
-    char padE[2];
     s32 imageResource;
     s32 imageFrameOrTextureHandle;
     short transitionStep;
@@ -308,7 +307,6 @@ struct CItemMenu_t;
 struct CItemMenu_t {
     unsigned char active;
     unsigned char m_ModePos;
-    char pad2[2];
     CItem entries[4];
     u16 m_LastItemPos;
     short m_ItemAlphaFade;

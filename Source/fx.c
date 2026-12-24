@@ -509,9 +509,9 @@ void Fx_DrawBoundedParticleQuads(RibbonWorld *scene, char *view) {
             ProjectedMarkTransform *transform = &particle->transform;
 
             next = particle->next;
-            pos[0] = transform->position[0];
-            pos[1] = transform->position[1];
-            pos[2] = transform->position[2];
+            pos[0] = transform->fixed.integerPart[3][0];
+            pos[1] = transform->fixed.integerPart[3][1];
+            pos[2] = transform->fixed.integerPart[3][2];
             if (!(pos[0] < max[0] && pos[1] < max[1] && pos[2] < max[2] && max[-3] <= pos[0] &&
                   max[-2] <= pos[1] && max[-1] <= pos[2])) {
                 List_RemoveIntrusive(list, particle);
@@ -827,13 +827,13 @@ void Fx_ApplyEffectContribution(EffectContribution *effectContribution) {
  * @behavior The fill color gains the contribution's channels when it has alpha, and the auxiliary alpha is always added.
  */
 void Fx_AccumulateEffectComponents(struct EffectColorContribution *contribution) {
-    if (contribution->alpha != 0.0f) {
-        g_menuModelFillColor[0] += contribution->red;
-        g_menuModelFillColor[1] += contribution->green;
-        g_menuModelFillColor[2] += contribution->blue;
-        g_menuModelFillColor[3] += contribution->alpha;
+    if (contribution->animator.alpha != 0.0f) {
+        g_menuModelFillColor[0] += contribution->animator.rgb[0];
+        g_menuModelFillColor[1] += contribution->animator.rgb[1];
+        g_menuModelFillColor[2] += contribution->animator.rgb[2];
+        g_menuModelFillColor[3] += contribution->animator.alpha;
     }
-    g_menuModelFillColor[4] += contribution->auxiliaryAlpha;
+    g_menuModelFillColor[4] += contribution->animator.value;
 }
 
 

@@ -477,7 +477,7 @@ void Camera_BuildShakenViewTransform(void *cameraTransform) {
             Weapon_UpdateShakeAxis(&actor->shake.y);
             Weapon_UpdateShakeAxis(&actor->shake.z);
             if (cameraTransform != &g_fallbackScreenMessageEmitter) {
-                effect = ((TransformWorld*)(void*)&g_fallbackScreenMessageEmitter)->effects;
+                effect = ((TransformWorld*)(void*)&g_fallbackScreenMessageEmitter)->activeEffects.head;
                 if (effect != 0) {
                     do {
                         Camera_AccumulateDistanceScaledShake(effect, (*(CVector3 *)&actor->floorSampleX), &result);

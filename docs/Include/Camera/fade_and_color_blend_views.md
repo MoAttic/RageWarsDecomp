@@ -100,6 +100,6 @@ None.
 
 ## Related
 
-- Uses: [sharedplayer](../Common/sharedplayer.md)
-- Used By: [gsky](../../Source/Camera/gsky.md)
+- Uses: [gameplay_camera](../Common/gameplay_camera.md), [sharedplayer](../Common/sharedplayer.md)
+- Used By: [gsky](../../Source/Camera/gsky.md), [ai](../../Source/ai.md)
 - Related Blobs: none
