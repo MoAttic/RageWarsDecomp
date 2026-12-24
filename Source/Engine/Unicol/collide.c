@@ -1148,23 +1148,23 @@ void CCollision_Initialize(void) {
 /**
  * Clears the current collision result before a new use.
  *
- * @behavior Zeroes its reserved words and sets the collision counter to -1, through g_collisionCurrentActor.
+ * @behavior Zeroes the hit instances and contact words and sets the part index to -1, through g_collisionCurrentActor.
  */
 void CCollision_ResetResult(void) {
     Reusable *record = g_collisionCurrentActor;
-    record->reservedWord = 0;
-    record->collisionCounter = -1;
-    record->reservedWord2 = 0;
-    record->reservedWord3 = 0;
-    record->reservedWord4 = 0;
-    record->reservedWord5 = 0;
-    record->reservedWord6 = 0;
+    record->instance0 = 0;
+    record->value = -1;
+    record->instance88 = 0;
+    record->contactFlags9C = 0;
+    record->contactFlagsB0 = 0;
+    record->contactFlagsB4 = 0;
+    record->instanceValueC4 = 0;
 }
 
 /**
  * Loads the per-kind collision behaviour settings from a setup table.
  *
- * @behavior For each row until one with a null info pointer, resets the current collision result (counter -1) and
+ * @behavior For each row until one with a null info pointer, resets the current collision result (part index -1) and
  *    copies flags, the three behaviours, gravity, bounce energy and the ground, air and water friction into the row's
  *    collision info.
  * @param setupTable Rows terminated by a null m_pCollInfo. g_collisionCurrentActor MUST be set.
@@ -1178,13 +1178,13 @@ void CCollision_ApplySetupTable(CCollisionSetup_t *setupTable)
         do {
             CCollisionInfo2_t *info = setup->m_pCollInfo;
 
-            ((Reusable *)g_collisionCurrentActor)->reservedWord = 0;
-            ((Reusable *)g_collisionCurrentActor)->collisionCounter = counter;
-            ((Reusable *)g_collisionCurrentActor)->reservedWord2 = 0;
-            ((Reusable *)g_collisionCurrentActor)->reservedWord3 = 0;
-            ((Reusable *)g_collisionCurrentActor)->reservedWord4 = 0;
-            ((Reusable *)g_collisionCurrentActor)->reservedWord5 = 0;
-            ((Reusable *)g_collisionCurrentActor)->reservedWord6 = 0;
+            ((Reusable *)g_collisionCurrentActor)->instance0 = 0;
+            ((Reusable *)g_collisionCurrentActor)->value = counter;
+            ((Reusable *)g_collisionCurrentActor)->instance88 = 0;
+            ((Reusable *)g_collisionCurrentActor)->contactFlags9C = 0;
+            ((Reusable *)g_collisionCurrentActor)->contactFlagsB0 = 0;
+            ((Reusable *)g_collisionCurrentActor)->contactFlagsB4 = 0;
+            ((Reusable *)g_collisionCurrentActor)->instanceValueC4 = 0;
 
             info->dwFlags = setup->m_dwFlags;
             info->InstanceBehavior = setup->m_InstanceBehavior;

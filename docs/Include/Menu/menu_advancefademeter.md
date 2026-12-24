@@ -14,7 +14,7 @@ Source: `Include/Menu/menu_advancefademeter.h`
 struct ObjMenuUpdatePakActionMenu
 ```
 
-A menu widget node as the fade meter reads it, up to its cell pointer.
+A screen element followed by the pointer to its transition cell.
 
 Behavior:
 
@@ -40,6 +40,6 @@ None.
 
 ## Related
 
-- Uses: [numberpadscreen](../Common/numberpadscreen.md), [struct_fade_meter_record](../Common/struct_fade_meter_record.md)
+- Uses: [menu_screen_elements](../Common/menu_screen_elements.md), [numberpadscreen](../Common/numberpadscreen.md), [struct_fade_meter_record](../Common/struct_fade_meter_record.md)
 - Used By: [Source/Frontend/game](../../Source/Frontend/game.md), [menu_choice](../../Source/Frontend/menu_choice.md), [playercount](../../Source/Frontend/playercount.md), [choice](../../Source/Menu/choice.md), [extraoptions](../../Source/Menu/extraoptions.md), [Source/Menu/player](../../Source/Menu/player.md), [sound](../../Source/Menu/sound.md), [title](../../Source/Menu/title.md), [unlocklist](../../Source/Menu/unlocklist.md)
 - Related Blobs: none

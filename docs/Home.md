@@ -144,7 +144,7 @@
   - [menu_match_globals](Include/Common/menu_match_globals.md): 2 types, 0 functions
   - [menu_model_preview](Include/Common/menu_model_preview.md): 3 types, 0 functions
   - [menu_options_and_results](Include/Common/menu_options_and_results.md): 3 types, 0 functions
-  - [menu_screen_elements](Include/Common/menu_screen_elements.md): 7 types, 0 functions
+  - [menu_screen_elements](Include/Common/menu_screen_elements.md): 6 types, 0 functions
   - [menu_screen_setup](Include/Common/menu_screen_setup.md): 3 types, 0 functions
   - [menu_ui_providers](Include/Common/menu_ui_providers.md): 1 type, 0 functions
   - [menulistscreen](Include/Common/menulistscreen.md): 4 types, 0 functions

@@ -11,7 +11,8 @@ struct MarkerItemMenuRestoreBootMemory;
  * @behavior The boot memory restore MUST compare this text to tell a warm boot from a cold one.
  */
 struct MarkerItemMenuRestoreBootMemory {
-    char text[15]; /* marker string with its terminator */
+    /** Marker string with its terminator. */
+    char text[15];
 };
 
 struct MarkerItemMenuRestoreBootMemory;
@@ -22,9 +23,12 @@ typedef struct MarkerItemMenuRestoreBootMemory MarkerItemMenuRestoreBootMemory;
  * @behavior Effect code MUST keep the head, tail and count consistent with the linked entries.
  */
 typedef struct EffectList {
-    void *head; /* first entry, or null when empty */
-    void *tail; /* last entry, or null when empty */
-    s32 count; /* number of linked entries */
+    /** First entry, or null when empty. */
+    void *head;
+    /** Last entry, or null when empty. */
+    void *tail;
+    /** Number of linked entries. */
+    s32 count;
 } EffectList;
 
 /**
@@ -32,8 +36,10 @@ typedef struct EffectList {
  * @behavior Every entry of a pool MUST sit on exactly one of the two lists.
  */
 typedef struct EffectPool {
-    EffectList free; /* entries available for reuse */
-    EffectList used; /* entries currently live */
+    /** Entries available for reuse. */
+    EffectList free;
+    /** Entries currently live. */
+    EffectList used;
 } EffectPool;
 
 /**
@@ -41,23 +47,39 @@ typedef struct EffectPool {
  * @behavior The mover update MUST advance the script, position and alpha once per frame while the widget is active.
  */
 struct COverlay {
-    s32 active; /* nonzero while the widget is updated and drawn */
-    s32 *script; /* next mover script word, or null when no script runs */
-    s32 state; /* current script operation */
-    s32 wait; /* frames or ticks the script still waits */
-    f32 x; /* screen position */
-    f32 y; /* screen position, vertical */
-    f32 targetX; /* position the widget moves toward */
-    f32 targetY; /* target position, vertical */
-    f32 velX; /* velocity per step */
-    f32 velY; /* vertical velocity */
-    f32 accelX; /* velocity change per step */
-    f32 accelY; /* vertical acceleration */
-    f32 rate; /* step scale of the motion */
-    f32 alpha; /* 0x34: overall opacity of the widget */
+    /** Nonzero while the widget is updated and drawn. */
+    s32 active;
+    /** Next mover script word, or null when no script runs. */
+    s32 *script;
+    /** Current script operation. */
+    s32 state;
+    /** Frames or ticks the script still waits. */
+    s32 wait;
+    /** Screen position. */
+    f32 x;
+    /** Screen position, vertical. */
+    f32 y;
+    /** Position the widget moves toward. */
+    f32 targetX;
+    /** Target position, vertical. */
+    f32 targetY;
+    /** Velocity per step. */
+    f32 velX;
+    /** Vertical velocity. */
+    f32 velY;
+    /** Velocity change per step. */
+    f32 accelX;
+    /** Vertical acceleration. */
+    f32 accelY;
+    /** Step scale of the motion. */
+    f32 rate;
+    /** Overall opacity of the widget. */
+    f32 alpha;
     union {
-        s32 handle; /* +0x38: resource widgets */
-        s32 fill;   /* +0x38: displayed amount for status bars */
+        /** Resource widgets. */
+        s32 handle;
+        /** Displayed amount for status bars. */
+        s32 fill;
     };
 };
 
@@ -68,10 +90,14 @@ struct Bar;
  * @behavior The displayed fill SHOULD approach the target value while the bar is enabled.
  */
 struct Bar {
-    struct COverlay mover; /* position, alpha and displayed fill */
-    void *label; /* caption drawn with the bar */
-    s32 enabled; /* 0x40 */
-    s32 target; /* amount the fill moves toward */
+    /** Position, alpha and displayed fill. */
+    struct COverlay mover;
+    /** Caption drawn with the bar. */
+    void *label;
+    /** Nonzero while the bar is enabled. */
+    s32 enabled;
+    /** Amount the fill moves toward. */
+    s32 target;
 };
 
 struct Bar;
@@ -82,16 +108,24 @@ typedef struct Bar Bar;
  * @behavior The effect update MUST call the callback when the countdown expires, until no calls remain.
  */
 typedef struct EffectTimer {
-    struct EffectTimer *previous; /* previous pool entry */
-    struct EffectTimer *next; /* next pool entry */
+    /** Previous pool entry. */
+    struct EffectTimer *previous;
+    /** Next pool entry. */
+    struct EffectTimer *next;
     union {
-        f32 remainingTime; /* seconds until the next call */
-        s32 countdown; /* same word, cleared as an integer when scheduled */
+        /** Seconds until the next call. */
+        f32 remainingTime;
+        /** Same word, cleared as an integer when scheduled. */
+        s32 countdown;
     };
-    f32 interval; /* seconds between calls */
-    s32 remainingCalls; /* calls left before the entry is freed */
-    s32 callbackData; /* argument passed to the callback */
-    void (*callback)(void *); /* function called on expiry */
+    /** Seconds between calls. */
+    f32 interval;
+    /** Calls left before the entry is freed. */
+    s32 remainingCalls;
+    /** Argument passed to the callback. */
+    s32 callbackData;
+    /** Function called on expiry. */
+    void (*callback)(void *);
 } EffectTimer;
 
 struct Shared_Particle;
@@ -102,19 +136,29 @@ typedef struct RibbonSegment RibbonSegment;
  * @behavior A segment MUST be drawn only while its remaining lifetime is positive.
  */
 struct RibbonSegment {
-    struct RibbonSegment *previous; /* older segment of the trail */
-    struct RibbonSegment *next; /* newer segment of the trail */
-    f32 remainingLifetime; /* lifetime left, taken from the track when appended */
-    s32 reservedWord; /* not read by the ribbon code */
-    CVector3 position; /* world position */
-    CVector3 scale; /* scale sampled from the source matrix */
-    Mtx matrices[2]; /* +0x28, +0x68: double-buffered transforms */
-    f32 fraction; /* +0xA8: share of the trail length at this segment */
+    /** Older segment of the trail. */
+    struct RibbonSegment *previous;
+    /** Newer segment of the trail. */
+    struct RibbonSegment *next;
+    /** Lifetime left, taken from the track when appended. */
+    f32 remainingLifetime;
+    char pad0C[0x10 - 0xC];
+    /** World position. */
+    CVector3 position;
+    /** Scale sampled from the source matrix. */
+    CVector3 scale;
+    /** Double-buffered transforms. */
+    Mtx matrices[2];
+    /** Share of the trail length at this segment. */
+    f32 fraction;
     union {
-        f32 length; /* +0xAC: distance along the trail */
-        s32 lengthWord; /* same word, initialized as an integer */
+        /** Distance along the trail. */
+        f32 length;
+        /** Same word, initialized as an integer. */
+        s32 lengthWord;
     };
-    struct Shared_Particle *attachedEntity; /* +0xB0: particle carrying the segment, or -1 once detached */
+    /** Particle carrying the segment, or -1 once detached. */
+    struct Shared_Particle *attachedEntity;
 };
 
 struct RibbonSegment;
@@ -126,41 +170,66 @@ struct Key;
  * @behavior A ribbon MUST be drawn only with at least two points, ordered by the sign of its layer.
  */
 struct RibbonActor {
-    struct RibbonActor *previous; /* previous pool entry */
-    struct RibbonActor *next; /* 0x4 */
-    struct CROMSwoosh_t *track; /* swoosh definition the trail follows */
-    struct Key *first; /* first key of the track */
-    struct Key *second; /* second key of the track */
+    /** Previous pool entry. */
+    struct RibbonActor *previous;
+    /** Next pool entry. */
+    struct RibbonActor *next;
+    /** Swoosh definition the trail follows. */
+    struct CROMSwoosh_t *track;
+    /** First key of the track. */
+    struct Key *first;
+    /** Second key of the track. */
+    struct Key *second;
     union {
-        s32 model; /* 0x14 */
-        s32 textureWords[2]; /* 0x14, 0x18: located texture resource */
+        /** Texture resource id of the trail. */
+        s32 model;
+        /** The two words of the located texture resource. */
+        s32 textureWords[2];
     };
-    void *object; /* 0x1C: attached actor, or null once detached */
-    s32 contextId; /* 0x20: particle type that owns the ribbon, or -1 */
-    f32 time; /* time the ribbon has run */
+    /** Attached actor, or null once detached. */
+    void *object;
+    /** Particle type that owns the ribbon, or -1. */
+    s32 contextId;
+    /** Time the ribbon has run. */
+    f32 time;
     union {
-        f32 phase; /* texture animation phase */
-        s32 phaseWord; /* same word, initialized as an integer */
+        /** Texture animation phase. */
+        f32 phase;
+        /** Same word, initialized as an integer. */
+        s32 phaseWord;
     };
     union {
-        f32 endpoint; /* 0x2C: frame count of the texture animation */
-        s32 endpointWord; /* same word as an integer */
+        /** Frame count of the texture animation. */
+        f32 endpoint;
+        /** Same word as an integer. */
+        s32 endpointWord;
     };
     union {
-        f32 frame; /* 0x30: current animation frame */
-        s32 frameWord; /* same word as an integer */
+        /** Current animation frame. */
+        f32 frame;
+        /** Same word as an integer. */
+        s32 frameWord;
     };
-    s32 layer; /* 0x34: negative layers draw first, positive second */
-    s32 cached_frame; /* 0x38: chosen random frame, or -1 before the choice */
-    u32 flags; /* bits 1 and 2 pick the attached object type, bit 4 keeps scale instead of matrices */
-    struct RibbonSegment *tail; /* newest segment */
-    struct RibbonSegment *clock; /* segment the draw walk starts from */
-    s32 pointCount; /* 0x48: drawn once it has two points */
+    /** Negative layers draw first, positive second. */
+    s32 layer;
+    /** Chosen random frame, or -1 before the choice. */
+    s32 cached_frame;
+    /** Bits 1 and 2 pick the attached object type, bit 4 keeps scale instead of matrices. */
+    u32 flags;
+    /** Newest segment. */
+    struct RibbonSegment *tail;
+    /** Segment the draw walk starts from. */
+    struct RibbonSegment *clock;
+    /** Drawn once it has two points. */
+    s32 pointCount;
     union {
-        f32 length; /* total trail length */
-        s32 lengthWord; /* same word as an integer */
+        /** Total trail length. */
+        f32 length;
+        /** Same word as an integer. */
+        s32 lengthWord;
     };
-    s32 retries; /* 0x50: reset when a segment is appended */
+    /** Reset when a segment is appended. */
+    s32 retries;
 };
 
 typedef struct ProjectedMarkTransform ProjectedMarkTransform;
@@ -171,10 +240,13 @@ typedef struct ProjectedMarkTransform ProjectedMarkTransform;
  */
 struct ProjectedMarkTransform {
     union {
-        Mtx matrix; /* matrix passed to the display list */
+        /** Matrix passed to the display list. */
+        Mtx matrix;
         struct {
-            s16 integerPart[4][4]; /* integer halves of the elements */
-            u16 fractionPart[4][4]; /* fraction halves of the elements */
+            /** Integer halves of the elements. */
+            s16 integerPart[4][4];
+            /** Fraction halves of the elements. */
+            u16 fractionPart[4][4];
         } fixed; /* the two halves of the same matrix */
     };
 };
@@ -186,10 +258,14 @@ typedef struct ProjectedMark ProjectedMark;
  * @behavior A mark MUST stay on one cell list or the free record list.
  */
 struct ProjectedMark {
-    struct ProjectedMark *previous; /* previous mark on the list */
-    struct ProjectedMark *next; /* next mark on the list */
-    ProjectedMarkTransform transform; /* placement of the mark quad */
-    s32 owner; /* 0x48: actor whose projected effect this is */
+    /** Previous mark on the list. */
+    struct ProjectedMark *previous;
+    /** Next mark on the list. */
+    struct ProjectedMark *next;
+    /** Placement of the mark quad. */
+    ProjectedMarkTransform transform;
+    /** Actor whose projected effect this is. */
+    s32 owner;
 };
 
 /**
@@ -197,20 +273,32 @@ struct ProjectedMark {
  * @behavior The pools MUST be initialized before any ribbon, timer or mark is requested.
  */
 typedef struct RibbonWorld {
-    Gfx *displayList; /* +0x0: cached ribbon display list */
-    s32 unusedAfterDisplayList; /* not read by the ribbon code */
-    Vtx vertices[2][300]; /* +0x8: double-buffered ribbon vertex arena */
-    s32 remaining; /* +0x2588: vertices left in the current arena */
-    Vtx *next; /* +0x258C: next free vertex */
-    RibbonSegment actors[96]; /* +0x2590: segment storage */
-    EffectList actorList; /* +0x6A90: free segments */
-    struct RibbonActor shapePool[32]; /* +0x6A9C: ribbon storage */
-    EffectPool pool; /* +0x751C: free and used ribbons */
-    EffectTimer tailPool[3]; /* +0x7534: timer storage */
-    EffectPool timers; /* +0x7588: free and used timers */
-    ProjectedMark records[100]; /* +0x75A0: mark storage */
-    IntrusiveList cells[10]; /* +0x94E0: marks per surface index */
-    IntrusiveList recordList; /* +0x95A8: free marks */
+    /** Cached ribbon display list. */
+    Gfx *displayList;
+    /** Double-buffered ribbon vertex arena. */
+    Vtx vertices[2][300];
+    /** Vertices left in the current arena. */
+    s32 remaining;
+    /** Next free vertex. */
+    Vtx *next;
+    /** Segment storage. */
+    RibbonSegment actors[96];
+    /** Free segments. */
+    EffectList actorList;
+    /** Ribbon storage. */
+    struct RibbonActor shapePool[32];
+    /** Free and used ribbons. */
+    EffectPool pool;
+    /** Timer storage. */
+    EffectTimer tailPool[3];
+    /** Free and used timers. */
+    EffectPool timers;
+    /** Mark storage. */
+    ProjectedMark records[100];
+    /** Marks per surface index. */
+    IntrusiveList cells[10];
+    /** Free marks. */
+    IntrusiveList recordList;
 } RibbonWorld;
 
 
@@ -221,21 +309,36 @@ struct Hud;
  * @behavior The character tables and ribbon pools MUST be reset before the HUD draws.
  */
 struct Hud {
-    Bar bars[2]; /* +0x0: the two status bars */
-    s32 words[4]; /* +0x90: reset by Hud_ResetHudCharTables */
-    s32 envR; /* +0xA0: environment color of HUD text */
-    s32 envG; /* environment green */
-    s32 envB; /* environment blue */
-    s32 primR; /* +0xAC: primitive color of HUD text */
-    s32 primG; /* primitive green */
-    s32 primB; /* primitive blue */
-    f32 width; /* +0xB8: glyph scale */
-    f32 height; /* vertical glyph scale */
-    s32 shadowX; /* +0xC0: text shadow offset */
-    s32 shadowY; /* vertical shadow offset */
-    unsigned char glyphLookup[256]; /* +0xC8: character code to glyph */
-    unsigned char alternateGlyphLookup[256]; /* +0x1C8: glyphs of the second font */
-    RibbonWorld actors; /* +0x2C8: Hud_InitializeWorldActorPools */
+    /** The two status bars. */
+    Bar bars[2];
+    /** Reset by Hud_ResetHudCharTables. */
+    s32 words[4];
+    /** Environment color of HUD text. */
+    s32 envR;
+    /** Environment green. */
+    s32 envG;
+    /** Environment blue. */
+    s32 envB;
+    /** Primitive color of HUD text. */
+    s32 primR;
+    /** Primitive green. */
+    s32 primG;
+    /** Primitive blue. */
+    s32 primB;
+    /** Glyph scale. */
+    f32 width;
+    /** Vertical glyph scale. */
+    f32 height;
+    /** Text shadow offset. */
+    s32 shadowX;
+    /** Vertical shadow offset. */
+    s32 shadowY;
+    /** Character code to glyph. */
+    unsigned char glyphLookup[256];
+    /** Glyphs of the second font. */
+    unsigned char alternateGlyphLookup[256];
+    /** Ribbon, timer and mark pools, set up by Hud_InitializeWorldActorPools. */
+    RibbonWorld actors;
 };
 /* Both session and tutorial HUDs use these allocation owners. */
 struct RibbonWorld;
@@ -274,21 +377,36 @@ struct CItem;
  * @behavior A slot MUST be drawn only while active and either switched on or still in transition.
  */
 struct CItem {
-    int active; /* nonzero while the slot is in use */
-    int state; /* nonzero while the item is switched on */
-    s32 resource; /* value the owner stored with the item */
-    u8 key; /* identifies the item when it is set again */
-    unsigned char generation; /* cleared whenever the slot is set */
-    s32 imageResource; /* icon image resource */
-    s32 imageFrameOrTextureHandle; /* frame of the icon image */
-    short transitionStep; /* -5 to 5: positive while switching on, negative while switching off */
-    int transitionFrame; /* menu frame count when the item was switched on */
-    f32 value; /* live value of the item */
-    s32 extra; /* live extra word of the item */
-    f32 restoreValue; /* value restored when switched on */
-    s32 restoreExtra; /* extra word restored when switched on */
-    s32 selectCallbackAddress; /* called on selection, 0 for a plain toggle */
-    s32 updateCallbackOrTextureId; /* called each frame while on; 0 result switches the item off */
+    /** Nonzero while the slot is in use. */
+    int active;
+    /** Nonzero while the item is switched on. */
+    int state;
+    /** Value the owner stored with the item. */
+    s32 resource;
+    /** Identifies the item when it is set again. */
+    u8 key;
+    /** Cleared whenever the slot is set. */
+    unsigned char generation;
+    /** Icon image resource. */
+    s32 imageResource;
+    /** Frame of the icon image. */
+    s32 imageFrameOrTextureHandle;
+    /** -5 to 5: positive while switching on, negative while switching off. */
+    short transitionStep;
+    /** Menu frame count when the item was switched on. */
+    int transitionFrame;
+    /** Live value of the item. */
+    f32 value;
+    /** Live extra word of the item. */
+    s32 extra;
+    /** Value restored when switched on. */
+    f32 restoreValue;
+    /** Extra word restored when switched on. */
+    s32 restoreExtra;
+    /** Called on selection, 0 for a plain toggle. */
+    s32 selectCallbackAddress;
+    /** Called each frame while on; 0 result switches the item off. */
+    s32 updateCallbackOrTextureId;
 };
 
 
@@ -355,12 +473,18 @@ struct CItemMenu_t;
  * @behavior The menu MUST step from closed through opening, open and closing as the toggle button is held and released.
  */
 struct CItemMenu_t {
-    unsigned char active; /* 0 closed, 1 opening, 2 open, 3 closing */
-    unsigned char m_ModePos; /* opening progress from 0 to 5 */
-    CItem entries[4]; /* the item slots */
-    u16 m_LastItemPos; /* selected slot, 0 to 3 */
-    short m_ItemAlphaFade; /* highlight pulse from -5 to 4 */
-    int m_FrameCount; /* frames the menu has been updated */
+    /** 0 closed, 1 opening, 2 open, 3 closing. */
+    unsigned char active;
+    /** Opening progress from 0 to 5. */
+    unsigned char m_ModePos;
+    /** The item slots. */
+    CItem entries[4];
+    /** Selected slot, 0 to 3. */
+    u16 m_LastItemPos;
+    /** Highlight pulse from -5 to 4. */
+    short m_ItemAlphaFade;
+    /** Frames the menu has been updated. */
+    int m_FrameCount;
 };
 
 

@@ -26,11 +26,11 @@ Behavior:
 struct Reusable
 ```
 
-The current collision result as the reset code writes it.
+The current collision result as the reset code writes it, with the contact records at 0x9C to 0xC4.
 
 Behavior:
 
-- Resetting MUST zero the named words and set the collision counter to -1.
+- Resetting MUST zero the hit instances and contact words and set the part index to -1.
 
 ### struct BlockVirtualFreeVirtualRegion
 

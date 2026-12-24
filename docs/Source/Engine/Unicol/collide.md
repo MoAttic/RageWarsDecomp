@@ -525,7 +525,7 @@ Clears the current collision result before a new use.
 
 Behavior:
 
-- Zeroes its reserved words and sets the collision counter to -1, through g_collisionCurrentActor.
+- Zeroes the hit instances and contact words and sets the part index to -1, through g_collisionCurrentActor.
 
 ### CCollision_ApplySetupTable
 
@@ -537,7 +537,7 @@ Loads the per-kind collision behaviour settings from a setup table.
 
 Behavior:
 
-- For each row until one with a null info pointer, resets the current collision result (counter -1) and copies flags, the three behaviours, gravity, bounce energy and the ground, air and water friction into the row's collision info.
+- For each row until one with a null info pointer, resets the current collision result (part index -1) and copies flags, the three behaviours, gravity, bounce energy and the ground, air and water friction into the row's collision info.
 
 Parameters:
 

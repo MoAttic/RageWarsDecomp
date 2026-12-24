@@ -1,16 +1,18 @@
 #ifndef MENU_MENU_ADVANCEFADEMETER_H
 #define MENU_MENU_ADVANCEFADEMETER_H
+#include "Common/menu_screen_elements.h"
 #include "Common/numberpadscreen.h"
 #include "Common/struct_fade_meter_record.h"
 #include "Menu/choice.h"
 typedef struct ObjMenuUpdatePakActionMenu ObjMenuUpdatePakActionMenu;
 extern s32 SmpSlider_GetTransitionMode(s32);
 /**
- * A menu widget node as the fade meter reads it, up to its cell pointer.
+ * A screen element followed by the pointer to its transition cell.
  * @behavior The fade meter MUST reach the transition cell through this widget.
  */
 struct ObjMenuUpdatePakActionMenu {
-    char pad0[0x44];
+    /** The screen element of the widget. @behavior MUST stay the first member. */
+    struct Element element;
     /** Cell that shows the menu transition. @behavior MUST NOT be null while the menu fades. */
     struct MenuWidget *transitionCell;
 };

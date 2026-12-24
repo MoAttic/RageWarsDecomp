@@ -19,36 +19,39 @@ struct Rotor {
     SkyLayerRuntime layer;
 };
 /**
- * The current collision result as the reset code writes it.
- * @behavior Resetting MUST zero the named words and set the collision counter to -1.
+ * The current collision result as the reset code writes it, with the contact records at 0x9C to 0xC4.
+ * @behavior Resetting MUST zero the hit instances and contact words and set the part index to -1.
  */
 struct Reusable {
-    /** Word at 0x0, the first hit instance. @behavior A reset MUST zero it. */
-    s32 reservedWord;
-    /** Second result word. @behavior A reset MUST NOT change it. */
+    /** First hit instance. @behavior A reset MUST zero it. */
+    struct LevelActor *instance0;
+    /** Model word of the first instance. @behavior A reset MUST NOT change it. */
     s32 instanceValue4;
-    /** Triple at 0x8. @behavior A reset MUST NOT change it. */
-    struct Triple vec8;
-    /** Collision counter. @behavior A reset MUST set it to -1. */
-    s32 collisionCounter;
-    /** Block of 112 bytes at 0x18. @behavior A reset MUST NOT change it. */
+    /** Contact point of the first instance. @behavior A reset MUST NOT change it. */
+    CVector3 vec8;
+    /** Part index of the first instance. @behavior A reset MUST set it to -1. */
+    s32 value;
+    /** Part record of the struck instance. @behavior A reset MUST NOT change it. */
     struct Block70 block18;
-    /** Word at 0x88, the second hit instance. @behavior A reset MUST zero it. */
-    s32 reservedWord2;
-    /** Word that follows the second hit instance. @behavior A reset MUST NOT change it. */
+    /** Second hit instance. @behavior A reset MUST zero it. */
+    struct LevelActor *instance88;
+    /** Model word of the second instance. @behavior A reset MUST NOT change it. */
     s32 instanceValue8C;
-    /** Triple at 0x90. @behavior A reset MUST NOT change it. */
-    struct Triple vec90;
-    /** Word at 0x9C, the first contact flags. @behavior A reset MUST zero it. */
-    s32 reservedWord3;
-    char padA0[0x10];
-    /** Word at 0xB0, the second contact flags. @behavior A reset MUST zero it. */
-    s32 reservedWord4;
-    /** Word at 0xB4. @behavior A reset MUST zero it. */
-    s32 reservedWord5;
-    char padB8[0xC];
-    /** Word at 0xC4. @behavior A reset MUST zero it. */
-    s32 reservedWord6;
+    /** Contact point of the second instance. @behavior A reset MUST NOT change it. */
+    CVector3 vec90;
+    /** Flags of the first surface contact. @behavior A reset MUST zero them. */
+    s32 contactFlags9C;
+    /** Point of the first surface contact. @behavior Particle code reads it while the flags are set. */
+    CVector3 vecA0;
+    char padAC[0xB0 - 0xAC];
+    /** Flags of the second surface contact. @behavior A reset MUST zero them. */
+    s32 contactFlagsB0;
+    /** Flags of the third surface contact. @behavior A reset MUST zero them. */
+    s32 contactFlagsB4;
+    /** Point of the third surface contact. @behavior Particle code reads it while the flags are set. */
+    CVector3 vecB8;
+    /** Model word of the last contact record. @behavior A reset MUST zero it. */
+    s32 instanceValueC4;
 };
 typedef struct Reusable Reusable;
 /**

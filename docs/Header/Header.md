@@ -1032,13 +1032,12 @@ Page: [menu_options_and_results](../Include/Common/menu_options_and_results.md)
 
 Page: [menu_screen_elements](../Include/Common/menu_screen_elements.md)
 
-- [menu_screen_elements struct Element](../Include/Common/menu_screen_elements.md#struct-element): No docblock yet.
-- [menu_screen_elements struct MenuHandlerEntry](../Include/Common/menu_screen_elements.md#struct-menuhandlerentry): No docblock yet.
-- [menu_screen_elements struct MenuObjectContextEntry](../Include/Common/menu_screen_elements.md#struct-menuobjectcontextentry): No docblock yet.
-- [menu_screen_elements struct Widget](../Include/Common/menu_screen_elements.md#struct-widget): No docblock yet.
-- [menu_screen_elements struct Screen](../Include/Common/menu_screen_elements.md#struct-screen): No docblock yet.
-- [menu_screen_elements struct EntrySmosSetFocusedElement](../Include/Common/menu_screen_elements.md#struct-entrysmossetfocusedelement): No docblock yet.
-- [menu_screen_elements struct ScreenManager](../Include/Common/menu_screen_elements.md#struct-screenmanager): No docblock yet.
+- [menu_screen_elements struct Element](../Include/Common/menu_screen_elements.md#struct-element): A widget of a screen tree with the screen its select action opens and its event handler.
+- [menu_screen_elements struct MenuHandlerEntry](../Include/Common/menu_screen_elements.md#struct-menuhandlerentry): Handlers registered for one widget kind.
+- [menu_screen_elements struct MenuObjectContextEntry](../Include/Common/menu_screen_elements.md#struct-menuobjectcontextentry): One remembered element lookup.
+- [menu_screen_elements struct Widget](../Include/Common/menu_screen_elements.md#struct-widget): A node of a screen tree as drawing and focus code uses it.
+- [menu_screen_elements struct EntrySmosSetFocusedElement](../Include/Common/menu_screen_elements.md#struct-entrysmossetfocusedelement): One level of the screen stack.
+- [menu_screen_elements struct ScreenManager](../Include/Common/menu_screen_elements.md#struct-screenmanager): State of the menu system.
 
 ## Include/Common/menu_screen_setup.h
 
@@ -1653,11 +1652,11 @@ Page: [self](../Include/Common/self.md)
 
 Page: [session_state](../Include/Common/session_state.md)
 
-- [session_state struct MessageList](../Include/Common/session_state.md#struct-messagelist): No docblock yet.
-- [session_state struct RosterEntry](../Include/Common/session_state.md#struct-rosterentry): No docblock yet.
-- [session_state struct Settings580](../Include/Common/session_state.md#struct-settings580): No docblock yet.
-- [session_state struct GameRules](../Include/Common/session_state.md#struct-gamerules): No docblock yet.
-- [session_state struct GameSessionState](../Include/Common/session_state.md#struct-gamesessionstate): No docblock yet.
+- [session_state struct MessageList](../Include/Common/session_state.md#struct-messagelist): The open menus of one owner: an intrusive list of menu nodes and the slot the next menu takes.
+- [session_state struct RosterEntry](../Include/Common/session_state.md#struct-rosterentry): Roster record of one player slot, 0x96 bytes apart.
+- [session_state struct Settings580](../Include/Common/session_state.md#struct-settings580): The option bytes and eight player roster at the start of the game settings record.
+- [session_state struct GameRules](../Include/Common/session_state.md#struct-gamerules): The match clock, limits, scores and frag tag and capture the flag state, laid out as CGameStatus.
+- [session_state struct GameSessionState](../Include/Common/session_state.md#struct-gamesessionstate): The fallback camera message list, the globals up to the game settings and the settings record, as one run of memory.
 
 ## Include/Common/shared_debugfield.h
 
@@ -2956,7 +2955,7 @@ Page: [levelselect_types](../Include/Menu/levelselect_types.md)
 
 Page: [menu_advancefademeter](../Include/Menu/menu_advancefademeter.md)
 
-- [menu_advancefademeter struct ObjMenuUpdatePakActionMenu](../Include/Menu/menu_advancefademeter.md#struct-objmenuupdatepakactionmenu): A menu widget node as the fade meter reads it, up to its cell pointer.
+- [menu_advancefademeter struct ObjMenuUpdatePakActionMenu](../Include/Menu/menu_advancefademeter.md#struct-objmenuupdatepakactionmenu): A screen element followed by the pointer to its transition cell.
 - [menu_advancefademeter struct ChoiceMenuState](../Include/Menu/menu_advancefademeter.md#struct-choicemenustate): The state of a choice menu with its slider, label flicker, transition cell and timer, and the next screen.
 
 ## Include/Menu/menu_box.h
@@ -3373,7 +3372,7 @@ Page: [simple_instance_record](../Include/Scene/simple_instance_record.md)
 Page: [sky_postscreenmessage](../Include/Sched/sky_postscreenmessage.md)
 
 - [sky_postscreenmessage struct Rotor](../Include/Sched/sky_postscreenmessage.md#struct-rotor): A sky layer record as the rotor update and the layer sorts use it.
-- [sky_postscreenmessage struct Reusable](../Include/Sched/sky_postscreenmessage.md#struct-reusable): The current collision result as the reset code writes it.
+- [sky_postscreenmessage struct Reusable](../Include/Sched/sky_postscreenmessage.md#struct-reusable): The current collision result as the reset code writes it, with the contact records at 0x9C to 0xC4.
 - [sky_postscreenmessage struct BlockVirtualFreeVirtualRegion](../Include/Sched/sky_postscreenmessage.md#struct-blockvirtualfreevirtualregion): Request to free a virtual region.
 - [sky_postscreenmessage struct PagerState](../Include/Sched/sky_postscreenmessage.md#struct-pagerstate): State of the resource pager.
 - [sky_postscreenmessage struct Block10](../Include/Sched/sky_postscreenmessage.md#struct-block10): Pager operation request.
