@@ -161,7 +161,7 @@
   - [navigation_node_and_route_views](Include/Common/navigation_node_and_route_views.md): 2 types, 0 functions
   - [note_state](Include/Common/note_state.md): 2 types, 0 functions
   - [numberpadscreen](Include/Common/numberpadscreen.md): 2 types, 0 functions
-  - [obj](Include/Common/obj.md): 11 types, 0 functions
+  - [obj](Include/Common/obj.md): 7 types, 0 functions
   - [objb](Include/Common/objb.md): 8 types, 0 functions
   - [object_instance_transform_and_render_views](Include/Common/object_instance_transform_and_render_views.md): 6 types, 0 functions
   - [os_timer_nodes](Include/Common/os_timer_nodes.md): 2 types, 0 functions

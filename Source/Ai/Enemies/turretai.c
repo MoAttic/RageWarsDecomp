@@ -11,6 +11,7 @@
 #include "Animpool/animpool_spawndescribedsceneeffect.h"
 #include "Common/breakable_hits.h"
 #include "Rsp/random_direction_and_affine_math.h"
+#include "Ai/Enemies/turretai_layouts.h"
 
 /* Debug function records left in the retail image. */
 
@@ -156,7 +157,7 @@ unsigned int g_turretUpDirectionLinkerFill[2] = {
  * @hazard Mode 2 divides by the segment radius without a zero check.
  */
 void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, Player *target) {
-    Segment *segment;
+    CTurretIntelligence *segment;
     f32 throttle;
     f32 limit;
     f32 step;
@@ -166,10 +167,10 @@ void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, Player *target) {
     CVector3 local;
     f32 matrix[16];
 
-    segment = (Segment *)(&((struct NavigationTrack *)owner->track)->segment);
+    segment = &((struct NavigationTrack *)owner->track)->segment;
     throttle = rider->throttle;
-    if (segment->radius != 0.0f || segment->rise != 0.0f) {
-        limit = segment->length / Gu_Sqrtf(segment->radius * segment->radius + segment->rise * segment->rise);
+    if (segment->m_HorizDist != 0.0f || segment->m_VertDist != 0.0f) {
+        limit = segment->m_MoveSpeed / Gu_Sqrtf(segment->m_HorizDist * segment->m_HorizDist + segment->m_VertDist * segment->m_VertDist);
     } else {
         limit = 0.0f;
     }
@@ -195,11 +196,11 @@ void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, Player *target) {
         break;
     case 2:
         if (target != 0) {
-            if (segment->angle != 0.0f) {
+            if (segment->m_HorizDir != 0.0f) {
                 Graphu64_SubtractVectors(&offset, &target->pos, &rider->base);
-                BuildYawMatrix(matrix, -segment->angle);
+                BuildYawMatrix(matrix, -segment->m_HorizDir);
                 Graphu64_TransformPoint(matrix, &offset, &local);
-                goal = local.z / segment->radius;
+                goal = local.z / segment->m_HorizDist;
             } else {
                 goal = 0.0f;
             }
@@ -221,9 +222,9 @@ void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, Player *target) {
     }
     rider->throttle = throttle;
     position = rider->base;
-    position.x += segment->radius * Gu_Sinf(segment->angle);
-    position.y += segment->rise;
-    position.z += segment->radius * Math_Cosf(segment->angle);
+    position.x += segment->m_HorizDist * Gu_Sinf(segment->m_HorizDir);
+    position.y += segment->m_VertDist;
+    position.z += segment->m_HorizDist * Math_Cosf(segment->m_HorizDir);
     Graphu64_InterpolateVector(rider->frame, throttle, &rider->base, &position);
 }
 
@@ -231,13 +232,13 @@ void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, Player *target) {
  * Picks the nearest visible enemy player within the turret segment's range.
  * @behavior Walks g_transientPlayerList, skipping the turret's linked player, players with no health and, in team
  *    games, that player's teammates. A candidate needs a clear or self-hitting sweep between half heights. Stores
- *    the winner in rider->target and result->target with result->distance, or NULL in both targets.
+ *    the winner in rider->target and result->target with result->m_XZDistFrom, or NULL in both targets.
  * @param player The turret viewed as a player record; its definition holds the track.
  * @param rider Rider that receives the target.
  * @param result Receives target and distance; distance is not written without a target.
  * @hazard In team games the linked player pointer is dereferenced without a NULL check.
  */
-void AI_DynTurretGetTargetInfo(Player *player, Rider *rider, Result *result) {
+void AI_DynTurretGetTargetInfo(Player *player, Rider *rider, BarrelTargetInfo *result) {
     f32 nearest;
     Player *best;
     CTurretIntelligence *segment;
@@ -291,15 +292,13 @@ void AI_DynTurretGetTargetInfo(Player *player, Rider *rider, Result *result) {
     }
     if (best != 0) {
         rider->target = best;
-        result->distance = Gu_Sqrtf(nearest);
-        result->target = best;
+        result->m_XZDistFrom = Gu_Sqrtf(nearest);
+        result->target = (LevelActor *)best;
     } else {
         result->target = 0;
         rider->target = 0;
     }
 }
-
-#include "Ai/Enemies/turretai_layouts.h"
 
 /**
  * Calls the direction-to-quaternion routine with an explicit result pointer.
@@ -383,7 +382,7 @@ s32 Turret_TrackTarget(NavActor *actor, Rider *riderState) {
         Barrel_UpdateTrackGoals(&actor->actor, riderState, &work.result.targetInfo, 0, 1);
         break;
     case 1036:
-        AI_DynTurretGetTargetInfo(&actor->player, riderState, (struct Result *)&work.result.targetInfo);
+        AI_DynTurretGetTargetInfo(&actor->player, riderState, &work.result.targetInfo);
         break;
     }
     target = riderState->target;
@@ -465,44 +464,44 @@ changed:
  */
 s32 Turret_BuildPlaneRot(s32 out, s32 actor, struct RotationObject *rotation) {
     f32 angles[3];
-    angles[0] = rotation->angleX;
-    angles[1] = rotation->angleY;
-    angles[2] = rotation->angleZ;
+    angles[0] = rotation->turret.aim.x;
+    angles[1] = rotation->turret.aim.y;
+    angles[2] = rotation->turret.aim.z;
     ((void (*)(s32, f32 *))CVector3_GetDirectionRotation2)(out, angles);
     return out;
 }
 /**
  * Installs the turret's handlers and initial counters on a new actor.
- * @behavior Sets table to g_turretDispatchTable and the four routine words (advance, damage, orientation,
- *    special effects). For type 1036 it also zeroes a, b and c, sets rate to 200, range to k_turretInitialRange
- *    and speed to k_turretInitialSpeeds.
+ * @behavior Sets the mode table to g_turretDispatchTable and the four handlers (advance, damage, orientation,
+ *    special effects). For type 1036 it also sets aim to (0, k_turretInitialRange, 0), clears the timer, sets
+ *    remainingCount to 200 and speed to k_turretInitialSpeeds.
  * @param owner Actor whose type is tested.
  * @param record Actor state viewed as setup fields.
  */
 void Turret_Construct(struct LevelActor *owner, struct TurretSetupState *record)
 {
-    record->table = g_turretDispatchTable;
-    record->first = Turret_AdvanceRomEntry;
-    record->second = Turret_DecreaseHealthRomEntry;
-    record->third = Turret_CalcOrientMtxRomEntry;
-    record->fourth = Turret_SpecialEffectsRomEntry;
+    record->ai.modeTable = g_turretDispatchTable;
+    record->ai.advance = Turret_AdvanceRomEntry;
+    record->ai.decreaseHealth = Turret_DecreaseHealthRomEntry;
+    record->ai.calculateOrientation = Turret_CalcOrientMtxRomEntry;
+    record->specialEffects = Turret_SpecialEffectsRomEntry;
     if (owner->type == 1036) {
-        record->a = 0;
-        record->b = 0;
-        record->fourth = Turret_SpecialEffectsRomEntry;
-        record->rate = 200;
-        record->c = 0;
-        record->range = k_turretInitialRange;
+        record->aim.x = 0;
+        record->aim.z = 0;
+        record->specialEffects = Turret_SpecialEffectsRomEntry;
+        record->remainingCount = 200;
+        record->timer = 0;
+        record->aim.y = k_turretInitialRange;
         record->speed = k_turretInitialSpeeds;
     }
 }
 
 /**
  * Initializes a placed turret and requests its starting state.
- * @behavior Sets speed to k_turretInitialSpeeds[1] for type 1036, else 0, and threshold from the definition.
+ * @behavior Sets speed to k_turretInitialSpeeds[1] for type 1036, else 0, and the move time from the definition.
  *    When the world state bit is set it requests state 64. Otherwise definition flag 0x1000 clears actor flags
  *    0x2000 and 0x100, flag 0x800 clears 0x100 and requests state 0, and without it state 1 is requested. Zeroes
- *    the state byte afterwards.
+ *    the running action afterwards.
  * @param actor Turret actor with a valid definition.
  * @param turret Actor state viewed as setup fields.
  */
@@ -516,8 +515,8 @@ void Turret_Setup(LevelActor *actor, struct TurretSetupState *turret) {
     } else {
         turret->speed = 0.0f;
     }
-    turret->setupResetWord = 0;
-    turret->threshold = record->eventThreshold;
+    turret->change = 0;
+    turret->ai.moveTime = record->eventThreshold;
 
     if (Rumble_TestActorStateBit(&g_world, actor) == 0) {
         if (record->flags & 0x1000) {
@@ -535,23 +534,25 @@ void Turret_Setup(LevelActor *actor, struct TurretSetupState *turret) {
     } else {
         Actor_RequestActorState(actor, turret, 64);
     }
-    turret->state = 0;
+    turret->ai.action = 0;
 }
 
 /**
  * Runs the turret's per-frame state hook and retires a timed turret.
- * @behavior Calls state->hook->fn when both are set. For type 1036 it adds g_frameElapsedTime to timer and
- *    requests state 64 when timer exceeds k_turretStateTimeout or count is 0 or less.
+ * @behavior Calls the mode hook when it and its function are set. For type 1036 it adds g_frameElapsedTime to timer and
+ *    requests state 64 when timer exceeds k_turretStateTimeout or remainingCount is 0 or less.
  * @param actor Turret actor.
- * @param state Actor state with hook, count and timer.
+ * @param state Turret state with mode hook, count and timer.
  */
-void Turret_Advance(char *actor, Obj *state) {
-    if (state->hook != 0 && state->hook->fn != 0) {
-        state->hook->fn(actor, state);
+void Turret_Advance(char *actor, struct TurretSetupState *state) {
+    struct Hook *hook = state->ai.modeInfo;
+
+    if (hook != 0 && hook->fn != 0) {
+        hook->fn(actor, state);
     }
     if (((struct LevelActor *)(actor))->type == 1036) {
         state->timer += g_frameElapsedTime;
-        if (k_turretStateTimeout < state->timer || state->count <= 0) {
+        if (k_turretStateTimeout < state->timer || state->remainingCount <= 0) {
             Actor_RequestActorState(actor, state, 64);
         }
     }
@@ -669,9 +670,9 @@ static inline void build_rotation(struct RotationObject *object, f32 *matrix) {
     CQuatern rotation;
     CVector3 angles;
 
-    angles.x = object->angleX;
-    angles.y = object->angleY;
-    angles.z = object->angleZ;
+    angles.x = object->turret.aim.x;
+    angles.y = object->turret.aim.y;
+    angles.z = object->turret.aim.z;
     rotation = CVector3_GetDirectionRotation2(&angles);
     MatrixFromQuaternion(&rotation.x, matrix);
 }
@@ -715,9 +716,9 @@ void Turret_BuildPlaneOrient(void *ownerActor, struct RotationObject *object, f3
     CQuatern orientation;
     CVector3 angles;
 
-    angles.x = object->angleX;
-    angles.y = object->angleY;
-    angles.z = object->angleZ;
+    angles.x = object->turret.aim.x;
+    angles.y = object->turret.aim.y;
+    angles.z = object->turret.aim.z;
     orientation = CVector3_GetDirectionRotation2(&angles);
     MatrixFromQuaternion(&orientation.x, out);
 }
@@ -792,18 +793,18 @@ void Turret_DecreaseHealth(void *actor, Dest *state, CDamageInfo *damage) {
  * Decides whether a player is a legitimate turret target.
  * @behavior Rejects the turret's linked player and inactive targets, and in team games targets on the linked
  *    player's team.
- * @param self Turret relation holding the linked player.
+ * @param self Turret viewed as a player record, holding the linked player.
  * @param trackerState Unused.
  * @param target Candidate player.
  * @return 1 when the candidate may be attacked, otherwise 0.
  * @hazard In team games linked is dereferenced without a NULL check.
  */
-int AI_DynTurretOpposingPlayer(TurretPlayerRelation *self, int trackerState, TurretPlayerRelation *target) {
-    TurretPlayerRelation *linked = self->linked;
-    if (linked == target || target->active == 0) {
+int AI_DynTurretOpposingPlayer(Player *self, int trackerState, Player *target) {
+    Player *linked = self->linkedPlayer;
+    if (linked == target || target->health == 0) {
         return 0;
     }
-    if (g_gameSettings.counters.teams != 0) { if (linked->info->team == target->info->team) { return 0; } } return 1;
+    if (g_gameSettings.counters.teams != 0) { if (linked->record->team == target->record->team) { return 0; } } return 1;
 }
 
 /**

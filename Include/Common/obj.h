@@ -10,35 +10,26 @@ struct LevelActor;
 #include "Common/aiprofile.h"
 #include "Common/runtime_declarations.h"
 #include "Common/resident_event_handler.h"
-struct Obj;
-typedef struct Obj Obj;
-
-
-struct TurretSetupState;
+#include "Common/actorresourceheader.h"
 /**
- * @behavior Views a turret during setup and exposes its state byte, threshold, speed, rate, range and the table and event pointers.
+ * Runtime state of a turret actor, from the start of its AI state.
+ * @behavior Installation MUST set the handlers, and the sentry turret MUST retire when its count or timer runs out.
  */
 struct TurretSetupState {
-    char pad0[0x2C];
-    void *table;
-    char pad30[7];
-    s8 state; /* 0x37 */
-    char pad38[0x64 - 0x38];
-    f32 threshold; /* 0x64 */
-    char pad68[0x108 - 0x68];
-    void *first;
-    s32 pad10C;
-    void *second;
-    char pad114[0x11C - 0x114];
-    void *third;
-    void *fourth;
+    /** AI state. @behavior Its mode table, handlers, running action and move time MUST drive the turret. */
+    ActorBoneTwistState ai;
+    /** Special effects handler. @behavior MUST pose the gun and rotation nodes. */
+    void *specialEffects;
+    /** Elevation turn speed. @behavior MUST ease toward the wanted elevation. */
     f32 speed;
-    s32 setupResetWord;
-    s32 rate;
-    s32 a;
-    f32 range;
-    s32 b;
-    s32 c;
+    /** Track step per frame. @behavior MUST be cleared when the turret is set up. */
+    f32 change;
+    /** Count left on a sentry turret. @behavior Zero or less MUST retire the turret. */
+    s32 remainingCount;
+    /** Mounting direction. @behavior MUST point world up for a new sentry turret. */
+    CVector3 aim;
+    /** Seconds a sentry turret has run. @behavior Passing the state timeout MUST retire the turret. */
+    f32 timer;
 };
 
 extern float k_turretInitialRange;
@@ -64,86 +55,74 @@ typedef struct Result Result;
 
 extern float k_turretVerticalAimUpperLimit;
 
-struct TurretPlayerRelation;
-typedef struct TurretPlayerRelation TurretPlayerRelation;
-
-struct Hook;
-struct Obj;
-/**
- * @behavior Views a game object and exposes its hook pointer, count and timer.
- */
-struct Obj {
-    char pad0[0x30];
-    struct Hook *hook;
-    char pad34[0x12C - 0x34];
-    int count;
-    char pad130[0x13C - 0x130];
-    float timer;
-};
-
-struct TurretPlayerRelation;
-/**
- * @behavior Views a turret's link to a player and exposes the linked relation, the info record and an active flag.
- */
-struct TurretPlayerRelation {
-    char pad[0x1D8];
-    struct TurretPlayerRelation *linked;
-    char pad1DC[0x5D8 - 0x1DC];
-    struct Record *info;
-    char pad5DC[0x5E4 - 0x5DC];
-    int active;
-};
-
-
-struct Segment;
-/**
- * @behavior Views a turret segment and exposes its rise, radius, angle and length.
- */
-struct Segment {
-    char pad0[0x5C];
-    f32 rise;
-    f32 radius;
-    f32 angle;
-    f32 length;
-};
-
-struct Result;
-/**
- * @behavior Holds a turret target search result with the target player and its distance.
- */
-struct Result {
-    char pad0[4];
-    struct Player *target;
-    char pad8[0x38];
-    f32 distance;
-};
+extern float k_turretVerticalAimUpperLimit;
 
 struct CTurretIntelligence_t;
 /**
- * @behavior Holds turret intelligence settings: gun and rotation nodes, turn rate, sight radius, fire angle and target motion types.
+ * Turret intelligence settings, the turret part of an actor definition.
+ * @behavior Targeting, turning and track movement MUST be read from these settings.
  */
 struct CTurretIntelligence_t {
-    char pad0[0x3C];
-    s32 m_GunNode; /* 0x3C: rotation event selector */
+    /** Settings shared by all enemies, not decoded here. @behavior MUST precede the turret settings. */
+    u8 pad0[0x38];
+    /** Turret flags. @behavior MUST match the turret intelligence record. */
+    s32 m_dwFlags;
+    /** Gun node. @behavior The pitch MUST be applied to this node. */
+    s32 m_GunNode;
+    /** Rotation node. @behavior -1 MUST mean that the turret has none. */
     s32 m_RotNode;
+    /** Turn rate. @behavior MUST limit each turn and elevation step. */
     f32 rate;
+    /** Turn range. @behavior A range below a full turn MUST clamp the heading. */
     f32 limit;
+    /** Sight radius. @behavior Targets beyond it MUST be ignored. */
     f32 m_SightRadius;
-    s32 pad50;
+    /** Sight angle. @behavior MUST match the turret intelligence record. */
+    f32 m_SightAngle;
+    /** Fire radius. @behavior The turret MUST NOT fire beyond it. */
     f32 range;
+    /** Fire cone angle. @behavior The turret MUST fire only within half of it on either side. */
     f32 m_FireAngle;
-    char pad5C[0x70-0x5C];
+    /** Rise of the track. @behavior MUST give the height of the track end. */
+    f32 m_VertDist;
+    /** Radius of the track. @behavior MUST give the flat distance to the track end. */
+    f32 m_HorizDist;
+    /** Heading of the track. @behavior MUST give the direction to the track end. */
+    f32 m_HorizDir;
+    /** Movement speed. @behavior MUST limit the track step. */
+    f32 m_MoveSpeed;
+    /** Starting position on the track. @behavior MUST match the turret intelligence record. */
+    f32 m_StartOffset;
+    /** Movement mode while the target is visible. @behavior MUST select hold, shuttle or follow. */
     u8 m_TargetVisibleMotionType;
+    /** Movement mode without a visible target. @behavior MUST select hold, shuttle or follow. */
     u8 m_TargetNotVisibleMotionType;
 };
 
 /**
- * @behavior Holds a navigation track record with a prefix, flags and an embedded turret intelligence segment.
+ * An actor definition as turrets and moving devices read it: the intelligence record head and its type settings.
+ * @behavior The type settings MUST follow the common intelligence words.
  */
 struct NavigationTrack {
-    u8 prefix[4];
-    u32 flags; /* 0x4 */
-    u8 pad8[0xC];
+    /** Intelligence type. @behavior MUST select the settings layout. */
+    s32 kind;
+    /** Intelligence flags. @behavior Bit 2 MUST be readable by instance setup. */
+    u32 flags;
+    /** Squared level of detail distance. @behavior MUST match the intelligence record. */
+    f32 lodDistanceSquared;
+    /** Definition id. @behavior MUST match the intelligence record. */
+    s16 id;
+    /** Model. @behavior MUST match the intelligence record. */
+    u8 model;
+    /** Second model. @behavior MUST match the intelligence record. */
+    u8 secondModel;
+    /** Shadow model. @behavior MUST match the intelligence record. */
+    u8 shadowModel;
+    /** Second shadow model. @behavior MUST match the intelligence record. */
+    u8 secondShadowModel;
+    /** Texture. @behavior MUST match the intelligence record. */
+    u8 texture;
+    /** Type settings. @behavior MUST be read through the layout the type selects. */
     CTurretIntelligence segment;
 };
 
@@ -155,12 +134,6 @@ extern f32 g_turretAimSine;
 
 extern float k_turretTurnAngleScale;
 
-struct Segment;
-typedef struct Segment Segment;
-
-struct TurretSetupState;
-
-
 struct Rider;
 
 extern void Libsn_InstallDebuggerExceptionHooks(void);
@@ -168,23 +141,36 @@ extern int Libgultra_TrwGetSr(void);
 extern void Libgultra_TrwSetSr(int sampleRate);
 
 /**
- * @behavior Overlays a navigation actor as a shared player, a level actor or an owner record.
+ * A navigation actor seen as a player, a level actor or an owner record.
+ * @behavior All members MUST describe the same actor.
  */
-typedef union NavActor { Player player; LevelActor actor; struct Owner owner; } NavActor;
+typedef union NavActor {
+    /** The actor as a player. @behavior Position and heading MUST be read through it. */
+    Player player;
+    /** The actor as a level actor. @behavior Trackers MUST receive it. */
+    LevelActor actor;
+    /** The actor as a track owner. @behavior Track movement MUST receive it. */
+    struct Owner owner;
+} NavActor;
 /**
- * @behavior Holds a navigation vector as a three component vector plus a fourth float.
+ * A navigation vector with a fourth word.
+ * @behavior Vector math MUST use only the three components.
  */
-typedef struct NavVec { CVector3 v; f32 fourth; } NavVec;
+typedef struct NavVec {
+    /** The vector. @behavior MUST hold the point or direction. */
+    CVector3 v;
+    /** Fourth word of the slot. @behavior Vector math MUST NOT read it. */
+    f32 fourth;
+} NavVec;
 
 
 /**
- * @behavior Views the shared object layout that rotation code uses and exposes its X, Y and Z angles at offset 0x130.
+ * A turret state as its mounting direction is read.
+ * @behavior The direction MUST tilt world up onto the mount.
  */
 struct RotationObject {
-    u8 padding000[0x130];
-    f32 angleX; /* 0x130 */
-    f32 angleY; /* 0x134 */
-    f32 angleZ; /* 0x138 */
+    /** The turret state. @behavior Its aim MUST hold the mounting direction. */
+    struct TurretSetupState turret;
 };
 
 

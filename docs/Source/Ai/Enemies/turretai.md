@@ -96,7 +96,7 @@ Parameters:
 ### AI_DynTurretGetTargetInfo
 
 ```c
-void AI_DynTurretGetTargetInfo(Player *player, Rider *rider, Result *result);
+void AI_DynTurretGetTargetInfo(Player *player, Rider *rider, BarrelTargetInfo *result);
 ```
 
 Pointer hazard: In team games the linked player pointer is dereferenced without a NULL check.
@@ -105,7 +105,7 @@ Picks the nearest visible enemy player within the turret segment's range.
 
 Behavior:
 
-- Walks g_transientPlayerList, skipping the turret's linked player, players with no health and, in team games, that player's teammates. A candidate needs a clear or self-hitting sweep between half heights. Stores the winner in rider->target and result->target with result->distance, or NULL in both targets.
+- Walks g_transientPlayerList, skipping the turret's linked player, players with no health and, in team games, that player's teammates. A candidate needs a clear or self-hitting sweep between half heights. Stores the winner in rider->target and result->target with result->m_XZDistFrom, or NULL in both targets.
 
 Parameters:
 
@@ -201,7 +201,7 @@ Installs the turret's handlers and initial counters on a new actor.
 
 Behavior:
 
-- Sets table to g_turretDispatchTable and the four routine words (advance, damage, orientation, special effects). For type 1036 it also zeroes a, b and c, sets rate to 200, range to k_turretInitialRange and speed to k_turretInitialSpeeds.
+- Sets the mode table to g_turretDispatchTable and the four handlers (advance, damage, orientation, special effects). For type 1036 it also sets aim to (0, k_turretInitialRange, 0), clears the timer, sets remainingCount to 200 and speed to k_turretInitialSpeeds.
 
 Parameters:
 
@@ -218,7 +218,7 @@ Initializes a placed turret and requests its starting state.
 
 Behavior:
 
-- Sets speed to k_turretInitialSpeeds[1] for type 1036, else 0, and threshold from the definition. When the world state bit is set it requests state 64. Otherwise definition flag 0x1000 clears actor flags 0x2000 and 0x100, flag 0x800 clears 0x100 and requests state 0, and without it state 1 is requested. Zeroes the state byte afterwards.
+- Sets speed to k_turretInitialSpeeds[1] for type 1036, else 0, and the move time from the definition. When the world state bit is set it requests state 64. Otherwise definition flag 0x1000 clears actor flags 0x2000 and 0x100, flag 0x800 clears 0x100 and requests state 0, and without it state 1 is requested. Zeroes the running action afterwards.
 
 Parameters:
 
@@ -228,19 +228,19 @@ Parameters:
 ### Turret_Advance
 
 ```c
-void Turret_Advance(char *actor, Obj *state);
+void Turret_Advance(char *actor, struct TurretSetupState *state);
 ```
 
 Runs the turret's per-frame state hook and retires a timed turret.
 
 Behavior:
 
-- Calls state->hook->fn when both are set. For type 1036 it adds g_frameElapsedTime to timer and requests state 64 when timer exceeds k_turretStateTimeout or count is 0 or less.
+- Calls the mode hook when it and its function are set. For type 1036 it adds g_frameElapsedTime to timer and requests state 64 when timer exceeds k_turretStateTimeout or remainingCount is 0 or less.
 
 Parameters:
 
 - `actor`: Turret actor.
-- `state`: Actor state with hook, count and timer.
+- `state`: Turret state with mode hook, count and timer.
 
 ### Turret_Anim_ACTIVATE
 
@@ -473,7 +473,7 @@ Parameters:
 ### AI_DynTurretOpposingPlayer
 
 ```c
-int AI_DynTurretOpposingPlayer(TurretPlayerRelation *self, int trackerState, TurretPlayerRelation *target);
+int AI_DynTurretOpposingPlayer(Player *self, int trackerState, Player *target);
 ```
 
 Pointer hazard: In team games linked is dereferenced without a NULL check.
@@ -486,7 +486,7 @@ Behavior:
 
 Parameters:
 
-- `self`: Turret relation holding the linked player.
+- `self`: Turret viewed as a player record, holding the linked player.
 - `trackerState`: Unused.
 - `target`: Candidate player.
 

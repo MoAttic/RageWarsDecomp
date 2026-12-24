@@ -1146,16 +1146,12 @@ Page: [numberpadscreen](../Include/Common/numberpadscreen.md)
 
 Page: [obj](../Include/Common/obj.md)
 
-- [obj struct TurretSetupState](../Include/Common/obj.md#struct-turretsetupstate): No docblock yet.
-- [obj struct Obj](../Include/Common/obj.md#struct-obj): No docblock yet.
-- [obj struct TurretPlayerRelation](../Include/Common/obj.md#struct-turretplayerrelation): No docblock yet.
-- [obj struct Segment](../Include/Common/obj.md#struct-segment): No docblock yet.
-- [obj struct Result](../Include/Common/obj.md#struct-result): No docblock yet.
-- [obj struct CTurretIntelligence_t](../Include/Common/obj.md#struct-cturretintelligence_t): No docblock yet.
-- [obj struct NavigationTrack](../Include/Common/obj.md#struct-navigationtrack): No docblock yet.
-- [obj struct NavActor](../Include/Common/obj.md#struct-navactor): No docblock yet.
-- [obj struct NavVec](../Include/Common/obj.md#struct-navvec): No docblock yet.
-- [obj struct RotationObject](../Include/Common/obj.md#struct-rotationobject): No docblock yet.
+- [obj struct TurretSetupState](../Include/Common/obj.md#struct-turretsetupstate): Runtime state of a turret actor, from the start of its AI state.
+- [obj struct CTurretIntelligence_t](../Include/Common/obj.md#struct-cturretintelligence_t): Turret intelligence settings, the turret part of an actor definition.
+- [obj struct NavigationTrack](../Include/Common/obj.md#struct-navigationtrack): An actor definition as turrets and moving devices read it: the intelligence record head and its type settings.
+- [obj struct NavActor](../Include/Common/obj.md#struct-navactor): A navigation actor seen as a player, a level actor or an owner record.
+- [obj struct NavVec](../Include/Common/obj.md#struct-navvec): A navigation vector with a fourth word.
+- [obj struct RotationObject](../Include/Common/obj.md#struct-rotationobject): A turret state as its mounting direction is read.
 - [obj struct WeaponEventSource](../Include/Common/obj.md#struct-weaponeventsource): No docblock yet.
 
 ## Include/Common/objb.h

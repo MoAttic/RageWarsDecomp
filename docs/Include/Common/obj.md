@@ -14,59 +14,11 @@ Source: `Include/Common/obj.h`
 struct TurretSetupState
 ```
 
-No docblock yet.
+Runtime state of a turret actor, from the start of its AI state.
 
 Behavior:
 
-- Views a turret during setup and exposes its state byte, threshold, speed, rate, range and the table and event pointers.
-
-### struct Obj
-
-```c
-struct Obj
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a game object and exposes its hook pointer, count and timer.
-
-### struct TurretPlayerRelation
-
-```c
-struct TurretPlayerRelation
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a turret's link to a player and exposes the linked relation, the info record and an active flag.
-
-### struct Segment
-
-```c
-struct Segment
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a turret segment and exposes its rise, radius, angle and length.
-
-### struct Result
-
-```c
-struct Result
-```
-
-No docblock yet.
-
-Behavior:
-
-- Holds a turret target search result with the target player and its distance.
+- Installation MUST set the handlers, and the sentry turret MUST retire when its count or timer runs out.
 
 ### struct CTurretIntelligence_t
 
@@ -74,11 +26,11 @@ Behavior:
 struct CTurretIntelligence_t
 ```
 
-No docblock yet.
+Turret intelligence settings, the turret part of an actor definition.
 
 Behavior:
 
-- Holds turret intelligence settings: gun and rotation nodes, turn rate, sight radius, fire angle and target motion types.
+- Targeting, turning and track movement MUST be read from these settings.
 
 ### struct NavigationTrack
 
@@ -86,11 +38,11 @@ Behavior:
 struct NavigationTrack
 ```
 
-No docblock yet.
+An actor definition as turrets and moving devices read it: the intelligence record head and its type settings.
 
 Behavior:
 
-- Holds a navigation track record with a prefix, flags and an embedded turret intelligence segment.
+- The type settings MUST follow the common intelligence words.
 
 ### struct NavActor
 
@@ -98,11 +50,11 @@ Behavior:
 struct NavActor
 ```
 
-No docblock yet.
+A navigation actor seen as a player, a level actor or an owner record.
 
 Behavior:
 
-- Overlays a navigation actor as a shared player, a level actor or an owner record.
+- All members MUST describe the same actor.
 
 ### struct NavVec
 
@@ -110,11 +62,11 @@ Behavior:
 struct NavVec
 ```
 
-No docblock yet.
+A navigation vector with a fourth word.
 
 Behavior:
 
-- Holds a navigation vector as a three component vector plus a fourth float.
+- Vector math MUST use only the three components.
 
 ### struct RotationObject
 
@@ -122,11 +74,11 @@ Behavior:
 struct RotationObject
 ```
 
-No docblock yet.
+A turret state as its mounting direction is read.
 
 Behavior:
 
-- Views the shared object layout that rotation code uses and exposes its X, Y and Z angles at offset 0x130.
+- The direction MUST tilt world up onto the mount.
 
 ### struct WeaponEventSource
 
@@ -148,6 +100,6 @@ None.
 
 ## Related
 
-- Uses: [aiprofile](aiprofile.md), [level_actor](level_actor.md), [resident_event_handler](resident_event_handler.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [vector4f](vector4f.md), [types](../types.md)
+- Uses: [actorresourceheader](actorresourceheader.md), [aiprofile](aiprofile.md), [level_actor](level_actor.md), [resident_event_handler](resident_event_handler.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [vector4f](vector4f.md), [types](../types.md)
 - Used By: [actionai](../../Source/Ai/Devices/actionai.md), [camera](../../Source/Camera/camera.md), [insthdr](../../Source/Engine/Instance/insthdr.md), [PLTFMCOL](../../Source/Engine/Unicol/PLTFMCOL.md), [gregion](../../Source/Engine/gregion.md)
 - Related Blobs: none
