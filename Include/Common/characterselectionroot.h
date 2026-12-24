@@ -43,9 +43,8 @@ struct CharacterVariantSelectionEntry {
     s32 selectionState;
     /** Current slot choice of the player. @behavior Cancelling MUST NOT change it. */
     s32 choice;
-    u8 pad1C[4];
-    /** Preview model of the player and its state. @behavior The transform update MUST receive its address. */
-    char model[0x4A8];
+    /** Preview model of the player and its state, 8-byte aligned. @behavior The transform update MUST receive its address. */
+    char model[0x4A8] __attribute__((aligned(8)));
 };
 
 
@@ -74,7 +73,8 @@ struct CharacterData_t {
     s32 id;
     /** Preview model of the slot. @behavior The preview lookup MUST return it. */
     s32 value; /* +0x4: second word of the slot, Key_GetCharacterPreviewModel */
-    u8 pad8[4];
+    /** Portrait image id of the character. @behavior Result and selection rows MUST show it. */
+    s32 portrait;
     /** Preview scale per player. @behavior Drawing MUST apply the player's entry. */
     f32 scale[4];
     /** Preview Y rotation per player. @behavior Drawing MUST apply the player's entry. */
@@ -83,7 +83,8 @@ struct CharacterData_t {
     CVector3 m_vPos[4];
     /** Preview flags per player. @behavior Drawing MUST honour the player's entry. */
     s32 flags[4];
-    u8 pad6C[4];
+    /** Name of the character. @behavior Readers MUST treat it as a terminated string. */
+    const char *name;
 };
 
 struct CharacterVariantSelectionEntry;

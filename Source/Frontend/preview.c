@@ -18,7 +18,7 @@ typedef struct FrontendModelHeader {
  * @param expected character the actor definition must have.
  */
 void Preview_SelectMatchingPreviewModel(ModelPreview *preview, s32 id, s32 extra, s32 expected) {
-    ModelPreviewActor *previewState = &preview->actor;
+    LevelActor *previewState = &preview->actor;
     Shared_World *scene = &g_world;
     struct SceneModelIdTable *list = scene->modelIds;
     s32 count = list->count;
@@ -69,7 +69,7 @@ void Preview_DrawModelPreview(ModelPreview *self) {
     CVector3 local10;
     CVector3 local20;
     MenuModelScreen *view;
-    ModelPreviewActor *draw;
+    LevelActor *draw;
     s32 saved;
     view = g_fallbackScreenMessageEmitter;
     draw = &self->actor;
@@ -91,24 +91,24 @@ void Preview_DrawModelPreview(ModelPreview *self) {
         gDPSetTexturePersp(g_displayListCursor++, G_TP_PERSP);
         gDPSetTextureFilter(g_displayListCursor++, G_TF_BILERP);
         Geometry_InitializeModelRenderState();
-        draw->position = local20;
+        draw->position0 = local20;
         draw->referencePosition = local20;
         Gobjinst_RotatePoseMatrixBuffers(draw);
-        draw->position = local20;
+        draw->position0 = local20;
         draw->referencePosition = local20;
         if (self->updatePose != 0 || draw->animationPending == 0) {
             Gobjinst_UpdateActorRootDisplacement(draw);
             if (self->pitchDegrees != 0) {
-                PitchMatrixLocal(&draw->transform, (f32)self->pitchDegrees * 0.017453294f);
+                PitchMatrixLocal((Matrix *)draw->transform, (f32)self->pitchDegrees * 0.017453294f);
             }
         }
         draw->yaw = self->angleDegrees * 0.017453294f;
-        draw->position = local20;
+        draw->position0 = local20;
         draw->referencePosition = local20;
         Geometry_BeginModelBatch();
         Gobjinst_DrawVisibleCachedActor(draw, view);
-        draw->lightingZero = g_menuModelPreviewLighting;
-        draw->lightingOne = g_menuModelPreviewLighting;
+        draw->lighting[0] = *(Shared_ParticleLighting *)&g_menuModelPreviewLighting;
+        draw->lighting[1] = *(Shared_ParticleLighting *)&g_menuModelPreviewLighting;
         Geometry_FlushModelBatch();
         g_geometryFogEffectEnabled = saved;
     }
@@ -138,7 +138,7 @@ void *Preview_InitModelPreview(ModelPreview *self, s32 id, s32 modelKind, s32 pr
     CVector3 local70;
     CVector3 local80;
     MenuModelScreen *view;
-    ModelPreviewActor *draw;
+    LevelActor *draw;
     Gfx *g;
     f32 ratio;
     PreviewActorDefinition *source;
@@ -160,12 +160,12 @@ void *Preview_InitModelPreview(ModelPreview *self, s32 id, s32 modelKind, s32 pr
     self->definition = *source;
     self->position = position;
     self->facing = facing;
-    self->definition.kind = 0;
-    self->definition.gate = 0;
-    self->definition.flags = 0;
+    self->definition.header.kind = 0;
+    self->definition.header.gate = 0;
+    self->definition.header.flags = 0;
     self->definition.boundsA = 0;
     self->definition.boundsB = 0;
-    self->definition.presetFloat = 10240.0f;
+    self->definition.preset.presetFloat = 10240.0f;
     ratio = view->width / (f32)g_hudReferenceViewportWidth;
     scales.x = self->position.x * ratio;
     scales.z = self->position.z * ratio;

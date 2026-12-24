@@ -24,9 +24,8 @@ struct ResultsOptionsScreen {
     s32 imageFrame; /* +0x014 */
     /** Transition state of the image. @behavior MUST be read through the image functions. */
     s32 imageState; /* +0x018 */
-    char pad1C[4];                     /* +0x01C */
-    /** Model preview of each viewport. @behavior Each entry MUST hold one ModelPreview. */
-    char panels[2][0x4A8]; /* +0x020 */
+    /** Model preview of each viewport, 8-byte aligned. @behavior Each entry MUST hold one ModelPreview. */
+    char panels[2][0x4A8] __attribute__((aligned(8))); /* +0x020 */
     union { /* +0x970 */
         /** Root widget of the screen. @behavior Widget lookups MUST start here. */
         struct MenuWidget *root;
@@ -110,7 +109,12 @@ struct PlayerSettingsOptionRow {
     CVector3 position[4]; /* +0x24 */
     /** Preview pitch per player. @behavior MUST be passed as the preview pitch. */
     s32 light[4]; /* +0x54 */
-    char pad64[0x70 - 0x64]; /* +0x64 */
+    /** Name of the character. @behavior Readers MUST treat it as a terminated string. */
+    const char *name; /* +0x64 */
+    /** Character key leading the following row. @behavior Key lookups MAY read it through their own symbol. */
+    s32 nextCharacterKey; /* +0x68 */
+    /** Unlock key of the following row. @behavior Unlock lookups MAY read it through their own symbol. */
+    s32 nextUnlockKey; /* +0x6C */
 };
 
 
@@ -179,7 +183,14 @@ struct ResultsOptionEntry {
     s32 first; /* +0x04 */
     /** Second value of the stage selection. @behavior MUST be copied when the node is selected. */
     s32 second; /* +0x08 */
-    char pad0C[28 - 12]; /* +0x0C */
+    /** Node the cursor moves to on a right input. @behavior A value of -1 MUST mean no neighbor. */
+    s32 right; /* +0x0C */
+    /** Node the cursor moves to on a left input. @behavior A value of -1 MUST mean no neighbor. */
+    s32 left; /* +0x10 */
+    /** Node the cursor moves to on an up input. @behavior A value of -1 MUST mean no neighbor. */
+    s32 above; /* +0x14 */
+    /** Node the cursor moves to on a down input. @behavior A value of -1 MUST mean no neighbor. */
+    s32 below; /* +0x18 */
 };
 
 /* The 36 unlock nodes of the trial catalogue, one 28-byte entry each. */
@@ -193,7 +204,8 @@ struct TableFrontendMarkLinkedTrialsAvailable;
  * @behavior Tells which trials become available when the first one is finished.
  */
 struct TableFrontendMarkLinkedTrialsAvailable {
-    u8 pad0;         /* +0x0 */
+    /** Record flag of the stage preset copy. @behavior Trial unlocking MUST NOT read it. */
+    u8 recorded; /* +0x0 */
     /** Trial that unlocks the others. @behavior Finishing it MUST mark the items pending. */
     u8 first; /* +0x1 */
     /** Trials unlocked together with it. @behavior Only trials not yet owned MUST be marked. */
@@ -205,23 +217,6 @@ struct ResultsOptionsScreen;
 typedef struct ResultsOptionsScreen ResultsOptionsScreen;
 
 
-struct RecordFrontendFillTrialPresetWeaponRows;
-/**
- * The level data preset of a trial, seen from its weapon list.
- * @behavior Supplies the weapon rows that the frontend lists for a trial.
- */
-struct RecordFrontendFillTrialPresetWeaponRows {
-    char pad0[2];       /* +0x0 */
-    /** Level the trial plays on. @behavior MUST select the level of the trial. */
-    u16 levelId; /* +0x2 */
-    /** Character the trial uses. @behavior MUST select the previewed character. */
-    u8 character; /* +0x4 */
-    /** Weapon item ids of the preset. @behavior Nonzero ids MUST each fill a weapon row. */
-    u16 items[8]; /* +0x6 */
-};
-
 struct Ovldat10EncodedWordsBlock14RestLayout;
 
-struct RecordFrontendFillTrialPresetWeaponRows;
-typedef struct RecordFrontendFillTrialPresetWeaponRows RecordFrontendFillTrialPresetWeaponRows;
 #endif

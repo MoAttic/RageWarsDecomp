@@ -65,9 +65,8 @@ struct FourPlayerResultsScreen {
     struct MenuWidget *message; /* +0x1364 */
     /** Screen that follows. @behavior MUST be set before the screen leaves. */
     int next; /* +0x1368 */
-    char pad136C[4];                 /* +0x136C */
-    /** Menu model item of each player's badge. @behavior Each entry MUST stay 0xC0 bytes. */
-    char badges[4][0xC0]; /* +0x1370 */
+    /** Menu model item of each player's badge, 8-byte aligned for its matrices. @behavior Each entry MUST stay 0xC0 bytes. */
+    char badges[4][0xC0] __attribute__((aligned(8))); /* +0x1370 */
 };
 typedef struct FourPlayerResultsScreen FourPlayerResultsScreen;
 

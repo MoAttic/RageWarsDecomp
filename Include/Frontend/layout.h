@@ -157,7 +157,10 @@ struct sm_dllistbox {
     s32 stringId;
     /** Literal string of the widget. @behavior It MAY be null. */
     u8 *text;
-    u8 pad3C[8];
+    /** Screen the default select action opens. @behavior A value of 0 MUST mean none. */
+    s32 linkedScreen;
+    /** The widget's own event handler. @behavior It MAY be null. */
+    s32 (*handler)(void *element, s32 event, s32 eventPayload, s32 eventValue, s32 eventExtra);
     /** Two words per content cell. @behavior Its first word MUST be the string address. */
     s32 *contents;
     /** Visible rows, headers included. @behavior Drawing MUST stop at it. */

@@ -1500,7 +1500,6 @@ Page: [resultsoptionsscreen](../Include/Common/resultsoptionsscreen.md)
 - [resultsoptionsscreen struct Pair](../Include/Common/resultsoptionsscreen.md#struct-pair): Two 32-bit values followed by a third word that reads as one id or as two halfwords.
 - [resultsoptionsscreen struct ResultsOptionEntry](../Include/Common/resultsoptionsscreen.md#struct-resultsoptionentry): One 28 byte node of the trial catalogue, with its widget id and stage selection.
 - [resultsoptionsscreen struct TableFrontendMarkLinkedTrialsAvailable](../Include/Common/resultsoptionsscreen.md#struct-tablefrontendmarklinkedtrialsavailable): A link table row that lists the first trial and up to three follow-up trials that unlock together.
-- [resultsoptionsscreen struct RecordFrontendFillTrialPresetWeaponRows](../Include/Common/resultsoptionsscreen.md#struct-recordfrontendfilltrialpresetweaponrows): The level data preset of a trial, seen from its weapon list.
 
 ## Include/Common/rg.h
 
@@ -2666,7 +2665,6 @@ Page: [frontend_dispatchplayercountevent](../Include/Frontend/frontend_dispatchp
 Page: [frontend_drawmodelpreview](../Include/Frontend/frontend_drawmodelpreview.md)
 
 - [frontend_drawmodelpreview struct PreviewActorDefinition](../Include/Frontend/frontend_drawmodelpreview.md#struct-previewactordefinition): The 0x188 byte actor definition a model preview copies in to describe the actor it shows.
-- [frontend_drawmodelpreview struct ModelPreviewActor](../Include/Frontend/frontend_drawmodelpreview.md#struct-modelpreviewactor): The 0x2E8 byte level actor a model preview embeds, laid out as LevelActor so the object functions can drive it.
 - [frontend_drawmodelpreview struct ModelPreview](../Include/Frontend/frontend_drawmodelpreview.md#struct-modelpreview): A model preview with its actor kind, actor definition copy, embedded actor, position, facing, angle and pitch.
 
 ## Include/Frontend/game_options_labels.h

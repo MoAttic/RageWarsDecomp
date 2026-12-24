@@ -22,8 +22,7 @@ struct StagePreset {
     u8 other;
     /** Time limit. @behavior MUST be applied to the match rules. */
     u8 time;
-    /** Bytes no code reads. @behavior Readers MUST NOT depend on them. */
-    u8 unusedAfterTime[3];
+    u8 pad25[3];
     /** Lap count. @behavior MUST be applied to the match rules. */
     u8 laps;
 };
@@ -34,14 +33,11 @@ typedef struct StagePreset StagePreset;
  * @behavior Challenge setup MUST equip the listed weapons.
  */
 typedef struct LevelChallenge {
-    /** Halfword no code reads. @behavior Readers MUST NOT depend on it. */
-    u16 unusedHead;
+    u8 pad0[2];
     /** Title text index. @behavior MUST select an existing title. */
     u16 titleIndex;
     /** Character key of the opponent. @behavior MUST name a playable character. */
     u8 character;
-    /** Byte no code reads. @behavior Readers MUST NOT depend on it. */
-    u8 unusedAfterCharacter;
     /** Starting weapon item ids. @behavior MUST be read in slot order. */
     u16 weapons[8];
 } LevelChallenge;

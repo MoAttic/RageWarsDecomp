@@ -68,18 +68,6 @@ Behavior:
 
 - Tells which trials become available when the first one is finished.
 
-### struct RecordFrontendFillTrialPresetWeaponRows
-
-```c
-struct RecordFrontendFillTrialPresetWeaponRows
-```
-
-The level data preset of a trial, seen from its weapon list.
-
-Behavior:
-
-- Supplies the weapon rows that the frontend lists for a trial.
-
 ## Functions
 
 None.

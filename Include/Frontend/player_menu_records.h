@@ -31,18 +31,22 @@ struct MenuFrontendUpdatePlayModeMenu {
     s16 width;
     /** Height in pixels. @behavior Layout MAY read it. */
     s16 height;
-    /** Word the fade widget never uses. @behavior Readers MUST NOT depend on it. */
-    s32 unusedAfterHeight;
+    /** Horizontal draw offset of the widget header. @behavior Drawing MUST add it. */
+    s16 offsetX;
+    /** Vertical draw offset of the widget header. @behavior Drawing MUST add it. */
+    s16 offsetY;
     /** Horizontal fade progress. @behavior The fade handler MUST step it while running. */
     f32 progressX;
     /** Vertical fade progress. @behavior The fade handler MUST step it while running. */
     f32 progressY;
-    /** Word the fade widget never uses. @behavior Readers MUST NOT depend on it. */
-    s32 unusedAfterProgress;
+    /** Scale switch of the widget header. @behavior Zero MUST draw at natural size. */
+    s32 scaled;
     /** Corner colours. @behavior The fade handler MAY recolour them. */
     u32 colours[4];
-    /** Words the fade widget never uses. @behavior Readers MUST NOT depend on them. */
-    s32 unusedBeforeList[2];
+    /** Screen the default select action opens. @behavior A value of 0 MUST mean none. */
+    s32 linkedScreen;
+    /** The widget's own event handler. @behavior It MAY be null. */
+    s32 (*handler)(void *element, s32 event, s32 eventPayload, s32 eventValue, s32 eventExtra);
     /** Frame widget the menu fades in. @behavior Screens MUST read its height to place their list. */
     struct MenuWidget *list;
 };
@@ -79,8 +83,8 @@ struct FrontendKeySlotEntry {
     CVector3 position[4];
     /** Preview light for each player panel. @behavior MUST be indexed by player. */
     s32 light[4];
-    /** Word no code reads. @behavior Readers MUST NOT depend on it. */
-    s32 unusedAfterLight;
+    /** Name of the character. @behavior Readers MUST treat it as a terminated string. */
+    const char *name;
     /** Character key leading the following row. @behavior Key lookups MAY read it through their own symbol. */
     s32 nextCharacterKey;
 };

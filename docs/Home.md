@@ -196,7 +196,7 @@
   - [response](Include/Common/response.md): 6 types, 0 functions
   - [results](Include/Common/results.md): 3 types, 0 functions
   - [results_text](Include/Common/results_text.md): 0 types, 1 function
-  - [resultsoptionsscreen](Include/Common/resultsoptionsscreen.md): 6 types, 0 functions
+  - [resultsoptionsscreen](Include/Common/resultsoptionsscreen.md): 5 types, 0 functions
   - [rg](Include/Common/rg.md): 1 type, 0 functions
   - [round_session](Include/Common/round_session.md): 1 type, 0 functions
   - [round_state_variants](Include/Common/round_state_variants.md): 0 types, 8 functions
@@ -281,7 +281,7 @@
   - [frontend](Include/Frontend/frontend.md): 16 types, 0 functions
   - [frontend_address_symbols](Include/Frontend/frontend_address_symbols.md): 3 types, 0 functions
   - [frontend_dispatchplayercountevent](Include/Frontend/frontend_dispatchplayercountevent.md): 1 type, 0 functions
-  - [frontend_drawmodelpreview](Include/Frontend/frontend_drawmodelpreview.md): 3 types, 0 functions
+  - [frontend_drawmodelpreview](Include/Frontend/frontend_drawmodelpreview.md): 2 types, 0 functions
   - [game_options_labels](Include/Frontend/game_options_labels.md): 0 types, 1 function
   - [join_player_names](Include/Frontend/join_player_names.md): 1 type, 3 functions
   - [layout](Include/Frontend/layout.md): 5 types, 0 functions

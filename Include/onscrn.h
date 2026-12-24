@@ -34,7 +34,7 @@ typedef struct TextureTileBlock {
 typedef struct TextureTileGrid {
     u16 columns; /* blocks across */
     u16 rows; /* blocks down */
-    u32 reserved; /* not read by the tile loader */
+    u8 pad4[4]; /* not read by the tile loader */
     u8 blocks[1]; /* consecutive tile blocks */
 } TextureTileGrid;
 struct Hud;

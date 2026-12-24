@@ -21,7 +21,8 @@ typedef struct {
     s16 rowCount; /* +0x08 */
     /** Palette entries of the image. @behavior MUST be 0 for direct colour. */
     s16 paletteEntries; /* +0x0A */
-    char padC[4];                  /* +0x0C */
+    /** Image byte size. @behavior Copies MUST cover it. */
+    s32 dataSize; /* +0x0C */
     /** Palette count. @behavior MUST be kept with the palette. */
     s32 paletteCount; /* +0x10 */
     /** Palette data. @behavior MAY be null for direct colour. */

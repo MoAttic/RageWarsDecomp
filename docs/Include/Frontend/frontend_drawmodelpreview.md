@@ -20,18 +20,6 @@ Behavior:
 
 - Gives the preview its actor kind, flags, bounds and scale, which the preview's embedded actor is built from.
 
-### struct ModelPreviewActor
-
-```c
-struct ModelPreviewActor
-```
-
-The 0x2E8 byte level actor a model preview embeds, laid out as LevelActor so the object functions can drive it.
-
-Behavior:
-
-- Stands in for a level actor on the menu screens so a character model can animate and draw there without a level.
-
 ### struct ModelPreview
 
 ```c
@@ -52,6 +40,6 @@ None.
 
 ## Related
 
-- Uses: [label](../Common/label.md), [route_cursor](../Common/route_cursor.md)
+- Uses: [label](../Common/label.md), [level_actor](../Common/level_actor.md)
 - Used By: [equip](../../Source/Frontend/equip.md), [Source/Frontend/player](../../Source/Frontend/player.md), [preview](../../Source/Frontend/preview.md), [Source/Frontend/results](../../Source/Frontend/results.md), [Source/Menu/character](../../Source/Menu/character.md), [character_unlocks](../../Source/Menu/character_unlocks.md), [Source/menu](../../Source/menu.md)
 - Related Blobs: none

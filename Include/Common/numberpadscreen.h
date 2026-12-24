@@ -48,12 +48,10 @@ struct NumberPadScreen {
     void *window;
     /** The four option list widgets. @behavior Each MUST mirror one setting flag. */
     void *buttons[4];
-    /** Word no code uses. @behavior Readers MUST NOT depend on it. */
-    void *unusedAfterButtons;
+    u8 pad1C[4];
     /** Number pad widget. @behavior MUST be hidden while the options are shown. */
     struct MenuWidget *keypadWidget;
-    /** Word no code uses. @behavior Readers MUST NOT depend on it. */
-    s32 unusedAfterKeypadWidget;
+    u8 pad24[4];
     /** Number of digits to enter. @behavior MUST bound the entry. */
     s32 length;
     /** Entry mode. @behavior MUST be 1 while the number pad is open. */

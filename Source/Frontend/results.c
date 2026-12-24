@@ -1497,7 +1497,7 @@ void Results_FillSelectedPlayerWeaponRows(void) {
  * @hazard The level data lookup is not checked for null.
  */
 void Results_FillTrialPresetWeaponRows(s32 key) {
-    RecordFrontendFillTrialPresetWeaponRows *record;
+    LevelChallenge *record;
     s32 count;
     s32 i;
     s32 item;
@@ -1506,7 +1506,7 @@ void Results_FillTrialPresetWeaponRows(s32 key) {
     record = Scene_GetBlLevelData(&g_world, key);
     count = 0;
     for (i = 0; i < 8; i++) {
-        item = record->items[i];
+        item = record->weapons[i];
         if (item >= 1219) {
             item -= 1219;
             if (item != 0) {

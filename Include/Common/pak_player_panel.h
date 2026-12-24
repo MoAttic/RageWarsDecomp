@@ -73,9 +73,8 @@ struct LinkedProfileOwnerRecord {
     u8 slotLevels[20][5]; /* +0x11D */
     /** Player setup bytes. @behavior MUST be kept with the profile. */
     u8 setting[5]; /* +0x181 */
-    u8 pad186[2];                  /* +0x186 */
-    /** Name of the profile that follows. @behavior Readers of this record MUST NOT treat it as their own name. */
-    u8 nextName[8]; /* +0x188 */
+    /* Alignment bytes and the name of the following profile; nothing reads them through this record. */
+    u8 pad186[0x190 - 0x186]; /* +0x186 */
 };
 
 
