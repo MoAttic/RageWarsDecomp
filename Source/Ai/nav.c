@@ -174,8 +174,8 @@ s32 Nav_HasOpenSearchNodes(CNavData *cNavData) {
  * @behavior The node is neither open nor closed afterward, as if the search had never seen it.
  */
 void Nav_ClearSearchNodeStatus(void *controller) {
-    ObjRecAt28V2 *record = controller;
-    record->state = 0;
+    NavigationSearchNode *node = controller;
+    node->open = 0;
 }
 
 /** Reset the float field of each occupied player slot's table entry to the default value. */
