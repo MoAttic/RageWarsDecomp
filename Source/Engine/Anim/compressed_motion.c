@@ -801,9 +801,23 @@ f32 Polytrak2_ChooseQuantizedTrackRate(f32 amount, f32 period) {
 
 /* Resource blocks store a count and relative offsets; empty entries carry
  * the resource builder's DEADBEEF sentinel. */
-typedef struct ResourceBlock { s32 count; s32 offset[1]; } ResourceBlock;
+/**
+ * Sectioned resource block.
+ * @behavior Offsets MUST be measured from the block start.
+ */
+typedef struct ResourceBlock {
+    s32 count; /* number of sections */
+    s32 offset[1]; /* offset of each section */
+} ResourceBlock;
 
-typedef struct ResourceHandle { ResourceBlock *block; s32 bytes; } ResourceHandle;
+/**
+ * Resident block of a resource.
+ * @behavior The block MUST be replaced through the resource cache.
+ */
+typedef struct ResourceHandle {
+    ResourceBlock *block; /* resident data */
+    s32 bytes; /* size of the data */
+} ResourceHandle;
 
 
 

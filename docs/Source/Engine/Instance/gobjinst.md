@@ -30,7 +30,7 @@ Animation event table of an actor.
 
 Behavior:
 
-- Holds the byte size of one record and the number of records, followed by the variable-stride model and event records.
+- Records MUST be indexed with entrySize, not with the size of a C type.
 
 ### struct Table
 
@@ -42,7 +42,7 @@ Table of packed vertex deltas.
 
 Behavior:
 
-- Holds the delta count and the packed delta words that follow.
+- Readers MUST NOT index past count.
 
 ### struct ActorInstanceHeader
 
@@ -54,7 +54,7 @@ Header of an actor instance.
 
 Behavior:
 
-- Holds two leading words, the actor position and the remaining words of the header.
+- Movement probes MUST restore the header they save.
 
 ### struct LitModelResourceHeader
 
@@ -74,7 +74,11 @@ Behavior:
 struct Shared_PoseJointRef
 ```
 
-No docblock yet.
+Track keys of one joint.
+
+Behavior:
+
+- A key of -1 MUST select the default pose.
 
 ### struct Shared_PoseDefaultFrame
 
@@ -82,7 +86,11 @@ No docblock yet.
 struct Shared_PoseDefaultFrame
 ```
 
-No docblock yet.
+Default pose of one joint.
+
+Behavior:
+
+- Untracked joints MUST take their pose from this record.
 
 ### struct Shared_PoseTrack
 
@@ -90,7 +98,11 @@ No docblock yet.
 struct Shared_PoseTrack
 ```
 
-No docblock yet.
+Sampled animation used to pose a skeleton.
+
+Behavior:
+
+- Frame offsets MUST be prepared before a joint is sampled.
 
 ### struct Shared_PoseFlags
 
@@ -98,7 +110,11 @@ No docblock yet.
 struct Shared_PoseFlags
 ```
 
-No docblock yet.
+Switches of one pose build.
+
+Behavior:
+
+- Each switch MUST be set before the joint loop starts.
 
 ### struct DrawContext
 
@@ -106,7 +122,11 @@ No docblock yet.
 struct DrawContext
 ```
 
-No docblock yet.
+Arguments recorded for a cached actor draw.
+
+Behavior:
+
+- The draw callback MUST NOT keep a pointer to the record.
 
 ## Functions
 

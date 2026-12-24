@@ -1236,35 +1236,51 @@ void Gobjinst_ApplyTimedMatrixWobble(s32 time, s32 flags, f32 *matrix) {
 
 /* Pose records whose fields are all in use, in the shared pose header layout. */
 typedef struct Shared_PoseJointRef Shared_PoseJointRef;
+/**
+ * Track keys of one joint.
+ * @behavior A key of -1 MUST select the default pose.
+ */
 struct Shared_PoseJointRef {
-    s16 pos;
-    s16 rot;
+    s16 pos; /* translation track key */
+    s16 rot; /* rotation track key */
 };
 
 typedef struct Shared_PoseDefaultFrame Shared_PoseDefaultFrame;
+/**
+ * Default pose of one joint.
+ * @behavior Untracked joints MUST take their pose from this record.
+ */
 struct Shared_PoseDefaultFrame {
-    CVector3 pos;
-    s16 rot[4];
+    CVector3 pos; /* translation */
+    s16 rot[4]; /* quaternion in 16 bit fixed point */
 };
 
 typedef struct Shared_PoseTrack Shared_PoseTrack;
+/**
+ * Sampled animation used to pose a skeleton.
+ * @behavior Frame offsets MUST be prepared before a joint is sampled.
+ */
 struct Shared_PoseTrack {
-    Shared_PoseJointRef *joints;
-    Shared_PoseDefaultFrame *frames;
-    void *posTable;
-    void *rotTable;
-    s32 rotFrame0;
-    s32 rotFrame1;
-    s32 posFrame0;
-    s32 posFrame1;
-    f32 blend;
+    Shared_PoseJointRef *joints; /* track keys per joint */
+    Shared_PoseDefaultFrame *frames; /* default pose per joint */
+    void *posTable; /* translation track sections */
+    void *rotTable; /* rotation track sections */
+    s32 rotFrame0; /* current rotation frame offset */
+    s32 rotFrame1; /* next rotation frame offset */
+    s32 posFrame0; /* current translation frame offset */
+    s32 posFrame1; /* next translation frame offset */
+    f32 blend; /* blend to the next frame */
 };
 
 typedef struct Shared_PoseFlags Shared_PoseFlags;
+/**
+ * Switches of one pose build.
+ * @behavior Each switch MUST be set before the joint loop starts.
+ */
 struct Shared_PoseFlags {
-    s32 frame;
-    s32 blend;
-    s32 mode;
+    s32 frame; /* nonzero zeroes the next joint's horizontal translation */
+    s32 blend; /* nonzero blends the second track */
+    s32 mode; /* rotation interpolation mode */
 };
 typedef struct Shared_FrameProfile Shared_FrameProfile;
 
@@ -1818,14 +1834,18 @@ s32 Gobjinst_BuildActorPose(Shared_PoseActor *actor, void *modelPack, s32 model)
     return ret;
 }
 
+/**
+ * Arguments recorded for a cached actor draw.
+ * @behavior The draw callback MUST NOT keep a pointer to the record.
+ */
 typedef struct DrawContext {
-    s32 visible;
-    s32 hasSecond;
-    struct GameplayCamera *camera;
-    void *first;
-    void *second;
-    f32 *offset;
-    s32 reserved;
+    s32 visible; /* nonzero when the actor is visible */
+    s32 hasSecond; /* nonzero when a second model exists */
+    struct GameplayCamera *camera; /* camera that draws */
+    void *first; /* first model resource */
+    void *second; /* second model resource */
+    f32 *offset; /* position offset */
+    s32 reserved; /* unused stack word */
 } DrawContext;
 
 /**
@@ -4167,13 +4187,17 @@ const float g_gameObjectMoveToXzKeepHeightConstants[2] = {
 #endif
 
 #if defined(VERSION_EU)
+/**
+ * Collision counters retained with the movement data of the EU build.
+ * @behavior The layout MUST stay 32 bytes.
+ */
 struct {
-    s32 g_collisionMovementCount;
-    s32 g_collisionPeakMovementCount;
-    s32 g_collisionSweepCount;
-    s32 g_collisionPeakSweepCount;
-    s32 g_cinemaLastUpdatedFrame;
-    u8 retainedDinosoidsText[12];
+    s32 g_collisionMovementCount; /* moves this frame */
+    s32 g_collisionPeakMovementCount; /* most moves in a frame */
+    s32 g_collisionSweepCount; /* sweeps this frame */
+    s32 g_collisionPeakSweepCount; /* most sweeps in a frame */
+    s32 g_cinemaLastUpdatedFrame; /* last frame the cinema updated */
+    u8 retainedDinosoidsText[12]; /* text kept by the original data */
 } g_gameObjectMoveToXzKeepHeightRetainedWords __attribute__((aligned(4))) = {
     0,
     0,

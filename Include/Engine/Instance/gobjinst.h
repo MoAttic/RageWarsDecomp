@@ -26,18 +26,18 @@ typedef struct ActorAnimationEventTable ActorAnimationEventTable;
 /**
  * Animation event table of an actor.
  *
- * @behavior Holds the byte size of one record and the number of records, followed by the variable-stride model and event records.
+ * @behavior Records MUST be indexed with entrySize, not with the size of a C type.
  */
 struct ActorAnimationEventTable {
-    int entrySize;
-    int entryCount;
+    int entrySize; /* byte size of one record */
+    int entryCount; /* number of records */
     u8 records[0]; /* Variable-stride model/event records follow the two-word header. */
 };
 
 /**
  * Table of packed vertex deltas.
  *
- * @behavior Holds the delta count and the packed delta words that follow.
+ * @behavior Readers MUST NOT index past count.
  */
 struct Table {
     s32 entrySize; /* byte size of one delta word */
@@ -88,12 +88,12 @@ void GameObject_DrawBlobShadow(struct LevelActor *actor, struct CVector3_t *offs
 /**
  * Header of an actor instance.
  *
- * @behavior Holds two leading words, the actor position and the remaining words of the header.
+ * @behavior Movement probes MUST restore the header they save.
  */
 struct ActorInstanceHeader {
-    s32 w[2];
-    CVector3 position;
-    s32 remaining[15];
+    s32 w[2]; /* kind and variant bytes, object type */
+    CVector3 position; /* world position */
+    s32 remaining[15]; /* rest of the record, saved and restored whole */
 };
 s32 Gobjinst_ProbeActorMovement(struct ActorInstanceHeader *actorState, struct CVector3_t position, char **out);
 extern struct CollisionQuery g_portalModeCollisionQuery;
@@ -118,9 +118,9 @@ void Gobjinst_InitializeActor(char *obj, s32 model, s32 kind, s32 surfaceType, v
  * @behavior Layout 1 stores the model object and its vertex color block elsewhere in the resource, at offsets measured from the head. Any other layout stores the model object inline, starting at the second offset word.
  */
 typedef struct LitModelResourceHeader {
-    s32 layout;
-    s32 objectOffset;
-    s32 vertexColorOffset;
+    s32 layout; /* 1 stores the object and colors by offset */
+    s32 objectOffset; /* byte offset of the model object */
+    s32 vertexColorOffset; /* byte offset of the vertex colors */
 } LitModelResourceHeader;
 
 /**

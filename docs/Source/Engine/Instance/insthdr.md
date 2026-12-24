@@ -26,7 +26,11 @@ Behavior:
 struct ActorTargetOffsetResult
 ```
 
-No docblock yet.
+Offset of an actor from a target, written by Barrel_ComputeTargetOffset.
+
+Behavior:
+
+- The record MUST be 0x3C bytes.
 
 ## Functions
 

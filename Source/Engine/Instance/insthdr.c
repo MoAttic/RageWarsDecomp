@@ -901,12 +901,15 @@ void *InstHdr_GetEnabledItemValue(Shared_CollisionActor *item) {
     return 0;
 }
 
-/* Barrel_ComputeTargetOffset writes this 0x3c-byte result. */
+/**
+ * Offset of an actor from a target, written by Barrel_ComputeTargetOffset.
+ * @behavior The record MUST be 0x3C bytes.
+ */
 struct ActorTargetOffsetResult {
-    CVector3 first, firstNormalized;
-    f32 firstLength;
-    CVector3 flat, flatNormalized;
-    f32 flatLength, height;
+    CVector3 first, firstNormalized; /* offset and its direction */
+    f32 firstLength; /* offset length */
+    CVector3 flat, flatNormalized; /* horizontal offset and its direction */
+    f32 flatLength, height; /* horizontal length and height difference */
 };
 
 /**

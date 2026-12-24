@@ -12,11 +12,11 @@
  */
 struct Shared_FrameProfile {
     u64 start; /* count register at section start */
-    u32 pad08[2];
+    u32 pad08[2]; /* bytes with no known use */
     s32 frame; /* frame the current totals belong to */
     s32 prevCount; /* sections of the previous frame */
     s32 count; /* sections of the current frame */
-    u32 pad1C;
+    u32 pad1C; /* bytes with no known use */
     f32 prev; /* duration of the previous frame */
     f32 cur; /* duration of the current frame */
     f32 avg; /* running average duration */
@@ -85,7 +85,7 @@ typedef struct InteractionModeInfo {
     void *enter; /* entry callback */
     void *update; /* update callback */
     struct CollisionInfo *collisionInfo; /* collision settings of the mode */
-    u8 pad10[0xC];
+    u8 pad10[0xC]; /* bytes with no known use */
     s32 flags; /* interaction flags */
 } InteractionModeInfo;
 /**

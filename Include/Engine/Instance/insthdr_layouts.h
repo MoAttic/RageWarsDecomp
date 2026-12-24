@@ -8,7 +8,7 @@
  * @behavior Consumers MUST expand packedValue as the high half of a float.
  */
 typedef struct MeasureResource {
-    char pad0[0x14];
+    char pad0[0x14]; /* bytes with no known use */
     u16 packedValue; /* reach: float stored as its high sixteen bits */
 } MeasureResource;
 /**
@@ -16,7 +16,7 @@ typedef struct MeasureResource {
  * @behavior The resource pointer MUST be loaded before the reach is read.
  */
 typedef struct MeasureModel {
-    char pad0[0x30];
+    char pad0[0x30]; /* bytes with no known use */
     MeasureResource *resource; /* model resource */
 } MeasureModel;
 /**
