@@ -3793,12 +3793,12 @@ void Playerai_DrawPlayersForCamera(void *world, void *view) {
     if (cur != 0) {
         do {
             argument = view;
-            if (cur->view != view ||
+            if (cur->record.view != view ||
                 argument->bobSuppressed == 1 ||
                 Cinema_IsSequenceFlagTwoSet() != 0) {
                 Player_DrawPlayerModel(cur, view);
             }
-            cur = cur->next;
+            cur = (PlayerViewListNode *)cur->record.next;
         } while (cur != 0);
     }
     Geometry_FlushModelBatch();
@@ -3825,12 +3825,12 @@ void Playerai_DrawViewPlayer(void *world, void *view) {
         if (viewPlayer != 0) {
             do {
                 argument = view;
-                if (viewPlayer->view == view &&
+                if (viewPlayer->record.view == view &&
                     argument->bobSuppressed == 0 &&
-                    viewPlayer->modelKind != g_fragTagModelId) {
+                    viewPlayer->record.objectId != g_fragTagModelId) {
                     Player_DrawHeldWeapon(viewPlayer, view);
                 }
-                viewPlayer = viewPlayer->next;
+                viewPlayer = (PlayerViewRenderListNode *)viewPlayer->record.next;
             } while (viewPlayer != 0);
         }
     }
@@ -3840,12 +3840,12 @@ void Playerai_DrawViewPlayer(void *world, void *view) {
     if (viewPlayer != 0) {
         do {
             argument = view;
-            if (viewPlayer->view == view &&
+            if (viewPlayer->record.view == view &&
                 argument->bobSuppressed == 0 &&
-                viewPlayer->modelKind != g_fragTagModelId) {
+                viewPlayer->record.objectId != g_fragTagModelId) {
                 Player_DrawHeldWeapon(viewPlayer, view);
             }
-            viewPlayer = viewPlayer->next;
+            viewPlayer = (PlayerViewRenderListNode *)viewPlayer->record.next;
         } while (viewPlayer != 0);
     }
 #endif
@@ -3948,18 +3948,18 @@ void *Playerai_FindNearestPlayer(void *world, CVector3 point) {
     result = 0;
     if (candidatePlayer != 0) {
         do {
-            dx = candidatePlayer->positionX - point.x;
+            dx = candidatePlayer->record.pos.x - point.x;
             dx = dx * dx;
-            dy = candidatePlayer->positionY - point.y;
+            dy = candidatePlayer->record.pos.y - point.y;
             dy = dy * dy;
-            dz = candidatePlayer->positionZ - point.z;
+            dz = candidatePlayer->record.pos.z - point.z;
             dz = dz * dz;
             distSq = (dx + dy) + dz;
             if (distSq < nearestDistanceSquared) {
                 nearestDistanceSquared = distSq;
                 result = candidatePlayer;
             }
-            candidatePlayer = candidatePlayer->next;
+            candidatePlayer = (PlayerPositionListNode *)candidatePlayer->record.next;
         } while (candidatePlayer != 0);
     }
     return result;
@@ -4157,7 +4157,7 @@ void Playerai_EndRound(void *roundContext) {
             node = (Node_Weapons_EndRound *)round->players;
             while (node != 0) {
                 Player_SetPlayerState(node, node, 21);
-                node = node->next;
+                node = (Node_Weapons_EndRound *)node->record.next;
             }
         }
     } else {
@@ -4165,16 +4165,16 @@ void Playerai_EndRound(void *roundContext) {
         node = (Node_Weapons_EndRound *)round->players;
         while (node != 0) {
             Player_SetPlayerState(node, node, 21);
-            node = node->next;
+            node = (Node_Weapons_EndRound *)node->record.next;
         }
     }
 
     g_playerRoundEndSignal.value = 1;
     node = (Node_Weapons_EndRound *)round->players;
     while (node != 0) {
-        node->roundEndTimer = 0;
-        ((AiProfile *)node->state)->roundFlags[1] = 1;
-        node = node->next;
+        node->record.playerStateDirty = 0;
+        node->record.profile->roundFlags[1] = 1;
+        node = (Node_Weapons_EndRound *)node->record.next;
     }
 }
 
@@ -4208,7 +4208,7 @@ void Playerai_ResetPlayerControllers(struct Context *object) {
     if (record != 0) {
         do {
             Rumble_FreeAllPoolNodes(&((ControllerProfile *)record->weaponAnimation)->effectPool);
-            ((struct IntegerStateD4 *)record->weaponAnimation)->clearedWord = 0;
+            ((ControllerProfile *)record->weaponAnimation)->pakAmount = 0;
             record = record->next;
         } while (record != 0);
     }
@@ -4225,8 +4225,8 @@ void Playerai_SetAllPlayerTimeScales(char *object, f32 timeScale) {
     PlayerTimeScaleListNode *record = object_record->transientPlayers;
     if (record != 0) {
         do {
-            record->timeScale = timeScale;
-            record = record->next;
+            record->record.damageCooldown = timeScale;
+            record = (PlayerTimeScaleListNode *)record->record.next;
         } while (record != 0);
     }
 }
@@ -4488,16 +4488,16 @@ int Player_GetAmmoCapacity(PlayerWeaponsGetAmmoCapacity *player, int slot) {
         return 0;
     }
     if (g_gameSettings.controllerMode != 1) {
-        value = player->loadout->capacity[slot];
+        value = ((struct Character *)player->record.definition)->caps[slot];
     } else {
         value = g_baseAmmoCapacities[slot];
-        if (player->isBot == 0) {
+        if (player->record.computer == 0) {
             if (slot == 0) {
-                value += g_localPlayerProfiles[player->character].bonus0;
+                value += g_localPlayerProfiles[player->record.slot].bonus0;
             } else if (slot == 1) {
-                value += g_localPlayerProfiles[player->character].bonus1;
+                value += g_localPlayerProfiles[player->record.slot].bonus1;
             } else if (slot == 2) {
-                value += g_localPlayerProfiles[player->character].bonus2;
+                value += g_localPlayerProfiles[player->record.slot].bonus2;
             }
         }
     }

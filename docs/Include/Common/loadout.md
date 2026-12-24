@@ -8,101 +8,17 @@ Source: `Include/Common/loadout.h`
 
 ## Data
 
-### struct Loadout
-
-```c
-struct Loadout
-```
-
-No docblock yet.
-
-Behavior:
-
-- Describes a weapon loadout and exposes the per-weapon ammo capacity table at offset 0x108.
-
-### struct PlayerWeaponsGetAmmoCapacity
-
-```c
-struct PlayerWeaponsGetAmmoCapacity
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player view used when looking up ammo capacity, exposing the loadout pointer, character index and bot flag.
-
 ### struct Entry190
 
 ```c
 struct Entry190
 ```
 
-No docblock yet.
+A health bonus stored at the 0x190 byte stride of the saved profiles.
 
 Behavior:
 
-- Table entry of 0x190 bytes whose first word holds an integer value and whose remainder is opaque.
-
-### struct PlayerViewRenderListNode
-
-```c
-struct PlayerViewRenderListNode
-```
-
-No docblock yet.
-
-Behavior:
-
-- Linked list node for a player view, carrying the model kind, the view pointer and the next node.
-
-### struct PlayerViewListNode
-
-```c
-struct PlayerViewListNode
-```
-
-No docblock yet.
-
-Behavior:
-
-- Linked list node for a player, carrying the view pointer and the next node pointer.
-
-### struct Node_Weapons_EndRound
-
-```c
-struct Node_Weapons_EndRound
-```
-
-No docblock yet.
-
-Behavior:
-
-- Linked list node of a player used at round end, holding the weapon state pointer and the round end timer.
-
-### struct IntegerStateD4
-
-```c
-struct IntegerStateD4
-```
-
-No docblock yet.
-
-Behavior:
-
-- State block whose word at offset 0xD0 is cleared to reset an integer value.
-
-### struct PlayerTimeScaleListNode
-
-```c
-struct PlayerTimeScaleListNode
-```
-
-No docblock yet.
-
-Behavior:
-
-- Linked list node of a player holding its time scale factor at offset 0x670 and the next node pointer.
+- Indexing by player slot MUST step by one whole profile.
 
 ### struct GlobalState
 
@@ -110,23 +26,11 @@ Behavior:
 struct GlobalState
 ```
 
-No docblock yet.
+Head of a weapon record up to its two ammo class table pointers, read as words.
 
 Behavior:
 
-- Global weapon state holding the primary and alternate fire modes and the restriction flags.
-
-### struct PlayerPositionListNode
-
-```c
-struct PlayerPositionListNode
-```
-
-No docblock yet.
-
-Behavior:
-
-- Linked list node of a player holding its X, Y and Z position and the next node pointer.
+- Fire mode lookups MUST choose by the weapon action mode.
 
 ## Functions
 

@@ -8,29 +8,17 @@ Source: `Include/Common/integerstate2c.h`
 
 ## Data
 
-### struct Shared_Node
-
-```c
-struct Shared_Node
-```
-
-No docblock yet.
-
-Behavior:
-
-- Navigation search node holding a node key, the next node link and the actor linked to the node.
-
 ### struct Shared_Arg0
 
 ```c
 struct Shared_Arg0
 ```
 
-No docblock yet.
+The navigation graph as object linking sees it.
 
 Behavior:
 
-- Navigation data header holding the point storage pointer and the list of search nodes.
+- Linking MUST visit every search node of the graph.
 
 ### struct NavigationRawByteStorage
 
@@ -50,11 +38,11 @@ Behavior:
 struct Shared_WeaponSlot
 ```
 
-No docblock yet.
+A level actor as object linking sees it.
 
 Behavior:
 
-- Weapon slot view holding a position byte, the model blend pointer and the object identifier.
+- Linking MUST match the actor type or model against the point.
 
 ### struct AiCharacterDefinition
 
@@ -62,11 +50,11 @@ Behavior:
 struct AiCharacterDefinition
 ```
 
-No docblock yet.
+A character definition as the computer player reads it.
 
 Behavior:
 
-- AI character definition holding aggression, engagement, attack range and character setting scales plus the starting loadout item identifiers.
+- Difficulty scaling MUST start from these character values.
 
 ### struct AiConfig
 
@@ -88,6 +76,6 @@ None.
 
 ## Related
 
-- Uses: [ai_behaviour_types](ai_behaviour_types.md), [aiprofile](aiprofile.md), [sharedplayer](sharedplayer.md), [types](../types.md)
+- Uses: [actor_definition](actor_definition.md), [ai_behaviour_types](ai_behaviour_types.md), [aiprofile](aiprofile.md), [navigation_graph](navigation_graph.md), [sharedplayer](sharedplayer.md), [types](../types.md)
 - Used By: [Source/Ai/Nav/player](../../Source/Ai/Nav/player.md), [playerai](../../Source/Ai/playerai.md)
 - Related Blobs: none

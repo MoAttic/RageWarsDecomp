@@ -144,4 +144,70 @@ typedef struct WeaponSelectionDefinition {
     u8 padBeforeAmmoGroups[0x8C];
     s32 ammoGroups[3][8];
 } WeaponSelectionDefinition;
+
+struct PlayerWeaponsGetAmmoCapacity;
+/**
+ * A player as the ammo capacity lookup sees it.
+ * @behavior The lookup MUST use the character definition unless a match uses profile bonuses.
+ */
+struct PlayerWeaponsGetAmmoCapacity {
+    /** The player. @behavior Its definition MUST be a character definition. */
+    Player record;
+};
+typedef struct PlayerWeaponsGetAmmoCapacity PlayerWeaponsGetAmmoCapacity;
+
+struct PlayerViewRenderListNode;
+/**
+ * A listed player as first person weapon drawing sees it.
+ * @behavior Drawing MUST match the player camera against the view.
+ */
+struct PlayerViewRenderListNode {
+    /** The player. @behavior Its link MUST lead to the next listed player. */
+    Player record;
+};
+typedef struct PlayerViewRenderListNode PlayerViewRenderListNode;
+
+struct PlayerViewListNode;
+/**
+ * A listed player as third person drawing sees it.
+ * @behavior Drawing MUST skip the player whose camera is the view.
+ */
+struct PlayerViewListNode {
+    /** The player. @behavior Its link MUST lead to the next listed player. */
+    Player record;
+};
+typedef struct PlayerViewListNode PlayerViewListNode;
+
+struct Node_Weapons_EndRound;
+/**
+ * A listed player as the round end sees it.
+ * @behavior The round end MUST flag every listed player.
+ */
+struct Node_Weapons_EndRound {
+    /** The player. @behavior Its profile MUST be non null. */
+    Player record;
+};
+typedef struct Node_Weapons_EndRound Node_Weapons_EndRound;
+
+struct PlayerTimeScaleListNode;
+/**
+ * A listed player as the time scale broadcast sees it.
+ * @behavior The broadcast MUST reach every listed player.
+ */
+struct PlayerTimeScaleListNode {
+    /** The player. @behavior Its damage cooldown word MUST receive the factor. */
+    Player record;
+};
+typedef struct PlayerTimeScaleListNode PlayerTimeScaleListNode;
+
+struct PlayerPositionListNode;
+/**
+ * A listed player as the nearest player search sees it.
+ * @behavior The search MUST compare squared distances.
+ */
+struct PlayerPositionListNode {
+    /** The player. @behavior Its position MUST be current. */
+    Player record;
+};
+typedef struct PlayerPositionListNode PlayerPositionListNode;
 #endif

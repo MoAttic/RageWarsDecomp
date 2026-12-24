@@ -3,6 +3,8 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/aiprofile.h"
+#include "Common/actor_definition.h"
+#include "Common/navigation_graph.h"
 struct AiConfig;
 struct Brain;
 
@@ -12,12 +14,10 @@ extern float g_actionBurstRestartRandomRange;
 extern float g_actionBurstRandomRange;
 
 
-
 extern float g_difficultyAimPositiveJitter;
 
 struct NavigationRawByteStorage;
 typedef struct NavigationRawByteStorage NavigationRawByteStorage;
-
 
 
 extern float g_difficultyEngagementOtherMultiplier;
@@ -28,12 +28,7 @@ struct Shared_WeaponSlot;
 typedef struct Shared_WeaponSlot Shared_WeaponSlot;
 
 
-
-
 extern float g_aiCharacterSettingEasyScale;
-
-
-
 
 
 extern float g_actionBurstAlternateDelayRandomRange;
@@ -60,9 +55,7 @@ extern float g_actionPulseChanceRandomRange;
 extern float g_aiAttackRangeHardScale;
 
 
-
 extern float g_difficultyEngagementDefaultMultiplier;
-
 
 
 extern float g_actionPulseChanceBase;
@@ -71,34 +64,19 @@ extern float g_actionPulseChanceBase;
 struct Shared_Arg0;
 typedef struct Shared_Arg0 Shared_Arg0;
 
-struct Shared_Node;
-/**
- * @behavior Navigation search node holding a node key, the next node link and the actor linked to the node.
- */
-struct Shared_Node {
-    s32 nodeKey;
-    char pad4[0xC];
-    struct Shared_Node * next;
-    char pad14[0x20];
-    void * linkedActor;
-};
 
 struct Shared_Arg0;
-struct Shared_Node;
 /**
- * @behavior Navigation data header holding the point storage pointer and the list of search nodes.
+ * The navigation graph as object linking sees it.
+ * @behavior Linking MUST visit every search node of the graph.
  */
 struct Shared_Arg0 {
-    s32 * pointStorage;
-    char pad4[0x20];
-    struct Shared_Node * searchNodes;
+    /** The graph. @behavior Its points and search nodes MUST be loaded. */
+    CNavData graph;
 };
-
-
 
 
 extern float g_alternatingActionWaitRandomScale;
-
 
 
 extern float g_meterActionChanceBase;
@@ -110,8 +88,6 @@ extern float g_timedActionWaitRandomScale;
 
 extern float g_aiAggressionBaseScale;
 
-struct Shared_Node;
-typedef struct Shared_Node Shared_Node;
 
 struct NavigationRawByteStorage;
 /**
@@ -125,22 +101,16 @@ struct NavigationRawByteStorage {
 extern float g_actionBurstAlternateChance;
 
 struct Shared_WeaponSlot;
-struct ModelBlend;
 /**
- * @behavior Weapon slot view holding a position byte, the model blend pointer and the object identifier.
+ * A level actor as object linking sees it.
+ * @behavior Linking MUST match the actor type or model against the point.
  */
 struct Shared_WeaponSlot {
-    char pad0[0x8];
-    char positionBytes;
-    char pad9[0xF];
-    struct ModelBlend * model;
-    char pad1C[0xC8];
-    u16 objectId;
-    char padE6[0x2];
+    /** The actor. @behavior Its definition MUST give the model index. */
+    LevelActor actor;
 };
 
 struct Shared_WeaponSlot;
-
 
 
 struct AiController;
@@ -161,18 +131,13 @@ extern float g_portalEngagementScale;
 extern float g_aiAggressionHardScale;
 
 
-
-
 extern float g_actionBurstAlternateAngleLimit;
 
 
 extern float g_aiAttackRangeBaseScale;
 
 
-
-
 extern void Portal_UpdateMeterGatedActionBurst(void *object, void *settings);
-
 
 
 extern void Portal_UpdateCountedEffectAction(struct Brain *controller, struct AiConfig *config);
@@ -181,7 +146,6 @@ extern float g_alternatingActionTargetRange;
 
 
 extern void Portal_UpdateRandomActionPulse(void *controller, void *settings);
-
 
 
 extern void Portal_UpdateTimedActionBurst(void *controller, void *settings);
@@ -194,16 +158,32 @@ extern float g_actionBurstPrimaryAngleLimit;
 
 #include "Common/ai_behaviour_types.h"
 /**
- * @behavior AI character definition holding aggression, engagement, attack range and character setting scales plus the starting loadout item identifiers.
+ * A character definition as the computer player reads it.
+ * @behavior Difficulty scaling MUST start from these character values.
  */
 typedef struct AiCharacterDefinition {
-    u8 pad0[0x28];
+    /** Common definition header. @behavior MUST describe a character. */
+    ActorDefinitionHeader header;
+    /** Starting health. @behavior Spawning MUST shift it into health units. */
+    s32 startHealth; /* 0x18 */
+    /** Words the computer player does not read. @behavior AI code MUST NOT depend on them. */
+    s32 wordsBeforeAggression[3];
+    /** Aggression. @behavior MUST be scaled by difficulty before use. */
     f32 aggression; /* 0x28 */
+    /** Engagement. @behavior MUST be scaled by difficulty before use. */
     f32 engagement; /* 0x2C */
+    /** Attack range. @behavior MUST be scaled by difficulty before use. */
     f32 attackRange; /* 0x30 */
+    /** Character specific setting. @behavior MUST be scaled by difficulty before use. */
     f32 characterSetting; /* 0x34 */
-    u8 pad38[0x14];
-    u32 loadout[4]; /* 0x4C: word-sized item IDs; low half of [1] is the starting weapon ID. */
+    /** Words the computer player does not read. @behavior AI code MUST NOT depend on them. */
+    s32 wordsBeforeResourceFlags[3];
+    /** Resource flag bits. @behavior Resource loading MAY test them. */
+    u32 resourceFlagBits; /* 0x44 */
+    /** Word the computer player does not read. @behavior AI code MUST NOT depend on it. */
+    s32 wordBeforeLoadout;
+    /** Starting weapon item ids. @behavior The second entry's low half MUST name the starting weapon. */
+    u32 loadout[4]; /* 0x4C */
 } AiCharacterDefinition;
 /**
  * @behavior AI action timing configuration with base and spread values for primary and alternate delays, durations, countdown and meter cooldown, plus pulse chance and meter threshold.

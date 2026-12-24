@@ -20,6 +20,78 @@ Behavior:
 
 - Views a weapon definition and exposes its three groups of eight ammo entries used when picking an armed weapon.
 
+### struct PlayerWeaponsGetAmmoCapacity
+
+```c
+struct PlayerWeaponsGetAmmoCapacity
+```
+
+A player as the ammo capacity lookup sees it.
+
+Behavior:
+
+- The lookup MUST use the character definition unless a match uses profile bonuses.
+
+### struct PlayerViewRenderListNode
+
+```c
+struct PlayerViewRenderListNode
+```
+
+A listed player as first person weapon drawing sees it.
+
+Behavior:
+
+- Drawing MUST match the player camera against the view.
+
+### struct PlayerViewListNode
+
+```c
+struct PlayerViewListNode
+```
+
+A listed player as third person drawing sees it.
+
+Behavior:
+
+- Drawing MUST skip the player whose camera is the view.
+
+### struct Node_Weapons_EndRound
+
+```c
+struct Node_Weapons_EndRound
+```
+
+A listed player as the round end sees it.
+
+Behavior:
+
+- The round end MUST flag every listed player.
+
+### struct PlayerTimeScaleListNode
+
+```c
+struct PlayerTimeScaleListNode
+```
+
+A listed player as the time scale broadcast sees it.
+
+Behavior:
+
+- The broadcast MUST reach every listed player.
+
+### struct PlayerPositionListNode
+
+```c
+struct PlayerPositionListNode
+```
+
+A listed player as the nearest player search sees it.
+
+Behavior:
+
+- The search MUST compare squared distances.
+
 ## Functions
 
 None.

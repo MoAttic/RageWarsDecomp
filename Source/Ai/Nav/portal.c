@@ -596,18 +596,18 @@ void Portal_LinkNavigationObjects(Shared_Arg0 *graph)
   u32 compare_id;
   Shared_WeaponSlot *candidateActor;
   NavigationPoint *navigationPoint;
-  Shared_Node *searchNode;
+  NavigationSearchNode *searchNode;
   Shared_WeaponSlot *nearestActor;
   Shared_World *ww;
-  searchNode = graph->searchNodes;
+  searchNode = graph->graph.searchNodes.head;
   ww = &g_world;
   if (searchNode != 0)
   {
     emptyDistance = g_navigationObjectLinkDistanceLimits[0];
     do
     {
-      pointStorage = graph->pointStorage;
-      navigationPoint = (NavigationPoint *) (&((NavigationRawByteStorage *) pointStorage)->bytes[(searchNode->nodeKey * (*pointStorage)) + 8]);
+      pointStorage = (s32 *)graph->graph.points;
+      navigationPoint = (NavigationPoint *) (&((NavigationRawByteStorage *) pointStorage)->bytes[(searchNode->key * (*pointStorage)) + 8]);
       if (navigation_point_flags(navigationPoint) & 1)
       {
         nearestDistance = g_navigationObjectLinkDistanceLimits[1];
@@ -624,19 +624,19 @@ void Portal_LinkNavigationObjects(Shared_Arg0 *graph)
               compare_id = navigation_point_object_id(navigationPoint);
               if (compare_id == 1614)
               {
-                candidateObjectId = candidateActor->objectId;
+                candidateObjectId = candidateActor->actor.type;
                 goto compare;
               }
-              if (((u32) (candidateActor->objectId - 1603)) >= 2U)
+              if (((u32) (candidateActor->actor.type - 1603)) >= 2U)
               {
                 goto advance;
               }
-              candidateObjectId = Scene_GetModelIdAtIndex(ww, candidateActor->model->modelIndex);
+              candidateObjectId = Scene_GetModelIdAtIndex(ww, ((ModelBlend *)candidateActor->actor.definition)->modelIndex);
               compare_id = navigation_point_object_id(navigationPoint);
               compare:
               if (candidateObjectId == compare_id)
               {
-                candidateDistance = Graphu64_GetPointDistance(navigationPoint, &candidateActor->positionBytes);
+                candidateDistance = Graphu64_GetPointDistance(navigationPoint, &candidateActor->actor.position0);
                 if ((candidateDistance < nearestDistance) || (nearestDistance == emptyDistance))
                 {
                   if (navigationPoint)
@@ -662,11 +662,11 @@ void Portal_LinkNavigationObjects(Shared_Arg0 *graph)
           {
             if (nearestDistance < g_navigationObjectLinkDistanceLimits[2])
             {
-              searchNode->linkedActor = nearestActor;
+              searchNode->object = (Player *)nearestActor;
               goto next_node;
             }
           }
-          searchNode->linkedActor = 0;
+          searchNode->object = 0;
           navigation_point_clear_flags(navigationPoint, 1);
         }
       }

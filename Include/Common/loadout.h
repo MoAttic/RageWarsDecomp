@@ -4,58 +4,21 @@
 #include "Common/active.h"
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
-typedef struct Loadout Loadout;
-struct Player;
-struct Shared_Effect;
-struct Loadout;
-/**
- * @behavior Describes a weapon loadout and exposes the per-weapon ammo capacity table at offset 0x108.
- */
-struct Loadout {
-    char pad0[0x108];
-    int capacity[1];
-};
-struct Loadout;
-struct PlayerWeaponsGetAmmoCapacity;
-/**
- * @behavior Player view used when looking up ammo capacity, exposing the loadout pointer, character index and bot flag.
- */
-struct PlayerWeaponsGetAmmoCapacity {
-    char pad0[0x18];
-    struct Loadout *loadout;
-    char pad1C[0x5D4 - 0x1C];
-    int character;
-    char pad5D8[0x1450 - 0x5D8];
-    int isBot;
-};
-
 
 
 struct Entry190;
 /**
- * @behavior Table entry of 0x190 bytes whose first word holds an integer value and whose remainder is opaque.
+ * A health bonus stored at the 0x190 byte stride of the saved profiles.
+ * @behavior Indexing by player slot MUST step by one whole profile.
  */
 struct Entry190 {
+    /** Extra starting health. @behavior Human players MUST add it to their health. */
     s32 value;
-    u8 pad[0x18C];
+    /** Rest of the profile stride. @behavior Health bonus readers MUST NOT use it. */
+    u8 profileStrideRemainder[0x18C];
 };
 
 struct CacheResourceNode;
-
-
-struct PlayerViewRenderListNode;
-/**
- * @behavior Linked list node for a player view, carrying the model kind, the view pointer and the next node.
- */
-struct PlayerViewRenderListNode {
-    char pad0[0xE4];
-    u16 modelKind;
-    char padE4[0x5DC - 0xE4 - sizeof(u16)];
-    void * view;
-    char pad5DC[0x16E0 - 0x5DC - sizeof(void*)];
-    void * next;
-};
-
 
 
 struct Entry190;
@@ -70,64 +33,9 @@ struct Player;
 
 extern f32 Playerai_GetSequenceFade(struct Player *rampState);
 
-struct PlayerViewListNode;
-/**
- * @behavior Linked list node for a player, carrying the view pointer and the next node pointer.
- */
-struct PlayerViewListNode {
-    char pad0[0x5DC];
-    void * view;
-    char pad5DC[0x16E0 - 0x5DC - sizeof(void*)];
-    void * next;
-};
-
-
-struct IntegerStateD4;
-typedef struct IntegerStateD4 IntegerStateD4;
-
-
 
 extern float g_playerOwnerHeightScale;
 
-struct PlayerWeaponsGetAmmoCapacity;
-typedef struct PlayerWeaponsGetAmmoCapacity PlayerWeaponsGetAmmoCapacity;
-
-
-struct Node_Weapons_EndRound;
-/**
- * @behavior Linked list node of a player used at round end, holding the weapon state pointer and the round end timer.
- */
-struct Node_Weapons_EndRound {
-    u8 pad0[0x5D8];
-    u8 *state;
-    u8 pad5DC[0x280];
-    s32 roundEndTimer;
-    u8 pad860[0xE80];
-    struct Node_Weapons_EndRound *next;
-};
-
-
-
-struct IntegerStateD4;
-/**
- * @behavior State block whose word at offset 0xD0 is cleared to reset an integer value.
- */
-struct IntegerStateD4 {
-    unsigned char padding_0[208];
-    s32 clearedWord;
-};
-
-
-struct PlayerTimeScaleListNode;
-/**
- * @behavior Linked list node of a player holding its time scale factor at offset 0x670 and the next node pointer.
- */
-struct PlayerTimeScaleListNode {
-    char pad0[0x670];
-    f32 timeScale;
-    char pad670[0x16E0 - 0x670 - sizeof(f32)];
-    char * next;
-};
 
 extern int Playerai_SetPositionAndFloor(void *player, void *newPosition);
 
@@ -137,10 +45,7 @@ extern void *Playerai_GetPlayerByViewIndex(struct Context *context, u32 viewPlay
 extern void Playerai_UpdateHeldWeaponPose(void *player);
 
 
-
 extern float g_playerNearestLiveDistanceLimit;
-
-
 
 
 extern void Playerai_StopActiveEffect(struct Shared_Effect *effect);
@@ -152,75 +57,39 @@ struct PlayerHudEffect;
 extern void Playerai_SetTrackedRecordValue(struct PlayerHudEffect *record, int newValue);
 
 
-
-
 extern float g_playerUndefinedActorHeight;
 
-
-
-struct Node_Weapons_EndRound;
-typedef struct Node_Weapons_EndRound Node_Weapons_EndRound;
 
 struct GlobalState;
 typedef struct GlobalState GlobalState;
 
 
-
-
-struct PlayerPositionListNode;
-typedef struct PlayerPositionListNode PlayerPositionListNode;
-
-
-
-
-
-
-
-
-
-
-
-struct PlayerViewListNode;
-typedef struct PlayerViewListNode PlayerViewListNode;
-
-struct PlayerViewRenderListNode;
-typedef struct PlayerViewRenderListNode PlayerViewRenderListNode;
-
 struct GlobalState;
 /**
- * @behavior Global weapon state holding the primary and alternate fire modes and the restriction flags.
+ * Head of a weapon record up to its two ammo class table pointers, read as words.
+ * @behavior Fire mode lookups MUST choose by the weapon action mode.
  */
 struct GlobalState {
-    u8 pad0[0x1C];
-    s32 reservedWordFirst;
-    s32 primaryFireMode;
-    s32 alternateFireMode;
-    s32 reservedWordSecond;
-    u8 pad2C[0x28];
-    s32 restricted; /* 0x54 */
-    u8 pad58[0x10];
-    s32 restrictionActive; /* 0x68 */
+    /** Resource table of the weapon. @behavior Fire mode lookups MAY ignore it. */
+    void **resource;
+    /** Weapon model id. @behavior Fire mode lookups MAY ignore it. */
+    u16 model;
+    /** Weapon icon id. @behavior Fire mode lookups MAY ignore it. */
+    u16 icon;
+    /** Ammo capacity and alternate settings. @behavior Fire mode lookups MUST NOT change them. */
+    s16 settings[6];
+    /** Pickup availability flags. @behavior Fire mode lookups MAY ignore them. */
+    u32 flags;
+    /** Charge rate. @behavior Fire mode lookups MAY ignore it. */
+    f32 chargeRate;
+    /** Word between the rate and the tables. @behavior Fire mode lookups MUST NOT use it. */
+    s32 wordBeforeClasses;
+    /** Primary ammo class table, as a word. @behavior MUST be returned in action mode 1. */
+    s32 primaryFireMode; /* 0x20 */
+    /** Alternate ammo class table, as a word. @behavior MUST be returned in other modes. */
+    s32 alternateFireMode; /* 0x24 */
 };
 
-struct Node_Weapons_EndRound;
-
-struct PlayerTimeScaleListNode;
-typedef struct PlayerTimeScaleListNode PlayerTimeScaleListNode;
-
-struct PlayerPositionListNode;
-/**
- * @behavior Linked list node of a player holding its X, Y and Z position and the next node pointer.
- */
-struct PlayerPositionListNode {
-    char pad0[0x8];
-    f32 positionX;
-    char pad8[0xC - 0x8 - sizeof(f32)];
-    f32 positionY;
-    char padC[0x10 - 0xC - sizeof(f32)];
-    f32 positionZ;
-    char pad10[0x16E0 - 0x10 - sizeof(f32)];
-    void * next;
-};
 
 extern float g_playerDefaultOwnerHeight;
 #endif

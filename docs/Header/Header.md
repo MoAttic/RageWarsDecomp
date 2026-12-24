@@ -887,11 +887,10 @@ Page: [hud_effects](../Include/Common/hud_effects.md)
 
 Page: [integerstate2c](../Include/Common/integerstate2c.md)
 
-- [integerstate2c struct Shared_Node](../Include/Common/integerstate2c.md#struct-shared_node): No docblock yet.
-- [integerstate2c struct Shared_Arg0](../Include/Common/integerstate2c.md#struct-shared_arg0): No docblock yet.
+- [integerstate2c struct Shared_Arg0](../Include/Common/integerstate2c.md#struct-shared_arg0): The navigation graph as object linking sees it.
 - [integerstate2c struct NavigationRawByteStorage](../Include/Common/integerstate2c.md#struct-navigationrawbytestorage): No docblock yet.
-- [integerstate2c struct Shared_WeaponSlot](../Include/Common/integerstate2c.md#struct-shared_weaponslot): No docblock yet.
-- [integerstate2c struct AiCharacterDefinition](../Include/Common/integerstate2c.md#struct-aicharacterdefinition): No docblock yet.
+- [integerstate2c struct Shared_WeaponSlot](../Include/Common/integerstate2c.md#struct-shared_weaponslot): A level actor as object linking sees it.
+- [integerstate2c struct AiCharacterDefinition](../Include/Common/integerstate2c.md#struct-aicharacterdefinition): A character definition as the computer player reads it.
 - [integerstate2c struct AiConfig](../Include/Common/integerstate2c.md#struct-aiconfig): No docblock yet.
 
 ## Include/Common/label.h
@@ -1006,16 +1005,8 @@ Page: [lldivresult](../Include/Common/lldivresult.md)
 
 Page: [loadout](../Include/Common/loadout.md)
 
-- [loadout struct Loadout](../Include/Common/loadout.md#struct-loadout): No docblock yet.
-- [loadout struct PlayerWeaponsGetAmmoCapacity](../Include/Common/loadout.md#struct-playerweaponsgetammocapacity): No docblock yet.
-- [loadout struct Entry190](../Include/Common/loadout.md#struct-entry190): No docblock yet.
-- [loadout struct PlayerViewRenderListNode](../Include/Common/loadout.md#struct-playerviewrenderlistnode): No docblock yet.
-- [loadout struct PlayerViewListNode](../Include/Common/loadout.md#struct-playerviewlistnode): No docblock yet.
-- [loadout struct Node_Weapons_EndRound](../Include/Common/loadout.md#struct-node_weapons_endround): No docblock yet.
-- [loadout struct IntegerStateD4](../Include/Common/loadout.md#struct-integerstated4): No docblock yet.
-- [loadout struct PlayerTimeScaleListNode](../Include/Common/loadout.md#struct-playertimescalelistnode): No docblock yet.
-- [loadout struct GlobalState](../Include/Common/loadout.md#struct-globalstate): No docblock yet.
-- [loadout struct PlayerPositionListNode](../Include/Common/loadout.md#struct-playerpositionlistnode): No docblock yet.
+- [loadout struct Entry190](../Include/Common/loadout.md#struct-entry190): A health bonus stored at the 0x190 byte stride of the saved profiles.
+- [loadout struct GlobalState](../Include/Common/loadout.md#struct-globalstate): Head of a weapon record up to its two ammo class table pointers, read as words.
 
 ## Include/Common/localdecoderange.h
 
@@ -1217,6 +1208,12 @@ Page: [name](../Include/Common/name.md)
 Page: [navigation_actor_search_views](../Include/Common/navigation_actor_search_views.md)
 
 - [navigation_actor_search_views struct WeaponSelectionDefinition](../Include/Common/navigation_actor_search_views.md#struct-weaponselectiondefinition): No docblock yet.
+- [navigation_actor_search_views struct PlayerWeaponsGetAmmoCapacity](../Include/Common/navigation_actor_search_views.md#struct-playerweaponsgetammocapacity): A player as the ammo capacity lookup sees it.
+- [navigation_actor_search_views struct PlayerViewRenderListNode](../Include/Common/navigation_actor_search_views.md#struct-playerviewrenderlistnode): A listed player as first person weapon drawing sees it.
+- [navigation_actor_search_views struct PlayerViewListNode](../Include/Common/navigation_actor_search_views.md#struct-playerviewlistnode): A listed player as third person drawing sees it.
+- [navigation_actor_search_views struct Node_Weapons_EndRound](../Include/Common/navigation_actor_search_views.md#struct-node_weapons_endround): A listed player as the round end sees it.
+- [navigation_actor_search_views struct PlayerTimeScaleListNode](../Include/Common/navigation_actor_search_views.md#struct-playertimescalelistnode): A listed player as the time scale broadcast sees it.
+- [navigation_actor_search_views struct PlayerPositionListNode](../Include/Common/navigation_actor_search_views.md#struct-playerpositionlistnode): A listed player as the nearest player search sees it.
 
 ## Include/Common/navigation_graph.h
 
