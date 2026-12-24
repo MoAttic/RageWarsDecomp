@@ -32,18 +32,20 @@ No docblock yet.
 void Playerai_HandlePlayerDeath(struct Player *player, void *attacker, s32 damageFlags, s32 state);
 ```
 
-Handles a player's death: records the kill, drops ammo pickups, starts the death state and effects and updates the round counters.
+Runs the death of a player: releases what it owns, applies game-mode rules and enters a death state.
 
 Behavior:
 
-- A killed player drops its ammo, enters the death state and credits the attacker, and the round counters change.
+- Clears controller profile mode, stun (cooldown), force marker (zoom), damage timers, sound handles and list-two particle effects, and dispatches links on the attacker. When the flow is active and the dead profile is character 14, counts it and revives or re-places players by m_nTalsetLives; below 3 it enters state 46 and returns. Otherwise, with frontend settings.local, drops an ammo pickup, returns the frag tag marker and cancels delayed damage this player caused. Then plays death sounds, may spawn a gib effect and sets a death state.
 
 Parameters:
 
 - `player`: Player that died.
-- `attacker`: Attacker that caused the death.
-- `damageFlags`: Damage flags of the killing hit.
-- `state`: State the player enters.
+- `attacker`: Attacker passed to the link dispatch and to each state change.
+- `damageFlags`: Flags of the killing hit; bits 0x4000, 0x1000 and 0x200 select overkill and death states.
+- `state`: Death state to force, or -1 to choose one from pose, speed, flags and specialState.
+
+Note: The pickup carries a random share of one of the three ammo types; no drop happens if the share is 0 or the model is one of the first two special ids. The dead player's ammo counts are not reduced here.
 
 ### Player_ApplyPlayerDamage
 
@@ -51,19 +53,22 @@ Parameters:
 void Player_ApplyPlayerDamage(void *player, void *attacker, s32 amount, s32 damageFlags, s32 kind);
 ```
 
-Applies damage to a player unless a sequence, round end, freeze or shield blocks it, scaling by mount and kind and starting the death on zero health.
+Applies damage to a player, honouring protections and shields, and starts death when health reaches zero.
 
 Behavior:
 
-- Damage lowers a player's health unless a sequence, shield, freeze or round end shields it, and zero health starts the death.
+- Does nothing during a cinema sequence, round end or frozen world, in pose 0 or 1, or (unless kind is 32) while settings flag 1 or damageCooldown is set. A mount cuts damage to a fifth. The character 11 Bastille shield absorbs it and on breaking sets its timer and state 45. Writes health and overkill, may move a flag-0x100 player to a spawn point on crossing half, quarter or eighth health, plays a hurt sound at random, and on death calls Playerai_HandlePlayerDeath. A survivor gets a low health message, rumble and a damage screen effect.
 
 Parameters:
 
 - `player`: Player that takes the damage.
-- `attacker`: Attacker that dealt the damage.
-- `amount`: Damage amount.
-- `damageFlags`: Damage flags.
-- `kind`: Damage kind.
+- `attacker`: Attacker forwarded to the death handler.
+- `amount`: Damage in 24.8 fixed point health.
+- `damageFlags`: Damage flags, forwarded to the death handler.
+- `kind`: Death state forwarded to the death handler (-1 lets it choose); 32 bypasses the flag and cooldown.
+
+Note: In VERSION_DE and VERSION_EU_X the shield applies only to computer players with profile enabled set.
+Note: The counter passed to Playerai_AddCappedEventCounter is amount times 15 capped at 100; amount is 24.8 fixed point, so nearly any hit saturates it.
 
 ### Playerai_ApplyProjectileStatus
 
@@ -71,18 +76,20 @@ Parameters:
 void Playerai_ApplyProjectileStatus(void *playerObject, void *linkedActor, s32 statusArg, void *projectileEvent);
 ```
 
-Applies a projectile's status effect to a player that is alive and not in cooldown, raising its stun, flags or effect timers.
+Applies the special effect of a projectile type to a living, unprotected player.
 
 Behavior:
 
-- A projectile that hits a living player outside its cooldown stuns it or sets status effect timers.
+- Ignored when health is 0, in a round end state, during damageCooldown, behind the character 11 Bastille shield or with reactionFlags 0x8000. By particle type: 1019/1229, 1021/1231 and 1022/1232 drain 0.1, 0.125 and 0.3 reserve; 1074/1251 start an inflator damage timer; 1032/1248 add 0.25 reaction reserve; 1049/1235 start the source effect; 297 clears stun and pending, records the reaction owner and enters state 38.
 
 Parameters:
 
 - `playerObject`: Player that is hit.
-- `linkedActor`: Actor linked to the projectile.
-- `statusArg`: Status argument.
-- `projectileEvent`: Projectile particle event.
+- `linkedActor`: Not used.
+- `statusArg`: Not used.
+- `projectileEvent`: Projectile particle; its type selects the effect and its owner is credited.
+
+Note: In VERSION_DE and VERSION_EU_X the shield blocks the effect only when the profile enabled byte is set.
 
 ### Player_DrawRedMarkerPrism
 
@@ -90,16 +97,16 @@ Parameters:
 void Player_DrawRedMarkerPrism(Player *player, void *camera);
 ```
 
-Draws the red marker prism of a player with its buffered view matrix.
+Draws the red translucent beam of a player's sight, and its dot when the aim ray has a target.
 
 Behavior:
 
-- A red prism shows above the player on screen.
+- When overlayState is nonzero, loads lasers[g_lightingBufferIndex], rewrites the eight vertices of g_playerDeathEffectVertices (alpha 150 and 100) and appends eight triangles to the display list. When aimTarget is set it also draws Fx_DrawRedParticleQuad with dots[g_lightingBufferIndex].
 
 Parameters:
 
-- `player`: Player view with the marker and matrices.
-- `camera`: Camera, unused.
+- `player`: Player holding the matrices built by Player_BuildAimMarkerMatrices.
+- `camera`: Not used.
 
 ### Player_DrawPlayerModel
 
@@ -107,16 +114,16 @@ Parameters:
 void Player_DrawPlayerModel(void *player, void *camera);
 ```
 
-Samples the lighting at the player's position, picks its model and queues it for drawing.
+Lights, selects the model for and draws a player's body, plus its sight beam while alternate fire is held.
 
 Behavior:
 
-- The player's body is drawn lit by the light at its position.
+- Samples world lighting above the player into lighting[g_lightingBufferIndex]. Uses model 102, or when g_gameSettings.local is set the frag tag model for a marker carrier with g_resultExitPending set, else the character model and profile variant. Sets two-cycle mode, fog and clip ratio, draws the actor and calls Player_DrawRedMarkerPrism when the overlay word is nonzero.
 
 Parameters:
 
 - `player`: Player to draw.
-- `camera`: Camera, unused.
+- `camera`: View passed to the actor and marker drawing.
 
 ### Player_DrawHeldWeapon
 
@@ -124,16 +131,16 @@ Parameters:
 void Player_DrawHeldWeapon(void *player, GameplayCamera *camera);
 ```
 
-Draws the held weapon's scope overlay and model inside the camera view rectangle.
+Draws the first person weapon model of a player over a freshly cleared depth rectangle.
 
 Behavior:
 
-- The first person weapon and its scope overlay appear inside the viewing rectangle of the player's screen.
+- Does nothing when selectedAction is -1 or respawnHealth is 0. Otherwise sets texture filtering, clears depth in the rectangle given by the weapon's scopeBounds scaled into the camera view, changes fog and clip settings, and draws actorParts[1].
 
 Parameters:
 
-- `player`: Player whose selected weapon is drawn.
-- `camera`: Camera whose view rectangle is used.
+- `player`: Player whose weapon is drawn.
+- `camera`: Camera supplying view size, origin and monochrome flag.
 
 ### Weapons_TargetShielded
 
@@ -141,13 +148,17 @@ Parameters:
 static inline s32 Weapons_TargetShielded(NavActor *target);
 ```
 
-Reports whether the target's view has an active shield.
+Tells whether a target's screen view currently has its shield on.
+
+Behavior:
+
+- Reads target->player.view and its shieldActive field.
 
 Parameters:
 
-- `target`: Target view to test.
+- `target`: Target to test; it must be a player, since the player view pointer is read.
 
-Returns: 1 when shielded, otherwise 0.
+Returns: 1 when the view exists and shieldActive is nonzero, otherwise 0.
 
 ### Playerai_CanLockTarget
 
@@ -155,18 +166,20 @@ Returns: 1 when shielded, otherwise 0.
 s32 Playerai_CanLockTarget(Player *attacker, NavActor *target);
 ```
 
-Checks whether the attacker's current weapon can lock onto the target, by weapon, target kind, state and obstruction.
+Decides whether the attacker's selected weapon may lock onto a target.
 
 Behavior:
 
-- A target can be locked only when the weapon supports locking, the target kind and state allow it, and nothing blocks the line.
+- Weapon 18 accepts player targets (flags 0x300000) with definition flag 0x20, and kind 1 actors with definition flags 0x2400, excluding some animation markers, with a clear eye line. Otherwise kind 4 needs an active target in clear line, kind 11 needs an active, unshielded target outside markers 18 and 38, and every other kind is refused.
 
 Parameters:
 
-- `attacker`: Attacker with the weapon id.
-- `target`: Target to test.
+- `attacker`: Player whose selectedAction and motion state are used.
+- `target`: Candidate target; its definition must be valid.
 
 Returns: 1 when the target can be locked, otherwise 0.
+
+Note: The kind 11 path performs no line of sight test.
 
 ### Playerai_ComputeAimRotation
 
@@ -174,19 +187,21 @@ Returns: 1 when the target can be locked, otherwise 0.
 CQuatern Playerai_ComputeAimRotation(DraftAimPlayer *player, DraftAimPlayer **target, CVector3 *targetPosition);
 ```
 
-Searches the other players for the best aim target and returns the rotation that aims at it, recording the target and its position.
+Original bug: Only the world candidate loop records the direction used for the rotation axis. When the best target comes from the player list loop, the axis is built from a zero vector, so no turn toward that player is produced.
+
+Finds the lockable target closest to the aim direction inside the weapon's cone and bends the aim toward it.
 
 Behavior:
 
-- Auto aim picks the best opponent in range and the caller gets the rotation that points at that opponent.
+- Scans the player list (only when frontend settings.local is set) and g_playerAimCandidateActors, keeping the best dot product above the cosine of the scaled weapon angle. Writes the chosen target and its aim point, stores a sine in g_turretAimSine and returns the facing quaternion rotated part of the way to the target.
 
 Parameters:
 
 - `player`: Aiming player.
-- `target`: Receives the chosen target.
-- `targetPosition`: Receives the target position.
+- `target`: Receives the chosen target, or NULL.
+- `targetPosition`: Receives the target's aim point, or zero.
 
-Returns: The aim rotation quaternion.
+Returns: The bent aim rotation; the default (0, 0, 0, g_playerAimDefaultRotationW) without a target.
 
 ### aimAbs
 
@@ -194,11 +209,15 @@ Returns: The aim rotation quaternion.
 static inline f32 aimAbs(f32 value);
 ```
 
-Returns the absolute value of a float.
+Gives the magnitude of a float.
+
+Behavior:
+
+- Returns the value negated when it is below zero, otherwise unchanged.
 
 Parameters:
 
-- `value`: Value to take the absolute of.
+- `value`: Input value.
 
 Returns: The absolute value.
 
@@ -208,17 +227,17 @@ Returns: The absolute value.
 void Player_BuildAimMarkerMatrices(Player *player, CVector3 *target, CVector3 *normal);
 ```
 
-Builds a player's aim marker matrices for the current buffer, a beam from the eye to the target oriented by the surface normal.
+Builds the matrices that draw a player's sight: the eye line, the weapon beam and the surface dot.
 
 Behavior:
 
-- The aim marker beam stretches from the player's eye to where the aim lands and lies flat on the hit surface.
+- Writes beams[], lasers[] and, when a normal is given, dots[] at g_lightingBufferIndex, and sets overlayState to 1. The eye comes from the view position or Player_GetPlayerViewTranslation. The weapon beam runs from actorParts[0].secondaryAttachmentPosition toward aimPoint2, with its height lowered by the eye offset when a view exists.
 
 Parameters:
 
-- `player`: Player whose marker matrices are built.
-- `target`: Target point of the beam.
-- `normal`: Surface normal at the target.
+- `player`: Player whose marker matrices are written.
+- `target`: World point where the eye line ends and the dot is placed.
+- `normal`: Surface normal that orients the dot, or NULL to leave the dot matrix unchanged.
 
 ### Playerai_UpdateAimAndLockMarker
 
@@ -226,11 +245,13 @@ Parameters:
 void Playerai_UpdateAimAndLockMarker(AimPlayer *player);
 ```
 
-Updates a player's aim and lock marker: traces the aim ray, finds a lockable target, springs the aim toward it and builds the marker.
+Pointer hazard: Reads g_collisionCurrentActor->vecF0 for the dot normal even when the sweep reported no hit.
+
+Updates a player's aim point, target lock and crosshair positions for the frame.
 
 Behavior:
 
-- Each frame the aim follows the stick, eases toward a lockable target and shows the marker where the shot would land.
+- Casts aim rays from the view, writing aim, target and aim2 and, when enabled, the sight matrices. Chooses the crosshair icon from the weapon and fire mode. Weapons 1 and 18 lock a target through a lockState machine with a delay; other weapons with an active controller only bend player->rotation. Springs the smooth and out positions toward the aim and writes aimModelResource and lockedAimModelResource.
 
 Parameters:
 
@@ -242,20 +263,20 @@ Parameters:
 void Playerai_DrawProjectedAimIcon(PlayerCamera *view, CVector3 *point, s32 icon, f32 frame, f32 scale, f32 size);
 ```
 
-Projects a world point to the screen and draws an aim icon there, or at the view center for the fixed icons.
+Draws an aim icon at a projected world point, or at the view centre for the fixed crosshair icons.
 
 Behavior:
 
-- An aim icon appears over a world point on screen, or in the middle of the view for icons that never move.
+- Icons 700, 730, 740 and 751 to 754 go to the viewport centre. Others are drawn only when the point passes the view plane test and projects within 64 pixels of the screen, remapped into the viewport when g_gameSettings.local is set. Draws with OnScreen_DrawSpriteResource.
 
 Parameters:
 
-- `view`: View with the viewport and projection.
+- `view`: View with viewport and view plane.
 - `point`: World point to project.
-- `icon`: Icon id.
-- `frame`: Icon frame.
-- `scale`: Icon scale.
-- `size`: Icon size.
+- `icon`: Sprite resource id.
+- `frame`: Sprite frame or animation time.
+- `scale`: Half extent used to centre the sprite.
+- `size`: Sprite scale factor on both axes.
 
 ### Playerai_DrawAimHud
 
@@ -263,16 +284,16 @@ Parameters:
 void Playerai_DrawAimHud(Player *player, void *view);
 ```
 
-Draws the aim HUD icons of a player: lock markers, crosshair and zoom, unless a mode or state hides them.
+Draws a player's lock marker and crosshair unless the mode or state hides them.
 
 Behavior:
 
-- The player sees the lock markers, crosshair and zoom icons unless the current mode or state hides them.
+- Always advances player->timer. Returns when controllerMode is 0, for a remote-1 profile in frag tag, in pose 39, for gear 2 with weapon 3, or while the frontend is active. Replaces icon 730 in reservedWord798 by 751, 753 or 770 by gear and model, resetting the icon timer, then draws the icons in reservedWord7B8 and reservedWord798, hiding icon 730 by g_playerAimHudEnabled when frontend settings.local is set.
 
 Parameters:
 
-- `player`: Player whose aim state is drawn.
-- `view`: View the HUD is drawn in.
+- `player`: Player whose aim icons are drawn.
+- `view`: View the icons are drawn in.
 
 ### placePlayerLight
 
@@ -280,15 +301,19 @@ Parameters:
 static inline void placePlayerLight(struct Player *player, CDLight *light, f32 offsetZ, const f32 *heightScale, const f32 *radius);
 ```
 
-Places an effect light in front of the player along its aim and sets its height and radius.
+Enables a dynamic light and positions it relative to a player's aim.
+
+Behavior:
+
+- Rotates (0, 0, offsetZ) by the actor aim, adds the player position, raises it by actor height times *heightScale, and stores the integer coordinates, m_bEnabled = 1 and m_ColorFade = *radius.
 
 Parameters:
 
 - `player`: Player the light follows.
-- `light`: Light to place and enable.
-- `offsetZ`: Forward offset of the light.
-- `heightScale`: Scale of the actor height used for the light height.
-- `radius`: Radius stored as the light color fade.
+- `light`: Light to fill; MUST NOT be NULL.
+- `offsetZ`: Forward offset along the aim.
+- `heightScale`: Fraction of the actor height for the light height.
+- `radius`: Value stored in m_ColorFade.
 
 ### Player_UpdatePlayerEffectLights
 
@@ -296,16 +321,16 @@ Parameters:
 void Player_UpdatePlayerEffectLights(struct Player *player, void *actor);
 ```
 
-Keeps the timer and special mode lights in step with the player's state.
+Keeps a player's timed and mode dynamic lights allocated, placed and flickering.
 
 Behavior:
 
-- Lights around the player appear and fade with the active timers and special modes.
+- With settings flag 0x4000 it zeroes rangeTimer and keeps light rangeNodes[2], toggling its pattern when actionFlags 0x20 is set; without the flag it releases that light. While rangeTimer is nonzero it keeps lights 0 and 1 and flickers them at random near the end; otherwise it releases them.
 
 Parameters:
 
 - `player`: Player whose lights are updated.
-- `actor`: Actor, unused.
+- `actor`: Not used.
 
 ### Playerai_DrawAmmoCounters
 
@@ -313,16 +338,16 @@ Parameters:
 void Playerai_DrawAmmoCounters(PowerHudPlayer *player, GameplayCamera *view);
 ```
 
-Draws the ammo counters of a power HUD player with animated movers and numbers.
+Draws the three ammo counters of the power HUD and restarts their slide animation when a count changes.
 
 Behavior:
 
-- The ammo counters of the power HUD slide in and show the current counts as numbers.
+- Starts a mover script for each counter whose count differs from its last value or has its refresh flag set, choosing scripts by Frontend_GetScreenMode, and records the value. When the selected weapon has an ammo icon and weapon is below 18, draws icons 3050 to 3052 with the counts for counters that have an object and state.
 
 Parameters:
 
-- `player`: Power HUD player with the counters.
-- `view`: HUD view with the viewport size.
+- `player`: Power HUD view of the player.
+- `view`: Screen view giving size and origin.
 
 ### try_jump_Player_UpdateFlyMode
 
@@ -330,14 +355,18 @@ Parameters:
 static inline s32 try_jump_Player_UpdateFlyMode(Player *player, BodyPlayerUpdateStandingState *body);
 ```
 
-Enters state 5 when the jump input is pressed on solid ground and the player is not stunned.
+Starts a jump from the standing state when input, surface and timers allow it.
+
+Behavior:
+
+- Enters state 5 when chargeEnabled is 0, jumpDelay is at most 11.25, body flags 0xC0000 are clear, the surface has flag 2, actionFlags 0x10 is set and the player has no stun cooldown.
 
 Parameters:
 
 - `player`: Player to test.
-- `body`: Body with the flags and surface.
+- `body`: Body with the flags and surface; its surface MUST NOT be NULL.
 
-Returns: 1 when the jump started, otherwise 0.
+Returns: 1 when state 5 was requested, otherwise 0.
 
 ### Player_UpdateFlyMode
 
@@ -345,16 +374,16 @@ Returns: 1 when the jump started, otherwise 0.
 void Player_UpdateFlyMode(void *player, void *bodyActor);
 ```
 
-Updates the fly mode: eases the yaw, pitch and lean from the controller, handles thrust and applies the motion.
+Runs one frame of free flight: steering, thrust, vertical movement and the exit combination.
 
 Behavior:
 
-- A flying player turns, pitches and leans smoothly with the stick and thrusts through the air.
+- Eases body yaw and pitchOffset from the stick, accelerates or decays forward and lateral speed, rises on input 0x10 and falls on 0x2020, adds the frame's motion to previousPosition and updates the floor polygon. When pose is 1 and all of input 0xE000 is held with an 0xE000 action bit, enters state 2 and posts the fly mode off message. Also sets pose 1 from 0 once no 0xE000 input is held, and zeroes lean.
 
 Parameters:
 
 - `player`: Player in fly mode.
-- `bodyActor`: Body whose orientation is eased.
+- `bodyActor`: Body actor whose yaw, vertical speed and floor are updated.
 
 ### Player_UpdateStandingState
 
@@ -362,16 +391,18 @@ Parameters:
 void Player_UpdateStandingState(Player *player, BodyPlayerUpdateStandingState *body);
 ```
 
-Updates the standing state: sway, view angles, jump, thrust and the transitions to other movement states.
+Runs one frame of the standing state: view, jump, transition to walking and idle animation.
 
 Behavior:
 
-- A standing player sways, turns, jumps and thrusts on the ground, and leaves the state for walking, wading or swimming when conditions change.
+- Updates weapon sway and view angles (table chosen by crouchDepth over 5.12), may jump to state 5, and enters state 3 on strafe input or forward input (unless chargeEnabled is 2). Unless a listed one-shot animation is unfinished, picks the idle animation: fidgets 1 and 2 for the frag tag model, turn or 0xC0000 flag animations otherwise.
 
 Parameters:
 
 - `player`: Standing player.
-- `body`: Body with the heading and flags.
+- `body`: Body with heading and flags.
+
+Note: After requesting state 3 the function still overwrites the animation.
 
 ### Playerai_UpdateWalkingMovement
 
@@ -379,16 +410,18 @@ Parameters:
 void Playerai_UpdateWalkingMovement(void *playerContext, void *bodyContext);
 ```
 
-Updates walking: eases the roll, view angles and thrust, handles crouch, jumping and the transitions to other movement states.
+Runs one frame of ground movement: view, thrust, jump, stop and the walk or strafe animation.
 
 Behavior:
 
-- A walking player eases its turn and roll, crouches, jumps and thrusts forward, and switches state when the ground or input changes.
+- Eases lean to 0, updates view angles and ground thrust with tables chosen by crouchDepth, and may jump to state 5. When both speeds are 0 enters state 2. Advances soundTime on body flags 0x4000, then picks the animation by model, body flags 0xC0000 and whether forward or lateral speed dominates, letting fire animations 24150 and up play for a set time first.
 
 Parameters:
 
-- `playerContext`: Player that walks.
-- `bodyContext`: Body with the position and yaw.
+- `playerContext`: Walking player.
+- `bodyContext`: Body with flags and definition.
+
+Note: The step timer is only advanced and wrapped here; no step sound is played. The state change to 2 does not stop the animation selection that follows.
 
 ### try_jump_Player_UpdateWadingState
 
@@ -396,14 +429,18 @@ Parameters:
 static inline s32 try_jump_Player_UpdateWadingState(Player *player, BodyPlayerUpdateWadingState *body);
 ```
 
-Enters state 5 when the jump input is pressed on solid ground and the player is not stunned.
+Starts a jump from the wading state when input, surface and timers allow it.
+
+Behavior:
+
+- Enters state 5 when chargeEnabled is 0, jumpDelay is at most 11.25, body flags 0xC0000 are clear, the surface has flag 2, actionFlags 0x10 is set and the player has no stun cooldown.
 
 Parameters:
 
-- `player`: Player to test.
-- `body`: Body with the flags and surface.
+- `player`: Wading player.
+- `body`: Body with the flags and surface; its surface MUST NOT be NULL.
 
-Returns: 1 when the jump started, otherwise 0.
+Returns: 1 when state 5 was requested, otherwise 0.
 
 ### Player_UpdateWadingState
 
@@ -411,16 +448,16 @@ Returns: 1 when the jump started, otherwise 0.
 void Player_UpdateWadingState(Player *player, BodyPlayerUpdateWadingState *body);
 ```
 
-Updates the wading state: picks the idle or moving mode, updates view angles and thrust and leaves the state on a flag change.
+Runs one frame of wading: movement, water exit, dive input, camera sway, jump and animation.
 
 Behavior:
 
-- A wading player moves through shallow water with its own idle and moving poses and leaves the state when the water flag changes.
+- Sets pose 9 when still or 10 when moving, updates view and thrust, and enters state 3 when body flag 0x2000 is gone. Looking down past 40 degrees while moving forward lowers previousPosition.y by 10.24 and sets g_globalGameplayFlags bit 0x100000, otherwise clears it. Writes sway, tries to jump, then sets the animation and plays the stroke sound while moving.
 
 Parameters:
 
 - `player`: Wading player.
-- `body`: Body with the flags.
+- `body`: Body with flags and position.
 
 ### Player_UpdateFloatingState
 
@@ -428,16 +465,16 @@ Parameters:
 void Player_UpdateFloatingState(Player *player, BodyPlayerUpdateFloatingState *body);
 ```
 
-Updates the floating state: picks the idle or moving mode, sways the view and updates flying thrust.
+Runs one frame of floating in water: view sway, thrust, leaving the water and swim sounds.
 
 Behavior:
 
-- A floating player bobs in place or drifts with flying thrust, and the view sways with it.
+- Sets pose 11 when still or 12 when moving, updates view angles, sway and flying thrust. After 2 time units without body flag 0x1000 it plays sound 734, clears surfaced and enters state 2 (body flags 3) or 10. Sets animation 20, 2210 or 2215 by speed and, while moving, plays stroke sounds on a randomised timer.
 
 Parameters:
 
 - `player`: Floating player.
-- `body`: Body with the flags.
+- `body`: Body with flags, stroke counter and position.
 
 ### Player_UpdateSwimmingState
 
@@ -445,16 +482,18 @@ Parameters:
 void Player_UpdateSwimmingState(Player *player, Player *body);
 ```
 
-Updates swimming turn, pitch, stride motion, sounds and animation.
+Runs one frame of movement on a surface with body flag 0x100: turning, pitch, strides, jump off and animation.
 
 Behavior:
 
-- A swimming player turns and pitches with the stick, strokes forward and makes swimming sounds and animation.
+- Without flag 0x100 it levels the view, backs the player off if InstHdr_GetActorMotionState is 0 and enters state 5. Otherwise steers within limits, may jump off with a displacement, accelerates forward and strafe speeds, moves previousPosition, and at each stride flips the roll side, damps speed and, when g_gameSettings.local is set, plays a surface sound. Sets animation 2620/2630 (24103/24104 for the special table).
 
 Parameters:
 
-- `player`: Swimming player.
-- `body`: Body of the player.
+- `player`: Player in this state.
+- `body`: Body with flags, heading and position.
+
+Note: The tuning symbols read here are the g_playerClimb set.
 
 ### Playerai_ResetPlayerAfterDeath
 
@@ -462,16 +501,18 @@ Parameters:
 void Playerai_ResetPlayerAfterDeath(Player *player, Player *body);
 ```
 
-Resets a player after death: clears its motion, releases handles and opens the death dialog or starts the respawn by slot and mode.
+Pointer hazard: The mode 14 player pointer is NULL when none exists among the first 8, yet it is dereferenced or passed to Player_PlacePlayerForRound.
+
+Stops a dead player and offers the death or respawn dialog, reviving the squad when all are down.
 
 Behavior:
 
-- A dead player is cleared of motion and handles, then either sees the death dialog or respawns, depending on slot and mode.
+- Clears actorMotionWords and sound handles. With g_gameSettings.local, a human gets the dialog for slot 0 to 3, and in an enabled mode with every active player at 0 health, players are placed for a new round by m_nTalsetLives and the mode 14 player. Otherwise a player with a view gets one of two respawn dialogs by respawnHealth.
 
 Parameters:
 
-- `player`: Player to reset.
-- `body`: Body view with the motion.
+- `player`: Dead player.
+- `body`: Body whose motion words are cleared.
 
 ### Playerai_TryStartPlayerSequence
 
@@ -479,17 +520,17 @@ Parameters:
 void Playerai_TryStartPlayerSequence(Player *playerActor, void *bodyActor, s32 sequenceType);
 ```
 
-Starts a player sequence of the given type when the model record and state allow it, and enters the matching player state.
+Plays a scripted camera sequence for a player when the world, player and model allow it.
 
 Behavior:
 
-- A scripted sequence takes over the player only when its model and current state allow it, and otherwise nothing changes.
+- Refuses when world visibility is enabled, sequenceFlags has 0x8000, there are 2 or more players, the type is 12, or the model record forbids it (0x1000000, or 0x80000 except types 20, 30, 40). Stores the result in shortSequenceState. If allowed, type 50 saves view bytes, and the track is requested for g_playerSequenceActor. In all cases copies the scale of actor definition 3141, when found, into the player.
 
 Parameters:
 
-- `playerActor`: Player with the model record pointer.
-- `bodyActor`: Body passed to the state change.
-- `sequenceType`: Sequence type to start.
+- `playerActor`: Player with the model pointer, view and scale.
+- `bodyActor`: Not used.
+- `sequenceType`: Cinema track type.
 
 ### Playerai_UpdateTravelSequence
 
@@ -497,16 +538,16 @@ Parameters:
 void Playerai_UpdateTravelSequence(Player *player, void *body);
 ```
 
-Updates a travel sequence: adjusts the view angles, turns the player toward the travel target yaw and advances the travel time.
+Flies a player along an arc to a travel target while turning to the travel heading.
 
 Behavior:
 
-- During a travel sequence the player turns toward the travel heading while the sequence timer runs.
+- Updates view angles. With a target in effectModel, advances travelElapsed, turns heading and actorParts[1].yaw toward modelDistance by the shorter way, and while elapsed is below duration times 15 sets previousPosition on a parabola from effectPosition to the target. Without a target or when time is up, enters state 2.
 
 Parameters:
 
-- `player`: Player on the travel sequence.
-- `body`: Body passed to the view update.
+- `player`: Travelling player.
+- `body`: Body passed to the view update and state change.
 
 ### Playerai_UpdateMountedMovement
 
@@ -514,16 +555,16 @@ Parameters:
 void Playerai_UpdateMountedMovement(Player *player, Player *body);
 ```
 
-Updates a mounted player's yaw and sway from the stick and a ride wave and moves the player with its mount.
+Runs one frame of riding a mount: steering with gait sway, charge input, thrust, shake and seat offset.
 
 Behavior:
 
-- A mounted player turns with the stick and sways with the ride, and travels wherever its mount goes.
+- Eases body heading and lean from the stick and a ride wave and updates view angles. Input 0x8 requests mount state 46 and sets speed. Accumulated travel past a threshold damps speed (except in state 46) and shakes the view. Applies one of two thrust tables by speed sign, and for kind810 310 computes a rotated seat offset.
 
 Parameters:
 
-- `player`: Mounted player.
-- `body`: Body with the position and yaw.
+- `player`: Riding player; mount MUST NOT be NULL.
+- `body`: Body with heading and position.
 
 ### Playerai_UpdateHazardDamage
 
@@ -531,15 +572,17 @@ Parameters:
 void Playerai_UpdateHazardDamage(Player *player);
 ```
 
-Applies periodic hazard damage to a player standing in a hazard surface.
+Pointer hazard: When held is not a type 1 actor with flags 0x300000, the local owner pointer is NULL and owner->options is still read.
+
+Keeps a player held by an actor until its timer ends, then releases and damages it.
 
 Behavior:
 
-- A player who stands on a hazard surface loses health at regular intervals.
+- With a view, about one frame in five flashes the screen and starts an emitter. Counts down actorParts[0].holdTime; at expiry or zero health clears weaponFlags 0x800000, enters state 2, clears held and applies damage from the holder: 0x30200 if its options have 0x200, else 0x4600, with damage flags 128.
 
 Parameters:
 
-- `player`: Player to damage.
+- `player`: Held player; held MUST NOT be NULL.
 
 ### Playerai_UpdateTargetFacing
 
@@ -547,16 +590,16 @@ Parameters:
 void Playerai_UpdateTargetFacing(void *player, void *body);
 ```
 
-Updates the view angles and turns the player toward the nearest aim target within the distance limit when line of sight allows.
+Turns a player's body toward an auto aim target while alternate fire is held.
 
 Behavior:
 
-- A player with a clear line to a nearby target turns to face it.
+- Updates view angles. When overlay is set and Playerai_ComputeAimRotation finds a target within the distance limit whose sweep is clear or hits the target, eases body yaw to the target's horizontal angle, adding a period to one angle to avoid turning the long way.
 
 Parameters:
 
-- `player`: Player that faces its target.
-- `body`: Body of the player.
+- `player`: Player facing the target.
+- `body`: Body whose yaw is turned.
 
 ### findModel
 
@@ -564,14 +607,18 @@ Parameters:
 static inline PlayerModelDefinition *findModel(s32 kind, s32 id);
 ```
 
-Looks up an actor definition by kind and id in the world.
+Looks up an actor definition in g_world by kind and id.
+
+Behavior:
+
+- Calls Scene_FindActorDefinition and casts the result to a player model definition.
 
 Parameters:
 
-- `kind`: Definition kind.
-- `id`: Definition id.
+- `kind`: Definition kind, or -1 as passed for the generic fallback.
+- `id`: Definition id, or -1 as passed for the generic fallback.
 
-Returns: The player model definition, or null.
+Returns: The definition, or NULL when the lookup finds none.
 
 ### startHealth
 
@@ -579,13 +626,17 @@ Returns: The player model definition, or null.
 static inline s32 startHealth(Player *player);
 ```
 
-Returns the player's starting health by character and game mode, plus the profile bonus for human players in mode 1.
+Computes the health a player starts with.
+
+Behavior:
+
+- In an enabled mode with an enabled profile, characters 11 and 12 get 0x19000 and 13 and 14 get 76800; otherwise uses the definition's startHealth shifted by 8. Adds g_characterHealthBonuses[slot] for a human when controllerMode is 1.
 
 Parameters:
 
-- `player`: Player whose definition and profile are read.
+- `player`: Player with definition and profile set.
 
-Returns: The starting health in 24.8 fixed point.
+Returns: Health in 24.8 fixed point.
 
 ### Playerai_InitializePlayerHealth
 
@@ -593,15 +644,19 @@ Returns: The starting health in 24.8 fixed point.
 void Playerai_InitializePlayerHealth(Player *player);
 ```
 
-Looks up the player's model definition by state, copies its spawn scale and sets the starting health.
+Pointer hazard: The result of the last fallback lookup is dereferenced without a NULL check.
+
+Binds a player to its model definition and sets its body scale and starting health.
 
 Behavior:
 
-- A new player gets the body scale and the starting health of its model definition.
+- Looks up kind 11 by player->state (id 19 for a frag tag carrier), falling back to (11, -1) and (-1, -1), stores definition and scale, then writes health and actorParts[0].active: 2560 for a frag tag carrier, else the starting health, also setting playerId to -1.
 
 Parameters:
 
 - `player`: Player to initialize.
+
+Note: The frag tag path returns before playerId is written.
 
 ### Player_AllocPlayerList
 
@@ -609,15 +664,17 @@ Parameters:
 void Player_AllocPlayerList(PlayerList *list, int count);
 ```
 
-Allocates the player list with its AI states, clears them and links the players.
+Pointer hazard: The allocation result is not checked for NULL.
+
+Allocates one zeroed block holding the player records and their AI records and links them.
 
 Behavior:
 
-- The match gets one zeroed player and AI record per slot, chained into a list.
+- Allocates from the resource cache, stores handle, count and players in the list, clears both arrays and points each player's controller at its AI record.
 
 Parameters:
 
-- `list`: Player list that receives the allocation.
+- `list`: List that receives the allocation.
 - `count`: Number of players.
 
 ### Player_UpdateWorldPlayers
@@ -626,15 +683,15 @@ Parameters:
 void Player_UpdateWorldPlayers(struct WorldWeaponsUpdateWorldPlayers *world);
 ```
 
-Advances the world's player spin, builds each player's controller state and updates its team and model.
+Runs the per-frame update of every player, the pause triggers and the round rules.
 
 Behavior:
 
-- Each frame every player in the world gets its controller input, team and model brought up to date.
+- Does nothing in round states 8 and 11. Advances world->spin by 5 (mod 360); for each player builds controller state, builds eye markers in team modes, updates movement unless the clock is paused and updates the camera. Then handles sequence skip and the pause frontend on start, updates round limits, frag tag selection and waiting players, and restores g_frameElapsedTime.
 
 Parameters:
 
-- `world`: World with the player list and spin.
+- `world`: World with the player list and spin counter.
 
 ### Player_BuildPlayerOrientation
 
@@ -642,16 +699,16 @@ Parameters:
 void Player_BuildPlayerOrientation(Player *player, CQuatern *output);
 ```
 
-Builds the player's orientation quaternion from its pitch, yaw and roll with kick and sway.
+Builds the world orientation of a player from its view angles, sway and base orientation.
 
 Behavior:
 
-- The caller gets the rotation the player's body faces, including weapon kick and sway.
+- Combines pitch (pitchOffset + sway[0] - pitchBias), yaw (heading + kickYaw + sway[1]), the player's orientation and roll (lean + sway[2]) into one quaternion. Uses g_turretAimSine as scratch.
 
 Parameters:
 
 - `player`: Player whose angles are read.
-- `output`: Quaternion that receives the orientation.
+- `output`: Receives the orientation.
 
 ### Player_BuildPlayerViewTransform
 
@@ -659,16 +716,16 @@ Parameters:
 void Player_BuildPlayerViewTransform(Player *player, f32 out[4][4]);
 ```
 
-Builds a player view matrix from the eye height, the view angles with kick and sway and the player's position.
+Builds the camera matrix at a player's eye from its view angles and position.
 
 Behavior:
 
-- The caller gets the matrix that places the camera at the player's eye looking along the view angles.
+- Eye height is baseHeight + cameraOffset - crouchDepth, at least 40.96. Composes view rotation (pitch, yaw, roll with sway), the height lift, the player's orientation and the position including sideOffset and forwardOffset. Uses g_turretAimSine as scratch.
 
 Parameters:
 
 - `player`: Player whose view is built.
-- `out`: Matrix that receives the transform.
+- `out`: Receives the 4x4 transform.
 
 ### Playerai_ApplyStun
 
@@ -676,16 +733,19 @@ Parameters:
 void Playerai_ApplyStun(Player *player, f32 amount);
 ```
 
-Adds stun to a player up to 75 unless it is shielded, protected by a mode or flagged against stun.
+Adds stun time to a player, up to 75, unless it is protected.
 
 Behavior:
 
-- Stun builds up on a player to a cap, and a shield, a protective mode or an anti stun flag blocks it.
+- Ignored for zero amount, stun already at 75, damageCooldown, the Bastille shield or reactionFlags 0x8000. Adds amount times 15 to cooldown, requests state 2 on the weapon part, cancels alternate fire (entering state 2 if alive), clears weaponFlags 0x01000000 and starts or refreshes the screen effect on the player's view.
 
 Parameters:
 
 - `player`: Player to stun.
-- `amount`: Stun amount, scaled by 15.
+- `amount`: Stun in units of 15 cooldown time.
+
+Note: In VERSION_DE and VERSION_EU_X the shield also requires a nonzero controls->team.
+Note: The fade's last colour argument is cooldown - 22.5 cast through u32, which is negative for small stuns.
 
 ### Playerai_FindHighestScoringPlayerIndex
 
@@ -693,17 +753,17 @@ Parameters:
 s32 Playerai_FindHighestScoringPlayerIndex(struct CPlayerPool_t *game);
 ```
 
-Returns the leading team by adding each player's kills of the other players to its team total and picking the highest.
+Finds which of five teams has the most kills.
 
 Behavior:
 
-- The caller learns which team leads, judged by the kills its players scored against the other teams.
+- Sums each active player's kills[] against the other 7 slots into its profile's team total and picks the highest, keeping the lowest team index on a tie.
 
 Parameters:
 
-- `game`: Player pool with the active list.
+- `game`: Player pool with the active list and player array.
 
-Returns: The leading team index.
+Returns: Team index 0 to 4; 0 also when no kills exist or as soon as any player has team 0xFF.
 
 ### Playerai_SelectCharacterSound
 
@@ -711,18 +771,18 @@ Returns: The leading team index.
 s32 Playerai_SelectCharacterSound(struct Player *player, s32 baseSoundId);
 ```
 
-Returns the sound id for the player's character by adding an offset chosen by its model and skin to the base sound id.
+Converts a base voice sound id into the variant for the player's model or character.
 
 Behavior:
 
-- Each character voices a sound with its own variant, so the same event sounds different per model and skin.
+- Adds an offset: for the frag tag model by m_nFragTagSkin, for the two ids before g_fragTagModelId 400 and 1000, otherwise by profile->character. An out of range skin or character is reset to 0 in place.
 
 Parameters:
 
-- `player`: Player whose model is read.
-- `baseSoundId`: Base sound id.
+- `player`: Player whose model and profile are read.
+- `baseSoundId`: Sound id of the base variant.
 
-Returns: The character specific sound id.
+Returns: The base id plus the offset.
 
 ### Playerai_DrawAimMarker
 
@@ -730,11 +790,11 @@ Returns: The character specific sound id.
 void Playerai_DrawAimMarker(Player16C0 *player);
 ```
 
-Draws a player's aim marker triangle in its marker matrix while the player is alive.
+Draws the green translucent pyramid marker of a living player.
 
 Behavior:
 
-- A living player shows a triangle marker where its aim lands.
+- When alive is nonzero, loads markers[0] while the frontend is active or markers[g_lightingBufferIndex] otherwise, rewrites the five vertices of g_playerAimMarkerVertices and appends four triangles.
 
 Parameters:
 
@@ -746,16 +806,18 @@ Parameters:
 void Playerai_CreditDamageSource(Player *damagedPlayer, TransientPlayerDamagePacket *damagePacket);
 ```
 
-Finds the player credited with a damage packet through its source or projectile owner and updates the damaged player's records.
+Resolves who dealt a damage packet and rescales or cancels its damage accordingly.
 
 Behavior:
 
-- The player who caused a hit is found even through a projectile, and the damaged player remembers who hurt it.
+- Takes the source's linked player, a projectile owner (or its linked player for object 1036), or the damaged player when there is no source. Scales self hits from own projectiles, scales damage from computer players by difficulty (invalid values reset to 0), and zeroes same-team damage in team play when multiplayerRuleBytes[0] is 0 and either side is human.
 
 Parameters:
 
-- `damagedPlayer`: Player that took the damage.
-- `damagePacket`: Damage packet with the source.
+- `damagedPlayer`: Player taking the damage.
+- `damagePacket`: Packet whose amount is modified in place.
+
+Note: Self and sourceless damage credit the damaged player, so the same-team test also zeroes it for humans.
 
 ### Playerai_RotatePlayerPoseBuffers
 
@@ -763,11 +825,11 @@ Parameters:
 void Playerai_RotatePlayerPoseBuffers(struct CPlayerPool_t *playerPool);
 ```
 
-Marks the pool in use and rotates the pose matrix buffers of each active player and its second part.
+Advances the pose matrix buffers of every active player before the frame is built.
 
 Behavior:
 
-- Each frame every active player gets a fresh pose buffer, so drawing never reads a pose that is being rewritten.
+- Marks the pool resource in use, then for each active player rotates the buffers of the body and actorParts[1], calls Playerai_DrawCachedModelAndShadow without shadow and, when g_gameSettings.local is set, builds the animated pose.
 
 Parameters:
 
@@ -779,16 +841,16 @@ Parameters:
 void Playerai_UpdatePlayerRenderResources(struct CPlayerPool_t *playerPool, void *world);
 ```
 
-Clears each active player's floor clearance and scan word and refreshes its render resources from the world counts.
+Registers the interactable players in the world's per-frame object lists.
 
 Behavior:
 
-- Active players start each frame with no floor clearance and with render resources sized to the world.
+- Zeroes eyeHeight of both parts of each active player. When InstHdr_CanActorReceiveInteraction accepts it, appends the player to two world lists, with limits of 512 and 128 entries.
 
 Parameters:
 
 - `playerPool`: Player pool with the active list.
-- `world`: World with the item counts.
+- `world`: World that owns the two lists and their counts.
 
 ### Playerai_DrawPlayersForCamera
 
@@ -796,15 +858,15 @@ Parameters:
 void Playerai_DrawPlayersForCamera(void *world, void *view);
 ```
 
-Draws the models of the transient players for a view, skipping the view's own player in first person.
+Draws the player bodies visible to one view, omitting the view's own player in first person.
 
 Behavior:
 
-- A view shows every other player's model but not its own player in first person.
+- Inside a model batch, calls Player_DrawPlayerModel for each listed player unless its view is this view, bobSuppressed is not 1 and cinema sequence flag two is clear.
 
 Parameters:
 
-- `world`: World with the transient player list.
+- `world`: World with the player list.
 - `view`: View being drawn.
 
 ### Playerai_DrawViewPlayer
@@ -813,16 +875,18 @@ Parameters:
 void Playerai_DrawViewPlayer(void *world, void *view);
 ```
 
-Draws the view's own player model in third person modes.
+Draws the first person weapon of the player that owns a view.
 
 Behavior:
 
-- In third person modes the view's own player model is drawn on screen.
+- For each listed player with this view, when bobSuppressed is 0 and its model is not the frag tag model, calls Player_DrawHeldWeapon.
 
 Parameters:
 
-- `world`: World with the transient player list.
+- `world`: World with the player list.
 - `view`: View being drawn.
+
+Note: In VERSION_US_REV1 nothing is drawn unless g_playerViewRenderingEnabled is nonzero.
 
 ### Playerai_UpdateViewPlayerProjection
 
@@ -830,16 +894,18 @@ Parameters:
 void Playerai_UpdateViewPlayerProjection(void *roundContext, void *entity);
 ```
 
-Loads the entity's projection matrix and draws the HUD of each player whose camera is the entity.
+Sets up a view's projection and draws the HUD of the player using it.
 
 Behavior:
 
-- The view's projection is set and the HUD is drawn for each player whose camera this view shows.
+- Calls Gsky_LoadProjectionMatrix, then Player_DrawHeadsUpDisplay for each player whose camera is the entity.
 
 Parameters:
 
 - `roundContext`: Round with the player list.
-- `entity`: Camera entity being drawn.
+- `entity`: Camera being drawn.
+
+Note: In VERSION_US_REV1 nothing happens unless g_playerViewRenderingEnabled is nonzero.
 
 ### Playerai_DrawViewMatchCountdown
 
@@ -847,16 +913,16 @@ Parameters:
 void Playerai_DrawViewMatchCountdown(void *roundContext, void *viewState);
 ```
 
-Draws the match countdown for a view.
+Draws the match countdown on a view.
 
 Behavior:
 
-- The match countdown appears on the view.
+- Forwards both arguments to Player_DrawMatchCountdown.
 
 Parameters:
 
-- `roundContext`: Round context passed on.
-- `viewState`: View state passed on.
+- `roundContext`: First argument of Player_DrawMatchCountdown, which does not use it.
+- `viewState`: View the countdown is drawn on.
 
 ### Playerai_GetFirstPlayer
 
@@ -864,17 +930,17 @@ Parameters:
 int Playerai_GetFirstPlayer(void *world);
 ```
 
-Returns the head of the player list.
+Gives the head of the player list for iteration.
 
 Behavior:
 
-- Callers walk the world's players starting from the one returned here.
+- Reads the head field of the context.
 
 Parameters:
 
 - `world`: Context holding the list.
 
-Returns: The first player address.
+Returns: Address of the first player, or 0 when the list is empty.
 
 ### Playerai_FindTransientPlayer
 
@@ -882,17 +948,17 @@ Returns: The first player address.
 void *Playerai_FindTransientPlayer(struct Context *context);
 ```
 
-Returns the first player carrying the bonus marker, or null while a frag tag flip timer runs.
+Finds the player currently carrying the frag tag marker.
 
 Behavior:
 
-- The caller gets the player holding the bonus marker, or nothing while a frag tag flip is counting down.
+- Returns nothing while frag tag is on and m_FragTagFlipTimer is nonzero; otherwise scans the list for profile->bonus equal to 1.
 
 Parameters:
 
 - `context`: Context with the player list head.
 
-Returns: The marker carrier, or null.
+Returns: The first such player, or NULL.
 
 ### Playerai_FindNearestPlayer
 
@@ -900,18 +966,18 @@ Returns: The marker carrier, or null.
 void *Playerai_FindNearestPlayer(void *world, CVector3 point);
 ```
 
-Returns the transient player nearest to a point within the distance limit.
+Finds the player closest to a world point.
 
 Behavior:
 
-- The caller gets the closest player to a point, or nothing when every player is beyond the distance limit.
+- Compares squared distances of all listed players, alive or not, against the limit (&g_playerDamageAndDistanceConstants)[1].
 
 Parameters:
 
-- `world`: World with the transient player list.
+- `world`: World with the player list.
 - `point`: Point to measure from.
 
-Returns: The nearest player, or null.
+Returns: The nearest player inside the limit, or NULL.
 
 ### Playerai_FindNearestLivePlayer
 
@@ -919,19 +985,19 @@ Returns: The nearest player, or null.
 void *Playerai_FindNearestLivePlayer(struct Context *context, CVector3 position, void *excludedPlayer);
 ```
 
-Returns the nearest player with health, skipping the excluded one.
+Finds the closest player with health, ignoring one player.
 
 Behavior:
 
-- The caller gets the closest player that is still alive, never the excluded one.
+- Compares squared distances against g_playerNearestLiveDistanceLimit.
 
 Parameters:
 
 - `context`: Context with the player list head.
-- `position`: Position to measure from.
-- `excludedPlayer`: Player to skip.
+- `position`: Point to measure from.
+- `excludedPlayer`: Player to skip; may be any pointer not in the list.
 
-Returns: The nearest live player, or null.
+Returns: The nearest qualifying player, or NULL.
 
 ### Player_GetPlayerIndex
 
@@ -939,18 +1005,20 @@ Returns: The nearest live player, or null.
 s32 Player_GetPlayerIndex(void *world, unsigned int playerAddress);
 ```
 
-Returns the index of a player by its address offset in the player array of 5864 byte records.
+Pointer hazard: The address is not range checked.
+
+Converts a player record address into its array index.
 
 Behavior:
 
-- The caller turns a player record address into its slot number.
+- Divides the byte offset from m_Players by the 5864 byte record size.
 
 Parameters:
 
-- `world`: Record with the array base address.
-- `playerAddress`: Address of the player.
+- `world`: Player pool holding the array base.
+- `playerAddress`: Address of a record in that array.
 
-Returns: The player index.
+Returns: The index of the record.
 
 ### Playerai_FindPlayerByController
 
@@ -958,18 +1026,18 @@ Returns: The player index.
 void *Playerai_FindPlayerByController(char *object, s32 controllerAddress);
 ```
 
-Returns the player whose weapon animation controller is the given address.
+Finds the player that owns a given controller.
 
 Behavior:
 
-- The caller gets the player that owns a given weapon animation controller, or nothing.
+- Compares each listed player's weaponAnimation pointer with the address.
 
 Parameters:
 
 - `object`: Round with the player list.
-- `controllerAddress`: Controller address to find.
+- `controllerAddress`: Controller address to match.
 
-Returns: The player, or null.
+Returns: The player, or NULL.
 
 ### Playerai_GetPlayerByIndex
 
@@ -977,18 +1045,18 @@ Returns: The player, or null.
 void *Playerai_GetPlayerByIndex(void *world, u32 playerIndex);
 ```
 
-Returns the player at an index below 8 in the list.
+Returns the player at a position in the list.
 
 Behavior:
 
-- The caller gets the player in a slot below eight, or nothing for a larger index.
+- Walks the list, only for indices below 8.
 
 Parameters:
 
 - `world`: Context with the player list head.
-- `playerIndex`: Index below 8.
+- `playerIndex`: Zero based list position.
 
-Returns: The player, or null.
+Returns: The player, or NULL for an index of 8 or more or beyond the end of the list.
 
 ### Playerai_GetPlayerByViewIndex
 
@@ -996,18 +1064,18 @@ Returns: The player, or null.
 void *Playerai_GetPlayerByViewIndex(struct Context *context, u32 viewPlayerIndex);
 ```
 
-Returns the player at an index among the players with an active view.
+Returns the nth player that owns a screen view.
 
 Behavior:
 
-- The caller gets the nth player that has a screen view, which keeps split screen order.
+- Counts, in list order, players whose camera exists and has messageList.flag equal to 0.
 
 Parameters:
 
 - `context`: Context with the player list head.
-- `viewPlayerIndex`: Index below 8 among the players with views.
+- `viewPlayerIndex`: Zero based index among those players, below 8.
 
-Returns: The player, or null.
+Returns: The player, or NULL when there is none.
 
 ### Playerai_BeginRoundEnd
 
@@ -1015,17 +1083,17 @@ Returns: The player, or null.
 int Playerai_BeginRoundEnd(char *forcePlayerList);
 ```
 
-Tests whether the round may end and counts the players flagged to end it.
+Starts the round end once a player has flagged it and nothing blocks it.
 
 Behavior:
 
-- The caller learns whether the round can end now and how many players asked to end it.
+- Refuses during a cinema sequence or its window, with a frozen world, or unless counters state is 0 and elapsed is nonzero. Counts profiles with roundFlags[1] equal to 1 and, if any, sets state to 1 and elapsed to 0.
 
 Parameters:
 
-- `forcePlayerList`: Player list with the round flags.
+- `forcePlayerList`: Player list to scan.
 
-Returns: Nonzero when the round end begins, otherwise 0.
+Returns: 1 when the round end was started, otherwise 0.
 
 ### Playerai_EndRound
 
@@ -1033,11 +1101,11 @@ Returns: Nonzero when the round end begins, otherwise 0.
 void Playerai_EndRound(void *roundContext);
 ```
 
-Ends a round when no round is active: resets the controller mode and records scores and winners by team or player.
+Ends the running round and puts every player into the round end state.
 
 Behavior:
 
-- A running round ends and its scores and winners are recorded by team or by player.
+- Does nothing unless counters elapsed and state are both 0. Sets controller mode 0. In team play sets round to 1 and enters state 21 only if round was 0; otherwise sets elapsed to 1 and enters state 21. Then raises g_playerRoundEndSignal and sets roundEndTimer 0 and roundFlags[1] on every player.
 
 Parameters:
 
@@ -1049,17 +1117,17 @@ Parameters:
 void *Playerai_FindPlayerWithMarker(char *object);
 ```
 
-Returns the first player carrying a marker.
+Finds the first player holding or assigned the frag tag marker.
 
 Behavior:
 
-- The caller gets the first player carrying a marker, or nothing.
+- Matches profile->bonus equal to 1 or profile->state90 equal to 1.
 
 Parameters:
 
 - `object`: Context with the player list head.
 
-Returns: The carrier, or null.
+Returns: The player, or NULL.
 
 ### Playerai_ResetPlayerControllers
 
@@ -1067,11 +1135,13 @@ Returns: The carrier, or null.
 void Playerai_ResetPlayerControllers(struct Context *object);
 ```
 
-Frees the rumble pool nodes of each player's controller and clears its state word.
+Pointer hazard: Each player's weaponAnimation controller pointer is used without a NULL check.
+
+Stops all rumble on every player's controller.
 
 Behavior:
 
-- Controller rumble stops and every player's controller state is cleared.
+- For each player frees the controller's rumble pool nodes and clears its word at 0xD0.
 
 Parameters:
 
@@ -1083,16 +1153,16 @@ Parameters:
 void Playerai_SetAllPlayerTimeScales(char *object, f32 timeScale);
 ```
 
-Sets the time scale of every transient player.
+Applies one time scale to every player.
 
 Behavior:
 
-- Every player's animation and motion run at the given speed, which slows or speeds the whole match.
+- Writes the timeScale field of each listed player.
 
 Parameters:
 
-- `object`: Menu data block with the transient player list.
-- `timeScale`: Time scale to store.
+- `object`: Menu data block with the player list.
+- `timeScale`: Factor to store.
 
 ### Playerai_CountLocalActivePlayers
 
@@ -1100,17 +1170,17 @@ Parameters:
 s32 Playerai_CountLocalActivePlayers(struct Context *context);
 ```
 
-Counts the human players that have ammo in slot 5.
+Counts the human players whose sixth ammo entry is nonzero.
 
 Behavior:
 
-- The caller learns how many human players still hold ammo in the fifth slot.
+- Scans the list for ammo[5] != 0 with computer == 0.
 
 Parameters:
 
 - `context`: Context with the player list head.
 
-Returns: The number of players counted.
+Returns: The number of matching players.
 
 ### Playerai_SetTrackedRecordValue
 
@@ -1118,16 +1188,16 @@ Returns: The number of players counted.
 void Playerai_SetTrackedRecordValue(PlayerHudEffect *record, int newValue);
 ```
 
-Stores a new value in a record and marks it as repeated when it equals the old value.
+Stores a value in a record and marks when the same value is set again.
 
 Behavior:
 
-- A record keeps its value and notes when the same value arrives twice in a row.
+- Sets flags to 1 when owner already equals the new value, then writes owner. The flag is never cleared here.
 
 Parameters:
 
 - `record`: Record to change.
-- `newValue`: Value to store.
+- `newValue`: Value to store in owner.
 
 ### Playerai_StopActiveEffect
 
@@ -1135,11 +1205,11 @@ Parameters:
 void Playerai_StopActiveEffect(Shared_Effect *effect);
 ```
 
-Sets an effect that is active to state 3 to stop it.
+Asks a running effect to end.
 
 Behavior:
 
-- An effect that is running moves to its ending state, and an idle effect stays untouched.
+- Changes state to 3 when it is neither 0 nor already 3.
 
 Parameters:
 
@@ -1151,11 +1221,11 @@ Parameters:
 void Playerai_UpdateHeldWeaponPose(void *player);
 ```
 
-Updates the held weapon part's controller and root displacement each frame with the frame time saved and restored.
+Animates the held weapon part and keeps it attached to the player.
 
 Behavior:
 
-- The weapon in the player's hands plays its animation each frame, and the frame clock is left unchanged afterward.
+- Updates the actorParts[1] controller and, when not stunned, its root displacement, restoring g_frameElapsedTime afterwards. Clears animationPending if the animation id changed, then copies position, yaw, floor model and rotation from the player to the part.
 
 Parameters:
 
@@ -1167,17 +1237,19 @@ Parameters:
 f32 Playerai_GetSequenceFade(Player *rampState);
 ```
 
-Returns the sequence fade value ramped from the state value, 1 when overridden.
+Computes the remaining fade from a player's recovery time.
 
 Behavior:
 
-- The caller gets how far the sequence screen fade has ramped, which is full when something overrides it.
+- Returns 1 - min((recoveryTime - 285) / 15, 1), or 0 when collisionState is nonzero.
 
 Parameters:
 
-- `rampState`: Ramp state with the value and override.
+- `rampState`: Player with recoveryTime and collisionState.
 
-Returns: The fade value up to 1.
+Returns: 1 at recovery time 285 falling to 0 at 300 and beyond.
+
+Note: There is no upper clamp: recovery times below 285 give values above 1.
 
 ### Playerai_GetWeaponFireMode
 
@@ -1185,18 +1257,20 @@ Returns: The fade value up to 1.
 s32 Playerai_GetWeaponFireMode(AimPlayer *aimPlayer, s32 weaponId);
 ```
 
-Returns the primary or alternate fire mode record of a weapon by the player's action mode.
+Pointer hazard: weaponId is not bounds checked.
+
+Selects the fire mode value of a weapon for the player's action mode.
 
 Behavior:
 
-- The caller gets the fire mode record that matches whether the player is on primary or alternate fire.
+- Returns primaryFireMode when weaponActionMode is 1, otherwise alternateFireMode, from g_weaponInfoByType[weaponId].
 
 Parameters:
 
 - `aimPlayer`: Player with the action mode.
-- `weaponId`: Weapon index.
+- `weaponId`: Weapon table index.
 
-Returns: The fire mode record.
+Returns: The selected fire mode value.
 
 ### Playerai_GetWeaponClassId
 
@@ -1204,18 +1278,20 @@ Returns: The fire mode record.
 s32 Playerai_GetWeaponClassId(Player *player, s32 weaponId);
 ```
 
-Returns the ammo class id of a weapon for the player's current gear, or -1 when none.
+Pointer hazard: weaponId is not bounds checked.
+
+Gives the ammo class a weapon uses with the player's current gear.
 
 Behavior:
 
-- The caller learns which ammo class a weapon draws on, which depends on the gear the player holds.
+- Reads weaponClass when gear is 1, otherwise alternateClass.
 
 Parameters:
 
 - `player`: Player with the gear.
-- `weaponId`: Weapon index.
+- `weaponId`: Weapon table index.
 
-Returns: The ammo class id.
+Returns: The class id, or -1 when the weapon has none.
 
 ### Playerai_GetWeaponAmmo
 
@@ -1223,18 +1299,20 @@ Returns: The ammo class id.
 s32 Playerai_GetWeaponAmmo(void *actor, s32 weaponId);
 ```
 
-Returns the player's ammo count for a weapon's ammo class, or -1 for the unlimited weapon.
+Pointer hazard: weaponId is not bounds checked.
+
+Gives the ammo the player has for a weapon.
 
 Behavior:
 
-- The caller reads how much ammo a weapon has left, and the unlimited weapon reports no count.
+- Resolves the ammo class by gear and reads ammo[class]. Weapon 1 reports no count when owned.
 
 Parameters:
 
 - `actor`: Player whose ammo is read.
-- `weaponId`: Weapon index.
+- `weaponId`: Weapon table index.
 
-Returns: The ammo count.
+Returns: The ammo count, or -1 for owned weapon 1 or a weapon without an ammo class.
 
 ### Playerai_GetSelectedAmmoIcon
 
@@ -1242,17 +1320,19 @@ Returns: The ammo count.
 s32 Playerai_GetSelectedAmmoIcon(void *player);
 ```
 
-Returns the ammo icon of the player's selected weapon for its current gear.
+Pointer hazard: selectedAction indexes the weapon table without a check, including the value -1.
+
+Gives the HUD icon for the ammo of the selected weapon.
 
 Behavior:
 
-- The HUD icon follows the weapon the player has selected and the gear it is in.
+- Resolves the ammo class of selectedAction by gear and looks it up in g_ammoClassIconIds.
 
 Parameters:
 
 - `player`: Player with the selected weapon.
 
-Returns: The ammo icon id.
+Returns: The icon id, or -1 when the weapon has no ammo class.
 
 ### Player_GetMaxHealth
 
@@ -1260,17 +1340,17 @@ Returns: The ammo icon id.
 s32 Player_GetMaxHealth(void *player);
 ```
 
-Returns the player's maximum health by character and mode.
+Gives the health cap of a player for its character and mode.
 
 Behavior:
 
-- Health caps differ by character and match mode, and the caller gets the cap that applies.
+- In an enabled mode with an enabled profile, characters 11 and 12 cap at 0x19000 and 13 and 14 at 76800; otherwise the definition health shifted by 8. Adds the slot bonus for a human when controllerMode is 1.
 
 Parameters:
 
-- `player`: Player whose definition and profile are read.
+- `player`: Player with definition and profile set.
 
-Returns: The maximum health in 24.8 fixed point.
+Returns: Maximum health in 24.8 fixed point.
 
 ### Player_GetAmmoCapacity
 
@@ -1278,18 +1358,20 @@ Returns: The maximum health in 24.8 fixed point.
 int Player_GetAmmoCapacity(PlayerWeaponsGetAmmoCapacity *player, int slot);
 ```
 
-Returns the capacity of an ammo slot from the loadout or the base table plus profile bonuses, 0 for slot -1.
+Pointer hazard: Other slot values are not bounds checked.
+
+Gives how much of one ammo type a player may carry.
 
 Behavior:
 
-- How much ammo of one kind a player may carry depends on the loadout and on profile bonuses.
+- Outside controllerMode 1 returns the loadout capacity. In mode 1 returns the base table value plus, for humans and slots 0 to 2, the character profile bonus.
 
 Parameters:
 
 - `player`: Player whose loadout and profile are read.
-- `slot`: Ammo slot.
+- `slot`: Ammo slot index, or -1 for none.
 
-Returns: The ammo capacity.
+Returns: The capacity, or 0 for slot -1.
 
 ### Playerai_IsHealthBelowThreshold
 
@@ -1297,18 +1379,18 @@ Returns: The ammo capacity.
 int Playerai_IsHealthBelowThreshold(struct Player *object, s32 choiceId);
 ```
 
-Reports whether the player's health is below 25600.
+Tests whether a player is below 100 health.
 
 Behavior:
 
-- A fixed health level separates healthy from weak players for menus and AI choices.
+- Compares health with 25600 (24.8 fixed point).
 
 Parameters:
 
 - `object`: Player to test.
-- `choiceId`: Choice id, unused.
+- `choiceId`: Not used.
 
-Returns: 1 when below the threshold, otherwise 0.
+Returns: 1 when below, otherwise 0.
 
 ### Playerai_GetObjectOwnerHeight
 
@@ -1316,17 +1398,17 @@ Returns: 1 when below the threshold, otherwise 0.
 f32 Playerai_GetObjectOwnerHeight(void *actorObject);
 ```
 
-Returns the owner's model height scaled, or a default without an owner.
+Gives the eye reference height derived from an object's owner record.
 
 Behavior:
 
-- Callers learn how tall an object's owner is, with a stock height when it has no owner.
+- Returns the owner height times g_playerOwnerHeightScale, or g_playerDefaultOwnerHeight without an owner.
 
 Parameters:
 
-- `actorObject`: Effect owner object.
+- `actorObject`: Object with the owner pointer.
 
-Returns: The height value.
+Returns: The height in world units.
 
 ### Playerai_GetDefinedActorHeight
 
@@ -1334,17 +1416,17 @@ Returns: The height value.
 f32 Playerai_GetDefinedActorHeight(LevelActor *actor);
 ```
 
-Returns the actor's height when it has a definition, otherwise a default.
+Gives an actor's height, with a fallback for actors without a definition.
 
 Behavior:
 
-- Callers learn how tall an actor is, with a stock height when it has no definition.
+- Returns Gobjinst_GetActorHeight when definition is set, else g_playerUndefinedActorHeight.
 
 Parameters:
 
 - `actor`: Actor to measure.
 
-Returns: The height.
+Returns: The height in world units.
 
 ### Playerai_SetPositionAndFloor
 
@@ -1352,16 +1434,18 @@ Returns: The height.
 int Playerai_SetPositionAndFloor(void *player, void *newPosition);
 ```
 
-Moves the player and its second part to a position and its floor polygon.
+Pointer hazard: Scene_FindFloorPolygon is called through a one argument cast; its point argument is never passed explicitly and relies on the second argument register still holding newPosition.
+
+Teleports a player and its weapon part to a position and floor polygon.
 
 Behavior:
 
-- The player jumps to a new spot with both body parts and lands on the floor polygon given there.
+- Looks up the floor polygon, then writes position and floor to the player and actorParts[1], even when no floor was found.
 
 Parameters:
 
 - `player`: Player to move.
-- `newPosition`: New position.
+- `newPosition`: Destination CVector3.
 
 Returns: 1 when a floor polygon was found, otherwise 0.
 
@@ -1371,15 +1455,15 @@ Returns: 1 when a floor polygon was found, otherwise 0.
 void Playerai_StartPrimaryAttachedSound(Player *actor, s32 soundId);
 ```
 
-Starts a spatial sound at the player's camera or position, replacing its primary sound handle, unless the world is frozen or paused.
+Plays a sound that follows the player in its primary voice slot.
 
 Behavior:
 
-- A sound plays from the player and follows it, and it replaces the previous primary sound of that player. A frozen or paused world stays silent.
+- Unless the world is frozen or the clock paused, stops firstHandle and stores a new spatial sound that tracks the camera position, or the player position without a camera.
 
 Parameters:
 
-- `actor`: Player that plays the sound.
+- `actor`: Player that emits the sound.
 - `soundId`: Sound id.
 
 ### Playerai_StopPrimaryAttachedSound
@@ -1388,15 +1472,15 @@ Parameters:
 void Playerai_StopPrimaryAttachedSound(void *player);
 ```
 
-Stops the player's primary sound and clears its handle.
+Silences the player's primary attached sound.
 
 Behavior:
 
-- The player's primary sound stops and no longer follows it.
+- Stops the voice in firstHandle and clears the handle.
 
 Parameters:
 
-- `player`: Player whose sound is stopped.
+- `player`: Player whose sound stops.
 
 ### Playerai_StartSecondaryAttachedSound
 
@@ -1404,15 +1488,15 @@ Parameters:
 void Playerai_StartSecondaryAttachedSound(Player *actor, s32 soundId);
 ```
 
-Starts a spatial sound at the player's camera or position, replacing its secondary sound handle, unless the world is frozen or paused.
+Plays a sound that follows the player in its secondary voice slot.
 
 Behavior:
 
-- A sound plays from the player and follows it, and it replaces the previous secondary sound of that player. A frozen or paused world stays silent.
+- Unless the world is frozen or the clock paused, stops secondHandle and stores a new spatial sound that tracks the camera position, or the player position without a camera.
 
 Parameters:
 
-- `actor`: Player that plays the sound.
+- `actor`: Player that emits the sound.
 - `soundId`: Sound id.
 
 ### Playerai_StopSecondaryAttachedSound
@@ -1421,15 +1505,15 @@ Parameters:
 void Playerai_StopSecondaryAttachedSound(void *player);
 ```
 
-Stops the player's secondary sound and clears its handle.
+Silences the player's secondary attached sound.
 
 Behavior:
 
-- The player's secondary sound stops and no longer follows it.
+- Stops the voice in secondHandle and clears the handle.
 
 Parameters:
 
-- `player`: Player whose sound is stopped.
+- `player`: Player whose sound stops.
 
 ### Playerai_StartTransitionState
 
@@ -1437,16 +1521,16 @@ Parameters:
 void Playerai_StartTransitionState(void *player, s32 transitionParameter);
 ```
 
-Stores the transition parameter and switches the player to state 16.
+Sends a player into state 16 with a parameter for it.
 
 Behavior:
 
-- The player enters the transition state and carries the given parameter into it.
+- Stores transitionParameter, then calls Player_SetPlayerState with state 16.
 
 Parameters:
 
 - `player`: Player to change.
-- `transitionParameter`: Transition parameter.
+- `transitionParameter`: Value the state reads.
 
 ### Player_SetPlayerResetPosition
 
@@ -1454,16 +1538,16 @@ Parameters:
 void Player_SetPlayerResetPosition(void *actorObject, CVector3 *newResetPosition);
 ```
 
-Stores the reset position and switches the player to state 17.
+Sends a player into state 17 with the position it is to be reset to.
 
 Behavior:
 
-- The player enters the reset state and will be moved to the given position.
+- Copies the position into resetPosition, then calls Player_SetPlayerState with state 17.
 
 Parameters:
 
 - `actorObject`: Player to change.
-- `newResetPosition`: Reset position to store.
+- `newResetPosition`: Position to copy.
 
 ### Player_TransformPointByViewOrOwnerMatrix
 
@@ -1471,15 +1555,15 @@ Parameters:
 void Player_TransformPointByViewOrOwnerMatrix(void *player, CVector3 *point);
 ```
 
-Transforms a point by the player's owner matrix or its view transform.
+Converts a point from a player's view space to world space.
 
 Behavior:
 
-- A point in the player's local space becomes a world point through the owner's matrix when one exists, else through the view.
+- Uses the viewOrient matrix of transformOwner when set, otherwise builds the player's view transform.
 
 Parameters:
 
-- `player`: Player with the transform owner.
+- `player`: Player supplying the transform.
 - `point`: Point transformed in place.
 
 ### Playerai_AddCappedEventCounter
@@ -1488,16 +1572,18 @@ Parameters:
 void Playerai_AddCappedEventCounter(void *player, s32 increment);
 ```
 
-Adds to the player's event counter and caps it at 100.
+Raises the player's pendingBonus counter without letting it exceed 100.
 
 Behavior:
 
-- The player's event counter rises by the amount and never passes one hundred.
+- Adds in 16 bits, then clamps the stored value to 100.
 
 Parameters:
 
-- `player`: Player whose counter is changed.
+- `player`: Player whose counter changes.
 - `increment`: Amount to add.
+
+Note: The sum wraps at 65536 before the clamp.
 
 ### Player_GetPlayerViewTranslation
 
@@ -1505,16 +1591,16 @@ Parameters:
 void Player_GetPlayerViewTranslation(void *player, f32 *origin);
 ```
 
-Builds the player's view transform and returns its translation.
+Gives the world position of a player's eye.
 
 Behavior:
 
-- The caller gets the world position of the player's eye.
+- Builds the view transform and extracts its translation.
 
 Parameters:
 
 - `player`: Player whose view is built.
-- `origin`: Receives the view position.
+- `origin`: Receives three floats.
 
 ### Playerai_IsPlayerInactive
 
@@ -1522,17 +1608,17 @@ Parameters:
 int Playerai_IsPlayerInactive(struct Player *player);
 ```
 
-Reports whether the player's health is zero.
+Tests whether a player is out of health.
 
 Behavior:
 
-- A player with no health left counts as inactive.
+- Compares health with 0.
 
 Parameters:
 
 - `player`: Player to test.
 
-Returns: 1 when the health is zero, otherwise 0.
+Returns: 1 when health is 0, otherwise 0.
 
 ### Playerai_IsAlternateFireHeld
 
@@ -1540,17 +1626,17 @@ Returns: 1 when the health is zero, otherwise 0.
 int Playerai_IsAlternateFireHeld(struct Player *object);
 ```
 
-Returns the marker word that shows alternate fire is held.
+Reports the player's alternate fire marker.
 
 Behavior:
 
-- A nonzero result means the player is holding alternate fire.
+- Returns the overlay word.
 
 Parameters:
 
 - `object`: Player to read.
 
-Returns: The marker word.
+Returns: Nonzero while alternate fire is held, otherwise 0.
 
 ### Player_ReleasePlayerParticleEmitters
 
@@ -1558,15 +1644,15 @@ Returns: The marker word.
 void Player_ReleasePlayerParticleEmitters(s32 actor);
 ```
 
-Releases the particle emitters owned by an actor.
+Ends the particle emitters that belong to an actor.
 
 Behavior:
 
-- Particle effects tied to the actor end, so none outlive the actor.
+- Calls Particle_ReleaseOwnerEmitters on g_actorParticleEffectSystem.
 
 Parameters:
 
-- `actor`: Actor whose emitters are released.
+- `actor`: Address of the owning actor.
 
 ### buildForceMarkerTransform
 
@@ -1574,13 +1660,17 @@ Parameters:
 static inline void buildForceMarkerTransform(Player *player, s32 attract, CVector3 *normal);
 ```
 
-Builds the force marker transform from a surface normal and stores it in the player.
+Orients and stores the matrix of a force marker on a surface.
+
+Behavior:
+
+- Builds a matrix along the normal, places it 5.12 units off aimPosition, swaps up and forward and writes transform1600. Compiled only outside VERSION_EU and VERSION_EU_X.
 
 Parameters:
 
-- `player`: Player that receives the transform.
-- `attract`: Attract flag, unused.
-- `normal`: Surface normal of the marker.
+- `player`: Player that owns the marker.
+- `attract`: Not used.
+- `normal`: Surface normal.
 
 ### Playerai_ToggleForceMarker
 
@@ -1588,16 +1678,16 @@ Parameters:
 void Playerai_ToggleForceMarker(Player *player, s32 attract);
 ```
 
-Removes the player's force marker or places it at the aim point as attract or repulse, posting the matching notice.
+Places a force marker at the aim point, or removes the one already placed.
 
 Behavior:
 
-- Using the force weapon again removes a placed marker, and otherwise the marker lands at the aim point as an attractor or repeller.
+- Only when aimTarget is nonzero. With zoom above 0, clears it. Otherwise copies aimPoint, stores the mode, sets the 150 unit timer and builds the marker matrix. Plays sound 1400 and posts the matching message when the player has a camera. Not compiled in VERSION_EU and VERSION_EU_X.
 
 Parameters:
 
-- `player`: Player whose marker is toggled.
-- `attract`: Nonzero for attract, zero for repulse.
+- `player`: Player toggling the marker.
+- `attract`: Nonzero for an attract marker, zero for repulse.
 
 ### Playerai_FindNearestForceMarker
 
@@ -1605,18 +1695,18 @@ Parameters:
 void *Playerai_FindNearestForceMarker(ForcePlayerList *forcePlayerList, void *position);
 ```
 
-Returns the active player whose force marker is nearest to a position.
+Finds the player whose force marker is closest to a point.
 
 Behavior:
 
-- The caller gets the player whose force marker sits closest to a point, or nothing when no marker is active.
+- Considers players with nonzero actorState and zoom, comparing squared distance to aimPosition.
 
 Parameters:
 
 - `forcePlayerList`: Player list to scan.
-- `position`: Position to measure from.
+- `position`: Point to measure from.
 
-Returns: The nearest player with a marker, or null.
+Returns: The owner of the nearest marker, or NULL when none is placed.
 
 ### Playerai_BuildForceMarkerTransform
 
@@ -1624,17 +1714,17 @@ Returns: The nearest player with a marker, or null.
 void Playerai_BuildForceMarkerTransform(char *actorView, s32 markerContext, CVector3 *direction);
 ```
 
-Builds the force marker transform from a direction and stores it in the actor.
+Rebuilds the matrix of a player's force marker for a surface direction.
 
 Behavior:
 
-- The force marker is oriented along the given direction.
+- Builds a matrix along the direction, places it 5.12 units off aimPosition, swaps up and forward and writes transform1600.
 
 Parameters:
 
-- `actorView`: Player that receives the transform.
-- `markerContext`: Marker context, unused.
-- `direction`: Surface direction of the marker.
+- `actorView`: Player that owns the marker.
+- `markerContext`: Not used.
+- `direction`: Surface direction.
 
 ### Playerai_HasForceMarker
 
@@ -1642,11 +1732,11 @@ Parameters:
 int Playerai_HasForceMarker(char *object);
 ```
 
-Reports whether the player has a force marker, a positive zoom.
+Tests whether a player has a live force marker.
 
 Behavior:
 
-- A nonzero result means the player currently has a force marker placed.
+- Checks that the zoom timer is above 0.
 
 Parameters:
 
@@ -1660,15 +1750,15 @@ Returns: 1 when a marker exists, otherwise 0.
 void Playerai_DrawForceMarker(char *player);
 ```
 
-Queues the force marker model, chosen by the player's selector, with its transform.
+Queues the model of a player's force marker for drawing.
 
 Behavior:
 
-- The player's force marker shows in the world in the style its selector picked.
+- Uses model 3204 when forceMarkerModelSelector is nonzero, else 3205, and queues it with transform1600 when the model is found.
 
 Parameters:
 
-- `player`: Player with the marker transform.
+- `player`: Player that owns the marker.
 
 ### Playerai_ClearDamageTimers
 
@@ -1676,15 +1766,15 @@ Parameters:
 void Playerai_ClearDamageTimers(s32 player);
 ```
 
-Clears the remaining time of the five damage timers.
+Cancels all damage over time effects on a player.
 
 Behavior:
 
-- Every damage over time effect on the player ends at once.
+- Zeroes m_FramesRemaining of the five timer slots.
 
 Parameters:
 
-- `player`: Address of the player.
+- `player`: Address of the player record.
 
 ### Playerai_ResetDamageTimers
 
@@ -1692,15 +1782,15 @@ Parameters:
 void Playerai_ResetDamageTimers(s32 playerAddress);
 ```
 
-Clears the remaining time of the five damage timers.
+Cancels all damage over time effects on a player, as done when it dies.
 
 Behavior:
 
-- Every damage over time effect on the player ends at once, as on respawn.
+- Zeroes m_FramesRemaining of the five timer slots.
 
 Parameters:
 
-- `playerAddress`: Address of the timer set.
+- `playerAddress`: Address of the player record.
 
 ### Playerai_StartDamageTimer
 
@@ -1708,19 +1798,19 @@ Parameters:
 void Playerai_StartDamageTimer(PlayerEffectTimerSet *obj, float target, float rate, int kind, int tag);
 ```
 
-Starts a damage timer in the first free of the five slots with its total damage, duration and kind.
+Starts a damage over time effect in a free timer slot.
 
 Behavior:
 
-- A damage over time effect begins on the player, which holds up to five at once.
+- Fills the first of five slots with no time left: source, total damage, zero issued, inflator flag, duration of rate times g_playerDamageTimerDurationScale and damage per frame. Does nothing when all slots are busy.
 
 Parameters:
 
-- `obj`: Timer set.
+- `obj`: Player record viewed as its timer set.
 - `target`: Total damage to deal.
-- `rate`: Duration rate scaled by the timer scale.
-- `kind`: Timer kind.
-- `tag`: Inflator flag.
+- `rate`: Duration before scaling; MUST NOT be 0.
+- `kind`: Damage source address, stored for crediting.
+- `tag`: Nonzero marks an inflator effect, which also feeds the reaction reserve.
 
 ### Playerai_UpdateReactionReserve
 
@@ -1728,11 +1818,11 @@ Parameters:
 void Playerai_UpdateReactionReserve(void *player);
 ```
 
-Approaches the reaction reserve toward its target while the player has health.
+Lets a living player's reserve drift back to its resting value.
 
 Behavior:
 
-- A living player's reaction reserve drifts toward its target value over time.
+- When health is nonzero, moves reserve toward g_playerReactionReserveTarget by g_playerReactionReserveApproachRate.
 
 Parameters:
 
@@ -1744,17 +1834,17 @@ Parameters:
 void Playerai_AddReactionReserve(void *actorObject, f32 amount, void *source);
 ```
 
-Adds to the reaction reserve up to its maximum and, once full, applies a damage packet from the source.
+Raises a player's reserve and damages the player when it reaches the maximum.
 
 Behavior:
 
-- The reserve fills up to a cap, and a full reserve turns the extra into damage from the source.
+- Adds the amount, clamped to gReactionReserveMaximum. At the maximum applies a packet of 0x40000 damage with damage flags 128 from the source.
 
 Parameters:
 
-- `actorObject`: Player whose reserve is raised.
+- `actorObject`: Player whose reserve rises.
 - `amount`: Amount to add.
-- `source`: Source recorded in the damage packet.
+- `source`: Damage source recorded in the packet.
 
 ### Player_StartSourceEffect
 
@@ -1762,16 +1852,18 @@ Parameters:
 void Player_StartSourceEffect(void *actor, void *effectSource);
 ```
 
-Starts the effect of a source on a player unless one is pending, playing a sound and setting its duration.
+Arms the delayed effect of a source on a player and tells the victim about it.
 
 Behavior:
 
-- A source's lasting effect starts on the player with a sound and a timer, unless an earlier effect is still pending.
+- Ignored while pending is nonzero. Plays sound 2885, sets pending and effectSource, and posts a start message to the camera. For a player source (kind 1, flags 0x300000) also posts its name, formatted into effectPayload, and a final message. Playerai_UpdateDelayedDamage deals the damage when pending runs out.
 
 Parameters:
 
 - `actor`: Player that receives the effect.
-- `effectSource`: Source of the effect.
+- `effectSource`: Source of the effect, may be NULL.
+
+Note: VERSION_EU and VERSION_EU_X pick the texts by settings language; other builds use entry 0.
 
 ### Playerai_UpdateDelayedDamage
 
@@ -1779,15 +1871,17 @@ Parameters:
 void Playerai_UpdateDelayedDamage(void *player);
 ```
 
-Counts down the delayed damage timer and applies the stored damage packet when it expires.
+Counts down a player's pending effect and deals its damage at expiry.
 
 Behavior:
 
-- Damage queued on a player lands once its timer runs out.
+- Subtracts g_frameElapsedTime from pending while positive. On reaching 0, unless settings flag 1 is set, applies damage of actorParts[0].active plus 6400 with damage flags 0x4000 from effectSource.
 
 Parameters:
 
-- `player`: Player with the delayed damage state.
+- `player`: Player with the pending effect.
+
+Note: If settings flag 1 is set on the expiry frame the damage is dropped, not deferred.
 
 ### Playerai_HasActiveCamera
 
