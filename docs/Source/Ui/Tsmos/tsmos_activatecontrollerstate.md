@@ -18,11 +18,11 @@ None.
 void Tsmos_ActivateControllerState(void);
 ```
 
-Marks the controller state active and clears the controller flags when it was not active yet.
+Turns frontend controller handling on.
 
 Behavior:
 
-- Turns frontend controller handling on, starting from no held buttons. Calling it while active changes nothing.
+- When g_frontendControllerState is not 1, sets it to 1 and clears the held button flags of all devices. Otherwise does nothing.
 
 ### Tsmos_DeactivateControllerState
 
@@ -30,11 +30,11 @@ Behavior:
 void Tsmos_DeactivateControllerState(void);
 ```
 
-Marks the controller state inactive.
+Turns frontend controller handling off.
 
 Behavior:
 
-- Turns frontend controller handling off.
+- Sets g_frontendControllerState to 0.
 
 ### Tsmos_IsControllerStateActive
 
@@ -42,13 +42,13 @@ Behavior:
 int Tsmos_IsControllerStateActive(void);
 ```
 
-Reads the controller state word.
+Reports whether frontend controller handling is on.
 
 Behavior:
 
-- Tells whether frontend controller handling is on.
+- Reads g_frontendControllerState.
 
-Returns: nonzero while the controller state is active.
+Returns: The word: 1 when on, 0 when off.
 
 ### Tsmos_IsFrontendActive
 
@@ -56,13 +56,13 @@ Returns: nonzero while the controller state is active.
 s32 Tsmos_IsFrontendActive(void);
 ```
 
-Reads the frontend active state word.
+Reports whether the frontend is running.
 
 Behavior:
 
-- Tells whether the frontend is currently running.
+- Reads g_frontendActiveState.
 
-Returns: the frontend active state.
+Returns: The word: 1 while the frontend is running, 0 after shutdown or before start.
 
 ### Tsmos_SetMenuModelFlag
 
@@ -70,15 +70,15 @@ Returns: the frontend active state.
 void Tsmos_SetMenuModelFlag(s32 mode);
 ```
 
-Sets the menu model flag to 1 when the mode is 1, otherwise clears it.
+Turns the menu model flag on or off.
 
 Behavior:
 
-- Records whether menu models are shown, which is on only for mode 1.
+- Writes g_frontendMenuModelFlag: 1 for mode 1, otherwise 0.
 
 Parameters:
 
-- `mode`: requested mode.
+- `mode`: Only 1 sets the flag; any other value clears it.
 
 ### Tsmos_GetMenuModelFlag
 
@@ -90,9 +90,9 @@ Reads the menu model flag.
 
 Behavior:
 
-- Reports whether menu models are shown.
+- Reads g_frontendMenuModelFlag.
 
-Returns: the flag.
+Returns: The flag word.
 
 ---
 

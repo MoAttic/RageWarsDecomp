@@ -23,8 +23,11 @@
 #include "Ui/ui_address_symbols.h"
 
 /**
- * Starts the frontend: waits for resource loads, creates the frame heaps and screen manager, opens the resource archive, registers the widget classes and sets the timers and controller state.
- * @behavior Brings the whole frontend menu system up so that screens can be opened afterwards.
+ * Starts the frontend so that menu screens can be opened.
+ * @behavior Waits for resource loads, compacts the resource cache, starts the frontend graphics services, frame
+ *   heaps (0x3000) and screen manager, opens the resource archive and registers the widget classes. Resets the idle
+ *   timer and timer state, marks the frontend and controller state active, clears the shutdown request and the menu
+ *   model flag. The DE and EU-X builds also load language strings.
  */
 void InitFrontendMenus(void) {
     Cache_WaitForResourceLoads(&g_resourceCacheWorker);

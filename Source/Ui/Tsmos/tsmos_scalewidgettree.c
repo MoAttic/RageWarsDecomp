@@ -7,8 +7,9 @@
 #include "Resmgr/frame_heap_lifetime.h"
 
 /**
- * Shuts the frontend down: destroys the screen manager, closes the resource archive, frees the frame heaps and graphics services and deactivates the controller state.
- * @behavior Closes the frontend and releases its screens, archive and heaps, leaving the game free to start a match.
+ * Shuts the frontend down and releases its resources.
+ * @behavior Destroys the screen manager, closes the resource archive, frees the frame heaps, stops the frontend
+ *   graphics services, marks the frontend inactive, turns controller handling off and clears the shutdown request.
  */
 void Tsmos_ShutdownFrontend(void) {
     s32 *selected;
@@ -23,10 +24,12 @@ void Tsmos_ShutdownFrontend(void) {
 }
 
 /**
- * Scales the position and size of every unscaled widget in a tree by the frontend scale factors, or sets the text scale for text widgets.
- * @param widget first widget of the tree.
- * @param parent parent of the widget.
- * @behavior Resizes every widget of a tree once to the frontend scale, and scales text instead of size for text widgets.
+ * Applies the frontend scale factors once to every widget of a tree.
+ * @behavior Recurses into siblings, children and, for kind 8, the three linked trees. An unscaled kind 4 widget
+ *   gets its scaleX and scaleY set; any other has x, y, width and height multiplied and truncated to integers. Each
+ *   is then marked scaled and skipped later.
+ * @param widget First widget of the tree; may be null.
+ * @param parent Parent of the widget; only passed on to the recursion for siblings.
  */
 void Tsmos_ScaleWidgetTree(Widget *widget, Widget *parent) {
     if (widget != 0) {

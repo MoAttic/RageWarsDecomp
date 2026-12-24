@@ -6,14 +6,14 @@
 #include "Ui/smp.h"
 
 /**
- * Copies image src into dst when they differ, then fixes the pixel rows of dst through Image_SwizzleImage when the
- * image is large enough to need the G_LOADBLOCK row swap.
- * @param dst the destination image, which also receives the row fix
- * @param src the source image, or the same image as dst for an in place fix
- * @return always zero
- * @note A paletted image is fixed above 0x800 bytes of pixels and a true color image above 0x1000 bytes. The two
- * limits match the 4096 byte texture memory, which a palette shares with the pixels.
- * @behavior Leaves dst holding the pixels of src with its rows fixed for texture memory when the image is large enough to need it. Always reports zero.
+ * Copies an image and reorders its pixel rows for a block load when it is too large to be loaded otherwise.
+ * @behavior Copies src into dst when they differ, then calls Image_SwizzleImage on dst when it has a palette and
+ *   more than 0x800 bytes of pixels, or no palette and more than 0x1000 bytes. Image_SwizzleImage does nothing
+ *   while the swizzle switch is off.
+ * @param dst Destination image; its rows are rewritten in place.
+ * @param src Source image; may equal dst.
+ * @return Always 0.
+ * @note The limits follow the 4096 byte texture memory, half of which holds the palette of a paletted texture.
  */
 s32 Smp_CopyAndSwizzleImage(GameImage *dst, GameImage *src) {
     s32 palette;
@@ -40,9 +40,9 @@ s32 Smp_CopyAndSwizzleImage(GameImage *dst, GameImage *src) {
 }
 
 /**
- * Sets the switch that lets Image_SwizzleImage rewrite pixel rows.
- * @param value nonzero enables the row fix and zero disables it
- * @behavior Turns the pixel row fix on or off for the images copied afterwards.
+ * Enables or disables the pixel row swizzle of images.
+ * @behavior Writes g_imageSwizzleEnabled.
+ * @param value Nonzero enables Image_SwizzleImage; 0 disables it.
  */
 void Smp_SetImageStateWord(int value) {
     g_imageSwizzleEnabled = value;

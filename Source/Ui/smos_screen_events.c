@@ -3,14 +3,20 @@
 #include "Ui/smos_screen_events.h"
 
 /**
- * Sends an event to the descendants of a screen tree node, left then right, and then to the node itself when it is a valid element, restoring the handled flag.
- * @param node tree node to start from.
- * @param event event code.
- * @param source first event argument.
- * @param control second event argument.
- * @param extra third event argument.
- * @param depth depth of the node in the tree.
- * @behavior Delivers one event to every element below a screen tree node and then to the node itself. A handler that consumes the event leaves the handled flag as the caller found it.
+ * Delivers an event to a screen tree node's left and right subtrees and then to the node itself.
+ * @behavior Recurses left then right. Then, when depth is above 0, node->value is not -1 and node->type is at least
+ *   9, routes the event to node->value. Saves the screen manager's handled flag, clears it while working and
+ *   restores it.
+ * @param node Subtree root; may be null.
+ * @param event Event code.
+ * @param source First event argument.
+ * @param control Second event argument.
+ * @param extra Third event argument.
+ * @param depth Depth of node below the starting element; 0 never receives the event itself.
+ * @bug The filter for events 3592 and 3593 tests (flags | 2) and (flags | 4) against 0, which is never true, so no
+ *   node is filtered out.
+ * @note Each recursive call restores the handled flag before returning, so consumption in a subtree does not stop
+ *   the remaining delivery.
  */
 void Smos_DispatchDescendantScreenEvent(ScreenEventTreeNode *node, s32 event, s32 source, s32 control, s32 extra,
                    s32 depth) {
@@ -49,9 +55,9 @@ void Smos_DispatchDescendantScreenEvent(ScreenEventTreeNode *node, s32 event, s3
 }
 
 /**
- * Returns the screen manager.
- * @return the screen manager.
- * @behavior Reports the single screen manager that owns the screen stack and the widget handler table.
+ * Gives access to the screen manager.
+ * @behavior Reads g_screenManager.
+ * @return The screen manager pointer.
  */
 void *Smos_GetScreenManager(void) {
     return g_screenManager;

@@ -3,23 +3,21 @@
 #include "Common/record.h"
 #include "Ui/Tsmos/TSMOS.h"
 
-/** Set g_frontendShutdownState to one. */
-
-
 s32 GetMenuScreenOwner(void);
 
 
 /**
- * Requests the frontend to shut down at the next update.
- * @behavior Asks the frontend to close down on its next update instead of stopping it immediately.
+ * Requests that the frontend shut down at the end of its next update.
+ * @behavior Sets g_frontendShutdownState.x to 1; Tsmos_UpdateFrontend acts on it.
  */
 void Tsmos_RequestFrontendShutdown(void) {
     g_frontendShutdownState.x = 1;
 }
 
 /**
- * Scales the widget tree of the current screen when the frontend video mode is 1.
- * @behavior Resizes the widgets of the current screen to the active frontend video mode.
+ * Applies the frontend widget scale to the current screen in video mode 1.
+ * @behavior When g_frontendCurrentVideoModeIndex is 1, calls Tsmos_ScaleWidgetTree on the current screen's widget
+ *   tree; otherwise does nothing.
  */
 void Tsmos_ScaleCurrentScreen(void) {
     if (g_frontendCurrentVideoModeIndex == 1) {

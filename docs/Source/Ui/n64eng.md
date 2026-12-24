@@ -18,21 +18,23 @@ None.
 RecordN64EngCreateNumericWidget *N64Eng_CreateNumericWidget(s32 sourceResourceId, s32 childResourceId, s32 minimumValue, s32 maximumValue, s32 wrapEnabled);
 ```
 
-Replaces a widget with a numeric widget of kind 2917 that shows its value in a child text widget, within a minimum and maximum, optionally wrapping.
+Pointer hazard: The allocation and both lookups are not checked for null.
+
+Replaces a widget of the current screen with a numeric widget that displays its value through a child text widget.
 
 Behavior:
 
-- Swaps the source widget for a new numeric widget that starts at the minimum and drives the child text widget. The new widget takes the source's place in the screen tree.
+- Allocates and zeroes 108 bytes, copies the source widget's header, sets kind 2917, points the child's text at the value buffer, starts at the minimum, puts the new widget in the source's place with the source as its child, sets the source's replacedMarker to -1 and redirects tree references to the new widget.
 
 Parameters:
 
-- `sourceResourceId`: resource id of the widget replaced.
-- `childResourceId`: resource id of the child widget that shows the value.
-- `minimumValue`: lowest value.
-- `maximumValue`: highest value.
-- `wrapEnabled`: nonzero wraps at the ends.
+- `sourceResourceId`: Resource id of the widget to replace; low 16 bits used, MUST exist on the screen.
+- `childResourceId`: Resource id of the text widget; low 16 bits used, MUST exist.
+- `minimumValue`: Lowest value and the starting value.
+- `maximumValue`: Highest value.
+- `wrapEnabled`: Stored as the wrap flag used when the value is stepped.
 
-Returns: the new numeric widget.
+Returns: The new numeric widget.
 
 ### N64Eng_GetNumericWidgetValue
 
@@ -40,17 +42,17 @@ Returns: the new numeric widget.
 int N64Eng_GetNumericWidgetValue(void *object);
 ```
 
-Returns the current value of a numeric widget.
+Reads the value of a numeric widget.
 
 Behavior:
 
-- Reports the number the widget currently holds without changing it.
+- No side effects.
 
 Parameters:
 
-- `object`: numeric widget.
+- `object`: Numeric widget, MUST NOT be null.
 
-Returns: the value.
+Returns: The stored value.
 
 ### N64Eng_SetNumericWidgetValue
 
@@ -58,16 +60,16 @@ Returns: the value.
 void N64Eng_SetNumericWidgetValue(RecordN64EngCreateNumericWidget *widget, s32 value);
 ```
 
-Stores a numeric widget's value and formats it into its text buffer.
+Sets the value of a numeric widget and updates its text.
 
 Behavior:
 
-- Changes the number the widget holds and refreshes the text it shows to match.
+- Writes value and formats it as a decimal into valueText.
 
 Parameters:
 
-- `widget`: numeric widget.
-- `value`: value to store.
+- `widget`: Numeric widget, MUST NOT be null.
+- `value`: New value; not clamped to the widget's limits.
 
 ---
 

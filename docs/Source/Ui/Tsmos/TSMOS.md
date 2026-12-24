@@ -28,11 +28,11 @@ Behavior:
 void Tsmos_RequestFrontendShutdown(void);
 ```
 
-Requests the frontend to shut down at the next update.
+Requests that the frontend shut down at the end of its next update.
 
 Behavior:
 
-- Asks the frontend to close down on its next update instead of stopping it immediately.
+- Sets g_frontendShutdownState.x to 1; Tsmos_UpdateFrontend acts on it.
 
 ### Tsmos_ScaleCurrentScreen
 
@@ -40,11 +40,11 @@ Behavior:
 void Tsmos_ScaleCurrentScreen(void);
 ```
 
-Scales the widget tree of the current screen when the frontend video mode is 1.
+Applies the frontend widget scale to the current screen in video mode 1.
 
 Behavior:
 
-- Resizes the widgets of the current screen to the active frontend video mode.
+- When g_frontendCurrentVideoModeIndex is 1, calls Tsmos_ScaleWidgetTree on the current screen's widget tree; otherwise does nothing.
 
 ---
 

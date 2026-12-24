@@ -8,14 +8,18 @@
 void N64Eng_SetNumericWidgetValue(RecordN64EngCreateNumericWidget *widget, s32 value);
 
 /**
- * Replaces a widget with a numeric widget of kind 2917 that shows its value in a child text widget, within a minimum and maximum, optionally wrapping.
- * @param sourceResourceId resource id of the widget replaced.
- * @param childResourceId resource id of the child widget that shows the value.
- * @param minimumValue lowest value.
- * @param maximumValue highest value.
- * @param wrapEnabled nonzero wraps at the ends.
- * @return the new numeric widget.
- * @behavior Swaps the source widget for a new numeric widget that starts at the minimum and drives the child text widget. The new widget takes the source's place in the screen tree.
+ * Replaces a widget of the current screen with a numeric widget that displays its value through a child text
+ * widget.
+ * @behavior Allocates and zeroes 108 bytes, copies the source widget's header, sets kind 2917, points the child's
+ *   text at the value buffer, starts at the minimum, puts the new widget in the source's place with the source as
+ *   its child, sets the source's replacedMarker to -1 and redirects tree references to the new widget.
+ * @param sourceResourceId Resource id of the widget to replace; low 16 bits used, MUST exist on the screen.
+ * @param childResourceId Resource id of the text widget; low 16 bits used, MUST exist.
+ * @param minimumValue Lowest value and the starting value.
+ * @param maximumValue Highest value.
+ * @param wrapEnabled Stored as the wrap flag used when the value is stepped.
+ * @return The new numeric widget.
+ * @hazard The allocation and both lookups are not checked for null.
  */
 RecordN64EngCreateNumericWidget *N64Eng_CreateNumericWidget(s32 sourceResourceId, s32 childResourceId, s32 minimumValue, s32 maximumValue, s32 wrapEnabled) {
     RecordN64EngCreateNumericWidget *source;
@@ -47,10 +51,10 @@ RecordN64EngCreateNumericWidget *N64Eng_CreateNumericWidget(s32 sourceResourceId
 }
 
 /**
- * Returns the current value of a numeric widget.
- * @param object numeric widget.
- * @return the value.
- * @behavior Reports the number the widget currently holds without changing it.
+ * Reads the value of a numeric widget.
+ * @behavior No side effects.
+ * @param object Numeric widget, MUST NOT be null.
+ * @return The stored value.
  */
 int N64Eng_GetNumericWidgetValue(void *object) {
     RecordN64EngCreateNumericWidget *record = object;
@@ -58,10 +62,10 @@ int N64Eng_GetNumericWidgetValue(void *object) {
 }
 
 /**
- * Stores a numeric widget's value and formats it into its text buffer.
- * @param widget numeric widget.
- * @param value value to store.
- * @behavior Changes the number the widget holds and refreshes the text it shows to match.
+ * Sets the value of a numeric widget and updates its text.
+ * @behavior Writes value and formats it as a decimal into valueText.
+ * @param widget Numeric widget, MUST NOT be null.
+ * @param value New value; not clamped to the widget's limits.
  */
 void N64Eng_SetNumericWidgetValue(RecordN64EngCreateNumericWidget *widget, s32 value) {
     widget->value = value;

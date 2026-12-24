@@ -2,15 +2,10 @@
 #include "Ui/Tsmos/TSMOS.h"
 #include "Resmgr/stream.h"
 
-/** Return the global word at g_frontendActiveState. */
-
-
-
-
 /**
- * Stores the idle timer value and clears the game session transition time.
- * @param value idle timer value.
- * @behavior Sets the idle timer that decides when the attract sequence starts, and restarts the session transition time.
+ * Sets the frontend idle timer that starts the attract match.
+ * @behavior Writes g_frontendTimerState.value and clears g_gameSession.transitionTime.
+ * @param value New timer value, in the units of g_frameElapsedTime.
  */
 void Tsmos_SetIdleTimer(f32 value) {
     g_frontendTimerState.value = value;

@@ -2,8 +2,9 @@
 #include "Ui/ui_address_symbols.h"
 
 /**
- * Marks the controller state active and clears the controller flags when it was not active yet.
- * @behavior Turns frontend controller handling on, starting from no held buttons. Calling it while active changes nothing.
+ * Turns frontend controller handling on.
+ * @behavior When g_frontendControllerState is not 1, sets it to 1 and clears the held button flags of all devices.
+ *   Otherwise does nothing.
  */
 void Tsmos_ActivateControllerState(void) {
     s32 *controllerState;
@@ -18,35 +19,35 @@ void Tsmos_ActivateControllerState(void) {
 }
 
 /**
- * Marks the controller state inactive.
- * @behavior Turns frontend controller handling off.
+ * Turns frontend controller handling off.
+ * @behavior Sets g_frontendControllerState to 0.
  */
 void Tsmos_DeactivateControllerState(void) {
     g_frontendControllerState = 0;
 }
 
 /**
- * Reads the controller state word.
- * @return nonzero while the controller state is active.
- * @behavior Tells whether frontend controller handling is on.
+ * Reports whether frontend controller handling is on.
+ * @behavior Reads g_frontendControllerState.
+ * @return The word: 1 when on, 0 when off.
  */
 int Tsmos_IsControllerStateActive(void) {
     return g_frontendControllerState;
 }
 
 /**
- * Reads the frontend active state word.
- * @return the frontend active state.
- * @behavior Tells whether the frontend is currently running.
+ * Reports whether the frontend is running.
+ * @behavior Reads g_frontendActiveState.
+ * @return The word: 1 while the frontend is running, 0 after shutdown or before start.
  */
 s32 Tsmos_IsFrontendActive(void) {
     return g_frontendActiveState;
 }
 
 /**
- * Sets the menu model flag to 1 when the mode is 1, otherwise clears it.
- * @param mode requested mode.
- * @behavior Records whether menu models are shown, which is on only for mode 1.
+ * Turns the menu model flag on or off.
+ * @behavior Writes g_frontendMenuModelFlag: 1 for mode 1, otherwise 0.
+ * @param mode Only 1 sets the flag; any other value clears it.
  */
 void Tsmos_SetMenuModelFlag(s32 mode) {
     if (mode == 1) {
@@ -58,8 +59,8 @@ void Tsmos_SetMenuModelFlag(s32 mode) {
 
 /**
  * Reads the menu model flag.
- * @return the flag.
- * @behavior Reports whether menu models are shown.
+ * @behavior Reads g_frontendMenuModelFlag.
+ * @return The flag word.
  */
 int Tsmos_GetMenuModelFlag(void) {
     return g_frontendMenuModelFlag;

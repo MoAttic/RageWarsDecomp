@@ -2,9 +2,11 @@
 
 #if VERSION_US
 /**
- * Pulses the alpha of the two start-button widgets of one user with the screen clock.
- * @param anUser user index from 0 to 3.
- * @behavior Makes the start prompt of one user pulse with the screen clock so it draws the eye.
+ * Pulses the two start prompt widgets of one user's panel.
+ * @behavior Asserts the user range and sets the alpha of widgets 704 and 705 to a cosine of the user index and
+ *   m_UserBusy / 300, from 50 to 250.
+ * @param anUser User index, MUST be 0 to 3.
+ * @hazard The widgets are not checked for null.
  */
 void PAKInterface_UpdateStartGroup(s32 anUser) {
     PAKUserWidget *pObject;

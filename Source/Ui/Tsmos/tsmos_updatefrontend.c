@@ -9,8 +9,12 @@
 #include "Resmgr/tsmos_updatefrontend.h"
 
 /**
- * Runs one frontend frame: swaps the frame heap, sends the tick event, draws the screen stack, advances timers, starts an attract match after idling on the title screens and shuts down on request.
- * @behavior Runs one frame of the frontend, drawing the screens and handling the idle attract match and shutdown requests.
+ * Runs one frame of the frontend, including the idle attract match and a requested shutdown.
+ * @behavior Does nothing unless the frontend is active. Swaps the frame heap, sends event 3592, draws the screen
+ *   stack, evicts expired images and advances the frame counter. When no transition is active and the idle timer
+ *   exceeds 4500 on screen 3 or 300 on screen 24, sets up random teams, starts a match and resets the timer.
+ *   Advances the timer; in timer state 1 sets g_controllerPakFrontendState to 1 every 60 calls. Shuts down when
+ *   requested.
  */
 void Tsmos_UpdateFrontend(void) {
     s32 mode;
@@ -67,8 +71,9 @@ void InitFrontendMenus(void);
 #endif
 void Join_ResetJoinRequestEntries(void);
 /**
- * Resets the join requests and starts the frontend when it is not yet active.
- * @behavior Starts the frontend if it is not running yet and clears pending join requests. Calling it again while active changes nothing.
+ * Starts the frontend if it is not running.
+ * @behavior When g_frontendActiveState is 0, resets the join request entries and calls the frontend initialiser of
+ *   the build. Otherwise does nothing.
  */
 void Tsmos_InitFrontendOnce(void) {
     if (g_frontendActiveState == 0) {

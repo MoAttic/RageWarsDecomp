@@ -18,15 +18,15 @@ None.
 void Tsmos_SetIdleTimer(f32 value);
 ```
 
-Stores the idle timer value and clears the game session transition time.
+Sets the frontend idle timer that starts the attract match.
 
 Behavior:
 
-- Sets the idle timer that decides when the attract sequence starts, and restarts the session transition time.
+- Writes g_frontendTimerState.value and clears g_gameSession.transitionTime.
 
 Parameters:
 
-- `value`: idle timer value.
+- `value`: New timer value, in the units of g_frameElapsedTime.
 
 ---
 
