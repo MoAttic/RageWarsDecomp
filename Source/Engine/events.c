@@ -766,9 +766,9 @@ void Events_PlayClipEvent(s32 unusedSource, BoxContactActor *targetActor, s32 un
     }
 
     if (targetActor != 0) {
-        switch (targetActor->actorKind) {
+        switch (targetActor->base.kind) {
         case 1:
-            if (*targetActor->kind == targetActor->actorKind) {
+            if (targetActor->base.definition->kind == targetActor->base.kind) {
                 if (global[-371] & 0x40) {
                     scale = k_clipEventHighFlagScale;
                 } else if (global[-371] & 0x20) {
@@ -778,7 +778,7 @@ void Events_PlayClipEvent(s32 unusedSource, BoxContactActor *targetActor, s32 un
             selected = (s32)targetActor;
             break;
         case 0:
-            selected = targetActor->shapeBank;
+            selected = targetActor->base.resourceFlags;
             break;
         case 2:
             selected = (s32)targetActor;

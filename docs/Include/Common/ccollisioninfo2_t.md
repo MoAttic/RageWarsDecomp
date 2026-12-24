@@ -29,5 +29,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [ccollisionsetup_t](ccollisionsetup_t.md), [motion_step](motion_step.md), [runtime_declarations](runtime_declarations.md), [shared_particleinstance](shared_particleinstance.md), [frontend_symbols](../frontend_symbols.md)
+- Used By: [box_contact](box_contact.md), [ccollisionsetup_t](ccollisionsetup_t.md), [motion_step](motion_step.md), [runtime_declarations](runtime_declarations.md), [shared_particleinstance](shared_particleinstance.md), [frontend_symbols](../frontend_symbols.md)
 - Related Blobs: none

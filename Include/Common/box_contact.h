@@ -2,129 +2,111 @@
 #define COMMON_BOX_CONTACT_H
 #include "types.h"
 #include "Common/sharedplayer.h"
+#include "Common/ccollisioninfo2_t.h"
+#include "Common/level_actor.h"
 struct BoxContactActor;
 struct BoxContactBone;
-struct BoxContactMaterial;
-struct ContactProjectile;
-struct ItemsHandleOwner;
+struct Shared_Particle;
 /**
  * @behavior Stores a fixed point 4x4 bone matrix as a table of integer halves followed by a table of fraction halves.
  */
 typedef struct BoxContactBone {
-    s16 whole[4][4];
-    u16 fraction[4][4];
+    s16 whole[4][4]; /**< Integer halves of the matrix elements; row 3 is the bone position. */
+    u16 fraction[4][4]; /**< Fraction halves of the matrix elements. */
 } BoxContactBone;
 /**
- * @behavior Views the parts of an actor that box contact tests read, including its scale, transform, bones, bounding box and part mask.
+ * A level actor as the box contact tests receive it.
+ *
+ * @behavior The tests read its kind, scale, transform, bone matrices, bounds, part mask and linked actor.
+ * @invariant Starts at the first byte of a LevelActor.
  */
 typedef struct BoxContactActor {
-    u8 actorKind;
-    s8 animation;
-    u8 padBeforeKind[0x16];
-    s32 *kind;
-    u8 padBeforeScale[0x34];
-    CVector3 scale;
-    u8 padBeforeTransform[0x18];
-    f32 transform[4][4];
-    u8 padBeforeBones[4];
-    struct BoxContactBone *bones;
-    u8 reservedBC[8];
-    s32 shapeId;
-    u8 padBeforeShapeBank[8];
-    s32 shapeBank;
-    u8 padBeforeBox[0x14];
-    Box box;
-    u8 padBeforePartMask[0x7C];
-    u32 partMask;
-    u8 padBeforeWidget[0x58];
-    struct ItemsHandleOwner *widget;
+    LevelActor base; /**< The actor record; base.alternateAnimationMatrices addresses the BoxContactBone array. */
 } BoxContactActor;
 /**
- * @behavior Views a projectile for contact tests, holding its type, position, color, owning actor, remaining ticks and last actor hit.
- */
-typedef struct ContactProjectile {
-    u8 type;
-    u8 padBeforeKind[3];
-    u16 kind;
-    u8 padBeforePosition[2];
-    CVector3 position;
-    u8 padBeforeColor[8];
-    CVector3 color;
-    u8 padBeforeOwner[0x104];
-    struct BoxContactActor *owner;
-    u8 padBeforeTicks[4];
-    s32 ticks;
-    u8 padBeforeLastHit[4];
-    struct BoxContactActor *lastHit;
-    u8 padBeforeContactState[12];
-    u16 contactState;
-} ContactProjectile;
-/**
- * @behavior Describes the surface material a contact ray can strike, with its flags, primary and alternate kind and response factor.
- */
-typedef struct BoxContactMaterial {
-    u32 flags;
-    s8 kind, alternateKind;
-    u8 padBeforeResponse[10];
-    f32 response;
-} BoxContactMaterial;
-/**
- * @behavior Describes one collision part with its eight box corners, a sphere radius, flags and the part mask it belongs to.
+ * @behavior Describes one collision part of a model with its eight box corners, a sphere radius, node data and the part mask it belongs to.
+ * @invariant The layout is that of ModelBoneRecord.
  */
 typedef struct BoxContactTransform {
-    CVector3 corners[8];
-    f32 radius;
-    u8 unusedAfterRadius;
-    u8 flags;
-    u8 padBeforeMask[6];
-    u32 mask;
+    CVector3 corners[8]; /**< Corners of the part box in bone space. */
+    f32 radius; /**< Radius of the sphere around the bone that encloses the part. */
+    s8 parent; /**< Parent node index, -1 for a root. */
+    u8 flags; /**< Node symbol bits. */
+    u8 materialType; /**< Surface material of the node; selects the impact response. */
+    f32 damageScaler; /**< Damage multiplier of a hit on the part. */
+    u32 mask; /**< Bits tested against the actor's part mask. */
 } BoxContactTransform;
 /**
- * @behavior Records one contact result with its surface type, response, hit point, normal, struck actor and the part transform that was hit.
+ * @behavior Records one contact result with its surface type, response, polygon, struck actor and the part transform that was hit.
+ * @invariant The layout is that of the Polygon record inside ActorMotion.
  */
 typedef struct BoxContactPolygon {
-    s32 type;
-    f32 response;
-    s32 kind;
-    s32 count;
-    s32 flags;
-    s32 valid;
-    CVector3 point;
-    u8 padBeforeNormal[0x24];
-    CVector3 normal;
-    struct BoxContactActor *actor;
-    s32 index;
-    BoxContactTransform transform;
-    f32 t;
-    CVector3 hit;
+    s32 type; /**< Surface type. */
+    f32 response; /**< Fraction of the response the surface takes away. */
+    s32 kind; /**< Response behaviour of the contact. */
+    s32 category; /**< Material of the surface. */
+    s32 flags; /**< Surface class bits. */
+    s32 vertexCount; /**< Number of polygon points in use. */
+    CVector3 vertices[4]; /**< Points of the contacted polygon. */
+    CVector3 normal; /**< Face normal. */
+    struct BoxContactActor *actor; /**< Struck actor, MAY be null. */
+    s32 index; /**< Struck part index, -1 for none. */
+    BoxContactTransform transform; /**< Part record of the hit. */
+    f32 t; /**< Fraction along the segment at the hit. */
+    CVector3 hit; /**< Hit point. */
 } BoxContactPolygon;
 /**
  * @behavior Heads the part list of an animated shape with the byte stride of each part and the part count, followed by the part records.
  */
 typedef struct BoxContactPartTable {
-    s32 stride;
-    s32 count;
-    u8 records[0]; /* Variable-stride transform records follow the two-word header. */
+    s32 stride; /**< Byte distance between part records. */
+    s32 count; /**< Number of part records. */
+    u8 records[0]; /**< Variable-stride BoxContactTransform records follow the two-word header. */
 } BoxContactPartTable;
 /**
- * @behavior Holds a contact ray with its start, end, direction, bounds and slack, plus the nearest polygon hit found so far.
+ * A moving sweep as the box contact tests see it.
+ *
+ * @behavior Holds the sweep settings, start, end, direction, bounds and slack, plus the nearest polygon hit found so far.
+ * @invariant The layout is that of ActorMotion up to and including its contact record, which nearest covers.
  */
 typedef struct BoxContactRay {
-    struct ContactProjectile *projectile;
-    u8 padBeforeMaterial[0x3C];
-    struct BoxContactMaterial *material;
-    CVector3 start, end, direction;
-    u8 padBeforeSlack[0x18];
-    f32 slack;
-    Box bounds;
-    u8 padBeforeNearest[0x14];
-    BoxContactPolygon nearest;
+    struct Shared_Particle *projectile; /**< Moving actor; a particle when its kind byte is 2. */
+    s32 actorFlags; /**< Non-zero when a zero distance must still be traced. */
+    f32 sweepExtentFirst; /**< Reach of the actor. */
+    f32 radius; /**< Horizontal radius of the body. */
+    f32 height; /**< Height of the body. */
+    f32 bottom; /**< Base offset of the body. */
+    f32 sweepExtentLast; /**< Larger of reach and height plus a margin. */
+    f32 scaledSweepReach; /**< Body height scaled by a margin. */
+    s32 candidate; /**< Non-zero to slide along a wall behind the actor. */
+    s32 grounded; /**< Non-zero while the body follows the ground. */
+    s32 candidateIndex; /**< Non-zero to apply gravity. */
+    s32 orientationActive; /**< Non-zero to integrate and respond to velocity. */
+    s32 horizontalTicks; /**< Responses left before horizontal velocity stops. */
+    s32 verticalTicks; /**< Responses left before vertical velocity stops. */
+    s32 transitionActive; /**< Non-zero to toggle material flags on passing through. */
+    u32 motionFlags; /**< Motion flags of the actor. */
+    CCollisionInfo2_t *material; /**< Collision response settings of the sweep. */
+    CVector3 start; /**< Sweep start. */
+    CVector3 end; /**< Sweep end. */
+    CVector3 direction; /**< End minus start. */
+    CVector3 retreatDirection; /**< Direction scaled to the retreat distance. */
+    CVector3 actorVelocity; /**< Velocity of the actor in units per second. */
+    f32 slack; /**< Length of direction; scales a hit fraction into the slack comparison. */
+    Box bounds; /**< Box around the start and end points. */
+    f32 horizontalBounds[4]; /**< Minimum x, minimum z, maximum x, maximum z. */
+    void *floorPolygon; /**< Triangle under the actor, MAY be null. */
+    BoxContactPolygon nearest; /**< Nearest polygon hit. */
 } BoxContactRay;
 /**
  * @behavior Selects the visual effect spawned on contact with a kind, flags, a mode and a red, green and blue tint.
  */
 typedef struct ContactEffectStyle {
-    s16 kind, flags;
-    s8 mode, red, green, blue;
+    s16 kind; /**< Effect number. */
+    s16 flags; /**< Effect option bits. */
+    s8 mode; /**< Spawn mode. */
+    s8 red; /**< Red tint. */
+    s8 green; /**< Green tint. */
+    s8 blue; /**< Blue tint. */
 } __attribute__((aligned(4))) ContactEffectStyle;
 #endif

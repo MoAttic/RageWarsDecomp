@@ -5,6 +5,7 @@
 #include "Collide/ccollision_intersectsegmentbox.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Engine/session.h"
+#include "Common/shared_particleinstance.h"
 
 /* INSTCOL.CPP */
 
@@ -94,9 +95,9 @@ void Instcol_TestEntityContact(ActorMotion *motion, struct Query *sweep, LevelAc
     }
     contact.type = 7;
     contact.response = 0.0f;
-    contact.count = 0;
+    contact.category = 0;
     contact.flags = 0;
-    contact.valid = 1;
+    contact.vertexCount = 1;
     contact.actor = (BoxContactActor *)entity;
     contact.index = -1;
     bottom = entity->position0.y + InstHdr_GetActorBaseOffset(entity);
@@ -117,7 +118,7 @@ void Instcol_TestEntityContact(ActorMotion *motion, struct Query *sweep, LevelAc
                     deltaZ = entityZ - point.z;
                     if (deltaX * deltaX + deltaZ * deltaZ < radius * radius) {
                         contact.kind = 7;
-                        contact.point = point;
+                        contact.vertices[0] = point;
                         contact.normal.x = 0.0f;
                         contact.normal.z = 0.0f;
                         contact.normal.y = -1.0f;
@@ -137,7 +138,7 @@ void Instcol_TestEntityContact(ActorMotion *motion, struct Query *sweep, LevelAc
                         } else {
                             contact.kind = Anim_GetSurfaceKind(entity);
                         }
-                        contact.point = point;
+                        contact.vertices[0] = point;
                         contact.normal.x = 0.0f;
                         contact.normal.z = 0.0f;
                         contact.normal.y = 1.0f;
@@ -339,7 +340,7 @@ s32 CInstanceCollision_TestBoxFaces(BoxContactRay *ray, void *bounds, BoxContact
     BoxContactPolygon polygon;
     CVector3 effectPosition;
     ContactEffectStyle style;
-    ContactProjectile *projectile;
+    Shared_Particle *projectile;
     s32 face, i, next, inside, found;
     f32 denominator, distance, fraction;
     found = 0;
@@ -389,33 +390,33 @@ s32 CInstanceCollision_TestBoxFaces(BoxContactRay *ray, void *bounds, BoxContact
             if ((edge.x * offset.x + edge.y * offset.y + edge.z * offset.z) < 0.0f) { inside = 0; break; }
         }
         if (!inside) continue;
-        if (InstHdr_UsesDefaultDefinitionHandling(actor)) polygon.kind = ray->material->alternateKind;
-        else polygon.kind = ray->material->kind;
+        if (InstHdr_UsesDefaultDefinitionHandling(actor)) polygon.kind = ray->material->WallBehavior;
+        else polygon.kind = ray->material->InstanceBehavior;
         polygon.type = 8;
-        polygon.response = ray->material->response;
-        polygon.count = 0; polygon.flags = 0;
-        polygon.normal = normal; polygon.valid = 1; polygon.point = *corners[0];
+        polygon.response = ray->material->GroundFriction;
+        polygon.category = 0; polygon.flags = 0;
+        polygon.normal = normal; polygon.vertexCount = 1; polygon.vertices[0] = *corners[0];
         if (!CCollision_TestSegmentPolygon(ray, &polygon, 1)) continue;
         ray->nearest.actor = actor; ray->nearest.index = index;
         if (transform) ray->nearest.transform = *transform;
         found = 1;
         projectile = ray->projectile;
-        if (projectile->type != 2 || (projectile->kind != 1044 && projectile->kind != 1069)) continue;
+        if ((u8)projectile->inst.kind != 2 || (projectile->inst.type != 1044 && projectile->inst.type != 1069)) continue;
         if (projectile->owner == actor) {
-            Player_ReleaseObjectHandles(actor->widget);
-            ray->projectile->contactState = found;
+            Player_ReleaseObjectHandles(actor->base.controller);
+            ray->projectile->life = found;
             return 0;
         }
-        if (projectile->lastHit == actor) continue;
-        projectile->lastHit = actor;
-        ray->projectile->ticks = 0;
-        Graphu64_InterpolateVector(&effectPosition, ray->nearest.t, &ray->projectile->position, &ray->end);
+        if (projectile->clearedOnSpawn == (s32)actor) continue;
+        projectile->clearedOnSpawn = (s32)actor;
+        ray->projectile->target = 0;
+        Graphu64_InterpolateVector(&effectPosition, ray->nearest.t, &ray->projectile->inst.pos, &ray->end);
         style.kind = 5; style.flags = 0x2300; style.mode = 5;
-        style.red = ray->projectile->color.x;
-        style.green = ray->projectile->color.y;
-        style.blue = ray->projectile->color.z;
+        style.red = ray->projectile->inst.velocity.x;
+        style.green = ray->projectile->inst.velocity.y;
+        style.blue = ray->projectile->inst.velocity.z;
         Events_DeliverContactEffect(actor, ray->projectile, 2, -1, effectPosition, style);
-        if (*actor->kind == 11 && ray->projectile->kind == 1069) {
+        if (actor->base.definition->kind == 11 && ray->projectile->inst.type == 1069) {
             Particle_GetEffectResource(ray->projectile);
             Player_AddImpulse(actor, 2.0f);
         }
@@ -458,23 +459,23 @@ void CInstanceCollision_TraceActorBounds(BoxContactRay *ray, BoxContactActor *ac
     BoxContactBone *bone;
 
     driven = 0;
-    if (ray->material->flags & 0x20000) {
-        if (*actor->kind == 1 || *actor->kind == 4) {
+    if (ray->material->dwFlags & 0x20000) {
+        if (actor->base.definition->kind == 1 || actor->base.definition->kind == 4) {
             driven = 1;
         }
     }
     soft = 0;
-    if (actor->bones != 0) {
-        resource = Gobjinst_RequestAnimatedModelVariant(actor, actor->animation);
+    if (actor->base.alternateAnimationMatrices != 0) {
+        resource = Gobjinst_RequestAnimatedModelVariant(actor, actor->base.team);
     } else {
         resource = 0;
     }
     if (resource != 0) {
-        big = actor->scale.y;
-        if (!(actor->scale.x <= big)) {
-            big = actor->scale.x;
+        big = actor->base.scale.y;
+        if (!(actor->base.scale.x <= big)) {
+            big = actor->base.scale.x;
         }
-        size = actor->scale.z;
+        size = actor->base.scale.z;
         if (!(big <= size)) {
             size = big;
         }
@@ -482,7 +483,7 @@ void CInstanceCollision_TraceActorBounds(BoxContactRay *ray, BoxContactActor *ac
         count = table->count;
         for (i = 0; i < count; i++) {
             part = (BoxContactTransform *)&table->records[i * table->stride];
-            if (!(part->mask & actor->partMask)) {
+            if (!(part->mask & actor->base.mask)) {
                 continue;
             }
             if (driven) {
@@ -492,7 +493,7 @@ void CInstanceCollision_TraceActorBounds(BoxContactRay *ray, BoxContactActor *ac
                     soft = flags >= 0;
                 }
             }
-            bone = &actor->bones[i];
+            bone = &((BoxContactBone *)actor->base.alternateAnimationMatrices)[i];
             center.x = bone->whole[3][0];
             center.y = bone->whole[3][1];
             center.z = bone->whole[3][2];
@@ -509,7 +510,7 @@ void CInstanceCollision_TraceActorBounds(BoxContactRay *ray, BoxContactActor *ac
             if (bounds->min.x < box.max.x && box.min.x < bounds->max.x && bounds->min.z < box.max.z &&
                 box.min.z < bounds->max.z && bounds->min.y < box.max.y && box.min.y < bounds->max.y &&
                 CCollision_IntersectSegmentBox(ray, &box, &t)) {
-                Graphu64_ConvertMatrixToFloat(matrix, &actor->bones[i]);
+                Graphu64_ConvertMatrixToFloat(matrix, &((BoxContactBone *)actor->base.alternateAnimationMatrices)[i]);
                 if (soft) {
                     ScaleMatrixLocal(matrix, 1.5f, 1.5f, 1.5f);
                 }
@@ -520,7 +521,7 @@ void CInstanceCollision_TraceActorBounds(BoxContactRay *ray, BoxContactActor *ac
         Cache_UnlockResource(0, resource);
         return;
     }
-    shape = Cache_RequestResource(0, actor->shapeId, actor->shapeId, actor->shapeBank, 4, 0, 0, "anim object info", 1);
+    shape = Cache_RequestResource(0, actor->base.resource, actor->base.resource, actor->base.resourceFlags, 4, 0, 0, "anim object info", 1);
     if (shape != 0) {
         extent = SetN64_GetPackSection(*shape, 0);
         corners[0].x = extent[0];
@@ -547,10 +548,10 @@ void CInstanceCollision_TraceActorBounds(BoxContactRay *ray, BoxContactActor *ac
         corners[7].x = extent[0];
         corners[7].y = extent[4];
         corners[7].z = extent[5];
-        Graphu64_TransformPoints(actor->transform, corners, vertices, 8);
+        Graphu64_TransformPoints((f32 (*)[4])actor->base.transform, corners, vertices, 8);
         Cache_UnlockResource(0, shape);
     } else {
-        own = &actor->box;
+        own = &actor->base.bounds;
         corner = vertices;
         corner[0].x = own->min.x;
         corner[0].y = own->min.y;

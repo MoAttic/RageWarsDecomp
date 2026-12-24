@@ -88,7 +88,7 @@
   - [audio_initialize](Include/Common/audio_initialize.md): 3 types, 0 functions
   - [audio_loaddecodedsamples](Include/Common/audio_loaddecodedsamples.md): 8 types, 0 functions
   - [audio_voice_allocation](Include/Common/audio_voice_allocation.md): 3 types, 0 functions
-  - [box_contact](Include/Common/box_contact.md): 9 types, 0 functions
+  - [box_contact](Include/Common/box_contact.md): 7 types, 0 functions
   - [brain](Include/Common/brain.md): 2 types, 0 functions
   - [breakable_hits](Include/Common/breakable_hits.md): 2 types, 0 functions
   - [callback](Include/Common/callback.md): 4 types, 0 functions

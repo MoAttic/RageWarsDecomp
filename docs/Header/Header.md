@@ -522,13 +522,11 @@ Page: [audio_voice_allocation](../Include/Common/audio_voice_allocation.md)
 Page: [box_contact](../Include/Common/box_contact.md)
 
 - [box_contact struct BoxContactBone](../Include/Common/box_contact.md#struct-boxcontactbone): No docblock yet.
-- [box_contact struct BoxContactActor](../Include/Common/box_contact.md#struct-boxcontactactor): No docblock yet.
-- [box_contact struct ContactProjectile](../Include/Common/box_contact.md#struct-contactprojectile): No docblock yet.
-- [box_contact struct BoxContactMaterial](../Include/Common/box_contact.md#struct-boxcontactmaterial): No docblock yet.
+- [box_contact struct BoxContactActor](../Include/Common/box_contact.md#struct-boxcontactactor): A level actor as the box contact tests receive it.
 - [box_contact struct BoxContactTransform](../Include/Common/box_contact.md#struct-boxcontacttransform): No docblock yet.
 - [box_contact struct BoxContactPolygon](../Include/Common/box_contact.md#struct-boxcontactpolygon): No docblock yet.
 - [box_contact struct BoxContactPartTable](../Include/Common/box_contact.md#struct-boxcontactparttable): No docblock yet.
-- [box_contact struct BoxContactRay](../Include/Common/box_contact.md#struct-boxcontactray): No docblock yet.
+- [box_contact struct BoxContactRay](../Include/Common/box_contact.md#struct-boxcontactray): A moving sweep as the box contact tests see it.
 - [box_contact struct ContactEffectStyle](../Include/Common/box_contact.md#struct-contacteffectstyle): No docblock yet.
 
 ## Include/Common/brain.h
