@@ -1,45 +1,8 @@
 #if defined(VERSION_DE)
 
-
-
-
-
 #include "Common/residentstate.h"
 
-
-
-
 #include "Data/Common/common_resource_link_words.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#if defined(VERSION_US_REV1)
-struct PickupLifeDefinition {
-    unsigned int labelSlot;
-    unsigned short id;
-    unsigned short sharedFlag;
-    unsigned short reserved8[2];
-    unsigned short lifePoints;
-    unsigned short reserved14;
-    unsigned int applyEntry;
-};
-#endif
 
 CommonConstantWordsLayout g_commonConstant = {
     { (void *)&g_screenMessageSubstitutionSource, ((char *)&g_playerModeLightPattern + 2432), g_screenMessageTextCells[0], g_screenMessageTextCells[1], ((char *)&g_playerModeLightPattern + 2456), ((char *)&g_playerModeLightPattern + 2464), g_deText_2Gesundheit, g_deText_10Gesundheit, g_deText_15Gesundheit, g_deText_25Gesundheit, g_deText_50Gesundheit, g_deText_volleGesundheit, g_deText_ultraGesundheit, g_deText_1Lebenspunkt, g_deText_10Lebenspunkte, g_deText_unbesiegbarkeit, g_deText_zeitraffer, g_deText_taschenlampe, g_deText_taschenlampenbatterie, g_deText_infrarotbrille, g_deText_atemDesLebens, g_deText_augeDerWahrheit, g_deText_sprungDesGlaubens, g_deText_flSterTalisman, g_deText_herzAusFeuer, g_deText_blaueAdlerfeder, g_deText_graueAdlerfeder, g_deText_brauneAdlerfeder, g_deText_lilaAdlerfeder, g_deText_roteAdlerfeder, g_deText_partikelbeschleunigerTeil, g_deText_vergeltung, g_deText_flaggeGefordert, g_deText_flaggeErobert, g_deText_flaggeZurCkgebracht, g_deText_duHastDieMacht, g_deText_funktionNichtVerfGbar, g_deText_warhammer, g_deText_raptorKlaue, g_deText_miteBiss, g_deText_bumerang, g_deText_tekArmbrust, g_deText_mag60, g_deText_shotgun, g_deText_sturmgewehr, g_deText_minigun, g_deText_plasmaGewehr, g_deText_freezeGun, g_deText_flareGun, g_deText_granaten, g_deText_skorpion, g_deText_napalmGel, g_deText_emaciator, g_deText_inflator, g_deText_brustbrecher, g_deText_zerebralbohrer, g_deText_pfmMine, g_deText_eisenklaue, g_deText_teleportMine, g_deText_wachturm, g_deText_signalEntfernt, g_deText_zielMarkiert, g_deText_abwehrMarkiert, g_deText_verlangsamung, g_deText_schutz, g_deText_regeneration, g_deText_versteinerung, g_deText_schadensumkehr, g_deText_unsichtbarkeit, g_deText_energieBertragung, g_deText_geschwindigkeit, g_deText_teleportieren, g_deText_inSicherheitTeleportiert, g_deText_schwererSchaden, g_deText_unverwundbarkeit, g_deText_kugelschild, g_deText_energieschwund, g_deText_etwasAnderes, g_deText_schild, g_deText_anTeamKojoteAngeschlossen, g_deText_anTeamBR, g_deText_anTeamPumaAngeschlossen, g_deText_anTeamViperAngeschlossen, g_deText_wasFREine, g_deText_getTetVonS, g_deText_erwischtVonS, g_deText_geschlagenVonS, g_deText_sHatDichAusgel, g_deText_sHatDichBesiegt, g_deText_sHatDichGelyncht, g_deText_vonSZermalmt, g_deText_durchDeineEigeneHand, g_deText_wasFREineOptionsPageEntry, g_deText_schlechterZug, g_deText_hmVorsicht, g_deText_schmatz, g_deText_uups, g_deText_duWurdestBesiegt, g_deText_embryoImplantiert, g_deText_embryoZerstRt, g_deText_erledigeS, g_deText_oderFindeDenEnergiekern },

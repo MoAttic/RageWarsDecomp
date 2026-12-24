@@ -20,6 +20,18 @@ Behavior:
 
 - Holds the common head of a pickup definition with its resource, id, sound, callback, index and effect argument.
 
+### struct PickupLifeDefinition
+
+```c
+struct PickupLifeDefinition
+```
+
+No docblock yet.
+
+Behavior:
+
+- Life pickup definition. Holds the common pickup head, whose index is the life points it grants, and the handler that applies it.
+
 ### struct AmmoPickupDefinition
 
 ```c

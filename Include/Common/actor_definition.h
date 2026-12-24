@@ -29,6 +29,26 @@ typedef struct EffectDefinitionBounds {
     f32 boundsB;
 } EffectDefinitionBounds;
 
+/**
+ * @behavior Definition of a movement trigger. Extends the bounded definition with the radius to enter, to exit and to touch it.
+ */
+typedef struct SceneTriggerDefinition {
+    EffectDefinitionBounds bounds;
+    f32 enterRadius;
+    f32 exitRadius;
+    f32 touchRadius;
+} SceneTriggerDefinition;
+
+/**
+ * @behavior Tail of a powerup definition from its flag word on. Holds the flags, the two bounds and the amount the powerup grants.
+ */
+typedef struct EffectAmount {
+    s32 flags;
+    f32 boundsA;
+    f32 boundsB;
+    f32 amount;
+} EffectAmount;
+
 extern struct ActorDefinitionHeader g_defaultEffectDefinition;
 extern struct EffectDefinitionBounds g_boundedEffectDefinition;
 #endif

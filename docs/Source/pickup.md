@@ -24,14 +24,6 @@ struct PowerupEntry
 
 No docblock yet.
 
-### struct EffectAmount
-
-```c
-struct EffectAmount
-```
-
-No docblock yet.
-
 ## Functions
 
 ### find_handler

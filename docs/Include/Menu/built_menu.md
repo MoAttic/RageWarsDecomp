@@ -8,6 +8,18 @@ Source: `Include/Menu/built_menu.h`
 
 ## Data
 
+### struct MenuModelDefinition
+
+```c
+struct MenuModelDefinition
+```
+
+The 3D model a menu entry draws.
+
+Behavior:
+
+- A menu model is drawn from its kind, model, variant, offset, scale, size and rotation speed.
+
 ### struct MenuBuildItem
 
 ```c
@@ -64,6 +76,6 @@ None.
 
 ## Related
 
-- Uses: [types](../types.md)
-- Used By: [textlayermetrics](../Common/textlayermetrics.md), [bound](bound.md), [volume](../../Source/Engine/volume.md), [Source/Menu/Items/game](../../Source/Menu/Items/game.md), [language](../../Source/Menu/Items/language.md), [snapshot](../../Source/Menu/Pak/snapshot.md), [timer](../../Source/Menu/Pak/timer.md), [Source/Menu/option](../../Source/Menu/option.md), [paktext](../../Source/Menu/paktext.md), [initial](../../Source/Multi/initial.md), [confirming](../../Source/Ovlgame/confirming.md), [Source/menu](../../Source/menu.md)
+- Uses: [vector](../Common/vector.md), [types](../types.md)
+- Used By: [textlayermetrics](../Common/textlayermetrics.md), [bound](bound.md), [volume](../../Source/Engine/volume.md), [Source/Menu/Items/character](../../Source/Menu/Items/character.md), [Source/Menu/Items/game](../../Source/Menu/Items/game.md), [language](../../Source/Menu/Items/language.md), [snapshot](../../Source/Menu/Pak/snapshot.md), [timer](../../Source/Menu/Pak/timer.md), [Source/Menu/option](../../Source/Menu/option.md), [paktext](../../Source/Menu/paktext.md), [initial](../../Source/Multi/initial.md), [confirming](../../Source/Ovlgame/confirming.md), [Source/menu](../../Source/menu.md)
 - Related Blobs: none

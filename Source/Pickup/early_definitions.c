@@ -44,7 +44,7 @@ const struct {
     EarlyShortPickup special[3];
     EarlyShortPickup powerups[16];
     EarlyLongPickup bundles[16];
-    u32 reserved[4];
+    u32 zeroWords[4];
     u32 enabled;
 } g_earlyPickupDefinitions = {
     { 2123, 3596, { 65535, 0, 18, 3, 1, 0 }, g_earlyPickupHandlePowerWeaponPickup },

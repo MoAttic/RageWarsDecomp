@@ -20,6 +20,30 @@ Behavior:
 
 - Holds the frame, the left and right levels, the distance attenuation, the base attenuation, the priority and channel, the sound position and tracked position pointer, and the attenuation curve id.
 
+### struct AudioVolumeControl
+
+```c
+struct AudioVolumeControl
+```
+
+Volume envelope of one sound voice.
+
+Behavior:
+
+- Holds the three envelope levels, the frames of the ramp and the delay before it starts.
+
+### struct AudioVolumeVoice
+
+```c
+struct AudioVolumeVoice
+```
+
+Sound voice as the volume update reads it.
+
+Behavior:
+
+- Holds the voice keys, the volume mix, the volume envelope, the pan envelope, the playback state, the audio context and the volume scale.
+
 ### struct Channel
 
 ```c
@@ -48,22 +72,6 @@ Behavior:
 
 ```c
 struct SoundEnvelopeControl
-```
-
-No docblock yet.
-
-### struct AudioVolumeControl
-
-```c
-struct AudioVolumeControl
-```
-
-No docblock yet.
-
-### struct AudioVolumeVoice
-
-```c
-struct AudioVolumeVoice
 ```
 
 No docblock yet.
@@ -1089,5 +1097,5 @@ Behavior:
 ## Related
 
 - Uses: [externs](../../../Include/Audio/externs.md), [aiprofile](../../../Include/Common/aiprofile.md), [gameplay_camera](../../../Include/Common/gameplay_camera.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [channel_layouts](../../../Include/Engine/Audio/channel_layouts.md), [engine_data_source](../../../Include/System/engine_data_source.md), [types](../../../Include/types.md)
-- Used By: [game_session](../../../Include/Common/game_session.md), [cteamselect](../../Ai/cteamselect.md), [weaponai](../../Ai/weaponai.md), [gsky](../../Camera/gsky.md)
+- Used By: [game_session](../../../Include/Common/game_session.md), [cteamselect](../../Ai/cteamselect.md), [weaponai](../../Ai/weaponai.md), [gsky](../../Camera/gsky.md), [audioworld](audioworld.md)
 - Related Blobs: none

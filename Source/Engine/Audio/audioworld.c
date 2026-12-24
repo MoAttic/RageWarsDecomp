@@ -1,5 +1,6 @@
 #include "Engine/session.h"
 #include "Engine/Audio/channel_layouts.h"
+#include "Engine/Audio/channel.h"
 #include "LIBC.H"
 #include "Texture/cartridge_dma_and_audio_timing_views.h"
 #include "Engine/defs.h"
@@ -350,18 +351,6 @@ void Sound_LoadSoundAndSequenceTables(GameAudioContext *ctx) {
  * update with the passed-through position, a finished voice is flagged and the selection cleared; otherwise
  * pitch, volume, pan and gain are pushed to the player. The not-found path has a dead conditional store:
  * flow deletes it but its label stays until jump2, so the -1 return value is hoisted above the test. */
-/* The voice mix block at of each Voice (Channel_InitializeVoiceMix views it the same way). */
-typedef struct VoiceMix {
-    s32 frame, reserved4;
-    s32 left, right;
-    s16 volume;
-    u8 reserved12[2];
-    f32 pitch;
-    u8 reserved18;
-    u8 pan;
-    u8 reserved1A[2];
-    f32 attenuation;
-} VoiceMix;
 
 /**
  * Finds the voice that holds a sound id.
@@ -395,7 +384,7 @@ static inline s32 findVoiceById(GameAudioContext *context, s32 id) {
  */
 s32 Sound_UpdateSoundSlot(GameAudioContext *context, s32 id, s32 updateFlags, CVector3 *position) {
     s16 index;
-    VoiceMix *mix;
+    AudioVolumeMix *mix;
     ALSndPlayer *player;
     f32 gain;
     if (id == -1) {
@@ -412,7 +401,7 @@ s32 Sound_UpdateSoundSlot(GameAudioContext *context, s32 id, s32 updateFlags, CV
         AudioWorld_StartSpatialVoice(&context->pendingSounds, index, id, position);
         return -1;
     }
-    mix = (VoiceMix *)&context->pool.voices[index].key;
+    mix = (AudioVolumeMix *)&context->pool.voices[index].key;
     player = context->list;
     if (mix->left == 0 && !(context->pool.voices[index].flags & 4)) {
         context->pool.voices[index].flags |= 8;

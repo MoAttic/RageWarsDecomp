@@ -28,14 +28,6 @@ unsigned int k_ScaledUpdatetargetpitchData[1] = {
 
 #if defined(VERSION_US)
 #include "Ai/Weapon/weapon.h"
-typedef struct { f32 x, y, z; } Position;
-struct TravelTarget { u8 pad0[0x34]; Position pos; f32 height; u8 pad44[0x1A]; u8 duration; };
-typedef struct PlayerModelDefinition {
-    u8 header[0x18];
-    s32 startHealth;
-    u8 body[0xE0];
-    CVector3 spawnPosition;
-} PlayerModelDefinition;
 
 /** Sixteen floats of the decode data table. */
 float k_DecodeData[16] = {

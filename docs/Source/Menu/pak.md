@@ -8,30 +8,6 @@ Source: `Source/Menu/pak.c`
 
 ## Data
 
-### struct PakModelDefinition
-
-```c
-struct PakModelDefinition
-```
-
-No docblock yet.
-
-### struct PakModelEntry
-
-```c
-struct PakModelEntry
-```
-
-No docblock yet.
-
-### struct PakModelContext
-
-```c
-struct PakModelContext
-```
-
-No docblock yet.
-
 ### struct PakMenuCursor
 
 ```c
@@ -129,15 +105,27 @@ Parameters:
 ### pakLoadModel_menuDrawmenumodel
 
 ```c
-static inline PreviewWidget *pakLoadModel_menuDrawmenumodel(PakModelEntry *entry, s32 id, s32 variant);
+static inline PreviewWidget *pakLoadModel_menuDrawmenumodel(MenuBuildEntry *entry, s32 id, s32 variant);
 ```
 
-No docblock yet.
+Loads the model of a menu entry into the entry's preview state.
+
+Behavior:
+
+- Marks the preview inactive when the definition is missing. Otherwise it copies the definition, centers it and keeps its size.
+
+Parameters:
+
+- `entry`: model entry.
+- `id`: actor definition id.
+- `variant`: variant of the definition.
+
+Returns: the preview model, or zero when the world has no such definition.
 
 ### Menu_DrawMenuModel
 
 ```c
-void Menu_DrawMenuModel(PakModelEntry *entry, PakMenuCursor *cursor, void *bounds, PakModelContext *context);
+void Menu_DrawMenuModel(MenuBuildEntry *entry, PakMenuCursor *cursor, void *bounds, MenuBuildState *context);
 ```
 
 Draws a 3D model inside a menu entry.

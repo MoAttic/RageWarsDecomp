@@ -28,14 +28,6 @@ struct AudioBankHeader
 
 No docblock yet.
 
-### struct VoiceMix
-
-```c
-struct VoiceMix
-```
-
-No docblock yet.
-
 ### struct SoundVoiceGroup
 
 ```c
@@ -1269,6 +1261,6 @@ Parameters:
 
 ## Related
 
-- Uses: [list_and_channel_views](../../../Include/Audio/list_and_channel_views.md), [listnode](../../../Include/Common/listnode.md), [self](../../../Include/Common/self.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [small_records](../../../Include/Common/small_records.md), [vector4f](../../../Include/Common/vector4f.md), [channel_layouts](../../../Include/Engine/Audio/channel_layouts.md), [cartridge_dma_and_audio_timing_views](../../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [types](../../../Include/types.md), [RAXPlayer](RAXPlayer.md), [loader](../Cache/loader.md), [Source/Engine/session](../session.md)
+- Uses: [list_and_channel_views](../../../Include/Audio/list_and_channel_views.md), [listnode](../../../Include/Common/listnode.md), [self](../../../Include/Common/self.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [small_records](../../../Include/Common/small_records.md), [vector4f](../../../Include/Common/vector4f.md), [channel_layouts](../../../Include/Engine/Audio/channel_layouts.md), [cartridge_dma_and_audio_timing_views](../../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [types](../../../Include/types.md), [RAXPlayer](RAXPlayer.md), [channel](channel.md), [loader](../Cache/loader.md), [Source/Engine/session](../session.md)
 - Used By: none
 - Related Blobs: none

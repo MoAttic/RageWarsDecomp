@@ -28,17 +28,25 @@ struct WeaponStateEntry {
 };
 
 /**
- * A state table: the next table to search when id is not found (the entries end with id -1), seven words that Actor_RequestActorState and the state walkers never read (zero in every table), then the entries.
+ * The head of a state table: the next table to search when a state is not found, then seven words that Actor_RequestActorState and the state walkers never read (zero in every table).
+ * @behavior A weapon state that is missing from a table is searched in the next one.
+ */
+struct WeaponStateTableHeader {
+    struct WeaponStateTable *next;
+    u32 unusedWords[7];
+};
+
+/**
+ * A state table: its head, then the entries, which end with id -1.
  * @behavior A weapon state is searched in the table and then in the next table when the id is not found.
  */
 struct WeaponStateTable {
-    struct WeaponStateTable *next;
-    u32 reservedWords[7];
+    struct WeaponStateTableHeader header;
     struct WeaponStateEntry entries[1];
 };
 
 #define WEAPON_STATE_TABLE(count) \
-    struct { struct WeaponStateTable *next; u32 reservedWords[7]; struct WeaponStateEntry entries[count]; }
+    struct { struct WeaponStateTableHeader header; struct WeaponStateEntry entries[count]; }
 
 /* Base state table of the weapon fire state machine: eight entries. */
 typedef WEAPON_STATE_TABLE(8) WeaponFireStateCallbackTable;

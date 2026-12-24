@@ -1290,49 +1290,6 @@ extern const char g_modeToken[7];
 /* Updates the selected player's setup panel and its linked controls. */
 #include "Frontend/widget_findwidgetatpoint.h"
 /* menu_setup_versions.h declares this scalar only cart-guarded; the slot-error scalar is real in every cart */
-typedef struct SetupTextNode SetupTextNode;
-typedef struct SetupRosterChoice SetupRosterChoice;
-typedef struct SetupRosterSlot SetupRosterSlot;
-typedef struct SetupCharacterState SetupCharacterState;
-typedef struct SetupLinkedLabel SetupLinkedLabel;
-typedef struct SetupRosterRecord SetupRosterRecord;
-struct SetupTextNode {
-    char pad0[0x34];
-    s32 stringTableIndex;
-    void* nameText;
-};
-struct SetupRosterChoice {
-    char pad0[0x64];
-    void* reservedPointer;
-    char pad64[0xADC];
-    s32 selectedChoice;
-};
-struct SetupRosterSlot {
-    char pad0[0x64];
-    void* reservedPointer1;
-    char pad64[0xAC8];
-    s32 selectedRosterIndex;
-};
-struct SetupCharacterState {
-    char pad0[0xBA0];
-    s32 animationState;
-    s32 animationFrame;
-};
-struct SetupLinkedLabel {
-    char pad0[0x8];
-    MenuWidget * textNode;
-    char pad8[0x4];
-    u8 alpha;
-    char pad10[0x27];
-    void* nextLabel;
-};
-struct SetupRosterRecord {
-    char pad0[0x64];
-    void* reservedPointer2;
-    char pad64[0xB1C];
-    s32 rosterRecord;
-};
-
 int Control_IsControllerConnected(int);
 u8 * XPlus_CopyString(u8 *, u8 *);
 char * Node_GetStringByIndex(s32);
@@ -1346,8 +1303,11 @@ s32 PAKInterface_CountPendingPlayerPanels(void);
 void PAKInterface_BeginScreenExit(s32);
 void Frontend_StartMenuImageTransition(s32 *record);
 
-/* The slot-error scalar is real external storage in every ROM version. */
-
+/**
+ * Shows the panel that fits a player's setup state.
+ * @param playerIndex player whose panel is refreshed.
+ * @behavior Hides the previous panel, shows the one for the player's state with its labels and slots, and dims it.
+ */
 void PAKInterface_RefreshPlayerPanel(s32 playerIndex) {
 
     s32 text_node;
@@ -1374,7 +1334,7 @@ void PAKInterface_RefreshPlayerPanel(s32 playerIndex) {
     void *previousPanel;
     SlotSelectionWidget *idlePanel;
     SlotSelectionWidget *notePanelOrLabel;
-    SetupRosterSlot *unusedPointer;
+    void *unusedPointer;
     SlotSelectionWidget *linkedProfilePanel;
     SlotSelectionWidget *stateElevenPanel;
     SlotSelectionWidget *nameEntryPanel;
@@ -1382,7 +1342,7 @@ void PAKInterface_RefreshPlayerPanel(s32 playerIndex) {
     SlotSelectionWidget *readyPanel;
     SlotSelectionWidget *createProfilePanel;
     SlotSelectionWidget *recordPanel;
-    SetupRosterRecord *unusedPointer1;
+    void *unusedPointer1;
     SlotSelectionWidget *missingSavePanel;
     SlotSelectionWidget *stateTwentyThreePanel;
     SlotSelectionWidget *fullProfilesPanel;
@@ -1396,8 +1356,8 @@ void PAKInterface_RefreshPlayerPanel(s32 playerIndex) {
     SlotSelectionWidget *noteListPanel;
     SlotSelectionWidget *activeProfilesPanel;
     SlotSelectionWidget *chosenProfilePanel;
-    SetupRosterChoice *unusedPointer2;
-    SetupCharacterState *unusedPointer3;
+    void *unusedPointer2;
+    void *unusedPointer3;
     void *unusedPointer4;
     void *panelSprite;
     void *panelWidget;
@@ -1417,36 +1377,36 @@ void PAKInterface_RefreshPlayerPanel(s32 playerIndex) {
         g_pakProfileScreenState->players[playerIndex].menuWidget = idlePanel;
         Widget_SetWidgetFlag08(idlePanel, 1);
         text_node = (s32)Node_FindWidgetByResourceId(g_pakProfileScreenState->players[playerIndex].menuWidget, PANEL_TEXT_ID);
-        ((SetupTextNode *)text_node)->nameText = g_pakProfileScreenState->players[playerIndex].nameText;
+        ((MenuWidget *)text_node)->text = g_pakProfileScreenState->players[playerIndex].nameText;
         screenPhase = g_pakProfileScreenState->phase;
 
         switch (screenPhase) {
         case 1:
         case 7:
             replacement = Node_GetStringByIndex(MODE_PROFILE_SELECT_ID);
-            panelTemplate = Node_GetStringByIndex(((SetupTextNode *)text_node)->stringTableIndex);
+            panelTemplate = Node_GetStringByIndex(((MenuWidget *)text_node)->stringTableIndex);
             break;
         case 2:
             replacement = Node_GetStringByIndex(MODE_PAK_EVENT_ID);
-            panelTemplate = Node_GetStringByIndex(((SetupTextNode *)text_node)->stringTableIndex);
+            panelTemplate = Node_GetStringByIndex(((MenuWidget *)text_node)->stringTableIndex);
             break;
         case 3:
             replacement = Node_GetStringByIndex(MODE_TIMED_RESET_ID);
-            panelTemplate = Node_GetStringByIndex(((SetupTextNode *)text_node)->stringTableIndex);
+            panelTemplate = Node_GetStringByIndex(((MenuWidget *)text_node)->stringTableIndex);
             break;
         case 4:
         case 6:
             replacement = Node_GetStringByIndex(MODE_PAK_DIALOG_ID);
-            panelTemplate = Node_GetStringByIndex(((SetupTextNode *)text_node)->stringTableIndex);
+            panelTemplate = Node_GetStringByIndex(((MenuWidget *)text_node)->stringTableIndex);
             break;
         case 5:
             replacement = Node_GetStringByIndex(MODE_POST_RESULTS_ID);
-            panelTemplate = Node_GetStringByIndex(((SetupTextNode *)text_node)->stringTableIndex);
+            panelTemplate = Node_GetStringByIndex(((MenuWidget *)text_node)->stringTableIndex);
             break;
         case 0:
         default:
             replacement = Node_GetStringByIndex(MODE_DEFAULT_ID);
-            panelTemplate = Node_GetStringByIndex(((SetupTextNode *)text_node)->stringTableIndex);
+            panelTemplate = Node_GetStringByIndex(((MenuWidget *)text_node)->stringTableIndex);
             break;
         }
 
@@ -1615,10 +1575,10 @@ case22_selected:
         g_pakProfileScreenState->players[playerIndex].namePhase = 2;
         characterIndex = 0;
         do {
-            ((SetupLinkedLabel *)selectionOrLabel)->alpha = 0xFF;
-            text_node = (s32)((SetupLinkedLabel *)selectionOrLabel)->textNode;
+            ((MenuWidget *)selectionOrLabel)->alpha = 0xFF;
+            text_node = (s32)((MenuWidget *)selectionOrLabel)->child;
             ((MenuWidget *)text_node)->text = &g_pakProfileScreenState->players[playerIndex].name[characterIndex].available;
-            selectionOrLabel = (s32)((SetupLinkedLabel *)selectionOrLabel)->nextLabel;
+            selectionOrLabel = (s32)((MenuWidget *)selectionOrLabel)->text;
             characterIndex += 1;
         } while (selectionOrLabel != 0);
         playerLinkOffset = playerIndex * 8;
@@ -1798,7 +1758,7 @@ block_84:
         playerLinkOffset = playerIndex * 8;
         break;
     }
-    ((SetupLinkedLabel *)g_pakProfileScreenState->players[playerIndex].menuWidget)->alpha = 150;
+    ((MenuWidget *)g_pakProfileScreenState->players[playerIndex].menuWidget)->alpha = 150;
 }
 
 /* Animates the four pak player panels: an idle panel pulses its labels, a panel in name entry bobs its slot value and
@@ -2183,10 +2143,14 @@ void PAKInterface_ReturnWithoutAction(void) {
 }
 
 #if defined(VERSION_EU)
-/* Picks the label for each of the eight option rows (ids 2..9): the row's enabled text when its flag is set, else its disabled text. */
-typedef struct { s32 id; u8 pad4[0x10]; char ***text; } OptionRowEu;
-s32 Items_SelectOptionRowLabel(OptionRowEu *row) {
-    switch (row->id) {
+/**
+ * Picks the label of an option row.
+ * @param row option row whose text is set.
+ * @return the row result.
+ * @behavior Points the row at its enabled text when the option the row names is on, else at its disabled text.
+ */
+s32 Items_SelectOptionRowLabel(TextBoundsText *row) {
+    switch (row->value) {
     default:
     case 2:
         if (g_pakScreenOptionRowEnabledFlags[0]) {
@@ -3558,11 +3522,7 @@ typedef char k_ItemsCopylocalizedplayernamesuffixDataSizeCheck[(sizeof(k_ItemsCo
 
 
 #if defined(VERSION_US)
-struct {
-    u32 reserved[3];
-} k_resourcePagerReservedRecord = {
-    { 0x6A0402B3, 0x010A5C6C, 0x0402AB01 }
-};
+u32 k_resourcePagerReservedRecord[3] = { 0x6A0402B3, 0x010A5C6C, 0x0402AB01 };
 #endif
 
 #if defined(VERSION_DE) || defined(VERSION_US)
@@ -5169,26 +5129,29 @@ s32 PAKInterface_CountActivePlayerPanels(void) {
     return count;
 }
 
-typedef struct { char pad[12]; s8 profileEntryIndex, linkedPlayerIndex; char rest[386]; } MatchProfile58;
-
+/**
+ * Loads the linked profile of all four players.
+ * @behavior Copies each linked player's chosen profile into the local profiles and marks its slot. A free link only gets its player cleared.
+ */
 void PAKInterface_LoadAllLinkedProfiles(void) {
     s32 i = 0; s32 none = -1;
     do {
         s32 player = g_pakProfileScreenState->links[i].player;
         s32 entry = g_pakProfileScreenState->links[i].entry;
-        MatchProfile58 *dst = &g_localPlayerProfiles[i];
-        if (player != none) { XPlus_CopyBytes(dst, g_pakProfileScreenState->players[player].slots[entry], 400); dst->profileEntryIndex = entry; }
-        else { dst->linkedPlayerIndex = player; }
+        struct Profile *dst = &g_localPlayerProfiles[i];
+        if (player != none) { XPlus_CopyBytes(dst, g_pakProfileScreenState->players[player].slots[entry], 400); dst->owner = entry; }
+        else { dst->player = player; }
         i++;
     } while (i < 4);
 }
 
-/* Copies the block's chosen 400-byte record for the place at slot linkIndex into g_localPlayerProfiles[linkIndex]: when
-   the place is claimed (id != -1), copies the owning player's chosen slot into the record and marks
-   the record's owned-slot byte, then always stamps the record's place-id byte. */
-
+/**
+ * Loads the linked profile of one player.
+ * @param linkIndex link whose profile is loaded.
+ * @behavior Copies the linked player's chosen profile into the local profile and marks its slot, then always stores the linked player.
+ */
 void PAKInterface_LoadLinkedPlayerProfile(s32 linkIndex) {
-    MatchProfile58 *record;
+    struct Profile *record;
     s32 place;
     s32 owner;
 
@@ -5197,9 +5160,9 @@ void PAKInterface_LoadLinkedPlayerProfile(s32 linkIndex) {
     record = &g_localPlayerProfiles[linkIndex];
     if (place != -1) {
         XPlus_CopyBytes(record, g_pakProfileScreenState->players[place].slots[owner], 400);
-        record->profileEntryIndex = owner;
+        record->owner = owner;
     }
-    record->linkedPlayerIndex = place;
+    record->player = place;
 }
 
 #if !(defined(VERSION_US_REV1))

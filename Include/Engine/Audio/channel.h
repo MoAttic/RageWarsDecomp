@@ -19,7 +19,10 @@ struct Channel;
 typedef struct AudioVolumeMix {
     s32 frame, reserved4;
     s32 left, right;
-    u8 reserved10[0xC];
+    s16 volume, unusedAfterVolume;
+    f32 pitch;
+    u8 unusedBeforePan, pan;
+    s16 unusedAfterPan;
     f32 attenuation, baseAttenuation, spareAfterBaseAttenuation;
     s16 priority, channel;
     u8 reserved2C[8];
@@ -28,6 +31,44 @@ typedef struct AudioVolumeMix {
     s8 curve;
     u8 reserved45[0x1F];
 } AudioVolumeMix;
+
+struct GameAudioContext;
+/**
+ * Volume envelope of one sound voice.
+ *
+ * @behavior Holds the three envelope levels, the frames of the ramp and the delay before it starts.
+ */
+typedef struct AudioVolumeControl {
+    u16 levels[3];
+    s16 frames;
+    s16 delay;
+    u16 reservedA;
+} AudioVolumeControl;
+
+/**
+ * Sound voice as the volume update reads it.
+ *
+ * @behavior Holds the voice keys, the volume mix, the volume envelope, the pan envelope, the playback state, the
+ *    audio context and the volume scale.
+ */
+typedef struct AudioVolumeVoice {
+    s32 slotIndex, sound, primaryKey, secondaryKey;
+    AudioVolumeMix mix;
+    AudioVolumeControl control;
+    f32 envelopeValue, envelopeStep;
+    s32 panSweeping;
+    u16 panLevels[3];
+    s16 panFrames;
+    s16 panDelay;
+    u16 reservedB;
+    f32 panValue, panStep;
+    s32 pending, flags, soundId, releasePending;
+    struct GameAudioContext *context;
+    s32 reservedWordA;
+    f32 reservedFloat;
+    s32 reservedWordB, fixedPosition, musicGainScalingEnabled;
+    f32 volumeScale;
+} AudioVolumeVoice;
 
 struct ScreenMessageOwner;
 extern void Gsky_ReleaseScreenMessageRendering(struct ScreenMessageOwner *owner);

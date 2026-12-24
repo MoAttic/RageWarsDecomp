@@ -348,7 +348,7 @@ struct {
     SnLinkSectionOffset sectionOffset3[4];
     SnLinkSection section1;
     SnLinkCode code1;
-    u8 padding1[120];
+    u8 codeBytes1[120];
     SnLinkSectionOffset sectionOffset4[29];
     SnLinkSection section2;
     SnLinkCode code2;
@@ -429,7 +429,7 @@ struct {
     SnLinkSectionOffset sectionOffset2[4];
     SnLinkSection section1;
     SnLinkCode code1;
-    u8 padding1[36];
+    u8 codeBytes1[36];
     SnLinkSectionOffset sectionOffset3[8];
     SnLinkSection section2;
     SnLinkCode code2;
@@ -509,7 +509,7 @@ struct {
     SnLinkSectionOffset sectionOffset22[4];
     SnLinkSection section1;
     SnLinkCode code1;
-    u8 padding1[32];
+    u8 codeBytes1[32];
     SnLinkSectionOffset sectionOffset23[8];
     SnLinkSection section2;
     SnLinkCode code2;
@@ -833,7 +833,7 @@ struct {
     SnLinkSectionOffset sectionOffset102[4];
     SnLinkSection section1;
     SnLinkCode code1;
-    u8 padding1[32];
+    u8 codeBytes1[32];
     SnLinkSectionOffset sectionOffset103[8];
     SnLinkSection section2;
     SnLinkCode code2;
@@ -1306,7 +1306,7 @@ struct {
     SnLinkSectionOffset sectionOffset18[4];
     SnLinkSection section1;
     SnLinkCode code1;
-    u8 padding1[32];
+    u8 codeBytes1[32];
     SnLinkSectionOffset sectionOffset19[8];
     SnLinkSection section2;
     SnLinkCode code2;
@@ -1777,7 +1777,7 @@ struct {
     SnLinkSectionOffset sectionOffset176[2];
     SnLinkSection section1;
     SnLinkCode code1;
-    u8 padding1[32];
+    u8 codeBytes1[32];
     SnLinkSectionOffset sectionOffset177[8];
     SnLinkSection section2;
     SnLinkCode code2;
@@ -2566,7 +2566,7 @@ struct {
     SnLinkSectionOffset sectionOffset19[2];
     SnLinkSection section1;
     SnLinkCode code1;
-    u8 padding1[32];
+    u8 codeBytes1[32];
     SnLinkSectionOffset sectionOffset20[2];
     struct { SnLinkRelocation patch; u8 add; SnLinkReference section; u8 constant; SnLe16 low; u8 third; } partial;
 } g_pakAcceptTailRecords __attribute__((aligned(1))) = {

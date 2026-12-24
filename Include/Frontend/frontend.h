@@ -87,7 +87,7 @@ struct MenuWidget {
     char pad1C[0x2C - 0x1C];
     s32 value;
     struct MenuWidget *next;
-    s32 reservedWord;
+    union { s32 reservedWord; s32 stringTableIndex; };
     union { void *text; s32 image; s32 word38; struct Key *selectedKey; };
     char pad3C[0x8];
     union {

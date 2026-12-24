@@ -37,18 +37,18 @@ const struct {
 const struct {
     char name[13];
     u8 length;
-    u8 padding[2];
+    u8 zeroBytes[2];
 } g_earlyGroupName = { "AI_ANIM_GROU", 56, { 0, 0 } };
 #endif
 
 const struct {
-    u32 reserved[10];
+    u32 zeroWords[10];
     char end[4];
     u32 tag;
 } g_earlyGroupEnd = { { 0 }, "eos", 0x94 };
 
 const struct {
-    u32 reserved[2];
+    u32 zeroWords[2];
     char name[4];
 } g_earlyAirName = { { 0, 0 }, "ANIM" };
 

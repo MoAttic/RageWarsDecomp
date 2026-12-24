@@ -1,4 +1,4 @@
-#include "types.h"
+#include "Engine/Ppdecom/early_register_tables.h"
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* The embedded fault display selects a label when (reg & mask) == value.
@@ -8,86 +8,6 @@ struct EarlyRegisterField {
     u32 value;
     const char *label;
 };
-
-extern const char g_earlyFaultBD[];
-extern const char g_earlyFaultIP8[];
-extern const char g_earlyFaultIP7[];
-extern const char g_earlyFaultIP6[];
-extern const char g_earlyFaultIP5[];
-extern const char g_earlyFaultIP4[];
-extern const char g_earlyFaultIP3[];
-extern const char g_earlyFaultIP2[];
-extern const char g_earlyFaultIP1[];
-extern const char g_earlyFaultInterrupt[];
-extern const char g_earlyFaultTlbModification[];
-extern const char g_earlyFaultTlbLoad[];
-extern const char g_earlyFaultTlbStore[];
-extern const char g_earlyFaultAddressLoad[];
-extern const char g_earlyFaultAddressStore[];
-extern const char g_earlyFaultInstructionBus[];
-extern const char g_earlyFaultDataBus[];
-extern const char g_earlyFaultSystemCall[];
-extern const char g_earlyFaultBreakpoint[];
-extern const char g_earlyFaultReservedInstruction[];
-extern const char g_earlyFaultCoprocessorUnusable[];
-extern const char g_earlyFaultArithmeticOverflow[];
-extern const char g_earlyFaultTrap[];
-extern const char g_earlyFaultInstructionCoherency[];
-extern const char g_earlyFaultFloatingPoint[];
-extern const char g_earlyFaultWatchpoint[];
-extern const char g_earlyFaultDataCoherency[];
-extern const char g_earlyFaultEnd[];
-extern const char g_earlyFaultCU3[];
-extern const char g_earlyFaultCU2[];
-extern const char g_earlyFaultCU1[];
-extern const char g_earlyFaultCU0[];
-extern const char g_earlyFaultRP[];
-extern const char g_earlyFaultFR[];
-extern const char g_earlyFaultRE[];
-extern const char g_earlyFaultBEV[];
-extern const char g_earlyFaultTS[];
-extern const char g_earlyFaultSR[];
-extern const char g_earlyFaultCH[];
-extern const char g_earlyFaultCE[];
-extern const char g_earlyFaultDE[];
-extern const char g_earlyFaultIM8[];
-extern const char g_earlyFaultIM7[];
-extern const char g_earlyFaultIM6[];
-extern const char g_earlyFaultIM5[];
-extern const char g_earlyFaultIM4[];
-extern const char g_earlyFaultIM3[];
-extern const char g_earlyFaultIM2[];
-extern const char g_earlyFaultIM1[];
-extern const char g_earlyFaultKX[];
-extern const char g_earlyFaultSX[];
-extern const char g_earlyFaultUX[];
-extern const char g_earlyFaultUSR[];
-extern const char g_earlyFaultSUP[];
-extern const char g_earlyFaultKER[];
-extern const char g_earlyFaultERL[];
-extern const char g_earlyFaultEXL[];
-extern const char g_earlyFaultIE[];
-extern const char g_earlyFaultFS[];
-extern const char g_earlyFaultC[];
-extern const char g_earlyFaultUnimplementedOperation[];
-extern const char g_earlyFaultInvalidOperation[];
-extern const char g_earlyFaultDivisionByZero[];
-extern const char g_earlyFaultOverflow[];
-extern const char g_earlyFaultUnderflow[];
-extern const char g_earlyFaultInexactOperation[];
-extern const char g_earlyFaultEV[];
-extern const char g_earlyFaultEZ[];
-extern const char g_earlyFaultEO[];
-extern const char g_earlyFaultEU[];
-extern const char g_earlyFaultEI[];
-extern const char g_earlyFaultFV[];
-extern const char g_earlyFaultFZ[];
-extern const char g_earlyFaultFO[];
-extern const char g_earlyFaultFU[];
-extern const char g_earlyFaultFI[];
-extern const char g_earlyFaultRN[];
-extern const char g_earlyFaultRZ[];
-extern const char g_earlyFaultRM[];
 
 const struct {
     u8 glyphs[4][16];
@@ -221,7 +141,7 @@ const struct {
 const struct {
     const char *condition;
     struct EarlyRegisterField fields[21];
-    u32 padding[2];
+    u32 zeroWords[2];
 } g_earlyFpcsrFields = {
     g_earlyFaultC,
     {

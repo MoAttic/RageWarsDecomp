@@ -3,8 +3,6 @@
 struct Clip;
 struct ParamsEventsStartActorEmitter;
 struct EventCounterParameters;
-struct SoundActor;
-struct SoundSource;
 #include "Common/small_records.h"
 extern float k_eventEmitterAngleConstants;
 #include "Engine/Instance/gobjinst.h"
@@ -327,7 +325,7 @@ extern s32 Events_SpawnPositionedEffect(s32 sourceActor, struct LevelActor *targ
 extern void Events_PlayClipEvent(s32 unusedSource, struct BoxContactActor *targetActor, s32 unusedEventKind, CVector3 soundPosition, struct Clip clipParams);
 extern void Events_RunActorNodeOperation(s32 actor, s32 unusedTarget, s32 unusedKind, CVector3 position);
 extern void Events_FireWithinHeightRange(struct LevelActor *sourceActor, s32 target, s32 kind, struct TripleEventsFireWithinHeightRange eventPosition, struct IntPair params);
-extern void Events_PlayTeamEffect(struct SoundActor *actor, struct SoundSource *source, s32 eventKind, CVector3 position, struct EventCounterParameters params);
+extern void Events_PlayTeamEffect(struct LevelActor *actor, struct LevelActor *source, s32 eventKind, CVector3 position, struct EventCounterParameters params);
 
 extern f32 Events_GetActorSizeScale(u8 *other);
 extern void Events_ApplyDamageEvent(struct Shared_ReactionActor *source, struct Shared_ReactionActor *target, s32 kind, CVector3 position, Shared_DamageParameters params, s32 falloff, s32 knockback, s32 flags);

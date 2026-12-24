@@ -72,14 +72,6 @@ struct RecordSet
 
 No docblock yet.
 
-### struct SceneVisibilitySettings
-
-```c
-struct SceneVisibilitySettings
-```
-
-No docblock yet.
-
 ### struct ScenePoint
 
 ```c

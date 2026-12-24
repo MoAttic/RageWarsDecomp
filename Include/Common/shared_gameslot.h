@@ -23,6 +23,23 @@ struct Shared_GameSlot {
 };
 typedef struct Shared_Game Shared_Game;
 /**
+ * @behavior The run of game settings from the scene mask to the local view byte, as the actor visibility scan addresses it.
+ */
+typedef struct SceneVisibilitySettings {
+    u32 mask;
+    u8 autoSlopePitch;
+    u8 controllerMode;
+    u8 gammaAlignmentPadding[2];
+    u32 lightingGamma;
+    u16 packedOptions;
+    u8 hudFade;
+    u8 stereo;
+    u8 volume[3];
+    u8 bloodMode;
+    u8 debugMode;
+    u8 local;
+} SceneVisibilitySettings;
+/**
  * @behavior The 0xCAC-byte game settings record that holds option bytes, unlocked levels, multiplayer rules, eight player slots and match counters.
  */
 struct Shared_Game {

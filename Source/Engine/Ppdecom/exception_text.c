@@ -20,7 +20,7 @@ const struct {
     char trap[16];
     char overflow[32];
     char coprocessor[32];
-    char reservedInstruction[32];
+    char instructionReserved[32];
     char breakpoint[24];
     char systemCall[24];
     char dataBus[40];

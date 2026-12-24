@@ -29,5 +29,5 @@ None.
 ## Related
 
 - Uses: [ccollisioninfo2_t](Common/ccollisioninfo2_t.md), [types](types.md), [gobjinst](../Source/Engine/Instance/gobjinst.md), [lighting](../Source/Engine/lighting.md)
-- Used By: [frontend_address_symbols](Frontend/frontend_address_symbols.md), [frontend_encoded_words](../Source/Data/frontend_encoded_words.md), [frontend_stale_tag_text](../Source/Data/frontend_stale_tag_text.md)
+- Used By: [frontend_address_symbols](Frontend/frontend_address_symbols.md)
 - Related Blobs: none

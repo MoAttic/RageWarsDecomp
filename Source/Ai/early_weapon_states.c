@@ -1,21 +1,10 @@
 #include "Ai/weapon_fire_state_table_row.h"
+#include "Data/WeaponCallbacks/weapon_fire_state_table.h"
+#include "Ai/early_weapon_symbols.h"
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* Earlier counterpart of g_weaponFireStateCallbackTable. The callbacks
  * use low instruction addresses. Animation choices use runtime pointers. */
-extern u32 g_earlyInitializeSwitch[];
-extern u32 g_earlyResetControllerAndSpin[];
-extern u32 g_earlyReleaseHandles[];
-extern u32 g_earlyIdleSelection[];
-extern u32 g_earlyReleaseLinkedHandles[];
-extern u32 g_earlyAlternateFire[];
-extern u32 g_earlyInitializeCharge[];
-extern u32 g_earlyTriggerRelease[];
-extern u32 g_earlyChargeAndLoop[];
-extern u32 g_earlyHeldFire[];
-extern u32 g_earlyAnimationChoicesA[];
-extern u32 g_earlyAnimationChoicesB[];
-extern u32 g_objectTemplateWords[];
 
 const struct {
     const u32 *enter;
@@ -70,14 +59,13 @@ const struct {
     s32 flags;
     WeaponFireStateTableRow idle;
     WeaponFireStateTableRow end;
-    const u32 *baseTable;
-    u32 padding[7];
+    struct WeaponStateTableHeader baseTable;
     s32 spinState;
     const u32 *spinEnter;
 } g_earlyIdleAndSpinHeader = {
     1.0f, 3, 0,
     { 7, 0, g_earlyIdleSelection, 0, 20249, 1.0f, 3, 0 },
     { -1 },
-    g_objectTemplateWords, { 0 }, 2, 0,
+    { (struct WeaponStateTable *)g_objectTemplateWords, { 0 } }, 2, 0,
 };
 #endif

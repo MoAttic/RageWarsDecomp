@@ -29,5 +29,5 @@ None.
 ## Related
 
 - Uses: [small_records](../../../Common/small_records.md), [types](../../../types.md)
-- Used By: [Source/Ai/Devices/movingai](../../../../Source/Ai/Devices/movingai.md), [linktables](../../../../Source/Data/Overlays/Actor/linktables.md), [Source/Ovlgame/player](../../../../Source/Ovlgame/player.md)
+- Used By: [Source/Ai/Devices/movingai](../../../../Source/Ai/Devices/movingai.md), [Source/Ovlgame/player](../../../../Source/Ovlgame/player.md)
 - Related Blobs: none

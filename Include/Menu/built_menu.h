@@ -1,6 +1,7 @@
 #ifndef MENU_BUILT_MENU_H
 #define MENU_BUILT_MENU_H
 #include "types.h"
+#include "Common/vector.h"
 #include "Pr/ultratypes.h"
 #include "Pr/rcp.h"
 #include "Pr/os_thread.h"
@@ -46,6 +47,16 @@ struct MessageList;
 struct ControllerProfile;
 typedef struct MenuBuildState MenuBuildState;
 typedef struct MenuBuildEntry MenuBuildEntry;
+/**
+ * The 3D model a menu entry draws.
+ * @behavior A menu model is drawn from its kind, model, variant, offset, scale, size and rotation speed.
+ */
+typedef struct MenuModelDefinition {
+    s32 kind, model, variant;
+    CVector3 offset, scale;
+    s32 width, height;
+    f32 rotationSpeed;
+} MenuModelDefinition;
 /* The hold result requests closing. Update results are ignored; activate returns
    zero to keep the menu open. Construction invokes that same activate callback. */
 typedef s32 (*MenuBuildHoldCallback)(struct MenuBuildState *, void *);

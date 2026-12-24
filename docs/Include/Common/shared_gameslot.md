@@ -20,6 +20,18 @@ Behavior:
 
 - Per-slot player setup that stores the enabled flag, slot index, kind, controller, team, bot skill and escort settings.
 
+### struct SceneVisibilitySettings
+
+```c
+struct SceneVisibilitySettings
+```
+
+No docblock yet.
+
+Behavior:
+
+- The run of game settings from the scene mask to the local view byte, as the actor visibility scan addresses it.
+
 ### struct Shared_Game
 
 ```c

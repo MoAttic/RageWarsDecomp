@@ -44,6 +44,18 @@ Behavior:
 
 - Views a frontend screen viewport as a linked list node, exposing its width, height and x and y position.
 
+### struct VideoViewList
+
+```c
+struct VideoViewList
+```
+
+No docblock yet.
+
+Behavior:
+
+- The list of screen views of a camera group with the group's last mode and layout timer, followed by the default view.
+
 ## Functions
 
 None.

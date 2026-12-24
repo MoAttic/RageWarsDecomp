@@ -1,24 +1,10 @@
 #include "Ai/weapon_fire_state_table_row.h"
+#include "Data/WeaponCallbacks/weapon_fire_state_table.h"
+#include "Ai/early_weapon_symbols.h"
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* The spin and trigger release tables precede the weapon variants.
- * A base table pointer and seven padding words precede each state list. */
-extern u32 g_earlySpinAlternate[];
-extern u32 g_earlyStartupCue[];
-extern u32 g_earlyAdvanceSpin[];
-extern u32 g_earlySelectReleased[];
-extern u32 g_earlyToggleMode[];
-extern u32 g_earlyEnterChargeCues[];
-extern u32 g_earlyRepeatSpin[];
-extern u32 g_earlyToggleAmmoMode[];
-extern u32 g_earlyStartRepeat[];
-extern u32 g_earlyUpdateRepeat[];
-extern u32 g_earlyAnimatedFire[];
-extern u32 g_earlyDelayStateEight[];
-extern u32 g_earlyReleaseLinkedHandles[];
-extern u32 g_earlyTriggerRelease[];
-extern u32 g_objectTemplateWords[];
-extern u32 g_earlyHeldFire[];
+ * A base table pointer and seven unread words precede each state list. */
 
 #if defined(VERSION_EU)
 const u32 *const g_earlySpinUpdate = g_earlySpinAlternate;
@@ -49,14 +35,13 @@ const struct {
     f32 scale;
     s32 mode, flags;
     WeaponFireStateTableRow end;
-    const u32 *baseTable;
-    u32 padding[7];
+    struct WeaponStateTableHeader baseTable;
     WeaponFireStateTableRow release[2];
     s32 nextState;
     const u32 *nextEnter;
 } g_earlySpinAndRelease = {
     0, 20200, 1.0f, 3, 0, { -1 },
-    g_objectTemplateWords, { 0 },
+    { (struct WeaponStateTable *)g_objectTemplateWords, { 0 } },
     {
         { 4, 0, g_earlySelectReleased, 0, 20200, 1.0f, 3, 0 },
         { 8, 0, g_earlySelectReleased, 0, 20200, 1.0f, 3, 0x20 },
@@ -77,24 +62,22 @@ const struct {
     s32 mode, flags;
     WeaponFireStateTableRow end;
     u32 firstTag;
-    const u32 *firstBase;
-    u32 firstPadding[7];
+    struct WeaponStateTableHeader firstBase;
     WeaponFireStateTableRow toggle[4];
     u32 secondTag;
-    const u32 *secondBase;
-    u32 secondPadding[7];
+    struct WeaponStateTableHeader secondBase;
     WeaponFireStateTableRow ammo[2];
     s32 nextState;
 } g_earlyTriggerVariants = {
     0, 20550, 1.0f, 3, 0x20, { -1 },
-    20, g_objectTemplateWords, { 0 },
+    20, { (struct WeaponStateTable *)g_objectTemplateWords, { 0 } },
     {
         { 2, g_earlyReleaseLinkedHandles, g_earlyToggleMode, 0, 20100, 1.0f, 0, 0 },
         { 3, 0, g_earlyToggleMode, 0, 20100, 1.0f, 0, 0 },
         { 4, g_earlyEnterChargeCues, g_earlyRepeatSpin, 0, 20200, 1.0f, 3, 0 },
         { -1 },
     },
-    8, g_objectTemplateWords, { 0 },
+    8, { (struct WeaponStateTable *)g_objectTemplateWords, { 0 } },
     {
         { 2, g_earlyReleaseLinkedHandles, g_earlyToggleAmmoMode, 0, 20100, 1.0f, 0, 0 },
         { 3, 0, g_earlyToggleAmmoMode, 0, 20100, 1.0f, 0, 0 },
@@ -111,23 +94,21 @@ const struct {
     f32 scale;
     s32 mode, flags;
     WeaponFireStateTableRow end;
-    const u32 *animatedBase;
-    u32 animatedPadding[7];
+    struct WeaponStateTableHeader animatedBase;
     WeaponFireStateTableRow animated[3];
-    const u32 *heldBase;
-    u32 heldPadding[7];
+    struct WeaponStateTableHeader heldBase;
     s32 heldState;
     const u32 *enter, *update;
     s32 heldReserved;
 } g_earlyAnimatedAndHeld = {
     0, 20200, 1.0f, 3, 0, { -1 },
-    g_objectTemplateWords, { 0 },
+    { (struct WeaponStateTable *)g_objectTemplateWords, { 0 } },
     {
         { 2, 0, g_earlyAnimatedFire, 0, 20100, 1.0f, 0, 0 },
         { 3, 0, g_earlyAnimatedFire, 0, 20110, 1.0f, 0, 0 },
         { -1 },
     },
-    g_objectTemplateWords, { 0 },
+    { (struct WeaponStateTable *)g_objectTemplateWords, { 0 } },
     8, g_earlyDelayStateEight, g_earlyHeldFire, 0,
 };
 #endif

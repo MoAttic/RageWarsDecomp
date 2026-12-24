@@ -15,6 +15,7 @@
 #include "pickup.h"
 #include "Data/data_address_symbols.h"
 #include "Ai/Nav/Patrol/patrol.h"
+#include "Ai/Nav/nav_controller_states.h"
 
 /* ITEMMENU_RESTOREBOOTMEMORY_DATA.CPP */
 #if defined(VERSION_DE)
@@ -330,22 +331,7 @@ void * g_actorNavStateHandler[2] = {
 
 /* ACTOR_HANDLER_RUN3_US_REV1_DATA.CPP */
 #if defined(VERSION_US_REV1)
-/** Each of thirteen navigation states has twenty packed callbacks.
- * The directory and initial controller state follow the callbacks in ROM. */
-struct NavActorHandlerTable {
-    u32 handlers[13][20];
-    unsigned int *routeHandlers;
-    u32 *states[13];
-    struct CCollisionInfo2_t *collision;
-    u32 reserved[10];
-    u32 resetPatrol;
-    u32 updatePatrol;
-    u32 initialWords[2];
-    f32 scale;
-    u32 state;
-    u32 trailingWord;
-};
-
+/* The directory, the state table head and the patrol state follow the callbacks in ROM. */
 struct NavActorHandlerTable g_navActorHandlerLinkTable = {
     {
         {
@@ -652,13 +638,10 @@ struct NavActorHandlerTable g_navActorHandlerLinkTable = {
         g_navActorHandlerLinkTable.handlers[12],
     },
     &g_supportingPlatformCollisionQuery[4].info,
+    0,
+    0,
     { 0 },
-    (u32)Nav_ResetPatrolRouteSelection - K0BASE,
-    (u32)Nav_UpdatePatrolRoute - K0BASE,
-    { 0, 0 },
-    1.0f,
-    5,
-    0
+    { 0, (void *)((u32)Nav_ResetPatrolRouteSelection - K0BASE), (void *)((u32)Nav_UpdatePatrolRoute - K0BASE), 0, 0, 1.0f, 5, 0 },
 };
 #endif
 

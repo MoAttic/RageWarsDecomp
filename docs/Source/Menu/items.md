@@ -8,13 +8,7 @@ Source: `Source/Menu/items.c`
 
 ## Data
 
-### struct OptionRowEu
-
-```c
-struct OptionRowEu
-```
-
-No docblock yet.
+None.
 
 ## Functions
 

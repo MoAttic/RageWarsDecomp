@@ -1222,18 +1222,18 @@ s32 Events_SpawnPositionedEffect(s32 sourceActor, LevelActor *targetActor, s32 e
     return SetN64_SpawnModelEffect((intptr_t)&g_modelEffectPool, 0, effectParams.id, *(CVector3 *)&zero, targetActor->position0, 0, 0.0f);
 }
 
-typedef struct SoundDefinition { s32 kind; } SoundDefinition;
-typedef struct SoundActor {
-    char pad0[0x18];
-    SoundDefinition *definition;
-} SoundActor;
-typedef struct SoundSource {
-    u8 kind;
-    char pad1[0xCF];
-    s32 owner;
-} SoundSource;
-
-void Events_PlayTeamEffect(SoundActor *actor, SoundSource *source, s32 eventKind,
+/**
+ * Plays a positioned team sound event.
+ *
+ * @behavior Plays the sound only when the actor's motion index is the event's team and no session block is set. A
+ *    source of kind 0 passes on its owner, and a player actor picks its gain from the session options.
+ * @param actor Actor that receives the event.
+ * @param source Actor that causes the event.
+ * @param eventKind Kind of the event, not read.
+ * @param position Position of the sound.
+ * @param params Sound and team of the event.
+ */
+void Events_PlayTeamEffect(LevelActor *actor, LevelActor *source, s32 eventKind,
                      CVector3 position, EventCounterParameters params) {
     f32 gain = k_positionedSoundDefaultGain;
     s32 owner = -1;
@@ -1242,7 +1242,7 @@ void Events_PlayTeamEffect(SoundActor *actor, SoundSource *source, s32 eventKind
         kind = source->kind;
         switch (kind) {
         case 0:
-            owner = source->owner;
+            owner = source->resourceFlags;
             break;
         case 1:
             if (actor->definition->kind == kind) {

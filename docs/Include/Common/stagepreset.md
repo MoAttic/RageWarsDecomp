@@ -20,6 +20,18 @@ Behavior:
 
 - Stage entry of the match being set up, holding recorded flag, seven opponent records, score, limit, time and laps. One record serves frontend, results and in-game readers.
 
+### struct LevelChallenge
+
+```c
+struct LevelChallenge
+```
+
+No docblock yet.
+
+Behavior:
+
+- Head of a level's challenge record, holding its title index, the opponent's character key and the starting weapon item ids.
+
 ## Functions
 
 None.

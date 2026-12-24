@@ -32,6 +32,30 @@ Behavior:
 
 - Bounded variant of the effect definition. Extends the common actor definition header with two float bound values.
 
+### struct SceneTriggerDefinition
+
+```c
+struct SceneTriggerDefinition
+```
+
+No docblock yet.
+
+Behavior:
+
+- Definition of a movement trigger. Extends the bounded definition with the radius to enter, to exit and to touch it.
+
+### struct EffectAmount
+
+```c
+struct EffectAmount
+```
+
+No docblock yet.
+
+Behavior:
+
+- Tail of a powerup definition from its flag word on. Holds the flags, the two bounds and the amount the powerup grants.
+
 ## Functions
 
 None.

@@ -1308,12 +1308,6 @@ void Scene_BuildPlacedInstances(Shared_World *world, void ***handle) {
 }
 
 
-typedef struct SceneVisibilitySettings {
-    u32 mask;
-    u8 reserved04[0x11];
-    u8 local;
-} SceneVisibilitySettings;
-
 /* Whether the actor's bounding box overlaps the box. */
 /* True when the actor's bounds intersect the box on all three axes. */
 #define ACTOR_OVERLAPS(actor, box) ((box)->x > (actor)->bounds.min.x && \
@@ -2224,17 +2218,17 @@ void Scene_SampleVolumeLighting(SceneLightVolume **volumes, s32 count, CVector3 
 }
 
 
-typedef struct SceneTriggerDefinition {
-    ActorDefinitionHeader header;
-    char pad18[8];
-    f32 enterRadius;
-    f32 exitRadius;
-    f32 touchRadius;
-} SceneTriggerDefinition;
-/* Fires the movement triggers an actor crosses between two positions. Only kinds 0xB and 1 trip triggers. Kind 6
- * triggers are rings (enter when moving inside enterRadius from outside it, exit when moving outside exitRadius
- * from inside it); kinds 10 and 7 fire their enter event inside their radius while the two actors overlap in height,
- * and a kind 10 trigger first asks Action_ShowTriggerMessage_SceneSamplevolumelighting. Distances are measured in the xz plane. */
+/**
+ * Fires the movement triggers an actor crosses between two positions.
+ *
+ * @behavior Only actors of kinds 11 and 1 trip triggers. Kind 6 triggers are rings that fire on crossing the enter
+ *    radius inward or the exit radius outward. Kinds 10 and 7 fire inside their radius while the two actors overlap
+ *    in height, and kind 10 asks for its message first. Distances are measured in the xz plane.
+ * @param world World that lists the triggers.
+ * @param actor Actor that moved.
+ * @param before Position before the move.
+ * @param after Position after the move.
+ */
 void Scene_UpdateMovementTriggers(Shared_World *world, LevelActor *actor, CVector3 *before, CVector3 *after) {
     s32 isKindB;
     s32 isKind1;
@@ -2282,12 +2276,12 @@ void Scene_UpdateMovementTriggers(Shared_World *world, LevelActor *actor, CVecto
         triggerBottom = trigger->position0.y + InstHdr_GetActorBaseOffset(trigger);
         triggerTop = triggerBottom + Gobjinst_GetActorHeight(trigger);
         definition = (SceneTriggerDefinition *)trigger->definition;
-        switch (definition->header.kind) {
+        switch (definition->bounds.header.kind) {
         case 6:
             enterMode = 0;
             ring = 1;
             exitMode = 1;
-            flags = definition->header.flags;
+            flags = definition->bounds.header.flags;
             enterRadius = definition->enterRadius;
             exitRadius = definition->exitRadius;
             enterOnB = flags & 4;
@@ -2301,7 +2295,7 @@ void Scene_UpdateMovementTriggers(Shared_World *world, LevelActor *actor, CVecto
             exitOnB = 0;
             exitOn1 = 0;
             checkHeight = 1;
-            flags = definition->header.flags;
+            flags = definition->bounds.header.flags;
             enterRadius = definition->exitRadius;
             exitRadius = 0.0f;
             enterOnB = flags & 4;
@@ -2313,7 +2307,7 @@ void Scene_UpdateMovementTriggers(Shared_World *world, LevelActor *actor, CVecto
             exitOnB = 0;
             exitOn1 = 0;
             checkHeight = 1;
-            flags = definition->header.flags;
+            flags = definition->bounds.header.flags;
             enterRadius = definition->touchRadius;
             exitRadius = 0.0f;
             enterOnB = flags & 8;
@@ -2444,22 +2438,6 @@ typedef struct ResultsText {
     char *text;
     s32 length;
 } ResultsText;
-typedef struct ResultsCourse {
-    u8 reservedBytes[0x21];
-    u8 laps;
-    u8 targetCount;
-    u8 rounds;
-    u8 timeLimit;     /* seconds */
-    u8 reservedBytes1[3];
-    u8 lives;
-} ResultsCourse;
-typedef struct LevelChallenge {
-    u8 reservedBytes2[4];
-    u8 character;     /* the opponent's character key */
-    u8 reservedWord;
-    u16 weapons[8];   /* starting weapon item ids (read by the achieve loadout) */
-} LevelChallenge;
-
 
 static inline void copyLevelName(Shared_World *world, s32 level, char *out, s32 limit) {
     void *handle;

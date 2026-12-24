@@ -1010,13 +1010,6 @@ void Frontend_RequestScreenMode(s32 value) {
 s32 Frontend_GetScreenMode(void) {
     return g_frontendCurrentVideoModeIndex;
 }
-/* Selects the video mode and resets viewport dimensions on the linked views. */
-struct VideoViewList {
-    FrontendScreenViewport *head;
-    char reserved[0x1C];
-    FrontendScreenViewport defaultView;
-};
-
 /**
  * Selects the video mode that fits a viewport and resizes the linked screen views.
  * @param width viewport width in pixels.

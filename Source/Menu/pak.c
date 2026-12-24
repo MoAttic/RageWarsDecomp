@@ -485,32 +485,16 @@ void Menu_DrawLayeredMenuText(LayeredText *source, MenuOptionBox *position, Menu
 }
 #endif
 
-typedef struct PakModelDefinition {
-    s32 kind, model, variant;
-    CVector3 offset, scale;
-    u8 reserved24[8];
-    f32 rotationSpeed;
-} PakModelDefinition;
-typedef struct PakModelEntry {
-    u8 reserved0[8];
-    u32 flags;
-    u8 reservedC[8];
-    PakModelDefinition *definition;
-    u8 reserved18[8];
-    MenuCharacterPreviewState *state;
-} PakModelEntry;
-typedef struct PakModelContext {
-    s16 selection;
-    u8 reserved2[0x2E];
-    f32 fade, alpha;
-    u8 reserved38[8];
-    MenuModelScreen *screen;
-} PakModelContext;
-
-
-
-static inline PreviewWidget *pakLoadModel_menuDrawmenumodel(PakModelEntry *entry, s32 id, s32 variant) {
-    MenuCharacterPreviewState *owner = entry->state;
+/**
+ * Loads the model of a menu entry into the entry's preview state.
+ * @param entry model entry.
+ * @param id actor definition id.
+ * @param variant variant of the definition.
+ * @return the preview model, or zero when the world has no such definition.
+ * @behavior Marks the preview inactive when the definition is missing. Otherwise it copies the definition, centers it and keeps its size.
+ */
+static inline PreviewWidget *pakLoadModel_menuDrawmenumodel(MenuBuildEntry *entry, s32 id, s32 variant) {
+    MenuCharacterPreviewState *owner = (MenuCharacterPreviewState *)entry->extra;
     PreviewWidget *source = (PreviewWidget *)Scene_FindActorDefinition(&g_world, id, variant);
     if (source == 0) {
         owner->active = 0;
@@ -540,28 +524,28 @@ typedef struct PakMenuCursor {
  * @param context draw context.
  * @behavior Places the previewed model at the entry position and draws it lit like the rest of the menu.
  */
-void Menu_DrawMenuModel(PakModelEntry *entry, PakMenuCursor *cursor, void *bounds, PakModelContext *context) {
+void Menu_DrawMenuModel(MenuBuildEntry *entry, PakMenuCursor *cursor, void *bounds, MenuBuildState *context) {
     CVector3 zero;
     CVector3 offset;
     CVector3 placed;
     CVector3 scaled;
     MenuCharacterPreviewState *widget, *selectedWidget;
-    PakModelDefinition *def;
+    MenuModelDefinition *def;
     LevelActor *draw;
     PreviewWidget *link;
     f32 ratioX;
     f32 ratioY;
     f32 wobble, opacity;
     XPlus_FillMemory(&zero, 0, 12);
-    selectedWidget = entry->state;
+    selectedWidget = (MenuCharacterPreviewState *)entry->extra;
     if (selectedWidget == 0) return;
     widget = selectedWidget;
-    def = entry->definition;
+    def = (MenuModelDefinition *)entry->table;
     draw = &widget->actor;
     if (widget->active == 0) return;
-    gSPMatrix(g_displayListCursor++, &context->screen->matrices[g_lightingBufferIndex], G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPMatrix(g_displayListCursor++, &((MenuModelScreen *)context->context)->matrices[g_lightingBufferIndex], G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
     {
-        MenuModelScreen *screen = context->screen;
+        MenuModelScreen *screen = (MenuModelScreen *)context->context;
         ratioX = screen->width / (f32)g_hudReferenceViewportWidth;
         ratioY = screen->height;
         scaled.x = def->scale.x * ratioX;
@@ -576,18 +560,18 @@ void Menu_DrawMenuModel(PakModelEntry *entry, PakMenuCursor *cursor, void *bound
     }
     offset = def->offset;
     offset.y = offset.y - widget->size * scaled.y * 0.8f;
-    Graphu64_TransformPoint(&context->screen->camera, &offset, &placed);
+    Graphu64_TransformPoint(&((MenuModelScreen *)context->context)->camera, &offset, &placed);
     if (link != 0 && !(entry->flags & 0x2000000)) {
         Gobjinst_InitializeActor(draw, -1, def->kind, g_defaultCameraSurfaceType, link, -1, 0,
-                         context->screen->heading + RW_PI_F6, placed, 0,
+                         ((MenuModelScreen *)context->context)->heading + RW_PI_F6, placed, 0,
                          def->scale, zero, 0);
         Gobjinst_DispatchActorTypeUpdate(draw);
         entry->flags |= 0x2000000;
     }
     wobble = Gu_Sinf((f32)(u32)((u32)g_gameLoopFrameCount * 10U) * (RW_PI_F6 / 180.0f)) + 1.0f;
-    opacity = context->fade * context->alpha;
+    opacity = context->openA * context->openB;
     g_menuTintAlpha = (s32)(opacity * (wobble * 50.0f + 50.0f));
-    if (context->selection == cursor->selection) {
+    if (context->selected == cursor->selection) {
         draw->update = (void *)((u32)Bound_DrawActorWithRedMenuEffect - 0x80000000U);
     } else {
         draw->update = (void *)((u32)Bound_DrawActorWithMenuLighting - 0x80000000U);
@@ -616,7 +600,7 @@ void Menu_DrawMenuModel(PakModelEntry *entry, PakMenuCursor *cursor, void *bound
     draw->position0 = placed;
     draw->referencePosition = placed;
     Geometry_BeginModelBatch();
-    Gobjinst_DrawVisibleCachedActor(draw, context->screen);
+    Gobjinst_DrawVisibleCachedActor(draw, context->context);
     Geometry_FlushModelBatch();
 }
 

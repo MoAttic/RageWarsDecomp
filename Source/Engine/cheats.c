@@ -319,10 +319,10 @@ struct {
     },
 };
 
-EngineMenuModelDefinition g_cheatMenuModelDefinition = {
+MenuModelDefinition g_cheatMenuModelDefinition = {
     1120, 11, 0,
     { 0.0f, -50.0f, -900.0f }, { 2.0f, 2.0f, 2.0f },
-    "\000\000\0002\000\000\000P", 0.087266475f
+    50, 80, 0.087266475f
 };
 
 struct {

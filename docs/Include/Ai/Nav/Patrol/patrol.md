@@ -29,5 +29,5 @@ None.
 ## Related
 
 - Uses: [small_records](../../../Common/small_records.md), [types](../../../types.md)
-- Used By: [Source/Ai/Nav/patrol](../../../../Source/Ai/Nav/patrol.md), [playerai](../../../../Source/Ai/playerai.md), [linktables](../../../../Source/Data/Overlays/Actor/linktables.md), [events](../../../../Source/Engine/events.md), [rumble](../../../../Source/Engine/rumble.md), [playerstate](../../../../Source/Menu/Misc/playerstate.md)
+- Used By: [Source/Ai/Nav/patrol](../../../../Source/Ai/Nav/patrol.md), [playerai](../../../../Source/Ai/playerai.md), [events](../../../../Source/Engine/events.md), [rumble](../../../../Source/Engine/rumble.md), [playerstate](../../../../Source/Menu/Misc/playerstate.md)
 - Related Blobs: none

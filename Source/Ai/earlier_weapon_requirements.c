@@ -1,18 +1,10 @@
 #include "Ai/weapon_fire_state_table_row.h"
+#include "Data/WeaponCallbacks/weapon_fire_state_table.h"
+#include "Ai/early_weapon_symbols.h"
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* The final two scripts have the same row order as chargedAlternate
  * and forceMarker. Their targets belong to the earlier image. */
-extern u32 g_objectTemplateWords[];
-extern u32 g_earlyChargedAlternateMode[];
-extern u32 g_earlyApproachSpinPhase[];
-extern u32 g_earlyForceMarkerTrigger[];
-extern u32 g_earlyInitializeFireCallbacks[];
-
-typedef struct EarlierWeaponTableHeader {
-    u32 *base;
-    u32 reserved[7];
-} EarlierWeaponTableHeader;
 
 typedef struct EarlierAmmoRequirement {
     u16 kind;
@@ -23,23 +15,23 @@ typedef struct EarlierAmmoRequirement {
 
 struct {
     f32 releaseSpinRate;
-    EarlierWeaponTableHeader chargedAlternate;
+    struct WeaponStateTableHeader chargedAlternate;
     WeaponFireStateTableRow chargedStates[4];
-    EarlierWeaponTableHeader forceMarker;
+    struct WeaponStateTableHeader forceMarker;
     WeaponFireStateTableRow markerStates[3];
     u32 *initialize;
     u32 reserved;
     EarlierAmmoRequirement requirements[60];
 } g_earlyWeaponScriptTail = {
     30.0f,
-    { g_objectTemplateWords, { 0 } },
+    { (struct WeaponStateTable *)g_objectTemplateWords, { 0 } },
     {
         { 2, 0, g_earlyChargedAlternateMode, 0, 20100, 1.0f, 0, 0 },
         { 3, 0, g_earlyChargedAlternateMode, 0, 20110, 1.0f, 0, 0 },
         { 5, 0, g_earlyApproachSpinPhase, 0, 20100, 1.0f, 3, 0 },
         { -1 }
     },
-    { g_objectTemplateWords, { 0 } },
+    { (struct WeaponStateTable *)g_objectTemplateWords, { 0 } },
     {
         { 2, 0, g_earlyForceMarkerTrigger, 0, 20100, 1.0f, 0, 0 },
         { 3, 0, g_earlyForceMarkerTrigger, 0, 20110, 1.0f, 0, 0 },

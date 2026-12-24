@@ -24,6 +24,6 @@ None.
 
 ## Related
 
-- Uses: [types](../../../Include/types.md)
+- Uses: none
 - Used By: none
 - Related Blobs: none

@@ -547,11 +547,7 @@ struct {
 #endif
 #endif
 #if defined(VERSION_DE)
-struct {
-    u32 reserved[3];
-} k_resourcePagerReservedRecord = {
-    { 0xB1B31D31, 0xFFDEDA0B, 0x2EA1EC3D }
-};
+u32 k_resourcePagerReservedRecord[3] = { 0xB1B31D31, 0xFFDEDA0B, 0x2EA1EC3D };
 #endif
 
 #if defined(VERSION_DE) || defined(VERSION_US)

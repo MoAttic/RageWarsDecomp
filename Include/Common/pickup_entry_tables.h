@@ -55,6 +55,14 @@ struct PowerupIdEntry {
     s16 argument;
 };
 
+/**
+ * @behavior Life pickup definition. Holds the common pickup head, whose index is the life points it grants, and the handler that applies it.
+ */
+struct PickupLifeDefinition {
+    PowerupIdEntry entry;
+    void *apply;
+};
+
 
 
 

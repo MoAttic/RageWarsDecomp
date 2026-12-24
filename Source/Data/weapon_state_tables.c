@@ -6,7 +6,7 @@
 
 WeaponStateScriptTable g_weaponStateScripts = {
     { /* toggleFire */
-        (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 },
+        { (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 } },
         {
             { 2, addrLow_Weapon_ReleaseLinkedActorHandles, addrLow_Weaponai_ToggleFiringModeWithAmmoCheck, 0, 20100, 1.0f, 0, 0 },
             { 3, 0, addrLow_Weaponai_ToggleFiringModeWithAmmoCheck, 0, 20100, 1.0f, 0, 0 },
@@ -15,7 +15,7 @@ WeaponStateScriptTable g_weaponStateScripts = {
         }
     },
     { /* animatedFire */
-        (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 },
+        { (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 } },
         {
             { 2, 0, addrLow_Weaponai_UpdateAnimatedFiringMode, 0, 20100, 1.0f, 0, 0 },
             { 3, 0, addrLow_Weaponai_UpdateAnimatedFiringMode, 0, 20110, 1.0f, 0, 0 },
@@ -23,14 +23,14 @@ WeaponStateScriptTable g_weaponStateScripts = {
         }
     },
     { /* heldFire */
-        (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 },
+        { (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 } },
         {
             { 8, addrLow_Weapon_SetDelayAndRequestAlternateFireState, addrLow_Weaponai_UpdateHeldFire, 0, (u32)g_weaponAnimationChoicesB, 1.0f, 3, 0 },
             { -1 },
         }
     },
     { /* ammoCost */
-        (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 },
+        { (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 } },
         {
             { 2, 0, addrLow_Weaponai_TryEnterAmmoCostState, 0, 20100, 1.0f, 0, 0 },
             { 3, 0, addrLow_Weaponai_TryEnterAmmoCostState, 0, 20100, 1.0f, 0, 0 },
@@ -39,7 +39,7 @@ WeaponStateScriptTable g_weaponStateScripts = {
         }
     },
     { /* alternateFire */
-        (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 },
+        { (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 } },
         {
             { 2, 0, addrLow_Weaponai_TryEnterAlternateFireState, 0, 20100, 1.0f, 0, 0 },
             { 3, 0, addrLow_Weaponai_TryEnterAlternateFireState, 0, 20100, 1.0f, 0, 0 },
@@ -47,7 +47,7 @@ WeaponStateScriptTable g_weaponStateScripts = {
         }
     },
     { /* specialFire */
-        (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 },
+        { (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 } },
         {
             { 2, 0, addrLow_Weapon_UpdateSpecialFireAndAmmo, 0, 20100, 1.0f, 0, 0 },
             { 3, 0, addrLow_Weapon_UpdateSpecialFireAndAmmo, 0, 20110, 1.0f, 0, 0 },
@@ -55,7 +55,7 @@ WeaponStateScriptTable g_weaponStateScripts = {
         }
     },
     { /* alternateAmmo */
-        (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 },
+        { (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 } },
         {
             { 2, addrLow_Weapon_ReleaseLinkedActorHandles, addrLow_Weaponai_TryEnterAlternateAmmoMode, 0, 20100, 1.0f, 0, 0 },
             { 3, 0, addrLow_Weaponai_TryEnterAlternateAmmoMode, 0, 20110, 1.0f, 0, 0 },
@@ -64,7 +64,7 @@ WeaponStateScriptTable g_weaponStateScripts = {
         }
     },
     { /* alternateTrigger */
-        (struct WeaponStateTable *)&g_weaponStateScripts.alternateAmmo, { 0 },
+        { (struct WeaponStateTable *)&g_weaponStateScripts.alternateAmmo, { 0 } },
         {
             { 5, addrLow_Weapon_PlayStartupCue80C, addrLow_Weapon_UpdateAlternateTriggerCompletion, 0, 20200, 1.0f, 3, 0 },
             { -1 },
@@ -72,7 +72,7 @@ WeaponStateScriptTable g_weaponStateScripts = {
     },
     30.0f,
     { /* chargedAlternate */
-        (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 },
+        { (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 } },
         {
             { 2, 0, addrLow_Weaponai_TryEnterChargedAlternateMode, 0, 20100, 1.0f, 0, 0 },
             { 3, 0, addrLow_Weaponai_TryEnterChargedAlternateMode, 0, 20110, 1.0f, 0, 0 },
@@ -81,7 +81,7 @@ WeaponStateScriptTable g_weaponStateScripts = {
         }
     },
     { /* forceMarker */
-        (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 },
+        { (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 } },
         {
             { 2, 0, addrLow_Weaponai_UpdateForceMarkerTrigger, 0, 20100, 1.0f, 0, 0 },
             { 3, 0, addrLow_Weaponai_UpdateForceMarkerTrigger, 0, 20110, 1.0f, 0, 0 },

@@ -24,14 +24,6 @@ struct VideoHorizontal
 
 No docblock yet.
 
-### struct VideoViewList
-
-```c
-struct VideoViewList
-```
-
-No docblock yet.
-
 ## Functions
 
 ### slotRes

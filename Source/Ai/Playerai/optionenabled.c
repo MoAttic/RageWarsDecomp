@@ -26,8 +26,7 @@ extern char addrLow_Weaponai_UpdateHeldFire[];
 
 /* Base state table of the weapon fire state machine (Weapon_InitializeFireStateCallbacks installs it). */
 WeaponFireStateCallbackTable g_weaponFireStateCallbackTable = {
-    0,
-    { 0 },
+    { 0, { 0 } },
     {
         { 0, addrLow_Weaponai_InitializeSwitchForSingleRound, g_Weapon_ResetControllerAndSpinEncodedCallback, 0, 20000, 1.0f, 0, 0 },
         { 1, addrLow_Weapon_ReleaseHandlesAndExitState39, addrLow_Weapon_UpdateIdleWeaponSelection, 0, 20010, 1.0f, 2, 0 },
@@ -46,8 +45,7 @@ WeaponFireStateCallbackTable g_weaponFireStateCallbackTable = {
 
 /* Spin weapon states searched before the base table. */
 WEAPON_STATE_TABLE(4) g_weaponSpinFireStateTable = {
-    (struct WeaponStateTable *)&g_weaponFireStateCallbackTable,
-    { 0 },
+    { (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 } },
     {
         { 2, 0, addrLow_Weaponai_UpdateSpinAndAlternateFire, 0, 20100, 1.0f, 0, 0 },
         { 3, 0, addrLow_Weaponai_UpdateSpinAndAlternateFire, 0, 20110, 1.0f, 0, 0 },
@@ -58,8 +56,7 @@ WEAPON_STATE_TABLE(4) g_weaponSpinFireStateTable = {
 
 /* Trigger release weapon states searched before the base table. */
 WEAPON_STATE_TABLE(5) g_weaponTriggerReleaseFireStateTable = {
-    (struct WeaponStateTable *)&g_weaponFireStateCallbackTable,
-    { 0 },
+    { (struct WeaponStateTable *)&g_weaponFireStateCallbackTable, { 0 } },
     {
         { 4, 0, addrLow_Weaponai_SelectReleasedFireState, 0, 20200, 1.0f, 3, 0 },
         { 8, 0, addrLow_Weaponai_SelectReleasedFireState, 0, 20200, 1.0f, 3, 0x20 },

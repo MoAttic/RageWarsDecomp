@@ -106,7 +106,7 @@ struct {
     SnLinkSectionOffset sectionOffset36[4];
     SnLinkSection section1;
     SnLinkCode code1;
-    u8 padding1[38];
+    u8 codeBytes1[38];
     SnLinkSectionOffset sectionOffset37[8];
     SnLinkSection section2;
     SnLinkCode code2;
@@ -656,7 +656,7 @@ struct {
     SnLinkSectionOffset sectionOffset99[2];
     SnLinkSection section1;
     SnLinkCode code1;
-    u8 padding1[20];
+    u8 codeBytes1[20];
     SnLinkSectionOffset sectionOffset100[5];
     SnLinkSection section2;
     SnLinkCode code2;
@@ -1255,11 +1255,11 @@ struct {
     SnLinkSectionOffset sectionOffset9[4];
     SnLinkSection section1;
     SnLinkCode code1;
-    u8 padding1[24];
+    u8 codeBytes2[24];
     SnLinkSectionOffset sectionOffset10[5];
     SnLinkSection section2;
     SnLinkCode code2;
-    u8 codeBytes2[868];
+    u8 codeBytes3[868];
 } g_pakRenderContinuationRecords __attribute__((aligned(1))) = {
     {
         0x27, 0xBD, 0xFF, 0xE8, 0xAF, 0xBF, 0x00, 0x14, 0xAF, 0xBE, 0x00, 0x10,
@@ -1708,7 +1708,7 @@ struct {
     SnLinkSectionOffset sectionOffset2[4];
     SnLinkSection section1;
     SnLinkCode code1;
-    u8 padding1[38];
+    u8 codeBytes1[38];
     SnLinkSectionOffset sectionOffset3[8];
     SnLinkSection section2;
     SnLinkCode code2;
@@ -2328,7 +2328,7 @@ struct {
     SnLinkSectionOffset sectionOffset30[4];
     SnLinkSection section1;
     SnLinkCode code1;
-    u8 padding1[96];
+    u8 codeBytes1[96];
     SnLinkSectionOffset sectionOffset31[24];
     SnLinkSection section2;
     SnLinkCode code2;
@@ -2691,7 +2691,7 @@ struct {
     SnLinkSectionOffset sectionOffset39[4];
     SnLinkSection section1;
     SnLinkCode code1;
-    u8 padding1[96];
+    u8 codeBytes1[96];
     SnLinkSectionOffset sectionOffset40[24];
     SnLinkSection section2;
     SnLinkCode code2;

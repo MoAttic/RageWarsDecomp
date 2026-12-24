@@ -20,6 +20,17 @@ struct StagePreset {
 };
 typedef struct StagePreset StagePreset;
 
+/**
+ * @behavior Head of a level's challenge record, holding its title index, the opponent's character key and the starting weapon item ids.
+ */
+typedef struct LevelChallenge {
+    u16 unusedHead;
+    u16 titleIndex;
+    u8 character;
+    u8 unusedAfterCharacter;
+    u16 weapons[8];
+} LevelChallenge;
+
 extern struct StagePreset *g_currentStagePreset;
 
 extern s32 Random_GetStageTransitionResource(void);

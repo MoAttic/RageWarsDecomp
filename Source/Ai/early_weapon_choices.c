@@ -23,10 +23,9 @@ const struct WeaponAnimationChoice g_earlyAlternateAnimations[4] = {
 const struct {
     u32 prefix[5];
     f32 offset;
-    const struct WeaponStateTable *next;
-    u32 reservedWords[7];
+    struct WeaponStateTableHeader table;
     s32 firstState;
 } g_earlyWeaponStateHeader = {
-    { 0 }, -3.0f, 0, { 0 }, 0,
+    { 0 }, -3.0f, { 0, { 0 } }, 0,
 };
 #endif

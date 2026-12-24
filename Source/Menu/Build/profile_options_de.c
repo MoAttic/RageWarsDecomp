@@ -1,22 +1,14 @@
 #include "Menu/menu_address_symbols.h"
 #include "Menu/Build/earlier_options_eu.h"
+#include "Menu/built_menu.h"
 #if defined(VERSION_DE)
 #include "Menu/Build/earlier_menu.h"
 
 /* Paged targets of the earlier image. The field names describe the
  * same menu positions in the two retained builds. */
 
-struct {
-    unsigned int resource;
-    unsigned int count;
-    unsigned int reserved[2];
-    float origin[2];
-    float scale[3];
-    unsigned int width;
-    unsigned int height;
-    float angleStep;
-} g_menuSpinningModelView = {
-    1120, 11, { 0, 0 }, { -50.0f, -900.0f },
+MenuModelDefinition g_menuSpinningModelView = {
+    1120, 11, 0, { 0.0f, -50.0f, -900.0f },
     { 2.0f, 2.0f, 2.0f }, 50, 80, 0.087266475f
 };
 

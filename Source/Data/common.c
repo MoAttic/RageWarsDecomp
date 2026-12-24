@@ -316,19 +316,10 @@ s32 g_hudStartPanelMotionScripts[23] = {
 
 /* PICKUP_DISPATCHHANDLER_DATA.CPP */
 #if defined(VERSION_US_REV1)
-/* One life pickup definition: its lookup id and the life points it grants, with the handler that applies it. */
-struct PickupLifeDefinition {
-    unsigned int labelSlot;
-    unsigned short id;
-    unsigned short sharedFlag;
-    unsigned short reserved8[2];
-    unsigned short lifePoints;
-    unsigned short reserved14;
-    unsigned int applyEntry;
-};
+/* The life pickups by lookup id, with the life points each one grants. */
 struct PickupLifeDefinition g_pickupLifeDefinition[2] = {
-    { 0x00000000, 0x06A9, 0x0001, { 0x0000, 0x0000 }, 0x0001, 0x0000, (unsigned int)addrLow_Pickup_ApplyLifePoints },
-    { 0x00000000, 0x06AA, 0x0001, { 0x0000, 0x0000 }, 0x000A, 0x0000, (unsigned int)addrLow_Pickup_ApplyLifePoints },
+    { { 0, 0x06A9, 1, 0, 0, 1, 0 }, addrLow_Pickup_ApplyLifePoints },
+    { { 0, 0x06AA, 1, 0, 0, 10, 0 }, addrLow_Pickup_ApplyLifePoints },
 };
 #endif
 

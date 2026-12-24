@@ -80,6 +80,13 @@ Page: [farthest](../Include/Ai/Nav/farthest.md)
 
 - [farthest struct Link](../Include/Ai/Nav/farthest.md#struct-link): A link between two navigation nodes.
 
+## Include/Ai/Nav/nav_controller_states.h
+
+Page: [nav_controller_states](../Include/Ai/Nav/nav_controller_states.md)
+
+- [nav_controller_states struct NavControllerStateRecord](../Include/Ai/Nav/nav_controller_states.md#struct-navcontrollerstaterecord): One state of the navigation controller.
+- [nav_controller_states struct NavActorHandlerTable](../Include/Ai/Nav/nav_controller_states.md#struct-navactorhandlertable): The navigation handler directory, followed by the head of the controller state table and its first state.
+
 ## Include/Ai/Nav/searchnode.h
 
 Page: [searchnode](../Include/Ai/Nav/searchnode.md)
@@ -308,6 +315,8 @@ Page: [actor_definition](../Include/Common/actor_definition.md)
 
 - [actor_definition struct ActorDefinitionHeader](../Include/Common/actor_definition.md#struct-actordefinitionheader): No docblock yet.
 - [actor_definition struct EffectDefinitionBounds](../Include/Common/actor_definition.md#struct-effectdefinitionbounds): No docblock yet.
+- [actor_definition struct SceneTriggerDefinition](../Include/Common/actor_definition.md#struct-scenetriggerdefinition): No docblock yet.
+- [actor_definition struct EffectAmount](../Include/Common/actor_definition.md#struct-effectamount): No docblock yet.
 
 ## Include/Common/actor_header.h
 
@@ -743,6 +752,7 @@ Page: [frontend_video_mode](../Include/Common/frontend_video_mode.md)
 - [frontend_video_mode struct FrontendVideoModeParameters](../Include/Common/frontend_video_mode.md#struct-frontendvideomodeparameters): No docblock yet.
 - [frontend_video_mode struct FrontendVideoDimensions](../Include/Common/frontend_video_mode.md#struct-frontendvideodimensions): No docblock yet.
 - [frontend_video_mode struct FrontendScreenViewport](../Include/Common/frontend_video_mode.md#struct-frontendscreenviewport): No docblock yet.
+- [frontend_video_mode struct VideoViewList](../Include/Common/frontend_video_mode.md#struct-videoviewlist): No docblock yet.
 
 ## Include/Common/game_player_and_menu_state.h
 
@@ -1406,6 +1416,7 @@ Page: [particle_lighting](../Include/Common/particle_lighting.md)
 Page: [pickup_entry_tables](../Include/Common/pickup_entry_tables.md)
 
 - [pickup_entry_tables struct PowerupIdEntry](../Include/Common/pickup_entry_tables.md#struct-powerupidentry): No docblock yet.
+- [pickup_entry_tables struct PickupLifeDefinition](../Include/Common/pickup_entry_tables.md#struct-pickuplifedefinition): No docblock yet.
 - [pickup_entry_tables struct AmmoPickupDefinition](../Include/Common/pickup_entry_tables.md#struct-ammopickupdefinition): No docblock yet.
 - [pickup_entry_tables struct PickupDefinition24](../Include/Common/pickup_entry_tables.md#struct-pickupdefinition24): No docblock yet.
 - [pickup_entry_tables struct HealthPickupDefinition](../Include/Common/pickup_entry_tables.md#struct-healthpickupdefinition): No docblock yet.
@@ -1763,6 +1774,7 @@ Page: [shared_debugfield](../Include/Common/shared_debugfield.md)
 Page: [shared_gameslot](../Include/Common/shared_gameslot.md)
 
 - [shared_gameslot struct Shared_GameSlot](../Include/Common/shared_gameslot.md#struct-shared_gameslot): No docblock yet.
+- [shared_gameslot struct SceneVisibilitySettings](../Include/Common/shared_gameslot.md#struct-scenevisibilitysettings): No docblock yet.
 - [shared_gameslot struct Shared_Game](../Include/Common/shared_gameslot.md#struct-shared_game): No docblock yet.
 
 ## Include/Common/shared_menuselection.h
@@ -1914,6 +1926,7 @@ Page: [soundvoicepool](../Include/Common/soundvoicepool.md)
 Page: [stagepreset](../Include/Common/stagepreset.md)
 
 - [stagepreset struct StagePreset](../Include/Common/stagepreset.md#struct-stagepreset): No docblock yet.
+- [stagepreset struct LevelChallenge](../Include/Common/stagepreset.md#struct-levelchallenge): No docblock yet.
 
 ## Include/Common/statepair.h
 
@@ -2134,7 +2147,8 @@ Page: [weapon_fire_state_table](../Include/Data/WeaponCallbacks/weapon_fire_stat
 
 - [weapon_fire_state_table struct WeaponAnimationChoice](../Include/Data/WeaponCallbacks/weapon_fire_state_table.md#struct-weaponanimationchoice): One candidate of an animation choice list: Gobjinst_ChooseAvailableAnimationKind walks pairs of (animation, weight) until the animation is -1 and picks one by weight.
 - [weapon_fire_state_table struct WeaponStateEntry](../Include/Data/WeaponCallbacks/weapon_fire_state_table.md#struct-weaponstateentry): One state of a weapon fire state table. Actor_RequestActorState searches the tables for id and calls enter (offset 4); Actor_UpdateActorStateAnimation reads animation, scale, threshold and flags (offsets 16 to 28) as StateEntry callback, scale, threshold and flags. animation is an animation id or the address of a WeaponAnimationChoice list; update (offset 8) holds the per-frame callback and offset 0xC is unused.
-- [weapon_fire_state_table struct WeaponStateTable](../Include/Data/WeaponCallbacks/weapon_fire_state_table.md#struct-weaponstatetable): A state table: the next table to search when id is not found (the entries end with id -1), seven words that Actor_RequestActorState and the state walkers never read (zero in every table), then the entries.
+- [weapon_fire_state_table struct WeaponStateTableHeader](../Include/Data/WeaponCallbacks/weapon_fire_state_table.md#struct-weaponstatetableheader): The head of a state table: the next table to search when a state is not found, then seven words that Actor_RequestActorState and the state walkers never read (zero in every table).
+- [weapon_fire_state_table struct WeaponStateTable](../Include/Data/WeaponCallbacks/weapon_fire_state_table.md#struct-weaponstatetable): A state table: its head, then the entries, which end with id -1.
 
 ## Include/Data/g_unlockgatedlistscreen.h
 
@@ -2404,6 +2418,8 @@ Page: [audioworld](../Source/Engine/Audio/audioworld.md)
 Page: [channel](../Source/Engine/Audio/channel.md)
 
 - [channel struct AudioVolumeMix](../Source/Engine/Audio/channel.md#struct-audiovolumemix): Volume mix record of one sound voice.
+- [channel struct AudioVolumeControl](../Source/Engine/Audio/channel.md#struct-audiovolumecontrol): Volume envelope of one sound voice.
+- [channel struct AudioVolumeVoice](../Source/Engine/Audio/channel.md#struct-audiovolumevoice): Sound voice as the volume update reads it.
 - [channel struct Channel](../Source/Engine/Audio/channel.md#struct-channel): One camera shake channel.
 - [channel struct Wave](../Source/Engine/Audio/channel.md#struct-wave): Shake wave descriptor.
 
@@ -3077,6 +3093,7 @@ Page: [bound](../Include/Menu/bound.md)
 
 Page: [built_menu](../Include/Menu/built_menu.md)
 
+- [built_menu struct MenuModelDefinition](../Include/Menu/built_menu.md#struct-menumodeldefinition): The 3D model a menu entry draws.
 - [built_menu struct MenuBuildItem](../Include/Menu/built_menu.md#struct-menubuilditem): One row of a menu definition's item table (0x24 bytes).
 - [built_menu struct MenuBuildDefinition](../Include/Menu/built_menu.md#struct-menubuilddefinition): The definition a menu is built from: its item table and count, an optional setup callback and its screen position (unit view of struct Dialog).
 - [built_menu struct MenuBuildEntry](../Include/Menu/built_menu.md#struct-menubuildentry): A live menu entry built from one item (0x28 bytes); `extra` points at its private block.
@@ -3583,7 +3600,6 @@ Page: [engine_data_source](../Include/System/engine_data_source.md)
 - [engine_data_source struct EnginePreviewRenderState](../Include/System/engine_data_source.md#struct-enginepreviewrenderstate): State of the texture preview render.
 - [engine_data_source struct EngineGeometryState](../Include/System/engine_data_source.md#struct-enginegeometrystate): State of the geometry settings.
 - [engine_data_source struct EngineStdioCarriageReturn](../Include/System/engine_data_source.md#struct-enginestdiocarriagereturn): Carriage return text of the standard output.
-- [engine_data_source struct EngineMenuModelDefinition](../Include/System/engine_data_source.md#struct-enginemenumodeldefinition): PakModelDefinition consumed by Menu_DrawMenuModel.
 
 ## Include/System/polytrak2_decodescalarsamples_data.h
 

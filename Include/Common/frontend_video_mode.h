@@ -67,6 +67,21 @@ struct FrontendScreenViewport {
     int y;
 };
 
+/**
+ * @behavior The list of screen views of a camera group with the group's last mode and layout timer, followed by the default view.
+ */
+struct VideoViewList {
+    FrontendScreenViewport *head;
+    FrontendScreenViewport *tail;
+    s32 previousOffset;
+    s32 nextOffset;
+    s32 count;
+    u32 lastMode;
+    s32 layoutTimer;
+    s32 alignmentWord;
+    FrontendScreenViewport defaultView;
+};
+
 
 
 extern int g_frontendStartupState;

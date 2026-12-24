@@ -4,7 +4,7 @@
 /* Fragments of the embedded build alternate between literal data and
  * symbol records. Version boundaries divide the alert and cover names. */
 const struct {
-    u32 reserved[3];
+    u32 zeroWords[3];
     s32 sentinel;
     u32 enabled;
     u8 record[12];
@@ -18,7 +18,7 @@ const char g_earlyHubTerminator[4] = { 0 };
 const u32 g_earlyColorPadding = 0;
 
 const struct {
-    u32 reserved[2];
+    u32 zeroWords[2];
     u16 tag;
     u16 padding;
     u16 size;
@@ -28,7 +28,7 @@ const struct {
 const struct {
     u32 header[3];
     u32 value;
-    u32 reserved[2];
+    u32 zeroWords[2];
 #if defined(VERSION_EU_X)
     char name[8];
 #endif
@@ -47,7 +47,7 @@ const struct {
     u32 flags[5];
     u32 tag;
     u32 size;
-    u32 padding[5];
+    u32 zeroWords[5];
     s32 sentinel;
 } g_earlyAnimationParameters = {
     0, -2054, { 0.02f, 0.02f, 0.1f }, 18,
@@ -64,7 +64,7 @@ const struct {
     f32 base;
     s32 sentinel;
     char name[8];
-    u32 padding[2];
+    u32 zeroWords[2];
 } g_earlyCoverSuffix = {
 #if defined(VERSION_EU_X)
     0.125f,

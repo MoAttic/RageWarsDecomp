@@ -1105,8 +1105,6 @@ s32 Pickup_ApplyLifePoints(void *player, void *pickup) {
 
 #if !(defined(VERSION_EU) || defined(VERSION_EU_X))
 
-/* The amount block of a scripted effect definition, which starts at its flags word. */
-typedef struct EffectAmount { s32 flags; s32 reserved[2]; f32 amount; } EffectAmount;
 /**
  * Apply a scripted effect command and its optional sound callbacks.
  * @param player Player that collects the powerup.

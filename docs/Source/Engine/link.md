@@ -123,5 +123,5 @@ Parameters:
 ## Related
 
 - Uses: [vertex_light_and_actor_views](../../Include/Actors/vertex_light_and_actor_views.md), [gameplay_sound_table](../../Include/Common/gameplay_sound_table.md), [level_actor](../../Include/Common/level_actor.md), [listheader](../../Include/Common/listheader.md), [resident_event_handler](../../Include/Common/resident_event_handler.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [trigger_and_float_value_operations](../../Include/Common/trigger_and_float_value_operations.md), [vector4f](../../Include/Common/vector4f.md), [world](../../Include/Common/world.md), [rangenode](../../Include/Render/rangenode.md), [types](../../Include/types.md), [Source/Engine/session](session.md)
-- Used By: [Include/Engine/Instance/Statinst/statinst](../../Include/Engine/Instance/Statinst/statinst.md), [linktables](../Data/Overlays/Actor/linktables.md), [Source/Engine/scene](scene.md), [trigger_links](trigger_links.md)
+- Used By: [Include/Engine/Instance/Statinst/statinst](../../Include/Engine/Instance/Statinst/statinst.md), [Source/Engine/scene](scene.md), [trigger_links](trigger_links.md)
 - Related Blobs: none

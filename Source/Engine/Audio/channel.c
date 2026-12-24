@@ -264,27 +264,6 @@ void Channel_InitializeVoiceMix(Voice *voice, SoundDescriptor *control, s32 voic
 
 /* Spatial mix and runtime envelope controls embedded in a sound voice. */
 
-typedef struct AudioVolumeControl {
-    u16 levels[3];
-    s16 frames;
-    s16 delay;
-    u16 reservedA;
-} AudioVolumeControl;
-
-typedef struct AudioVolumeVoice {
-    s32 slotIndex, sound, primaryKey, secondaryKey;
-    AudioVolumeMix mix;
-    AudioVolumeControl control;
-    f32 envelopeValue, envelopeStep;
-    u8 reserved88[0x18];
-    s32 pending, flags, soundId, releasePending;
-    GameAudioContext *context;
-    s32 reservedWordA;
-    f32 reservedFloat;
-    s32 reservedWordB, fixedPosition, musicGainScalingEnabled;
-    f32 volumeScale;
-} AudioVolumeVoice;
-
 /* Converts the attenuated level to a volume and applies it, scaled, to the voice sound. */
 static inline void apply_volume(AudioVolumeVoice *voice, f32 level) {
     GameAudioContext *outputContext;

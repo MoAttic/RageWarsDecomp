@@ -120,17 +120,6 @@ typedef struct EngineStdioCarriageReturn {
     u8 trailingStaleBytes[14];
 } EngineStdioCarriageReturn;
 
-/**
- * PakModelDefinition consumed by Menu_DrawMenuModel.
- * @behavior A menu model is drawn from its kind, model, variant, offset, scale and rotation speed.
- */
-typedef struct EngineMenuModelDefinition {
-    s32 kind, model, variant;
-    f32 offset[3], scale[3];
-    u8 reserved24[8];
-    f32 rotationSpeed;
-} EngineMenuModelDefinition;
-
 
 extern void Defs_ToggleSavedFlag(void);
 

@@ -92,18 +92,6 @@ Behavior:
 
 - The standard output code reads the carriage return string from this record.
 
-### struct EngineMenuModelDefinition
-
-```c
-struct EngineMenuModelDefinition
-```
-
-PakModelDefinition consumed by Menu_DrawMenuModel.
-
-Behavior:
-
-- A menu model is drawn from its kind, model, variant, offset, scale and rotation speed.
-
 ## Functions
 
 None.

@@ -10,6 +10,7 @@
 #include "Ai/Nav/carrier.h"
 #include "Ai/Nav/jumproute.h"
 #include "Data/data_address_symbols.h"
+#include "Ai/Nav/nav_controller_states.h"
 
 /* G_NAVREFINEBALLISTICAIMCALLBACKREFINEBALLISTICAIM.CPP */
 
@@ -97,30 +98,20 @@
 
 /* Each navigation state stores both handlers and their tuning. */
 #if defined(VERSION_US_REV1)
-typedef struct NavControllerStateRecord {
-    s32 id;
-    void * enter;
-    void * update;
-    u32 reserved[2];
-    f32 scale;
-    s32 threshold;
-    u32 flags;
-} NavControllerStateRecord;
-
 NavControllerStateRecord g_navControllerStateRecords[13] __attribute__((aligned(4))) = {
-    { 1, (void *)((unsigned int)Nav_InitTargetFollowing - 0x80000000U), (void *)((unsigned int)Nav_UpdateTargetRouteFollow - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
-    { 2, (void *)((unsigned int)Nav_InitRoamingWithJumps - 0x80000000U), (void *)((unsigned int)Nav_UpdateRoamingWithJumps - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
-    { 3, (void *)((unsigned int)Nav_InitPursuitStrafe - 0x80000000U), (void *)((unsigned int)Nav_UpdatePursuitStrafe - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
-    { 4, (void *)((unsigned int)Nav_InitRangedCombat - 0x80000000U), (void *)((unsigned int)Nav_UpdateRangedCombat - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
-    { 5, (void *)((unsigned int)Nav_InitCloseCombat - 0x80000000U), (void *)((unsigned int)Nav_UpdateCloseCombat - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
-    { 6, (void *)((unsigned int)Nav_InitCombatTargetApproach - 0x80000000U), (void *)((unsigned int)Nav_ApproachCombatTargetAlongRoute - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
-    { 7, (void *)((unsigned int)Nav_InitRetreatMovement - 0x80000000U), (void *)((unsigned int)Nav_UpdateRetreatMovement - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
-    { 8, (void *)((unsigned int)Nav_ResetObjectArrivalChase - 0x80000000U), (void *)((unsigned int)Nav_UpdateObjectArrivalChase - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
-    { 9, (void *)((unsigned int)Nav_InitUnclaimedMarkerSearch - 0x80000000U), (void *)((unsigned int)Nav_SeekUnclaimedMarker - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
-    { 10, (void *)((unsigned int)Nav_InitCarrierRoute - 0x80000000U), (void *)((unsigned int)Nav_FollowMarkerCarrierRoute - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
-    { 11, (void *)((unsigned int)Nav_InitTimedJumpRoute - 0x80000000U), (void *)((unsigned int)Nav_UpdateTransientJumpRoute - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
-    { 12, addrLow_Nav_InitNearbyUnrestrictedGoal, addrLow_Nav_SeekNearbyUnrestrictedGoal, { 0, 0 }, 1.0f, 5, 0 },
-    { 13, addrLow_Nav_InitVisiblePursuit, addrLow_Nav_UpdateVisiblePursuit, { 0, 0 }, 1.0f, 5, 0 },
+    { 1, (void *)((unsigned int)Nav_InitTargetFollowing - 0x80000000U), (void *)((unsigned int)Nav_UpdateTargetRouteFollow - 0x80000000U), 0, 0, 1.0f, 5, 0 },
+    { 2, (void *)((unsigned int)Nav_InitRoamingWithJumps - 0x80000000U), (void *)((unsigned int)Nav_UpdateRoamingWithJumps - 0x80000000U), 0, 0, 1.0f, 5, 0 },
+    { 3, (void *)((unsigned int)Nav_InitPursuitStrafe - 0x80000000U), (void *)((unsigned int)Nav_UpdatePursuitStrafe - 0x80000000U), 0, 0, 1.0f, 5, 0 },
+    { 4, (void *)((unsigned int)Nav_InitRangedCombat - 0x80000000U), (void *)((unsigned int)Nav_UpdateRangedCombat - 0x80000000U), 0, 0, 1.0f, 5, 0 },
+    { 5, (void *)((unsigned int)Nav_InitCloseCombat - 0x80000000U), (void *)((unsigned int)Nav_UpdateCloseCombat - 0x80000000U), 0, 0, 1.0f, 5, 0 },
+    { 6, (void *)((unsigned int)Nav_InitCombatTargetApproach - 0x80000000U), (void *)((unsigned int)Nav_ApproachCombatTargetAlongRoute - 0x80000000U), 0, 0, 1.0f, 5, 0 },
+    { 7, (void *)((unsigned int)Nav_InitRetreatMovement - 0x80000000U), (void *)((unsigned int)Nav_UpdateRetreatMovement - 0x80000000U), 0, 0, 1.0f, 5, 0 },
+    { 8, (void *)((unsigned int)Nav_ResetObjectArrivalChase - 0x80000000U), (void *)((unsigned int)Nav_UpdateObjectArrivalChase - 0x80000000U), 0, 0, 1.0f, 5, 0 },
+    { 9, (void *)((unsigned int)Nav_InitUnclaimedMarkerSearch - 0x80000000U), (void *)((unsigned int)Nav_SeekUnclaimedMarker - 0x80000000U), 0, 0, 1.0f, 5, 0 },
+    { 10, (void *)((unsigned int)Nav_InitCarrierRoute - 0x80000000U), (void *)((unsigned int)Nav_FollowMarkerCarrierRoute - 0x80000000U), 0, 0, 1.0f, 5, 0 },
+    { 11, (void *)((unsigned int)Nav_InitTimedJumpRoute - 0x80000000U), (void *)((unsigned int)Nav_UpdateTransientJumpRoute - 0x80000000U), 0, 0, 1.0f, 5, 0 },
+    { 12, addrLow_Nav_InitNearbyUnrestrictedGoal, addrLow_Nav_SeekNearbyUnrestrictedGoal, 0, 0, 1.0f, 5, 0 },
+    { 13, addrLow_Nav_InitVisiblePursuit, addrLow_Nav_UpdateVisiblePursuit, 0, 0, 1.0f, 5, 0 },
 };
 typedef char g_navControllerStateRecordsSizeCheck[(sizeof(g_navControllerStateRecords) == 0x1A0) ? 1 : -1];
 

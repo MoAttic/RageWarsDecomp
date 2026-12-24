@@ -27,10 +27,6 @@ extern s32 g_twoPlayerLayoutVerticalText;
 #elif defined(VERSION_EU_X)
 #endif
 
-#if defined(VERSION_EU)
-/* Picks the label for each of the eight option rows (ids 2..9): the first text when the row's flag is set, else the second. */
-typedef struct { s32 id; u8 pad4[0x10]; char ***text; } OptionRowEu;
-#endif
 #if defined(VERSION_EU_X)
 #endif
 

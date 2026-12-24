@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../../Engine/Instance/gobjinst_packaffinematrixwords_encoded_bytes.md) | [Up](../../../../Home.md) | [Next](../../Overlays/Actor/linktables.md)
+[Prev](../../Engine/g_miniguntext_words.md) | [Up](../../../../Home.md) | [Next](../../Overlays/Weaponslot/constants.md)
 
 # constants
 
