@@ -57,7 +57,7 @@
  * Runs the end-of-life work of an effect particle before it is recycled.
  *
  * @behavior Types 1044 and 1069 clear the owning player's pending ammo reward (1069 first grants it to an active
- *    player) and raise the player's effect reset flag. A particle with a behavior of 8 puts an owner with weapon
+ *    player) and raise an active player's effect reset flag. A particle with a behavior of 8 puts an owner with weapon
  *    flags 0x300000 into player state 2. It then stops the particle's looping sound and, when the description
  *    has event sound 11 or 13, the sounds started with the particle as owner.
  * @param actor Particle that is finishing. It is not unlinked.
@@ -280,8 +280,9 @@ static inline void addImpulse(CVector3 *v,CVector3 *impulse){Graphu64_AddVec3(v,
  * Flies a humming homing particle toward its target.
  *
  * @behavior A stuck particle only drops its sound. Otherwise it keeps looping sound 1840 playing and, with a
- *    target past the start delay, blends the heading toward it at constant speed, harder when close. Very close
- *    it snaps onto the target line and returns. Else it accelerates to the speed limit and wobbles.
+ *    target after age 7, blends the heading toward it at constant speed, harder when close, aiming above it when
+ *    far. Within 102.4 units it turns straight at the target and returns. Otherwise it then applies acceleration
+ *    up to the speed limit and wobbles.
  * @param particle Particle (Shared_Particle) to steer.
  */
 void Particle_SteerSoundTrackingParticle(void *particle) {
@@ -406,13 +407,16 @@ block_21:
 }
 
 /**
- * Flies a particle out to its target and back to the player who launched it.
+ * Flies a particle out toward its target, then back toward the player who launched it.
  *
- * @behavior Keeps looping sound 2220 playing and drops the target after a time limit. Without a target it heads
- *    for a point ahead of the owner's view and, once near it, fires its events and releases itself. The turn
- *    rate depends on age, angle and target. It then keeps speed, accelerates to the limit and wobbles.
+ * @behavior Keeps looping sound 2220 playing and drops the target at age 30. It aims at the target raised by half
+ *    its height, else at a point ahead of the owner's view; with no target, within 51.2 units of that point and
+ *    older than 5, it fires its end events, releases itself and stops its sound. The blend rate toward the aim is
+ *    0 before age 10, then 0.1, raised to 0.3 with a target or with a turn angle under 90 and age over 5. It keeps
+ *    its speed on the new heading, applies the description's acceleration and speed limit, then wobbles.
  * @param particle Particle to steer. Its owner MUST be a player actor with a controller.
- * @note Wall and ground behaviors are cleared once the particle is old enough, so it no longer reacts to them.
+ * @note The turn angle is in radians, so it is always under 90 and the rate is 0.3 from age 10 on.
+ * @note Wall and ground behaviors are cleared from age 30, so the particle no longer reacts to them.
  */
 void Particle_SteerHoming(Shared_Particle *particle) {
     CVector3 v18;
@@ -695,8 +699,8 @@ done:;
  * Applies the flight behaviour that a particle's type calls for.
  *
  * @behavior Type 46 is pushed off nearby players and jitters toward its target. Types 11 and 297 and types 1044
- *    and 1069 use the two homing routines. Types 14, 95, 96, 295, 1004 and 1204 take player forces and
- *    accelerate. Others turn toward a target within their angle limit and accelerate.
+ *    and 1069 use the two homing routines. Types 14, 95, 96, 295, 1004 and 1204 take player forces, accelerate
+ *    and wobble. Others turn toward a target by at most their angle limit, accelerate and wobble.
  * @param particle Particle to update. Type 46 MUST have a target.
  * @note On the default path flags 0x70000 block acceleration and 0x30000 block the sine wobble.
  */
@@ -1085,7 +1089,8 @@ static inline f32 Particle_GetPlayerTargetDistanceSquared(Shared_Particle *parti
  *
  * @behavior Skips negative ages. It resolves stuck particles dying or dropping off, advances animation, size and
  *    spin, tests nearby players, applies typed motion, moves with collision and handles wall, actor and ground
- *    hits, and spawns trail points. A sprite or model shrunk below zero is released.
+ *    hits, and spawns trail points. A sprite or model shrunk below zero is released. A nearly still particle
+ *    that gravity cannot move stops before the collision step.
  * @param particle Particle to update. Ageing and lifetime expiry are done by the caller.
  * @note An owner with reaction flag 0x2000 makes the particle run at quarter speed; the frame time is restored.
  * @bug A particle released by a player contact is still tested against the remaining players and stepped.
@@ -1389,9 +1394,9 @@ void Particle_Update(Shared_Particle *particle) {
  * Handles a particle's first wall contact.
  *
  * @behavior Skips the effects when the particle flag 0x400 is set and the description flag 0x800 is set.
- *    Otherwise it reads the surface kind under the contact, spawns the surface's particle, contact effect and
- *    sound, scales the spin by the ground friction and sets flag 0x400. A wall behavior of 1 releases the
- *    particle.
+ *    Otherwise it reads the surface kind under the contact and spawns the surface's particle, contact effect
+ *    and sound. Either way it then scales the spin by the ground friction, sets flag 0x400 and, for a wall
+ *    behavior of 1, releases the particle.
  * @param particle Particle that hit the wall.
  */
 void Particle_HandleInitialMaterialContact(Shared_Particle *particle) {
@@ -1723,7 +1728,7 @@ static inline void Particle_DispatchSurfaceContact(Shared_Particle *actor) {
  * Resolves a particle striking a body or other solid instance.
  *
  * @behavior Finds the impact slot, lets a kind 1 victim's projectile callback react, delivers the slot's contact
- *    effect (and the slot 4 effect), child effect and sound, and sticks arrow-like types into the hit bone.
+ *    effect (at times the slot 4 effect too), child effect and sound, and sticks arrow-like types into the hit bone.
  *    Releases the particle when its behavior is 1 or the effect says so, unless it is stuck.
  * @param particle Particle (Shared_Particle) that hit, against the current contact actor.
  * @hazard The type 1007 path reads the victim actor even when none was recorded (null pointer).
@@ -1856,8 +1861,9 @@ void Particle_HitTarget(void *particle) {
  * Resolves a particle that hit an actor without using the bone hit path.
  *
  * @behavior In local multiplayer a particle with the surface flag fires slot 12 and is released. Otherwise it
- *    may leave an impact mark, return to its owner or expire (behavior 8), stick (types 15, 86, 205, 294), and
- *    fires the slot's effect, child and sound; it is released only for wall behavior 1 while not stuck.
+ *    may leave an impact mark; with wall or ground behavior 8 it either freezes and gives its owning player that
+ *    reset position or expires; types 15, 86, 205 and 294 stick. It fires the slot's effect, child and sound and
+ *    is released only for wall behavior 1 while not stuck.
  * @param particle Particle that hit the current contact actor.
  */
 void Particle_ApplyImpactResponse(Shared_Particle *particle) {
@@ -1968,8 +1974,8 @@ void Particle_ApplyImpactResponse(Shared_Particle *particle) {
  * Picks the matrix that orients a particle for its alignment space.
  *
  * @behavior Travel space faces the direction, billboard spaces give the camera's matrices, floor space tilts to
- *    the slope when on the floor and otherwise lies flat, ceiling tilts to the cached slope, and edge spaces
- *    turn to the triangle edge. Other spaces need none.
+ *    the slope when on the floor and otherwise lies flat, flat space lies flat, ceiling tilts to the cached
+ *    slope, and edge spaces turn to the triangle edge. Other spaces need none.
  * @param particle Particle to orient.
  * @param camera Camera used for billboards, may be null.
  * @return The matrix, or null for world space or a billboard without a camera.
@@ -2028,8 +2034,8 @@ f32 *Particle_ParentTransform(Shared_Particle *particle, GameplayCamera *camera)
 /**
  * Brings a stuck or carried particle up to date with whatever holds it.
  *
- * @behavior A stuck particle of a bone-mounted type takes position and direction from the target's bone matrix
- *    (or the target position) and has its region cleared. A carried one (flag 0x400000) is placed through the
+ * @behavior A stuck particle has its region cleared and, for a bone-mounted type, takes position and direction
+ *    from the target's bone matrix (or only the target position). A carried one (flag 0x400000) is placed through the
  *    owner's transform or the owner player's view. Results are stored in the particle.
  * @param particle Particle to resolve.
  * @param outPosition Optional output for the world position.
@@ -3043,9 +3049,9 @@ static inline void effect_spawn_aim(Shared_Particle *effect, EffectTarget *aimTa
 /**
  * Spawns all particles that an effect group id defines.
  *
- * @behavior For each description of the group that passes its player-count, distance, blood and chance filters
- *    it allocates a random count of particles and fills timing, motion, size, color and collision settings, then
- *    links groups, ribbons, lights and sounds. Does nothing while the player list is frozen.
+ * @behavior For each description of the group that passes its player-count, already-running, distance, blood and
+ *    chance filters it allocates a random count of particles and fills timing, motion, size, color and collision
+ *    settings, then links groups, ribbons, lights and sounds. Does nothing while the player list is frozen.
  * @param sys Effect system that receives the particles.
  * @param source Instance that triggers the group; its leading byte gives the kind.
  * @param owner Owner of the effects, or null.
@@ -3621,7 +3627,7 @@ static __inline__ void Particle_Free(EffectSystem *world, Shared_Particle *p) {
  *
  * @behavior Marks all listed particles, and stops there when paused or frozen. Live ones inside the camera volume
  *    (or type 1054) are updated, lit and aged; live ones outside are freed. Expired ones fire their events and
- *    are freed. Types 12, 34 and 87 then run proximity expiry.
+ *    are freed. Types 34 and 87 then run proximity expiry.
  * @param world Effect system to update.
  */
 void Particle_UpdateSystem(EffectSystem *world) {
@@ -4170,7 +4176,8 @@ void Particle_EncodeRenderLayer(Shared_Particle *actor, s32 *renderFlags) {
  *
  * @behavior Reads the system's last-spawned field. No side effects.
  * @param effectSystem Effect system to read.
- * @return The particle address, or 0 when that spawn created none.
+ * @return The particle address, or 0 when that spawn created none. A spawn skipped by a frozen player list
+ *    leaves the earlier value.
  * @hazard The particle MAY already have been released and reused.
  */
 int Particle_GetLastSpawnedEffect(struct EffectSystem *effectSystem) {

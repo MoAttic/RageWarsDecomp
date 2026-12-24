@@ -86,7 +86,7 @@ Runs the end-of-life work of an effect particle before it is recycled.
 
 Behavior:
 
-- Types 1044 and 1069 clear the owning player's pending ammo reward (1069 first grants it to an active player) and raise the player's effect reset flag. A particle with a behavior of 8 puts an owner with weapon flags 0x300000 into player state 2. It then stops the particle's looping sound and, when the description has event sound 11 or 13, the sounds started with the particle as owner.
+- Types 1044 and 1069 clear the owning player's pending ammo reward (1069 first grants it to an active player) and raise an active player's effect reset flag. A particle with a behavior of 8 puts an owner with weapon flags 0x300000 into player state 2. It then stops the particle's looping sound and, when the description has event sound 11 or 13, the sounds started with the particle as owner.
 
 Parameters:
 
@@ -209,7 +209,7 @@ Flies a humming homing particle toward its target.
 
 Behavior:
 
-- A stuck particle only drops its sound. Otherwise it keeps looping sound 1840 playing and, with a target past the start delay, blends the heading toward it at constant speed, harder when close. Very close it snaps onto the target line and returns. Else it accelerates to the speed limit and wobbles.
+- A stuck particle only drops its sound. Otherwise it keeps looping sound 1840 playing and, with a target after age 7, blends the heading toward it at constant speed, harder when close, aiming above it when far. Within 102.4 units it turns straight at the target and returns. Otherwise it then applies acceleration up to the speed limit and wobbles.
 
 Parameters:
 
@@ -221,17 +221,18 @@ Parameters:
 void Particle_SteerHoming(Shared_Particle *particle);
 ```
 
-Flies a particle out to its target and back to the player who launched it.
+Flies a particle out toward its target, then back toward the player who launched it.
 
 Behavior:
 
-- Keeps looping sound 2220 playing and drops the target after a time limit. Without a target it heads for a point ahead of the owner's view and, once near it, fires its events and releases itself. The turn rate depends on age, angle and target. It then keeps speed, accelerates to the limit and wobbles.
+- Keeps looping sound 2220 playing and drops the target at age 30. It aims at the target raised by half its height, else at a point ahead of the owner's view; with no target, within 51.2 units of that point and older than 5, it fires its end events, releases itself and stops its sound. The blend rate toward the aim is 0 before age 10, then 0.1, raised to 0.3 with a target or with a turn angle under 90 and age over 5. It keeps its speed on the new heading, applies the description's acceleration and speed limit, then wobbles.
 
 Parameters:
 
 - `particle`: Particle to steer. Its owner MUST be a player actor with a controller.
 
-Note: Wall and ground behaviors are cleared once the particle is old enough, so it no longer reacts to them.
+Note: The turn angle is in radians, so it is always under 90 and the rate is 0.3 from age 10 on.
+Note: Wall and ground behaviors are cleared from age 30, so the particle no longer reacts to them.
 
 ### Particle_SteerToward
 
@@ -330,7 +331,7 @@ Applies the flight behaviour that a particle's type calls for.
 
 Behavior:
 
-- Type 46 is pushed off nearby players and jitters toward its target. Types 11 and 297 and types 1044 and 1069 use the two homing routines. Types 14, 95, 96, 295, 1004 and 1204 take player forces and accelerate. Others turn toward a target within their angle limit and accelerate.
+- Type 46 is pushed off nearby players and jitters toward its target. Types 11 and 297 and types 1044 and 1069 use the two homing routines. Types 14, 95, 96, 295, 1004 and 1204 take player forces, accelerate and wobble. Others turn toward a target by at most their angle limit, accelerate and wobble.
 
 Parameters:
 
@@ -385,7 +386,7 @@ Simulates one live particle for the current frame.
 
 Behavior:
 
-- Skips negative ages. It resolves stuck particles dying or dropping off, advances animation, size and spin, tests nearby players, applies typed motion, moves with collision and handles wall, actor and ground hits, and spawns trail points. A sprite or model shrunk below zero is released.
+- Skips negative ages. It resolves stuck particles dying or dropping off, advances animation, size and spin, tests nearby players, applies typed motion, moves with collision and handles wall, actor and ground hits, and spawns trail points. A sprite or model shrunk below zero is released. A nearly still particle that gravity cannot move stops before the collision step.
 
 Parameters:
 
@@ -403,7 +404,7 @@ Handles a particle's first wall contact.
 
 Behavior:
 
-- Skips the effects when the particle flag 0x400 is set and the description flag 0x800 is set. Otherwise it reads the surface kind under the contact, spawns the surface's particle, contact effect and sound, scales the spin by the ground friction and sets flag 0x400. A wall behavior of 1 releases the particle.
+- Skips the effects when the particle flag 0x400 is set and the description flag 0x800 is set. Otherwise it reads the surface kind under the contact and spawns the surface's particle, contact effect and sound. Either way it then scales the spin by the ground friction, sets flag 0x400 and, for a wall behavior of 1, releases the particle.
 
 Parameters:
 
@@ -503,7 +504,7 @@ Resolves a particle striking a body or other solid instance.
 
 Behavior:
 
-- Finds the impact slot, lets a kind 1 victim's projectile callback react, delivers the slot's contact effect (and the slot 4 effect), child effect and sound, and sticks arrow-like types into the hit bone. Releases the particle when its behavior is 1 or the effect says so, unless it is stuck.
+- Finds the impact slot, lets a kind 1 victim's projectile callback react, delivers the slot's contact effect (at times the slot 4 effect too), child effect and sound, and sticks arrow-like types into the hit bone. Releases the particle when its behavior is 1 or the effect says so, unless it is stuck.
 
 Parameters:
 
@@ -519,7 +520,7 @@ Resolves a particle that hit an actor without using the bone hit path.
 
 Behavior:
 
-- In local multiplayer a particle with the surface flag fires slot 12 and is released. Otherwise it may leave an impact mark, return to its owner or expire (behavior 8), stick (types 15, 86, 205, 294), and fires the slot's effect, child and sound; it is released only for wall behavior 1 while not stuck.
+- In local multiplayer a particle with the surface flag fires slot 12 and is released. Otherwise it may leave an impact mark; with wall or ground behavior 8 it either freezes and gives its owning player that reset position or expires; types 15, 86, 205 and 294 stick. It fires the slot's effect, child and sound and is released only for wall behavior 1 while not stuck.
 
 Parameters:
 
@@ -537,7 +538,7 @@ Picks the matrix that orients a particle for its alignment space.
 
 Behavior:
 
-- Travel space faces the direction, billboard spaces give the camera's matrices, floor space tilts to the slope when on the floor and otherwise lies flat, ceiling tilts to the cached slope, and edge spaces turn to the triangle edge. Other spaces need none.
+- Travel space faces the direction, billboard spaces give the camera's matrices, floor space tilts to the slope when on the floor and otherwise lies flat, flat space lies flat, ceiling tilts to the cached slope, and edge spaces turn to the triangle edge. Other spaces need none.
 
 Parameters:
 
@@ -556,7 +557,7 @@ Brings a stuck or carried particle up to date with whatever holds it.
 
 Behavior:
 
-- A stuck particle of a bone-mounted type takes position and direction from the target's bone matrix (or the target position) and has its region cleared. A carried one (flag 0x400000) is placed through the owner's transform or the owner player's view. Results are stored in the particle.
+- A stuck particle has its region cleared and, for a bone-mounted type, takes position and direction from the target's bone matrix (or only the target position). A carried one (flag 0x400000) is placed through the owner's transform or the owner player's view. Results are stored in the particle.
 
 Parameters:
 
@@ -794,7 +795,7 @@ Spawns all particles that an effect group id defines.
 
 Behavior:
 
-- For each description of the group that passes its player-count, distance, blood and chance filters it allocates a random count of particles and fills timing, motion, size, color and collision settings, then links groups, ribbons, lights and sounds. Does nothing while the player list is frozen.
+- For each description of the group that passes its player-count, already-running, distance, blood and chance filters it allocates a random count of particles and fills timing, motion, size, color and collision settings, then links groups, ribbons, lights and sounds. Does nothing while the player list is frozen.
 
 Parameters:
 
@@ -859,7 +860,7 @@ Runs the particle system for one frame.
 
 Behavior:
 
-- Marks all listed particles, and stops there when paused or frozen. Live ones inside the camera volume (or type 1054) are updated, lit and aged; live ones outside are freed. Expired ones fire their events and are freed. Types 12, 34 and 87 then run proximity expiry.
+- Marks all listed particles, and stops there when paused or frozen. Live ones inside the camera volume (or type 1054) are updated, lit and aged; live ones outside are freed. Expired ones fire their events and are freed. Types 34 and 87 then run proximity expiry.
 
 Parameters:
 
@@ -1022,7 +1023,7 @@ Parameters:
 
 - `effectSystem`: Effect system to read.
 
-Returns: The particle address, or 0 when that spawn created none.
+Returns: The particle address, or 0 when that spawn created none. A spawn skipped by a frozen player list leaves the earlier value.
 
 ### Particle_ReleaseOwnerListOneEffects
 
