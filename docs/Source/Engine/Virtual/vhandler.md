@@ -14,11 +14,11 @@ Source: `Include/Engine/Virtual/vhandler.h`, `Source/Engine/Virtual/vhandler.c`
 struct VirtualRegionOwnerState
 ```
 
-State of the owner of a virtual region.
+Request that releases a virtual region.
 
 Behavior:
 
-- Holds the owner handle and the queue its page requests are sent to.
+- Holds the request type, the region address and the queue that receives the region record.
 
 ### struct RegionDesc
 
@@ -26,35 +26,11 @@ Behavior:
 struct RegionDesc
 ```
 
-Description of a virtual region.
+Request that places a new virtual region.
 
 Behavior:
 
-- Holds the region size, the region record and the page mapping table.
-
-### struct ResourcePageThread
-
-```c
-struct ResourcePageThread
-```
-
-Thread that waits for a resource page.
-
-Behavior:
-
-- Holds the thread state, the TLB slot, and the message and address of the page fault it waits on.
-
-### struct ResourcePageJob
-
-```c
-struct ResourcePageJob
-```
-
-Job that loads one resource page.
-
-Behavior:
-
-- Holds the source address, the byte size, the page number, the page mapping, the waiting thread and the TLB slot of the page.
+- Holds the request type, the region size, the region record and the reply queue.
 
 ### struct PageList
 

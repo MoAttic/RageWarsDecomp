@@ -54,10 +54,10 @@ void Vhandler_InitializePagerEuroExtended(void) {
     g_resourcePager.fBF4 = 0;
     g_resourcePager.head = 0;
     for (i = 0; i < 24; i++) {
-        g_resourcePager.slots[i].a = 0;
-        g_resourcePager.slots[i].b = 0;
+        g_resourcePager.slots[i].chain.next = 0;
+        g_resourcePager.slots[i].chain.prev = 0;
         Virtual_AppendPageChainNode((ListHeader *)&g_resourcePager.head, &g_resourcePager.slots[i]);
-        g_resourcePager.slots[i].index = i;
+        g_resourcePager.slots[i].chain.index = i;
     }
     osCreateMesgQueue(&g_resourcePager.completion, g_resourcePager.list0Data, 33);
     osCreateMesgQueue(&g_resourcePager.jobs, g_resourcePager.list1Data, 8);
@@ -124,13 +124,13 @@ int Vhandler_RecycleTlbSlot(void) {
         g_pagerPageCounters[0] = g_pagerPageCounters[1];
     }
     index = (s16)previous;
-    if (g_pagerSlotLookupStorage.first.indices[index * 4] != 0xFF) {
-        g_pagerSlotLookupStorage.marks[g_pagerSlotLookupStorage.first.indices[index * 4] << 4] = 0xFF;
-        g_pagerSlotLookupStorage.first.indices[index * 4] = 0xFF;
+    if (g_pagerTlbSlots[index].team != 0xFF) {
+        g_pagerPageMappings[g_pagerTlbSlots[index].team].slot = 0xFF;
+        g_pagerTlbSlots[index].team = 0xFF;
     }
-    if (g_pagerSlotLookupStorage.second.indices[index * 4] != 0xFF) {
-        g_pagerSlotLookupStorage.marks[g_pagerSlotLookupStorage.second.indices[index * 4] << 4] = 0xFF;
-        g_pagerSlotLookupStorage.second.indices[index * 4] = 0xFF;
+    if (g_pagerTlbSlots[index].slot != 0xFF) {
+        g_pagerPageMappings[g_pagerTlbSlots[index].slot].slot = 0xFF;
+        g_pagerTlbSlots[index].slot = 0xFF;
     }
     return index;
 }
@@ -313,7 +313,7 @@ static __inline__ Region *findPageRegion(u32 page) {
  * @note Blocks the dispatcher while no page job is free.
  */
 void Vhandler_HandleResourcePageRequest(void) {
-    ResourcePageThread *thread;
+    OSThread *thread;
     Region *region;
     ResourcePageMapping *mapping;
     ResourcePageJob *job;
@@ -324,22 +324,22 @@ void Vhandler_HandleResourcePageRequest(void) {
     f32 scale;
     f32 limit;
     thread = __osGetCurrFaultedThread();
-    kind = thread->message & 0x7C;
+    kind = thread->context.cause & 0x7C;
     if (kind == 4 || kind == 8) {
         g_resourcePager.counters.requests++;
-        page = thread->address >> 12;
+        page = thread->context.badvaddr >> 12;
         region = findPageRegion(page);
         if (region) {
-            g_resourcePager.counters.lastAddress = thread->address;
+            g_resourcePager.counters.lastAddress = thread->context.badvaddr;
             slot = &region->map[page - region->start];
             if (*slot != 0xFF) {
                 mapping = &g_resourcePager.slots[*slot].chain;
                 if (mapping->slot == 0xFF) {
                     detachPage(mapping);
-                    Vhandler_MapResourcePage(page, mapping, thread->slot, slot);
+                    Vhandler_MapResourcePage(page, mapping, (u8)thread->id, slot);
                     appendPage((ListHeader *)&g_pagerLruHead, (ListLink *)mapping);
                 }
-                thread->state = 2;
+                thread->flags = 2;
                 osStartThread(thread);
                 return;
             }
@@ -383,7 +383,7 @@ void Vhandler_HandleResourcePageRequest(void) {
     osSetIntMask(1);
     ((void (*)(void))(K0BASE + 0x400))();
     g_pagerLastMappedSlot = -1;
-    thread->state = 2;
+    thread->flags = 2;
     osStartThread(thread);
 }
 
@@ -689,7 +689,7 @@ void *Virtual_FindRegionForPage(u32 virtualPage) {
  */
 ResourcePageMapping *Virtual_AcquireRecycledPage(void) {
     ResourcePageMapping *entry;
-    NodeVirtualAcquireRecycledPage *node;
+    Region *node;
 
     entry = g_pagerLruHead;
     if (entry->prev != 0) {
@@ -708,7 +708,7 @@ ResourcePageMapping *Virtual_AcquireRecycledPage(void) {
     Vhandler_UnmapResourcePage(entry);
     if (entry->id != 0xFFFF) {
         node = Virtual_FindRegionForPage(entry->id);
-        node->data[entry->id - node->start] = 0xFF;
+        node->map[entry->id - node->start] = 0xFF;
         entry->id = 0xFFFF;
     }
     entry->age = 0;
@@ -796,7 +796,7 @@ void Virtual_AssignVirtualRegion(RegionDesc *desc)
     while (i-- != 0) {
         *map++ = fill;
     }
-    osSendMesg(desc->mapping, start << 12, 1);
+    osSendMesg(desc->replyQueue, start << 12, 1);
 }
 
 
@@ -820,7 +820,7 @@ void Virtual_FinishPageJob(ResourcePageJob *req) {
         if (g_pagerLruHead == 0) {
             g_pagerLruHead = link;
         }
-        Vhandler_MapResourcePage(req->page, req->mapping, req->thread->slot, req->slot);
+        Vhandler_MapResourcePage(req->page, req->mapping, (u8)req->thread->id, req->slot);
         osInvalDCache((void *)(req->page << 12), 0x1000);
         osInvalICache((void *)(req->page << 12), 0x1000);
     } else {
@@ -835,7 +835,7 @@ void Virtual_FinishPageJob(ResourcePageJob *req) {
             g_pagerLruTail = link;
         }
     }
-    req->thread->state = 2;
+    req->thread->flags = 2;
     osStartThread(req->thread);
     osSendMesg(g_pagerPendingQueue, req, 1);
 }

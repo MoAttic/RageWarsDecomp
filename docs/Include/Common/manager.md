@@ -14,11 +14,11 @@ Source: `Include/Common/manager.h`
 struct CMemEntry
 ```
 
-No docblock yet.
+Node of a managed resource.
 
 Behavior:
 
-- Cache entry for a managed resource, recording its size, reference count, last use, owner, key and load callback.
+- Records the data, size, reference count, state, last use, owning request and list link of a resource.
 
 ### struct CachedResource
 
@@ -26,11 +26,11 @@ Behavior:
 struct CachedResource
 ```
 
-No docblock yet.
+Cached resource node.
 
 Behavior:
 
-- Cached resource node holding the data pointer, data size, use count, flags, stamp and owning load request.
+- Callers MUST hold a reference while they use the data.
 
 ### struct ResourceLoadRequest
 
@@ -38,11 +38,11 @@ Behavior:
 struct ResourceLoadRequest
 ```
 
-No docblock yet.
+Request to load or build a resource.
 
 Behavior:
 
-- Queued request to load a resource, with its node, optional companion resource, key, priority, owner bank and reply queue.
+- A request is on the free list, the allocated list or the in-flight list of the resource manager.
 
 ### struct ResourceHashEntry
 
@@ -50,11 +50,11 @@ Behavior:
 struct ResourceHashEntry
 ```
 
-No docblock yet.
+Chained hash table entry of the resource cache.
 
 Behavior:
 
-- Chained hash table entry mapping a resource key to its load request.
+- Maps a resource key to its load request.
 
 ### struct NodeCacheRunResourceCompletionWorker
 
@@ -62,11 +62,11 @@ Behavior:
 struct NodeCacheRunResourceCompletionWorker
 ```
 
-No docblock yet.
+A resource node as the completion worker reads it.
 
 Behavior:
 
-- Cache node view read when a resource load completes, exposing the data pointer, count and flags.
+- Exposes the fields the worker changes when a load cannot be finished.
 
 ### struct RequestCacheRunResourceCompletionWorker
 
@@ -74,11 +74,11 @@ Behavior:
 struct RequestCacheRunResourceCompletionWorker
 ```
 
-No docblock yet.
+A load request as the completion worker reads it.
 
 Behavior:
 
-- Load request view read when a resource load completes, exposing the cache node pointer and request flags.
+- Exposes the node and the state bits of a finished load.
 
 ## Functions
 

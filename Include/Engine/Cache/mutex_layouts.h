@@ -3,12 +3,16 @@
 #include "types.h"
 
 /**
- * Minimal view of an object that carries a depth word.
+ * A recursive style lock made of a message queue, its slot and a depth count.
  *
- * @behavior Skips 0x1C bytes and exposes the depth value at offset 0x1C.
+ * @behavior A task that finds depth above one MUST wait for a message on the queue.
  */
 typedef struct Object {
-    char pad0[0x1C];
+    /** Queue on which waiters block. */
+    OSMesgQueue queue;
+    /** Single message backing store of the queue. */
+    OSMesg message;
+    /** Number of holders and waiters. */
     s32 depth;
 } Object;
 #endif

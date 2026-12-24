@@ -22,14 +22,14 @@ void Mutex_WaitUntilReleased(Object *obj) {
     mask = __osDisableInt();
     if (++obj->depth != 1) {
         __osRestoreInt(mask);
-        osRecvMesg(obj, 0, 1);
+        osRecvMesg(&obj->queue, 0, 1);
     } else {
         __osRestoreInt(mask);
     }
     mask2 = __osDisableInt();
     if (--obj->depth != 0) {
         __osRestoreInt(mask2);
-        osSendMesg(obj, 0, 1);
+        osSendMesg(&obj->queue, 0, 1);
         return;
     }
     __osRestoreInt(mask2);

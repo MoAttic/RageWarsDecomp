@@ -5,13 +5,23 @@
 
 struct CacheEvictionEntry;
 /**
- * @behavior Resource cache entry considered for eviction, holding flags, a usage stamp and the next entry link.
+ * A cache node as the eviction search reads it.
+ * @behavior A node with none of flags 0x702 that was unused for five frames MAY be evicted.
  */
 struct CacheEvictionEntry {
-    char pad0[0xC];
+    /** Heap data of the resource. */
+    void *data;
+    /** Size of the data in bytes. */
+    s32 dataSize;
+    /** Number of references held. */
+    s32 count;
+    /** Node state bits. */
     s32 flags;
+    /** Frame of the last use. */
     s32 stamp;
-    s32 pad14;
+    /** Load request registered for the node, or NULL. */
+    struct ResourceLoadRequest *owner;
+    /** Next node toward the head of the recency list. */
     struct CacheEvictionEntry *next;
 };
 
@@ -28,15 +38,23 @@ typedef struct CacheHashEntry CacheHashEntry;
 
 struct HeapArenaBlock;
 /**
- * @behavior Block header in the heap arena, holding free list links, physical neighbour links, an offset and a size.
+ * Block header in a heap arena.
+ * @behavior Precedes each allocation; it holds the free list links, the address order links and the two sizes.
  */
 struct HeapArenaBlock {
+    /** Previous block of the free list. */
     struct HeapArenaBlock *prev;
+    /** Next block of the free list. */
     struct HeapArenaBlock *next;
+    /** Block below this one in memory. */
     struct HeapArenaBlock *prev_phys;
+    /** Block above this one in memory. */
     struct HeapArenaBlock *next_phys;
+    /** Used bytes counted from the header, where the free span starts. */
     s32 offset;
+    /** Free bytes after the used part. */
     s32 size;
+    /** Bytes that round the header to 0x20 so the data is 16 byte aligned; nothing reads them. */
     u8 allocationPadding[8];
 };
 
@@ -45,23 +63,33 @@ typedef struct HeapArenaBlock HeapArenaBlock;
 
 struct HeapArenaBlockList;
 /**
- * @behavior List header of heap arena blocks holding the head and tail pointers.
+ * A heap record as the free and query calls see it.
+ * @behavior Holds the byte range of the heap and the two ends of its free list.
  */
 struct HeapArenaBlockList {
-    s32 reservedWord0;
-    s32 reservedWord4;
+    /** First byte of the heap range. */
+    char *start;
+    /** End of the heap range. */
+    char *end;
+    /** First block of the free list. */
     struct HeapArenaBlock *head;
+    /** Last block of the free list. */
     struct HeapArenaBlock *tail;
 };
 
 struct CacheHashEntry;
 /**
- * @behavior Hash chain entry of the resource cache, mapping a key to its resource load request with an index and the next entry link.
+ * Hash chain entry of the resource cache.
+ * @behavior Maps a resource key to its load request.
  */
 struct CacheHashEntry {
+    /** Resource key. */
     u32 key;
+    /** Load request registered under the key. */
     struct ResourceLoadRequest *value;
+    /** Index of the entry. */
     s32 index;
+    /** Next entry of the collision chain, or NULL. */
     struct CacheHashEntry *next;
 };
 
@@ -73,17 +101,24 @@ struct HeapFreeBlockList;
 
 struct HeapAllocationBlock;
 /**
- * @behavior Allocation header in the heap, holding free and used list links, the block size, a free flag and the payload that follows.
+ * Block header of the first-fit heap followed by its payload.
+ * @behavior Links the block into the free list and the address order list; the data starts 16 byte aligned.
  */
 struct HeapAllocationBlock {
+    /** Previous block of the free list. */
     struct HeapAllocationBlock *prevFree;
+    /** Next block of the free list. */
     struct HeapAllocationBlock *nextFree;
+    /** Block below this one in memory. */
     struct HeapAllocationBlock *prev;
+    /** Block above this one in memory. */
     struct HeapAllocationBlock *next;
+    /** Used bytes counted from the header. */
     u32 size;
+    /** Free bytes after the used part. */
     u32 free;
-    u8 padBeforeData[8];
-    u8 data[1]; /* +0x20: allocation payload */
+    /** Allocation payload at offset 0x20. */
+    u8 data[0] __attribute__((aligned(16)));
 };
 
 struct CacheEvictionEntry;

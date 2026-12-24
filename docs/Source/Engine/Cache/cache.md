@@ -14,11 +14,11 @@ Source: `Include/Engine/Cache/cache.h`, `Source/Engine/Cache/cache.c`
 struct Manager
 ```
 
-Request manager of the resource cache.
+The resource manager from its request queue onward, g_resourceRequestManager.
 
 Behavior:
 
-- Holds the request message queue with its 64 messages, the pending and active request lists, the lock and the interrupt mask.
+- Aliases struct ResMgr from its requestQueue member; both layouts MUST change together.
 
 ### struct ResourceNodePair
 
@@ -30,7 +30,7 @@ Pair of cache resource nodes.
 
 Behavior:
 
-- Holds the first and the second node of a paired resource request.
+- Holds the two input nodes of a paired resource request.
 
 ### struct ResourceLockState
 
@@ -38,23 +38,11 @@ Behavior:
 struct ResourceLockState
 ```
 
-Resource manager slot and its wait queue.
+The resource manager from its selected frame slot onward, g_resourceSlotLockState.
 
 Behavior:
 
-- Holds the slot number and the queue that tasks wait on while the slot is locked.
-
-### struct ResLink
-
-```c
-struct ResLink
-```
-
-Link of a resource request in the resource manager.
-
-Behavior:
-
-- Holds the owner and the links to the next and previous request link.
+- Aliases struct ResMgr from its selectedSlot member so that one base reaches the slot and the heap lock queue.
 
 ### struct ResMgr
 
@@ -62,11 +50,11 @@ Behavior:
 struct ResMgr
 ```
 
-Resource manager of the cache.
+Resource manager of the cache, g_resourceCacheManager.
 
 Behavior:
 
-- Holds the memory entries and their slots, the request links, the entry and recent lists, the enable flags and selection, the completion worker thread with its stack, and the free link and active request lists.
+- Holds the node pool, the resource and request lists, the frame slot state, the completion worker and the two queues of the cache.
 
 ### struct ResourceCompaction
 
@@ -350,7 +338,7 @@ Parameters:
 - `owner`: Word stored on the request.
 - `tag`: Post-load step, or NULL.
 - `spare`: Unused; callers pass a name string.
-- `direct`: Nonzero to load synchronously; also forced by the manager mask.
+- `direct`: Nonzero to load synchronously; also forced by the activity flag.
 
 Returns: The resource node, or NULL when it is still loading or cannot be allocated.
 
@@ -474,7 +462,7 @@ Parameters:
 - `owner`: Word stored on the request.
 - `tag`: Build step run by the resource worker.
 - `spare`: Unused.
-- `async`: Despite the name, nonzero builds before returning; also forced by the manager mask.
+- `async`: Despite the name, nonzero builds before returning; also forced by the activity flag.
 
 Returns: The resource node when available now, otherwise NULL.
 

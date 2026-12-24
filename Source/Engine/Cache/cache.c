@@ -50,24 +50,24 @@ void Cache_InitializeResourceCache(s32 cacheContext, s32 count) {
     }
     g_resourceCacheManager.nodes = (struct CMemEntry *)Heap_AllocateFromFront(&g_runtimeHeap, g_resourceCacheNodeCapacity * sizeof(struct CMemEntry));
     g_resourceCacheManager.slots = (struct CMemEntry **)Heap_AllocateFromFront(&g_runtimeHeap, g_resourceCacheNodeCapacity * sizeof(void *));
-    g_resourceCacheManager.links = (struct ResLink *)Heap_AllocateFromFront(&g_runtimeHeap, g_resourceCacheNodeCapacity * 44);
-    osCreateMesgQueue(&g_resourceCacheManager.lock, g_resourceCacheManager.lockSlot, 1);
-    g_resourceCacheManager.reservedWord44 = 0;
-    g_resourceCacheManager.reservedWord40 = 0;
+    g_resourceCacheManager.requestRecords = (struct ResourceLoadRequest *)Heap_AllocateFromFront(&g_runtimeHeap, g_resourceCacheNodeCapacity * sizeof(struct ResourceLoadRequest));
+    osCreateMesgQueue(&g_resourceCacheManager.completionWakeQueue, g_resourceCacheManager.completionWakeMessage, 1);
+    g_resourceCacheManager.slotWaiting[1] = 0;
+    g_resourceCacheManager.slotWaiting[0] = 0;
     List_InitializeIntrusive(&g_resourceCacheManager.entries, 24, 28);
     List_InitializeIntrusive(&g_resourceCacheManager.recent, 32, 36);
-    g_resourceCacheManager.count = 0;
+    g_resourceCacheManager.freeNodeCount = 0;
     for (i = 0; i < g_resourceCacheNodeCapacity; i++) {
         struct CMemEntry *node = &g_resourceCacheManager.nodes[i];
         node->flags = 0;
         g_resourceCacheManager.slots[i] = node;
-        g_resourceCacheManager.count += 1;
+        g_resourceCacheManager.freeNodeCount += 1;
     }
-    g_resourceCacheManager.enabled0 = g_resourceCacheManager.enabled1 = 1;
-    g_resourceCacheManager.selected = -1;
-    g_resourceCacheManager.reservedWordBD4 = 0;
-    g_resourceCacheManager.reservedWordBD8 = 0;
-    g_resourceCacheManager.reservedWord8 = 0;
+    g_resourceCacheManager.slotProtected[0] = g_resourceCacheManager.slotProtected[1] = 1;
+    g_resourceCacheManager.selectedSlot = -1;
+    g_resourceCacheManager.slotActivity[0] = 0;
+    g_resourceCacheManager.slotActivity[1] = 0;
+    g_resourceCacheManager.compactionCursor = 0;
 #if defined(VERSION_US)
     g_resourceCacheManager.activity.active = 0;
 #else
@@ -78,8 +78,8 @@ void Cache_InitializeResourceCache(s32 cacheContext, s32 count) {
     List_InitializeIntrusive(&g_resourceCacheManager.activeRequests, 40, 36);
     List_InitializeIntrusive(&g_resourceCacheManager.pendingRequests, 40, 36);
     for (i = 0; i < g_resourceCacheNodeCapacity; i++) {
-        struct ResLink *link = &g_resourceCacheManager.links[i];
-        link->owner = 0;
+        struct ResourceLoadRequest *link = &g_resourceCacheManager.requestRecords[i];
+        link->flags = 0;
         List_AppendIntrusive(&g_resourceCacheManager.freeLinks, link);
     }
     HashTable_InitializeResourceTable(g_resourceCacheNodeCapacity);
@@ -88,7 +88,7 @@ void Cache_InitializeResourceCache(s32 cacheContext, s32 count) {
     g_resourceHeapLockUsers -= 1;
     if (g_resourceHeapLockUsers != 0) {
         __osRestoreInt(unlockMask);
-        osSendMesg((OSMesgQueue *)g_resourceRequestManager.lock, 0, 1);
+        osSendMesg(&g_resourceRequestManager.heapLockQueue, 0, 1);
     } else {
         __osRestoreInt(unlockMask);
     }
@@ -137,11 +137,11 @@ static inline CMemEntry *find_stale(CMemEntry **recent) {
 static inline void *pool_alloc(s32 byteCount) {
     struct CMemEntry *cacheEntry;
 
-    if (g_resourceCacheManager.count == 0) {
+    if (g_resourceCacheManager.freeNodeCount == 0) {
         return 0;
     }
-    g_resourceCacheManager.count -= 1;
-    cacheEntry = g_resourceCacheManager.slots[g_resourceCacheManager.count];
+    g_resourceCacheManager.freeNodeCount -= 1;
+    cacheEntry = g_resourceCacheManager.slots[g_resourceCacheManager.freeNodeCount];
     cacheEntry->flags = 0x800;
     cacheEntry->references = 0;
     cacheEntry->resource = 0;
@@ -283,11 +283,11 @@ void *Cache_AcquireResourceNodeWithEviction(s32 cacheContext, s32 flags) {
     return node;
 }
 
-/* g_resourceCacheManager from reservedWord8 (g_resourceAllocationCandidate) on: the compaction cursor, the
+/* g_resourceCacheManager from compactionCursor (g_resourceAllocationCandidate) on: the compaction cursor, the
  * link records, the entries list and the recent list it walks. */
 typedef struct ResourceCompaction {
     CacheEvictionNode *cursor;
-    struct ResLink *links;
+    struct ResourceLoadRequest *requestRecords;
     IntrusiveList entries;
     IntrusiveList recent;
 } ResourceCompaction;
@@ -450,7 +450,7 @@ static inline void Cache_LockHeap(void) {
     g_resourceHeapLockUsers = count;
     if (count != 1) {
         __osRestoreInt(token);
-        osRecvMesg(g_resourceRequestManager.lock, 0, 1);
+        osRecvMesg(&g_resourceRequestManager.heapLockQueue, 0, 1);
     } else {
         __osRestoreInt(token);
     }
@@ -468,7 +468,7 @@ static inline void Cache_UnlockHeap(void) {
     g_resourceHeapLockUsers = count;
     if (count != 0) {
         __osRestoreInt(token);
-        osSendMesg(g_resourceRequestManager.lock, 0, 1);
+        osSendMesg(&g_resourceRequestManager.heapLockQueue, 0, 1);
     } else {
         __osRestoreInt(token);
     }
@@ -562,7 +562,7 @@ static inline CachedResource *Cache_AllocateResourceNode(u32 size, u32 flags) {
  * @param owner Word stored on the request.
  * @param tag Post-load step, or NULL.
  * @param spare Unused; callers pass a name string.
- * @param direct Nonzero to load synchronously; also forced by the manager mask.
+ * @param direct Nonzero to load synchronously; also forced by the activity flag.
  * @return The resource node, or NULL when it is still loading or cannot be allocated.
  * @note A returned node carries a reference the caller MUST release; a queued load drops its own reference once it completes.
  */
@@ -585,7 +585,7 @@ void *Cache_RequestResource(s32 cacheContext, u32 key, u32 source, u32 size,
         Cache_UnlockHeap();
         return request->node;
     }
-    direct |= g_resourceRequestManager.mask;
+    direct |= g_resourceRequestManager.activity.active;
     alreadyRequested = 0;
     if (direct != 0) {
         allocated = Cache_AcquireLoadRequestWithEviction(0, mode);
@@ -711,7 +711,7 @@ static inline void acquire(void) {
     g_resourceHeapLockUsers = counter;
     if (counter != 1) {
         __osRestoreInt(token);
-        osRecvMesg(g_resourceRequestManager.lock, 0, 1);
+        osRecvMesg(&g_resourceRequestManager.heapLockQueue, 0, 1);
     } else {
         __osRestoreInt(token);
     }
@@ -729,7 +729,7 @@ static inline void release(void) {
     g_resourceHeapLockUsers = counter;
     if (counter != 0) {
         __osRestoreInt(token);
-        osSendMesg(g_resourceRequestManager.lock, 0, 1);
+        osSendMesg(&g_resourceRequestManager.heapLockQueue, 0, 1);
     } else {
         __osRestoreInt(token);
     }
@@ -747,7 +747,7 @@ static inline void lock(void) {
     g_resourceHeapLockUsers = counter;
     if (counter != 1) {
         __osRestoreInt(token);
-        osRecvMesg(g_resourceRequestManager.lock, 0, 1);
+        osRecvMesg(&g_resourceRequestManager.heapLockQueue, 0, 1);
     } else {
         __osRestoreInt(token);
     }
@@ -765,7 +765,7 @@ static inline void unlock(void) {
     g_resourceHeapLockUsers = counter;
     if (counter != 0) {
         __osRestoreInt(token);
-        osSendMesg(g_resourceRequestManager.lock, 0, 1);
+        osSendMesg(&g_resourceRequestManager.heapLockQueue, 0, 1);
     } else {
         __osRestoreInt(token);
     }
@@ -783,7 +783,7 @@ static inline void unlock(void) {
  * @param owner Word stored on the request.
  * @param tag Build step run by the resource worker.
  * @param spare Unused.
- * @param async Despite the name, nonzero builds before returning; also forced by the manager mask.
+ * @param async Despite the name, nonzero builds before returning; also forced by the activity flag.
  * @return The resource node when available now, otherwise NULL.
  * @note The manager MUST stay one object so the compiler can reach its lock queue from any member already in a base
  *    register. g_resourceHeapLockUsers MUST stay a separate symbol: each reference materialises its own address.
@@ -833,7 +833,7 @@ CachedResource *Cache_RequestPairedResource(s32 cacheContext, s32 key, CachedRes
         return found->node;
     }
 
-    async |= g_resourceRequestManager.mask;
+    async |= g_resourceRequestManager.activity.active;
     scan = g_resourceRequestManager.active.head;
     while (scan != 0) {
         if (scan->key == key) {
@@ -986,12 +986,12 @@ static inline void release_cache_drawmemoryusage(s32 node) {
     if (((CachedResource *)node)->flags & 0x1000) {
         List_RemoveIntrusive(&g_resourceCacheManager.recent, (void *)node);
     }
-    if (g_resourceCacheManager.reservedWord8 == node) {
-        g_resourceCacheManager.reservedWord8 = 0;
+    if (g_resourceCacheManager.compactionCursor == node) {
+        g_resourceCacheManager.compactionCursor = 0;
     }
     ((CachedResource *)node)->flags = 0;
-    g_resourceCacheManager.slots[g_resourceCacheManager.count] = (void *)node;
-    g_resourceCacheManager.count += 1;
+    g_resourceCacheManager.slots[g_resourceCacheManager.freeNodeCount] = (void *)node;
+    g_resourceCacheManager.freeNodeCount += 1;
 }
 
 /**
@@ -1071,7 +1071,7 @@ static inline void lock_cache_drawmemoryusage(void) {
     g_resourceHeapLockUsers = counter;
     if (counter != 1) {
         __osRestoreInt(token);
-        osRecvMesg(g_resourceRequestManager.lock, 0, 1);
+        osRecvMesg(&g_resourceRequestManager.heapLockQueue, 0, 1);
     } else {
         __osRestoreInt(token);
     }
@@ -1089,7 +1089,7 @@ static inline void unlock_cache_drawmemoryusage(void) {
     g_resourceHeapLockUsers = counter;
     if (counter != 0) {
         __osRestoreInt(token);
-        osSendMesg(g_resourceRequestManager.lock, 0, 1);
+        osSendMesg(&g_resourceRequestManager.heapLockQueue, 0, 1);
     } else {
         __osRestoreInt(token);
     }
@@ -2240,7 +2240,7 @@ int Cache_GetPendingRequestCount(void) {
  * @return Number of free nodes.
  */
 int Cache_GetFreeResourceNodeCount(void) {
-    return g_resourceCacheManager.count;
+    return g_resourceCacheManager.freeNodeCount;
 }
 
 /**
@@ -2399,11 +2399,11 @@ void Cache_ReleaseResourceCompletely(void *cacheContext, struct IntrusiveList *r
 void *Cache_AcquirePendingResourceEntry(s32 cacheContext, s32 requestFlags) {
     struct CMemEntry *cacheEntry;
 
-    if (g_resourceCacheManager.count == 0) {
+    if (g_resourceCacheManager.freeNodeCount == 0) {
         return 0;
     }
-    g_resourceCacheManager.count -= 1;
-    cacheEntry = g_resourceCacheManager.slots[g_resourceCacheManager.count];
+    g_resourceCacheManager.freeNodeCount -= 1;
+    cacheEntry = g_resourceCacheManager.slots[g_resourceCacheManager.freeNodeCount];
     cacheEntry->flags = 0x800;
     cacheEntry->references = 0;
     cacheEntry->resource = 0;
@@ -2429,12 +2429,12 @@ void Cache_ReleasePendingResourceEntry(s32 cacheContext, s32 entryAddress) {
     if (((CachedResource *)entryAddress)->flags & 0x1000) {
         List_RemoveIntrusive(&g_resourceCacheManager.recent, entryAddress);
     }
-    if (g_resourceCacheManager.reservedWord8 == entryAddress) {
-        g_resourceCacheManager.reservedWord8 = 0;
+    if (g_resourceCacheManager.compactionCursor == entryAddress) {
+        g_resourceCacheManager.compactionCursor = 0;
     }
     ((CachedResource *)entryAddress)->flags = 0;
-    g_resourceCacheManager.slots[g_resourceCacheManager.count] = (void *)entryAddress;
-    g_resourceCacheManager.count += 1;
+    g_resourceCacheManager.slots[g_resourceCacheManager.freeNodeCount] = (void *)entryAddress;
+    g_resourceCacheManager.freeNodeCount += 1;
 }
 
 /**

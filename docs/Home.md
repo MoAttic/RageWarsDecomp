@@ -238,7 +238,7 @@
   - [trigger_and_float_value_operations](Include/Common/trigger_and_float_value_operations.md): 0 types, 1 function
   - [vector](Include/Common/vector.md): 1 type, 0 functions
   - [vector4f](Include/Common/vector4f.md): 10 types, 0 functions
-  - [virtual_pager](Include/Common/virtual_pager.md): 8 types, 0 functions
+  - [virtual_pager](Include/Common/virtual_pager.md): 7 types, 0 functions
   - [weapon_marker_and_profile_views](Include/Common/weapon_marker_and_profile_views.md): 5 types, 0 functions
   - [weapon_unlock_presets](Include/Common/weapon_unlock_presets.md): 2 types, 0 functions
   - [widget_tree](Include/Common/widget_tree.md): 11 types, 0 functions
@@ -554,7 +554,7 @@
     - [sequencer](Source/Engine/Audio/sequencer.md): 4 types, 13 functions
     - [soundinfo](Source/Engine/Audio/soundinfo.md): 0 types, 14 functions
   - Cache
-    - [cache](Source/Engine/Cache/cache.md): 6 types, 80 functions
+    - [cache](Source/Engine/Cache/cache.md): 5 types, 80 functions
     - [decmprsr](Source/Engine/Cache/decmprsr.md): 0 types, 8 functions
     - [hashtable](Source/Engine/Cache/hashtable.md): 1 type, 5 functions
     - [heap](Source/Engine/Cache/heap.md): 3 types, 8 functions
@@ -580,7 +580,7 @@
     - [polycol](Source/Engine/Unicol/polycol.md): 0 types, 12 functions
     - [unicol](Source/Engine/Unicol/unicol.md): 0 types, 5 functions
   - Virtual
-    - [vhandler](Source/Engine/Virtual/vhandler.md): 6 types, 28 functions
+    - [vhandler](Source/Engine/Virtual/vhandler.md): 4 types, 28 functions
 - Frontend
   - [achievement](Source/Frontend/achievement.md): 0 types, 1 function
   - [equip](Source/Frontend/equip.md): 1 type, 7 functions

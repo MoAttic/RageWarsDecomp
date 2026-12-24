@@ -14,11 +14,11 @@ Source: `Include/Common/virtual_pager.h`
 struct PagerSlotLookupStorage
 ```
 
-No docblock yet.
+The mapping slot bytes of the pager, g_pagerSlotLookupStorage.
 
 Behavior:
 
-- Pager slot lookup storage viewed as 4096 raw mark bytes or as two 96 byte slot index tables at offsets 0x3CF and 0x3D0.
+- Byte view that starts at the slot member of the first page mapping; 16 bytes apart are the next mappings.
 
 ### struct ResourcePageMapping
 
@@ -26,11 +26,11 @@ Behavior:
 struct ResourcePageMapping
 ```
 
-No docblock yet.
+One page buffer of the resource pager and the virtual page it holds.
 
 Behavior:
 
-- Resource page mapping node linked to next and previous nodes, with a resource id, an index and slot pair and an age.
+- The mappings form a list from the least to the most recently used.
 
 ### struct Region
 
@@ -38,11 +38,11 @@ Behavior:
 struct Region
 ```
 
-No docblock yet.
+A virtual address region backed by cartridge pages.
 
 Behavior:
 
-- Pager region node with a next link, a start page, a page count, a 4096 byte page source pointer and a page map pointer.
+- The pager resolves a fault by finding the region whose page range holds the address.
 
 ### struct Channels
 
@@ -50,11 +50,11 @@ Behavior:
 struct Channels
 ```
 
-No docblock yet.
+Page load job block, also named ResourcePageJob.
 
 Behavior:
 
-- Opaque 0x1C byte channel block with no fields accessed by name.
+- A free job waits in the pager's job queue; a filled one goes to the load worker and back.
 
 ### struct SlotVirtualInitializePagerEuroExtended
 
@@ -62,11 +62,11 @@ Behavior:
 struct SlotVirtualInitializePagerEuroExtended
 ```
 
-No docblock yet.
+Page mapping storage of the pager state.
 
 Behavior:
 
-- Pager slot entry viewed either as raw words with an index byte or as a resource page mapping chain node.
+- Each entry is one resource page mapping.
 
 ### struct PagerCounters
 
@@ -74,11 +74,11 @@ Behavior:
 struct PagerCounters
 ```
 
-No docblock yet.
+Pager statistics, the first 0x20 bytes of the pager state.
 
 Behavior:
 
-- First 0x20 bytes of the resource pager state holding request, miss and last address statistics, copied out whole by Vhandler_GetPagerCounters.
+- Vhandler_GetPagerCounters copies the record out whole.
 
 ### struct NodeVirtualFindRegionForPage
 
@@ -86,23 +86,11 @@ Behavior:
 struct NodeVirtualFindRegionForPage
 ```
 
-No docblock yet.
+A region as the page search reads it.
 
 Behavior:
 
-- Free region list node with a next link, a first page number and a page count.
-
-### struct NodeVirtualAcquireRecycledPage
-
-```c
-struct NodeVirtualAcquireRecycledPage
-```
-
-No docblock yet.
-
-Behavior:
-
-- Recycled page list node with a next link, a start page, a size and a data pointer.
+- Exposes the link and the page range.
 
 ## Functions
 

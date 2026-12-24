@@ -12,42 +12,49 @@ typedef struct HeapArena_Heap HeapArena_Heap;
 
 struct HeapArena_Heap;
 /**
- * View of a heap arena header used by the coalesce and free calls.
- *
- * @behavior Carries the head, tail and anchor block pointers of the arena's block list after two reserved
- *    words.
+ * A heap record as the coalesce and claim calls see it.
+ * @behavior Holds the byte range, the free list ends and the first block in address order.
  */
 struct HeapArena_Heap {
-    s32 reservedWord0;
-    s32 reservedWord4;
+    /** First byte of the heap range. */
+    char *start;
+    /** End of the heap range. */
+    char *end;
+    /** First block of the free list. */
     struct HeapArenaBlock *head;
+    /** Last block of the free list. */
     struct HeapArenaBlock *tail;
+    /** First block in address order. */
     struct HeapArenaBlock *anchor;
 };
-/* A first-fit heap: its byte range, the free-block list (head and tail) and the address-ordered list of all
-   blocks; g_runtimeHeap is the game's main heap. */
 /**
  * A first-fit heap over a byte range.
- *
- * @behavior Holds the start and end of the range, the free-block list tail and head, and the address-ordered
- *    list of every block. g_runtimeHeap is the game's main heap.
+ * @behavior g_runtimeHeap is the game's main heap; allocations walk its free list.
  */
 struct Heap {
+    /** First byte of the range. */
     char *start;
+    /** End of the range, not rounded. */
     char *end;
+    /** First block of the free list. */
     struct HeapAllocationBlock *free;
+    /** Last block of the free list. */
     struct HeapAllocationBlock *last;
+    /** First block in address order. */
     struct HeapAllocationBlock *first;
 };
 /**
- * View of a heap that exposes only its free-block list ends.
- *
- * @behavior Skips eight bytes of header and then holds the head and tail free-block pointers that the front and
- *    back allocators walk.
+ * A heap record as the front and back allocators see it.
+ * @behavior Holds the byte range and the free list ends that the allocators walk and update.
  */
 struct HeapFreeBlockList {
-    char pad0[8];
+    /** First byte of the heap range. */
+    char *start;
+    /** End of the heap range. */
+    char *end;
+    /** First block of the free list. */
     struct HeapAllocationBlock *head;
+    /** Last block of the free list. */
     struct HeapAllocationBlock *tail;
 };
 extern void Heap_CoalesceEmptyPhysicalBlocks(struct HeapArena_Heap *arena);

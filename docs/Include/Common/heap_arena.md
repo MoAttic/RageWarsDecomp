@@ -14,11 +14,11 @@ Source: `Include/Common/heap_arena.h`
 struct CacheEvictionEntry
 ```
 
-No docblock yet.
+A cache node as the eviction search reads it.
 
 Behavior:
 
-- Resource cache entry considered for eviction, holding flags, a usage stamp and the next entry link.
+- A node with none of flags 0x702 that was unused for five frames MAY be evicted.
 
 ### struct HeapArenaBlock
 
@@ -26,11 +26,11 @@ Behavior:
 struct HeapArenaBlock
 ```
 
-No docblock yet.
+Block header in a heap arena.
 
 Behavior:
 
-- Block header in the heap arena, holding free list links, physical neighbour links, an offset and a size.
+- Precedes each allocation; it holds the free list links, the address order links and the two sizes.
 
 ### struct HeapArenaBlockList
 
@@ -38,11 +38,11 @@ Behavior:
 struct HeapArenaBlockList
 ```
 
-No docblock yet.
+A heap record as the free and query calls see it.
 
 Behavior:
 
-- List header of heap arena blocks holding the head and tail pointers.
+- Holds the byte range of the heap and the two ends of its free list.
 
 ### struct CacheHashEntry
 
@@ -50,11 +50,11 @@ Behavior:
 struct CacheHashEntry
 ```
 
-No docblock yet.
+Hash chain entry of the resource cache.
 
 Behavior:
 
-- Hash chain entry of the resource cache, mapping a key to its resource load request with an index and the next entry link.
+- Maps a resource key to its load request.
 
 ### struct HeapAllocationBlock
 
@@ -62,11 +62,11 @@ Behavior:
 struct HeapAllocationBlock
 ```
 
-No docblock yet.
+Block header of the first-fit heap followed by its payload.
 
 Behavior:
 
-- Allocation header in the heap, holding free and used list links, the block size, a free flag and the payload that follows.
+- Links the block into the free list and the address order list; the data starts 16 byte aligned.
 
 ## Functions
 

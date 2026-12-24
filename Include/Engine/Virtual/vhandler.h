@@ -6,58 +6,47 @@
 typedef struct RegionDesc RegionDesc;
 typedef struct VirtualRegionOwnerState VirtualRegionOwnerState;
 
-struct ResourcePageThread;
 struct ListHeader;
 struct ListLink;
 struct RegionDesc;
 struct ResourcePageMapping;
 struct VirtualRegionOwnerState;
 /**
- * State of the owner of a virtual region.
+ * Request that releases a virtual region.
  *
- * @behavior Holds the owner handle and the queue its page requests are sent to.
+ * @behavior Holds the request type, the region address and the queue that receives the region record.
  */
 struct VirtualRegionOwnerState {
-    s32 reservedWord;
+    /** Pager request type, 2. */
+    s16 type;
+    /** Virtual start address of the region. */
     u32 handle;
+    /** Queue that receives the released region record. */
     s32 queue;
 };
 
 /**
- * Description of a virtual region.
+ * Request that places a new virtual region.
  *
- * @behavior Holds the region size, the region record and the page mapping table.
+ * @behavior Holds the request type, the region size, the region record and the reply queue.
  */
 struct RegionDesc {
-    s32 pad0;
+    /** Pager request type, 3. */
+    s16 type;
+    /** Size of the region data in bytes. */
     s32 size;
+    /** Record to fill, followed by room for its page table. */
     struct Region *region;
-    void *mapping;
+    /** Queue that receives the start address. */
+    void *replyQueue;
 };
 
 /**
- * Thread that waits for a resource page.
+ * Job that loads one resource page, one of the pager's job blocks.
  *
- * @behavior Holds the thread state, the TLB slot, and the message and address of the page fault it waits on.
+ * @behavior Alias of struct Channels, the name the pager state gives its job blocks.
  */
-typedef struct ResourcePageThread {
-    u8 padBeforeState[0x12]; s16 state;
-    u8 padBeforeSlot[3]; u8 slot;
-    u8 padBeforeMessage[0x108]; u32 message, address;
-} ResourcePageThread;
-
-/**
- * Job that loads one resource page.
- *
- * @behavior Holds the source address, the byte size, the page number, the page mapping, the waiting thread and the TLB slot of the page.
- */
-typedef struct ResourcePageJob {
-    u32 unusedBeforeSource; u8 *source; u32 size;
-    u16 page; u8 reservedE[2];
-    struct ResourcePageMapping *mapping;
-    struct ResourcePageThread *thread;
-    u8 *slot;
-} ResourcePageJob;
+typedef struct Channels ResourcePageJob;
 
 extern int Vhandler_RecycleTlbSlot(void);
 extern void Vhandler_HandleResourcePageRequest(void);

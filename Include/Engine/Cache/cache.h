@@ -52,94 +52,136 @@ extern s32 Cache_RequestWordCountedResourcePinned(s32 unusedCache, void **handle
 struct CacheResourceNode;
 struct CachedResource;
 /**
- * Request manager of the resource cache.
+ * The resource manager from its request queue onward, g_resourceRequestManager.
  *
- * @behavior Holds the request message queue with its 64 messages, the pending and active request lists, the lock and the interrupt mask.
+ * @behavior Aliases struct ResMgr from its requestQueue member; both layouts MUST change together.
  */
 struct Manager {
+    /** Queue of the completion worker. */
     OSMesgQueue requests;
+    /** Backing store of the queue. */
     OSMesg requestMessages[64];
-    u8 requestStorage[2348 - sizeof(OSMesgQueue) - 64 * sizeof(OSMesg)];
+    /** Stack of the completion worker, growing down. */
+    u8 completionWorkerStack[0x800];
+    /** Free load requests. */
+    IntrusiveList available;
+    /** Allocated load requests that are not yet in flight. */
     IntrusiveList pending;
+    /** Load requests in flight. */
     IntrusiveList active;
-    char padActive[0x20 - sizeof(IntrusiveList)];
-    char lock[24];
-    char reservedBytes[0x24];
-    s32 mask;
+    /** Marked resource count of each frame slot. */
+    s32 slotActivity[2];
+    /** Number of free resource nodes. */
+    s32 freeNodeCount;
+    /** Queue of the heap lock. */
+    OSMesgQueue heapLockQueue;
+    /** Backing store of the heap lock queue. */
+    OSMesg heapLockMessage;
+    /** Number of holders and waiters of the heap lock. */
+    s32 heapLockUsers;
+    /** Queue that wakes a task waiting for a frame slot. */
+    OSMesgQueue completionWakeQueue;
+    /** Backing store of the wake queue. */
+    OSMesg completionWakeMessage[1];
+    /** Activity flag, which forces direct loads when nonzero, and frame stamp. */
+    ResourceManagerState activity;
 };
 /**
  * Pair of cache resource nodes.
  *
- * @behavior Holds the first and the second node of a paired resource request.
+ * @behavior Holds the two input nodes of a paired resource request.
  */
 struct ResourceNodePair {
+    /** First input node, replaced by the built resource. */
     struct CacheResourceNode *first;
+    /** Second input node. */
     struct CacheResourceNode *second;
 };
 /**
- * Resource manager slot and its wait queue.
+ * The resource manager from its selected frame slot onward, g_resourceSlotLockState.
  *
- * @behavior Holds the slot number and the queue that tasks wait on while the slot is locked.
+ * @behavior Aliases struct ResMgr from its selectedSlot member so that one base reaches the slot and the heap lock queue.
  */
 typedef struct ResourceLockState {
+    /** Selected frame slot, or -1. */
     s32 slot;
-    u8 padBeforeWaitQueue[0xB98 - 4];
+    /** Completion worker thread. */
+    OSThread completionWorker;
+    /** Queue of the completion worker. */
+    OSMesgQueue requests;
+    /** Backing store of the queue. */
+    OSMesg requestMessages[64];
+    /** Stack of the completion worker, growing down. */
+    u8 completionWorkerStack[0x800];
+    /** Free load requests. */
+    IntrusiveList available;
+    /** Allocated load requests that are not yet in flight. */
+    IntrusiveList pending;
+    /** Load requests in flight. */
+    IntrusiveList active;
+    /** Marked resource count of each frame slot. */
+    s32 slotActivity[2];
+    /** Number of free resource nodes. */
+    s32 freeNodeCount;
+    /** Queue of the heap lock, on which tasks wait. */
     OSMesgQueue waitQueue;
 } ResourceLockState;
 extern struct CachedResource *Cache_RequestPairedResource(s32 cacheContext, s32 key, struct CachedResource *first, struct CachedResource *second, s32 mode, void *owner, void *tag, void *spare, s32 async);
 
 /**
- * Link of a resource request in the resource manager.
+ * Resource manager of the cache, g_resourceCacheManager.
  *
- * @behavior Holds the owner and the links to the next and previous request link.
- */
-struct ResLink {
-    s32 reservedWord0;
-    s32 reservedWord4;
-    s32 reservedWord8;
-    s32 reservedWordC;
-    s32 owner;
-    s32 reservedWord14;
-    s32 reservedWord18;
-    s32 reservedWord1C;
-    s32 reservedWord20;
-    s32 nextLink;
-    s32 prevLink;
-};
-
-/**
- * Resource manager of the cache.
- *
- * @behavior Holds the memory entries and their slots, the request links, the entry and recent lists, the enable flags and selection, the completion worker thread with its stack, and the free link and active request lists.
+ * @behavior Holds the node pool, the resource and request lists, the frame slot state, the completion worker and the two queues of the cache.
  */
 struct ResMgr {
+    /** Array of resource nodes. */
     struct CMemEntry *nodes;
+    /** Stack of free nodes. */
     struct CMemEntry **slots;
-    s32 reservedWord8;
-    struct ResLink *links;
+    /** Node at which the next compaction pass resumes, or zero. */
+    s32 compactionCursor;
+    /** Array of load requests. */
+    struct ResourceLoadRequest *requestRecords;
+    /** Nodes in use, most recently used first. */
     IntrusiveList entries;
+    /** Nodes in use with a heap block, in address order. */
     IntrusiveList recent;
-    s32 enabled0;
-    s32 enabled1;
-    s32 reservedWord40;
-    s32 reservedWord44;
-    s32 selected;
-    u32 reservedWord4C;
-    OSThread completionWorker; /* 0x50: osCreateThread destination */
-    u8 reservedAfterCompletionWorker[0x398 - 0x50 - sizeof(OSThread)];
-    u8 completionWorkerStack[0x800]; /* grows down toward freeLinks */
+    /** Nonzero while a frame slot protects the resources it uses. */
+    s32 slotProtected[2];
+    /** Nonzero while a task waits for a frame slot to be released. */
+    s32 slotWaiting[2];
+    /** Selected frame slot, or -1. */
+    s32 selectedSlot;
+    /** Completion worker thread. */
+    OSThread completionWorker;
+    /** Queue of the completion worker. */
+    OSMesgQueue requestQueue;
+    /** Backing store of the queue. */
+    OSMesg requestMessages[64];
+    /** Stack of the completion worker, growing down. */
+    u8 completionWorkerStack[0x800];
+    /** Free load requests. */
     IntrusiveList freeLinks;
+    /** Allocated load requests that are not yet in flight. */
     IntrusiveList activeRequests;
+    /** Load requests in flight. */
     IntrusiveList pendingRequests;
-    s32 reservedWordBD4;
-    s32 reservedWordBD8;
-    s32 count;
-    OSMesgQueue heapLockQueue; /* 0xBE0: g_resourceHeapLockQueue */
+    /** Marked resource count of each frame slot. */
+    s32 slotActivity[2];
+    /** Number of free resource nodes. */
+    s32 freeNodeCount;
+    /** Queue of the heap lock. */
+    OSMesgQueue heapLockQueue;
+    /** Backing store of the heap lock queue. */
     OSMesg heapLockMessage;
+    /** Number of holders and waiters of the heap lock. */
     s32 heapLockUsers;
-    OSMesgQueue lock;
-    OSMesg lockSlot[1];
-    ResourceManagerState activity; /* 0xC1C: active flag and use stamp */
+    /** Queue that wakes a task waiting for a frame slot. */
+    OSMesgQueue completionWakeQueue;
+    /** Backing store of the wake queue. */
+    OSMesg completionWakeMessage[1];
+    /** Activity flag and frame stamp. */
+    ResourceManagerState activity;
 };
 
 extern void Cache_ClearCurrentResourceSlot(void);

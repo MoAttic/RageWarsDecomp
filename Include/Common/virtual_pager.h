@@ -24,31 +24,37 @@ struct DialogPlayerState;
 
 
 
-struct NodeVirtualAcquireRecycledPage;
-typedef struct NodeVirtualAcquireRecycledPage NodeVirtualAcquireRecycledPage;
 
 
 struct Block10;
 
 union PagerSlotLookupStorage;
 /**
- * @behavior Pager slot lookup storage viewed as 4096 raw mark bytes or as two 96 byte slot index tables at offsets 0x3CF and 0x3D0.
+ * The mapping slot bytes of the pager, g_pagerSlotLookupStorage.
+ * @behavior Byte view that starts at the slot member of the first page mapping; 16 bytes apart are the next mappings.
  */
 union PagerSlotLookupStorage {
+    /** The slot byte of mapping n is at index n * 16. */
     u8 marks[4096];
-    struct { u8 padding[0x3CF]; u8 indices[96]; } first;
-    struct { u8 padding[0x3D0]; u8 indices[96]; } second;
 };
 
 struct ResourcePageMapping;
 /**
- * @behavior Resource page mapping node linked to next and previous nodes, with a resource id, an index and slot pair and an age.
+ * One page buffer of the resource pager and the virtual page it holds.
+ * @behavior The mappings form a list from the least to the most recently used.
  */
 struct ResourcePageMapping {
+    /** Next mapping, used more recently. */
     struct ResourcePageMapping *next;
+    /** Previous mapping, used less recently. */
     struct ResourcePageMapping *prev;
+    /** Virtual page number held, or 0xFFFF. */
     u16 id;
-    union { u16 padA; struct { u8 index; u8 slot; }; };
+    /** Index of the mapping and of its page buffer. */
+    u8 index;
+    /** TLB slot that maps the page, or 0xFF. */
+    u8 slot;
+    /** Statistic passes since the page was loaded. */
     s32 age;
 };
 
@@ -56,16 +62,24 @@ extern float g_collisionMotionRetreatDistance;
 
 struct Region;
 /**
- * @behavior Pager region node with a next link, a start page, a page count, a 4096 byte page source pointer and a page map pointer.
+ * A virtual address region backed by cartridge pages.
+ * @behavior The pager resolves a fault by finding the region whose page range holds the address.
  */
 struct Region {
+    /** Next region, at higher addresses. */
     struct Region *next;
+    /** First virtual page number. */
     u16 start;
+    /** Number of pages. */
     u16 pages;
+    /** Cartridge pages that back the region. */
     u8 (*source)[4096];
-    s32 padC;
+    /** Word that no code reads or writes. */
+    s32 unusedSourceWord;
+    /** Page table: the mapping index of each resident page, or 0xFF. */
     u8 *map;
-    s32 pad14;
+    /** Word that no code reads or writes. */
+    s32 unusedTailWord;
 };
 
 struct Region;
@@ -86,31 +100,57 @@ struct BlockVirtualFreeVirtualRegion;
 
 struct Channels;
 /**
- * @behavior Opaque 0x1C byte channel block with no fields accessed by name.
+ * Page load job block, also named ResourcePageJob.
+ * @behavior A free job waits in the pager's job queue; a filled one goes to the load worker and back.
  */
 struct Channels {
-    char pad0[0x1C];
+    /** Pager request type, 1 when the page is loaded. */
+    s16 type;
+    /** Cartridge address of the page. */
+    u8 *source;
+    /** Number of bytes to load. */
+    u32 size;
+    /** Virtual page number. */
+    u16 page;
+    /** Mapping that receives the page. */
+    struct ResourcePageMapping *mapping;
+    /** Faulted thread to restart. */
+    struct OSThread_s *thread;
+    /** The page's byte in its region's page table. */
+    u8 *slot;
 };
 
 struct SlotVirtualInitializePagerEuroExtended;
 /**
- * @behavior Pager slot entry viewed either as raw words with an index byte or as a resource page mapping chain node.
+ * Page mapping storage of the pager state.
+ * @behavior Each entry is one resource page mapping.
  */
 struct SlotVirtualInitializePagerEuroExtended {
-    union {
-        struct { s32 a; s32 b; char pad8[2]; u8 index; char padB[5]; };
-        ResourcePageMapping chain;
-    };
+    /** The mapping. */
+    ResourcePageMapping chain;
 };
 
 /**
- * @behavior First 0x20 bytes of the resource pager state holding request, miss and last address statistics, copied out whole by Vhandler_GetPagerCounters.
+ * Pager statistics, the first 0x20 bytes of the pager state.
+ * @behavior Vhandler_GetPagerCounters copies the record out whole.
  */
 struct PagerCounters {
+    /** Faults that hit a region. */
     s32 requests;
+    /** Faults that needed a page load. */
     s32 misses;
+    /** Address of the last fault inside a region. */
     u32 lastAddress;
-    char padC[0x20 - 0xC];
+    /** Word that no code reads or writes after the initial clear. */
+    u32 unusedCounter;
+    /** Largest page mapping age at the last statistic pass. */
+    u32 oldestAge;
+    /** Smallest page mapping age at the last statistic pass. */
+    u32 youngestAge;
+    /** Age of the least recently used mapping. */
+    u32 leastRecentAge;
+    /** Total bytes of all regions. */
+    s32 regionBytes;
 };
 struct PagerState;
 
@@ -126,11 +166,15 @@ typedef struct NodeVirtualFindRegionForPage NodeVirtualFindRegionForPage;
 
 struct NodeVirtualFindRegionForPage;
 /**
- * @behavior Free region list node with a next link, a first page number and a page count.
+ * A region as the page search reads it.
+ * @behavior Exposes the link and the page range.
  */
 struct NodeVirtualFindRegionForPage {
+    /** Next region. */
     struct NodeVirtualFindRegionForPage *next;
+    /** First virtual page number. */
     u16 firstPage;
+    /** Number of pages. */
     u16 pageCount;
 };
 
@@ -143,17 +187,7 @@ struct PagerState;
 struct Block10;
 
 
-struct NodeVirtualAcquireRecycledPage;
-/**
- * @behavior Recycled page list node with a next link, a start page, a size and a data pointer.
- */
-struct NodeVirtualAcquireRecycledPage {
-    struct NodeVirtualAcquireRecycledPage *next;
-    u16 start;
-    u16 size;
-    char pad8[8];
-    u8 *data;
-};
+
 
 
 

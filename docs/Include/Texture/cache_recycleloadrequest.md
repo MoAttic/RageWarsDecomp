@@ -14,11 +14,11 @@ Source: `Include/Texture/cache_recycleloadrequest.h`
 struct EntryList
 ```
 
-List of cache eviction entries.
+Ends of the resource recency list.
 
 Behavior:
 
-- The cache reads the first eviction entry through this layout.
+- Views the head and tail of g_resourceRecencyList; eviction walks from the tail toward the head.
 
 ### struct ResourceLoadWorker
 
@@ -26,11 +26,11 @@ Behavior:
 struct ResourceLoadWorker
 ```
 
-Resource-loader thread, its request queue, message slots and stack.
+Resource loader thread with its request queue, message slots and stack.
 
 Behavior:
 
-- The resource loader thread keeps its request queue, messages, stack and last request frame in this record.
+- The loader thread takes requests from the queue and stamps the frame of the one it dispatches.
 
 ### struct ResourceRequest
 
@@ -38,11 +38,11 @@ Behavior:
 struct ResourceRequest
 ```
 
-Request to the resource loader.
+A load request as the resource loader thread sees it.
 
 Behavior:
 
-- The loader calls the dispatch function with its argument and answers on the reply queue.
+- The loader calls dispatch with argument and the request, then posts the request on replyQueue.
 
 ## Functions
 

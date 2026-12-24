@@ -14,11 +14,11 @@ Source: `Include/Engine/Cache/mutex_layouts.h`
 struct Object
 ```
 
-Minimal view of an object that carries a depth word.
+A recursive style lock made of a message queue, its slot and a depth count.
 
 Behavior:
 
-- Skips 0x1C bytes and exposes the depth value at offset 0x1C.
+- A task that finds depth above one MUST wait for a message on the queue.
 
 ## Functions
 

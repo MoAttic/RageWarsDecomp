@@ -858,11 +858,11 @@ Page: [group](../Include/Common/group.md)
 
 Page: [heap_arena](../Include/Common/heap_arena.md)
 
-- [heap_arena struct CacheEvictionEntry](../Include/Common/heap_arena.md#struct-cacheevictionentry): No docblock yet.
-- [heap_arena struct HeapArenaBlock](../Include/Common/heap_arena.md#struct-heaparenablock): No docblock yet.
-- [heap_arena struct HeapArenaBlockList](../Include/Common/heap_arena.md#struct-heaparenablocklist): No docblock yet.
-- [heap_arena struct CacheHashEntry](../Include/Common/heap_arena.md#struct-cachehashentry): No docblock yet.
-- [heap_arena struct HeapAllocationBlock](../Include/Common/heap_arena.md#struct-heapallocationblock): No docblock yet.
+- [heap_arena struct CacheEvictionEntry](../Include/Common/heap_arena.md#struct-cacheevictionentry): A cache node as the eviction search reads it.
+- [heap_arena struct HeapArenaBlock](../Include/Common/heap_arena.md#struct-heaparenablock): Block header in a heap arena.
+- [heap_arena struct HeapArenaBlockList](../Include/Common/heap_arena.md#struct-heaparenablocklist): A heap record as the free and query calls see it.
+- [heap_arena struct CacheHashEntry](../Include/Common/heap_arena.md#struct-cachehashentry): Hash chain entry of the resource cache.
+- [heap_arena struct HeapAllocationBlock](../Include/Common/heap_arena.md#struct-heapallocationblock): Block header of the first-fit heap followed by its payload.
 
 ## Include/Common/hud_effects.h
 
@@ -1019,12 +1019,12 @@ Page: [localdecoderange](../Include/Common/localdecoderange.md)
 
 Page: [manager](../Include/Common/manager.md)
 
-- [manager struct CMemEntry](../Include/Common/manager.md#struct-cmementry): No docblock yet.
-- [manager struct CachedResource](../Include/Common/manager.md#struct-cachedresource): No docblock yet.
-- [manager struct ResourceLoadRequest](../Include/Common/manager.md#struct-resourceloadrequest): No docblock yet.
-- [manager struct ResourceHashEntry](../Include/Common/manager.md#struct-resourcehashentry): No docblock yet.
-- [manager struct NodeCacheRunResourceCompletionWorker](../Include/Common/manager.md#struct-nodecacherunresourcecompletionworker): No docblock yet.
-- [manager struct RequestCacheRunResourceCompletionWorker](../Include/Common/manager.md#struct-requestcacherunresourcecompletionworker): No docblock yet.
+- [manager struct CMemEntry](../Include/Common/manager.md#struct-cmementry): Node of a managed resource.
+- [manager struct CachedResource](../Include/Common/manager.md#struct-cachedresource): Cached resource node.
+- [manager struct ResourceLoadRequest](../Include/Common/manager.md#struct-resourceloadrequest): Request to load or build a resource.
+- [manager struct ResourceHashEntry](../Include/Common/manager.md#struct-resourcehashentry): Chained hash table entry of the resource cache.
+- [manager struct NodeCacheRunResourceCompletionWorker](../Include/Common/manager.md#struct-nodecacherunresourcecompletionworker): A resource node as the completion worker reads it.
+- [manager struct RequestCacheRunResourceCompletionWorker](../Include/Common/manager.md#struct-requestcacherunresourcecompletionworker): A load request as the completion worker reads it.
 
 ## Include/Common/match_settings.h
 
@@ -1994,14 +1994,13 @@ Page: [vector4f](../Include/Common/vector4f.md)
 
 Page: [virtual_pager](../Include/Common/virtual_pager.md)
 
-- [virtual_pager struct PagerSlotLookupStorage](../Include/Common/virtual_pager.md#struct-pagerslotlookupstorage): No docblock yet.
-- [virtual_pager struct ResourcePageMapping](../Include/Common/virtual_pager.md#struct-resourcepagemapping): No docblock yet.
-- [virtual_pager struct Region](../Include/Common/virtual_pager.md#struct-region): No docblock yet.
-- [virtual_pager struct Channels](../Include/Common/virtual_pager.md#struct-channels): No docblock yet.
-- [virtual_pager struct SlotVirtualInitializePagerEuroExtended](../Include/Common/virtual_pager.md#struct-slotvirtualinitializepagereuroextended): No docblock yet.
-- [virtual_pager struct PagerCounters](../Include/Common/virtual_pager.md#struct-pagercounters): No docblock yet.
-- [virtual_pager struct NodeVirtualFindRegionForPage](../Include/Common/virtual_pager.md#struct-nodevirtualfindregionforpage): No docblock yet.
-- [virtual_pager struct NodeVirtualAcquireRecycledPage](../Include/Common/virtual_pager.md#struct-nodevirtualacquirerecycledpage): No docblock yet.
+- [virtual_pager struct PagerSlotLookupStorage](../Include/Common/virtual_pager.md#struct-pagerslotlookupstorage): The mapping slot bytes of the pager, g_pagerSlotLookupStorage.
+- [virtual_pager struct ResourcePageMapping](../Include/Common/virtual_pager.md#struct-resourcepagemapping): One page buffer of the resource pager and the virtual page it holds.
+- [virtual_pager struct Region](../Include/Common/virtual_pager.md#struct-region): A virtual address region backed by cartridge pages.
+- [virtual_pager struct Channels](../Include/Common/virtual_pager.md#struct-channels): Page load job block, also named ResourcePageJob.
+- [virtual_pager struct SlotVirtualInitializePagerEuroExtended](../Include/Common/virtual_pager.md#struct-slotvirtualinitializepagereuroextended): Page mapping storage of the pager state.
+- [virtual_pager struct PagerCounters](../Include/Common/virtual_pager.md#struct-pagercounters): Pager statistics, the first 0x20 bytes of the pager state.
+- [virtual_pager struct NodeVirtualFindRegionForPage](../Include/Common/virtual_pager.md#struct-nodevirtualfindregionforpage): A region as the page search reads it.
 
 ## Include/Common/weapon_marker_and_profile_views.h
 
@@ -2405,19 +2404,18 @@ Page: [sequencer](../Source/Engine/Audio/sequencer.md)
 
 Page: [Source/Engine/Cache/cache](../Source/Engine/Cache/cache.md)
 
-- [Source/Engine/Cache/cache struct Manager](../Source/Engine/Cache/cache.md#struct-manager): Request manager of the resource cache.
+- [Source/Engine/Cache/cache struct Manager](../Source/Engine/Cache/cache.md#struct-manager): The resource manager from its request queue onward, g_resourceRequestManager.
 - [Source/Engine/Cache/cache struct ResourceNodePair](../Source/Engine/Cache/cache.md#struct-resourcenodepair): Pair of cache resource nodes.
-- [Source/Engine/Cache/cache struct ResourceLockState](../Source/Engine/Cache/cache.md#struct-resourcelockstate): Resource manager slot and its wait queue.
-- [Source/Engine/Cache/cache struct ResLink](../Source/Engine/Cache/cache.md#struct-reslink): Link of a resource request in the resource manager.
-- [Source/Engine/Cache/cache struct ResMgr](../Source/Engine/Cache/cache.md#struct-resmgr): Resource manager of the cache.
+- [Source/Engine/Cache/cache struct ResourceLockState](../Source/Engine/Cache/cache.md#struct-resourcelockstate): The resource manager from its selected frame slot onward, g_resourceSlotLockState.
+- [Source/Engine/Cache/cache struct ResMgr](../Source/Engine/Cache/cache.md#struct-resmgr): Resource manager of the cache, g_resourceCacheManager.
 
 ## Include/Engine/Cache/heap.h
 
 Page: [heap](../Source/Engine/Cache/heap.md)
 
-- [heap struct HeapArena_Heap](../Source/Engine/Cache/heap.md#struct-heaparena_heap): View of a heap arena header used by the coalesce and free calls.
+- [heap struct HeapArena_Heap](../Source/Engine/Cache/heap.md#struct-heaparena_heap): A heap record as the coalesce and claim calls see it.
 - [heap struct Heap](../Source/Engine/Cache/heap.md#struct-heap): A first-fit heap over a byte range.
-- [heap struct HeapFreeBlockList](../Source/Engine/Cache/heap.md#struct-heapfreeblocklist): View of a heap that exposes only its free-block list ends.
+- [heap struct HeapFreeBlockList](../Source/Engine/Cache/heap.md#struct-heapfreeblocklist): A heap record as the front and back allocators see it.
 
 ## Include/Engine/Cache/loader.h
 
@@ -2435,7 +2433,7 @@ Page: [mutex](../Source/Engine/Cache/mutex.md)
 
 Page: [mutex_layouts](../Include/Engine/Cache/mutex_layouts.md)
 
-- [mutex_layouts struct Object](../Include/Engine/Cache/mutex_layouts.md#struct-object): Minimal view of an object that carries a depth word.
+- [mutex_layouts struct Object](../Include/Engine/Cache/mutex_layouts.md#struct-object): A recursive style lock made of a message queue, its slot and a depth count.
 
 ## Include/Engine/Instance/Statinst/statinst.h
 
@@ -2522,10 +2520,8 @@ Page: [polycol](../Source/Engine/Unicol/polycol.md)
 
 Page: [vhandler](../Source/Engine/Virtual/vhandler.md)
 
-- [vhandler struct VirtualRegionOwnerState](../Source/Engine/Virtual/vhandler.md#struct-virtualregionownerstate): State of the owner of a virtual region.
-- [vhandler struct RegionDesc](../Source/Engine/Virtual/vhandler.md#struct-regiondesc): Description of a virtual region.
-- [vhandler struct ResourcePageThread](../Source/Engine/Virtual/vhandler.md#struct-resourcepagethread): Thread that waits for a resource page.
-- [vhandler struct ResourcePageJob](../Source/Engine/Virtual/vhandler.md#struct-resourcepagejob): Job that loads one resource page.
+- [vhandler struct VirtualRegionOwnerState](../Source/Engine/Virtual/vhandler.md#struct-virtualregionownerstate): Request that releases a virtual region.
+- [vhandler struct RegionDesc](../Source/Engine/Virtual/vhandler.md#struct-regiondesc): Request that places a new virtual region.
 
 ## Include/Engine/cache.h
 
@@ -3572,9 +3568,9 @@ Page: [archive_image_records](../Include/Texture/archive_image_records.md)
 
 Page: [cache_recycleloadrequest](../Include/Texture/cache_recycleloadrequest.md)
 
-- [cache_recycleloadrequest struct EntryList](../Include/Texture/cache_recycleloadrequest.md#struct-entrylist): List of cache eviction entries.
-- [cache_recycleloadrequest struct ResourceLoadWorker](../Include/Texture/cache_recycleloadrequest.md#struct-resourceloadworker): Resource-loader thread, its request queue, message slots and stack.
-- [cache_recycleloadrequest struct ResourceRequest](../Include/Texture/cache_recycleloadrequest.md#struct-resourcerequest): Request to the resource loader.
+- [cache_recycleloadrequest struct EntryList](../Include/Texture/cache_recycleloadrequest.md#struct-entrylist): Ends of the resource recency list.
+- [cache_recycleloadrequest struct ResourceLoadWorker](../Include/Texture/cache_recycleloadrequest.md#struct-resourceloadworker): Resource loader thread with its request queue, message slots and stack.
+- [cache_recycleloadrequest struct ResourceRequest](../Include/Texture/cache_recycleloadrequest.md#struct-resourcerequest): A load request as the resource loader thread sees it.
 
 ## Include/Texture/cartridge_dma_and_audio_timing_views.h
 

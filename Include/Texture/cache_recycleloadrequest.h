@@ -6,33 +6,53 @@ typedef struct ResourceRequest ResourceRequest;
 typedef struct EntryList EntryList;
 struct ResourceRequest;
 /**
- * List of cache eviction entries.
- * @behavior The cache reads the first eviction entry through this layout.
+ * Ends of the resource recency list.
+ * @behavior Views the head and tail of g_resourceRecencyList; eviction walks from the tail toward the head.
  */
 struct EntryList {
-    s32 pad0;
+    /** Most recently used node. */
+    struct CacheEvictionEntry *head;
+    /** Least recently used node, where an eviction search starts. */
     struct CacheEvictionEntry *first;
 };
 /**
- * Resource-loader thread, its request queue, message slots and stack.
- * @behavior The resource loader thread keeps its request queue, messages, stack and last request frame in this record.
+ * Resource loader thread with its request queue, message slots and stack.
+ * @behavior The loader thread takes requests from the queue and stamps the frame of the one it dispatches.
  */
 typedef struct ResourceLoadWorker {
-    u8 thread[560];
+    /** Loader thread; the record's address is also the thread's address. */
+    OSThread thread;
+    /** Queue of requests to run. */
     OSMesgQueue requests;
+    /** Backing store of the request queue. */
     s32 messages[128];
+    /** Stack of the loader thread, growing down. */
     u8 stack[4096];
-    s32 timestamp; /* 0x1448: frame of last dispatched request */
+    /** Frame counter of the last dispatched request. */
+    s32 timestamp;
 } ResourceLoadWorker;
 /**
- * Request to the resource loader.
- * @behavior The loader calls the dispatch function with its argument and answers on the reply queue.
+ * A load request as the resource loader thread sees it.
+ * @behavior The loader calls dispatch with argument and the request, then posts the request on replyQueue.
  */
 struct ResourceRequest {
-    u8 reserved[0x14];
+    /** Resource the request fills. */
+    struct CachedResource *node;
+    /** Second input resource of a paired build, or NULL. */
+    struct CachedResource *extra;
+    /** Resource key. */
+    s32 key;
+    /** Size of the resource in bytes. */
+    s32 byteCount;
+    /** Request state bits. */
+    s32 flags;
+    /** Step the loader thread runs; MUST NOT be NULL on a queued request. */
     void (*dispatch)(s32 argument, struct ResourceRequest *request);
+    /** First argument of dispatch: the owner word of the request. */
     s32 argument;
-    u8 padBeforeReplyQueue[4];
+    /** Allocation flags of the request. */
+    s32 mode;
+    /** Queue that receives the request once it has run. */
     void *replyQueue;
 };
 extern void Cache_RecycleLoadRequest(s32 cacheContext, void *request);
