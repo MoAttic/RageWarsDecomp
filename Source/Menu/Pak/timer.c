@@ -36,8 +36,14 @@
 #include "Cache/cache_allocateresourceat.h"
 
 /**
- * Opens the pak dialog of a menu and records that the prompt was accepted when the pak status asked for it.
- * @param menu Profile load menu with its prompt, player and slot.
+ * Reopens the menu's own prompt dialog for stages that need no special cancel path, after checking the pak on the
+ * menu's channel.
+ * @param menu Pak menu whose prompt, player and slot are used. MUST be non-null with a valid slot unless a scanned
+ * channel is in use.
+ * @behavior Calls Snapshot_CheckStatusPrompt in quiet mode on the scanned channel (when g_pakUseScannedChannel is
+ * set) or the slot's port, which probes the pak and may open a pak dialog. A nonzero result sets
+ * g_pakMenuPromptAccepted. In both cases menu->prompt is then opened on the shared dialog owner of
+ * g_playerViewRenderContext.
  */
 static __inline__ void pakShow_timerCancelpendingoperation(MenuPakBeginProfileLoad *menu) {
     s32 channel;
@@ -52,9 +58,10 @@ static __inline__ void pakShow_timerCancelpendingoperation(MenuPakBeginProfileLo
 }
 
 /**
- * Chooses the prompt that names a controller port.
- * @param channel Address of the channel. An unknown channel gives the first port.
- * @return The prompt text.
+ * Selects the prompt text that names a controller port.
+ * @param channel Address of the port number, read only. MUST be non-null.
+ * @return g_pakControllerPortPrompts entry 1, 2 or 3 for that port, otherwise entry 0.
+ * @behavior Reads the port and the prompt table only.
  */
 static __inline__ void *pakPrompt_timerCancelpendingoperation(s32 *channel) {
     char *result;
@@ -69,9 +76,12 @@ static __inline__ void *pakPrompt_timerCancelpendingoperation(s32 *channel) {
 }
 
 /**
- * Chooses the prompt to show after a pending pak operation is cancelled.
- * @param menu Profile load menu.
- * @return The prompt, or null when no operation was active.
+ * Selects the replacement prompt that matches the active save or load mode when an operation is cancelled.
+ * @param menu Pak menu. Its slot MUST be valid in profile save mode.
+ * @return In save mode, the port prompt for the slot's port when g_pakProfileLoadMode_de is set, else null. In load
+ * mode, g_pakStatusPromptAlternate when g_pakProfileLoadMode_de is set, else g_controllerPakNotReadyDialogResource.
+ * Null when neither mode is active.
+ * @behavior Reads the mode flags only.
  */
 static __inline__ void *menuPrompt_timerCancelpendingoperation(MenuPakBeginProfileLoad *menu) {
     s32 channel;
@@ -89,17 +99,18 @@ static __inline__ void *menuPrompt_timerCancelpendingoperation(MenuPakBeginProfi
     return prompt;
 }
 
-/* Finds the first available controller slot and caches its index. */
-
-
 /* Dialog resources are opaque ROM addresses. The list-builder ABI carries
  * player, slot, and optional formatting data as three raw 32-bit words. */
 /**
- * Cancels the pak operation that waits for confirmation.
- * @param menuOwner menu owner.
- * @param menu pak menu.
- * @return one when handled.
- * @behavior Acts on the current load stage, backing out of the pending save or load and returning to the dialog that started it.
+ * Backs out of a pending pak action and returns the player to the dialog that fits the current load stage.
+ * @param menuOwner Not used.
+ * @param menu Pak menu holding the prompt, player and slot. MUST be non-null.
+ * @return Always 1.
+ * @behavior Stages 0, 3 and 4 of g_frontendResourceLoadStage check the pak and reopen menu->prompt on the shared
+ * owner. Stages 1 and 2 set g_pakMenuPromptAccepted and clear g_pakCancelStateWord; with a scanned channel they
+ * only set g_pakRecheckRequested, otherwise they open the mode prompt (or menu->prompt) in the player's camera
+ * message list, or the shared owner when there is no player. Any other stage does nothing.
+ * @note The dialog call after the switch is unreachable: every case returns. Its locals are never assigned.
  */
 s32 Timer_CancelPendingOperation(void *menuOwner, MenuPakBeginProfileLoad *menu) {
     s32 channel;
@@ -131,11 +142,11 @@ s32 Timer_CancelPendingOperation(void *menuOwner, MenuPakBeginProfileLoad *menu)
     return 1;
 }
 
-/* Picks the first controller channel whose pak is available, probing up to four channels from channel 0;
-   stores -1 when none is, and does nothing when a channel is already selected. */
 /**
- * Picks a controller port to work with when none is chosen.
- * @behavior Leaves a choice that exists alone. Otherwise it scans the four ports for the first one with a usable pak.
+ * Chooses the controller port with a usable Controller Pak when none has been chosen yet.
+ * @behavior Does nothing unless g_introSelectedItem is -1. Otherwise probes ports 0 to 3 in order with
+ * Note_ProbeStatus (which updates each probed port's cached pak state) and stores in g_introSelectedItem the first
+ * port whose Note_GetStatus is not -2, or -1 when all four report -2.
  */
 void Timer_SelectAvailableChannel(void) {
     s32 channel;
@@ -163,19 +174,18 @@ void Timer_SelectAvailableChannel(void) {
     }
 }
 
-/* Returns whether g_introSelectedItem holds anything other than -1. */
 /**
- * Tells whether a controller port has been chosen.
- * @return nonzero when a port is chosen.
- * @behavior Reads the stored choice only.
+ * Tells whether a controller port has been chosen for the pak menus.
+ * @return 1 when g_introSelectedItem is not -1, otherwise 0.
+ * @behavior Reads g_introSelectedItem only.
  */
 s32 Timer_HasSelectedChannel(void) {
     return g_introSelectedItem != -1;
 }
 
 /**
- * Clears the pending player message flag.
- * @behavior Stops the menu from showing the player message that was waiting.
+ * Withdraws the pending player message so the pak menus no longer show it.
+ * @behavior Sets g_pakPlayerMessagePending to 0.
  */
 void Timer_ClearTimerFlag(void) {
     g_pakPlayerMessagePending = 0;
@@ -204,10 +214,11 @@ unsigned int k_InitialZeroWords[1] = {
 #if !(defined(VERSION_DE) || defined(VERSION_EU))
 /* Keep the original state dispatch and shared exit ordering. */
 /**
- * Chooses the action label for the current load stage.
- * @param field text field to fill.
- * @return zero.
- * @behavior Sets the field to the label of the load stage, and to a fallback label for a stage outside the known ones.
+ * Sets the cancel entry's label to match the current load stage.
+ * @param field Menu entry whose text is set. MUST be non-null.
+ * @return Always 0.
+ * @behavior Sets field->text to s_nodeAlternateFieldText for stages 1 and 2 of g_frontendResourceLoadStage and to
+ * s_nodeDefaultFieldText for every other value.
  */
 s32 Frontend_SelectPakActionLabel(struct MenuBuildEntry *field) {
     u32 state = g_frontendResourceLoadStage;
@@ -248,11 +259,12 @@ unsigned int k_FrontendCreateprofileresetscreeneuropeanEncodedWords[1] = {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
 /**
- * Tells whether a note belongs to this game.
- * @param code company code of the note.
- * @param name game name of the note.
- * @return one on a match, otherwise zero.
- * @behavior Matches only a four character name and a two character code that equal the game's own for the selected language.
+ * Tells whether a company code and game code pair identifies this game's notes in the selected language.
+ * @param code Company code string.
+ * @param name Game code string.
+ * @return 1 when name is 4 characters, code is 2 and both equal the language's entries, otherwise 0.
+ * @behavior Compares against g_pakLegacySnapshotGameNames and g_pakCompanyCodes indexed by the language in
+ * g_gameSettings. Reads only.
  */
 s32 Timer_MatchesGameIdentity(char *code, char *name) {
     Shared_Game *settings;
@@ -269,11 +281,11 @@ s32 Timer_MatchesGameIdentity(char *code, char *name) {
 
 #if !(defined(VERSION_EU) || defined(VERSION_EU_X))
 /**
- * Tells whether a note belongs to this game.
- * @param code company code of the note.
- * @param name game name of the note.
- * @return one on a match, otherwise zero.
- * @behavior Matches only a four character name and a two character code that equal the fixed game identity.
+ * Tells whether a company code and game code pair identifies this game's notes.
+ * @param code Company code string.
+ * @param name Game code string.
+ * @return 1 when name is 4 characters, code is 2 and both equal the fixed identity, otherwise 0.
+ * @behavior Compares against g_pakLegacySnapshotGameNameFixed and g_pakCompanyCodeFixed. Reads only.
  */
 s32 Timer_MatchesGameIdentity(char *code, char *name) {
     if (XPlus_StringLength(name) == 4 && XPlus_StringLength(code) == 2 &&
@@ -284,15 +296,12 @@ s32 Timer_MatchesGameIdentity(char *code, char *name) {
 }
 #endif
 
-/* Releases the two active resources and clears their associated state. */
-
-/* Converts a nonzero Pak page count to bytes (256 per page).
-   A zero count uses the fixed snapshot size plus the world note byte count. */
 /**
- * Gives the byte size of a save block.
- * @param block block count, or zero for the world snapshot.
- * @return the size in bytes.
- * @behavior Returns the full snapshot size for block zero and the block count times 256 otherwise.
+ * Converts a save block size in 256 byte pages to bytes, with zero standing for the full game snapshot.
+ * @param block Page count, or 0 for the snapshot.
+ * @return The byte count carried in a pointer-typed value: g_worldSnapshotNoteBytes + sizeof(SaveSnapshot) for 0,
+ * otherwise block * 256. It is not an address.
+ * @behavior Reads g_worldSnapshotNoteBytes when block is 0. No writes.
  */
 char *Timer_GetSaveBlockByteCount(s32 block) {
     if (block == 0) {
@@ -302,31 +311,38 @@ char *Timer_GetSaveBlockByteCount(s32 block) {
 }
 
 /**
- * Stores the trailer word of the save data.
- * @param offset offset of the trailer in the snapshot.
- * @param value value to store.
- * @behavior Writes one word at the trailer position of the snapshot.
+ * Stores the checksum word that closes a saved snapshot, after its note data.
+ * @param offset Address of the snapshot, passed as an integer.
+ * @param value Checksum word to store.
+ * @behavior Writes value at offset + g_worldSnapshotNoteBytes + offsetof(SaveSnapshot, name).
+ * @hazard No range or null check. The address MUST be word aligned and lie inside a buffer of at least the full
+ * snapshot size.
  */
 void Timer_SetSaveTrailerValue(s32 offset, s32 value) {
     ((SaveSnapshotTrailer *)(g_worldSnapshotNoteBytes + offset + offsetof(SaveSnapshot, name)))->checksum = value;
 }
 
 /**
- * Reads the trailer word of a self sized save block.
- * @param block block whose first word is its byte length.
- * @return the last word of the block.
- * @behavior Reads the word just before the end of the block, using the length stored in the block itself.
+ * Reads the checksum word at the end of a block that records its own byte length.
+ * @param block Block whose first word is its total length in bytes.
+ * @return The last word of the block, at byte offset length - 4.
+ * @behavior Reads the length word and the trailer word only.
+ * @hazard The stored length is trusted. A corrupt or unaligned value reads outside the block.
  */
 s32 Timer_GetSaveTrailerValue(s32 *block) {
     return ((s32 *) (block[0] + (s32) block))[-1];
 }
 
 /**
- * Allocates a save block of whole 256 byte units.
- * @param handle receives the resource handle, and any earlier block is freed first.
- * @param data receives the block data.
- * @param units block size in 256 byte units.
- * @behavior Replaces the block behind the handle with a freshly allocated and cleared one.
+ * Replaces a save buffer with a freshly zeroed one of the requested size.
+ * @param handle Holds the resource handle. Any block already held is released first, and the new one is stored
+ * here.
+ * @param data Receives the address of the block's data.
+ * @param units Size in 256 byte pages, or 0 for the full snapshot size (g_worldSnapshotNoteBytes +
+ * sizeof(SaveSnapshot)).
+ * @behavior When *handle is set, compacts the resource cache and releases it. Allocates a new cache resource,
+ * writes *handle and *data, and fills the data with zeros.
+ * @hazard The allocation result is not checked for null before use.
  */
 void Timer_AllocateSaveBlock(void ***handle, void **data, s32 units) {
     struct CacheResourceNode *block;
@@ -349,8 +365,9 @@ void Timer_AllocateSaveBlock(void ***handle, void **data, s32 units) {
 }
 
 /**
- * Frees the snapshot and loaded note save blocks.
- * @behavior Releases each block that is allocated and clears its handle.
+ * Frees the save snapshot and loaded note buffers used by the pak menus.
+ * @behavior Releases g_pakSnapshotResourceHandle and g_pakLoadedNoteResourceHandle when set, compacting the cache
+ * first if either is. Clears both handles, g_pakSaveSnapshot and g_controllerPakSnapshotPayload.
  */
 void Timer_ReleaseSaveBlocks(void) {
     if ((g_pakSnapshotResourceHandle != 0) || (g_pakLoadedNoteResourceHandle != 0)) {
@@ -369,9 +386,10 @@ void Timer_ReleaseSaveBlocks(void) {
 }
 
 /**
- * Copies a player's settings into the staged controller record.
- * @param owner player whose settings are captured.
- * @behavior Stores the flags and values of the player in the staging record that a pak save writes out.
+ * Stages a player's saved profile settings in the controller record that a pak save writes.
+ * @param owner Player whose settings are captured. owner and owner->settings MUST be valid.
+ * @behavior Copies the flag byte, the four halfwords and the eight name bytes into g_pakControllerRecord and zeroes
+ * its three reserved fields. The record's checksum is not updated.
  */
 void Timer_CapturePlayerProfile(struct PlayerSavedProfileOwner *owner) {
     struct PakStatusProfile *settings = owner->settings;
@@ -390,12 +408,11 @@ void Timer_CapturePlayerProfile(struct PlayerSavedProfileOwner *owner) {
     }
 }
 
-/* Copies the saved controller settings block g_pakControllerRecord into the profile settings of an owner:
-   the four halfwords, the flag byte and the eight name bytes. */
 /**
- * Applies the staged controller record to a player.
- * @param owner player whose settings are replaced.
- * @behavior Copies the flags and values of the staging record, loaded from a pak, into the player's settings.
+ * Applies the profile settings held in the staged controller record to a player.
+ * @param owner Player whose settings are overwritten. owner and owner->settings MUST be valid.
+ * @behavior Copies the flag byte, four halfwords and eight name bytes from g_pakControllerRecord into
+ * owner->settings. No checksum is verified here.
  */
 void Pak_ApplyStagedPlayerProfile(struct PlayerSavedProfileOwner *owner) {
     struct PakStatusProfile *settings = owner->settings;
@@ -412,9 +429,14 @@ void Pak_ApplyStagedPlayerProfile(struct PlayerSavedProfileOwner *owner) {
 }
 
 /**
- * Restores a saved game session from the loaded snapshot.
- * @param player player to restore.
- * @behavior Copies the saved player and world records into the live ones and keeps the current video mode.
+ * Restores the game session from the loaded snapshot while keeping the current video resolution.
+ * @param player Player whose state block is overwritten. MUST be non-null.
+ * @behavior Copies the snapshot's player block into the player's state and its world block over g_gameSettings,
+ * sets the four game time counters from the snapshot view words, mirrors world word 1 into
+ * g_persistedOptionUnlockFlags, restores resolution from g_frontendSavedVideoModeIndex, and copies the saved note
+ * bytes into g_worldSnapshotNoteData.
+ * @hazard g_controllerPakSnapshotPayload MUST be loaded and verified. The note byte count is taken from
+ * g_world.noteCount, not from the snapshot.
  */
 void Pak_RestoreSavedSession(Player *player) {
     Shared_World *world = &g_world;
@@ -434,12 +456,12 @@ void Pak_RestoreSavedSession(Player *player) {
     for (i = 0; i < world->noteCount; i++) *to++ = *from++;
 }
 
-/* Returns g_introSelectedItem when g_pakUseScannedChannel is set, otherwise the pak menu's channel from the record's owner object. */
 /**
  * Gives the controller port that a pak menu works with.
- * @param record pak menu.
- * @return the scanned port when a scan picked one, otherwise the menu's own port.
- * @behavior Prefers the scanned port over the owner's port.
+ * @param record Pak menu. record->owner MUST be valid unless a scanned channel is in use.
+ * @return g_introSelectedItem (possibly -1) while g_pakUseScannedChannel is set, otherwise the controller port of
+ * the menu's owner.
+ * @behavior Reads only.
  */
 s32 Pak_GetMenuChannel(struct Shared_PakMenu *record) {
     if (g_pakUseScannedChannel != 0) {
@@ -448,11 +470,12 @@ s32 Pak_GetMenuChannel(struct Shared_PakMenu *record) {
     return record->owner->controllerPort;
 }
 
-/* Latches g_pakMenuPromptAccepted to one when the record's team value (g_introSelectedItem when g_pakUseScannedChannel is set, otherwise the pak menu's channel from the record's owner object) is not -1 and both Control_PeekPakChange_Pak and Snapshot_CheckStatusPrompt accept it, then returns g_pakMenuPromptAccepted. */
 /**
- * Chooses the channel a pak menu works on.
- * @param record Pak menu.
- * @return The scanned channel while one is in use, otherwise the port of the menu's owner.
+ * Gives the controller port used by the menu pak change check.
+ * @param record Pak menu. record->owner MUST be valid unless a scanned channel is in use.
+ * @return g_introSelectedItem (possibly -1) while g_pakUseScannedChannel is set, otherwise the owner's controller
+ * port.
+ * @behavior Reads only.
  */
 static inline s32 Pak_GetMenuChannel_timerCheckmenupakchange(struct Shared_PakMenu *record) {
     if (g_pakUseScannedChannel != 0) {
@@ -462,10 +485,12 @@ static inline s32 Pak_GetMenuChannel_timerCheckmenupakchange(struct Shared_PakMe
 }
 
 /**
- * Checks whether the pak of the menu changed.
- * @param record pak menu.
- * @return zero.
- * @behavior Does nothing once the prompt is accepted. Otherwise it raises the status prompt when the pak of the menu channel was swapped.
+ * Watches the menu's controller port for a swapped pak and raises the matching status dialog.
+ * @param record Pak menu.
+ * @return g_pakMenuPromptAccepted: 0 while nothing has been raised, nonzero once a prompt is accepted.
+ * @behavior Does nothing further once the flag is set or when the channel is -1. When Control_PeekPakChange reports
+ * a change, runs Snapshot_CheckStatusPrompt (which probes the pak, consumes the change and may open a dialog) and
+ * sets g_pakMenuPromptAccepted on a nonzero result.
  */
 s32 Timer_CheckMenuPakChange(struct Shared_PakMenu *record) {
     if (g_pakMenuPromptAccepted == 0) {
@@ -480,11 +505,12 @@ s32 Timer_CheckMenuPakChange(struct Shared_PakMenu *record) {
     return g_pakMenuPromptAccepted;
 }
 
-/* Latches g_pakMenuPromptAccepted to one when the record's team value is not -1 and both Control_PeekPakChange_Pak and Snapshot_CheckStatusPrompt accept it, then returns g_pakMenuPromptAccepted. */
 /**
- * Chooses the channel a pak menu works on.
- * @param record Pak menu.
- * @return The scanned channel while one is in use, otherwise the port of the menu's owner.
+ * Gives the controller port used by the changed channel check.
+ * @param record Pak menu. record->owner MUST be valid unless a scanned channel is in use.
+ * @return g_introSelectedItem (possibly -1) while g_pakUseScannedChannel is set, otherwise the owner's controller
+ * port.
+ * @behavior Reads only.
  */
 static inline s32 Pak_GetMenuChannel_timerGetprompttext(struct Shared_PakMenu *record) {
     if (g_pakUseScannedChannel != 0) {
@@ -493,16 +519,14 @@ static inline s32 Pak_GetMenuChannel_timerGetprompttext(struct Shared_PakMenu *r
     return record->owner->controllerPort;
 }
 
-/* Latches g_pakRequestLatched and g_pakStartButtonLatched to one the first time bit 12 of a field of the
-   object at 0x20 of a record is seen set, and returns g_pakRequestLatched. */
-
-/* Finds the next available controller slot with wraparound. */
-
 /**
- * Checks whether the pak of the menu channel changed.
- * @param record pak menu.
- * @return zero.
- * @behavior Does nothing once the prompt is accepted. Otherwise it raises the status prompt when the pak of the menu channel was swapped.
+ * Watches the menu's controller port for a swapped pak; same logic as Timer_CheckMenuPakChange, used by a different
+ * menu entry.
+ * @param record Pak menu.
+ * @return g_pakMenuPromptAccepted: 0 while nothing has been raised, nonzero once a prompt is accepted.
+ * @behavior Does nothing further once the flag is set or when the channel is -1. When Control_PeekPakChange reports
+ * a change, runs Snapshot_CheckStatusPrompt (which probes the pak, consumes the change and may open a dialog) and
+ * sets g_pakMenuPromptAccepted on a nonzero result.
  */
 s32 Timer_CheckChangedMenuChannel(struct Shared_PakMenu *record) {
     if (g_pakMenuPromptAccepted == 0) {
@@ -518,10 +542,11 @@ s32 Timer_CheckChangedMenuChannel(struct Shared_PakMenu *record) {
 }
 
 /**
- * Latches a controller request from the start button.
- * @param record request view.
- * @return nonzero once a request is latched.
- * @behavior Latches on the first press of the start button and stays latched until it is cleared.
+ * Latches a one time request the first time Start is seen on the entry's controller.
+ * @param record Menu entry whose extra pointer is the controller profile. MUST be valid.
+ * @return g_pakRequestLatched.
+ * @behavior When the Start button bit (0x1000) is set and g_pakStartButtonLatched is clear, sets both
+ * g_pakRequestLatched and g_pakStartButtonLatched to 1.
  */
 s32 Timer_LatchControllerRequest(struct MenuBuildEntry *record) {
     if ((((struct ControllerProfile *)record->extra)->buttons & 0x1000) && g_pakStartButtonLatched == 0) {
@@ -532,10 +557,13 @@ s32 Timer_LatchControllerRequest(struct MenuBuildEntry *record) {
 }
 
 /**
- * Updates the pak manager status each frame.
- * @param menu pak manager menu.
- * @return nonzero once a request is latched.
- * @behavior Commits the session inputs and tracks pak changes while no request is latched, and asks for a recheck when the pak is usable.
+ * Per frame update of the pak manager: polls input and pak insertion, then decides whether the menu may proceed.
+ * @param menu Pak manager menu, passed on to Snapshot_CheckStatusPrompt.
+ * @return g_pakMenuPromptAccepted.
+ * @behavior While g_pakRequestLatched is clear, commits controller inputs and tracks pak changes; if still clear,
+ * sets g_pakRecheckRequested when g_pakUsable is set, clears g_pakScanActive and sets g_pakMenuPromptAccepted. If
+ * the accepted flag is still clear and a chosen port reports a pak change whose status check is nonzero, clears
+ * g_pakScanActive and sets the flag.
  */
 s32 Timer_UpdateManagerStatus(void *menu) {
     if (g_pakRequestLatched == 0) {
@@ -559,11 +587,11 @@ s32 Timer_UpdateManagerStatus(void *menu) {
 }
 
 /**
- * Gives the working channel and its status.
- * @param record channel view.
- * @param out receives the channel.
- * @return the status of the channel.
- * @behavior Uses the scanned port when a scan picked one and the menu's port otherwise.
+ * Reports which controller port a menu entry works on, along with its selection value.
+ * @param record Menu entry whose extra pointer is the pak menu slot; used only without a scanned channel.
+ * @param out Receives the port. MUST be non-null.
+ * @return 0 while g_pakUseScannedChannel is set, otherwise record->selection.
+ * @behavior Writes *out with g_introSelectedItem (possibly -1) or the slot's controller port.
  */
 s32 Timer_GetChannelAndResult(struct MenuBuildEntry *record, s32 *out) {
     s32 value;
@@ -581,9 +609,11 @@ s32 Timer_GetChannelAndResult(struct MenuBuildEntry *record, s32 *out) {
 }
 
 /**
- * Probes the pak of the menu channel.
- * @param record pak menu.
- * @behavior Probes the scanned port when a scan picked one and the menu's own port otherwise.
+ * Refreshes the cached pak state of the port a pak menu works with.
+ * @param record Pak menu. record->owner MUST be valid unless a scanned channel is in use.
+ * @behavior Calls Note_ProbeStatus on g_introSelectedItem while g_pakUseScannedChannel is set, otherwise on the
+ * owner's port.
+ * @hazard A scanned channel of -1 is passed through unchecked and indexes before the per port tables.
  */
 void Timer_ProbeMenuChannel(struct Shared_PakMenu *record) {
     s32 value;
@@ -597,10 +627,11 @@ void Timer_ProbeMenuChannel(struct Shared_PakMenu *record) {
 }
 
 /**
- * Returns from the pak menu to the world menu.
- * @param owner menu owner, not used.
- * @param object controller whose pak is switched off.
- * @behavior Turns off the controller pak and selects the world menu entry.
+ * Leaves the pak menu: disables the pak of a port and makes the world's stored menu selection current.
+ * @param owner Not used.
+ * @param object Controller port number (0 to 3) passed in a pointer argument.
+ * @behavior Clears the port's pak enabled flag, then calls Scene_SetSelection on g_world with selectionValues[3]
+ * and mode 2, which freezes the scene and plays the selection sound unless the value is 999.
  */
 void Timer_ReturnToWorldMenu(void *owner, void *object) {
     Control_DisableControllerPak(object);
@@ -608,13 +639,16 @@ void Timer_ReturnToWorldMenu(void *owner, void *object) {
 }
 
 /**
- * Looks for a note by its game name.
- * @param callerContext caller context, not used.
- * @param rightString name to match.
- * @param index controller port.
- * @param noteIndexOut receives the slot of the match.
- * @return zero when found, otherwise nonzero.
- * @behavior Decodes the name of each of the 16 slots and stops at the first match.
+ * Searches the cached note table of a port for a note with the given decoded name.
+ * @param callerContext Not used.
+ * @param rightString Terminated text to match.
+ * @param index Controller port, 0 to 3.
+ * @param noteIndexOut Receives the first matching slot; MAY be null. Unchanged when nothing matches.
+ * @return 1 when a note matches, otherwise 0.
+ * @behavior Decodes the first 15 characters of each of the 16 slot names and compares them exactly. Reads cached
+ * data only.
+ * @hazard The result of Note_GetNoteGameName is ignored. The port MUST be ready, otherwise an uninitialized pointer
+ * is decoded.
  */
 s32 Timer_FindNoteByGameName(void *callerContext, void *rightString, s32 index, s32 *noteIndexOut) {
     char game_name[16];
@@ -632,11 +666,11 @@ s32 Timer_FindNoteByGameName(void *callerContext, void *rightString, s32 index, 
 }
 
 /**
- * Gives the prompt text of a prompt kind.
- * @param promptOwner prompt owner, not used.
- * @param kind prompt kind.
- * @return the prompt text, or the first prompt for an unknown kind.
- * @behavior Maps each kind to its own text.
+ * Gives the prompt text that names a controller port.
+ * @param promptOwner Not used.
+ * @param kind Controller port, 0 to 3.
+ * @return g_pakControllerPortPrompts[kind], or entry 0 for any other value.
+ * @behavior Reads the prompt table only.
  */
 char *Timer_GetPromptByKind(int promptOwner, int kind) {
     switch (kind) {
@@ -653,10 +687,10 @@ char *Timer_GetPromptByKind(int promptOwner, int kind) {
 }
 
 /**
- * Chooses the channel whose prompt is shown: the scanned channel while one is in use, otherwise the port of the
- * menu's owner.
- * @param menu Pak menu.
- * @param channel Receives the channel.
+ * Gets the controller port whose prompt is shown.
+ * @param menu Pak menu. menu->owner MUST be valid unless a scanned channel is in use.
+ * @param channel Receives g_introSelectedItem while g_pakUseScannedChannel is set, otherwise the owner's port.
+ * @behavior Writes *channel only.
  */
 static inline void Pak_GetPromptChannel_timerGetprompttext(struct Shared_PakMenu *menu, s32 *channel) {
     if (g_pakUseScannedChannel != 0) {
@@ -667,9 +701,10 @@ static inline void Pak_GetPromptChannel_timerGetprompttext(struct Shared_PakMenu
 }
 
 /**
- * Chooses the prompt that names a controller port.
- * @param channel Controller channel. An unknown channel gives the first port.
- * @return The prompt text.
+ * Selects the prompt text that names a controller port.
+ * @param channel Controller port.
+ * @return g_pakControllerPortPrompts entry 1, 2 or 3 for that port, otherwise entry 0.
+ * @behavior Reads the prompt table only.
  */
 static inline char *Pak_GetChannelPrompt_timerGetprompttext(s32 channel) {
     char *prompt;
@@ -692,10 +727,12 @@ static inline char *Pak_GetChannelPrompt_timerGetprompttext(s32 channel) {
 }
 
 /**
- * Gives the prompt text for the current pak menu mode.
- * @param menu pak menu.
- * @return the prompt text.
- * @behavior Picks the text from the save or load mode and the state of the pak on the menu channel.
+ * Picks the prompt text that belongs to the active pak menu mode.
+ * @param menu Pak menu, used only to find the port in profile save mode.
+ * @return In save mode, the port prompt when g_pakProfileLoadMode_de is set, else null. In load mode,
+ * g_pakStatusPromptAlternate when that flag is set, else g_controllerPakNotReadyDialogResource. Otherwise
+ * g_pakDialogPromptScannedChannel with a scanned channel, else null.
+ * @behavior Reads the mode flags only; the pak itself is not accessed.
  */
 char *Timer_GetPromptText(struct Shared_PakMenu *menu) {
     s32 channel;
@@ -720,10 +757,11 @@ char *Timer_GetPromptText(struct Shared_PakMenu *menu) {
 }
 
 /**
- * Finds the next controller port that has a usable pak.
- * @param currentChannel port to start after, or -1 to start at the first.
- * @return the next usable port.
- * @behavior Wraps from port 3 to port 0 and tries each port at most once.
+ * Finds the next controller port with a usable Controller Pak, for cycling through ports.
+ * @param currentChannel Port to start after, or -1 to start at port 0.
+ * @return The first port whose status is not -2, or -1 when all four report -2. The current port is tried last.
+ * @behavior Probes up to four ports with Note_ProbeStatus, wrapping from 3 to 0, which updates their cached pak
+ * state. g_introSelectedItem is not changed.
  */
 s32 Timer_FindNextAvailableChannel(s32 currentChannel) {
     s32 channel = 0;
@@ -756,10 +794,12 @@ s32 Timer_FindNextAvailableChannel(s32 currentChannel) {
 /* The EU builds compile a different original body for Timer_UpdateManagerChannelLabel; each version keeps its own. */
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
 /**
- * Refreshes the channel label of the pak manager.
- * @param field text field to fill.
- * @return zero.
- * @behavior Picks the profile or snapshot label of the current save or load mode and writes the channel number into it.
+ * Sets the pak manager's channel label for the current mode, writing the scanned port number into it.
+ * @param field Label entry to update.
+ * @return Always 0.
+ * @behavior In save mode picks the profile or snapshot channel label. Otherwise, with a scanned channel, selects
+ * the numbered label and overwrites the last character of its line, editing the string in place, with the port
+ * number plus one. Without either, leaves the entry unchanged.
  */
 s32 Timer_UpdateManagerChannelLabel(struct Field *field) {
     char *text;
@@ -781,12 +821,13 @@ s32 Timer_UpdateManagerChannelLabel(struct Field *field) {
 #endif
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-/* Points an option field at its text: when g_pakSaveMenuActiveDe is set, g_pakSaveMenuProfileChannelLabels if g_pakProfileLoadMode_de is set and g_pakSaveMenuSnapshotChannelLabels if not; otherwise, when g_pakUseScannedChannel is set, the table g_pakScannedChannelNumberLabelsByLanguage, formatting its entry for the byte g_languageIndex_TimerGetprompttext with g_pakChannelNumberFormat and g_introSelectedItem plus one from one byte before the length Menu_CountLineChars reports; returns zero. */
 /**
- * Refreshes the channel label of the pak manager in the selected language.
- * @param field text field to fill.
- * @return zero.
- * @behavior Picks the profile or snapshot label of the current save or load mode and writes the channel number into it.
+ * Sets the pak manager's channel label for the current mode, writing the scanned port number into it.
+ * @param field Label entry to update.
+ * @return Always 0.
+ * @behavior In save mode picks the profile or snapshot channel label. Otherwise, with a scanned channel, selects
+ * the numbered label and overwrites the last character of its current language string, in place, with the port
+ * number plus one. Without either, leaves the entry unchanged.
  */
 s32 Timer_UpdateManagerChannelLabel(struct Field *field) {
     char **table;
@@ -820,11 +861,13 @@ done:
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
 /**
- * Refreshes the owner channel label.
- * @param field text field to fill.
- * @param pThis pak menu.
- * @return zero.
- * @behavior Shows the unlocked level label when a scan picked the channel and the label of the menu's own port otherwise.
+ * Sets a pak menu's channel label, showing the owner's port number when no scanned channel is in use.
+ * @param field Label entry to update.
+ * @param pThis Pak menu; its owner MUST be valid when no scanned channel is in use.
+ * @return Always 0.
+ * @behavior With a scanned channel, sets the text to g_unlockedLevelResultLabel. Otherwise selects
+ * g_pakOwnerChannelLabels, takes the entry for the game's language and overwrites the last character of the line
+ * with the port number plus one, editing the string in place.
  */
 s32 Timer_UpdateOwnerChannelLabel(struct Field *field, Shared_PakMenu *pThis) {
     char *text;
@@ -844,16 +887,15 @@ s32 Timer_UpdateOwnerChannelLabel(struct Field *field, Shared_PakMenu *pThis) {
 #endif
 
 #if !(defined(VERSION_EU) || defined(VERSION_EU_X))
-/* Uses the fixed option text while the mode flag is set. Otherwise formats
- * one more than the holder's signed option byte into the editable text,
- * one byte before the length returned by the item text helper. */
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
 /**
- * Refreshes the owner channel label.
- * @param field text field to fill.
- * @param holder pak menu.
- * @return zero.
- * @behavior Shows the unlocked level label when a scan picked the channel and the label of the menu's own port otherwise.
+ * Sets a pak menu's channel label, showing the owner's port number when no scanned channel is in use.
+ * @param field Label entry to update.
+ * @param holder Pak menu; its owner MUST be valid when no scanned channel is in use.
+ * @return Always 0.
+ * @behavior With a scanned channel, sets the text to g_unlockedLevelResultLabel. Otherwise selects
+ * g_pakOwnerChannelLabelFixed and overwrites the last character of the line with the port number plus one, editing
+ * the string in place.
  */
 s32 Timer_UpdateOwnerChannelLabel(LayeredText *field, struct Shared_PakMenu *holder) {
     char *text;
@@ -875,13 +917,14 @@ s32 Timer_UpdateOwnerChannelLabel(LayeredText *field, struct Shared_PakMenu *hol
 #endif
 #endif
 
-/* Selects a menu field's label table from the connection mode and the option index. */
 /**
- * Refreshes the label of the chosen operation.
- * @param field text field to fill.
- * @param optionPtr chosen option.
- * @return zero.
- * @behavior Picks the label of the load or save operation that matches the chosen option.
+ * Sets the choice label that fits the pak operation mode and the selected option.
+ * @param field Menu entry whose text is set.
+ * @param optionPtr Selected option number. MUST be non-null.
+ * @return Always 0.
+ * @behavior In load mode picks the profile or snapshot load label. In save mode, options 3 to 18 give the note slot
+ * label, 21 gives g_unlockedLevelResultLabel, others the profile or snapshot save label. Otherwise a scanned
+ * channel gives the scanned label, and without one the text is left unchanged.
  */
 s32 Timer_UpdateOperationChoiceLabel(struct Field *field, s16 *optionPtr) {
     s32 option;
@@ -919,10 +962,11 @@ done:
 }
 
 /**
- * Sets the heading of the pak manager.
- * @param record menu entry to update.
- * @return zero.
- * @behavior Uses the scanned channel heading when a scan picked the channel and leaves the entry unchanged otherwise.
+ * Gives the pak manager its scanned channel heading.
+ * @param record Menu entry to update.
+ * @return Always 0.
+ * @behavior Sets record->resource to g_pakScannedChannelManagerHeading while g_pakUseScannedChannel is set,
+ * otherwise changes nothing.
  */
 s32 Timer_SetManagerHeading(struct MenuBuildEntry *record) {
     if (g_pakUseScannedChannel != 0) {
@@ -932,26 +976,27 @@ s32 Timer_SetManagerHeading(struct MenuBuildEntry *record) {
 }
 
 /**
- * Turns on the alternate pak prompt.
- * @behavior Makes the alternate prompt labels and dialog the ones in use.
+ * Switches the pak screen to its alternate prompt variant.
+ * @behavior Sets g_pakAlternateOptionEnabled to 1, which selects the alternate labels and the ready dialog.
  */
 void Timer_EnableAlternatePrompt(void) {
     g_pakAlternateOptionEnabled = 1;
 }
 
 /**
- * Turns off the alternate pak prompt.
- * @behavior Makes the normal prompt labels and dialog the ones in use.
+ * Switches the pak screen back to its normal prompt variant.
+ * @behavior Sets g_pakAlternateOptionEnabled to 0.
  */
 void Timer_DisableAlternatePrompt(void) {
     g_pakAlternateOptionEnabled = 0;
 }
 
 /**
- * Chooses the prompt label that matches the alternate prompt state.
- * @param field text field to fill.
- * @return zero.
- * @behavior Shows the note label slots while the alternate prompt is on and the default label otherwise.
+ * Sets the prompt label that matches the alternate prompt state.
+ * @param field Menu entry whose text is set.
+ * @return Always 0.
+ * @behavior Sets field->text to g_pakNoteLabelSlots while g_pakAlternateOptionEnabled is set, otherwise to
+ * g_pakAlternatePromptDefaultLabel.
  */
 s32 Timer_UpdateAlternatePromptLabel(struct MenuBuildEntry *field) {
     if (g_pakAlternateOptionEnabled != 0) {
@@ -963,10 +1008,12 @@ s32 Timer_UpdateAlternatePromptLabel(struct MenuBuildEntry *field) {
 }
 
 /**
- * Chooses the difficulty label of the previewed save.
- * @param out menu entry to update.
- * @return zero.
- * @behavior Maps the depth value of the preview to its difficulty label, and to the easy label for an unknown depth.
+ * Shows the difficulty of the save being previewed.
+ * @param out Menu entry whose resource is set.
+ * @return Always 0.
+ * @behavior Reads the preview depth of g_controllerPakSnapshotPayload and sets out->resource to the normal label
+ * for 16, the hard text for 32, and the easy label for 8 or any other value.
+ * @hazard The snapshot payload MUST be loaded.
  */
 int Timer_UpdatePreviewDepthLabel(MenuBuildEntry *out) {
     switch (g_controllerPakSnapshotPayload->preview.depth) {
@@ -985,10 +1032,12 @@ int Timer_UpdatePreviewDepthLabel(MenuBuildEntry *out) {
 }
 
 /**
- * Writes the page count of the previewed save into a field.
- * @param field text field to fill.
- * @return zero.
- * @behavior Formats the preview size in 256 byte pages into the field text.
+ * Writes the size of the previewed save, in 256 byte pages, into the end of a label.
+ * @param field Label whose current language text is edited. The first line MUST be at least 3 characters.
+ * @return Always 0.
+ * @behavior Formats the preview value shifted right by 8 with g_pakPaddedCountFormat over the last 3 characters of
+ * the line, modifying the string in place.
+ * @hazard g_controllerPakSnapshotPayload MUST be loaded.
  */
 s32 Timer_FormatPreviewPageCount(struct Field *field) {
     s32 value = g_controllerPakSnapshotPayload->preview.value >> 8;
@@ -1003,9 +1052,6 @@ s32 Timer_FormatPreviewPageCount(struct Field *field) {
     return 0;
 }
 
-/* Formats a field of the structure g_controllerPakSnapshotPayload points to into a field's text
-   (the current menu language's text in the EU builds) with the format string, two bytes before
-   the length Menu_CountLineChars reports, and returns zero. */
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 #define PREVIEW_VALUE_FORMAT g_pakTimerPreviewValueFormat
 #else
@@ -1013,10 +1059,12 @@ s32 Timer_FormatPreviewPageCount(struct Field *field) {
 #endif
 
 /**
- * Writes a preview value of the previewed save into a field.
- * @param field text field to fill.
- * @return zero.
- * @behavior Formats the preview value into the field text in the selected language.
+ * Writes a numeric value of the previewed save into the end of a label.
+ * @param field Label whose current language text is edited. The first line MUST be at least 2 characters.
+ * @return Always 0.
+ * @behavior Formats the payload's previewText value over the last 2 characters of the line, modifying the string in
+ * place.
+ * @hazard g_controllerPakSnapshotPayload MUST be loaded.
  */
 s32 Timer_FormatPreviewValue(struct Field *field) {
     s32 value = g_controllerPakSnapshotPayload->previewText.value;
@@ -1031,11 +1079,13 @@ s32 Timer_FormatPreviewValue(struct Field *field) {
 }
 #undef PREVIEW_VALUE_FORMAT
 
-/* Stores 1 in g_pakProfileLoaded and 0 in g_pakUseDefaultPreviewLabels. */
 /**
- * Classifies the active actor kind for the preview.
- * @return the classification of the active actor kind.
- * @behavior Reads the active actor kind and changes nothing.
+ * Label callback that classifies the previewed save's handle and discards the answer.
+ * @return Always 0.
+ * @behavior Passes the preview handle to the resource range classifier (the menu code classifier in the German
+ * build). The result is ignored and nothing is written.
+ * @note The classifier has no side effects, so the call has no observable effect. g_controllerPakSnapshotPayload
+ * MUST be loaded.
  */
 s32 Timer_DispatchPreviewHandle(void) {
 
@@ -1048,14 +1098,13 @@ Pickup_ClassifyMenuCode
     return 0;
 }
 
-/* Formats the three position floats of the pak preview g_controllerPakSnapshotPayload points to,
-   truncated to integers, into a field's text with the format g_pakFormatDottedTriple_TimerFormatpreviewdottedtriple, into the last nine characters of the field text (the
-   length Menu_CountLineChars reports). Returns zero. */
 /**
- * Writes a three part preview value into a field.
- * @param field text field to fill.
- * @return zero.
- * @behavior Formats the x, y and z values of the preview as one dotted number into the field text.
+ * Writes the three position values of the previewed save as one dotted number at the end of a label.
+ * @param field Label whose current language text is edited. The first line MUST be at least 9 characters.
+ * @return Always 0.
+ * @behavior Truncates the preview x, y and z to integers and formats them in the order z, y, x over the last 9
+ * characters of the line, modifying the string in place.
+ * @hazard g_controllerPakSnapshotPayload MUST be loaded.
  */
 s32 Timer_FormatPreviewDottedTriple(struct Field *field) {
     s32 x = g_controllerPakSnapshotPayload->preview.x;
@@ -1078,10 +1127,11 @@ s32 Timer_FormatPreviewDottedTriple(struct Field *field) {
 }
 
 /**
- * Chooses the action label that matches the alternate prompt state.
- * @param field text field to fill.
- * @return zero.
- * @behavior Shows the alternate action label while the alternate prompt is on and the normal one otherwise.
+ * Sets the action label that matches the alternate prompt state.
+ * @param field Menu entry whose text is set.
+ * @return Always 0.
+ * @behavior Sets field->text to g_pakAlternateActionLabel while g_pakAlternateOptionEnabled is set, otherwise to
+ * g_pakActionLabel.
  */
 s32 Timer_UpdateAlternateActionLabel(struct MenuBuildEntry *field) {
     if (g_pakAlternateOptionEnabled != 0) {
@@ -1093,11 +1143,12 @@ s32 Timer_UpdateAlternateActionLabel(struct MenuBuildEntry *field) {
 }
 
 /**
- * Opens the prompt of the selected row.
- * @param owner menu owner, not used.
- * @param record selected row.
- * @return one.
- * @behavior Opens the ready dialog while the alternate prompt is on and the row's own dialog otherwise.
+ * Opens the dialog for the selected row, replaced by the pak ready dialog in the alternate prompt state.
+ * @param owner Not used.
+ * @param record Selected menu, whose player, input and extraArgument (the row's dialog definition) are used.
+ * @return Always 1.
+ * @behavior Calls Menu_OpenDialog on g_matchEndingTeamWheelClose with g_controllerPakReadyDialogResource while
+ * g_pakAlternateOptionEnabled is set, otherwise with record->extraArgument.
  */
 s32 Timer_OpenSelectedPrompt(void *owner, struct MenuBuildState *record) {
     do {
@@ -1111,8 +1162,8 @@ s32 Timer_OpenSelectedPrompt(void *owner, struct MenuBuildState *record) {
 }
 
 /**
- * Turns on the loaded profile preview.
- * @behavior Marks a profile as loaded and shows its own labels instead of the defaults.
+ * Marks that a profile has been loaded so the preview shows the profile label.
+ * @behavior Sets g_pakProfileLoaded to 1 and clears g_pakUseDefaultPreviewLabels.
  */
 void Timer_EnableProfilePreview(void) {
     g_pakProfileLoaded = 1;
@@ -1120,8 +1171,8 @@ void Timer_EnableProfilePreview(void) {
 }
 
 /**
- * Turns off the loaded profile preview.
- * @behavior Marks no profile as loaded and stops showing the default labels.
+ * Returns the preview to its selected-entry labelling.
+ * @behavior Clears both g_pakProfileLoaded and g_pakUseDefaultPreviewLabels.
  */
 void Timer_ClearProfilePreview(void) {
     g_pakProfileLoaded = 0;
@@ -1129,9 +1180,10 @@ void Timer_ClearProfilePreview(void) {
 }
 
 /**
- * Disables the preview rows and shows the default labels.
- * @param record preview selection rows.
- * @behavior Makes both target rows not selectable and marks no profile as loaded.
+ * Disables two preview rows and switches the preview to its default label.
+ * @param record Menu holding the rows. Entries 4 and 5 MUST exist.
+ * @behavior Clears flag bits 0x01800000 of entries 4 and 5, clears g_pakProfileLoaded and sets
+ * g_pakUseDefaultPreviewLabels.
  */
 void Timer_DisablePreviewSelection(struct MenuBuildState *record) {
     record->entries[4].flags &= ~0x01800000;
@@ -1141,10 +1193,11 @@ void Timer_DisablePreviewSelection(struct MenuBuildState *record) {
 }
 
 /**
- * Chooses the kind label of the preview.
- * @param field text field to fill.
- * @return zero.
- * @behavior Shows the profile label once a profile is loaded, the default label while defaults show, and the selected label otherwise.
+ * Sets the preview's kind label from the profile preview state.
+ * @param field Menu entry whose text is set.
+ * @return Always 0.
+ * @behavior Uses the profile label while g_pakProfileLoaded is set, else the default label while
+ * g_pakUseDefaultPreviewLabels is set, else the selected label.
  */
 s32 Timer_UpdatePreviewKindLabel(struct MenuBuildEntry *field) {
     if (g_pakProfileLoaded != 0) {
