@@ -18,17 +18,17 @@ None.
 short SoundInfo_GetGroup(void *soundDescriptor);
 ```
 
-Returns the sound group of a descriptor.
+Returns the sound index that the descriptor plays.
 
 Behavior:
 
-- Reads the group field.
+- Reads the group field. Reads the descriptor only; no side effects.
 
 Parameters:
 
-- `soundDescriptor`: Sound descriptor.
+- `soundDescriptor`: SoundDescriptor to read; MUST be non-null.
 
-Returns: The group.
+Returns: The signed 16 bit group value, used by the voice player as the index into the sound bank's first instrument.
 
 ### SoundInfo_GetSample
 
@@ -36,17 +36,17 @@ Returns: The group.
 short SoundInfo_GetSample(void *desc);
 ```
 
-Returns the sample id of a descriptor.
+Returns the descriptor's sample field.
 
 Behavior:
 
-- Reads the sample field.
+- Reads the sample field. Reads the descriptor only; no side effects.
 
 Parameters:
 
-- `desc`: Sound descriptor.
+- `desc`: SoundDescriptor to read; MUST be non-null.
 
-Returns: The sample id.
+Returns: The signed 16 bit sample value.
 
 ### SoundInfo_GetPriority
 
@@ -54,17 +54,17 @@ Returns: The sample id.
 int SoundInfo_GetPriority(void *object);
 ```
 
-Return the sound's playback priority.
+Returns the descriptor's playback priority.
 
 Behavior:
 
-- Reads the priority field.
+- Reads the priority field. Reads the descriptor only; no side effects.
 
 Parameters:
 
-- `object`: Sound descriptor.
+- `object`: SoundDescriptor to read; MUST be non-null.
 
-Returns: The priority.
+Returns: The priority, a signed byte sign-extended.
 
 ### SoundInfo_GetMode
 
@@ -72,17 +72,17 @@ Returns: The priority.
 int SoundInfo_GetMode(SoundDescriptor *note);
 ```
 
-Return the sound's playback mode.
+Returns the descriptor's play chance in percent.
 
 Behavior:
 
-- Reads the mode field.
+- Reads the mode field. Reads the descriptor only; no side effects.
 
 Parameters:
 
-- `note`: Sound descriptor.
+- `note`: SoundDescriptor to read; MUST be non-null.
 
-Returns: The mode.
+Returns: The mode byte sign-extended. The voice player always plays the sound at 100 and otherwise plays it only when a random roll of 0 to 99 is below this value.
 
 ### SoundInfo_GetPitchPresetId
 
@@ -90,17 +90,17 @@ Returns: The mode.
 int SoundInfo_GetPitchPresetId(char *object);
 ```
 
-Return the pitch preset id of the sound.
+Returns the descriptor's pitch preset id.
 
 Behavior:
 
-- Reads the pitch preset field.
+- Reads the pitchPresetId field. Reads the descriptor only; no side effects.
 
 Parameters:
 
-- `object`: Sound descriptor.
+- `object`: SoundDescriptor to read; MUST be non-null.
 
-Returns: The preset id.
+Returns: The signed 16 bit preset id, sign-extended.
 
 ### SoundInfo_GetPreset
 
@@ -108,17 +108,17 @@ Returns: The preset id.
 short SoundInfo_GetPreset(void *soundDescriptor);
 ```
 
-Returns the preset of a descriptor.
+Returns the descriptor's preset index.
 
 Behavior:
 
-- Reads the preset field.
+- Reads the preset field. Reads the descriptor only; no side effects.
 
 Parameters:
 
-- `soundDescriptor`: Sound descriptor.
+- `soundDescriptor`: SoundDescriptor to read; MUST be non-null.
 
-Returns: The preset.
+Returns: The index of the audio metadata section four entry that seeds the voice pitch angles, or -1 for none.
 
 ### SoundInfo_GetPan
 
@@ -126,17 +126,17 @@ Returns: The preset.
 unsigned int SoundInfo_GetPan(void *soundDescriptor);
 ```
 
-Return the stereo pan, stored in the top two bits of the flags halfword.
+Returns the pan mode held in the top two bits of the descriptor flags.
 
 Behavior:
 
-- Returns the flag word shifted right by 14 bits.
+- Reads the flags halfword and shifts it right by 14 bits. Reads the descriptor only; no side effects.
 
 Parameters:
 
-- `soundDescriptor`: Sound descriptor.
+- `soundDescriptor`: SoundDescriptor to read; MUST be non-null.
 
-Returns: The pan mode.
+Returns: The pan mode, 0 to 3.
 
 ### SoundInfo_GetPitch
 
@@ -144,17 +144,17 @@ Returns: The pan mode.
 signed char SoundInfo_GetPitch(void *desc);
 ```
 
-Returns the pitch of a descriptor.
+Returns the descriptor's pitch offset.
 
 Behavior:
 
-- Reads the pitch field.
+- Reads the pitch field. Reads the descriptor only; no side effects.
 
 Parameters:
 
-- `desc`: Sound descriptor.
+- `desc`: SoundDescriptor to read; MUST be non-null.
 
-Returns: The pitch.
+Returns: The signed byte pitch offset.
 
 ### SoundInfo_GetEnvelopeFlag
 
@@ -162,17 +162,17 @@ Returns: The pitch.
 signed char SoundInfo_GetEnvelopeFlag(void *object);
 ```
 
-Return the envelope flag byte of the sound.
+Returns the descriptor's envelope flag byte.
 
 Behavior:
 
-- Reads the envelope flag field.
+- Reads the envelopeFlag field. Reads the descriptor only; no side effects.
 
 Parameters:
 
-- `object`: Sound descriptor.
+- `object`: SoundDescriptor to read; MUST be non-null.
 
-Returns: The envelope flag.
+Returns: The signed envelope flag byte.
 
 ### SoundInfo_GetYaw
 
@@ -180,17 +180,17 @@ Returns: The envelope flag.
 int SoundInfo_GetYaw(void *object);
 ```
 
-Return the sound's yaw.
+Returns the descriptor's base value for the voice pitch heading.
 
 Behavior:
 
-- Reads the yaw field.
+- Reads the yaw field. Reads the descriptor only; no side effects.
 
 Parameters:
 
-- `object`: Sound descriptor.
+- `object`: SoundDescriptor to read; MUST be non-null.
 
-Returns: The yaw.
+Returns: The signed 16 bit yaw value, sign-extended.
 
 ### SoundInfo_GetFlags
 
@@ -198,17 +198,17 @@ Returns: The yaw.
 unsigned short SoundInfo_GetFlags(void *soundDescriptor);
 ```
 
-Returns the flags of a descriptor.
+Returns the descriptor's sound flags without the pan bits.
 
 Behavior:
 
-- Returns the flag word masked to its low 14 bits.
+- Reads the flags halfword and masks it to its low 14 bits. Reads the descriptor only; no side effects.
 
 Parameters:
 
-- `soundDescriptor`: Sound descriptor.
+- `soundDescriptor`: SoundDescriptor to read; MUST be non-null.
 
-Returns: The flags.
+Returns: The flag bits, 0 to 0x3FFF.
 
 ### SoundInfo_GetX
 
@@ -216,17 +216,17 @@ Returns: The flags.
 short SoundInfo_GetX(SoundDescriptor *controller);
 ```
 
-Returns the x field of a descriptor.
+Returns the first bound of the descriptor's random pitch offset.
 
 Behavior:
 
-- Reads the x field.
+- Reads the x field. Reads the descriptor only; no side effects.
 
 Parameters:
 
-- `controller`: Sound descriptor.
+- `controller`: SoundDescriptor to read; MUST be non-null.
 
-Returns: The x value.
+Returns: The signed 16 bit x value.
 
 ### SoundInfo_GetY
 
@@ -234,17 +234,17 @@ Returns: The x value.
 int SoundInfo_GetY(SoundDescriptor *object);
 ```
 
-Return the sound's Y position.
+Returns the second bound of the descriptor's random pitch offset.
 
 Behavior:
 
-- Reads the y field.
+- Reads the y field. Reads the descriptor only; no side effects.
 
 Parameters:
 
-- `object`: Sound descriptor.
+- `object`: SoundDescriptor to read; MUST be non-null.
 
-Returns: The y value.
+Returns: The signed 16 bit y value, sign-extended.
 
 ### SoundInfo_GetReservedHalf
 
@@ -252,17 +252,17 @@ Returns: The y value.
 int SoundInfo_GetReservedHalf(void *soundDescriptor);
 ```
 
-Return the reserved halfword of the sound descriptor.
+Returns the descriptor's reserved halfword.
 
 Behavior:
 
-- Reads the reserved half word field.
+- Reads the reservedHalf field. Reads the descriptor only; no side effects.
 
 Parameters:
 
-- `soundDescriptor`: Sound descriptor.
+- `soundDescriptor`: SoundDescriptor to read; MUST be non-null.
 
-Returns: The reserved value.
+Returns: The signed 16 bit value, sign-extended.
 
 ---
 

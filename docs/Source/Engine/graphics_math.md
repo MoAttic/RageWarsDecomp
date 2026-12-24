@@ -32,13 +32,13 @@ Transforms an axis-aligned box by a matrix.
 
 Behavior:
 
-- Starts the new minimum and maximum at the matrix translation and, for every matrix entry, adds the smaller of its products with the old minimum and maximum to the new minimum and the larger to the new maximum.
+- Starts both new bounds at the matrix translation and, for each upper 3x3 entry, adds the smaller of its products with the old bounds to the minimum and the larger to the maximum.
 
 Parameters:
 
 - `m`: Transform matrix.
 - `box`: Source box.
-- `out`: Receives the bounds of the transformed box.
+- `out`: Receives the bounds of the transformed box; MAY equal box.
 
 ### Graphu64_InvertAffineMatrix
 
@@ -46,16 +46,16 @@ Parameters:
 void Graphu64_InvertAffineMatrix(f32 *out, f32 *m);
 ```
 
-Invert a row-major affine 4x4 transform, copying singular inputs unchanged.
+Inverts a row-major affine 4x4 transform, copying a singular input unchanged.
 
 Behavior:
 
-- Writes the inverse of the affine matrix, or a copy of the source when its linear block has a zero determinant.
+- Inverts the upper 3x3 block through its determinant and adjugate, derives the inverse translation and writes 0, 0, 0, 1 to the last column. A determinant of exactly zero copies all 16 floats of the source.
 
 Parameters:
 
-- `out`: Destination for the 16-float inverse; it must not overlap `m`.
-- `m`: Source matrix stored as four contiguous rows. Its last column is (0, 0, 0, 1), its final row holds translation, and it transforms row vectors. Computes the determinant and adjugate of the upper-left 3x3 linear block, scales them by the reciprocal determinant, then derives the inverse translation as -translation * inverse_linear. If the determinant is exactly zero, all 16 source elements are copied to `out` instead. Game role: Callers invert model or camera transforms so positions can be moved from world space into object-local or view space for spatial and rendering calculations.
+- `out`: Receives the 16 floats of the inverse; MUST NOT overlap m.
+- `m`: Affine matrix with last column 0, 0, 0, 1 and translation in the last row.
 
 ### Graphu64_ComputeViewMatrix
 
@@ -63,11 +63,13 @@ Parameters:
 void Graphu64_ComputeViewMatrix(MatrixF *mtx, CVector3 *eye, CVector3 *target, CVector3 *up);
 ```
 
+Pointer hazard: The up axis is normalised without a zero check.
+
 Builds a look-at view matrix.
 
 Behavior:
 
-- The forward axis is the normalised direction from the target back to the eye, the right axis is the normalised cross product of up and forward, and the true up axis is their normalised cross product. Each is written as a matrix column with the negated eye projections as the translation row. A forward or right axis that is too short falls back to the x axis.
+- The forward axis points from the target back to the eye, right is up cross forward and true up is forward cross right, all normalised. They fill the columns, with negated eye projections in the translation row. A forward or right axis of length 0.001 or less becomes the x axis.
 
 Parameters:
 
@@ -81,6 +83,8 @@ Parameters:
 ```c
 void Graphu64_MultiplyAffineMatrices(f32 *out, f32 *left, f32 *right);
 ```
+
+Pointer hazard: out MUST NOT overlap left or right.
 
 Multiplies two affine 4x4 matrices.
 
@@ -99,6 +103,8 @@ Parameters:
 ```c
 void Graphu64_MultiplyMatrices(f32 *out, f32 *left, f32 *right);
 ```
+
+Pointer hazard: out MUST NOT overlap left or right.
 
 Multiplies two full 4x4 matrices.
 
@@ -124,7 +130,7 @@ Packs a float matrix into the split 16.16 fixed-point form.
 
 Behavior:
 
-- Converts the 16 matrix elements two at a time. Each pair of 16.16 words is written as its integer halves in the upper words and its fraction halves in the lower words. Elements past the conversion threshold wrap into the sign bit.
+- Converts the 16 elements two at a time and writes each pair's integer halves to an upper word and fraction halves to a lower word. Scaled values past the threshold constant wrap into the sign bit.
 
 Parameters:
 
@@ -143,11 +149,11 @@ Converts an affine float matrix to the split 16.16 fixed-point form.
 
 Behavior:
 
-- Converts the matrix elements in pairs. Each pair of 16.16 words is written as its integer halves in the upper words and its fraction halves in the lower words. Elements past the conversion threshold wrap into the sign bit.
+- Converts the 3x3 block and the translation row in pairs into the integer and fraction words. Source elements 3, 7, 11 and 15 are not read: the output column is written as 0, 0, 0, 1.
 
 Parameters:
 
-- `src`: Float matrix.
+- `src`: Float matrix, 16 elements.
 - `dst`: Receives the fixed-point matrix.
 
 ### Graphu64_UnpackFixedMatrix
@@ -173,16 +179,18 @@ Parameters:
 void Graphu64_ConvertMatrixToFloat(f32 *dst, FixedPointMatrix *src);
 ```
 
-Unpacks a fixed-point matrix into floats for the lighting code.
+Unpacks an affine fixed-point matrix into floats for the lighting code.
 
 Behavior:
 
-- Joins the integer and fraction halves of each element pair, scales every element by the interpolation unit scale, and zeroes the fourth column.
+- Joins the integer and fraction halves, scales by g_quaternionInterpolationUnitScale, writes 0 to elements 3, 7 and 11 and the unit constant to element 15.
 
 Parameters:
 
-- `dst`: Receives the float matrix.
+- `dst`: Receives 16 floats.
 - `src`: Packed fixed-point matrix.
+
+Note: Elements 2, 6 and 10 OR the unmasked upper word, so they rely on a zero integer half in the fourth column.
 
 ### Graphu64_InterpolateQuaternionArc
 
@@ -241,6 +249,8 @@ Parameters:
 
 Returns: The blended direction.
 
+Note: in is normalised in place and the result is not renormalised. Advances the primary random seed.
+
 ### Graphu64_BlendRandomXDirection
 
 ```c
@@ -260,6 +270,8 @@ Parameters:
 
 Returns: The blended direction.
 
+Note: in is normalised in place and the result is not renormalised. Advances the primary random seed.
+
 ### Graphu64_BlendRandomYDirection
 
 ```c
@@ -278,6 +290,8 @@ Parameters:
 - `amount`: Weight of the random vector.
 
 Returns: The blended direction.
+
+Note: in is normalised in place and the result is not renormalised. Advances the primary random seed.
 
 ### Graphu64_BlendRandomZDirection
 
@@ -299,17 +313,21 @@ Parameters:
 
 Returns: The out pointer.
 
+Note: in is normalised in place and the result is not renormalised. Advances the primary random seed.
+
 ### Graphu64_BuildDirectionQuaternion
 
 ```c
 CQuatern Graphu64_BuildDirectionQuaternion(CVector3 *input);
 ```
 
-Builds the quaternion that turns the forward axis onto a direction.
+Original bug: A direction nearly opposite to +z also gets a zero angle, so it is not turned around.
+
+Builds the quaternion that turns the +z axis onto a direction.
 
 Behavior:
 
-- A zero direction gives the identity. Otherwise it normalises the direction and builds the half-angle quaternion about the axis perpendicular to the +z axis and the direction. A direction nearly parallel or opposite to +z uses a zero angle and records the sine in the turret aim sine.
+- A zero direction gives the identity. Otherwise it builds the half-angle quaternion about the axis perpendicular to +z and the direction, and stores the half-angle sine in g_turretAimSine. A direction near +z or -z uses a zero angle.
 
 Parameters:
 
@@ -327,13 +345,15 @@ Gives the heading of a direction in the horizontal plane.
 
 Behavior:
 
-- Returns 0 for a zero length horizontal direction. Otherwise it returns the arc cosine of the dominant horizontal axis over the horizontal length, clamped to -1 through 1.
+- Takes the arc cosine of the x or z component with the smaller magnitude over the horizontal length, signed by the other component. Heading 0 faces -z and a quarter turn faces -x. A zero horizontal length gives 0.
 
 Parameters:
 
-- `direction`: Direction vector.
+- `direction`: Direction vector; y is ignored.
 
-Returns: Heading angle in radians.
+Returns: Heading in radians.
+
+Note: The result is not wrapped and can fall below -pi.
 
 ### WrapAngle
 
@@ -341,7 +361,11 @@ Returns: Heading angle in radians.
 static inline f32 WrapAngle(f32 angle);
 ```
 
-Wrap an angle into [-pi, pi].
+Wraps an angle into -pi through pi.
+
+Behavior:
+
+- Adds or subtracts whole turns until the angle is in range; no side effects.
 
 Parameters:
 
@@ -559,7 +583,11 @@ Returns: The result pointer.
 static inline void normalizeProjectionNormal(CVector3 *normal);
 ```
 
-Scales a normal to the projection unit length. A zero vector is left alone.
+Scales a normal to the projection unit length in place.
+
+Behavior:
+
+- Multiplies the normal by the unit constant over its length. A zero vector is left alone.
 
 Parameters:
 
@@ -573,9 +601,13 @@ static inline void projectionCross(CVector3 *normal, CVector3 *a, CVector3 *b);
 
 Computes the cross product of two vectors.
 
+Behavior:
+
+- Writes a cross b into the output.
+
 Parameters:
 
-- `normal`: Receives the product.
+- `normal`: Receives the product; MUST NOT be a or b.
 - `a`: First vector.
 - `b`: Second vector.
 
@@ -586,6 +618,10 @@ static inline void projectionScale(CVector3 *out, CVector3 *normal, f32 projecti
 ```
 
 Scales a normal by a projection length.
+
+Behavior:
+
+- Writes the normal times the length to the output.
 
 Parameters:
 
@@ -620,7 +656,11 @@ Returns: The out pointer.
 static __inline__ CVector3 project(CVector3 *vector, CVector3 *planeNormal);
 ```
 
-Projects a vector onto a plane by removing its part along the normal.
+Removes from a vector its part along a plane normal.
+
+Behavior:
+
+- Returns vector minus the normal times their dot product; no side effects.
 
 Parameters:
 
@@ -685,17 +725,17 @@ Behavior:
 f32 Graphu64_GetVerticalAngle(f32 *delta);
 ```
 
-Gives the elevation angle of a direction above the horizontal plane.
+Gives the pitch angle of a direction from the horizontal plane.
 
 Behavior:
 
-- Returns 0 when the vertical part or the length is 0, or when the vertical share is outside the table range. Otherwise it returns the arc cosine of the vertical share minus a quarter turn.
+- Returns arc cosine of y over the length, minus a quarter turn, so the angle is negative above the plane. A zero y or length, or a ratio outside the unit range, gives 0.
 
 Parameters:
 
 - `delta`: Direction as x, y, z.
 
-Returns: Elevation angle in radians.
+Returns: Pitch angle in radians.
 
 ### Graphu64_GetSquaredDistance
 
@@ -790,6 +830,8 @@ Parameters:
 void Graphu64_TransformPoint(Matrix *matrix, void *inputPoint, void *transformedPoint);
 ```
 
+Pointer hazard: transformedPoint MUST NOT overlap inputPoint.
+
 Transforms a point by a matrix.
 
 Behavior:
@@ -827,6 +869,8 @@ Parameters:
 void Graphu64_ProjectPoint(Matrix *matrix, void *inputPoint, CVector3 *localDirection);
 ```
 
+Pointer hazard: localDirection MUST NOT overlap inputPoint.
+
 Transforms a point by a full 4x4 matrix with a perspective divide.
 
 Behavior:
@@ -845,6 +889,8 @@ Parameters:
 void Graphu64_TransformDirection(Matrix *matrix, void *inputDirection, void *transformedDirection);
 ```
 
+Pointer hazard: transformedDirection MUST NOT overlap inputDirection.
+
 Transforms a direction by a matrix.
 
 Behavior:
@@ -862,6 +908,8 @@ Parameters:
 ```c
 void Graphu64_TransformDirectionTranspose(Matrix *matrix, void *inputDirection, void *outputDirection);
 ```
+
+Pointer hazard: outputDirection MUST NOT overlap inputDirection.
 
 Transforms a direction by the transpose of a matrix's upper 3x3 block.
 
@@ -987,6 +1035,8 @@ Parameters:
 void Graphu64_TransposeMatrixBasis(f32 *destination, f32 *source);
 ```
 
+Pointer hazard: destination MUST NOT overlap source.
+
 Copies a matrix with its upper 3x3 block transposed.
 
 Behavior:
@@ -1022,16 +1072,18 @@ Parameters:
 void BuildDirectionMatrix(CMatrix4 *matrix, CVector3 *direction);
 ```
 
-Builds a rotation matrix that faces a direction.
+Builds a rotation matrix whose forward axis is a direction.
 
 Behavior:
 
-- Takes the direction as the forward axis. The right axis is up cross the direction, or the x axis when the direction is nearly vertical, and the up axis is right cross the direction. All three axes are normalised and the matrix has no translation.
+- Right is up cross direction, or a fallback x axis when the direction is nearly vertical; the up row is right cross direction. All three rows are normalised, with no translation.
 
 Parameters:
 
 - `matrix`: Receives the matrix.
 - `direction`: Direction to face.
+
+Note: The up row is right cross forward, which points away from the up vector.
 
 ### Graphu64_GetMatrixTranslation
 
@@ -1443,17 +1495,19 @@ Parameters:
 void MultiplyQuaternions(void *productQuaternion, void *leftQuaternion, void *rightQuaternion);
 ```
 
+Pointer hazard: The output MUST NOT overlap either input.
+
 Multiplies two quaternions.
 
 Behavior:
 
-- Writes the Hamilton product of the left and right quaternions, stored as x, y, z, w.
+- Writes the Hamilton product right times left, stored as x, y, z, w.
 
 Parameters:
 
 - `productQuaternion`: Receives the product.
-- `leftQuaternion`: Left quaternion.
-- `rightQuaternion`: Right quaternion.
+- `leftQuaternion`: Quaternion applied as the right-hand factor.
+- `rightQuaternion`: Quaternion applied as the left-hand factor.
 
 ### Graphu64_NormalizeQuaternion
 
@@ -1487,6 +1541,8 @@ Parameters:
 
 - `q`: Quaternion as x, y, z, w.
 - `m`: Receives the 4x4 matrix.
+
+Note: The quaternion SHOULD be unit length.
 
 ### Graphu64_InterpolateQuaternionComponents
 
@@ -1530,14 +1586,20 @@ Parameters:
 static inline CVector3 *cross_edges(CVector3 *out, Node75 *node);
 ```
 
-Computes the cross product of a node's two ceiling edges and keeps it for the last node seen. Without a node it is the default ceiling normal.
+Pointer hazard: The cache is keyed by node address and goes stale if that node's vertices change.
+
+Computes the cross product of a node's ceiling edges, cached for the last node seen.
+
+Behavior:
+
+- Recomputes g_cachedCeilingCrossProduct for a new node, or sets (0, g_defaultCeilingNormalY, 0) without a node, records the node and copies the product out.
 
 Parameters:
 
 - `out`: Receives the product.
 - `node`: Collision node, or null.
 
-Returns: The output address.
+Returns: The out pointer.
 
 ### Graphu64_ReturnWithoutWork
 
@@ -1637,13 +1699,13 @@ Moves a value by a velocity and keeps it inside a limit.
 
 Behavior:
 
-- Returns the value unchanged when the velocity pushes it further past the limit on either side. A velocity that works against the sign of the value is scaled up. Otherwise it adds the velocity times the frame time and clamps the result to the negative and positive limit.
+- Returns the value unchanged when it is at or past the limit the velocity pushes toward. A velocity opposing the value's sign is first scaled by a constant; the value then gains velocity times frame time and is clamped on the side of the velocity.
 
 Parameters:
 
 - `value`: Current value.
 - `velocity`: Change per tick.
-- `limit`: Largest allowed absolute value.
+- `limit`: Largest absolute value.
 
 Returns: The new value.
 
@@ -1816,21 +1878,23 @@ Parameters:
 - `startPoint`: Edge start.
 - `endPoint`: Edge end.
 
+Note: The normal is not unit length and unitDirection is not set.
+
 ### Graphu64_NormalizeEdgeHorizontal
 
 ```c
 void Graphu64_NormalizeEdgeHorizontal(GeometryEdge *geometryEdge);
 ```
 
-Stores the unit direction of an edge scaled by its horizontal length.
+Stores an edge direction scaled to unit horizontal length.
 
 Behavior:
 
-- Divides the edge direction by its length in the x and z plane. A vertical edge gets a zero unit direction.
+- Divides all three direction components by the length in the x and z plane. A vertical edge gets a zero unit direction.
 
 Parameters:
 
-- `geometryEdge`: Edge, whose unit direction is written.
+- `geometryEdge`: Edge whose unitDirection is written.
 
 ### Graphu64_NormalizeEdgeDirection
 
@@ -1858,13 +1922,13 @@ Finds where one edge crosses the line of another in the ground plane.
 
 Behavior:
 
-- Fails when the intersecting edge runs parallel to the edge plane's normal direction. Otherwise it writes the distance along the intersecting edge's direction at which the crossing happens.
+- Writes the distance along the crossing edge's unit direction at which it meets the line. It fails when that direction is perpendicular to the line's normal, that is, parallel to the line.
 
 Parameters:
 
-- `edgePlane`: Edge that gives the line, as a geometry edge record.
-- `intersectingEdge`: Edge that crosses it.
-- `parameterOutput`: Receives the distance parameter.
+- `edgePlane`: GeometryEdge giving the line by its start and normal.
+- `intersectingEdge`: GeometryEdge whose start and unitDirection MUST be set.
+- `parameterOutput`: Receives the distance; unchanged on failure.
 
 Returns: 1 when a crossing exists, otherwise 0.
 
@@ -1892,6 +1956,8 @@ Returns: 1 when the point is on the positive side, otherwise 0.
 ```c
 void Graphu64_BuildLookAtMatrix(float mf[4][4], float xEye, float yEye, float zEye, float xAt, float yAt, float zAt, float xUp, float yUp, float zUp);
 ```
+
+Pointer hazard: An eye equal to the target divides by zero.
 
 Builds a look-at matrix from an eye, a target and an up vector.
 
@@ -1922,12 +1988,12 @@ Gives the unit surface normal of a path node.
 
 Behavior:
 
-- Returns the normalised cross product of the node's two edges, cached for the last node seen. A null node gives a vector straight up.
+- Returns the normalised cross product of the node's ceiling edges, cached in g_cachedSurfaceNormal for the last node seen. A null node gives (0, g_cachedSurfaceDefaultNormalY, 0).
 
 Parameters:
 
-- `out`: Receives the unit normal.
-- `node`: Path node, or 0.
+- `out`: Receives the normal.
+- `node`: Path node, or null.
 
 Returns: The out pointer.
 
@@ -1941,15 +2007,15 @@ Gives the height of a path node's ceiling plane at a point.
 
 Behavior:
 
-- A null node gives 0. Otherwise it uses the cached cross product of the node's ceiling edges, recomputed for a new node, and solves the plane for the height at (x, z).
+- Recomputes the cached edge cross product for a new node and solves the plane at (x, z). A plane with zero y normal gives the average ceiling of the three vertices.
 
 Parameters:
 
-- `node`: Path node, or 0.
+- `node`: Path node, or null.
 - `x`: World x.
 - `z`: World z.
 
-Returns: Plane height at the point.
+Returns: The plane height, or 0 for a null node.
 
 ---
 

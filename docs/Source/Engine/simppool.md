@@ -18,17 +18,17 @@ None.
 s32 Simppool_CheckSequencePromptRequest(struct GameSession *request);
 ```
 
-Opens the idle-time prompt when allowed and reports whether the pause input remains active.
+Ends the cinema sequence once at request 120 and reports whether paused playback holds the input.
 
 Behavior:
 
-- When no match message is live and the cinema sequence window is open with request 120, it opens the prompt once unless the request suppresses it, and asks the camera to refresh. It returns 1 when the playback pause state is set and the prompt step or the settings counter allows it.
+- With no live match message, an open sequence window and sequence request 120: if the rules' opened flag is clear and the clock is not paused, it sets the flag and requests the sequence end. When the flag was already set, or the first settings counter is nonzero, it returns 1 if the playback pause state is nonzero.
 
 Parameters:
 
-- `request`: Sequence prompt request holding the suppress flag.
+- `request`: Game session whose clockPaused word suppresses the end request.
 
-Returns: 1 when the pause input remains active, otherwise 0.
+Returns: 1 when the playback pause state is nonzero and one of those conditions holds, otherwise 0.
 
 ### Simppool_ResetEffectsAndControllers
 
@@ -40,7 +40,7 @@ Clears the rumble pool and resets every player controller.
 
 Behavior:
 
-- Frees all nodes of the controller rumble pool, then resets the player controllers against the player view render context.
+- Frees all nodes of g_controllerRumblePool, then stops rumble and clears the controller state of each player in g_playerViewRenderContext.
 
 ---
 

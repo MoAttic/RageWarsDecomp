@@ -46,12 +46,16 @@ static inline f32 Anim_GetContactRadius(struct Query *sweep, f32 actorRadius);
 
 Adds the radius of a sweep to the radius of the actor it meets.
 
+Behavior:
+
+- Returns the sum; no side effects.
+
 Parameters:
 
-- `sweep`: Contact sweep.
-- `actorRadius`: Radius of the actor.
+- `sweep`: Contact sweep; MUST be non-null.
+- `actorRadius`: Radius of the actor in world units.
 
-Returns: The distance at which they touch.
+Returns: The horizontal centre distance below which the two touch.
 
 ### Anim_GetSurfaceKind
 
@@ -59,13 +63,17 @@ Returns: The distance at which they touch.
 static inline s8 Anim_GetSurfaceKind(LevelActor *entity);
 ```
 
-Chooses the surface kind that contact with an actor reports.
+Chooses the surface kind that contact with the top of an actor reports.
+
+Behavior:
+
+- Reads the gate flags of the actor's definition; no side effects.
 
 Parameters:
 
-- `entity`: Actor that was touched.
+- `entity`: Actor that was touched; MUST have a definition.
 
-Returns: 2 when its definition carries gate flag 0x80, otherwise 7.
+Returns: 2 when the definition carries gate flag 0x80, otherwise 7.
 
 ### Instcol_TestEntityContact
 
@@ -73,17 +81,19 @@ Returns: 2 when its definition carries gate flag 0x80, otherwise 7.
 void Instcol_TestEntityContact(ActorMotion *motion, struct Query *sweep, LevelActor *entity);
 ```
 
-Tests whether a moving actor touches an entity.
+Tests whether a moving actor's sweep contacts one entity.
 
 Behavior:
 
-- Compares the sweep's bounds with the entity's and, when they overlap, tests the actor's motion against the entity's shape. On a contact it stores the contact polygon and the hit point in the motion's collision state.
+- On bounds overlap, platforms use platform collision; other entities are tested as cylinders, plus as floor and ceiling discs when the sweep flag is set. Hits go to the motion's collision state. A pickup already overlapping the start is stored as a contact at time 0.
 
 Parameters:
 
 - `motion`: Moving actor.
-- `sweep`: Sweep bounds.
+- `sweep`: Sweep query built from the same motion.
 - `entity`: Entity to test.
+
+Note: A pickup that Pickup_CanCollect refuses is ignored, and a moving platform only meets actors of its own kind.
 
 ### CInstanceCollision_TraceInteractiveActors
 
@@ -91,15 +101,15 @@ Parameters:
 void CInstanceCollision_TraceInteractiveActors(char *obj);
 ```
 
-Traces an actor's motion against the interactive actors.
+Traces an actor's motion against the world's interactive actors.
 
 Behavior:
 
-- Returns when the surface has no instance behavior or is excluded. It builds the sweep query and tests the entities of the world's interactive list whose type matches the surface flags.
+- Returns when the surface has no instance behavior or is the excluded surface. Builds a sweep query and tests every listed entity but itself, skipping inactive type 1 entities under surface flag 1 and type 3 entities without flag 0x20. Contacts update the motion.
 
 Parameters:
 
-- `obj`: Moving actor.
+- `obj`: Moving actor, an ActorMotion.
 
 ### CInstanceCollision_BuildSweepQuery
 
@@ -111,12 +121,12 @@ Builds the sweep query of a moving actor.
 
 Behavior:
 
-- Stores the radius and the bottom and top heights for the actor, at its start and its end, and the horizontal bounds of its sweep widened by the radius. The flag is bit 0x400 of the surface flags.
+- Writes the radius, the body bottom and top, those heights at the start and end points, the horizontal sweep bounds widened by the radius and surface flag bit 0x400.
 
 Parameters:
 
-- `motion`: Moving actor.
-- `queryStorage`: Receives the query.
+- `motion`: Moving actor with a surface.
+- `queryStorage`: Receives the 48 byte Query.
 
 ### CInstanceCollision_TestBoxFaces
 
@@ -124,23 +134,23 @@ Parameters:
 s32 CInstanceCollision_TestBoxFaces(BoxContactRay *ray, void *bounds, BoxContactActor *actor, CVector3 *origin, CVector3 *vertices, BoxContactTransform *transform, s32 index);
 ```
 
-Tests a ray against the six faces of a box.
+Traces a ray against the six faces of a box and keeps the nearest hit.
 
 Behavior:
 
-- For each face it builds its corners and normal and tests the ray against the face, recording the nearest hit. A hit delivers the contact effect and pushes a player hit by a projectile.
+- Records each nearer face hit in ray->nearest. For a type 2 projectile of kind 1044 or 1069 it then releases the handles of its owner actor, or once per new actor delivers a contact effect, and kind 1069 pushes a kind 11 actor.
 
 Parameters:
 
-- `ray`: Ray with the projectile.
-- `bounds`: Box bounds.
+- `ray`: Contact ray of a projectile; nearest.t MUST hold the current limit.
+- `bounds`: Not used.
 - `actor`: Actor that owns the box.
-- `origin`: Origin of the box.
-- `vertices`: Eight box vertices.
-- `transform`: Transform of the box, may be null.
-- `index`: Face index to record.
+- `origin`: Point the ray is cast from, along ray->direction.
+- `vertices`: Eight box corners, minimum y face first.
+- `transform`: Part record stored with a hit, or null.
+- `index`: Part index stored with a hit, or -1.
 
-Returns: Nonzero when a face was hit.
+Returns: 1 when a face was recorded, otherwise 0. A hit on the projectile's own owner returns 0.
 
 ### CInstanceCollision_TraceActorBounds
 
@@ -148,18 +158,20 @@ Returns: Nonzero when a face was hit.
 void CInstanceCollision_TraceActorBounds(BoxContactRay *ray, BoxContactActor *actor, CVector3 *origin, Box *bounds);
 ```
 
-Traces a ray against an actor's bounding box.
+Original bug: When the material has flag 0x20000 and the actor is kind 1 or 4, the soft test `flags & 3 < 4` is always true, so every part is enlarged by 1.5.
+
+Traces a projectile ray against an actor's collision boxes.
 
 Behavior:
 
-- Builds the eight corners of the actor's box, rotated by its transform when it has one, and tests the six faces.
+- With an animated model it box tests each part in the actor's part mask whose bone sphere meets the ray. Otherwise it tests the shape bank extents through the actor transform, or the actor's own box. Hits are recorded by CInstanceCollision_TestBoxFaces.
 
 Parameters:
 
-- `ray`: Ray with the projectile.
-- `actor`: Actor that owns the box.
-- `origin`: Origin of the box.
-- `bounds`: Bounding box.
+- `ray`: Contact ray of a projectile.
+- `actor`: Actor to test.
+- `origin`: Point the ray is cast from.
+- `bounds`: Bounds of the ray, used to reject parts.
 
 ### InstCol_ProcessEntityContacts
 
@@ -167,15 +179,15 @@ Parameters:
 void InstCol_ProcessEntityContacts(HitSelf *self);
 ```
 
-Processes the entities that an instance touches this frame.
+Tests a projectile's ray against every mover it may hit, nearest first.
 
 Behavior:
 
-- Returns unless the instance state is active. It walks the candidate entries and tests each. A player candidate outside local mode uses the sweep query, and others trace the bounds against the instance's box.
+- Needs a material with instance behavior and flag 0x10000. Collects up to 32 movers whose bounds the ray meets, sorts them by distance and tests each within the current hit range: players outside local mode by swept cylinder, others by their boxes.
 
 Parameters:
 
-- `self`: Instance.
+- `self`: Projectile contact ray, viewed as HitSelf.
 
 ### CCollision_ExpandBoxCoordinates
 
@@ -183,16 +195,16 @@ Parameters:
 void CCollision_ExpandBoxCoordinates(float *s, float *d);
 ```
 
-Expand six source floats into the fixed 24-float vertex pattern.
+Expands a box's extents into its eight corners.
 
 Behavior:
 
-- Copies the minimum and maximum x, y and z into 24 floats in the corner order of the box.
+- Writes eight xyz corners: the four at minimum y, then the four at maximum y.
 
 Parameters:
 
-- `s`: Six extents.
-- `d`: Receives 24 floats.
+- `s`: Six floats: minimum x, y, z then maximum x, y, z.
+- `d`: Receives 24 floats; MUST NOT overlap s.
 
 ### CRenderSortRecord_Swap
 
@@ -200,11 +212,11 @@ Parameters:
 void CRenderSortRecord_Swap(RenderSortRecord *left, RenderSortRecord *right);
 ```
 
-Swap two eight-byte pairs.
+Swaps two sort records.
 
 Behavior:
 
-- Exchanges the contents of the two records.
+- Exchanges the whole contents of the two records.
 
 Parameters:
 
@@ -217,18 +229,20 @@ Parameters:
 int CRenderSortRecord_CompareDepth(RenderSortRecord *left, RenderSortRecord *right);
 ```
 
-Order two render-sort records by depth.
+Orders two sort records by depth.
 
 Behavior:
 
-- Returns -1 when the left depth is below the right depth and 1 otherwise.
+- Compares the depth fields; no side effects.
 
 Parameters:
 
 - `left`: First record.
 - `right`: Second record.
 
-Returns: -1 or 1.
+Returns: -1 when the left depth is smaller, otherwise 1.
+
+Note: Equal depths return 1, never 0.
 
 ---
 

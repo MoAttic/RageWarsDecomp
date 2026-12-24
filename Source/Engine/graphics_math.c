@@ -11,10 +11,10 @@
 /**
  * Transforms an axis-aligned box by a matrix.
  *
- * @behavior Starts the new minimum and maximum at the matrix translation and, for every matrix entry, adds the smaller of its products with the old minimum and maximum to the new minimum and the larger to the new maximum.
+ * @behavior Starts both new bounds at the matrix translation and, for each upper 3x3 entry, adds the smaller of its products with the old bounds to the minimum and the larger to the maximum.
  * @param m Transform matrix.
  * @param box Source box.
- * @param out Receives the bounds of the transformed box.
+ * @param out Receives the bounds of the transformed box; MAY equal box.
  */
 void Graphu64_TransformBoundingBox(f32 m[4][4], ModelBoundingBox *box, ModelBoundingBox *out) {
     f32 min[3];
@@ -57,24 +57,11 @@ void Graphu64_TransformBoundingBox(f32 m[4][4], ModelBoundingBox *box, ModelBoun
 }
 
 /**
- * Invert a row-major affine 4x4 transform, copying singular inputs unchanged.
+ * Inverts a row-major affine 4x4 transform, copying a singular input unchanged.
  *
- * @name CMtxF__Invert
- * @param out Destination for the 16-float inverse; it must not overlap `m`.
- * @param m Source matrix stored as four contiguous rows. Its last column is
- *          (0, 0, 0, 1), its final row holds translation, and it transforms
- *          row vectors.
- *
- * Computes the determinant and adjugate of the upper-left 3x3 linear block,
- * scales them by the reciprocal determinant, then derives the inverse
- * translation as -translation * inverse_linear. If the determinant is exactly
- * zero, all 16 source elements are copied to `out` instead.
- *
- * Game role: Callers invert model or camera transforms so positions can be
- * moved from world space into object-local or view space for spatial and
- * rendering calculations.
- *
- * @behavior Writes the inverse of the affine matrix, or a copy of the source when its linear block has a zero determinant.
+ * @behavior Inverts the upper 3x3 block through its determinant and adjugate, derives the inverse translation and writes 0, 0, 0, 1 to the last column. A determinant of exactly zero copies all 16 floats of the source.
+ * @param out Receives the 16 floats of the inverse; MUST NOT overlap m.
+ * @param m Affine matrix with last column 0, 0, 0, 1 and translation in the last row.
  */
 void Graphu64_InvertAffineMatrix(f32 *out, f32 *m) {
     f32 determinant;
@@ -151,11 +138,12 @@ void Graphu64_InvertAffineMatrix(f32 *out, f32 *m) {
 /**
  * Builds a look-at view matrix.
  *
- * @behavior The forward axis is the normalised direction from the target back to the eye, the right axis is the normalised cross product of up and forward, and the true up axis is their normalised cross product. Each is written as a matrix column with the negated eye projections as the translation row. A forward or right axis that is too short falls back to the x axis.
+ * @behavior The forward axis points from the target back to the eye, right is up cross forward and true up is forward cross right, all normalised. They fill the columns, with negated eye projections in the translation row. A forward or right axis of length 0.001 or less becomes the x axis.
  * @param mtx Receives the view matrix.
  * @param eye Eye position.
  * @param target Point looked at.
  * @param up Up vector.
+ * @hazard The up axis is normalised without a zero check.
  */
 void Graphu64_ComputeViewMatrix(MatrixF *mtx, CVector3 *eye, CVector3 *target, CVector3 *up) {
     CVector3 upward;
@@ -220,6 +208,7 @@ void Graphu64_ComputeViewMatrix(MatrixF *mtx, CVector3 *eye, CVector3 *target, C
  * @param out Receives the product.
  * @param left Left matrix.
  * @param right Right matrix.
+ * @hazard out MUST NOT overlap left or right.
  */
 void Graphu64_MultiplyAffineMatrices(f32 *out, f32 *left, f32 *right)
 {
@@ -248,6 +237,7 @@ void Graphu64_MultiplyAffineMatrices(f32 *out, f32 *left, f32 *right)
  * @param out Receives the product.
  * @param left Left matrix.
  * @param right Right matrix.
+ * @hazard out MUST NOT overlap left or right.
  */
 void Graphu64_MultiplyMatrices(f32 *out, f32 *left, f32 *right)
 {
@@ -294,16 +284,13 @@ void Graphu64_MultiplyMatrices(f32 *out, f32 *left, f32 *right)
         } \
     } while (0)
 
-/* Port hazard (FPU conversion UB / FE_INVALID): direct float-to-fixed (s32) conversions can
- * trap on out-of-range or NaN inputs under unmasked guest FP exceptions on native targets;
- * ports guard these with bit-level IEEE-754 conversion. Kept verbatim for 100% ROM matching. */
 /**
  * Packs a float matrix into the split 16.16 fixed-point form.
  *
- * @behavior Converts the 16 matrix elements two at a time. Each pair of 16.16 words is written as its integer halves in the upper words and its fraction halves in the lower words. Elements past the conversion threshold wrap into the sign bit.
- * @hazard Direct float to s32 conversions can trap on out-of-range or NaN inputs under unmasked FP exceptions on a native host. The conversion is kept as written to match the ROM.
+ * @behavior Converts the 16 elements two at a time and writes each pair's integer halves to an upper word and fraction halves to a lower word. Scaled values past the threshold constant wrap into the sign bit.
  * @param src Float matrix, 16 elements.
  * @param dst Receives the packed matrix.
+ * @hazard Direct float to s32 conversions can trap on out-of-range or NaN inputs under unmasked FP exceptions on a native host. The conversion is kept as written to match the ROM.
  */
 void GraphU64_PackFixedMatrix(f32 *src, FixedPointMatrix *dst) {
     u32 *upper = dst->upper;
@@ -425,16 +412,13 @@ void GraphU64_PackFixedMatrix(f32 *src, FixedPointMatrix *dst) {
     lower++;
 }
 
-/* Port hazard (FPU conversion UB / FE_INVALID): scaled matrix float-to-fixed (s32) conversions
- * can trap on out-of-range or NaN inputs under unmasked guest FP exceptions on native targets;
- * ports guard these with bit-level IEEE-754 conversion. Kept verbatim for 100% ROM matching. */
 /**
  * Converts an affine float matrix to the split 16.16 fixed-point form.
  *
- * @behavior Converts the matrix elements in pairs. Each pair of 16.16 words is written as its integer halves in the upper words and its fraction halves in the lower words. Elements past the conversion threshold wrap into the sign bit.
- * @hazard Direct float to s32 conversions can trap on out-of-range or NaN inputs under unmasked FP exceptions on a native host. The conversion is kept as written to match the ROM.
- * @param src Float matrix.
+ * @behavior Converts the 3x3 block and the translation row in pairs into the integer and fraction words. Source elements 3, 7, 11 and 15 are not read: the output column is written as 0, 0, 0, 1.
+ * @param src Float matrix, 16 elements.
  * @param dst Receives the fixed-point matrix.
+ * @hazard Direct float to s32 conversions can trap on out-of-range or NaN inputs under unmasked FP exceptions on a native host. The conversion is kept as written to match the ROM.
  */
 void Graphu64_ConvertMatrixToFixed(f32 *src, FixedPointMatrix *dst) {
     u32 *upper = dst->upper;
@@ -587,14 +571,13 @@ void Graphu64_UnpackFixedMatrix(f32 *dst, FixedPointMatrix *src) {
     dst[(7) * 2 + 1] = (f32)(s32)((upper << 16) | (lower & 0xFFFF)) * scale;
 }
 
-/* Unpacks a fixed-point 4x4 matrix held as separate integer and fraction halves into floats scaled by g_quaternionInterpolationUnitScale, zeroing the fourth column and setting the last element to g_matrixAndSlerpUnitConstants[0]. */
-
 /**
- * Unpacks a fixed-point matrix into floats for the lighting code.
+ * Unpacks an affine fixed-point matrix into floats for the lighting code.
  *
- * @behavior Joins the integer and fraction halves of each element pair, scales every element by the interpolation unit scale, and zeroes the fourth column.
- * @param dst Receives the float matrix.
+ * @behavior Joins the integer and fraction halves, scales by g_quaternionInterpolationUnitScale, writes 0 to elements 3, 7 and 11 and the unit constant to element 15.
+ * @param dst Receives 16 floats.
  * @param src Packed fixed-point matrix.
+ * @note Elements 2, 6 and 10 OR the unmasked upper word, so they rely on a zero integer half in the fourth column.
  */
 void Graphu64_ConvertMatrixToFloat(f32 *dst, FixedPointMatrix *src) {
     u32 upper;
@@ -774,6 +757,7 @@ void Graphu64_InterpolateQuaternionWithLinearFallback(CQuatern *out, f32 amount,
  * @param in Direction to scatter.
  * @param amount Weight of the random vector.
  * @return The blended direction.
+ * @note in is normalised in place and the result is not renormalised. Advances the primary random seed.
  */
 CVector3 Graphu64_BlendRandomDirection(CVector3 *in, f32 amount) {
     CVector3 random;
@@ -822,6 +806,7 @@ CVector3 Graphu64_BlendRandomDirection(CVector3 *in, f32 amount) {
  * @param in Direction to scatter.
  * @param amount Weight of the random vector.
  * @return The blended direction.
+ * @note in is normalised in place and the result is not renormalised. Advances the primary random seed.
  */
 CVector3 Graphu64_BlendRandomXDirection(CVector3 *in, f32 amount) {
     CVector3 random;
@@ -871,6 +856,7 @@ CVector3 Graphu64_BlendRandomXDirection(CVector3 *in, f32 amount) {
  * @param in Direction to scatter.
  * @param amount Weight of the random vector.
  * @return The blended direction.
+ * @note in is normalised in place and the result is not renormalised. Advances the primary random seed.
  */
 CVector3 Graphu64_BlendRandomYDirection(CVector3 *in, f32 amount) {
     CVector3 random;
@@ -920,6 +906,7 @@ CVector3 Graphu64_BlendRandomYDirection(CVector3 *in, f32 amount) {
  * @param in Direction to scatter.
  * @param amount Weight of the random vector.
  * @return The out pointer.
+ * @note in is normalised in place and the result is not renormalised. Advances the primary random seed.
  */
 CVector3 *Graphu64_BlendRandomZDirection(CVector3 *out, CVector3 *in, f32 amount) {
     CVector3 random;
@@ -969,11 +956,12 @@ CVector3 *Graphu64_BlendRandomZDirection(CVector3 *out, CVector3 *in, f32 amount
 }
 
 /**
- * Builds the quaternion that turns the forward axis onto a direction.
+ * Builds the quaternion that turns the +z axis onto a direction.
  *
- * @behavior A zero direction gives the identity. Otherwise it normalises the direction and builds the half-angle quaternion about the axis perpendicular to the +z axis and the direction. A direction nearly parallel or opposite to +z uses a zero angle and records the sine in the turret aim sine.
+ * @behavior A zero direction gives the identity. Otherwise it builds the half-angle quaternion about the axis perpendicular to +z and the direction, and stores the half-angle sine in g_turretAimSine. A direction near +z or -z uses a zero angle.
  * @param input Direction to face.
  * @return The rotation quaternion.
+ * @bug A direction nearly opposite to +z also gets a zero angle, so it is not turned around.
  */
 CQuatern Graphu64_BuildDirectionQuaternion(CVector3 *input) {
     CQuatern result;
@@ -1067,9 +1055,10 @@ general:
 /**
  * Gives the heading of a direction in the horizontal plane.
  *
- * @behavior Returns 0 for a zero length horizontal direction. Otherwise it returns the arc cosine of the dominant horizontal axis over the horizontal length, clamped to -1 through 1.
- * @param direction Direction vector.
- * @return Heading angle in radians.
+ * @behavior Takes the arc cosine of the x or z component with the smaller magnitude over the horizontal length, signed by the other component. Heading 0 faces -z and a quarter turn faces -x. A zero horizontal length gives 0.
+ * @param direction Direction vector; y is ignored.
+ * @return Heading in radians.
+ * @note The result is not wrapped and can fall below -pi.
  */
 f32 Graphu64_GetHorizontalAngle(CVector3 *direction) {
     f32 x = direction->x;
@@ -1108,7 +1097,9 @@ f32 Graphu64_GetHorizontalAngle(CVector3 *direction) {
 
 
 /**
- * Wrap an angle into [-pi, pi].
+ * Wraps an angle into -pi through pi.
+ *
+ * @behavior Adds or subtracts whole turns until the angle is in range; no side effects.
  * @param angle Angle in radians.
  * @return The same angle within the range.
  */
@@ -1324,7 +1315,9 @@ void *Graphu64_ProjectVectorOntoPlane(CVector3 *result, CVector3 *remaining, CVe
 /* GRAPHU64_PROJECTONTOCROSSNORMAL.CPP */
 
 /**
- * Scales a normal to the projection unit length. A zero vector is left alone.
+ * Scales a normal to the projection unit length in place.
+ *
+ * @behavior Multiplies the normal by the unit constant over its length. A zero vector is left alone.
  * @param normal Normal, changed in place.
  */
 static inline void normalizeProjectionNormal(CVector3 *normal) {
@@ -1341,7 +1334,9 @@ static inline void normalizeProjectionNormal(CVector3 *normal) {
 
 /**
  * Computes the cross product of two vectors.
- * @param normal Receives the product.
+ *
+ * @behavior Writes a cross b into the output.
+ * @param normal Receives the product; MUST NOT be a or b.
  * @param a First vector.
  * @param b Second vector.
  */
@@ -1353,6 +1348,8 @@ static inline void projectionCross(CVector3 *normal, CVector3 *a, CVector3 *b) {
 
 /**
  * Scales a normal by a projection length.
+ *
+ * @behavior Writes the normal times the length to the output.
  * @param out Receives the scaled vector.
  * @param normal Normal to scale.
  * @param projection Length along the normal.
@@ -1390,7 +1387,9 @@ CVector3 *Graphu64_ProjectOntoCrossNormal(CVector3 *out, CVector3 *value, CVecto
 
 
 /**
- * Projects a vector onto a plane by removing its part along the normal.
+ * Removes from a vector its part along a plane normal.
+ *
+ * @behavior Returns vector minus the normal times their dot product; no side effects.
  * @param vector Vector to project.
  * @param planeNormal Unit normal of the plane.
  * @return The projected vector.
@@ -1475,11 +1474,11 @@ void Graphu64_NoOperation(void) {
 }
 
 /**
- * Gives the elevation angle of a direction above the horizontal plane.
+ * Gives the pitch angle of a direction from the horizontal plane.
  *
- * @behavior Returns 0 when the vertical part or the length is 0, or when the vertical share is outside the table range. Otherwise it returns the arc cosine of the vertical share minus a quarter turn.
+ * @behavior Returns arc cosine of y over the length, minus a quarter turn, so the angle is negative above the plane. A zero y or length, or a ratio outside the unit range, gives 0.
  * @param delta Direction as x, y, z.
- * @return Elevation angle in radians.
+ * @return Pitch angle in radians.
  */
 f32 Graphu64_GetVerticalAngle(f32 *delta) {
     f32 y;
@@ -1636,6 +1635,7 @@ void Graphu64_ClampMatrixToFixedRange(f32 *matrixComponents) {
  * @param matrix Transform matrix.
  * @param inputPoint Point to transform.
  * @param transformedPoint Receives the transformed point.
+ * @hazard transformedPoint MUST NOT overlap inputPoint.
  */
 void Graphu64_TransformPoint(Matrix *matrix, void *inputPoint, void *transformedPoint) {
     CVector3 *v = inputPoint;
@@ -1655,7 +1655,6 @@ void Graphu64_TransformPoint(Matrix *matrix, void *inputPoint, void *transformed
            + matrix->m[14];
 }
 
-/* Transforms a count of points by the affine part of a 4x4 matrix, writing each transformed point to an output array. */
 /**
  * Transforms a list of points by a matrix.
  *
@@ -1687,6 +1686,7 @@ void Graphu64_TransformPoints(f32 *m, f32 *in, f32 *out, u32 count) {
  * @param matrix Transform matrix.
  * @param inputPoint Point to transform.
  * @param localDirection Receives the projected point.
+ * @hazard localDirection MUST NOT overlap inputPoint.
  */
 void Graphu64_ProjectPoint(Matrix *matrix, void *inputPoint, CVector3 *localDirection) {
     CVector3 *v = inputPoint;
@@ -1724,6 +1724,7 @@ void Graphu64_ProjectPoint(Matrix *matrix, void *inputPoint, CVector3 *localDire
  * @param matrix Transform matrix.
  * @param inputDirection Direction to transform.
  * @param transformedDirection Receives the transformed direction.
+ * @hazard transformedDirection MUST NOT overlap inputDirection.
  */
 void Graphu64_TransformDirection(Matrix *matrix, void *inputDirection, void *transformedDirection) {
     CVector3 *v = inputDirection;
@@ -1747,6 +1748,7 @@ void Graphu64_TransformDirection(Matrix *matrix, void *inputDirection, void *tra
  * @param matrix Transform matrix.
  * @param inputDirection Direction to transform.
  * @param outputDirection Receives the transformed direction.
+ * @hazard outputDirection MUST NOT overlap inputDirection.
  */
 void Graphu64_TransformDirectionTranspose(Matrix *matrix, void *inputDirection, void *outputDirection) {
     CVector3 *v = inputDirection;
@@ -1927,14 +1929,6 @@ void Graphu64_RunCountdown(void) {
 
 /* BUILDDIRECTIONMATRIX.CPP */
 
-/* Builds an orientation matrix whose third row is the given direction: the first row is the cross product of the up vector g_directionMatrixUnitConstants_us_rev1 with it, or the X axis when the direction is within the vertical thresholds, the second row is the cross product of the first row with it, all three rows are normalised and the rest is identity. */
-
-/* Copies a 4x4 float matrix while scaling its first three rows by three per-row factors, zeroing their fourth column and setting the last element to the canonical unit constant. */
-
-/* Expands a 4x4 transform into an affine 4x4 matrix with its second and third rows swapped, a zero last column and the pooled corner g_translationAndSwappedBasisUnitConstants[1]. */
-
-/* Expands a 4x4 transform into an affine 4x4 matrix with its second and third columns swapped, a zero last column and the pooled corner g_swappedCoordinatesAndWrapConstants. */
-
 /**
  * Copies a 4x4 matrix.
  *
@@ -1967,6 +1961,7 @@ void CopyMatrix(float *destinationMatrix, float *sourceMatrix) {
  * @behavior Copies the 16 floats, then writes the rotation block back with its rows and columns exchanged.
  * @param destination Receives the matrix.
  * @param source Matrix to copy.
+ * @hazard destination MUST NOT overlap source.
  */
 void Graphu64_TransposeMatrixBasis(f32 *destination, f32 *source) {
     char *destinationRow;
@@ -2055,11 +2050,12 @@ void Graphu64_BuildPlaneProjectionMatrix(void *projection, CVector3 *projectionD
 }
 
 /**
- * Builds a rotation matrix that faces a direction.
+ * Builds a rotation matrix whose forward axis is a direction.
  *
- * @behavior Takes the direction as the forward axis. The right axis is up cross the direction, or the x axis when the direction is nearly vertical, and the up axis is right cross the direction. All three axes are normalised and the matrix has no translation.
+ * @behavior Right is up cross direction, or a fallback x axis when the direction is nearly vertical; the up row is right cross direction. All three rows are normalised, with no translation.
  * @param matrix Receives the matrix.
  * @param direction Direction to face.
+ * @note The up row is right cross forward, which points away from the up vector.
  */
 void BuildDirectionMatrix(CMatrix4 *matrix, CVector3 *direction) {
     CVector3 up;
@@ -2727,10 +2723,11 @@ void Graphu64_WrapPeriodicValue(f32 *value)
 /**
  * Multiplies two quaternions.
  *
- * @behavior Writes the Hamilton product of the left and right quaternions, stored as x, y, z, w.
+ * @behavior Writes the Hamilton product right times left, stored as x, y, z, w.
  * @param productQuaternion Receives the product.
- * @param leftQuaternion Left quaternion.
- * @param rightQuaternion Right quaternion.
+ * @param leftQuaternion Quaternion applied as the right-hand factor.
+ * @param rightQuaternion Quaternion applied as the left-hand factor.
+ * @hazard The output MUST NOT overlap either input.
  */
 void MultiplyQuaternions(void *productQuaternion, void *leftQuaternion, void *rightQuaternion) {
     f32 *out = (f32 *)productQuaternion;
@@ -2767,14 +2764,13 @@ void Graphu64_NormalizeQuaternion(f32 *rotation) {
     }
 }
 
-/* Builds a rotation matrix from a quaternion with zero translation and a unit homogeneous corner. */
-
 /**
  * Builds a rotation matrix from a quaternion.
  *
  * @behavior Fills the upper 3x3 block of the 4x4 matrix with the rotation the quaternion describes, sets the fourth column and the translation row to 0 and the homogeneous entry to 1.
  * @param q Quaternion as x, y, z, w.
  * @param m Receives the 4x4 matrix.
+ * @note The quaternion SHOULD be unit length.
  */
 void MatrixFromQuaternion(f32 *q, f32 *m)
 {
@@ -2873,18 +2869,14 @@ void Graphu64_ApproachQuaternion(CQuatern *rotation, CQuatern *target) {
 /* Random results keep 31 bits so they are never negative. */
 #define RANDOM_VALUE_MASK 0x7FFFFFFF
 
-/* Builds a look-at view matrix (ultralib guLookAtF) from an eye, a target and an up vector,
-   substituting a fallback x component when the up vector is parallel to the view direction.
- */
-
-/* Returns the normalised cross product of a path node's two edge vectors, cached in g_cachedSurfaceNormal for the last node seen, with a default up vector for a null node. */
-
 /**
- * Computes the cross product of a node's two ceiling edges and keeps it for the last node seen. Without a node it
- * is the default ceiling normal.
+ * Computes the cross product of a node's ceiling edges, cached for the last node seen.
+ *
+ * @behavior Recomputes g_cachedCeilingCrossProduct for a new node, or sets (0, g_defaultCeilingNormalY, 0) without a node, records the node and copies the product out.
  * @param out Receives the product.
  * @param node Collision node, or null.
- * @return The output address.
+ * @return The out pointer.
+ * @hazard The cache is keyed by node address and goes stale if that node's vertices change.
  */
 static inline CVector3 *cross_edges(CVector3 *out, Node75 *node) {
     CVector3 a;
@@ -3030,10 +3022,10 @@ f32 Graphu64_ArcCos(f32 cosineValue) {
 /**
  * Moves a value by a velocity and keeps it inside a limit.
  *
- * @behavior Returns the value unchanged when the velocity pushes it further past the limit on either side. A velocity that works against the sign of the value is scaled up. Otherwise it adds the velocity times the frame time and clamps the result to the negative and positive limit.
+ * @behavior Returns the value unchanged when it is at or past the limit the velocity pushes toward. A velocity opposing the value's sign is first scaled by a constant; the value then gains velocity times frame time and is clamped on the side of the velocity.
  * @param value Current value.
  * @param velocity Change per tick.
- * @param limit Largest allowed absolute value.
+ * @param limit Largest absolute value.
  * @return The new value.
  */
 f32 Graphu64_IntegrateBoundedValue(f32 value, f32 velocity, f32 limit) {
@@ -3318,6 +3310,7 @@ s32 Graphu64_UpdateCountdown(f32 *countdown)
  * @param geometryEdge Receives the edge.
  * @param startPoint Edge start.
  * @param endPoint Edge end.
+ * @note The normal is not unit length and unitDirection is not set.
  */
 void Graphu64_InitializeEdge(GeometryEdge *geometryEdge, void *startPoint, void *endPoint) {
     CVector3 *a = startPoint;
@@ -3336,10 +3329,10 @@ void Graphu64_InitializeEdge(GeometryEdge *geometryEdge, void *startPoint, void 
 }
 
 /**
- * Stores the unit direction of an edge scaled by its horizontal length.
+ * Stores an edge direction scaled to unit horizontal length.
  *
- * @behavior Divides the edge direction by its length in the x and z plane. A vertical edge gets a zero unit direction.
- * @param geometryEdge Edge, whose unit direction is written.
+ * @behavior Divides all three direction components by the length in the x and z plane. A vertical edge gets a zero unit direction.
+ * @param geometryEdge Edge whose unitDirection is written.
  */
 void Graphu64_NormalizeEdgeHorizontal(GeometryEdge *geometryEdge)
 {
@@ -3395,10 +3388,10 @@ void Graphu64_NormalizeEdgeDirection(GeometryEdge *geometryEdge)
 /**
  * Finds where one edge crosses the line of another in the ground plane.
  *
- * @behavior Fails when the intersecting edge runs parallel to the edge plane's normal direction. Otherwise it writes the distance along the intersecting edge's direction at which the crossing happens.
- * @param edgePlane Edge that gives the line, as a geometry edge record.
- * @param intersectingEdge Edge that crosses it.
- * @param parameterOutput Receives the distance parameter.
+ * @behavior Writes the distance along the crossing edge's unit direction at which it meets the line. It fails when that direction is perpendicular to the line's normal, that is, parallel to the line.
+ * @param edgePlane GeometryEdge giving the line by its start and normal.
+ * @param intersectingEdge GeometryEdge whose start and unitDirection MUST be set.
+ * @param parameterOutput Receives the distance; unchanged on failure.
  * @return 1 when a crossing exists, otherwise 0.
  */
 s32 Graphu64_GetHorizontalIntersectionParameter(f32 *edgePlane, f32 *intersectingEdge, f32 *parameterOutput) {
@@ -3455,6 +3448,7 @@ s32 Graphu64_IsPointOnPositiveEdgeSide(GeometryEdge *geometryEdge, void *pointPo
  * @param xUp Up x.
  * @param yUp Up y.
  * @param zUp Up z.
+ * @hazard An eye equal to the target divides by zero.
  */
 void Graphu64_BuildLookAtMatrix(float mf[4][4], float xEye, float yEye, float zEye,
                    float xAt, float yAt, float zAt,
@@ -3517,9 +3511,9 @@ void Graphu64_BuildLookAtMatrix(float mf[4][4], float xEye, float yEye, float zE
 /**
  * Gives the unit surface normal of a path node.
  *
- * @behavior Returns the normalised cross product of the node's two edges, cached for the last node seen. A null node gives a vector straight up.
- * @param out Receives the unit normal.
- * @param node Path node, or 0.
+ * @behavior Returns the normalised cross product of the node's ceiling edges, cached in g_cachedSurfaceNormal for the last node seen. A null node gives (0, g_cachedSurfaceDefaultNormalY, 0).
+ * @param out Receives the normal.
+ * @param node Path node, or null.
  * @return The out pointer.
  */
 CVector3 *Graphu64_GetCachedSurfaceNormal(CVector3 *out, Node75 *node) {
@@ -3539,11 +3533,11 @@ CVector3 *Graphu64_GetCachedSurfaceNormal(CVector3 *out, Node75 *node) {
 /**
  * Gives the height of a path node's ceiling plane at a point.
  *
- * @behavior A null node gives 0. Otherwise it uses the cached cross product of the node's ceiling edges, recomputed for a new node, and solves the plane for the height at (x, z).
- * @param node Path node, or 0.
+ * @behavior Recomputes the cached edge cross product for a new node and solves the plane at (x, z). A plane with zero y normal gives the average ceiling of the three vertices.
+ * @param node Path node, or null.
  * @param x World x.
  * @param z World z.
- * @return Plane height at the point.
+ * @return The plane height, or 0 for a null node.
  */
 f32 Graphu64_GetTrianglePlaneHeight(Node75 *node, f32 x, f32 z) {
     CVector3 normal;

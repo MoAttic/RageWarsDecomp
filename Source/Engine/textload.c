@@ -31,16 +31,14 @@
 /* TEXTLOAD_LOADTEXTUREFRAME.CPP */
 
 
-/* Recolours the RGBA5551 frames of a resource by the global or per-resource colour mode, then rebuilds it as a three-part block holding the header, one selected entry of list 1 and one of list 2. */
 /**
- * Builds the recolored variation of a texture resource.
+ * Cache load callback that recolours a texture resource and reduces it to one image and palette.
  *
- * @behavior Unpacks the resource and returns when it is empty. It recolors the RGBA5551 frames by the global or
- *    per resource color mode and rebuilds the resource as a block of the header, one entry of list 1 and one
- *    entry of list 2 chosen by the texture number modulo the list counts. It replaces the handle's block with
- *    the new one.
- * @param textureResource Texture resource number, also the variation selector.
- * @param handle Resource handle to rebuild.
+ * @behavior Unpacks the resource, then for CI formats 0 and 1 recolours every RGBA5551 palette by the colour mode. It then replaces the block with the header, image entry number % count and palette entry number % count, in a newly allocated block.
+ * @param textureResource Variation number that selects the entries; negative only unpacks and recolours.
+ * @param handle Resource handle to rebuild; flags bits 30-31 give the colour mode.
+ * @note Mode 4 (global override) leaves only a blue level of (r+g+b)/12; modes 1 to 3 swap red and green, or copy red or green into both.
+ * @hazard The image entry count is used as a divisor unchecked, and Cache_ReplaceResourceBlock runs even when the allocation returned null.
  */
 void Textload_PrepareTextureVariation(s32 textureResource, TextureVariationResource *handle) {
     u32 size;
@@ -158,28 +156,19 @@ void Textload_PrepareTextureVariation(s32 textureResource, TextureVariationResou
 
 
 /**
- * Non rev1 copy of Textload_LoadTextureFrameTiles. It emits the gDP texture and palette load for one frame of a
- * texture resource, picked by the header format, without the two resource relocation calls rev1 makes before
- * its switch.
+ * Emits the texture and palette load for one frame of a texture resource (builds other than US rev 1).
  *
- * @behavior Marks the resource in use and skips the load when the cached resource, frame, wrap and palette
- *    variation are unchanged. Otherwise it loads the texture image with a block load by the header format and
- *    loads the palette when it changed. It sets the tile size and the texture state with the given scales.
- * @param output unused by this copy
- * @param resource the texture resource handle, marked in use and cached by address
- * @param frame the frame index inside the resource
- * @param secondary the palette variation index
- * @param scaleS the S scale given to gSPTexture
- * @param scaleT the T scale given to gSPTexture
- * @param wrapS the S wrap flags, where G_TX_CLAMP removes the mask
- * @param wrapT the T wrap flags, where G_TX_CLAMP removes the mask
- * @param mode the shift value given to gDPSetTile for both axes
- * @note Every image goes through G_LOADBLOCK on tile G_TX_LOADTILE, never G_LOADTILE. The texel count is the
- *    pixel count shifted for the pixel size, minus one, and is capped at 2047 because the field is 11 bits
- *    wide. The dxt value is G_TX_DXT_FRAC based and set from the row width in 64 bit words, so the texture unit
- *    swaps the 32 bit halves of odd rows.
- * @note The texture and palette are reloaded only when the resource, frame, wrap flags or palette variation
- *    differ from the cached values, so the same call in a row emits no load commands.
+ * @behavior Marks the resource in use. It reloads the image when resource, frame or wrap flags differ from the cache, and the palette when resource or variation differ, updating the cache; otherwise it emits a pipe sync. It always ends with gSPTexture, using mipmap levels for formats 4 and 5.
+ * @param output Not used.
+ * @param resource Texture resource handle; marked in use and cached by address.
+ * @param frame Frame index inside the resource.
+ * @param secondary Palette variation index.
+ * @param scaleS S scale given to gSPTexture.
+ * @param scaleT T scale given to gSPTexture.
+ * @param wrapS S wrap flags; G_TX_CLAMP removes the mask.
+ * @param wrapT T wrap flags; G_TX_CLAMP removes the mask.
+ * @param mode Tile shift used for both axes.
+ * @note Header formats: 0 CI8, 1 CI4, 3 CI4 with IA16 palette and 2 RGBA32 load by G_LOADBLOCK (at most 2048 texels); 4 RGBA16 and 5 I16 finish through a prebuilt display list.
  */
 void Textload_LoadTextureFrame(s32 *output, void **resource, s32 frame, s32 secondary, s32 scaleS, s32 scaleT, s32 wrapS, s32 wrapT, s32 mode) {
     s32 *texture;
@@ -348,12 +337,12 @@ void Textload_LoadTextureFrame(s32 *output, void **resource, s32 frame, s32 seco
 /* TEXTLOAD_LOCATETEXTURERESOURCE.CPP */
 
 /**
- * Store two words into a two-word value.
+ * Stores a resource id and size into a pair.
  *
- * @behavior Writes the first and second values into the two words.
+ * @behavior Writes two words.
  * @param value Two word destination.
- * @param first First value.
- * @param second Second value.
+ * @param first First word.
+ * @param second Second word.
  */
 void Textload_SetResourceLocation(int *value, int first, int second) {
     value[0] = first;
@@ -361,10 +350,10 @@ void Textload_SetResourceLocation(int *value, int first, int second) {
 }
 
 /**
- * Finds the resource pair of a texture section.
+ * Looks up the location of a texture section in the world.
  *
- * @behavior Asks the world to locate the texture section and write its address and size into the pair.
- * @param resourcePair Two word output pair.
+ * @behavior Writes the section's resource address and size, found in the g_world texture directory, into the pair.
+ * @param resourcePair Two word output: address then size.
  * @param sectionIndex Texture section index.
  */
 void Textload_LocateTextureResource(s32 *resourcePair, s32 sectionIndex) {
@@ -373,13 +362,12 @@ void Textload_LocateTextureResource(s32 *resourcePair, s32 sectionIndex) {
 
 /* TEXTLOAD_REQUESTTEXTUREVARIATIONSYNC.CPP */
 
-/* Request a texture resource with synchronous loading. */
 /**
- * Requests a texture variation and waits for it.
+ * Requests a texture variation from the cache and waits for the load.
  *
- * @behavior Forwards to the texture request helper in synchronous mode.
- * @param resource Texture resource.
- * @param variation Variation index.
+ * @behavior Requests the resource through the cache with Textload_PrepareTextureVariation as load callback, offsetting the id by the variation and the palette override.
+ * @param resource Resource pair of id and size.
+ * @param variation Texture variation index.
  * @return The resource handle.
  */
 void **Textload_RequestTextureVariationSync(s32 *resource, s32 variation)
@@ -387,13 +375,12 @@ void **Textload_RequestTextureVariationSync(s32 *resource, s32 variation)
     return rw_request_texture_sync(resource, variation);
 }
 
-/* Request a texture resource with asynchronous loading. */
 /**
- * Requests a texture variation without waiting.
+ * Requests a texture variation from the cache without waiting.
  *
- * @behavior Forwards to the texture request helper in asynchronous mode.
- * @param resource Texture resource.
- * @param variation Variation index.
+ * @behavior Same request as the synchronous form, but does not block for the load.
+ * @param resource Resource pair of id and size.
+ * @param variation Texture variation index.
  * @return The resource handle.
  */
 s32 **Textload_RequestTextureVariation(s32 *resource, s32 variation)
@@ -408,12 +395,12 @@ s32 **Textload_RequestTextureVariation(s32 *resource, s32 variation)
 
 
 /**
- * Reads the animation info of a texture resource.
+ * Reads the frame and palette counts of a texture resource.
  *
- * @behavior For a loaded resource it stores the frame table, the frame count and the variation count read from
- *    sections 0, 1 and 2. For an empty resource it stores zeros.
- * @param textureResource Texture resource.
- * @param animInfo Receives the frame table and counts.
+ * @behavior For a non-empty pack stores the section 0 header, the entry count of section 1 and that of section 2; otherwise stores zeros.
+ * @param textureResource Loaded texture resource handle.
+ * @param animInfo Receives the header pointer, frame count and variation count.
+ * @hazard animInfo->frame points into the cached block and is valid only while the block stays in place.
  */
 void Textload_ReadTextureAnimationInfo(s32 **textureResource, Shared_AnimInfo *animInfo) {
     s32 *texturePack;
@@ -436,9 +423,9 @@ void Textload_ReadTextureAnimationInfo(s32 **textureResource, Shared_AnimInfo *a
 /* TEXTLOAD_RESETTEXTURECACHE.CPP */
 
 /**
- * Clear the global word.
+ * Forgets the cached texture so the next frame load emits its commands.
  *
- * @behavior Clears the cached resource so the next frame load emits its commands.
+ * @behavior Clears g_textureCacheResource.
  */
 void TextLoad_ResetTextureCache(void) {
     g_textureCacheResource = 0;
@@ -446,10 +433,11 @@ void TextLoad_ResetTextureCache(void) {
 
 
 /**
- * Replace the global state word.
+ * Turns the global texture recolour override on or off.
  *
- * @behavior Stores the value in the palette override flag.
- * @param value New value.
+ * @behavior Stores the value in g_texturePaletteOverrideEnabled, which forces colour mode 4 and offsets texture cache ids.
+ * @param value Nonzero enables the override.
+ * @note Request ids add value * 128, so callers SHOULD pass 0 or 1.
  */
 void Textload_SetTextureEffect(unsigned int value) {
     g_texturePaletteOverrideEnabled = value;
@@ -462,8 +450,7 @@ void Textload_SetTextureEffect(unsigned int value) {
 /**
  * Resets the texture viewer state of the debug tool.
  *
- * @behavior Clears the viewer, selection, resource, table and frame count fields, clears the 0x2000 byte
- *    selection area, fills the 0x100 byte table with 0xFF and loads the section root.
+ * @behavior Clears the viewer selection, resource, table and frame count fields, zero fills the 0x2000 byte texture buffer, fills the 0x100 byte palette buffer with 0xFF and sets the item count from the texture resource section root.
  */
 void TextLoad_ResetArtsendTextureState(void) {
     s32 *base = &g_artsendTextureSelection;
@@ -495,17 +482,17 @@ void TextLoad_ResetArtsendTextureState(void) {
 /**
  * Closes the texture preview of the debug tool.
  *
- * @behavior Releases the preview resource.
+ * @behavior Releases the preview resource and clears the overrides.
  */
 void TextLoad_CloseArtsendTexturePreview(void) { TextLoad_ReleaseArtsendTextureResource(); }
 #endif
 
 #if defined(VERSION_US_REV1)
 /**
- * Report the global count only while its enable byte is set.
+ * Tests whether the texture preview is active.
  *
- * @behavior Returns whether the viewer has an alternate title and the bypass is enabled.
- * @return 1 or 0.
+ * @behavior Reads the viewer flag and the variation bypass switch.
+ * @return 1 when the viewer's alternateTitle flag and g_textureVariationBypassEnabled are both nonzero, otherwise 0.
  */
 int TextLoad_IsArtsendTexturePreviewEnabled(void) {
     int result = 0;
@@ -519,13 +506,11 @@ int TextLoad_IsArtsendTexturePreviewEnabled(void) {
 #if defined(VERSION_US_REV1)
 
 /**
- * Substitutes the viewer's texture for a resource.
+ * Substitutes the viewer's image for the selected resource.
  *
- * @behavior When the bypass is on, the texture is set and overrides are not switched off, it replaces the
- *    texture of the selected resource with the viewer's selected or override texture. A flickering pattern by
- *    the reserved counter chooses between them.
- * @param resource Resource number.
- * @param texture Texture pointer to override.
+ * @behavior With the bypass on and overrides not disabled, redirects *texture for the selected resource to the selected entry's buffer. While the preview is active it does so 3 counts in 10 of the reserved counter and uses the override pointer otherwise.
+ * @param resource Resource handle address being drawn.
+ * @param texture Image pointer to replace; ignored when it holds null.
  */
 void TextLoad_ApplyArtsendTextureOverride(s32 resource, s32 **texture) {
     s32 enabled;
@@ -555,12 +540,11 @@ void TextLoad_ApplyArtsendTextureOverride(s32 resource, s32 **texture) {
 #if defined(VERSION_US_REV1)
 
 /**
- * Substitutes the viewer's palette for a resource.
+ * Substitutes the viewer's palette for the selected resource.
  *
- * @behavior When the bypass is on, the palette is set and overrides are not switched off, it replaces the
- *    palette of the selected resource with the viewer's selected or override palette.
- * @param resource Resource number.
- * @param palette Palette pointer to override.
+ * @behavior With the bypass on and overrides not disabled, redirects *palette for the selected resource to the selected entry's palette buffer. While the preview is active it does so 3 counts in 10 of the reserved counter and uses the override pointer otherwise.
+ * @param resource Resource handle address being drawn.
+ * @param palette Palette pointer to replace; ignored when it holds null.
  */
 void TextLoad_ApplyArtsendPaletteOverride(s32 resource, s32 **palette) {
     s32 paletteOverrideEnabled;
@@ -590,10 +574,9 @@ void TextLoad_ApplyArtsendPaletteOverride(s32 resource, s32 **palette) {
 }
 
 /**
- * Selects the next texture in the viewer.
+ * Steps the viewer to the next texture while the button is held.
  *
- * @behavior After the button has been held for three updates it advances the selection by one, wrapping at the
- *    count, and marks the selection changed.
+ * @behavior Every fourth call advances the selection index by one, wrapping at the count, marks it changed and clears the hold counter.
  */
 void TextLoad_SelectNextArtsendTexture(void) {
     s32 requestedTexture;
@@ -611,10 +594,9 @@ void TextLoad_SelectNextArtsendTexture(void) {
 #if defined(VERSION_US_REV1)
 
 /**
- * Selects the previous texture in the viewer.
+ * Steps the viewer to the previous texture while the button is held.
  *
- * @behavior After the button has been held for three updates it moves the selection back by one, wrapping at
- *    the count, and marks the selection changed.
+ * @behavior Every fourth call moves the selection index back by one, wrapping at the count, marks it changed and clears the hold counter.
  */
 void TextLoad_SelectPreviousArtsendTexture(void) {
     s32 requestedTexture;
@@ -643,8 +625,7 @@ void TextLoad_SelectPreviousArtsendTexture(void) {
 /**
  * Releases the viewer's texture resource.
  *
- * @behavior Unlocks the resource when one is held and clears the resource, texture override, palette override
- *    and selector.
+ * @behavior Unlocks the held resource if any and clears the resource, texture override, palette override and selector.
  */
 void TextLoad_ReleaseArtsendTextureResource(void) {
     if (g_artsendTextureViewer.resource != 0) {
@@ -657,9 +638,9 @@ void TextLoad_ReleaseArtsendTextureResource(void) {
 }
 
 /**
- * Reset the record's fields, marking slot 1 active.
+ * Initialises the texture viewer record.
  *
- * @behavior Clears the viewer fields and sets the active flag.
+ * @behavior Zeroes the viewer flags, selection, resource, override, selector, table and frame count fields and sets the item count (active) to 1.
  */
 void TextLoad_InitializeArtsendPreviewState(void) {
     struct ArtsendTextureMenuState *object = &g_artsendTextureViewer;
@@ -682,10 +663,9 @@ void TextLoad_InitializeArtsendPreviewState(void) {
 }
 
 /**
- * Lowers the viewer's selection value.
+ * Lowers the viewer's frame value while the button is held.
  *
- * @behavior After the button has been held for three updates it lowers the selection value by one and marks the
- *    title as shown.
+ * @behavior Every fourth call lowers selectionValue by one with no bound, marks the selection changed and clears the hold counter.
  */
 void TextLoad_DecreaseArtsendSelectionValue(void) {
     s32 *ptr;
@@ -703,10 +683,9 @@ void TextLoad_DecreaseArtsendSelectionValue(void) {
 }
 
 /**
- * Raises the viewer's selection value.
+ * Raises the viewer's frame value while the button is held.
  *
- * @behavior After the button has been held for three updates it raises the selection value by one and marks the
- *    title as shown.
+ * @behavior Every fourth call raises selectionValue by one with no bound, marks the selection changed and clears the hold counter.
  */
 void TextLoad_IncreaseArtsendSelectionValue(void) {
     s32 *ptr;
@@ -724,10 +703,10 @@ void TextLoad_IncreaseArtsendSelectionValue(void) {
 }
 
 /**
- * Moves the viewer back by one page of five textures.
+ * Moves the viewer back five textures while the button is held.
  *
- * @behavior After the button has been held for three updates it moves the selection back by five, wrapping at
- *    the count, and marks the selection changed.
+ * @behavior Every fourth call moves the selection index back by five, wraps it at the count, marks it changed and clears the hold counter.
+ * @note It adds the count once and takes the absolute value of the remainder, so with fewer than five items the wrap is not circular.
  */
 void TextLoad_SelectPreviousArtsendPage(void) {
     s32 requestedPage;
@@ -755,18 +734,10 @@ void TextLoad_SelectPreviousArtsendPage(void) {
 #endif
 
 #if defined(VERSION_US_REV1)
-/** Return the texture override pointer of the menu state. */
-
-/* Handles one held press of the menu "next page" key: g_artsendNextPageHoldCount counts the held presses, and on the
- * fourth one the selection index g_artsendTextureViewer.selectionIndex is stepped up by five modulo the menu item count; the
- * pre-modulo index store is kept as the original program does, and the change flag word at +8 from
- * the index is set. */
-
 /**
- * Moves the viewer forward by one page of five textures.
+ * Moves the viewer forward five textures while the button is held.
  *
- * @behavior After the button has been held for three updates it moves the selection forward by five, wrapping
- *    at the count, and marks the selection changed.
+ * @behavior Every fourth call moves the selection index forward by five modulo the count, marks it changed and clears the hold counter.
  */
 void TextLoad_SelectNextArtsendPage(void) {
     s32 requestedPage;
@@ -789,10 +760,10 @@ void TextLoad_SelectNextArtsendPage(void) {
 }
 
 /**
- * Returns the viewer's texture override.
+ * Returns the viewer's image override.
  *
- * @behavior Returns the texture override pointer as an integer.
- * @return The override.
+ * @behavior Reads g_artsendTextureViewer.textureOverride.
+ * @return The override pointer as an integer, or 0.
  */
 int TextLoad_GetArtsendTextureOverride(void) {
     return (int)g_artsendTextureViewer.textureOverride;
@@ -801,28 +772,28 @@ int TextLoad_GetArtsendTextureOverride(void) {
 /**
  * Returns the viewer's palette override.
  *
- * @behavior Returns the palette override pointer as an integer.
- * @return The override.
+ * @behavior Reads g_artsendTextureViewer.paletteOverride.
+ * @return The override pointer as an integer, or 0.
  */
 int TextLoad_GetArtsendPaletteOverride(void) {
     return (int)g_artsendTextureViewer.paletteOverride;
 }
 
 /**
- * Compute a bit mask from the byte of the global record.
+ * Returns the mask of the viewer selector's primary button.
  *
- * @behavior Returns 1 shifted by the selector's primary button.
- * @return The mask.
+ * @behavior Reads the selector of the viewer, which MUST be set.
+ * @return 1 shifted left by primaryButton.
  */
 int TextLoad_GetArtsendPrimaryButtonMask(void) {
     return 1 << g_artsendTextureViewer.selector->primaryButton;
 }
 
 /**
- * Returns the mask of the viewer's secondary button.
+ * Returns the mask of the viewer selector's secondary button.
  *
- * @behavior Returns 1 shifted by the selector's secondary button.
- * @return The mask.
+ * @behavior Reads the selector of the viewer, which MUST be set.
+ * @return 1 shifted left by secondaryButton.
  */
 int TextLoad_GetArtsendSecondaryButtonMask(void) {
     unsigned char shift = g_artsendTextureViewer.selector->secondaryButton;
@@ -830,11 +801,10 @@ int TextLoad_GetArtsendSecondaryButtonMask(void) {
 }
 
 /**
- * Return the mode mask selected by the global record's leading byte.
+ * Maps the viewer selector's mode to a button mask.
  *
- * @behavior Maps the selector's mode 0 to 5 to a button mask, for example 16 for mode 4 and 32 for others, and
- *    0 for unknown modes.
- * @return The mask.
+ * @behavior Reads the selector of the viewer, which MUST be set.
+ * @return 8 for mode 0, 4 for modes 1, 3 and 5, 32 for mode 2, 16 for mode 4, otherwise 0.
  */
 int TextLoad_GetArtsendModeMask(void) {
     {
@@ -873,24 +843,19 @@ int TextLoad_GetArtsendModeMask(void) {
 
 #if defined(VERSION_US_REV1)
 /**
- * Emits the gDP texture and palette load for one frame of a texture resource, picked by the header format. This
- * is the rev1 version, which relocates the resource first.
+ * Emits the texture and palette load for one frame of a texture resource (US rev 1).
  *
- * @behavior Does the same as Textload_LoadTextureFrame with the two resource relocation calls that rev 1 makes
- *    before the format switch.
- * @param output unused by this version
- * @param resource the texture resource handle, marked in use and cached by address
- * @param frame the frame index inside the resource
- * @param secondary the palette variation index
- * @param scaleS the S scale given to gSPTexture
- * @param scaleT the T scale given to gSPTexture
- * @param wrapS the S wrap flags, where G_TX_CLAMP removes the mask
- * @param wrapT the T wrap flags, where G_TX_CLAMP removes the mask
- * @param mode the shift value given to gDPSetTile for both axes
- * @note Despite the name, every image goes through G_LOADBLOCK and never G_LOADTILE. G_LOADBLOCK streams one
- *    linear run of up to 2048 texels and uses dxt to swap the halves of odd rows. G_LOADTILE would load a
- *    rectangle by row and needs no swap.
- * @note The shift expressions keep the original SDK macro expansion.
+ * @behavior Behaves as Textload_LoadTextureFrame with its own cache globals, and when reloading first lets the debug viewer replace the image and palette pointers.
+ * @param output Not used.
+ * @param resource Texture resource handle; marked in use and cached by address.
+ * @param frame Frame index inside the resource.
+ * @param secondary Palette variation index.
+ * @param scaleS S scale given to gSPTexture.
+ * @param scaleT T scale given to gSPTexture.
+ * @param wrapS S wrap flags; G_TX_CLAMP removes the mask.
+ * @param wrapT T wrap flags; G_TX_CLAMP removes the mask.
+ * @param mode Tile shift used for both axes.
+ * @note Despite the name, formats 0 to 3 load by G_LOADBLOCK, never G_LOADTILE.
  */
 void Textload_LoadTextureFrameTiles(s32 *output, void **resource, s32 frame, s32 secondary, s32 scaleS, s32 scaleT, s32 wrapS, s32 wrapT, s32 mode) {
     s32 *texture;

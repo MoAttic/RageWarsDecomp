@@ -28,11 +28,11 @@ Behavior:
 void Audiomgr_InitHeap(void);
 ```
 
-Sets up the runtime heap and the loaders that sit on it.
+Sets up the runtime heap and starts the loaders that sit on it.
 
 Behavior:
 
-- Sizes the runtime heap region against the detected RAM size and clears it. It then creates the heap arena, starts the resource load worker and the cartridge read worker, initializes the pager and the resource cache.
+- Sizes the heap from g_runtimeHeapStart to the end of RAM (0x80400000 with 4 MB) and zero fills it. It creates the g_runtimeHeap arena, starts the resource load worker (priority 3) and the cartridge read worker (priority 4), and initialises the pager and the resource cache.
 
 ### Audiomgr_InitializeAudioWorker
 
@@ -44,13 +44,13 @@ Prepares the audio synthesizer and starts the audio worker thread.
 
 Behavior:
 
-- Resets the DMA state, sets the output rate and the frame sample count rounded up to a multiple of 16, initializes the synthesizer, and allocates 60 DMA cache buffers, 2 command buffers and 3 audio frame tasks. It creates the task, event and DMA queues, binds the audio interface event, and starts the worker thread with the first event queued.
+- Sets the AI output rate and the frame sample count (rounded up to a multiple of 16), initialises the synthesizer, and allocates from config->heap 60 DMA cache buffers, 2 command buffers and 3 audio frame tasks. It creates the completion, event and DMA queues, binds the AI event to message 7, clears the worker stack, starts the thread and sends it message 7.
 
 Parameters:
 
-- `config`: Synthesizer configuration, updated with the DMA callback and output rate.
-- `priority`: Priority of the worker thread.
-- `timing`: Output frequency, frame time and sample count.
+- `config`: Synthesizer configuration; its heap MUST be set. Receives the DMA callback and output rate.
+- `priority`: Thread priority of the audio worker.
+- `timing`: Output frequency in Hz, frame time in sixtieths of a second and command buffer length in 8 byte commands.
 
 ### Audiomgr_RunAudioWorker
 
@@ -62,7 +62,9 @@ Thread body of the audio worker.
 
 Behavior:
 
-- Registers with the scheduler and loops on its event queue. Message 7, or every 21st retrace message, renders audio frames until the audio interface reports its queue full, and counts down every cache entry that has a nonzero state. It closes the synthesizer when the loop ends.
+- Registers with the system scheduler and loops on g_audioWorkerEventQueue. Message 7, or every 21st message 1, renders frames until the AI reports it is full, then decrements every nonzero cache countdown once. Each pass stores the previous pass's run time in microseconds in g_audioWorkerElapsedTicks.
+
+Note: The stop flag is never set, so the loop does not end and alClose is never reached.
 
 ### Audiomgr_InitializeDmaState
 
@@ -70,15 +72,15 @@ Behavior:
 s32 *Audiomgr_InitializeDmaState(s32 **dmaStateOutput);
 ```
 
-Hands the synthesizer its sample DMA state.
+Hands the synthesizer its sample DMA state and window callback.
 
 Behavior:
 
-- On first use, it sets the free list to the DMA cache entries, empties the used list and marks the state initialized. It stores the state address in the output and returns the sample DMA window callback address.
+- On first use it makes the DMA cache entries the free list, empties the used list and sets the initialized flag of g_audioDmaState. Every call writes the state address through the argument.
 
 Parameters:
 
-- `dmaStateOutput`: Receives the address of the DMA state.
+- `dmaStateOutput`: Receives the address of g_audioDmaState; MUST be non-null.
 
 Returns: Address of the sample DMA window callback entry.
 
@@ -88,18 +90,18 @@ Returns: Address of the sample DMA window callback entry.
 s32 Audiomgr_RenderAudioFrame(AudioFrameTask *audioTask, u32 workerArgument);
 ```
 
-Renders one audio frame and queues it for the RSP.
+Renders one audio frame and runs its command list on the RSP.
 
 Behavior:
 
-- Retires finished sample windows, then builds the frame's command list under the sound context lock. When a list was produced it writes back the data cache, sends the audio task to the scheduler, flips the command buffer, updates the sound context, waits for the task completion and hands the samples to the audio interface. Otherwise it returns 0.
+- Retires finished sample windows and builds the command list under the sound context lock. If commands were produced it writes back the data cache, sends the task to the scheduler, flips the command buffer, updates the sound context, blocks until the task completes and hands the samples to the audio interface.
 
 Parameters:
 
-- `audioTask`: Audio frame task that receives the command list.
-- `workerArgument`: Worker argument, not used.
+- `audioTask`: Audio frame task that receives the command list and sample count.
+- `workerArgument`: Not used.
 
-Returns: 1 when a frame was queued, otherwise 0.
+Returns: 1 when a task was run and its samples queued, 0 when the synthesizer produced no commands.
 
 ---
 
