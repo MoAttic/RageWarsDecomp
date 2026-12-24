@@ -277,10 +277,28 @@ Parameters:
 
 Returns: 1 for effect kind 4 or 5, otherwise 0.
 
+### soundBase
+
+```c
+static inline s32 soundBase(Player *player);
+```
+
+Gets the sound id base of a player's character.
+
+Behavior:
+
+- Reads the word at offset 0x698 of the player, which the hit clips treat as a sound base.
+
+Parameters:
+
+- `player`: Player that was hit.
+
+Returns: The sound id base.
+
 ### applyShieldReaction
 
 ```c
-static inline void applyShieldReaction(ReactionActor *target, ReactionPlayer *player, CVector3 position, CVector3 impulse, s32 effectKind);
+static inline void applyShieldReaction(DamageActor *target, Player *player, CVector3 position, CVector3 impulse, s32 effectKind);
 ```
 
 Shows the spark and event clips of a hit deflected by a reflecting shield.

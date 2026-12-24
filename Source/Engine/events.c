@@ -188,6 +188,17 @@ static inline s32 isReflectShield(Shield *shield) {
 }
 
 /**
+ * Gets the sound id base of a player's character.
+ *
+ * @behavior Reads the word at offset 0x698 of the player, which the hit clips treat as a sound base.
+ * @param player Player that was hit.
+ * @return The sound id base.
+ */
+static inline s32 soundBase(Player *player) {
+    return player->menuValue;
+}
+
+/**
  * Shows the spark and event clips of a hit deflected by a reflecting shield.
  *
  * @behavior Does nothing without a player camera. Otherwise it takes the player of target, turns the mirrored impulse into that player's view, spawns effect 233 on target above the hit point (size 3 for kind 5, else 1) and starts group 3 event clips at the player's sound base plus 320.
@@ -197,7 +208,7 @@ static inline s32 isReflectShield(Shield *shield) {
  * @param impulse Impulse of the hit, used for the spark direction.
  * @param effectKind Shield impact variant, 4 or 5.
  */
-static inline void applyShieldReaction(ReactionActor *target, ReactionPlayer *player, CVector3 position, CVector3 impulse, s32 effectKind) {
+static inline void applyShieldReaction(DamageActor *target, Player *player, CVector3 position, CVector3 impulse, s32 effectKind) {
     CVector3 localImpulse;
     CVector3 effectPosition;
     CVector3 zero;
@@ -223,7 +234,7 @@ static inline void applyShieldReaction(ReactionActor *target, ReactionPlayer *pl
                          0, 0, 233, zero, rotation, effectPosition, 0, -1,
                          effectKind == 5 ? 3 : 1);
         effectPosition.x = 0.0f; effectPosition.y = 0.0f; effectPosition.z = 0.0f;
-        CScene_StartEventClips(&g_world, player->sound + 320, 3, *(Triple *)&effectPosition, k_damageEffectClipScale[0], k_damageEffectClipScale[1]);
+        CScene_StartEventClips(&g_world, soundBase(player) + 320, 3, *(Triple *)&effectPosition, k_damageEffectClipScale[0], k_damageEffectClipScale[1]);
     }
 }
 
@@ -243,18 +254,18 @@ static inline void applyShieldReaction(ReactionActor *target, ReactionPlayer *pl
  */
 void Events_ApplyDamageReaction(void *sourceObject, char *targetObject, s32 absorbImpulse, CVector3 position, CVector3 impulse,
                       s32 applyTurn, Shield *shield, u32 hitFlags) {
-    ReactionActor *source = (ReactionActor *)sourceObject;
-    ReactionActor *target = (ReactionActor *)targetObject;
+    DamageActor *source = (DamageActor *)sourceObject;
+    DamageActor *target = (DamageActor *)targetObject;
     s32 absorb = absorbImpulse;
     f32 angle;
     if (target->category == 1) {
         DamageActor *victim = (DamageActor *)target;
-        target->eventFlags |= 0x8000;
+        target->intelligence.flags |= 0x8000;
         if ((source->flags & 0x300000) && source->player->camera) {
-            if (target->effectFlags & 0x4000) {
+            if (target->intelligence.modeFlags & 0x4000) {
                 Gsky_StartScaledShake(source->player->camera, k_damagePrimaryShakeLevel,
                                  100.0f, k_damagePrimaryShakeLevel, k_damagePrimaryShakeScale, 1, position);
-            } else if (target->effectFlags & 0x2000) {
+            } else if (target->intelligence.modeFlags & 0x2000) {
                 Gsky_StartScaledShake(source->player->camera, k_damageSecondaryShakeLevel,
                                  50.0f, k_damageSecondaryShakeLevel, k_damageSecondaryShakeScale, 1, position);
             }
@@ -271,10 +282,10 @@ void Events_ApplyDamageReaction(void *sourceObject, char *targetObject, s32 abso
         }
     }
     if (source->definition->kind == 1 || source->definition->kind == 11) {
-        Graphu64_AddVec3(&source->velocity, &source->velocity, &impulse);
+        Graphu64_AddVec3(&source->body.velocity, &source->body.velocity, &impulse);
         if (applyTurn) {
             angle = Barrel_GetSignedAngleToPoint((LevelActor *)source, target->position);
-            source->turn += angle * k_damageTurnScale;
+            source->body.rotationY += angle * k_damageTurnScale;
         }
     }
 }

@@ -1073,7 +1073,8 @@ Page: [menuselectionmessage](../Include/Common/menuselectionmessage.md)
 
 Page: [model_instance](../Include/Common/model_instance.md)
 
-- [model_instance struct ObjectSceneChangeInstanceModel](../Include/Common/model_instance.md#struct-objectscenechangeinstancemodel): No docblock yet.
+- [model_instance struct ActorInstanceBody](../Include/Common/model_instance.md#struct-actorinstancebody): Motion, orientation and resource block of an actor instance, from offset 0x1C to 0xE4.
+- [model_instance struct ObjectSceneChangeInstanceModel](../Include/Common/model_instance.md#struct-objectscenechangeinstancemodel): Actor record read when a scene switches its model.
 
 ## Include/Common/model_preview_transform.h
 
@@ -2478,9 +2479,9 @@ Page: [events](../Source/Engine/events.md)
 Page: [events_layouts](../Include/Engine/events_layouts.md)
 
 - [events_layouts struct DamageDefinition](../Include/Engine/events_layouts.md#struct-damagedefinition): Definition of an actor as the damage code reads it.
-- [events_layouts struct DamageActor](../Include/Engine/events_layouts.md#struct-damageactor): Actor or effect as the damage code reads it.
-- [events_layouts struct ReactionPlayer](../Include/Engine/events_layouts.md#struct-reactionplayer): Player as the hit reaction reads it.
-- [events_layouts struct ReactionActor](../Include/Engine/events_layouts.md#struct-reactionactor): Actor as the hit reaction reads it.
+- [events_layouts struct ActorAnimateState](../Include/Engine/events_layouts.md#struct-actoranimatestate): Playback state of one actor animation, named after the original CGameAnimateState record.
+- [events_layouts struct ActorIntelligence](../Include/Engine/events_layouts.md#struct-actorintelligence): Behaviour state of an actor, from offset 0x170 to 0x1D8, named after the original CAI record.
+- [events_layouts struct DamageActor](../Include/Engine/events_layouts.md#struct-damageactor): Actor or effect as the damage and hit reaction code reads it.
 - [events_layouts struct PushScale](../Include/Engine/events_layouts.md#struct-pushscale): Impulse scale of a radial push.
 
 ## Include/Engine/geometry.h

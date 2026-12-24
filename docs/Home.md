@@ -149,7 +149,7 @@
   - [menu_ui_providers](Include/Common/menu_ui_providers.md): 1 type, 0 functions
   - [menulistscreen](Include/Common/menulistscreen.md): 4 types, 0 functions
   - [menuselectionmessage](Include/Common/menuselectionmessage.md): 1 type, 0 functions
-  - [model_instance](Include/Common/model_instance.md): 1 type, 0 functions
+  - [model_instance](Include/Common/model_instance.md): 2 types, 0 functions
   - [model_preview_transform](Include/Common/model_preview_transform.md): 1 type, 0 functions
   - [model_tree_region_operations](Include/Common/model_tree_region_operations.md): 2 types, 0 functions
   - [motion_step](Include/Common/motion_step.md): 2 types, 0 functions
@@ -501,7 +501,7 @@
   - [defs](Source/Engine/defs.md): 0 types, 21 functions
   - [earlier_credits](Source/Engine/earlier_credits.md): 1 type, 0 functions
   - [early_math_literals](Source/Engine/early_math_literals.md): 1 type, 0 functions
-  - [events](Source/Engine/events.md): 14 types, 63 functions
+  - [events](Source/Engine/events.md): 14 types, 64 functions
   - [gdynlight](Source/Engine/gdynlight.md): 0 types, 6 functions
   - [geometry](Source/Engine/geometry.md): 2 types, 49 functions
   - [ghot](Source/Engine/ghot.md): 5 types, 1 function

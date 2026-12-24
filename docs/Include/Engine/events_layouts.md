@@ -20,41 +20,43 @@ Behavior:
 
 - Lets the damage rules choose by the kind of the actor definition.
 
+### struct ActorAnimateState
+
+```c
+struct ActorAnimateState
+```
+
+Playback state of one actor animation, named after the original CGameAnimateState record.
+
+Behavior:
+
+- Holds what an actor needs to play or blend one animation.
+
+### struct ActorIntelligence
+
+```c
+struct ActorIntelligence
+```
+
+Behaviour state of an actor, from offset 0x170 to 0x1D8, named after the original CAI record.
+
+Behavior:
+
+- Holds the health, mode and movement targets that the AI and hit code share.
+
 ### struct DamageActor
 
 ```c
 struct DamageActor
 ```
 
-Actor or effect as the damage code reads it.
+Actor or effect as the damage and hit reaction code reads it.
 
 Behavior:
 
-- Views a level actor or particle through the fields that the damage rules test.
+- Views a level actor or particle through the fields that the damage rules and feedback code use.
 
-### struct ReactionPlayer
-
-```c
-struct ReactionPlayer
-```
-
-Player as the hit reaction reads it.
-
-Behavior:
-
-- Gives the reaction the camera to shake and the sound base of the hit player.
-
-### struct ReactionActor
-
-```c
-struct ReactionActor
-```
-
-Actor as the hit reaction reads it.
-
-Behavior:
-
-- Views a level actor through the fields that the knockback and feedback code uses.
+Note: A particle shares only the header and flags; properties and owner are its own at those offsets.
 
 ### struct PushScale
 
@@ -76,6 +78,6 @@ None.
 
 ## Related
 
-- Uses: [gameplay_camera](../Common/gameplay_camera.md), [sharedplayer](../Common/sharedplayer.md), [vector](../Common/vector.md), [vector4f](../Common/vector4f.md), [types](../types.md)
+- Uses: [model_instance](../Common/model_instance.md), [sharedplayer](../Common/sharedplayer.md), [vector](../Common/vector.md), [vector4f](../Common/vector4f.md), [types](../types.md)
 - Used By: [events](../../Source/Engine/events.md)
 - Related Blobs: none
