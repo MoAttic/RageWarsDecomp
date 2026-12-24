@@ -39,8 +39,7 @@ typedef struct Brain {
     s32 node; /* 0x10 */
     /** Previously visited route nodes and the route queue. @behavior -1 MUST mean unset. */
     s32 recentNodes[4]; /* 0x14 */
-    /** Word no code reads. @behavior Readers MUST NOT depend on it. */
-    s32 unusedAfterRecentNodes;
+    u8 padBeforePickupGoal[4];
     /** Chosen pickup node. @behavior -1 MUST mean that no pickup is chosen. */
     s32 pickupGoal; /* 0x28 */
     /** Goal bookkeeping counters. @behavior Resets MUST clear them. */
@@ -108,8 +107,7 @@ typedef struct Brain {
     s32 roamingGoal; /* 0x22C */
     /** Behaviour to return to after moving. @behavior MUST name a combat behaviour. */
     s32 combat; /* 0x230 */
-    /** Word no code reads. @behavior Readers MUST NOT depend on it. */
-    s32 unusedAfterCombat;
+    u8 padBeforeArrived[4];
     /** Set when an object chase arrives. @behavior Chase updates MUST raise it on arrival. */
     s32 arrived; /* 0x238 */
     /** Burst wait and fire request share this word. @behavior A reader MUST use the member of its own update. */
@@ -167,8 +165,7 @@ typedef struct Brain {
     s32 wheelReady; /* 0x288 */
     /** Preferred target record. @behavior Target selection MAY set it. */
     s32 preferred; /* 0x28C */
-    /** Words no code reads. @behavior Readers MUST NOT depend on them. */
-    s32 unusedAfterPreferred[18];
+    u8 padBeforeTimer[0x48];
     /** Frames until the strafe pattern changes. @behavior Combat MUST reroll the pattern at 0. */
     s32 timer; /* 0x2D8 */
     /** Strafe pattern: 0 left, 1 right, 2 stand. @behavior A blocked side MUST select 2. */
@@ -181,8 +178,7 @@ typedef struct Brain {
     s32 actionDuration; /* 0x2E8 */
     /** Frames until the alternate action. @behavior -1 MUST mean that the alternate phase runs. */
     s32 alternateCountdown; /* 0x2EC */
-    /** Word no code reads. @behavior Readers MUST NOT depend on it. */
-    s32 unusedAfterCountdown;
+    u8 padBeforeBehaviorStateWordA[4];
     /** First behaviour scratch word. @behavior Behaviour entry MAY clear it. */
     s32 behaviorStateWordA; /* 0x2F4 */
     /** Second behaviour scratch word. @behavior Behaviour entry MAY clear it. */

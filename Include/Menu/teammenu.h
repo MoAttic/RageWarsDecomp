@@ -144,8 +144,7 @@ struct TeamMenu {
     f32 open;
     /** Reset word. @behavior A wheel reset MUST clear it. */
     s32 reset;
-    /** Word the wheel never reads. @behavior Readers MUST NOT depend on it. */
-    s32 unusedAfterReset;
+    u8 padBeforeSpin[4];
     /** Highlight phase angle. @behavior MUST advance while the wheel is open. */
     f32 spin;
     /** Number of slots. @behavior MUST be four. */
@@ -175,8 +174,9 @@ struct Entry {
     s32 state, subState;
     /** Opening amount of the menu. @behavior Slot lookups MUST NOT use it. */
     f32 open;
-    /** Reset and following word of the menu. @behavior Slot lookups MUST NOT use them. */
-    s32 reset, wordAfterReset;
+    /** Reset word of the menu. @behavior Slot lookups MUST NOT use it. */
+    s32 reset;
+    u8 padBeforeSpin[4];
     /** Highlight angle of the menu. @behavior Slot lookups MUST NOT use it. */
     f32 spin;
     /** Slot count of the menu. @behavior Slot lookups MUST NOT use it. */
@@ -251,8 +251,9 @@ struct MenuCteamselectDrawTeamWheel {
     s32 subState;
     /** Opening amount from 0 to 1. @behavior Drawing MUST fade by it. */
     f32 open;
-    /** Reset word and the word after it. @behavior Drawing MAY ignore them. */
-    s32 reset, wordAfterReset;
+    /** Reset word. @behavior Drawing MAY ignore it. */
+    s32 reset;
+    u8 padBeforeSpin[4];
     /** Highlight phase angle. @behavior Icon drawing MUST pulse by it. */
     f32 spin;
     /** Number of slots. @behavior MUST be four. */

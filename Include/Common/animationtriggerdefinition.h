@@ -26,8 +26,7 @@ typedef struct AnimationTriggerDefinition {
     s32 flags;
     /** Spawn kind switch. @behavior Zero MUST require both animation ids. */
     s32 enabled;
-    /** Halfword no trigger code reads. @behavior Readers MUST NOT depend on it. */
-    s16 unusedAfterEnabled;
+    u8 padBeforeAnimation[2];
     /** Live spawn limit. @behavior Spawning MUST stop at this count. */
     s16 animation;
     /** Shortest delay. @behavior MUST NOT exceed the longest delay. */
@@ -46,8 +45,7 @@ typedef struct AnimationTriggerDefinition {
 typedef struct {
     /** Definition kind. @behavior MUST select the handler. */
     s32 kind;
-    /** Words trigger handling does not read. @behavior Trigger handling MUST NOT depend on them. */
-    s32 wordsBeforeTrigger[4];
+    u8 padBeforeTrigger[0x10];
     /** Embedded trigger. @behavior Delays and animation ids MUST be read from it. */
     AnimationTriggerDefinition trigger;
 } AnimationTriggerResource;
@@ -66,8 +64,7 @@ struct ActionInfo;
 struct ActionInfo {
     /** Action flags. @behavior Bit 0x10 MUST be tested before a delay starts. */
     s32 flags;
-    /** Word action setup does not read. @behavior Action setup MUST NOT depend on it. */
-    s32 wordAfterFlags;
+    u8 padBeforeDuration[4];
     /** Action duration. @behavior MUST seed the action counter. */
     s16 duration;
 };
@@ -88,8 +85,7 @@ struct Damage;
 struct Damage {
     /** Damage flags. @behavior MUST decide which hits count. */
     s32 flags;
-    /** Words damage handling does not read. @behavior Damage handling MUST NOT depend on them. */
-    s32 wordsBeforeModel[17];
+    u8 padBeforeModel[0x44];
     /** Model of each stage. @behavior MUST be applied when its stage is chosen. */
     u8 model[4];
     /** Time of each stage. @behavior MUST be applied with the model. */
@@ -110,8 +106,7 @@ struct Health {
     s32 health;
     /** Starting health. @behavior MUST be nonzero when a share is computed. */
     s32 maxHealth;
-    /** Words damage handling does not read. @behavior Damage handling MUST NOT depend on them. */
-    s32 wordsBeforeModel[70];
+    u8 padBeforeModel[0x118];
     /** Model of the current stage. @behavior Damage MUST write it. */
     s32 model;
     /** Time of the current stage. @behavior Damage MUST write it. */
@@ -137,12 +132,10 @@ struct Hit;
  * @behavior Handlers MUST test the flags before applying damage.
  */
 struct Hit {
-    /** Word hit handling does not read. @behavior Hit handling MUST NOT depend on it. */
-    s32 wordBeforeDamage;
+    u8 padBeforeDamage[4];
     /** Damage amount. @behavior MUST be subtracted from health. */
     s32 damage;
-    /** Word hit handling does not read. @behavior Hit handling MUST NOT depend on it. */
-    s32 wordBeforeFlags;
+    u8 padBeforeFlags[4];
     /** Hit flags. @behavior Bit 0x200 MUST select the hit class. */
     u32 flags;
 };
@@ -220,8 +213,7 @@ struct Descriptor;
  * @behavior The damage settings MUST follow the common words.
  */
 struct Descriptor {
-    /** Words damage handling does not read. @behavior Damage handling MUST NOT depend on them. */
-    s32 wordsBeforeDamage[5];
+    u8 padBeforeDamage[0x14];
     /** Damage settings. @behavior MUST drive stage selection. */
     Damage damage;
 };
@@ -253,8 +245,7 @@ struct Access_s32_40;
  * @behavior The reader MUST NOT modify the definition.
  */
 struct Access_s32_40 {
-    /** Words the value lookup does not read. @behavior The value lookup MUST NOT depend on them. */
-    s32 wordsBeforeField[16];
+    u8 padBeforeField[0x40];
     /** The value. @behavior MUST be returned unchanged. */
     int field;
 };
@@ -280,8 +271,7 @@ struct ActorActionDescriptor;
  * @behavior Settings MUST follow the common words.
  */
 struct ActorActionDescriptor {
-    /** Words action setup does not read. @behavior Action setup MUST NOT depend on them. */
-    s32 wordsBeforeInfo[5];
+    u8 padBeforeInfo[0x14];
     /** Action settings. @behavior MUST seed the action. */
     ActionInfo info;
 };
@@ -313,12 +303,10 @@ typedef union {
  * @behavior Activation MUST follow these settings.
  */
 typedef struct {
-    /** Words activation does not read. @behavior Activation MUST NOT depend on them. */
-    s32 wordsBeforeSound[4];
+    u8 padBeforeSound[0x10];
     /** Activation sound. @behavior Zero MUST select the default sound. */
     s32 sound;
-    /** Word activation does not read. @behavior Activation MUST NOT depend on it. */
-    s32 wordAfterSound;
+    u8 padBeforeActivationMode[4];
     /** Activation mode. @behavior Zero MUST clear the actor collision flags. */
     s32 activationMode;
     /** Effect kind to spawn. @behavior -1 MUST spawn nothing. */
@@ -335,8 +323,7 @@ typedef struct {
  * @behavior The settings MUST follow the common words.
  */
 typedef struct {
-    /** Words activation does not read. @behavior Activation MUST NOT depend on them. */
-    s32 wordsBeforeRecord[5];
+    u8 padBeforeRecord[0x14];
     /** Activation settings. @behavior MUST be read through the definition. */
     Rec5324 r;
 } Hold5324;
@@ -355,16 +342,13 @@ typedef union {
  * @behavior Activation MUST update the actor flags.
  */
 typedef struct {
-    /** Words activation does not read. @behavior Activation MUST NOT depend on them. */
-    s32 wordsBeforePosition[2];
+    u8 padBeforePosition[8];
     /** Actor position. @behavior Sounds and effects MUST use it. */
     Pos5324 pos;
-    /** Word activation does not read. @behavior Activation MUST NOT depend on it. */
-    s32 wordAfterPosition;
+    u8 padBeforeHolder[4];
     /** Actor definition. @behavior MUST be non null. */
     Hold5324 *holder;
-    /** Words activation does not read. @behavior Activation MUST NOT depend on them. */
-    s32 wordsBeforeFlags[57];
+    u8 padBeforeFlags[0xe4];
     /** Actor flags. @behavior Activation MUST clear the collision bits it names. */
     s32 flags;
 } Obj5324;
@@ -400,8 +384,7 @@ typedef union {
  * @behavior Activation MUST follow these settings.
  */
 typedef struct {
-    /** Words activation does not read. @behavior Activation MUST NOT depend on them. */
-    s32 wordsBeforeMode[11];
+    u8 padBeforeMode[0x2c];
     /** Activation mode. @behavior Zero MUST clear the actor collision flags. */
     s32 activationMode;
     /** Effect kind to spawn. @behavior -1 MUST spawn nothing. */
@@ -418,8 +401,7 @@ typedef struct {
  * @behavior The settings MUST follow the common words.
  */
 typedef struct {
-    /** Words activation does not read. @behavior Activation MUST NOT depend on them. */
-    s32 wordsBeforeRecord[5];
+    u8 padBeforeRecord[0x14];
     /** Activation settings. @behavior MUST be read through the definition. */
     Rec54E0 r;
 } Hold54E0;
@@ -438,16 +420,13 @@ typedef union {
  * @behavior Activation MUST update the actor flags.
  */
 typedef struct {
-    /** Words activation does not read. @behavior Activation MUST NOT depend on them. */
-    s32 wordsBeforePosition[2];
+    u8 padBeforePosition[8];
     /** Actor position. @behavior Sounds and effects MUST use it. */
     Pos54E0 pos;
-    /** Word activation does not read. @behavior Activation MUST NOT depend on it. */
-    s32 wordAfterPosition;
+    u8 padBeforeHolder[4];
     /** Actor definition. @behavior MUST be non null. */
     Hold54E0 *holder;
-    /** Words activation does not read. @behavior Activation MUST NOT depend on them. */
-    s32 wordsBeforeFlags[57];
+    u8 padBeforeFlags[0xe4];
     /** Actor flags. @behavior Activation MUST clear the collision bits it names. */
     s32 flags;
 } Obj54E0;
@@ -462,8 +441,7 @@ typedef struct {
     u32 flags;
     /** Spawn kind. @behavior MUST select model, particle or pickup. */
     s32 kind;
-    /** Words spawning does not read. @behavior Spawning MUST NOT depend on them. */
-    s32 wordsBeforeId[3];
+    u8 padBeforeId[0xc];
     /** Spawned id and definition selector. @behavior MUST name existing resources. */
     s16 id, selector;
     /** Initial velocity. @behavior Scene effects MUST start with it. */
@@ -476,8 +454,7 @@ typedef struct {
  * @behavior The settings MUST follow the header.
  */
 typedef struct {
-    /** Common definition bytes. @behavior Spawning MUST NOT depend on them. */
-    u8 header[0x14];
+    u8 padBeforeSpawn[0x14];
     /** Spawn settings. @behavior MUST drive the dispatch. */
     SpawnDefinition spawn;
 } SpawnDispatchDefinition;
@@ -486,20 +463,17 @@ typedef struct {
  * @behavior A new spawn MUST clear the state word.
  */
 typedef struct SpawnDispatchActor {
-    /** Kind, team and model selectors. @behavior Spawning MUST NOT depend on them. */
-    u8 header[8];
+    u8 padBeforePosition[8];
     /** Position. @behavior Effects MUST spawn here. */
     Triple position;
     /** Room the actor is in. @behavior MAY be null. */
     void *world;
     /** Actor definition, led by its kind. @behavior MUST be non null. */
     s32 *definition;
-    /** Words spawning does not read. @behavior Spawning MUST NOT depend on them. */
-    s32 wordsBeforeState[97];
+    u8 padBeforeState[0x184];
     /** State word. @behavior MUST be cleared on a new spawn. */
     s32 state;
-    /** Words spawning does not read. @behavior Spawning MUST NOT depend on them. */
-    s32 wordsBeforeNext[82];
+    u8 padBeforeNext[0x148];
     /** Next spawned actor. @behavior Null MUST end the list. */
     struct SpawnDispatchActor *next;
 } SpawnDispatchActor;
@@ -508,8 +482,7 @@ typedef struct SpawnDispatchActor {
  * @behavior Spawns MUST start at its position.
  */
 typedef struct {
-    /** Kind, team and model selectors. @behavior Spawning MUST NOT depend on them. */
-    u8 header[8];
+    u8 padBeforePosition[8];
     /** Position. @behavior Spawns MUST start here. */
     CVector3 position;
     /** Room the actor is in. @behavior A set room MUST raise spawns to its floor. */
@@ -550,8 +523,7 @@ typedef struct {
  * @behavior Dispatch MUST test the pickup switch.
  */
 typedef struct {
-    /** Common settings bytes. @behavior Readers MUST NOT depend on them. */
-    u8 header[0x1D];
+    u8 padBeforeEnabled[0x1d];
     /** Pickup table switch. @behavior A nonzero switch MUST use the fixed pickup tables. */
     u8 enabled;
 } SpawnDispatchConfig;

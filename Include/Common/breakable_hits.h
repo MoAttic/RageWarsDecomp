@@ -27,8 +27,7 @@ struct BreakableHitContext {
     s8 renderPass;
     /** Model index. @behavior Hit handling MUST NOT change it. */
     s16 modelIndex;
-    /** Halfword hit handling does not read. @behavior Hit handling MUST NOT depend on it. */
-    u16 halfAfterModelIndex;
+    u8 padBeforePosition[2];
     /** World position. @behavior Hit effects MUST spawn here. */
     CVector3 position; /* 0x8 */
     /** Model word. @behavior Hit handling MUST NOT change it. */
@@ -65,8 +64,7 @@ struct BreakableHitContext {
     s32 alternateAnimationMatrices;
     /** Shadow object. @behavior Hit handling MUST NOT change it. */
     void *shadow;
-    /** Word hit handling does not read. @behavior Hit handling MUST NOT depend on it. */
-    s32 wordBeforeResource;
+    u8 padBeforeResource[4];
     /** Model resource. @behavior Hit handling MUST NOT change it. */
     s32 resource;
     /** Resource key. @behavior Hit handling MUST NOT change it. */
@@ -87,8 +85,7 @@ struct BreakableHitContext {
     u16 type;
     /** Forced destruction flag. @behavior A value of 1 MUST destroy the actor on any hit. */
     s8 forced; /* 0xE6 */
-    /** Byte hit handling does not read. @behavior Hit handling MUST NOT depend on it. */
-    u8 stateAfterForced;
+    u8 padBeforeBounds[1];
     /** World bounds. @behavior Hit handling MUST NOT change it. */
     Box bounds;
     /** Actor flags. @behavior Hit rules MUST test them before destroying. */
@@ -105,18 +102,13 @@ struct BreakableHitContext {
     s8 animationPending;
     /** Animation changed byte. @behavior Hit handling MUST NOT change it. */
     s8 animationChanged;
-    /** Words hit handling does not read. @behavior Hit handling MUST NOT depend on them. */
-    s32 wordsBeforeAnimationReference[2];
+    u8 padBeforeAnimationReference[8];
     /** Animation reference. @behavior Hit handling MUST NOT change it. */
     s32 animationReference;
-    /** Words hit handling does not read. @behavior Hit handling MUST NOT depend on them. */
-    s32 wordsBeforeFlaggedHitCount[4];
+    u8 padBeforeFlaggedHitCount[0x10];
     /** Hits taken from flagged damage. @behavior Each flagged hit MUST raise it. */
     s16 flaggedHitCount; /* 0x12C */
-    /** Halfword hit handling does not read. @behavior Hit handling MUST NOT depend on it. */
-    s16 halfAfterFlaggedHitCount;
-    /** Word hit handling does not read. @behavior Hit handling MUST NOT depend on it. */
-    s32 wordBeforeFlaggedHitLimit;
+    u8 padBeforeFlaggedHitLimit[6];
     /** Flagged hit count that destroys the actor. @behavior Flagged damage past it MUST destroy the actor. */
     f32 flaggedHitLimit; /* 0x134 */
 };
@@ -150,16 +142,13 @@ struct Lookup;
  * @behavior Setup MUST take flags, trigger value and health from it.
  */
 typedef struct BreakableDefinition {
-    /** Common definition words before the flags. @behavior Setup MUST NOT depend on them. */
-    s32 wordsBeforeFlags[5];
+    u8 padBeforeFlags[0x14];
     /** Definition flags. @behavior Setup MUST test them before enabling behaviour. */
     s32 flags; /* 0x14 */
-    /** Words setup does not read. @behavior Setup MUST NOT depend on them. */
-    s32 wordsBeforeTriggerValue[2];
+    u8 padBeforeTriggerValue[8];
     /** Result of the kind 10 state callback. @behavior The callback MUST return it. */
     s16 triggerValue; /* 0x20 */
-    /** Halfwords setup does not read. @behavior Setup MUST NOT depend on them. */
-    s16 halvesBeforeHealth[3];
+    u8 padBeforeHealth[6];
     /** Starting health. @behavior Zero MUST leave the actor indestructible. */
     s16 health; /* 0x28 */
 } BreakableDefinition;

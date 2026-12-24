@@ -168,8 +168,7 @@ typedef struct AiCharacterDefinition {
     ActorDefinitionHeader header;
     /** Starting health. @behavior Spawning MUST shift it into health units. */
     s32 startHealth; /* 0x18 */
-    /** Words the computer player does not read. @behavior AI code MUST NOT depend on them. */
-    s32 wordsBeforeAggression[3];
+    u8 padBeforeAggression[0xc];
     /** Aggression. @behavior MUST be scaled by difficulty before use. */
     f32 aggression; /* 0x28 */
     /** Engagement. @behavior MUST be scaled by difficulty before use. */
@@ -178,12 +177,10 @@ typedef struct AiCharacterDefinition {
     f32 attackRange; /* 0x30 */
     /** Character specific setting. @behavior MUST be scaled by difficulty before use. */
     f32 characterSetting; /* 0x34 */
-    /** Words the computer player does not read. @behavior AI code MUST NOT depend on them. */
-    s32 wordsBeforeResourceFlags[3];
+    u8 padBeforeResourceFlags[0xc];
     /** Resource flag bits. @behavior Resource loading MAY test them. */
     u32 resourceFlagBits; /* 0x44 */
-    /** Word the computer player does not read. @behavior AI code MUST NOT depend on it. */
-    s32 wordBeforeLoadout;
+    u8 padBeforeLoadout[4];
     /** Starting weapon item ids. @behavior The second entry's low half MUST name the starting weapon. */
     u32 loadout[4]; /* 0x4C */
 } AiCharacterDefinition;

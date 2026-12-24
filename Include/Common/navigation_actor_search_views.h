@@ -146,8 +146,7 @@ extern s32 Weapon_PickRandomArmedWeapon(void *player);
 typedef struct WeaponSelectionDefinition {
     /** Common definition header. @behavior MUST describe a character. */
     ActorDefinitionHeader header;
-    /** Words weapon selection does not read. @behavior Selection MUST NOT depend on them. */
-    s32 wordsBeforeAmmoGroups[29];
+    u8 padBeforeAmmoGroups[0x74];
     /** Preferred weapon slots, three groups of eight. @behavior A negative entry MUST be skipped. */
     s32 ammoGroups[3][8]; /* 0x8C */
 } WeaponSelectionDefinition;

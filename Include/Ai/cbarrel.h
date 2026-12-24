@@ -12,8 +12,7 @@ typedef struct Tracker {
     s32 flags;
     /** Nonzero while the tracker is active. @behavior A zero value MUST stop classification. */
     s32 active;
-    /** Words aiming does not read. @behavior Aiming MUST NOT depend on them. */
-    s32 wordsBeforeTable[9];
+    u8 padBeforeTable[0x24];
     /** Motion table. @behavior Aiming MUST NOT change it. */
     void *table;
     /** Motion hooks. @behavior Aiming MUST NOT change them. */
@@ -26,8 +25,7 @@ typedef struct Tracker {
     s8 ownerTeam;
     /** Nonzero when targeting is off. @behavior Target selection MUST be skipped while set. */
     s8 targetingDisabled;
-    /** Word aiming does not read. @behavior Aiming MUST NOT depend on it. */
-    s32 wordBeforePathOptions;
+    u8 padBeforePathOptions[4];
     /** Path options. @behavior Aiming MUST NOT change them. */
     s32 pathOptions;
     /** Motion timer. @behavior Aiming MUST NOT change it. */
@@ -52,8 +50,7 @@ typedef struct Tracker {
     f32 targetTimer; /* 0x7C */
     /** Target picked by sight. @behavior MAY be null. */
     struct LevelActor *anchor; /* 0x80 */
-    /** Word aiming does not read. @behavior Aiming MUST NOT depend on it. */
-    s32 wordBeforeTarget;
+    u8 padBeforeTarget[4];
     /** Target given to the tracker. @behavior MAY be null. */
     struct LevelActor *target; /* 0x88 */
     /** Steering angle. @behavior Goal resolving MUST update it. */
@@ -68,26 +65,22 @@ typedef struct Tracker {
     u16 routeStart;
     /** Destination point of the route. @behavior Route updates MAY change it. */
     u16 routeDestination;
-    /** Halfword aiming does not read. @behavior Aiming MUST NOT depend on it. */
-    u16 halfBeforeHomeYaw;
+    u8 padBeforeHomeYaw[2];
     /** Heading to return to. @behavior The home goal MUST turn toward it. */
     f32 homeYaw; /* 0x9C */
     /** Base position of the motion. @behavior Aiming MUST NOT change it. */
     CVector3 base;
-    /** Word aiming does not read. @behavior Aiming MUST NOT depend on it. */
-    s32 wordBeforeHome;
+    u8 padBeforeHome[4];
     /** Position to return to. @behavior The home goal MUST aim at it. */
     CVector3 homePos; /* 0xB0 */
     /** Room of the home position. @behavior Visibility tests MUST use it. */
     s32 homeRoom; /* 0xBC */
-    /** Bytes aiming does not read. @behavior Aiming MUST NOT depend on them. */
-    u8 bytesBeforeContactTeam[10];
+    u8 padBeforeContactTeam[0xa];
     /** Team of the last contact. @behavior Aiming MUST NOT change it. */
     s8 contactTeam;
     /** Nonzero while an action waits. @behavior Aiming MUST NOT change it. */
     s8 actionPending;
-    /** Halfword aiming does not read. @behavior Aiming MUST NOT depend on it. */
-    u16 halfBeforeTeam;
+    u8 padBeforeTeam[2];
     /** Team the tracker serves. @behavior Anchor selection MUST only run on the matching turn. */
     s8 team; /* 0xCE */
 } Tracker;
