@@ -44,6 +44,7 @@ typedef struct Vertices38 {
  * @behavior Level lighting reads the direction bytes of a light from this layout.
  */
 typedef struct Light38 {
+    /** Light record bytes before the direction. @readers none. @behavior Layout unproven. */
     u8 pad0[0x11];
     /** Direction x. @behavior Lighting MUST normalize the direction. */
     s8 x;

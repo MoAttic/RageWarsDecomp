@@ -99,6 +99,7 @@ struct SceneSwitchDescriptor {
     f32 lodDistanceSquared;
     /** Model id of the switch. @behavior 3371 to 3374 MUST choose a stage preset record. */
     s16 model;
+    /** Definition bytes 0xE to 0x1F. @readers none through this layout. @behavior Fields unproven. */
     char padE[0x20 - 0xE];
     /** Kind number. @behavior 3380 to 3383 MUST select the preset gated switches. */
     s32 kind;

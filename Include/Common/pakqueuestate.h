@@ -14,6 +14,7 @@ struct ControllerProfile;
 typedef struct PakQueueState {
     /** Frontend pak state. @behavior Control code MUST switch on it. */
     s8 status;
+    /** Bytes between the state and the queue. @readers none. @behavior Meaning unproven. */
     char padBeforeQueue[7];
     /** Controller pak message queue. @behavior Holders MUST receive before a pak call and send after it. */
     OSMesgQueue queue;

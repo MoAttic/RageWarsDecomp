@@ -61,6 +61,7 @@ struct Mesh {
     u16 scaleT;
     /** Set when addresses are segmented. @behavior Drawing MUST choose the address form by it. */
     s32 segmented;
+    /** Word before the next mesh link. @readers none. @behavior Meaning unproven. */
     s32 pad;
     /** Next mesh of the group. @behavior MUST be null at the end. */
     struct Mesh *next;
@@ -144,6 +145,7 @@ struct GeometryModelInstanceEntry {
     u16 sourceHalfSecond;
     /** Segmented address flag. @behavior Drawing MUST choose the address form by it. */
     s32 modelParamFourth;
+    /** Word before the next instance link. @readers none. @behavior Meaning unproven. */
     s32 pad;
     /** Next queued instance. @behavior MUST be null at the end. */
     struct GeometryModelInstanceEntry *next;

@@ -63,6 +63,7 @@ struct Def {
     s32 type;
     /** Flag word. @behavior Bit 0x200 MUST stop the state bit change for types 9 and 10. */
     s32 flags; /* 0x4 */
+    /** Definition bytes 0x8 to 0x27. @readers none through this layout. @behavior Fields unnamed. */
     char pad8[0x20];
     /** Id at offset 0x28. @behavior 3030 MUST name the flag return pickup. */
     s16 id;

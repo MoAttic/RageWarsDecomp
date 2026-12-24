@@ -79,7 +79,8 @@ struct ObjectSceneChangeInstanceModel {
     s8 textureNumber; /* +0x03 */
     /** Index of the model in the level table. @behavior MUST be updated before the model loads. */
     s16 index; /* +0x04 */
-    u8 pad[2]; /* +0x06: original padding */
+    /** Original record padding. @readers none. @behavior Callers MUST NOT rely on it. */
+    u8 pad[2]; /* +0x06 */
     /** World position. @behavior The model switch MUST leave it unchanged. */
     CVector3 position; /* +0x08 */
     /** Collision region that holds the instance. @behavior MAY be null. */

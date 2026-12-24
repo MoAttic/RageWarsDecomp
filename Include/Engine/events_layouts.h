@@ -57,6 +57,7 @@ typedef struct ActorIntelligence {
     u32 modelFlags; /* +0x0C */
     /** Remaining tranquilizer health. @behavior MUST fall when a tranquilizing hit lands. */
     u8 tranquilizerHealth; /* +0x10 */
+    /** Padding byte of the original AI record. @readers none. @behavior Callers MUST NOT rely on it. */
     u8 pad; /* +0x11 */
     /** Frames left of a flinch cooldown. @behavior MUST count down before the next flinch. */
     s8 flinchCountdown; /* +0x12 */

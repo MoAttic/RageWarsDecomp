@@ -47,6 +47,7 @@ struct RumbleNodePool {
     IntrusiveList free; /* +0x00 */
     /** Running nodes. @behavior The strength total MUST walk this list. */
     IntrusiveList active; /* +0x14 */
+    /** Base level of the pool. @behavior Both members MUST name the same word. */
     union {
         /** Base level as a word. @behavior A reset MUST clear it through this member. */
         s32 baseLevelWord;

@@ -85,6 +85,7 @@ struct SelectionTextLoadApplyArtsendTextureOverride {
 typedef struct FrontendInputSelector {
     /** Mapping mode. @behavior MUST choose the button roles. */
     u8 mode;
+    /** Byte after the mapping mode. @readers none. @behavior Meaning unproven. */
     u8 pad;
     /** Primary button. @behavior MUST be a controller button code. */
     u8 primaryButton;

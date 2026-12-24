@@ -61,6 +61,7 @@ extern float g_nearestRouteFrameAbsentIndex;
 typedef struct AnimationPoseFrame {
     /** World position of the record. @behavior The nearest search MUST compare it. */
     CVector3 position;
+    /** Record bytes after the position. @readers none. @behavior The nearest search MUST step over them. */
     u8 pad[0x2C];
 } AnimationPoseFrame;
 

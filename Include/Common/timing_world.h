@@ -10,9 +10,11 @@
  * @behavior The frame timing code advances it once per frame.
  */
 typedef struct TimingWorld {
+ /** World bytes before the message owner. @readers none through this view. @behavior Fields unnamed. */
  char pad0[0x255C8];
  /** Screen message owner of the frontend. @behavior Drawing MUST use its camera. */
  ScreenMessageOwner viewport;
+ /** World bytes between the message owner and the timer. @readers none through this view. @behavior Fields unnamed. */
  char padAfterViewport[0x26DB0 - 0x255C8 - sizeof(ScreenMessageOwner)];
  /** Seconds elapsed. @behavior MUST advance each frame. */
  f32 elapsedTime;

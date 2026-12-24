@@ -83,6 +83,7 @@ typedef struct LightVolumeRecord {
     s32 value;
     /** Shape in the low byte of the word. @behavior 1 MUST mean a tilted volume. */
     u32 shape;
+    /** Stored record word at 0x30. @readers none. @behavior Meaning unproven. */
     u32 pad;
     /** Flag in the low byte of the word. @behavior The decoder MUST copy it. */
     u32 flagB8;

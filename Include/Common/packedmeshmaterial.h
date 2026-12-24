@@ -16,6 +16,7 @@ typedef struct CROMSection {
     u16 renderMode;
     /** Node type of the material. @behavior The expansion MUST copy it. */
     u8 mode;
+    /** Byte after the node type. @readers none. @behavior Meaning unproven. */
     u8 pad;
     /** Primary RGBA color. @behavior The expansion MUST copy it. */
     u8 primaryColor[4];
