@@ -18,7 +18,7 @@ Light volume of a scene.
 
 Behavior:
 
-- Holds the falloff and base value, the light direction and axis, the world to volume and volume to world matrices, the world bounds, the flags, the shape, the animation mode and the animation seed.
+- Holds what the engine needs to test and light a point inside the volume.
 
 ### struct LightVolumeList
 
@@ -26,11 +26,11 @@ Behavior:
 struct LightVolumeList
 ```
 
-Light volumes of a world sector.
+Light volumes of a world sector, section 2 of the sector model pack.
 
 Behavior:
 
-- Holds the byte stride of one volume, the number of volumes and the first volume. It is section 2 of the sector's model pack.
+- Gives the light queries the number of volumes and the first one.
 
 ### struct LightVolumeRecord
 
@@ -38,11 +38,11 @@ Behavior:
 struct LightVolumeRecord
 ```
 
-Light volume as the level resource stores it.
+Light volume as the level resource stores it, 76 bytes long.
 
 Behavior:
 
-- Holds the translation, rotation, scale, falloff, value and direction as fixed-point words, with the shape, flags and animation mode bytes. The record is 76 bytes long.
+- Lighting_DecodeBoxTransform expands it into a SceneLightVolume.
 
 ### struct ActorEndFragment
 
@@ -50,24 +50,16 @@ Behavior:
 struct ActorEndFragment
 ```
 
-End-state word that closes an actor dispatch table.
+End state word that closes an actor dispatch table.
 
 Behavior:
 
-- Holds the end state word of the table, as used in the US rev 1 build.
+- US rev 1 tables end with one.
 
 ### struct Bounds
 
 ```c
 struct Bounds
-```
-
-No docblock yet.
-
-### struct HitBoxTable
-
-```c
-struct HitBoxTable
 ```
 
 No docblock yet.
@@ -261,7 +253,7 @@ Collects the light volumes that touch a box for one instance.
 
 Behavior:
 
-- With no table it returns the world query. Otherwise it takes the volumes of pack section 2 that intersect the box, at most 64. A filtered volume (byte 0xBD set) is taken only when the instance's first byte is 1 or its prop index, found by Statinst_FindPlacedPropIndex, is in the volume's section 3 id list.
+- With no table it returns the world query. Otherwise it takes the volumes of pack section 2 that intersect the box, at most 64. A filtered volume (instanceFiltered set) is taken only when the instance's first byte is 1 or its prop index, found by Statinst_FindPlacedPropIndex, is in the volume's section 3 id list.
 
 Parameters:
 
@@ -358,6 +350,6 @@ Note: Directional light is used when g_vertexLightingMode is 0, or when no volum
 
 ## Related
 
-- Uses: [vertex_light_and_actor_views](../../Include/Actors/vertex_light_and_actor_views.md), [approachlocation](../../Include/Common/approachlocation.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [sharedplayer](../../Include/Common/sharedplayer.md), [vector](../../Include/Common/vector.md), [rest_source_records](../../Include/Data/rest_source_records.md), [lighting_layouts](../../Include/Engine/lighting_layouts.md), [gregion](gregion.md), [Source/Engine/session](session.md)
+- Uses: [vertex_light_and_actor_views](../../Include/Actors/vertex_light_and_actor_views.md), [approachlocation](../../Include/Common/approachlocation.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [sharedplayer](../../Include/Common/sharedplayer.md), [vector](../../Include/Common/vector.md), [rest_source_records](../../Include/Data/rest_source_records.md), [gregion](gregion.md), [Source/Engine/session](session.md)
 - Used By: [frontend_address_symbols](../../Include/Frontend/frontend_address_symbols.md), [frontend_symbols](../../Include/frontend_symbols.md)
 - Related Blobs: none

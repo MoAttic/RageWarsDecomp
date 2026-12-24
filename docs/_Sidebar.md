@@ -257,7 +257,6 @@
     - [events_layouts](Include/Engine/events_layouts.md)
     - [geometry_layouts](Include/Engine/geometry_layouts.md)
     - [light_volume_lookup](Include/Engine/light_volume_lookup.md)
-    - [lighting_layouts](Include/Engine/lighting_layouts.md)
     - [scene_emac_text](Include/Engine/scene_emac_text.md)
     - Audio
       - [audio](Include/Engine/Audio/audio.md)

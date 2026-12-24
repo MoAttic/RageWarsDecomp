@@ -87,7 +87,7 @@ void Lighting_DecodeBoxTransform(SceneLightVolume *self, LightVolumeRecord *src)
     matrix = &self->transform;
     self->flagB8 = src->flagB8;
     self->animatedLight = src->animatedLight;
-    self->reservedWord = src->reservedWord;
+    self->instanceFiltered = src->instanceFiltered;
     Graphu64_IdentityMatrix(matrix);
     Graphu64_ScaleMatrixWorld(matrix, scale.x, scale.y, scale.z);
     RollMatrix(matrix, rotation.z);
@@ -444,13 +444,6 @@ typedef struct Bounds {
     f32 maxZ;
 } Bounds;
 
-#include "Engine/lighting_layouts.h"
-
-typedef struct HitBoxTable {
-    s32 reservedWord;
-    s32 count;
-    HitBox boxes[1];
-} HitBoxTable;
 
 /**
  * Collects the world sector light volumes that touch a box.
@@ -474,8 +467,8 @@ s32 Lighting_QueryWorldLightVolumes(Bounds *box, void **out, s32 *outCount) {
     u32 sum;
     s32 dup;
     WorldSector *sector;
-    HitBoxTable *table;
-    HitBox *entry;
+    LightVolumeList *table;
+    SceneLightVolume *entry;
     WorldSectorExtent *extent;
     Shared_World *world = &g_world;
     count = 0;
@@ -493,13 +486,13 @@ s32 Lighting_QueryWorldLightVolumes(Bounds *box, void **out, s32 *outCount) {
         table = SetN64_GetPackSection(sector->resource->data, 2);
         n = table->count;
         n--;
-        entry = table->boxes;
+        entry = table->volumes;
         for (; n != -1; n--) {
-            if (box->maxX > entry->minX && box->minX < entry->maxX &&
-                box->maxZ > entry->minZ && box->minZ < entry->maxZ &&
-                box->maxY > entry->minY && box->minY < entry->maxY) {
+            if (box->maxX > entry->bounds.min.x && box->minX < entry->bounds.max.x &&
+                box->maxZ > entry->bounds.min.z && box->minZ < entry->bounds.max.z &&
+                box->maxY > entry->bounds.min.y && box->minY < entry->bounds.max.y) {
                 out[count++] = entry;
-                if (entry->flagBA != 0) {
+                if (entry->animatedLight != 0) {
                     flag = 1;
                 }
                 if (count == 64) {
@@ -517,12 +510,12 @@ s32 Lighting_QueryWorldLightVolumes(Bounds *box, void **out, s32 *outCount) {
             table = SetN64_GetPackSection(sector->resource->data, 2);
             n = table->count;
             n--;
-            entry = table->boxes;
+            entry = table->volumes;
             for (; n != -1; n--) {
-                if (box->maxX > entry->minX && box->minX < entry->maxX &&
-                    box->maxZ > entry->minZ && box->minZ < entry->maxZ &&
-                    box->maxY > entry->minY && box->minY < entry->maxY) {
-                    u32 *signature = entry->signature;
+                if (box->maxX > entry->bounds.min.x && box->minX < entry->bounds.max.x &&
+                    box->maxZ > entry->bounds.min.z && box->minZ < entry->bounds.max.z &&
+                    box->maxY > entry->bounds.min.y && box->minY < entry->bounds.max.y) {
+                    u32 *signature = (u32 *)entry->transform;
                     sum = 0;
                     for (j = 0; j < 16; j++) {
                         sum += signature[j];
@@ -540,7 +533,7 @@ s32 Lighting_QueryWorldLightVolumes(Bounds *box, void **out, s32 *outCount) {
                         out[count] = entry;
                         keys[count] = sum;
                         count++;
-                        if (entry->flagBA != 0) {
+                        if (entry->animatedLight != 0) {
                             flag = 1;
                         }
                         if (count == 64) {
@@ -565,7 +558,7 @@ typedef struct IdList {
 /**
  * Collects the light volumes that touch a box for one instance.
  *
- * @behavior With no table it returns the world query. Otherwise it takes the volumes of pack section 2 that intersect the box, at most 64. A filtered volume (byte 0xBD set) is taken only when the instance's first byte is 1 or its prop index, found by Statinst_FindPlacedPropIndex, is in the volume's section 3 id list.
+ * @behavior With no table it returns the world query. Otherwise it takes the volumes of pack section 2 that intersect the box, at most 64. A filtered volume (instanceFiltered set) is taken only when the instance's first byte is 1 or its prop index, found by Statinst_FindPlacedPropIndex, is in the volume's section 3 id list.
  * @param bounds Query bounds in world space.
  * @param table Pack holding the volumes and id lists, or null for the world volumes.
  * @param out Receives the volume pointers; MUST hold 64.
@@ -586,8 +579,8 @@ s32 Lighting_QueryLightVolumes(Bounds *bounds, void *table, void **out, s32 *cou
     s16 *ids;
     s16 len;
     IdList *list;
-    HitBoxTable *boxTable;
-    HitBox *box;
+    LightVolumeList *boxTable;
+    SceneLightVolume *box;
 
     foundCount = 0;
     result = 0;
@@ -597,12 +590,12 @@ s32 Lighting_QueryLightVolumes(Bounds *bounds, void *table, void **out, s32 *cou
     boxTable = SetN64_GetPackSection(table, 2);
     idx = boxTable->count;
     idx--;
-    box = boxTable->boxes;
+    box = boxTable->volumes;
     for (; idx != -1; idx--) {
-        if (bounds->maxX > box->minX && bounds->minX < box->maxX
-            && bounds->maxZ > box->minZ && bounds->minZ < box->maxZ
-            && bounds->maxY > box->minY && bounds->minY < box->maxY) {
-            if (box->flagBD != 0) {
+        if (bounds->maxX > box->bounds.min.x && bounds->minX < box->bounds.max.x
+            && bounds->maxZ > box->bounds.min.z && bounds->minZ < box->bounds.max.z
+            && bounds->maxY > box->bounds.min.y && bounds->minY < box->bounds.max.y) {
+            if (box->instanceFiltered != 0) {
                 found = 0;
                 if (*wanted == 1) {
                     found = 1;
@@ -637,7 +630,7 @@ s32 Lighting_QueryLightVolumes(Bounds *bounds, void *table, void **out, s32 *cou
             if (found != 0) {
                 out[foundCount] = box;
                 foundCount++;
-                if (box->flagBA != 0) {
+                if (box->animatedLight != 0) {
                     result = 1;
                 }
                 if (foundCount == 64) {
@@ -833,7 +826,7 @@ s32 Lighting_BuildLitModel(s32 modelResource, void *lightResource, Bounds *bound
         Shared_World *world = &g_world;
         worldLightCount = 0;
         for (sectorIndex = 0; sectorIndex < world->sectorEntryCount; sectorIndex++) {
-            worldLightCount += ((HitBoxTable *)SetN64_GetPackSection(*(void **)world->sectors[sectorIndex].resource, 2))->count;
+            worldLightCount += ((LightVolumeList *)SetN64_GetPackSection(*(void **)world->sectors[sectorIndex].resource, 2))->count;
         }
         if (worldLightCount == 0) {
             Lighting_AccumulateDirectionalLighting(copiedModel, matrices, g_vertexLightAccumulation, skinned);

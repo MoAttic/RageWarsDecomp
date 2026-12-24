@@ -2530,15 +2530,9 @@ Page: [light_volume_lookup](../Include/Engine/light_volume_lookup.md)
 Page: [lighting](../Source/Engine/lighting.md)
 
 - [lighting struct SceneLightVolume](../Source/Engine/lighting.md#struct-scenelightvolume): Light volume of a scene.
-- [lighting struct LightVolumeList](../Source/Engine/lighting.md#struct-lightvolumelist): Light volumes of a world sector.
-- [lighting struct LightVolumeRecord](../Source/Engine/lighting.md#struct-lightvolumerecord): Light volume as the level resource stores it.
-- [lighting struct ActorEndFragment](../Source/Engine/lighting.md#struct-actorendfragment): End-state word that closes an actor dispatch table.
-
-## Include/Engine/lighting_layouts.h
-
-Page: [lighting_layouts](../Include/Engine/lighting_layouts.md)
-
-- [lighting_layouts struct HitBox](../Include/Engine/lighting_layouts.md#struct-hitbox): Hit volume record of a lit object.
+- [lighting struct LightVolumeList](../Source/Engine/lighting.md#struct-lightvolumelist): Light volumes of a world sector, section 2 of the sector model pack.
+- [lighting struct LightVolumeRecord](../Source/Engine/lighting.md#struct-lightvolumerecord): Light volume as the level resource stores it, 76 bytes long.
+- [lighting struct ActorEndFragment](../Source/Engine/lighting.md#struct-actorendfragment): End state word that closes an actor dispatch table.
 
 ## Include/Engine/link.h
 

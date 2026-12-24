@@ -262,7 +262,6 @@
   - [events_layouts](Include/Engine/events_layouts.md): 5 types, 0 functions
   - [geometry_layouts](Include/Engine/geometry_layouts.md): 1 type, 0 functions
   - [light_volume_lookup](Include/Engine/light_volume_lookup.md): 1 type, 0 functions
-  - [lighting_layouts](Include/Engine/lighting_layouts.md): 1 type, 0 functions
   - [scene_emac_text](Include/Engine/scene_emac_text.md): 1 type, 0 functions
   - Audio
     - [audio](Include/Engine/Audio/audio.md): 1 type, 0 functions
@@ -507,7 +506,7 @@
   - [ghot](Source/Engine/ghot.md): 5 types, 1 function
   - [graphics_math](Source/Engine/graphics_math.md): 1 type, 109 functions
   - [gregion](Source/Engine/gregion.md): 1 type, 31 functions
-  - [lighting](Source/Engine/lighting.md): 12 types, 11 functions
+  - [lighting](Source/Engine/lighting.md): 11 types, 11 functions
   - [link](Source/Engine/link.md): 2 types, 5 functions
   - [lists](Source/Engine/lists.md): 0 types, 13 functions
   - [map](Source/Engine/map.md): 1 type, 2 functions
