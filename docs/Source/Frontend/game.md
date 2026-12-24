@@ -18,11 +18,11 @@ None.
 s32 Menu_OpenGameOptionsScreen(void *node);
 ```
 
-Builds the German options screen: allocates its state, slides in the tabs, wraps the buttons, creates the resolution list and gamma slider, and locks widgets by controller mode.
+Builds the German options screen over the running session and pauses the game clock.
 
 Behavior:
 
-- Opens the German options screen with sliding tabs, a resolution list and a gamma slider. Some widgets are locked depending on the controller mode.
+- Allocates the screen state, enables music and stops other audio, sets up the sliding tabs, resolution list, gamma slider and buttons, disables widgets according to the controller mode, starts the menu image transition, hides the root and aims the options camera.
 
 Parameters:
 
@@ -30,17 +30,20 @@ Parameters:
 
 Returns: always zero.
 
+Note: In controller mode 0 one widget is disabled outside a cup and another unless a slot is enabled with controller 1. Modes 1 to 4 disable both.
+Note: The high resolution and letterbox entries are offered only when memory size is not 4 MiB.
+
 ### Frontend_CloseSettingsPage
 
 ```c
 s32 Frontend_CloseSettingsPage(void);
 ```
 
-Frees the German options page, clears its pointer and reloads the default language strings.
+Tears down the German options page.
 
 Behavior:
 
-- Closes the German options page, releases its memory and reloads the default language strings.
+- Frees the page state, clears the pointer and loads the strings of language 0 when the archive has languages.
 
 Returns: always zero.
 
@@ -50,11 +53,11 @@ Returns: always zero.
 s32 Frontend_UpdateOptionsPageExit(void);
 ```
 
-Leaves the options page once its menu transition reaches mode 4, either switching to the stored screen or returning to the previous one.
+Leaves the options page once its closing transition has finished.
 
 Behavior:
 
-- Waits for the options page closing transition to finish, then opens the stored screen or returns to the previous one.
+- Does nothing until the page's menu reaches transition mode 4. It then marks the event handled and switches to the stored screen, or returns to the previous screen when the stored value is -1.
 
 Returns: always zero.
 
@@ -64,11 +67,11 @@ Returns: always zero.
 s32 Frontend_HandleOptionsPageShortcut(void);
 ```
 
-Maps the focused element to an exit value (reset, 6 or 5), then commits the options page and starts its closing transition.
+Turns a confirmed options button into an exit destination and starts leaving the page.
 
 Behavior:
 
-- Turns the focused element into an exit choice, saves the options page and starts its closing transition.
+- Marks the event handled. For one of the three exit buttons it stores -1, 6 or 5 as the destination, saves the settings from the page and starts transition mode 2. Other elements change nothing.
 
 Returns: always zero.
 
@@ -78,11 +81,11 @@ Returns: always zero.
 s32 Frontend_CloseOptionsPage(void);
 ```
 
-Closes the options page with exit value -1, starting the transition and committing the page.
+Backs out of the options page while keeping the chosen settings.
 
 Behavior:
 
-- Cancels out of the options page. The options are saved and the closing transition starts with a cancel result.
+- Marks the event handled, stores -1 so the exit returns to the previous screen, starts transition mode 2 and saves the settings from the page.
 
 Returns: always zero.
 
@@ -92,11 +95,11 @@ Returns: always zero.
 s32 Frontend_ReturnOptionsEventZeroA(void);
 ```
 
-Event handler placeholder that ignores the event.
+Placeholder options event handler on the US builds.
 
 Behavior:
 
-- Does nothing and reports the event as not handled.
+- Has no effects, so the event is left unhandled.
 
 Returns: always zero.
 
@@ -106,11 +109,11 @@ Returns: always zero.
 s32 Frontend_ReturnOptionsEventZeroB(void);
 ```
 
-Event handler placeholder that ignores the event.
+Second placeholder options event handler on the US builds.
 
 Behavior:
 
-- Does nothing and reports the event as not handled.
+- Has no effects, so the event is left unhandled.
 
 Returns: always zero.
 
@@ -120,11 +123,11 @@ Returns: always zero.
 s32 Frontend_ReturnGermanOptionsEventZeroA(void);
 ```
 
-German event handler placeholder that ignores the event.
+Placeholder options event handler on the German build.
 
 Behavior:
 
-- Does nothing and reports the event as not handled. It serves the German options page.
+- Has no effects, so the event is left unhandled.
 
 Returns: always zero.
 
@@ -134,11 +137,11 @@ Returns: always zero.
 s32 Frontend_ReturnGermanOptionsEventZeroB(void);
 ```
 
-German event handler placeholder that ignores the event.
+Second placeholder options event handler on the German build.
 
 Behavior:
 
-- Does nothing and reports the event as not handled. It serves the German options page.
+- Has no effects, so the event is left unhandled.
 
 Returns: always zero.
 
@@ -148,11 +151,11 @@ Returns: always zero.
 s32 Frontend_ReturnEuOptionsEventZeroA(void);
 ```
 
-European event handler placeholder that ignores the event.
+Placeholder options event handler on the EU build.
 
 Behavior:
 
-- Does nothing and reports the event as not handled. It serves the European options page.
+- Has no effects, so the event is left unhandled.
 
 Returns: always zero.
 
@@ -162,11 +165,11 @@ Returns: always zero.
 s32 Frontend_ReturnEuOptionsEventZeroB(void);
 ```
 
-European event handler placeholder that ignores the event.
+Second placeholder options event handler on the EU build.
 
 Behavior:
 
-- Does nothing and reports the event as not handled. It serves the European options page.
+- Has no effects, so the event is left unhandled.
 
 Returns: always zero.
 
@@ -176,19 +179,19 @@ Returns: always zero.
 s32 Frontend_DispatchOptionsPageEvent(void *menuActor, s32 eventKind, s32 eventDataOne, s32 eventDataTwo, s32 eventDataThree);
 ```
 
-Calls the options page handler whose event kind matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+Routes an options page event to the handler registered for it.
 
 Behavior:
 
-- Routes an options page event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+- Walks the handler table and calls the first row whose event kind matches and whose widget kind is the widget's resource id or the 30000 wildcard.
 
 Parameters:
 
 - `menuActor`: widget the event targets.
 - `eventKind`: event identifier to match.
-- `eventDataOne`: first event argument passed to the handler.
-- `eventDataTwo`: second event argument passed to the handler.
-- `eventDataThree`: third event argument passed to the handler.
+- `eventDataOne`: first event argument, passed through.
+- `eventDataTwo`: second event argument, passed through.
+- `eventDataThree`: third event argument, passed through.
 
 Returns: the handler's result, or zero when no row matches.
 
@@ -198,13 +201,15 @@ Returns: the handler's result, or zero when no row matches.
 s32 Frontend_CreateGameOptionsScreen(void);
 ```
 
-Builds the compact game options screen: the blood mode list when present, the resolution list limited by memory size, the gamma slider and wrapped buttons.
+Builds the compact game options screen shown from within a session.
 
 Behavior:
 
-- Opens the compact options screen with its blood mode list, a resolution list sized to the available memory, the gamma slider and buttons.
+- Allocates the screen state, creates the blood mode list where this version has one, the resolution list and the gamma slider showing the current settings, wraps the buttons and deactivates the controller state.
 
 Returns: always zero.
+
+Note: The high resolution and letterbox entries are offered only when memory size is not 4 MiB.
 
 ### Frontend_DestroyCompactOptionsPage
 
@@ -212,11 +217,11 @@ Returns: always zero.
 s32 Frontend_DestroyCompactOptionsPage(void);
 ```
 
-Frees the compact options screen state, reactivates the controller state and clears the pointer.
+Tears down the compact options screen and gives control back to play.
 
 Behavior:
 
-- Closes the compact options screen, releases its memory and returns control to the menu.
+- Frees the screen state, activates the controller state and clears the pointer.
 
 Returns: always zero.
 
@@ -226,11 +231,11 @@ Returns: always zero.
 s32 Frontend_ActivateCompactOptionsPage(void);
 ```
 
-Reactivates the controller state the first time it is called for the compact options page.
+Lets controller input through once the compact options screen is up.
 
 Behavior:
 
-- Hands control to the menu the first time the compact options page runs. Later calls change nothing.
+- On the first call activates the controller state and records that it did. Later calls change nothing.
 
 Returns: always zero.
 
@@ -240,11 +245,11 @@ Returns: always zero.
 s32 Frontend_HandleCompactOptionsShortcut(void);
 ```
 
-Maps the focused element to a menu choice result (-1, 13, 12 or 14), then commits the compact options and returns to the previous screen.
+Carries out a confirmed button of the compact options screen.
 
 Behavior:
 
-- Turns the focused element into a menu choice, saves the compact options and returns to the previous screen.
+- Marks the event handled. Four element ids, numbered per version, report menu choice -1, 13, 12 or 14, save the settings and return to the previous screen. Other elements change nothing.
 
 Returns: always zero.
 
@@ -254,11 +259,11 @@ Returns: always zero.
 s32 Frontend_CloseCompactOptionsPage(void);
 ```
 
-Closes the compact options page with choice result -1, committing it and returning to the previous screen.
+Backs out of the compact options screen while keeping the chosen settings.
 
 Behavior:
 
-- Cancels out of the compact options page. The options are saved and the previous screen returns with a cancel result.
+- Marks the event handled, reports menu choice -1, saves the settings and returns to the previous screen.
 
 Returns: always zero.
 
@@ -268,19 +273,19 @@ Returns: always zero.
 s32 Frontend_DispatchCompactOptionsEvent(void *menuActor, s32 eventKind, s32 eventDataOne, s32 eventDataTwo, s32 eventDataThree);
 ```
 
-Calls the compact options handler whose event kind matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+Routes a compact options event to the handler registered for it.
 
 Behavior:
 
-- Routes a compact options event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+- Walks the handler table and calls the first row whose event kind matches and whose widget kind is the widget's resource id or the 30000 wildcard.
 
 Parameters:
 
 - `menuActor`: widget the event targets.
 - `eventKind`: event identifier to match.
-- `eventDataOne`: first event argument passed to the handler.
-- `eventDataTwo`: second event argument passed to the handler.
-- `eventDataThree`: third event argument passed to the handler.
+- `eventDataOne`: first event argument, passed through.
+- `eventDataTwo`: second event argument, passed through.
+- `eventDataThree`: third event argument, passed through.
 
 Returns: the handler's result, or zero when no row matches.
 
@@ -290,11 +295,11 @@ Returns: the handler's result, or zero when no row matches.
 s32 Frontend_DestroyTabOptionsPage(void);
 ```
 
-Frees the tab options screen, reactivates the controller state and releases the cinema sequence context.
+Tears down the tabbed options screen.
 
 Behavior:
 
-- Closes the tab options screen, returns control to the menu and releases the cinema sequence it held.
+- Frees the screen state, activates the controller state, clears the pointer and releases the cinema sequence context.
 
 Returns: always zero.
 
@@ -304,7 +309,11 @@ Returns: always zero.
 static inline void Frontend_ReopenTabOptionsShortcut(void);
 ```
 
-Deactivates the controller state and brings the shortcut menu image and its windows back on screen.
+Slides the tabbed options screen back into view.
+
+Behavior:
+
+- Deactivates the controller state, restarts the menu image transition, marks the screen shown with its timer at -1, shows both windows and releases the cinema sequence context.
 
 ### Frontend_RetryTabOptionsShortcut
 
@@ -312,7 +321,11 @@ Deactivates the controller state and brings the shortcut menu image and its wind
 static inline void Frontend_RetryTabOptionsShortcut(void);
 ```
 
-Starts a random cup stage, or shows a message for 20 ticks when none can start.
+Moves on to another stage of the current cup from the options screen.
+
+Behavior:
+
+- Deactivates the controller state and starts a random unplayed cup stage. On success it restarts the menu image transition. When no stage is left it sets message mode 5, next mode 4 and a timer of 20.
 
 ### Frontend_HandleTabOptionsShortcut
 
@@ -320,11 +333,11 @@ Starts a random cup stage, or shows a message for 20 ticks when none can start.
 s32 Frontend_HandleTabOptionsShortcut(void);
 ```
 
-Maps the focused element of the tab options screen to reopening, retrying a random cup stage or a menu choice result, and commits the page when handled.
+Carries out a confirmed button of the tabbed options screen.
 
 Behavior:
 
-- Acts on the focused element of the tab options screen. It reopens the screen, retries a random cup stage or reports a menu choice, and saves the page when the element was handled.
+- Marks the event handled. By element id, numbered per version, it reopens the screen, starts another cup stage or reports menu choice 23, 13, 12 or 14. For any of these it then saves the settings from the page.
 
 Returns: always zero.
 
@@ -334,11 +347,11 @@ Returns: always zero.
 s32 Frontend_ConsumeTabOptionsEvent(void);
 ```
 
-Marks the menu event as handled.
+Swallows an event on the tabbed options screen.
 
 Behavior:
 
-- Swallows the event so no other handler sees it.
+- Marks the menu event handled and does nothing else.
 
 Returns: always zero.
 
@@ -348,19 +361,19 @@ Returns: always zero.
 s32 Frontend_DispatchTabOptionsEvent(void *menuActor, s32 eventKind, s32 eventDataOne, s32 eventDataTwo, s32 eventDataThree);
 ```
 
-Calls the tab options handler whose event kind matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+Routes a tabbed options event to the handler registered for it.
 
 Behavior:
 
-- Routes a tab options event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+- Walks the handler table and calls the first row whose event kind matches and whose widget kind is the widget's resource id or the 30000 wildcard.
 
 Parameters:
 
 - `menuActor`: widget the event targets.
 - `eventKind`: event identifier to match.
-- `eventDataOne`: first event argument passed to the handler.
-- `eventDataTwo`: second event argument passed to the handler.
-- `eventDataThree`: third event argument passed to the handler.
+- `eventDataOne`: first event argument, passed through.
+- `eventDataTwo`: second event argument, passed through.
+- `eventDataThree`: third event argument, passed through.
 
 Returns: the handler's result, or zero when no row matches.
 
@@ -370,11 +383,11 @@ Returns: the handler's result, or zero when no row matches.
 s32 Menu_CreateLocalizedSettingsPage(void *node);
 ```
 
-Builds the European options page: fade widget, per-language blood, screen layout and resolution lists, gamma slider, buttons and caption text.
+Builds the eu-x options page with all labels in the selected language.
 
 Behavior:
 
-- Opens the European options page with per language blood, screen layout and resolution lists, a gamma slider, buttons and caption text.
+- Allocates the page state, creates the blood, two player screen layout and resolution lists showing the current settings, the gamma slider, buttons, caption and title, and sets the exit destination to -1.
 
 Parameters:
 
@@ -382,17 +395,19 @@ Parameters:
 
 Returns: always zero.
 
+Note: The high resolution and letterbox entries are offered only when memory size is not 4 MiB.
+
 ### Menu_DestroyEuxOptionsAndReloadLanguage
 
 ```c
 int Menu_DestroyEuxOptionsAndReloadLanguage(void);
 ```
 
-Frees the options page, clears its pointer and reloads the strings of the current language.
+Tears down the eu-x options page and applies the chosen language.
 
 Behavior:
 
-- Closes the options page, releases its memory and reloads the strings of the current language.
+- Frees the page state, clears the pointer and reloads the strings of the current language when the archive has languages.
 
 Returns: always zero.
 
@@ -402,18 +417,18 @@ Returns: always zero.
 s32 Frontend_SelectPreviousLanguage(void *window, s32 b, s32 c, s32 press);
 ```
 
-On a confirm press steps the language setting down with wrap, shows its label and plays a sound.
+Steps the eu-x language setting back to the previous of its three languages.
 
 Behavior:
 
-- Switches the language setting to the previous language on a confirm press, wrapping at the first. The label updates and a sound plays.
+- Marks the event handled. On a press state of 1 it decrements the language with wrap from 0 to 2, updates the caption and plays sound 3713.
 
 Parameters:
 
-- `window`: widget tree holding the label item.
+- `window`: widget tree holding the caption item.
 - `b`: unused.
 - `c`: unused.
-- `press`: press state, only 1 acts.
+- `press`: press state. Only 1 acts.
 
 Returns: always zero.
 
@@ -423,18 +438,18 @@ Returns: always zero.
 s32 Frontend_SelectNextLanguage(void *window, s32 b, s32 c, s32 press);
 ```
 
-On a confirm press steps the language setting up with wrap, shows its label and plays a sound.
+Steps the eu-x language setting on to the next of its three languages.
 
 Behavior:
 
-- Switches the language setting to the next language on a confirm press, wrapping at the last. The label updates and a sound plays.
+- Marks the event handled. On a press state of 1 it increments the language with wrap from 2 to 0, updates the caption and plays sound 3713.
 
 Parameters:
 
-- `window`: widget tree holding the label item.
+- `window`: widget tree holding the caption item.
 - `b`: unused.
 - `c`: unused.
-- `press`: press state, only 1 acts.
+- `press`: press state. Only 1 acts.
 
 Returns: always zero.
 

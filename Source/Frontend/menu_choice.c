@@ -46,10 +46,12 @@
 #define WID_49 73
 #endif
 /**
- * Builds the play mode menu: clears the player settings, resets profiles, allocates the menu state and picks the button layout from the unlock groups of the active profiles.
+ * Builds the play mode menu from a clean set of players, offering what the loaded profiles have unlocked.
+ * @behavior Clears cup and stage choices and all eight player records, resets local profiles whose slot flag is 1, allocates the menu state, sizes the title for the unlocked buttons, disables entries that cannot be used and creates the menu widgets and transitions.
  * @param menu root widget of the play mode menu.
  * @return always zero.
- * @behavior Opens the play mode menu with fresh player settings. The buttons offered depend on what the active profiles have unlocked.
+ * @note Unlock group bit 2 of any profile shows both extra buttons and bit 1 only the first. Game flag 0x20000000 counts as both.
+ * @note One entry is disabled when no active slot can be advanced to, another unless controllers 0 and 1 are both connected.
  */
 s32 Frontend_InitPlayModeMenu(void *menu) {
     CGameStatus *counters = &g_gameSettings.counters;
@@ -161,9 +163,10 @@ s32 Frontend_InitPlayModeMenu(void *menu) {
 }
 
 /**
- * Applies the play mode picked on the menu: sets the next screen, the controller mode and which players join, then starts the exit transition.
+ * Sets up the players and controller mode for the chosen play mode and starts leaving the menu.
+ * @behavior Marks the event handled. The focused button, numbered differently on eu-x, picks the next screen and for some modes the controller mode (0 to 4), the joining players and their profile slots, then transition mode 2 starts. An unknown element changes nothing more.
  * @return always zero.
- * @behavior Commits the picked play mode: it chooses the next screen, the controller mode and the joining players, then starts the exit transition.
+ * @note The controller mode 3 choice sets achievement flag 7 on 20 entries when it has to create the first profile slot.
  */
 s32 Frontend_ApplyModeChoice(void) {
     Shared_PlayerSettingsRecord *status;
@@ -272,9 +275,9 @@ s32 Frontend_ApplyModeChoice(void) {
 }
 
 /**
- * Frees the play mode menu state and clears the pointer to it.
+ * Tears down the play mode menu.
+ * @behavior Frees the menu state and clears the pointer.
  * @return always zero.
- * @behavior Closes the play mode menu and releases its state memory.
  */
 s32 Frontend_DestroyPlayModeMenu(void) {
     Cache_FreeMemory(g_playModeMenuState);
@@ -294,9 +297,9 @@ s32 Frontend_DestroyPlayModeMenu(void) {
 
 
 /**
- * Runs the play mode menu each frame: counts down the opening delay, scrolls the title while the menu is shown and switches to the chosen screen when the exit transition ends.
+ * Drives the play mode menu from its opening delay through to the chosen screen.
+ * @behavior Does nothing but deactivate the controller state once the selection message stage reaches 2. Otherwise it counts down the opening delay and then enables the menu transition. In transition mode 3 it scrolls the title up one pixel every third frame with wrap, and in mode 4 it switches to the chosen screen.
  * @return always zero.
- * @behavior Steps the play mode menu once per frame. It animates the title and moves on to the chosen screen when the exit transition is over.
  */
 s32 Frontend_UpdatePlayModeMenu(void) {
     s32 result;
@@ -335,13 +338,13 @@ s32 Frontend_UpdatePlayModeMenu(void) {
 
 /* unit FRONTEND_DISPATCHPLAYMODEEVENT.CPP */
 /**
- * On event 3 with value 10, marks the event handled, selects screen 28 and starts the exit transition.
+ * Gives one control on the play mode menu its own route to screen 28.
+ * @behavior For event kind 3 with value 10 it marks the event handled, selects screen 28 and starts transition mode 2. Otherwise does nothing.
  * @param first unused.
  * @param second unused.
- * @param event event word whose high 16 bits give the event kind.
- * @param value event value, only 10 acts.
+ * @param event event word whose high 16 bits are the event kind.
+ * @param value event value.
  * @return always zero.
- * @behavior Jumps straight to the shortcut screen when its control is pressed and consumes the event.
  */
 s32 Frontend_HandlePlayModeShortcut(void *first, void *second, u32 event, s32 value) {
     PlayModeMenuState *state;
@@ -356,9 +359,9 @@ s32 Frontend_HandlePlayModeShortcut(void *first, void *second, u32 event, s32 va
 }
 
 /**
- * Marks the menu event as handled.
+ * Swallows an event on the play mode menu.
+ * @behavior Marks the menu event handled and does nothing else.
  * @return always zero.
- * @behavior Swallows the event so no other handler sees it.
  */
 s32 Frontend_ConsumePlayModeEvent(void) {
     MarkMenuEventHandled();
@@ -366,14 +369,14 @@ s32 Frontend_ConsumePlayModeEvent(void) {
 }
 
 /**
- * Calls the play mode handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+ * Routes a play mode menu event to the handler registered for it.
+ * @behavior Walks the handler table and calls the first row whose event id matches and whose widget kind is the widget's resource id or the 30000 wildcard.
  * @param eventTarget widget the event targets.
  * @param event event identifier to match.
- * @param itemId first event argument passed to the handler.
- * @param value second event argument passed to the handler.
- * @param context third event argument passed to the handler.
- * @return the handler's result, or zero when none matches.
- * @behavior Routes a play mode menu event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+ * @param itemId first event argument, passed through.
+ * @param value second event argument, passed through.
+ * @param context third event argument, passed through.
+ * @return the handler's result, or zero when no row matches.
  */
 s32 Frontend_DispatchPlayModeEvent(void *eventTarget, s32 event, s32 itemId, s32 value, s32 context) {
     PlayModeEventHandler *entry;

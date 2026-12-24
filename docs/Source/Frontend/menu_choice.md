@@ -18,11 +18,11 @@ None.
 s32 Frontend_InitPlayModeMenu(void *menu);
 ```
 
-Builds the play mode menu: clears the player settings, resets profiles, allocates the menu state and picks the button layout from the unlock groups of the active profiles.
+Builds the play mode menu from a clean set of players, offering what the loaded profiles have unlocked.
 
 Behavior:
 
-- Opens the play mode menu with fresh player settings. The buttons offered depend on what the active profiles have unlocked.
+- Clears cup and stage choices and all eight player records, resets local profiles whose slot flag is 1, allocates the menu state, sizes the title for the unlocked buttons, disables entries that cannot be used and creates the menu widgets and transitions.
 
 Parameters:
 
@@ -30,19 +30,24 @@ Parameters:
 
 Returns: always zero.
 
+Note: Unlock group bit 2 of any profile shows both extra buttons and bit 1 only the first. Game flag 0x20000000 counts as both.
+Note: One entry is disabled when no active slot can be advanced to, another unless controllers 0 and 1 are both connected.
+
 ### Frontend_ApplyModeChoice
 
 ```c
 s32 Frontend_ApplyModeChoice(void);
 ```
 
-Applies the play mode picked on the menu: sets the next screen, the controller mode and which players join, then starts the exit transition.
+Sets up the players and controller mode for the chosen play mode and starts leaving the menu.
 
 Behavior:
 
-- Commits the picked play mode: it chooses the next screen, the controller mode and the joining players, then starts the exit transition.
+- Marks the event handled. The focused button, numbered differently on eu-x, picks the next screen and for some modes the controller mode (0 to 4), the joining players and their profile slots, then transition mode 2 starts. An unknown element changes nothing more.
 
 Returns: always zero.
+
+Note: The controller mode 3 choice sets achievement flag 7 on 20 entries when it has to create the first profile slot.
 
 ### Frontend_DestroyPlayModeMenu
 
@@ -50,11 +55,11 @@ Returns: always zero.
 s32 Frontend_DestroyPlayModeMenu(void);
 ```
 
-Frees the play mode menu state and clears the pointer to it.
+Tears down the play mode menu.
 
 Behavior:
 
-- Closes the play mode menu and releases its state memory.
+- Frees the menu state and clears the pointer.
 
 Returns: always zero.
 
@@ -64,11 +69,11 @@ Returns: always zero.
 s32 Frontend_UpdatePlayModeMenu(void);
 ```
 
-Runs the play mode menu each frame: counts down the opening delay, scrolls the title while the menu is shown and switches to the chosen screen when the exit transition ends.
+Drives the play mode menu from its opening delay through to the chosen screen.
 
 Behavior:
 
-- Steps the play mode menu once per frame. It animates the title and moves on to the chosen screen when the exit transition is over.
+- Does nothing but deactivate the controller state once the selection message stage reaches 2. Otherwise it counts down the opening delay and then enables the menu transition. In transition mode 3 it scrolls the title up one pixel every third frame with wrap, and in mode 4 it switches to the chosen screen.
 
 Returns: always zero.
 
@@ -78,18 +83,18 @@ Returns: always zero.
 s32 Frontend_HandlePlayModeShortcut(void *first, void *second, u32 event, s32 value);
 ```
 
-On event 3 with value 10, marks the event handled, selects screen 28 and starts the exit transition.
+Gives one control on the play mode menu its own route to screen 28.
 
 Behavior:
 
-- Jumps straight to the shortcut screen when its control is pressed and consumes the event.
+- For event kind 3 with value 10 it marks the event handled, selects screen 28 and starts transition mode 2. Otherwise does nothing.
 
 Parameters:
 
 - `first`: unused.
 - `second`: unused.
-- `event`: event word whose high 16 bits give the event kind.
-- `value`: event value, only 10 acts.
+- `event`: event word whose high 16 bits are the event kind.
+- `value`: event value.
 
 Returns: always zero.
 
@@ -99,11 +104,11 @@ Returns: always zero.
 s32 Frontend_ConsumePlayModeEvent(void);
 ```
 
-Marks the menu event as handled.
+Swallows an event on the play mode menu.
 
 Behavior:
 
-- Swallows the event so no other handler sees it.
+- Marks the menu event handled and does nothing else.
 
 Returns: always zero.
 
@@ -113,21 +118,21 @@ Returns: always zero.
 s32 Frontend_DispatchPlayModeEvent(void *eventTarget, s32 event, s32 itemId, s32 value, s32 context);
 ```
 
-Calls the play mode handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+Routes a play mode menu event to the handler registered for it.
 
 Behavior:
 
-- Routes a play mode menu event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+- Walks the handler table and calls the first row whose event id matches and whose widget kind is the widget's resource id or the 30000 wildcard.
 
 Parameters:
 
 - `eventTarget`: widget the event targets.
 - `event`: event identifier to match.
-- `itemId`: first event argument passed to the handler.
-- `value`: second event argument passed to the handler.
-- `context`: third event argument passed to the handler.
+- `itemId`: first event argument, passed through.
+- `value`: second event argument, passed through.
+- `context`: third event argument, passed through.
 
-Returns: the handler's result, or zero when none matches.
+Returns: the handler's result, or zero when no row matches.
 
 ---
 

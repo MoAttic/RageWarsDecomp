@@ -18,17 +18,19 @@ None.
 s32 Frontend_FindPixelFormat(Format *format);
 ```
 
-Finds the index of the pixel format descriptor with the same flags, type and channel masks as the given format.
+Maps a format description back to its index in the pixel format table.
 
 Behavior:
 
-- Returns the table index of the pixel format that matches the given format, or reports no match.
+- Searches the 36 table entries for equal indexed flag, type and four channel masks. Changes nothing.
 
 Parameters:
 
-- `format`: format to look up.
+- `format`: description to look up. Its bit count and shifts are not compared.
 
-Returns: the matching table index, or 0 when none matches.
+Returns: the first matching index, or 0 when nothing matches.
+
+Note: A miss cannot be told apart from a match on entry 0.
 
 ### Frontend_DecodeFormatColor
 
@@ -36,14 +38,18 @@ Returns: the matching table index, or 0 when none matches.
 static inline u32 Frontend_DecodeFormatColor(u32 value, Format *format);
 ```
 
-Decodes a packed pixel of the given format into a 0xAARRGGBB colour using its channel masks and signed shifts.
+Expands a packed pixel into 0xAARRGGBB using a format's channel layout.
+
+Behavior:
+
+- Masks each channel and shifts it into place, shifting left for a negative shift. Changes nothing.
 
 Parameters:
 
-- `value`: packed pixel value.
-- `format`: format whose masks and shifts apply.
+- `value`: packed pixel.
+- `format`: channel masks and shifts in red, green, blue, alpha order.
 
-Returns: the colour as alpha, red, green and blue bytes.
+Returns: the colour, with alpha 0 when the format has no alpha mask.
 
 ### Frontend_EncodeFormatColor
 
@@ -51,12 +57,16 @@ Returns: the colour as alpha, red, green and blue bytes.
 static inline u32 Frontend_EncodeFormatColor(u32 color, Format *format);
 ```
 
-Encodes a 0xAARRGGBB colour into a packed pixel of the given format using its channel shifts and masks.
+Packs a 0xAARRGGBB colour into a format's channel layout.
+
+Behavior:
+
+- Shifts each channel, to the right for a negative shift, and masks it. Changes nothing.
 
 Parameters:
 
-- `color`: colour as alpha, red, green and blue bytes.
-- `format`: format whose shifts and masks apply.
+- `color`: colour as 0xAARRGGBB.
+- `format`: channel masks and shifts in red, green, blue, alpha order.
 
 Returns: the packed pixel value.
 
@@ -66,19 +76,21 @@ Returns: the packed pixel value.
 u32 Frontend_ConvertPixelFormat(u32 value, s32 from, s32 to);
 ```
 
-Converts a packed pixel from one format of the descriptor table to another through the intermediate 0xAARRGGBB colour.
+Re-packs one pixel from one table format into another.
 
 Behavior:
 
-- Returns the same colour packed for the target format. Detail lost by a narrower target is not recovered.
+- Decodes to 0xAARRGGBB and encodes again. Changes nothing.
 
 Parameters:
 
 - `value`: packed pixel in the source format.
-- `from`: table index of the source format.
-- `to`: table index of the destination format.
+- `from`: source index in the pixel format table, which MUST be valid.
+- `to`: destination index in the pixel format table, which MUST be valid.
 
-Returns: the packed pixel in the destination format.
+Returns: the pixel in the destination format.
+
+Note: A source without an alpha mask yields alpha 0, unlike the source pixel readers, which treat it as opaque.
 
 ### Frontend_ConfigureImageConversion
 
@@ -86,16 +98,22 @@ Returns: the packed pixel in the destination format.
 void Frontend_ConfigureImageConversion(ImageDescriptor *destination, ImageDescriptor *source);
 ```
 
-Resets the conversion state and, for each image given, selects its buffers, the pixel read or write hooks for its bit depth and index type, and its channel masks and shifts.
+Pointer hazard: A colour depth other than 16, 24 or 32 bits leaves the colour hook null, as does an unhandled type for the index hook. Destination index writes need an index type of 4 or 8.
+
+Selects the images and pixel access routines that later pixel reads and writes use.
 
 Behavior:
 
-- Prepares the shared conversion state for a copy from the source image to the destination image. Later pixel reads and writes use the formats chosen here.
+- Clears all conversion globals, then for each image copies its format descriptor, picks its colour and index buffers, installs the colour and index hooks and stores its channel masks and shifts. An indexed format reads colours from the palette and indices from the pixels.
+
+Invariants:
+
+- Both images MUST stay alive while the pixel accessors are in use.
 
 Parameters:
 
-- `destination`: image that conversion writes to, or 0 to leave the destination cleared.
-- `source`: image that conversion reads from, or 0 to leave the source cleared.
+- `destination`: image to be written, or 0 to leave that side cleared.
+- `source`: image to be read, or 0 to leave that side cleared.
 
 ### Frontend_ClearOwnedImage
 
@@ -103,15 +121,17 @@ Parameters:
 void Frontend_ClearOwnedImage(int value);
 ```
 
-Zeroes the 32-byte image record.
+Pointer hazard: Buffers the record owned before are leaked. Use Frontend_ReleaseOwnedImageBuffers for a live image.
+
+Initialises an image record to own nothing.
 
 Behavior:
 
-- Blanks the image record so it owns no pixel or palette data.
+- Zeroes 32 bytes at the address without freeing anything.
 
 Parameters:
 
-- `value`: address of the image record to clear.
+- `value`: address of the image record.
 
 ### Frontend_ReleaseOwnedImageBuffers
 
@@ -119,15 +139,15 @@ Parameters:
 void Frontend_ReleaseOwnedImageBuffers(OwnedImage *res);
 ```
 
-Frees the pixel buffer and the palette buffer the image owns, then clears the whole record.
+Frees what an image owns and leaves it empty.
 
 Behavior:
 
-- Frees the pixel and palette memory the image owns and leaves an empty record.
+- Frees the pixels when flag 1 is set, frees the palette when flag 2 is set and the palette byte count is positive, then zeroes the 32-byte record.
 
 Parameters:
 
-- `res`: image record to release.
+- `res`: image record that MUST be initialised.
 
 ### Frontend_ReturnImageZero
 
@@ -135,11 +155,11 @@ Parameters:
 int Frontend_ReturnImageZero(void);
 ```
 
-Handler placeholder that reports false.
+Placeholder that reports false.
 
 Behavior:
 
-- Does nothing and returns false.
+- Has no effects.
 
 Returns: always zero.
 
@@ -149,18 +169,22 @@ Returns: always zero.
 s32 Frontend_CopyOwnedImage(OwnedImage *dst, OwnedImage *src);
 ```
 
-Releases what the destination image owns, then copies the source header, pixel data and palette into newly allocated buffers.
+Original bug: When the pixel allocation fails the destination is not cleared. It keeps the source palette pointer with the ownership flag set, so releasing it frees the source's palette.
+
+Makes an image an independent, self-owning duplicate of another.
 
 Behavior:
 
-- Makes the destination an independent copy of the source image. Whatever the destination held before is freed first.
+- Frees what the destination owns, copies the source record, marks the destination as owner, and duplicates the pixels and, when present, the palette into new allocations.
 
 Parameters:
 
-- `dst`: image that receives the copy.
-- `src`: image that is copied.
+- `dst`: initialised image that receives the copy.
+- `src`: image to copy. It MUST NOT be dst, whose buffers are freed first.
 
-Returns: 1 when an allocation fails, leaving the destination cleared, otherwise 0.
+Returns: 1 when an allocation fails, otherwise 0.
+
+Note: A palette allocation failure frees the new pixels and zeroes the destination.
 
 ### Frontend_GetOwnedImageFormat
 
@@ -168,17 +192,17 @@ Returns: 1 when an allocation fails, leaving the destination cleared, otherwise 
 u8 Frontend_GetOwnedImageFormat(u8 *record);
 ```
 
-Reads the format byte at the start of an image record.
+Gets the format code of an image.
 
 Behavior:
 
-- Returns the format code of the image record.
+- Reads the first byte of the record.
 
 Parameters:
 
 - `record`: image record.
 
-Returns: the first byte of the record.
+Returns: the index of its format in the pixel format table.
 
 ### Frontend_GetImagePixelType
 
@@ -186,17 +210,17 @@ Returns: the first byte of the record.
 s32 Frontend_GetImagePixelType(const void *imageRecord);
 ```
 
-Looks up the pixel type of the image's format in the format table.
+Gets how the pixels of an image are typed.
 
 Behavior:
 
-- Returns the pixel type that the image's format code stands for.
+- Reads the type word of the image's format descriptor.
 
 Parameters:
 
-- `imageRecord`: image record whose first byte selects the format.
+- `imageRecord`: image record whose first byte is a valid format index.
 
-Returns: the type field of that table entry.
+Returns: the type value, such as 4 or 8 for indexed pixels and 16, 24 or 32 for direct colour.
 
 ### Frontend_GetImageBitsPerPixel
 
@@ -204,17 +228,17 @@ Returns: the type field of that table entry.
 s32 Frontend_GetImageBitsPerPixel(u8 *record);
 ```
 
-Looks up the bits per pixel of the image's format in the record value table.
+Gets the colour depth of an image's format.
 
 Behavior:
 
-- Returns how many bits one pixel of the image's format takes.
+- Reads the bit count word of the format descriptor.
 
 Parameters:
 
-- `record`: image record whose first byte selects the format.
+- `record`: image record whose first byte is a valid format index.
 
-Returns: the table word for that format.
+Returns: the bits of one colour entry of the format.
 
 ### Frontend_GetOwnedImageWidth
 
@@ -222,17 +246,19 @@ Returns: the table word for that format.
 s16 Frontend_GetOwnedImageWidth(s16 *record);
 ```
 
-Reads the width of an image record.
+Reads the image record halfword at byte offset 2.
 
 Behavior:
 
-- Returns the image width in pixels.
+- Returns the field without changing the record.
 
 Parameters:
 
 - `record`: image record.
 
-Returns: the width field.
+Returns: the field named width.
+
+Note: Frontend_ConfigureOwnedImage stores the palette entry count in this field.
 
 ### Frontend_GetOwnedImageHeight
 
@@ -240,17 +266,19 @@ Returns: the width field.
 s16 Frontend_GetOwnedImageHeight(s16 *record);
 ```
 
-Reads the height of an image record.
+Reads the image record halfword at byte offset 4.
 
 Behavior:
 
-- Returns the image height in pixels.
+- Returns the field without changing the record.
 
 Parameters:
 
 - `record`: image record.
 
-Returns: the height field.
+Returns: the field named height.
+
+Note: Frontend_ConfigureOwnedImage stores the pixel width in this field.
 
 ### Frontend_GetOwnedImageStride
 
@@ -258,17 +286,19 @@ Returns: the height field.
 s16 Frontend_GetOwnedImageStride(s16 *record);
 ```
 
-Reads the stride of an image record.
+Reads the image record halfword at byte offset 6.
 
 Behavior:
 
-- Returns the distance between the starts of two pixel rows of the image.
+- Returns the field without changing the record.
 
 Parameters:
 
 - `record`: image record.
 
-Returns: the stride field.
+Returns: the field named stride.
+
+Note: Frontend_ConfigureOwnedImage stores the pixel height in this field.
 
 ### Frontend_GetOwnedImageRowCount
 
@@ -276,17 +306,19 @@ Returns: the stride field.
 s16 Frontend_GetOwnedImageRowCount(s16 *record);
 ```
 
-Reads the row count of an image record.
+Reads the image record halfword at byte offset 8.
 
 Behavior:
 
-- Returns how many pixel rows the image stores.
+- Returns the field without changing the record.
 
 Parameters:
 
 - `record`: image record.
 
-Returns: the row count field.
+Returns: the field named rowCount.
+
+Note: Frontend_ConfigureOwnedImage stores the row stride in pixels in this field.
 
 ### Frontend_GetOwnedImagePaletteCount
 
@@ -294,17 +326,19 @@ Returns: the row count field.
 s16 Frontend_GetOwnedImagePaletteCount(s16 *record);
 ```
 
-Reads the palette entry count of an image record.
+Reads the image record halfword at byte offset 10.
 
 Behavior:
 
-- Returns how many colours the image palette holds.
+- Returns the field without changing the record.
 
 Parameters:
 
 - `record`: image record.
 
-Returns: the palette entries field.
+Returns: the field named paletteEntries.
+
+Note: Frontend_ConfigureOwnedImage stores the number of pixel rows in this field.
 
 ### Frontend_GetImagePaletteByteCount
 
@@ -312,17 +346,17 @@ Returns: the palette entries field.
 int Frontend_GetImagePaletteByteCount(int *value);
 ```
 
-Reads the palette size in bytes from an image header.
+Gets how large an image's palette is.
 
 Behavior:
 
-- Returns the size of the image palette in bytes.
+- Reads the fifth word of the record.
 
 Parameters:
 
-- `value`: image header words.
+- `value`: image record viewed as words.
 
-Returns: the fifth word, the palette byte count.
+Returns: the palette size in bytes, zero when there is no palette.
 
 ### Frontend_GetImagePixelByteCount
 
@@ -330,17 +364,17 @@ Returns: the fifth word, the palette byte count.
 int Frontend_GetImagePixelByteCount(int *value);
 ```
 
-Reads the pixel data size in bytes from an image header.
+Gets how large an image's pixel data is.
 
 Behavior:
 
-- Returns the size of the image pixel data in bytes.
+- Reads the fourth word of the record.
 
 Parameters:
 
-- `value`: image header words.
+- `value`: image record viewed as words.
 
-Returns: the fourth word, the pixel byte count.
+Returns: the pixel data size in bytes.
 
 ### Frontend_GetOwnedImagePixels
 
@@ -348,17 +382,17 @@ Returns: the fourth word, the pixel byte count.
 s32 Frontend_GetOwnedImagePixels(s32 *record);
 ```
 
-Reads the pixel buffer address of an image record.
+Gets the pixel data of an image.
 
 Behavior:
 
-- Returns the address of the image's pixel data.
+- Returns the stored pointer. Ownership does not move.
 
 Parameters:
 
 - `record`: image record.
 
-Returns: the pixels field as an integer.
+Returns: the pixel buffer address as an integer, zero when none.
 
 ### Frontend_GetOwnedImagePalette
 
@@ -366,17 +400,17 @@ Returns: the pixels field as an integer.
 s32 Frontend_GetOwnedImagePalette(s32 *record);
 ```
 
-Reads the palette buffer address of an image record.
+Gets the palette of an image.
 
 Behavior:
 
-- Returns the address of the image's palette data.
+- Returns the stored pointer. Ownership does not move.
 
 Parameters:
 
 - `record`: image record.
 
-Returns: the palette field as an integer.
+Returns: the palette buffer address as an integer, zero when none.
 
 ### Frontend_HasOwnedImagePalette
 
@@ -384,17 +418,17 @@ Returns: the palette field as an integer.
 int Frontend_HasOwnedImagePalette(void *object);
 ```
 
-Tests whether an image record has palette entries.
+Reports whether an image carries a palette.
 
 Behavior:
 
-- Returns nonzero when the image carries a palette.
+- Tests the palette byte count. Changes nothing.
 
 Parameters:
 
 - `object`: image record.
 
-Returns: nonzero when the palette count is above zero.
+Returns: 1 when the palette byte count is above zero, otherwise 0.
 
 ### Frontend_HasImageFormatMaskComponent
 
@@ -402,17 +436,17 @@ Returns: nonzero when the palette count is above zero.
 s32 Frontend_HasImageFormatMaskComponent(u8 *record);
 ```
 
-Tests the first channel flag of the image's format in the format flag table.
+Reports whether an image's format has an alpha channel.
 
 Behavior:
 
-- Returns nonzero when the image's format has the first channel flag set.
+- Tests the alpha mask of the format descriptor. Changes nothing.
 
 Parameters:
 
-- `record`: image record whose first byte selects the format.
+- `record`: image record whose first byte is a valid format index.
 
-Returns: nonzero when that flag is set.
+Returns: 1 when the alpha mask is nonzero, otherwise 0.
 
 ### Frontend_OwnsImagePalette
 
@@ -420,17 +454,17 @@ Returns: nonzero when that flag is set.
 u8 Frontend_OwnsImagePalette(u8 *record);
 ```
 
-Reads the palette ownership flag of an image record.
+Reports whether releasing an image would free its palette.
 
 Behavior:
 
-- Returns nonzero when the image is responsible for freeing its palette.
+- Tests bit 1 of the record's flag byte.
 
 Parameters:
 
 - `record`: image record.
 
-Returns: 1 when the image owns its palette, otherwise 0.
+Returns: 1 when the palette is owned, otherwise 0.
 
 ### Frontend_OwnsImagePixels
 
@@ -438,17 +472,17 @@ Returns: 1 when the image owns its palette, otherwise 0.
 u8 Frontend_OwnsImagePixels(u8 *record);
 ```
 
-Reads the pixel ownership flag of an image record.
+Reports whether releasing an image would free its pixels.
 
 Behavior:
 
-- Returns nonzero when the image is responsible for freeing its pixel data.
+- Tests bit 0 of the record's flag byte.
 
 Parameters:
 
 - `record`: image record.
 
-Returns: 1 when the image owns its pixel data, otherwise 0.
+Returns: 1 when the pixel data is owned, otherwise 0.
 
 ### Frontend_ConfigureOwnedImage
 
@@ -456,27 +490,27 @@ Returns: 1 when the image owns its pixel data, otherwise 0.
 void Frontend_ConfigureOwnedImage(struct Config *out, int type, short x, short y, int a, int b, int enable1, int d, int e, int enable2, int f, int g, int last);
 ```
 
-Fills an image configuration record from the given fields and sets its ownership flags from the two enable arguments.
+Describes existing pixel and palette buffers as an image record.
 
 Behavior:
 
-- Describes an image in the configuration record and marks which of its buffers the image will own.
+- Writes every field of the record from the arguments and builds the ownership flags. Allocates and copies nothing.
 
 Parameters:
 
-- `out`: configuration record to fill.
-- `type`: image type.
-- `x`: horizontal size or position.
-- `y`: vertical size or position.
-- `a`: first image parameter.
-- `b`: second image parameter.
-- `enable1`: nonzero sets flag 1.
-- `d`: third image parameter.
-- `e`: fourth image parameter, stored in the g field.
-- `enable2`: nonzero sets flag 2.
-- `f`: fifth image parameter, stored in the e field.
-- `g`: sixth image parameter, stored in the f field.
-- `last`: final image parameter.
+- `out`: record to fill.
+- `type`: index of the format in the pixel format table.
+- `x`: width in pixels.
+- `y`: height in pixels.
+- `a`: row stride in pixels.
+- `b`: number of pixel rows.
+- `enable1`: nonzero makes the record own the pixel buffer (flag 1).
+- `d`: size of the pixel data in bytes.
+- `e`: address of the pixel data, stored in the g field.
+- `enable2`: nonzero makes the record own the palette (flag 2).
+- `f`: size of the palette in bytes, stored in the e field.
+- `g`: address of the palette, stored in the f field.
+- `last`: number of palette entries.
 
 ### Frontend_GetPixelFormatDescriptor
 
@@ -484,15 +518,15 @@ Parameters:
 void Frontend_GetPixelFormatDescriptor(s32 index, struct Format *out);
 ```
 
-Copies a descriptor from the pixel format table.
+Fetches the description of one pixel format.
 
 Behavior:
 
-- Copies the descriptor of one pixel format out of the format table.
+- Copies the table entry into the output.
 
 Parameters:
 
-- `index`: table index of the format.
+- `index`: entry in the pixel format table, which MUST be valid.
 - `out`: receives the descriptor.
 
 ### Frontend_ReadSourcePixelColor
@@ -501,18 +535,22 @@ Parameters:
 u32 Frontend_ReadSourcePixelColor(s32 x, s32 y);
 ```
 
-Reads the pixel at the given position of the source image and returns it as a 0xAARRGGBB colour, using full alpha when the format has no alpha mask.
+Reads a source pixel as a full 0xAARRGGBB colour, resolving palettes.
 
 Behavior:
 
-- Returns the colour of a source pixel as 0xAARRGGBB. Formats without alpha read as fully opaque.
+- Sets the source offset, runs the index and colour hooks and decodes the result. Overwrites the source offset, index and encoded colour globals.
+
+Invariants:
+
+- Frontend_ConfigureImageConversion MUST have been given a source image.
 
 Parameters:
 
-- `x`: column of the pixel.
-- `y`: row of the pixel.
+- `x`: column, 0 to the image stride less one.
+- `y`: row, in pixels from the first row.
 
-Returns: the decoded colour.
+Returns: the colour, fully opaque when the format has no alpha mask.
 
 ### Frontend_ReadSourcePixelIndex
 
@@ -520,18 +558,22 @@ Returns: the decoded colour.
 s32 Frontend_ReadSourcePixelIndex(s32 x, s32 y);
 ```
 
-Sets the source read offset to the given position and returns the palette index the format's index reader produces.
+Reads the raw index of a source pixel.
 
 Behavior:
 
-- Returns the palette index stored at a source pixel.
+- Sets the source offset and runs the index hook, which updates the source pixel and colour index globals.
+
+Invariants:
+
+- Frontend_ConfigureImageConversion MUST have been given a source image.
 
 Parameters:
 
-- `x`: column of the pixel.
-- `y`: row of the pixel.
+- `x`: column in pixels.
+- `y`: row in pixels.
 
-Returns: the pixel's index value.
+Returns: the palette index for indexed formats, or the pixel offset for direct colour.
 
 ### Frontend_ReadSourceColorEntry
 
@@ -539,17 +581,21 @@ Returns: the pixel's index value.
 u32 Frontend_ReadSourceColorEntry(s32 index);
 ```
 
-Reads a palette or colour entry through the source colour hook and returns it as a 0xAARRGGBB colour, using full alpha when the format has no alpha mask.
+Reads one entry of the source colour buffer as 0xAARRGGBB.
 
 Behavior:
 
-- Returns one source palette entry as 0xAARRGGBB. Formats without alpha read as fully opaque.
+- Sets the source colour index, runs the colour hook and decodes the result.
+
+Invariants:
+
+- Frontend_ConfigureImageConversion MUST have been given a source image.
 
 Parameters:
 
-- `index`: entry index to fetch.
+- `index`: palette entry, or pixel offset for direct colour.
 
-Returns: the decoded colour.
+Returns: the colour, fully opaque when the format has no alpha mask.
 
 ### Frontend_WriteDestinationPixelColor
 
@@ -557,17 +603,21 @@ Returns: the decoded colour.
 void Frontend_WriteDestinationPixelColor(s32 x, s32 y, u32 color);
 ```
 
-Encodes a colour for the destination format and writes it to the pixel at the given position through the format's store hook.
+Writes a colour into a destination pixel in the destination format.
 
 Behavior:
 
-- Writes a 0xAARRGGBB colour into a destination pixel, packed in the destination format.
+- Packs the colour into the encoded colour global, sets the colour index to the pixel offset and runs the store hook.
+
+Invariants:
+
+- Frontend_ConfigureImageConversion MUST have been given a direct-colour destination image.
 
 Parameters:
 
-- `x`: column of the pixel.
-- `y`: row of the pixel.
-- `color`: colour as alpha, red, green and blue bytes.
+- `x`: column in pixels.
+- `y`: row in pixels.
+- `color`: colour as 0xAARRGGBB.
 
 ### Frontend_WriteDestinationPixelIndex
 
@@ -575,17 +625,21 @@ Parameters:
 void Frontend_WriteDestinationPixelIndex(s32 x, s32 y, s32 value);
 ```
 
-Stores a palette index at the given position of the destination image through the format's index writer.
+Writes a palette index into a destination pixel.
 
 Behavior:
 
-- Writes a palette index into a destination pixel.
+- Sets the destination index and offset globals and runs the index writer.
+
+Invariants:
+
+- Frontend_ConfigureImageConversion MUST have been given a destination with 4 or 8 bit indices.
 
 Parameters:
 
-- `x`: column of the pixel.
-- `y`: row of the pixel.
-- `value`: index to store.
+- `x`: column in pixels.
+- `y`: row in pixels.
+- `value`: palette index. The 4-bit writer keeps only its low nibble.
 
 ### Frontend_WriteDestinationColorEntry
 
@@ -593,16 +647,20 @@ Parameters:
 void Frontend_WriteDestinationColorEntry(s32 index, u32 color);
 ```
 
-Encodes a colour for the destination format and writes it to the given colour entry through the store hook.
+Writes a colour into one entry of the destination colour buffer.
 
 Behavior:
 
-- Writes a 0xAARRGGBB colour into one destination palette entry, packed in the destination format.
+- Packs the colour and runs the store hook at the given entry.
+
+Invariants:
+
+- Frontend_ConfigureImageConversion MUST have been given a destination image.
 
 Parameters:
 
-- `index`: entry index to write.
-- `color`: colour as alpha, red, green and blue bytes.
+- `index`: palette entry, or pixel offset for direct colour.
+- `color`: colour as 0xAARRGGBB.
 
 ### Frontend_EncodePixelColor
 
@@ -610,16 +668,16 @@ Parameters:
 u32 Frontend_EncodePixelColor(u32 color, s32 format);
 ```
 
-Encodes a 0xAARRGGBB colour into the packed form of a table format.
+Packs a colour for a format chosen by table index.
 
 Behavior:
 
-- Packs a 0xAARRGGBB colour into the layout of the chosen table format.
+- Encodes without touching the conversion globals.
 
 Parameters:
 
-- `color`: colour as alpha, red, green and blue bytes.
-- `format`: table index of the target format.
+- `color`: colour as 0xAARRGGBB.
+- `format`: valid index in the pixel format table.
 
 Returns: the packed pixel value.
 
@@ -629,18 +687,18 @@ Returns: the packed pixel value.
 u32 Frontend_DecodePixelColor(u32 value, s32 format);
 ```
 
-Decodes a packed pixel of a table format into a 0xAARRGGBB colour.
+Unpacks a pixel of a format chosen by table index.
 
 Behavior:
 
-- Unpacks a pixel of the chosen table format into a 0xAARRGGBB colour.
+- Decodes without touching the conversion globals.
 
 Parameters:
 
-- `value`: packed pixel value.
-- `format`: table index of the pixel's format.
+- `value`: packed pixel.
+- `format`: valid index in the pixel format table.
 
-Returns: the decoded colour.
+Returns: the colour as 0xAARRGGBB, with alpha 0 when the format has no alpha mask.
 
 ### Frontend_ReadSourceHalfwordPixel
 
@@ -648,11 +706,11 @@ Returns: the decoded colour.
 void Frontend_ReadSourceHalfwordPixel(void);
 ```
 
-Loads the 16-bit source colour at the current colour index into the encoded colour register.
+Colour hook for 16-bit source data.
 
 Behavior:
 
-- Fetches the 16 bit source colour at the current colour index for the conversion in progress.
+- Loads the halfword at the source colour index into the encoded source colour global.
 
 ### Frontend_ReadSourceWordPixel
 
@@ -660,11 +718,11 @@ Behavior:
 void Frontend_ReadSourceWordPixel(void);
 ```
 
-Loads the 32-bit source colour at the current colour index into the encoded colour register.
+Colour hook for 32-bit source data.
 
 Behavior:
 
-- Fetches the 32 bit source colour at the current colour index for the conversion in progress.
+- Loads the word at the source colour index into the encoded source colour global.
 
 ### Frontend_ReadSourceThreeBytePixel
 
@@ -672,11 +730,11 @@ Behavior:
 void Frontend_ReadSourceThreeBytePixel(void);
 ```
 
-Loads the packed 24-bit source colour at the current colour index into the encoded colour register.
+Colour hook for packed 24-bit source data.
 
 Behavior:
 
-- Fetches the packed 24 bit source colour at the current colour index for the conversion in progress.
+- Joins the three bytes at the source colour index, first byte highest, into the encoded source colour global.
 
 ### Frontend_WriteDestinationHalfwordPixel
 
@@ -684,11 +742,11 @@ Behavior:
 void Frontend_WriteDestinationHalfwordPixel(void);
 ```
 
-Stores the encoded colour as a 16-bit pixel at the current destination colour index.
+Store hook for 16-bit destination data.
 
 Behavior:
 
-- Stores the converted colour as a 16 bit pixel at the destination colour index.
+- Writes the low 16 bits of the encoded destination colour at the destination colour index.
 
 ### Frontend_WriteDestinationWordPixel
 
@@ -696,11 +754,11 @@ Behavior:
 void Frontend_WriteDestinationWordPixel(void);
 ```
 
-Stores the encoded colour as a 32-bit pixel at the current destination colour index.
+Store hook for 32-bit destination data.
 
 Behavior:
 
-- Stores the converted colour as a 32 bit pixel at the destination colour index.
+- Writes the encoded destination colour at the destination colour index.
 
 ### Frontend_WriteDestinationThreeBytePixel
 
@@ -708,11 +766,11 @@ Behavior:
 void Frontend_WriteDestinationThreeBytePixel(void);
 ```
 
-Stores the three colour bytes as a packed 24-bit pixel at the current destination colour index.
+Store hook for packed 24-bit destination data.
 
 Behavior:
 
-- Stores the converted colour as a packed 24 bit pixel at the destination colour index.
+- Writes the high, middle and low colour bytes to the three bytes at the destination colour index.
 
 ### Frontend_ReadSourceByteIndex
 
@@ -720,11 +778,11 @@ Behavior:
 void Frontend_ReadSourceByteIndex(void);
 ```
 
-Loads the byte at the source pixel offset into both the source pixel index and colour index.
+Index hook for 8-bit palette indices.
 
 Behavior:
 
-- Reads a one byte palette index from the source and uses it as both the pixel index and the colour index.
+- Reads the byte at the source pixel offset into both the source pixel index and colour index.
 
 ### Frontend_ReadSourceNibbleIndex
 
@@ -732,11 +790,11 @@ Behavior:
 void Frontend_ReadSourceNibbleIndex(void);
 ```
 
-Loads the 4-bit index at the source pixel offset, high nibble first, into both the source pixel index and colour index.
+Index hook for 4-bit palette indices.
 
 Behavior:
 
-- Reads a four bit palette index from the source, high nibble first, and uses it as both the pixel index and the colour index.
+- Reads the nibble at the source pixel offset, high nibble first, into both the source pixel index and colour index.
 
 ### Frontend_UseHalfwordPixelOffset
 
@@ -744,11 +802,11 @@ Behavior:
 void Frontend_UseHalfwordPixelOffset(void);
 ```
 
-Uses the source pixel offset itself as both the pixel index and colour index.
+Index hook for 16-bit direct colour, which needs no palette lookup.
 
 Behavior:
 
-- Treats the source pixel offset as the pixel index and the colour index, for formats that store colour directly.
+- Copies the source pixel offset into both the source pixel index and colour index.
 
 ### Frontend_UseThreeBytePixelOffset
 
@@ -756,11 +814,11 @@ Behavior:
 void Frontend_UseThreeBytePixelOffset(void);
 ```
 
-Uses the source pixel offset itself as both the pixel index and colour index.
+Index hook for 24-bit direct colour, which needs no palette lookup.
 
 Behavior:
 
-- Treats the source pixel offset as the pixel index and the colour index, for formats that store colour directly.
+- Copies the source pixel offset into both the source pixel index and colour index.
 
 ### Frontend_UseWordPixelOffset
 
@@ -768,11 +826,11 @@ Behavior:
 void Frontend_UseWordPixelOffset(void);
 ```
 
-Uses the source pixel offset itself as both the pixel index and colour index.
+Index hook for 32-bit direct colour, which needs no palette lookup.
 
 Behavior:
 
-- Treats the source pixel offset as the pixel index and the colour index, for formats that store colour directly.
+- Copies the source pixel offset into both the source pixel index and colour index.
 
 ### Frontend_WriteDestinationByteIndex
 
@@ -780,11 +838,11 @@ Behavior:
 void Frontend_WriteDestinationByteIndex(void);
 ```
 
-Stores the destination pixel index as a byte at the destination pixel offset.
+Index writer for 8-bit palette indices.
 
 Behavior:
 
-- Stores the destination palette index as one byte at the destination pixel.
+- Stores the low byte of the destination pixel index at the destination pixel offset.
 
 ### Frontend_WriteDestinationNibbleIndex
 
@@ -792,11 +850,11 @@ Behavior:
 void Frontend_WriteDestinationNibbleIndex(void);
 ```
 
-Stores the destination pixel index as a 4-bit value at the destination pixel offset, high nibble first.
+Index writer for 4-bit palette indices.
 
 Behavior:
 
-- Stores the destination palette index as a four bit value at the destination pixel, high nibble first.
+- Replaces the nibble at the destination pixel offset, high nibble first, and keeps its neighbour.
 
 ---
 
