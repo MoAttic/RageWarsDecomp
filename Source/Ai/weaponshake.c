@@ -3,10 +3,13 @@
 #include "Weaponshake/weaponshake.h"
 
 /**
- * Advances one shake axis: tracks the peak, decays the values, and advances or decays its angle and amplitude by mode.
- * @param state Shake axis to update.
- * @return 1 when the amplitude has reached zero, otherwise 0.
- * @behavior A weapon shake along one axis dies away over time, and the peak it reached is remembered.
+ * Advances one axis of a view shake, letting it oscillate and die out.
+ * @behavior Raises m_LastShake to value and m_Amp to twice m_LastShake, resetting m_Angle first when m_Amp is 0.
+ *    Decays value and m_LastShake. Mode 1 advances m_Angle by the amplitude and decays m_Amp at the active rate;
+ *    mode 0 only decays m_Amp at the idle rate.
+ * @param state Shake axis to update. MUST NOT be null.
+ * @return 1 when m_Amp is 0 after the update, otherwise 0.
+ * @note value and m_LastShake are passed a rate already multiplied by frame time, so it is applied twice.
  */
 u32 Weapon_UpdateShakeAxis(CShakeAxis *state) {
     f32 scale;

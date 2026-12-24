@@ -18,12 +18,15 @@
 #include "Ai/cteamselect.h"
 
 /**
- * Draws the weapon wheel icons at their view positions, highlighting the selected slot and dimming weapons without ammo.
- * @param menu Weapon wheel with the alpha, selection and glow.
- * @param items Icon items to draw.
+ * Draws the weapon wheel icons over a player's viewport, emphasizing the selected slot and dimming empty weapons.
+ * @behavior Maps each item position into the player's camera viewport, scaled from a 320 by 240 reference, and
+ *    draws its icon centered with alpha from m_Alpha and the HUD fade. The selected slot pulses with
+ *    cos(m_Glow); others are grey 200 with ammo and 100 without. Appends to the display list; skips items with
+ *    no icon.
+ * @param menu Weapon wheel supplying m_Alpha, m_Selected and m_Glow.
+ * @param items Icon items; width is used as the alpha factor and height as the sprite scale.
  * @param count Number of items.
- * @param player Player whose camera view and ammo are used.
- * @behavior The weapon wheel shows its icons, with the chosen slot highlighted and empty weapons dimmed.
+ * @param player Player whose camera and ammo are read.
  */
 void TeamSelect_DrawWeaponIcons(CBarrel *menu, Item *items, s32 count, Player *player) {
     s32 width;
@@ -82,11 +85,14 @@ void TeamSelect_DrawWeaponIcons(CBarrel *menu, Item *items, s32 count, Player *p
 
 
 /**
- * Lays out the eight weapon slots of an open wheel, easing each slot's scale toward its target and placing it by its angle, then draws the icons.
- * @param menu Weapon wheel to lay out, ignored when closed.
- * @param unusedView View, unused.
- * @param viewPlayer Player the icons are drawn for.
- * @behavior An open weapon wheel spreads its eight slots around the screen, and each slot grows toward its target size.
+ * Arranges the weapons of an open wheel in a ring and draws their icons.
+ * @behavior Does nothing when m_Mode is 0. For each of eight slots holding a weapon it eases m_Scale toward the
+ *    base size (1.3 times for the selected slot), rotates an offset that slides in with m_Alpha by m_Rot and lists
+ *    the icon from g_weaponInfoByType (none outside 0 to 21), then calls TeamSelect_DrawWeaponIcons.
+ * @param menu Weapon wheel; slot scales are updated.
+ * @param unusedView Unused.
+ * @param viewPlayer Address of the Player the icons are drawn for.
+ * @note The eased m_Scale is not copied into the drawn items, which always use size 1.0.
  */
 void TeamSelect_DrawWeaponWheel(CBarrel *menu, s32 unusedView, s32 viewPlayer) {
     Matrix matrix;
@@ -149,10 +155,11 @@ void TeamSelect_DrawWeaponWheel(CBarrel *menu, s32 unusedView, s32 viewPlayer) {
 }
 
 /**
- * Returns which of eight directions the player's stick points in, or -1 inside the dead zone.
- * @param player Player view with the controller stick axes.
- * @return The direction slot from 0 to 7, or -1.
- * @behavior The caller learns which of eight directions the stick points to, or that it rests in the dead zone.
+ * Converts the analog stick position into one of eight wheel directions.
+ * @behavior Reads x and y through controller698. A squared magnitude below 3600 is dead zone. When both axes are
+ *    nonzero and their magnitudes differ by less than 46 the result is a diagonal; otherwise the larger axis wins.
+ * @param player Player whose stick is read. MUST have a controller.
+ * @return -1 in the dead zone, else 0 to 7 clockwise: 0 up (positive y), 2 right, 4 down, 6 left.
  */
 s32 TeamSelect_GetEightWayStickSlot(Player *player) {
     StickInput *controller;
@@ -196,11 +203,15 @@ s32 TeamSelect_GetEightWayStickSlot(Player *player) {
    its g_weaponInfoByType record when the player holds that one and input bit 0x1000 is clear. */
 
 /**
- * Runs the weapon wheel input: opens or closes the wheel by the menu button and selects the weapon under the stick.
- * @param menu Weapon wheel being updated.
- * @param player Player whose controller and weapons are read.
- * @param selectionContext Selection context, unused.
- * @behavior The menu button opens and closes the wheel, and the stick picks the weapon in the chosen slot.
+ * Handles one frame of weapon wheel input: opening, closing and choosing a weapon with the stick.
+ * @behavior Button 0x8000 (ignored at round end or for a frag-tag player) opens the wheel, locks the player and
+ *    refills the slots; pressing it while m_Time is positive closes it. A pending weapon opens it unpressed. With
+ *    m_DisplaySlot -1, a new stick slot sets m_Selected and player->weapon, swaps the slot to the owned
+ *    alternate unless movementFlags has 0x1000, and plays sound 3405 for a disabled slot.
+ * @param menu Weapon wheel; mode, selection and slots are updated.
+ * @param player Player record; reads controller and weapons, writes pendingWeapon, locked and weapon.
+ * @param selectionContext Unused.
+ * @note A disabled slot leaves m_WheelIndexLastFrame unchanged, so the sound repeats each frame the stick stays.
  */
 void TeamSelect_UpdateWeaponWheelInput(CBarrel *menu, void *player, s32 selectionContext) {
     s32 held;
@@ -272,11 +283,14 @@ void TeamSelect_UpdateWeaponWheelInput(CBarrel *menu, void *player, s32 selectio
 
 
 /**
- * Advances a player's weapon wheel one frame: reads the wheel input, then opens, holds and fades the wheel by its mode.
- * @param wheel Weapon wheel being advanced.
- * @param player Player whose controller and weapons are read.
- * @param selectionContext Selection context passed to the input update.
- * @behavior Each frame the wheel reads the input, and then opens, stays open or fades out as it should.
+ * Advances a player's weapon selection for one frame, including the wheel's open and close animation.
+ * @behavior Returns in states 17 and 18, while the team wheel is open, during cooldown or a cinema sequence. It
+ *    picks a random armed weapon (state 14), the next available one (quick mode) or runs the wheel input. A weapon
+ *    change stops rumble and clears weaponDraftHold and fireFrame. It then fades m_Alpha and switches m_Mode
+ *    through opening, open and closing, spins m_Glow while shown, and releases the lock when closed.
+ * @param wheel Weapon wheel of the player.
+ * @param player Player being updated.
+ * @param selectionContext Passed to the input update, which ignores it.
  */
 void TeamSelect_UpdateDraftPanel(CBarrel *wheel, Player *player, s32 selectionContext)
 {
@@ -330,11 +344,13 @@ typedef struct CWeapon_t {
 } CWeapon;
 #include "types.h"
 /**
- * Fills the first eight wheel slots from the weapons the player holds in them, with their info, ammo state and rotation, and selects the current weapon.
+ * Rebuilds the eight weapon wheel slots from the weapons assigned to each slot of the player.
+ * @behavior Finds for each slot the weapon among 22 whose weaponSlots action equals it, limited by
+ *    m_DisplaySlot. Filled slots get the id, info, ammo-based enable flag, scale and a 45 degree spaced angle,
+ *    and m_Selected follows selectedAction. Others get -1 and disabled. Sets m_QuickSelect to 1.
  * @param barrel Weapon wheel to fill.
- * @param buttonAWheel Button A wheel flag stored in the wheel.
- * @param player Player whose weapon slots are read.
- * @behavior The wheel's first eight slots show the weapons the player holds, with their ammo state.
+ * @param buttonAWheel Stored in m_ButtonAWheel.
+ * @param player Player whose weapon slots, selection and ammo are read.
  */
 void TeamSelect_InitWeaponChoices(CBarrel *barrel, s32 buttonAWheel, Player *player) {
     s32 choice;
@@ -381,9 +397,11 @@ void TeamSelect_InitWeaponChoices(CBarrel *barrel, s32 buttonAWheel, Player *pla
 }
 
 /**
- * Resets the weapon wheel to closed with no cursor and fans its 36 slots apart by the reset step.
+ * Puts the weapon wheel into its initial closed state.
+ * @behavior Zeroes mode, timers, alpha, rotation and glow, sets selection, display slot and last stick index to
+ *    -1 and quick select to 1, and gives all 36 slots a rot of minus i times g_weaponWheelResetAngleStep, no spin
+ *    and the initial scale.
  * @param menu Weapon wheel to reset.
- * @behavior The weapon wheel closes with no cursor and its slots sit folded together, ready to fan out again.
  */
 void TeamSelect_ResetWeaponWheel(CBarrel *menu) {
     s32 i;
@@ -407,11 +425,12 @@ void TeamSelect_ResetWeaponWheel(CBarrel *menu) {
 }
 
 /**
- * Sets up the sprite mode and texture filter and draws the weapon wheel.
- * @param menu Address of the weapon wheel.
- * @param unusedView View, unused.
- * @param player Address of the player the wheel is drawn for.
- * @behavior The weapon wheel appears on screen drawn as sprites with smooth texture filtering.
+ * Prepares sprite rendering state and draws a player's weapon wheel.
+ * @behavior Calls Onscrn_SetupSpriteMode(0xFF), appends a bilinear texture filter command and calls
+ *    TeamSelect_DrawWeaponWheel.
+ * @param menu Address of the CBarrel.
+ * @param unusedView Passed on and unused.
+ * @param player Address of the Player the wheel belongs to.
  */
 void TeamSelect_DrawWeaponWheelSprites(s32 menu, s32 unusedView, s32 player) {
     Gfx *cmd;
@@ -422,19 +441,20 @@ void TeamSelect_DrawWeaponWheelSprites(s32 menu, s32 unusedView, s32 player) {
 }
 
 /**
- * Empty hook that ignores the state address it is given.
- * @param weaponWheelState State address, unused.
- * @behavior Does nothing, so a wheel step that uses it has no effect.
+ * Serves as the weapon wheel hook that game code calls but that has no effect.
+ * @behavior Returns immediately; reads and writes nothing.
+ * @param weaponWheelState Unused.
  */
 void TeamSelect_EmptyWeaponWheelHook(void *weaponWheelState) {
 }
 
 /**
- * Counts the close delay down and reports whether the wheel may close once the delay has elapsed and the wheel button is released.
- * @param wheel Weapon wheel with the close delay.
- * @param player Player whose controller button is read.
+ * Decides whether an open weapon wheel may start closing.
+ * @behavior While the close delay (m_Time) is positive it subtracts g_frameElapsedTime and refuses. It also
+ *    refuses while button 0x8000 is held. Otherwise it sets m_Selected to -1 and accepts.
+ * @param wheel Weapon wheel; the delay and selection are written.
+ * @param player Player whose controller buttons are read.
  * @return 1 when the wheel may close, otherwise 0.
- * @behavior The wheel closes only after a short delay and once the wheel button is released. A nonzero result means it may close.
  */
 s32 TeamSelect_TryCloseWeaponWheel(CBarrel *wheel, Player *player) {
     f32 closeDelay;
@@ -452,13 +472,14 @@ s32 TeamSelect_TryCloseWeaponWheel(CBarrel *wheel, Player *player) {
 }
 
 /**
- * Computes the angle step toward a target angle in a given turn direction, limited to the remaining difference.
- * @param currentAngle Current angle.
- * @param targetAngle Target angle.
- * @param turnDirection Turn direction, positive goes forward.
- * @param approachRate Rate of approach per unit of frame time.
- * @return The angle step to apply this frame.
- * @behavior A wheel slot turns toward its target angle in the chosen direction at a limited rate.
+ * Computes this frame's rotation step toward a target angle, going only in the requested direction.
+ * @behavior Wraps both angles, shifts the target by a full turn so that the difference has the requested sign,
+ *    takes difference times approachRate times g_frameElapsedTime, and limits it to the difference.
+ * @param currentAngle Current angle in radians.
+ * @param targetAngle Target angle in radians.
+ * @param turnDirection Positive turns toward increasing angle, otherwise toward decreasing.
+ * @param approachRate Fraction of the remaining difference covered per unit of elapsed time.
+ * @return Signed angle step in radians.
  */
 f32 CTeamSelect_ComputeDirectedAngleStep(f32 currentAngle, f32 targetAngle, s32 turnDirection, f32 approachRate) {
     f32 angleStep;
@@ -510,12 +531,14 @@ unsigned int k_CteamselectData[2] = {
 
 
 /**
- * Draws the four team icons with the selected one highlighted and the select team text.
- * @param menu Team menu with the cursor and opening amount.
- * @param items Icon items to draw.
+ * Draws the team menu icons and its title over a player's viewport.
+ * @behavior Maps each item into the viewport and draws its icon with alpha from menu->open and the HUD fade. The
+ *    item at cursor pulses with cos(spin); others are grey 150 at three quarters alpha. Then draws "Select Team"
+ *    at the viewport center. Appends to the display list and changes the text scale and colors.
+ * @param menu Team menu supplying open, cursor and spin.
+ * @param items Icon items.
  * @param count Number of items.
  * @param player Player whose view is used.
- * @behavior The team menu shows four team icons with the chosen one highlighted and a select team label.
  */
 void Cteamselect_DrawTeamIcons(struct TeamMenu *menu, TeamMenuIcon *items, s32 count, Player *player) {
     s32 width;
@@ -578,10 +601,11 @@ void Cteamselect_DrawTeamIcons(struct TeamMenu *menu, TeamMenuIcon *items, s32 c
 }
 
 /**
- * Returns the cardinal team menu slot of the stick, or -1 inside the dead zone or on a diagonal.
- * @param object Player with the stick input.
- * @return The slot from 0 to 3, or -1.
- * @behavior The caller learns which of four directions the stick points to, or that it rests in the dead zone or points diagonally.
+ * Converts the analog stick position into one of four team menu directions.
+ * @behavior Returns -1 below a squared magnitude of 3600, or when both axes are nonzero and their magnitudes
+ *    differ by less than 46; otherwise the larger axis decides.
+ * @param object Player viewed as StickPlayer; its stick is read.
+ * @return -1 for none, else 0 up (positive y), 1 right, 2 down, 3 left.
  */
 s32 Cteamselect_GetFourWayStickSlot(void *object) {
     StickPlayer *player = object;
@@ -614,11 +638,14 @@ diagonal:
 
 
 /**
- * Runs a player's team selection menu each frame: opens it for a player without a team, tracks the stick, confirms the choice, announces it and closes the menu.
- * @param menu Team menu being updated.
- * @param player Player whose team is chosen.
- * @param selectionContext Selection context, unused.
- * @behavior A player without a team sees the team menu open and can pick a team with the stick.
+ * Runs the team selection menu for one player for one frame, from opening through confirmation to closing.
+ * @behavior Returns during a cinema sequence, and closes the menu while g_matchEndingTeamWheelClose has entries.
+ *    With teams on and team 0xFF it opens. An opening or open menu locks the player, sets damageCooldown 2.0 and
+ *    assigns the team under the stick. Button 0x8000 confirms: it unlocks, posts the team message (localized by
+ *    language on EU and EU_X) and plays sound 742, 740, 744 or 748. open moves 0.25 per elapsed time unit.
+ * @param menu Team menu; state, opening, cursor, hover and spin are updated.
+ * @param player Player choosing; team, lock and shield fields are written.
+ * @param selectionContext Unused.
  */
 void Cteamselect_UpdateTeamWheel(TeamMenu *menu, Player *player, void *selectionContext) {
     s32 held;
@@ -744,9 +771,10 @@ run:
 }
 
 /**
- * Resets the team menu to closed with no cursor or hover and fans its four slots apart by the reset step.
+ * Puts the team menu into its initial closed state.
+ * @behavior Zeroes state, subState, open, reset and spin, sets cursor and hover to -1 and count to 4, and gives
+ *    the four slots an angle of minus i times g_teamWheelResetAngleStep, zero velocity and the initial scale.
  * @param menu Team menu to reset.
- * @behavior The team menu closes with no cursor and its four slots sit folded together.
  */
 void TeamSelect_ResetTeamWheel(TeamMenu *menu) {
     s32 i;
@@ -768,11 +796,12 @@ void TeamSelect_ResetTeamWheel(TeamMenu *menu) {
 
 
 /**
- * Sets up the sprite mode and texture filter and draws the team wheel.
+ * Prepares sprite rendering state and draws a player's team menu.
+ * @behavior Calls Onscrn_SetupSpriteMode(0xFF), appends a bilinear texture filter command and calls
+ *    Cteamselect_DrawTeamWheel.
  * @param menu Address of the team menu.
- * @param viewContext View context passed to the draw.
- * @param player Address of the player the menu is drawn for.
- * @behavior The team wheel appears on screen drawn as sprites with smooth texture filtering.
+ * @param viewContext Passed on to the draw, which ignores it.
+ * @param player Address of the Player the menu belongs to.
  */
 void TeamSelect_DrawTeamWheelSprites(s32 menu, s32 viewContext, s32 player) {
     Gfx *cmd;
@@ -783,9 +812,9 @@ void TeamSelect_DrawTeamWheelSprites(s32 menu, s32 viewContext, s32 player) {
 }
 
 /**
- * Resets the team menu state, cursor and opening amount.
+ * Closes the team menu at once, without its fade-out.
+ * @behavior Writes 0 to state, subState and open and -1 to cursor. Leaves hover, spin and the slots unchanged.
  * @param record Team menu to close.
- * @behavior The team menu closes and forgets its cursor and how far it was open.
  */
 void TeamSelect_CloseTeamWheel(void *record) {
     TeamMenu *menu = record;
@@ -799,11 +828,14 @@ void TeamSelect_CloseTeamWheel(void *record) {
 
 
 /**
- * Lays out the four team choices around the open menu, easing their scales, and draws their icons.
- * @param menu Team menu to lay out, ignored when inactive.
- * @param viewContext View context, unused.
+ * Arranges the four team choices of an active menu in a ring and draws them.
+ * @behavior Does nothing when active is 0. Eases each slot scale toward its base (1.3 times at the cursor),
+ *    rotates an offset that slides in with open by the slot angle, assigns icons 3100 to 3103 and calls
+ *    Cteamselect_DrawTeamIcons.
+ * @param menu Team menu; slot scales are updated.
+ * @param viewContext Unused.
  * @param player Player the icons are drawn for.
- * @behavior An open team menu spreads its four choices around the screen, and each grows toward its target size.
+ * @note The eased slot scale is not copied into the drawn items, which always use size 1.0.
  */
 void Cteamselect_DrawTeamWheel(MenuCteamselectDrawTeamWheel *menu, s32 viewContext, void *player) {
     Matrix matrix;
@@ -843,11 +875,12 @@ void Cteamselect_DrawTeamWheel(MenuCteamselectDrawTeamWheel *menu, s32 viewConte
 }
 
 /**
- * Initializes the four team menu slots and clears the selection.
- * @param list Menu item list with the four records.
- * @param heldButtons Held buttons, unused.
- * @param player Player, unused.
- * @behavior The team menu starts with its four slots set and nothing chosen.
+ * Fills the team menu's four slots and clears its cursor.
+ * @behavior Sets selection to -1 and, per slot, index (the team) to its number, enabled to 1, image to 0, value
+ *    to the initial slot scale and angle to i times g_teamWheelChoiceScale.
+ * @param list Team menu viewed as a slot list.
+ * @param heldButtons Unused.
+ * @param player Unused.
  */
 void Cteamselect_InitTeamChoices(Shared_MenuItemList *list, s32 heldButtons, void *player) {
     s32 i;
@@ -865,11 +898,12 @@ void Cteamselect_InitTeamChoices(Shared_MenuItemList *list, s32 heldButtons, voi
 }
 
 /**
- * Confirms the team choice when the confirm button is held and the player has a team, and clears the menu value.
- * @param menu Menu whose value is cleared.
- * @param player Player with the controller and options.
+ * Checks whether a player confirms their team and, if so, clears the menu cursor.
+ * @behavior When button 0x8000 is held and the player's team is not 0xFF, writes -1 to the menu word at offset
+ *    0x6C (the cursor).
+ * @param menu Team menu.
+ * @param player Player whose controller and team are read.
  * @return 1 when confirmed, otherwise 0.
- * @behavior The player's team is confirmed when the confirm button is held, and the menu choice clears.
  */
 s32 Cteamselect_TryConfirmTeamChoice(void *menu, void *player) {
     if (((((ControllerProfile *) (((struct Player *) player)->controller698))->buttons) & 0x8000)
@@ -880,10 +914,13 @@ s32 Cteamselect_TryConfirmTeamChoice(void *menu, void *player) {
     return 0;
 }
 /**
- * Opens the team menu for a player without a team, locks the player and moves the cursor to the slot under the stick, choosing its team.
- * @param menu Team menu state.
- * @param player Player with the controller and options.
- * @behavior A player without a team gets the team menu, cannot do anything else, and picks a team with the stick.
+ * Opens the team menu for a teamless player and applies the team under the stick.
+ * @behavior From state 0 or 3 it returns unless teams are on and the team is 0xFF, else fills the slots and sets
+ *    state 1. It then sets damageCooldown from g_teamWheelPlayerShieldDuration, locks the player and, on a new
+ *    stick direction with an enabled slot, updates hover, cursor and the player's team. It does not animate or
+ *    confirm the menu.
+ * @param menu Team menu record beginning with its state word.
+ * @param player Player choosing a team.
  */
 void Cteamselect_UpdateTeamChoiceInput(char *menu, void *player) {
     s32 flags;

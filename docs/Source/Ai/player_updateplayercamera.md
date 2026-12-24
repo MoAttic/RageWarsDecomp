@@ -36,9 +36,13 @@ No docblock yet.
 static inline CGameStatus *hudRules(void);
 ```
 
-Returns the game status counters used by the HUD.
+Gives the HUD short access to the active game rule and status counters.
 
-Returns: Pointer to the counters of g_gameSettings.
+Behavior:
+
+- Returns the address of g_gameSettings.counters; no side effects.
+
+Returns: Pointer to the counters, never null.
 
 ### Player_DrawHeadsUpDisplay
 
@@ -46,16 +50,18 @@ Returns: Pointer to the counters of g_gameSettings.
 void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view);
 ```
 
-Draws a player's HUD for one frame: health and hurt flash, lives, score, name ticker, power up icons, zoom gauge, ammo pips and team overlays.
+Draws and animates one player's on screen display for the current frame.
 
 Behavior:
 
-- A player's screen shows health, lives, score, name, power ups and zoom guides, and the health flashes when hurt.
+- Does nothing in game states 8 and 11. Draws the aim HUD, both selection wheels, item menu, health, hurt flash, lives, score and name ticker, frag tag or capture counts, status icons, zoom gauge, weapon 12 ammo pips and team markers, gated by game settings. Also advances mover scripts, flash alpha, icon frames, name fades and the related HUD record fields, and appends to the display list.
 
 Parameters:
 
-- `player`: HUD player whose animations and counters are drawn.
-- `view`: HUD view with the viewport rectangle.
+- `player`: HUD record of the player; animation and counter fields are updated.
+- `view`: Camera whose viewport rectangle places and scales the display.
+
+Note: When the status icon fades out, the code clears iconState rather than statusState.
 
 ### Player_UpdatePlayerCamera
 
@@ -63,16 +69,16 @@ Parameters:
 void Player_UpdatePlayerCamera(PlayerWeaponsUpdatePlayerCamera *player, BodyWeaponsUpdatePlayerCamera *body);
 ```
 
-Sets the camera from the player's angles, sway and zoom (or the debug throw orbit), refreshes the view and updates the aim and lock marker.
+Positions a player's view camera for this frame and refreshes aim and lock-on display state.
 
 Behavior:
 
-- The camera sits at the player's eye and follows the aim, with sway and zoom applied.
+- With a view and camera mode 1, passes the eye position (height at least 40.96), heading, angles plus sway and zoom to Gsky_SetPlayerViewInputs. Mode 2 orbits the body, adjusting the debug orbit globals from input bits 0x100, 0x200, 0x400 and 0x800. Then updates the view projection. Always calls Playerai_UpdateAimAndLockMarker.
 
 Parameters:
 
-- `player`: Player with the camera mode, angles and input.
-- `body`: Body with the heading and position.
+- `player`: Player view of camera mode, view, angles, sway, eye offsets and input.
+- `body`: Body view supplying position, heading, rotation and room.
 
 ### Player_UpdateHealthRegeneration
 
@@ -80,15 +86,17 @@ Parameters:
 void Player_UpdateHealthRegeneration(Player *player);
 ```
 
-Regenerates a player's health toward the maximum, quickly under flag 4, otherwise by speed while moving in local play.
+Restores some of a living player's health each frame when the regeneration conditions hold.
 
 Behavior:
 
-- A hurt player slowly heals, faster with the right flag and when walking in local play.
+- With flags bit 4 and positive health, adds elapsed time times the fast rate, caps at maximum and also writes the actor and mirrored health. Otherwise, only when settings.local is set, a definition speed at or above the threshold and nonzero health add an amount proportional to that speed, capped at maximum; this is skipped when the control flag and tag mode are both set.
 
 Parameters:
 
 - `player`: Player whose health is raised.
+
+Note: The slow path tests the speed stored in the definition, not the current movement speed.
 
 ### Player_UpdateBodyMovementAndActions
 
@@ -96,15 +104,17 @@ Parameters:
 void Player_UpdateBodyMovementAndActions(Player *player);
 ```
 
-Updates a player's body each frame: damage timers, movement collisions, triggers, state changes and ammo and action handling.
+Runs a player's per-frame simulation from timers and movement through world interaction and state upkeep.
 
 Behavior:
 
-- Each frame a player's body takes damage over time, moves and collides, reacts to triggers and state changes, and handles ammo and actions.
+- Scales g_frameElapsedTime by the player's time effects (restoring it after movement), updates health and damage, runs the pose handler, moves with collision, applies surface damage, links, triggers, pickups and teleports, and handles falling out of the level. It then updates animation, models, cheats, weapon and team wheels, the item menu and the timed reaction effects.
 
 Parameters:
 
-- `player`: Player whose body, state and actions are updated.
+- `player`: Player to simulate; its actor record, input, timers, weapons and effects are updated.
+
+Note: Input "pressed" words are cleared for the movement step, then the saved input is restored.
 
 ### Player_SetPlayerState
 
@@ -112,19 +122,21 @@ Parameters:
 s32 Player_SetPlayerState(Player *player, void *stateContext, s32 state);
 ```
 
-Switches a player to a new state unless the round end rule refuses, running the state's entry handler and loading its timer and parameter.
+Pointer hazard: state is not range checked before indexing the state table.
+
+Moves a player into a new pose state and runs that state's entry handler.
 
 Behavior:
 
-- A player enters the requested state and runs its start routine, unless the round end rules refuse the change.
+- Refuses (when g_gameSettings.local is set and the round is ending) all but states 19 to 21. Otherwise saves the previous pose and timer, clears weapon flag 0x800000, stores the state, calls its enter handler, loads the resulting state's timer and nonzero animation parameter, and clears poseTimer when the handler did not change the state.
 
 Parameters:
 
 - `player`: Player to change.
-- `stateContext`: Context passed to the entry handler.
-- `state`: State to enter.
+- `stateContext`: Context passed to the enter handler.
+- `state`: Index into the player's state table.
 
-Returns: 1 when the entry handler left the state in place, otherwise 0.
+Returns: 1 when the player is left in the requested state, otherwise 0.
 
 ### Player_UpdateMovementSpeedFactor
 
@@ -132,17 +144,19 @@ Returns: 1 when the entry handler left the state in place, otherwise 0.
 void Player_UpdateMovementSpeedFactor(void *actorView, void *bodyActor, struct ModelBlend *ground);
 ```
 
-Sets the player's movement speed factor from its state, the character's speed, the computer skill, the game option and the ground.
+Recomputes how strongly a player's velocity translates into movement this frame.
 
 Behavior:
 
-- How fast a player may move depends on its state, character, ground and mode.
+- Writes cameraScale: a base factor for poses 0 and 1, otherwise the definition speed, scaled twice by computer difficulty (0 or 1; 2 is unscaled), by the g_gameSettings speed factor when enabled, and by the ground speed factor when motion state bits 3 are clear and the actor is grounded or the ground has 0x800.
 
 Parameters:
 
-- `actorView`: Player whose factor is set.
-- `bodyActor`: Body actor with the definition speed.
-- `ground`: Ground contact with the speed factor and flags, may be null.
+- `actorView`: Player whose factor is written.
+- `bodyActor`: LevelActor supplying the definition speed and motion state.
+- `ground`: Model record under the actor, or null.
+
+Note: A computer difficulty outside 0 to 2 is overwritten with 0 in the profile.
 
 ### Player_HasAmmoForMode
 
@@ -150,18 +164,20 @@ Parameters:
 s32 Player_HasAmmoForMode(void *object, s32 weaponNumber);
 ```
 
-Checks the ammo required by the selected primary or alternate weapon mode.
+Pointer hazard: weaponNumber is not range checked.
+
+Tests whether a player can afford one shot of a weapon in the current fire mode.
 
 Behavior:
 
-- A nonzero result means the player has enough ammo for the weapon's current fire mode.
+- Picks the ammo slot from the weapon class for fire mode 1, else the alternate class. Weapon 3 needs 3 or 25 rounds (modes 1 and 2) and weapon 4 needs 5 or 48; others need the cost in the class record.
 
 Parameters:
 
-- `object`: Player whose ammo is checked.
-- `weaponNumber`: Weapon index.
+- `object`: Player whose ammo and fire mode (gear) are read.
+- `weaponNumber`: Index into g_weaponInfoByType.
 
-Returns: Nonzero when the player has enough ammo, otherwise 0.
+Returns: 1 when there is enough ammo, 0 when not, -1 when there is no ammo slot or cost or the mode is not 1 or 2.
 
 ### Player_AddAmmo
 
@@ -169,19 +185,21 @@ Returns: Nonzero when the player has enough ammo, otherwise 0.
 s32 Player_AddAmmo(void *player, s32 slot, s32 amount);
 ```
 
-Adds ammo to a slot up to its capacity and queues a weapon for a previously empty slot.
+Pointer hazard: Slot -1 still reads ammo[-1], and writes it if its value is negative.
+
+Grants ammo to one of a player's slots without exceeding its capacity.
 
 Behavior:
 
-- Ammo is added up to the cap, and the weapon of a slot that was empty becomes available.
+- Takes capacity from the definition, or, when controllerMode is 1, the base table plus a profile bonus for human players. Below capacity, adds amount and clamps; filling an empty slot 0, 1 or 2 also sets pendingWeapon to 1, 5 or 4.
 
 Parameters:
 
-- `player`: Player that receives the ammo.
-- `slot`: Ammo slot, -1 for none.
-- `amount`: Amount to add.
+- `player`: Player receiving ammo.
+- `slot`: Ammo slot index, or -1 for none.
+- `amount`: Rounds to add.
 
-Returns: 1 when the slot had room, otherwise 0.
+Returns: 1 when the slot was below capacity, otherwise 0.
 
 ### Player_IsAmmoPickupBelowCapacity
 
@@ -189,18 +207,20 @@ Returns: 1 when the slot had room, otherwise 0.
 s32 Player_IsAmmoPickupBelowCapacity(void *context, s32 pickupType);
 ```
 
-Reports whether the ammo count of a pickup's slot is below its capacity, 0 for an unknown pickup.
+Pointer hazard: For a slot of -1 it reads ammo[-1] and compares it with 0.
+
+Tells whether a player still has room for the ammo a pickup type would give.
 
 Behavior:
 
-- A nonzero result means the player has room for the pickup's ammo, and an unknown pickup never does.
+- Looks up the pickup with Pickup_FindAmmoEntry and compares its slot's ammo with the capacity rule used by Player_AddAmmo. Writes nothing.
 
 Parameters:
 
 - `context`: Player whose ammo is checked.
-- `pickupType`: Pickup type to look up.
+- `pickupType`: Pickup type id.
 
-Returns: 1 when below capacity, otherwise 0.
+Returns: 1 when below capacity, 0 when full or the type is not an ammo pickup.
 
 ### Player_TryEnterHitReactionState
 
@@ -208,18 +228,18 @@ Returns: 1 when below capacity, otherwise 0.
 s32 Player_TryEnterHitReactionState(void *player, void *bodyActor);
 ```
 
-Starts the player's ducking states from the input flags and the body motion.
+Starts a ducking pose when the player's input or downward motion calls for one.
 
 Behavior:
 
-- A player ducks when the input and body motion call for it. A nonzero result means a ducking state began.
+- Unless already in pose 9 to 12 or 38: motion bit 0x1000 enters pose 12, or in poses 19 to 21 latches bit 0x1000 in movementFlags. Otherwise, outside poses 19 to 21, motion bits 0x2003 equal to 0x2000 with vertical velocity at most 0 and above the limit enter pose 10. Uses Player_SetPlayerState.
 
 Parameters:
 
-- `player`: Player whose pose is read.
-- `bodyActor`: Body with the input flags and motion.
+- `player`: Player whose pose is read and changed.
+- `bodyActor`: LevelActor supplying input flags and vertical velocity.
 
-Returns: 1 when a state was entered, otherwise 0.
+Returns: 1 when a change to pose 10 or 12 was requested, otherwise 0.
 
 ### Player_TryThrowSelectedActor
 
@@ -227,19 +247,19 @@ Returns: 1 when a state was entered, otherwise 0.
 s32 Player_TryThrowSelectedActor(void *playerObject, void *positionObject, s32 *stateFlags);
 ```
 
-Tries to throw the selected actor at the current actor instance, positioning it by the throw offsets.
+Handles a flagged player colliding with an enemy, flinging the enemy or only shaking the player's view.
 
 Behavior:
 
-- A player throws its held actor where it is looking. A nonzero result means the throw happened.
+- Requires player flag 0x8000 and a touched instance that is a kind 1 actor with definition kind 1, other than the selected actor, which must be set. An active actor gets velocity from the player's speed and angle, timer -1 and state 52 (flag 0x200 too if the selected actor's kind is 46), with a heavy shake; otherwise only a light shake starts.
 
 Parameters:
 
-- `playerObject`: Player with the selection and flags.
-- `positionObject`: Position and angle of the throw.
-- `stateFlags`: State flags updated by the throw.
+- `playerObject`: Player viewed as ThrowPlayer.
+- `positionObject`: Position and facing angle of the player.
+- `stateFlags`: Unused.
 
-Returns: 1 when a throw was started, otherwise 0.
+Returns: 1 when the contact was handled, otherwise 0.
 
 ### Player_UpdateViewAngles
 
@@ -247,17 +267,17 @@ Returns: 1 when a throw was started, otherwise 0.
 void Player_UpdateViewAngles(Player *player, Player *body, ViewTuning *tuning);
 ```
 
-Eases the player's pitch and yaw offsets from the view rates and the profile's sensitivities.
+Turns the player toward the stick yaw and eases the view pitch, using profile sensitivity and state damping.
 
 Behavior:
 
-- The player's view turns smoothly with the stick, and the profile's sensitivity sets how fast.
+- Does nothing while locked or in cooldown. Eases body heading toward the steer input unless the surface bits 0x6000 equal 0x2000 or yawScale is 0, and eases pitchOffset toward the scaled pitch input. Rates shrink with chargeBlend; control settings can fix the pitch rate at 0.5 or 0.8.
 
 Parameters:
 
-- `player`: Player whose offsets are eased, ignored when locked or in cooldown.
-- `body`: Body, unused.
-- `tuning`: View tuning with the rates and scales.
+- `player`: Player supplying input and profile; pitchOffset is updated.
+- `body`: Actor whose heading is turned.
+- `tuning`: Yaw and pitch rates and scales for the current movement mode.
 
 ### Player_UpdateGroundThrustAndBoost
 
@@ -265,17 +285,17 @@ Parameters:
 void Player_UpdateGroundThrustAndBoost(Player *player, Player *body, SharedMovement *movementProfile);
 ```
 
-Updates player forward, strafe and impulse velocities, accumulates movement and plays the impulse sound.
+Integrates a walking player's forward, strafe and boost speeds into this frame's movement.
 
 Behavior:
 
-- A walking player speeds up and slows down smoothly, with boosts and pushes added to the stick movement.
+- Does nothing during a cinema sequence or while lockState is set. Accelerates or decays stick and lateralSpeed, clamps their combined motion, adds forward and side boosts (actionFlags 8 and 4, input6B8 1 and 2) and adds the result times movementTimeScale to previousPosition. A boost adds 7.5 cooldown and plays the boost sound.
 
 Parameters:
 
-- `player`: Player whose speeds are updated.
-- `body`: Body with the position and yaw.
-- `movementProfile`: Movement profile with the limits and boost sound.
+- `player`: Player whose speeds, cooldown and movement target are updated.
+- `body`: Actor supplying heading and sound position.
+- `movementProfile`: Limits, accelerations, decays and boost sound.
 
 ### Player_UpdateFlyingThrustAndBoost
 
@@ -283,17 +303,17 @@ Parameters:
 void Player_UpdateFlyingThrustAndBoost(Player *player, LevelActor *body,SharedMovement *movementProfile);
 ```
 
-Updates flying player thrust and impulses, transforms movement into world space and applies descent and roll.
+Integrates aim-relative movement for a player in free flight or swimming, including boosts and lift.
 
 Behavior:
 
-- A flying player speeds up and slows down smoothly in the direction it looks, with boosts and pushes added.
+- Accelerates or decays stick and lateralSpeed, applies boosts, rotates the result by the aim quaternion and adds it times movementTimeScale to previousPosition. Lift inputs raise the body's vertical velocity; while it is negative, a speed-scaled gravity term is subtracted. Eases lean, and a boost adds 7.5 cooldown and plays the boost sound.
 
 Parameters:
 
-- `player`: Player whose speeds are updated.
-- `body`: Body with the motion state.
-- `movementProfile`: Movement profile with the limits and boost sound.
+- `player`: Player whose speeds, cooldown, lean and movement target are updated.
+- `body`: Actor whose vertical velocity is changed and whose aim orients movement.
+- `movementProfile`: Limits, accelerations, decays, lift values and boost sound.
 
 ### Player_UpdateWeaponSwayAndBob
 
@@ -301,16 +321,16 @@ Parameters:
 void Player_UpdateWeaponSwayAndBob(Player *player, LevelActor *camera);
 ```
 
-Settles the weapon sway and applies the walking bob unless the player is recoiling.
+Lets view sway settle and applies the walking bob to the eye height and offsets.
 
 Behavior:
 
-- The held weapon settles after movement and bobs while the player walks, but not while it recoils.
+- Skipped while cooldown is positive. Eases lean, kickYaw and sway to 0, caps and decays bobSpeed and bobStrength (both cleared below strength 0.06), then eases baseHeight toward 0.9 of the definition height (82.944 without one) plus the bob, and sideOffset and forwardOffset along the camera yaw.
 
 Parameters:
 
-- `player`: Player whose sway and bob are updated.
-- `camera`: Camera actor whose heading orients the offsets.
+- `player`: Player whose sway and bob fields are updated.
+- `camera`: Actor whose yaw orients the offsets.
 
 ### Player_EaseOwnerHeightEffect
 
@@ -318,15 +338,15 @@ Parameters:
 void Player_EaseOwnerHeightEffect(struct EffectOwnerObject *object);
 ```
 
-Eases the object's effect value toward a level taken from its owner's height, or a default without an owner.
+Smoothly moves an object's height-derived value toward the level set by its owner.
 
 Behavior:
 
-- An effect follows the height of its owner smoothly, and takes a stock height when it has no owner.
+- Eases effect740 at rate 0.5 toward the owner height times g_playerOwnerHeightEffectTuning[0], or toward element 1 when there is no owner.
 
 Parameters:
 
-- `object`: Effect owner object.
+- `object`: Object with the owner pointer and the eased value. MUST NOT be null.
 
 ---
 

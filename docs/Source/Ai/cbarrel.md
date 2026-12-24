@@ -88,21 +88,21 @@ No docblock yet.
 s32 Cbarrel_IsTargetInViewCone(LevelActor *viewer, LevelActor *target, f32 range, f32 across, f32 up);
 ```
 
-Tests whether the target is within range and inside the horizontal and vertical view cone angles of the viewer.
+Tests whether a target lies within range and inside a viewer's horizontal and vertical view cone.
 
 Behavior:
 
-- A nonzero result means the viewer can aim at the target, which is near enough and inside both view angles.
+- Builds both eye points (position0.y plus eyeHeight plus 0.9 of the actor height) and rejects a target farther than range. It then compares the flattened direction to the target with the flattened aim of Gobjinst_BuildActorAimQuaternion against half of across, and the pitch between the two against half of up. Writes no actor or global state.
 
 Parameters:
 
-- `viewer`: Viewing actor whose aim direction is used.
-- `target`: Target actor.
-- `range`: Maximum distance.
-- `across`: Total horizontal cone angle.
-- `up`: Total vertical cone angle.
+- `viewer`: Viewing actor; its eye point and aim rotation are used. MUST NOT be null.
+- `target`: Actor being tested. MUST NOT be null.
+- `range`: Maximum eye-to-eye distance, inclusive.
+- `across`: Full horizontal cone angle in radians.
+- `up`: Full vertical cone angle in radians.
 
-Returns: 1 when the target is inside the cone, otherwise 0.
+Returns: 1 when the target is in range and inside both half angles, otherwise 0.
 
 ### Cbarrel_UpdateTrackerAim
 
@@ -110,19 +110,21 @@ Returns: 1 when the target is inside the cone, otherwise 0.
 s32 Cbarrel_UpdateTrackerAim(LevelActor *actor, Plan *tracker, LevelActor *candidate);
 ```
 
-Chooses the aim point for a candidate target by its kind, probes the ground there and stores the aim height and yaw in the tracker.
+Picks an aim point from the kind of a candidate target and stores the resulting aim height and yaw.
 
 Behavior:
 
-- The tracker aims at the right height and heading for the candidate, found by probing the ground at its position.
+- Uses the actor position when the plan's aimTargetFlag is 0; with a null candidate, the route cursor point or the plan's pos; for type 1615, a point beside it from approach(); otherwise the candidate position. It passes the point to CCollision_CopyProbePosition and writes aimHeight (raised by 51.2 when the point is outside the actor's room triangle) and aimYaw (horizontal angle to the point plus pi). If that call fails for a player-controlled candidate, it takes aimHeight from the point and aimYaw from the actor's yaw.
 
 Parameters:
 
 - `actor`: Actor that aims.
-- `tracker`: Tracker that receives the aim height and yaw.
-- `candidate`: Candidate target, may be null.
+- `tracker`: Plan record; reads the aim flag and targets, writes aimHeight and aimYaw.
+- `candidate`: Candidate target, or null to aim at the route point or stored position.
 
-Returns: 1 when an aim was set, otherwise 0.
+Returns: 1 when aimHeight and aimYaw were written, otherwise 0.
+
+Note: CCollision_CopyProbePosition returns the input point unchanged and always succeeds, so no ground probe takes place and the failure path is never taken.
 
 ### Cbarrel_SelectCombatTarget
 
@@ -130,20 +132,24 @@ Returns: 1 when an aim was set, otherwise 0.
 LevelActor *Cbarrel_SelectCombatTarget(LevelActor *actor, Tracker *tracker, s32 lineOfSight, s32 combat);
 ```
 
-Picks the best target for an actor: the locked target, otherwise the nearest candidate that passes the territory, aim and line of sight tests.
+Original bug: The sweep raises the selecting actor by the candidate's eyeHeight instead of its own.
+
+Selects a target for an actor: its locked target, else the nearest candidate that passes the enabled tests.
 
 Behavior:
 
-- An actor sticks with its locked target, and otherwise picks the closest one that passes territory, aim and sight checks.
+- Returns lockedTarget at once, refreshing the aim when combat is set. Otherwise, unless a cinema sequence window blocks it (requests 10 to 60 stay allowed), it considers the tracker's self target (combat only) and the nearest player (unless definition gate bit 0x400 is set). The combat tests are a kind 1 and targetingDisabled rejection, the territory radius around homePos, and Cbarrel_UpdateTrackerAim; lineOfSight adds a collision sweep. In combat with no result and no aim, it stores the actor position and room as home.
 
 Parameters:
 
-- `actor`: Actor that selects a target.
-- `tracker`: Tracker with the locked target and home position.
-- `lineOfSight`: Nonzero to require a clear line to the target.
-- `combat`: Nonzero to apply the combat tests and set the home position when none qualifies.
+- `actor`: Actor that selects a target; its header is temporarily raised for the sweep and then restored.
+- `tracker`: Tracker with the locked target, self target and home position.
+- `lineOfSight`: Nonzero to require an unobstructed sweep, or one that hits the candidate itself.
+- `combat`: Nonzero to add self, apply the combat tests, update the aim and reset home when nothing qualifies.
 
-Returns: The chosen target, or null when none qualifies.
+Returns: The chosen actor, or null when none qualifies.
+
+Note: The aim is rewritten for each nearer candidate that reaches the aim test, even if the sweep then rejects it.
 
 ### Weapons_PlaceGoalBeside
 
@@ -151,15 +157,19 @@ Returns: The chosen target, or null when none qualifies.
 static inline void Weapons_PlaceGoalBeside(LevelActor *actor, LevelActor *target, LevelActor *anchor, CVector3 *outPos, s32 *outRoom);
 ```
 
-Places the goal beside a kind 7 target, pushed away from the anchor by both actor radii and a clearance.
+Places a goal point next to a target, on the side facing away from an anchor actor.
+
+Behavior:
+
+- Takes the flattened unit direction from the anchor to the target (zero with no anchor), scales it by both actor radii plus g_goalBesideActorClearance, adds it to the target position, and writes that point and the target's room through InstHdr_CopyActorPositionAndModel.
 
 Parameters:
 
-- `actor`: Actor that approaches.
-- `target`: Target the goal is placed beside.
-- `anchor`: Anchor the goal is pushed away from, may be null.
+- `actor`: Actor that approaches; only its radius is used.
+- `target`: Actor the goal is placed beside. MUST NOT be null.
+- `anchor`: Actor the goal is pushed away from, or null to place it at the target.
 - `outPos`: Receives the goal position.
-- `outRoom`: Receives the goal model flags.
+- `outRoom`: Receives the target's room (model) word.
 
 ### Cbarrel_ResolveTrackGoal
 
@@ -167,18 +177,20 @@ Parameters:
 void Cbarrel_ResolveTrackGoal(LevelActor *actor, Tracker *tracker, s32 boost, BarrelTargetInfo *out);
 ```
 
-Picks what the tracker aims at and fills the target info with its kind, target, goal position, angle and distances in 3D and on the ground plane.
+Original bug: The local mode is assigned only when definition kind is not 1; for kind 1 it is read uninitialized and decides the target height offset (mode 1) and the goal height clamp (mode 2).
+
+Resolves what a tracker is pursuing into a goal point, a heading error and distances.
 
 Behavior:
 
-- The caller learns what the tracker aims at, where it is and how far, near and flat.
+- When the tracker team equals g_world.kind1Cursor, refreshes tracker->target (or, with flag 0x40000 and no lock, only the aim, clearing the flag on failure). Classifies the result as kind 0 to 7, picks the goal from the target, route point, home or actor, adds tracker->offset and pulls it toward the actor by the stop gap. All cases except inactive and some route slots probe a clear angle along tracker->angle and take the goal height from tracker->height. Fills every field of out, in 3D and flattened.
 
 Parameters:
 
 - `actor`: Actor that tracks.
-- `tracker`: Tracker with the target and home state.
-- `boost`: Boost flag, overwritten inside the function.
-- `out`: Target info that receives the result.
+- `tracker`: Tracker with target, anchor, home, offset, route slot and steering angle and height.
+- `boost`: Ignored; overwritten with 0 and reused as the flag that selects the clear-angle probe.
+- `out`: Receives kind, target, angle, positions, deltas and distances.
 
 ### Barrel_ClassifyAnchorTarget
 
@@ -186,15 +198,19 @@ Parameters:
 static inline s32 Barrel_ClassifyAnchorTarget(LevelActor *self, Tracker *ctx, LevelActor *target);
 ```
 
-Classifies a target into one of eight kinds from the tracker state and the target's definition and controller.
+Classifies a prospective target into the tracking kind codes used by the target info.
+
+Behavior:
+
+- Returns 6 for an inactive tracker; 4 or 3 for no target (with or without a route slot); 2 for the tracker's self target; 5 for definition kind 5; 7 for type 1615; 0 when g_world.visibilityEnabled is set; 1 for a player in controller state 2 owned by self, or when self has renderFlags bit 2 and is not type 202; otherwise 0.
 
 Parameters:
 
-- `self`: Actor that classifies.
-- `ctx`: Tracker with the active flag, slot and self.
-- `target`: Target to classify, may be null.
+- `self`: Actor doing the tracking.
+- `ctx`: Tracker supplying active, slot and self.
+- `target`: Target to classify, or null.
 
-Returns: The target kind.
+Returns: The kind code, 0 to 7.
 
 ### Barrel_FillAnchorTargetInfo
 
@@ -202,18 +218,18 @@ Returns: The target kind.
 void Barrel_FillAnchorTargetInfo(LevelActor *actor, Tracker *tracker, s32 boostFlag, BarrelTargetInfo *targetInfo);
 ```
 
-Selects the anchor target and fills the target info with its kind, position, angle and distances in 3D and on the ground plane.
+Refreshes the anchor target and describes where it is relative to the actor.
 
 Behavior:
 
-- The caller learns where the anchor target is and how far, near and flat.
+- On the tracker's team turn, unless gate bit 0x400 or flag 0x80000 without a lock forbids it, stores Cbarrel_SelectCombatTarget (line of sight, not combat) in tracker->anchor. A kind 1 actor in mode 11 whose tracked target classifies as route (4) uses that instead. With no actor target it uses the route point, home position and yaw, or own position. Writes all fields of targetInfo, with the angle wrapped.
 
 Parameters:
 
 - `actor`: Actor that tracks.
-- `tracker`: Tracker with the anchor and home state.
-- `boostFlag`: Boost flag, unused.
-- `targetInfo`: Target info that receives the result.
+- `tracker`: Tracker with anchor, target, home and route state.
+- `boostFlag`: Unused.
+- `targetInfo`: Receives kind, target, angle, positions, deltas and 3D and flat distances.
 
 ### Weapons_ProbeHeading
 
@@ -221,14 +237,18 @@ Parameters:
 static inline f32 Weapons_ProbeHeading(Actor_u1 *actor, CVector3 point);
 ```
 
-Returns the signed heading angle from the actor's facing to a point.
+Measures the signed horizontal angle from an actor's facing to a point.
+
+Behavior:
+
+- Takes the arc cosine of the clamped dot product of the ground offset with the facing derived from yaw, and negates it according to which side of the facing the point lies. Writes no state.
 
 Parameters:
 
 - `actor`: Actor whose position and yaw are used.
-- `point`: Point to aim at.
+- `point`: World point; only x and z matter.
 
-Returns: The signed angle, 0 at the actor.
+Returns: Signed angle in radians within -pi to pi, or 0 when the point is at the actor's x and z.
 
 ### Barrel_FindClearAimAngle
 
@@ -236,20 +256,20 @@ Returns: The signed angle, 0 at the actor.
 f32 Barrel_FindClearAimAngle(Actor_u1 *actor, CVector3 point, s32 target, f32 distance);
 ```
 
-Aims toward a point and, when movement is obstructed, tries wider left and right directions and returns the first clear angle.
+Returns a heading offset toward a point, swinging to either side when the direct move is blocked.
 
 Behavior:
 
-- The actor turns toward a point, and when a wall is in the way it tries wider angles to either side for the first open one.
+- Only when actor flag 0x200 is set and Gobjinst_ProbeActorMovement reports a hit that is not target, probes points at 30 degree steps up to 150 degrees on both sides, side order chosen from the actor address. The first clear direction is returned with 15 degrees more added on the same side and wrapped.
 
 Parameters:
 
-- `actor`: Actor that probes.
+- `actor`: Actor that probes; the movement probe restores it.
 - `point`: Point to aim at.
-- `target`: Target actor, the heading is kept when it is the blocker.
-- `distance`: Probe distance in actor radii.
+- `target`: Actor address that counts as an acceptable blocker, or 0.
+- `distance`: Side probe length in multiples of the actor radius.
 
-Returns: The clear aim angle, or the heading when none is found.
+Returns: Signed angle relative to yaw in radians; the direct angle when unobstructed or no side is clear.
 
 ### angleTo
 
@@ -257,14 +277,18 @@ Returns: The clear aim angle, or the heading when none is found.
 static inline f32 angleTo(LevelActor *actor, CVector3 point);
 ```
 
-Returns the signed angle between the actor's facing and the direction to a point.
+Computes the signed ground-plane angle between an actor's facing and the direction to a point.
+
+Behavior:
+
+- Takes the arc cosine of the clamped dot product of the ground offset with the facing derived from yaw, and negates it according to which side of the facing the point lies. Writes no state.
 
 Parameters:
 
-- `actor`: Actor whose position and yaw are used.
-- `point`: Point to measure toward.
+- `actor`: Actor whose position0 and yaw are used.
+- `point`: World point; only x and z matter.
 
-Returns: The signed angle, 0 at the actor.
+Returns: Signed angle in radians within -pi to pi, or 0 when the point is at the actor's x and z.
 
 ### Barrel_GetFacingSide
 
@@ -272,20 +296,20 @@ Returns: The signed angle, 0 at the actor.
 s32 Barrel_GetFacingSide(LevelActor *self, void *trackerState, LevelActor *target, f32 cone);
 ```
 
-Reports whether an armed target faces the actor within a cone, and from which side.
+Detects an attacking target that is aiming at an actor and reports which side its aim passes.
 
 Behavior:
 
-- The caller learns whether an armed target faces the actor and from which side.
+- Requires, for a player target, ammo for its current weapon and button bit 0x2000; for definition kind 1, animationType of at least 4300; for kind 4, aiMode 63. Rejects when the target sits between 70 and 110 degrees off self's facing. Compares the target's aim with the direction to the nearest point of self's vertical extent above its eye height. Writes no state.
 
 Parameters:
 
-- `self`: Actor to test.
-- `trackerState`: Tracker state, unused.
-- `target`: Target whose facing is tested.
-- `cone`: Total cone angle.
+- `self`: Actor being threatened.
+- `trackerState`: Unused.
+- `target`: Possible attacker, or null.
+- `cone`: Full cone angle in radians.
 
-Returns: 0 when not facing, otherwise -1 or 1 for the side.
+Returns: 0 when no threat, otherwise -1 or 1 according to the side of the target's aim that self lies on.
 
 ### Barrel_GetImpactSlot
 
@@ -293,17 +317,17 @@ Returns: 0 when not facing, otherwise -1 or 1 for the side.
 s32 Barrel_GetImpactSlot(void *actorObject);
 ```
 
-Maps the actor's type to an impact slot from 0 to 9, with slot 9 for a shielded or boosted player.
+Maps an actor's type to the impact effect slot used when it is hit.
 
 Behavior:
 
-- Each actor type has an impact effect slot, and shielded or boosted players use the last one.
+- Switches on InstHdr_GetActorType to slots 0 to 9. For the slot 4 types, a kind 1 player returns 9 when reactionFlags has any of 0x18400, or when g_gameSettings.counters is enabled, the profile character is 11 and m_nBastilleShield is positive. Types 19, 20 and 103 give 9; unlisted types give 3.
 
 Parameters:
 
 - `actorObject`: Actor to classify.
 
-Returns: The impact slot.
+Returns: Impact slot from 0 to 9.
 
 ### Barrel_SpawnActorEffect
 
@@ -311,18 +335,20 @@ Returns: The impact slot.
 void Barrel_SpawnActorEffect(void *actor, s32 kind, Triple input, s32 spawnFlags);
 ```
 
-Spawns an effect group of the given kind at an actor, using its position and aim rotation by actor type.
+Pointer hazard: Actor kinds other than 0 to 3 pass an uninitialized velocity and rotation to the particle system.
+
+Spawns a particle effect group on behalf of an actor, with velocity and rotation chosen by the actor's kind.
 
 Behavior:
 
-- An effect appears at the actor, placed and turned to suit the actor type.
+- Kinds 0 and 2 use zero velocity and a fixed rotation; kind 1 uses the vector at offset 0x1C, the aim quaternion and eventValue (spawn flags 3 for render mode 5, else 1); kind 3 uses that vector and the ground rotation. Calls Particle_SpawnEffectGroup on g_actorParticleEffectSystem at input. For a kind 1 actor of type 1036 it then decrements eventCount, not below 0.
 
 Parameters:
 
-- `actor`: Actor that owns the effect.
-- `kind`: Effect kind.
-- `input`: Effect position.
-- `spawnFlags`: Spawn flags, unused.
+- `actor`: Actor that owns and sources the effect.
+- `kind`: Effect group id.
+- `input`: World spawn position.
+- `spawnFlags`: Unused.
 
 ### Barrel_FillDamagePacket
 
@@ -330,20 +356,20 @@ Parameters:
 void Barrel_FillDamagePacket(void *packet, s32 damageSource, s32 damage, f32 radius, s32 damageFlags, s32 shield);
 ```
 
-Stores the source, damage, radius, flags and shield in a damage packet.
+Builds the five-word damage record passed to damage hooks.
 
 Behavior:
 
-- The packet carries who caused the damage, how much, how far it reaches and what it ignores.
+- Writes source, damage, radius (as a float), damageFlags and shield to the packet in that order. Touches nothing else.
 
 Parameters:
 
-- `packet`: Damage packet to fill.
-- `damageSource`: Damage source.
+- `packet`: Destination of at least five words. MUST NOT be null.
+- `damageSource`: Word identifying who caused the damage, or 0.
 - `damage`: Damage amount.
-- `radius`: Damage radius.
-- `damageFlags`: Damage flags.
-- `shield`: Shield value.
+- `radius`: Damage radius in world units.
+- `damageFlags`: Damage type and behavior bits.
+- `shield`: Shield value carried with the hit.
 
 ### Barrel_UpdateActorController
 
@@ -351,16 +377,18 @@ Parameters:
 void Barrel_UpdateActorController(SourceBarrelUpdateActorController *src, DestBarrelUpdateActorController *dst);
 ```
 
-Updates an actor controller: stops the looping sound on a flagged state, counts down its timer, runs its callback and state animation and tracks positions.
+Runs one frame of an actor's controller, honoring its hit delay timer.
 
 Behavior:
 
-- An actor's controller counts down its timer each frame and runs its handler, and a flagged state cuts the looping sound.
+- Stops the looping sound when aux word 3 is -1. While timer is nonzero it decrements it, sets g_frameElapsedTime to 0 and returns. Otherwise, for an active source with a kind, copies position, adds the elapsed time to value, applies platform motion for flag 0x10000, runs callback and Actor_UpdateActorStateAnimation, and saves old position and height (before these when kind is 2, else after).
 
 Parameters:
 
-- `src`: Source actor.
-- `dst`: Actor state record.
+- `src`: Actor being updated.
+- `dst`: Its controller state record.
+
+Note: The timer path zeroes the global frame time and does not restore it here.
 
 ### Barrel_ComputeTargetOffset
 
@@ -368,17 +396,17 @@ Parameters:
 void Barrel_ComputeTargetOffset(Player *player, ActorMotionState *motionState, CAIMovementInfo *result);
 ```
 
-Computes the offset from a motion state to the player in 3D and flat, with their normals and lengths and the heading difference.
+Measures the offset from a motion state to a player, both in 3D and on the ground plane.
 
 Behavior:
 
-- The caller learns where the player lies from a motion state, in flat and full distance with direction and heading difference.
+- Writes player position minus motionState position, its unit vector and length, the same three for the vector with y zeroed, and player heading minus motionState height (not wrapped). Reads only the inputs.
 
 Parameters:
 
-- `player`: Player whose position and heading are used.
-- `motionState`: Motion state with the position and height.
-- `result`: Result that receives the offsets.
+- `player`: Player supplying position and heading.
+- `motionState`: Motion state supplying the origin position and height word.
+- `result`: Receives the two offsets, unit vectors, lengths and the difference.
 
 ### Cbarrel_SelectWeightedAnimation
 
@@ -386,20 +414,20 @@ Parameters:
 s32 Cbarrel_SelectWeightedAnimation(s32 owner, s32 trackerState, struct IntPair *table, s32 flags);
 ```
 
-Picks a random animation from a table of mask and id records whose mask matches the flags and which the owner has.
+Picks a random animation that the given state flags allow and the actor actually has.
 
 Behavior:
 
-- An actor plays a random animation that suits its flags and that it owns, so repeated actions look varied.
+- Walks mask and id pairs up to the -1 mask, adding with weight 10 each id whose mask shares a bit with flags and that Gobjinst_ChooseAnimationVariant finds. A zero mask ends the walk once something was added. With nothing added it uses the first id. Draws from the picker, which advances the random generator.
 
 Parameters:
 
-- `owner`: Owner passed to the variant lookup.
-- `trackerState`: Tracker state, unused.
-- `table`: Table of mask and id pairs ending in -1.
-- `flags`: Flags matched against the masks.
+- `owner`: Actor address passed to the variant lookup.
+- `trackerState`: Unused.
+- `table`: Pairs of mask and animation id, terminated by a mask of -1.
+- `flags`: State bits matched against the masks.
 
-Returns: The picked animation id, or the first id when none is available.
+Returns: The drawn id, or the table's first id when the drawn one has no variant.
 
 ### Barrel_ApplyClampedTurn
 
@@ -407,18 +435,18 @@ Returns: The picked animation id, or the first id when none is available.
 void Barrel_ApplyClampedTurn(void *actor, s32 motionState, f32 turnLimit, f32 desiredTurn);
 ```
 
-Turns the actor's yaw by the desired turn limited by the turn limit and frame time, never past the desired amount.
+Turns an actor toward a wanted yaw change at a limited rate without overshooting.
 
 Behavior:
 
-- The actor turns toward the wanted heading at a limited rate and never overshoots it.
+- Clamps desiredTurn to plus or minus turnLimit, scales by g_frameElapsedTime, caps the step at desiredTurn in magnitude and adds it to the yaw through Barrel_AddActorYaw.
 
 Parameters:
 
 - `actor`: Actor to turn.
-- `motionState`: Motion state, unused.
-- `turnLimit`: Maximum turn rate.
-- `desiredTurn`: Desired turn amount.
+- `motionState`: Unused.
+- `turnLimit`: Non-negative maximum turn rate, radians per unit of elapsed time.
+- `desiredTurn`: Signed yaw change still wanted, in radians.
 
 ### Cbarrel_TurnTowardClearAim
 
@@ -426,18 +454,18 @@ Parameters:
 void Cbarrel_TurnTowardClearAim(void *actor, s32 unusedEvent, CTeamSelectTeam *target, f32 maximumTurn);
 ```
 
-Turns the actor toward a clear aim angle to a target, limited by the maximum turn and frame time.
+Steers an actor toward an unobstructed heading to a target at a limited rate.
 
 Behavior:
 
-- The actor turns toward the first open aim angle to its target at a limited rate.
+- With a non-null target, gets the angle from Barrel_FindClearAimAngle using g_barrelClearAimClearance, clamps it to plus or minus maximumTurn, scales by g_frameElapsedTime, caps it at the angle itself and adds it to the yaw. Does nothing for a null target.
 
 Parameters:
 
 - `actor`: Actor to turn.
-- `unusedEvent`: Event, unused.
-- `target`: Target to aim toward, ignored when null.
-- `maximumTurn`: Maximum turn rate.
+- `unusedEvent`: Unused.
+- `target`: Record whose position at offset 0x8 is aimed at, or null.
+- `maximumTurn`: Non-negative maximum turn rate, radians per unit of elapsed time.
 
 ### Cbarrel_ClassifyTrackTarget
 
@@ -445,19 +473,19 @@ Parameters:
 s32 Cbarrel_ClassifyTrackTarget(LevelActor *actor, RouteChaseBot *routeChaseBot, LevelActor *target);
 ```
 
-Classifies a target into one of eight kinds from the tracker state, the target's definition and its controller.
+Classifies a target into one of the eight tracking kind codes for a route chase bot.
 
 Behavior:
 
-- The caller learns which of eight kinds a target belongs to, which decides how the actor tracks it.
+- Returns 6 when node is 0; 4 or 3 for no target (routeReady set or not); 2 for the bot's own target; 5 for definition kind 5; 7 for type 1615; 1 (only with g_world.visibilityEnabled clear) for a player in controller mode 2 owned by actor, or when actor has renderFlags bit 2 and is not type 202; otherwise 0.
 
 Parameters:
 
-- `actor`: Actor that classifies.
-- `routeChaseBot`: Tracker bot with the node, route and target.
-- `target`: Target to classify, may be null.
+- `actor`: Actor doing the tracking.
+- `routeChaseBot`: Record supplying node, routeReady and target.
+- `target`: Target to classify, or null.
 
-Returns: The target kind.
+Returns: The kind code, 0 to 7.
 
 ### Cbarrel_TestFlaggedAimObstruction
 
@@ -465,19 +493,19 @@ Returns: The target kind.
 s32 Cbarrel_TestFlaggedAimObstruction(LevelActor *probingActor, void *trackerState, LevelActor *target);
 ```
 
-Sweeps a point between raised positions of the actor and target and reports whether a flagged collision actor blocks it.
+Tests whether an actor flagged with bit 2 obstructs the aim line between two actors.
 
 Behavior:
 
-- A nonzero result means a flagged collision actor sits between the shooter and the target.
+- Saves the first 0x50 bytes of probingActor, raises it by scaled height plus eye height, sweeps toward the similarly raised target with g_particleCollisionProbeResult, restores the bytes, then checks flags bit 2 on g_collisionProbePrimaryActor and g_collisionProbeSecondaryActor. The sweep updates collision globals.
 
 Parameters:
 
-- `probingActor`: Actor whose header is saved and restored.
-- `trackerState`: Tracker state, unused.
-- `target`: Target actor.
+- `probingActor`: Actor that aims.
+- `trackerState`: Unused.
+- `target`: Actor being aimed at.
 
-Returns: 1 when a flagged actor blocks the sweep, otherwise 0.
+Returns: 1 when either probe actor is set and has flags bit 2, otherwise 0.
 
 ### Cbarrel_TestTargetEyeObstruction
 
@@ -485,19 +513,21 @@ Returns: 1 when a flagged actor blocks the sweep, otherwise 0.
 s32 Cbarrel_TestTargetEyeObstruction(LevelActor *attacker, void *trackerState, LevelActor *target);
 ```
 
-Sweeps a point between the actor's and target's eye positions and reports whether anything but the target blocks it.
+Original bug: The attacker is raised by its own height plus the target's eyeHeight, not its own eyeHeight.
+
+Tests whether the line between an attacker and a target at head level is blocked.
 
 Behavior:
 
-- A nonzero result means something other than the target blocks the line between the two pairs of eyes.
+- Saves the first 0x50 bytes of attacker, raises it, sweeps toward the target's position raised by its height and eyeHeight, ignores a hit on the target itself, and restores the bytes. The sweep updates collision globals.
 
 Parameters:
 
-- `attacker`: Actor whose header is saved and restored.
-- `trackerState`: Tracker state, unused.
-- `target`: Target actor.
+- `attacker`: Actor whose line is tested.
+- `trackerState`: Unused.
+- `target`: Actor being sighted. MUST NOT be null.
 
-Returns: 1 when the sweep is blocked, otherwise 0.
+Returns: 1 when something other than the target is hit, otherwise 0.
 
 ### Cbarrel_LockTrackerTarget
 
@@ -505,18 +535,18 @@ Returns: 1 when the sweep is blocked, otherwise 0.
 void Cbarrel_LockTrackerTarget(void *ownerActor, void *trackerState, struct LevelActor *target, float lockDuration);
 ```
 
-Locks the tracker onto a target for a duration.
+Forces a tracker onto one target for a limited time.
 
 Behavior:
 
-- The tracker keeps its target for the lock duration, even when a closer one appears.
+- Writes target to lockedTarget and lockDuration to targetTimer. Barrel_UpdateTrackGoals counts the timer down and releases the lock when it expires.
 
 Parameters:
 
-- `ownerActor`: Owner actor, unused.
-- `trackerState`: Tracker to lock.
-- `target`: Target to lock onto.
-- `lockDuration`: Lock duration.
+- `ownerActor`: Unused.
+- `trackerState`: Tracker record to lock.
+- `target`: Actor to lock onto, or null to clear the lock.
+- `lockDuration`: Duration in g_frameElapsedTime units; a value of 0 or less never expires.
 
 ### Barrel_UpdateTrackGoals
 
@@ -524,18 +554,18 @@ Parameters:
 void Barrel_UpdateTrackGoals(LevelActor *actor, void *trackerState, BarrelTargetInfo *targetInfos, s32 updateTrackedTarget, s32 updateAnchorTarget);
 ```
 
-Counts down the target lock and resolves the tracked and anchor target infos, or sets default infos when not updated.
+Advances the target lock timer and rebuilds an actor's two target descriptions.
 
 Behavior:
 
-- Each frame the lock timer runs down and the tracked and anchor targets are worked out again.
+- Counts targetTimer down by g_frameElapsedTime and clears lockedTarget when it runs out. Fills targetInfos[1] through Cbarrel_ResolveTrackGoal and targetInfos[0] through Barrel_FillAnchorTargetInfo. A disabled slot gets kind 3, no target, the actor position and zero deltas and distances.
 
 Parameters:
 
 - `actor`: Actor that tracks.
-- `trackerState`: Tracker with the lock timer.
-- `targetInfos`: Two target infos, the anchor first then the tracked target.
-- `updateTrackedTarget`: Nonzero to resolve the tracked target goal.
+- `trackerState`: Tracker record.
+- `targetInfos`: Array of two: anchor description first, tracked description second.
+- `updateTrackedTarget`: Nonzero to resolve the tracked goal.
 - `updateAnchorTarget`: Nonzero to resolve the anchor target.
 
 ### Barrel_GetSignedAngleToPoint
@@ -544,18 +574,18 @@ Parameters:
 f32 Barrel_GetSignedAngleToPoint(void *actor, CVector3 point);
 ```
 
-Returns the signed angle between an actor's facing and the direction to a point on the ground plane, or zero when the point is at the actor.
+Returns how far an actor would have to turn to face a ground-plane point.
 
 Behavior:
 
-- The caller learns how far left or right of the actor's facing a ground point lies, and zero when the point is the actor itself.
+- Takes the arc cosine of the clamped dot product of the ground offset with the facing derived from yaw, and negates it according to which side of the facing the point lies. Writes no state.
 
 Parameters:
 
-- `actor`: Actor whose position and yaw are used.
-- `point`: Point to measure toward.
+- `actor`: LevelActor whose position0 and yaw are used.
+- `point`: World point; only x and z matter.
 
-Returns: The signed angle.
+Returns: Signed angle in radians within -pi to pi, or 0 when the point is at the actor's x and z.
 
 ### Barrel_AddActorYaw
 
@@ -563,16 +593,16 @@ Returns: The signed angle.
 void Barrel_AddActorYaw(LevelActor *actor, f32 yawDelta);
 ```
 
-Adds a yaw delta to the actor and wraps it.
+Rotates an actor's heading by a delta while keeping it in the standard angle range.
 
 Behavior:
 
-- The actor turns by the given angle and its heading stays within one full circle.
+- Adds yawDelta to actor->yaw and wraps the result with Graphu64_WrapPeriodicValue.
 
 Parameters:
 
-- `actor`: Actor to turn.
-- `yawDelta`: Yaw change.
+- `actor`: Actor to turn. MUST NOT be null.
+- `yawDelta`: Signed yaw change in radians.
 
 ### Barrel_SpawnFlaggedEffects
 
@@ -580,19 +610,19 @@ Parameters:
 void Barrel_SpawnFlaggedEffects(Player *actor, s32 *emittedFlags, s32 emissionFlag, s32 primaryEffectMask, s32 secondaryEffectMask);
 ```
 
-Plays the sounds of the primary and secondary effect masks once, marking the emission flag.
+Plays the sounds selected by two effect masks, at most once per emission flag.
 
 Behavior:
 
-- The sounds of an effect play once, and the emission flag stops them from playing again.
+- Returns if emissionFlag is already set in emittedFlags, otherwise sets it. For each matching entry of g_barrelPrimaryFlagSoundTable and g_barrelSecondaryFlagSoundTable plays the sound at the actor position via Insthdr_PlayActorGraphSound with a random volume between the table's configured limits.
 
 Parameters:
 
-- `actor`: Actor that plays the sounds.
-- `emittedFlags`: Word of emitted flags, updated.
-- `emissionFlag`: Flag marking this emission.
-- `primaryEffectMask`: Mask matched against the primary sound table.
-- `secondaryEffectMask`: Mask matched against the secondary sound table.
+- `actor`: Actor that emits the sounds.
+- `emittedFlags`: Word of emission flags already used; updated.
+- `emissionFlag`: Bit identifying this emission.
+- `primaryEffectMask`: Bits matched against the primary table.
+- `secondaryEffectMask`: Bits matched against the secondary table.
 
 ### Barrel_FillWordPair
 
@@ -600,15 +630,15 @@ Parameters:
 void Barrel_FillWordPair(int *value, int word);
 ```
 
-Stores one word into both elements of a two word value.
+Initializes both words of a two-word value to the same word.
 
 Behavior:
 
-- Both words of the pair hold the given value afterward.
+- Writes word to value[0] and value[1].
 
 Parameters:
 
-- `value`: Two word value to fill.
+- `value`: Destination of two words. MUST NOT be null.
 - `word`: Word to store.
 
 ### Barrel_ReadLoopingSequenceValue
@@ -617,17 +647,19 @@ Parameters:
 s16 Barrel_ReadLoopingSequenceValue(BarrelSequenceCursor *sequence);
 ```
 
-Reads the next halfword from the cursor stream, wrapping back to the base on the -1 sentinel.
+Pointer hazard: Neither pointer is checked, and the sequence MUST end with -1 to stay in bounds.
+
+Reads the next value of a repeating halfword sequence and advances its cursor.
 
 Behavior:
 
-- Each call reads the next value of a looping list, and the end marker sends the cursor back to the start.
+- Returns the halfword at cur and advances cur; when the next halfword is -1, resets cur to base.
 
 Parameters:
 
-- `sequence`: Cursor with the current and base pointers.
+- `sequence`: Cursor holding the base and current pointers; cur is updated.
 
-Returns: The value read.
+Returns: The halfword read, as a signed value.
 
 ### Barrel_RunDamageHook
 
@@ -635,17 +667,17 @@ Returns: The value read.
 void Barrel_RunDamageHook(void *actor, struct ActorMotionState *callbackState, void *damage);
 ```
 
-Calls the damage hook with the actor, the hook state and the damage record when one is set.
+Forwards a damage record to an actor's damage handler when it has one.
 
 Behavior:
 
-- An actor with a damage hook gets told about each hit, and an actor without one is unaffected.
+- Reads the event word of callbackState as a function pointer and, when nonzero, calls it with actor, callbackState and damage. Side effects are those of the handler.
 
 Parameters:
 
-- `actor`: Actor passed to the hook.
-- `callbackState`: Hook state with the callback.
-- `damage`: Damage record passed to the hook.
+- `actor`: Actor that was hit.
+- `callbackState`: Actor motion state holding the handler. MUST NOT be null.
+- `damage`: Damage record passed through unchanged.
 
 ### Barrel_GetEyeDistanceSquared
 
@@ -653,18 +685,18 @@ Parameters:
 f32 Barrel_GetEyeDistanceSquared(void *candidate, CVector3 viewpoint);
 ```
 
-Returns the squared distance from a viewpoint to the candidate's eye position.
+Gives a squared distance from a viewpoint to a candidate's eyes, for nearest-target comparisons.
 
 Behavior:
 
-- The caller gets the squared distance from a viewpoint to the candidate's eyes, which is cheap to compare.
+- Subtracts the candidate's position0, then its eyeHeight on y, from the viewpoint copy and returns the sum of squares. Writes no caller state.
 
 Parameters:
 
-- `candidate`: Candidate actor.
-- `viewpoint`: Viewpoint position.
+- `candidate`: LevelActor being measured. MUST NOT be null.
+- `viewpoint`: Position to measure from.
 
-Returns: The squared distance.
+Returns: Squared distance in world units.
 
 ### Barrel_GetFlatDistanceSquared
 
@@ -672,18 +704,18 @@ Returns: The squared distance.
 f32 Barrel_GetFlatDistanceSquared(LevelActor *actor, CVector3 point);
 ```
 
-Returns the squared horizontal distance from the actor to a point.
+Gives a squared ground-plane distance between an actor and a point, ignoring height.
 
 Behavior:
 
-- The caller gets the squared distance on the ground plane, which is cheap to compare.
+- Returns the sum of the squared x and z differences between point and actor position0.
 
 Parameters:
 
-- `actor`: Actor to measure from.
-- `point`: Point to measure to.
+- `actor`: Actor measured from. MUST NOT be null.
+- `point`: Position measured to.
 
-Returns: The squared horizontal distance.
+Returns: Squared horizontal distance in world units.
 
 ### Barrel_IgnoreEffectCallback
 
@@ -691,17 +723,17 @@ Returns: The squared horizontal distance.
 void Barrel_IgnoreEffectCallback(void *effectActor, void *effectState, BarrelWordPair effectWords);
 ```
 
-Empty effect callback that ignores its arguments.
+Serves as a no-op effect callback for effects that need no reaction.
 
 Behavior:
 
-- Does nothing, so an effect that uses it reacts to no event.
+- Returns immediately; reads and writes nothing.
 
 Parameters:
 
-- `effectActor`: Effect actor, unused.
-- `effectState`: Effect state, unused.
-- `effectWords`: Effect words, unused.
+- `effectActor`: Unused.
+- `effectState`: Unused.
+- `effectWords`: Unused.
 
 ### Barrel_SetLoopingSound
 
@@ -709,16 +741,16 @@ Parameters:
 void Barrel_SetLoopingSound(void *actor, void *stateController, s32 sixth);
 ```
 
-Starts a spatial looping sound for the actor, stopping a different one first, and stores it in the state.
+Ensures an actor is playing the requested positional looping sound.
 
 Behavior:
 
-- A looping sound plays at the actor, and a different earlier loop stops first.
+- Returns if the stored voice node already has this id; otherwise stops it, then starts the sound with SoundVoicePool_PlaySpatialSound following position0 and stores the node (possibly null). The owner key is the actor for kinds 1 and 2, resourceFlags for kind 0, else -1.
 
 Parameters:
 
-- `actor`: Actor that plays the sound.
-- `stateController`: State holding the current sound node.
+- `actor`: Actor that emits the sound.
+- `stateController`: State record holding the sound node; updated.
 - `sixth`: Sound id.
 
 ### Barrel_StopActorLoopingSound
@@ -727,16 +759,16 @@ Parameters:
 void Barrel_StopActorLoopingSound(void *actor, void *soundState);
 ```
 
-Stops the actor's looping sound and clears it in the state.
+Silences an actor's looping sound and forgets its voice node.
 
 Behavior:
 
-- The actor's looping sound stops and the actor remembers no loop.
+- When a node is stored, stops audio keyed to the owner (the actor for kinds 1 and 2, resourceFlags for kind 0, else 0), then stops the node and clears it if still set. Does nothing without a node.
 
 Parameters:
 
 - `actor`: Actor that owns the sound.
-- `soundState`: State holding the sound node.
+- `soundState`: State record holding the sound node; updated.
 
 ### Barrel_FindOffsetApproachPosition
 
@@ -744,20 +776,20 @@ Parameters:
 void Barrel_FindOffsetApproachPosition(void *actor, s32 trackerState, void *target, Player *player, void *positionOut, s32 *modelFlagsOut);
 ```
 
-Finds a position beside the target, pushed away from a player by both radii and a clearance, and its model flags.
+Finds an approach point beside a target on the side away from a player.
 
 Behavior:
 
-- The actor approaches a spot beside the target rather than on top of it, and keeps clear of any player.
+- Takes the flattened unit direction from player to target (zero with no player), scales it by both radii plus g_barrelApproachClearance, adds it to the target position, and writes that point and the target's room through InstHdr_CopyActorPositionAndModel.
 
 Parameters:
 
-- `actor`: Actor that approaches.
-- `trackerState`: Tracker state, unused.
-- `target`: Target actor.
-- `player`: Player the position is pushed away from, may be null.
-- `positionOut`: Receives the position.
-- `modelFlagsOut`: Receives the model flags.
+- `actor`: Actor that approaches; only its radius is used.
+- `trackerState`: Unused.
+- `target`: Actor being approached. MUST NOT be null.
+- `player`: Player to stay away from, or null to use the target position.
+- `positionOut`: Receives the approach position.
+- `modelFlagsOut`: Receives the target's room (model) word.
 
 ### Barrel_ClearTargetInfo
 
@@ -765,17 +797,17 @@ Parameters:
 void Barrel_ClearTargetInfo(LevelActor *actorView, void *trackerState, BarrelTargetInfo *targetInfo);
 ```
 
-Sets a target info to kind 3 at the actor's position with zero deltas.
+Resets a target description to the no-target state.
 
 Behavior:
 
-- The target info says the actor has no target, with zero distances.
+- Writes kind 3, a null target, zero angle, deltas and distances, the actor position as target position, and that position with y zeroed as the flat target position.
 
 Parameters:
 
-- `actorView`: Actor whose position is used.
-- `trackerState`: Tracker state, unused.
-- `targetInfo`: Target info to clear.
+- `actorView`: Actor whose position0 is used.
+- `trackerState`: Unused.
+- `targetInfo`: Record to overwrite. MUST NOT be null.
 
 ### Barrel_SpawnEffectsFromMask
 
@@ -783,18 +815,20 @@ Parameters:
 void Barrel_SpawnEffectsFromMask(Player *actor, s32 trackerState, s32 effectMask, s32 *entry);
 ```
 
-Plays the sound of each table entry whose mask matches the effect mask.
+Plays every sound of a table that is selected by an effect mask.
 
 Behavior:
 
-- Each effect named by the mask plays its sound once.
+- For each pair up to a zero mask whose mask shares a bit with effectMask, plays the sound at the actor position via Insthdr_PlayActorGraphSound with a random volume between g_barrelEffectSoundMinimumPitch and g_barrelEffectSoundMaximumPitch.
 
 Parameters:
 
-- `actor`: Actor that plays the sounds.
-- `trackerState`: Tracker state, unused.
-- `effectMask`: Mask matched against the table.
-- `entry`: Table of mask and sound pairs ending in a zero mask.
+- `actor`: Actor that emits the sounds.
+- `trackerState`: Unused.
+- `effectMask`: Bits selecting table entries.
+- `entry`: Pairs of mask and sound id terminated by a zero mask.
+
+Note: Despite their names, the two limit globals are passed as the sound volume.
 
 ---
 
