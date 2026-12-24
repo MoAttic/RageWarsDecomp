@@ -19,14 +19,14 @@ const float k_floatUnsignedBiasPair[2] = {
 #endif
 
 #if !defined(VERSION_DE)
-/* Select the status text and right-align its nonblank characters. */
- /* const */
- /* const */
 /**
- * Writes the previewed note name into a status field, right aligned.
- * @param item status field.
- * @return zero.
- * @behavior Shows the default preview name when preview defaults are on, and otherwise the eight character name padded with spaces on the left.
+ * Text callback that shows the previewed profile name right aligned in an eight-character field.
+ * @param item Status field; its line MUST hold at least 8 characters.
+ * @return Always 0.
+ * @behavior Points item->text at the default name when g_pakUseDefaultPreviewLabels is set. Otherwise it points it
+ * at the preview text, blanks the last 8 characters of the line and writes g_controllerPakPreviewName there without
+ * its trailing spaces.
+ * @note An all blank name makes the trimming loop read one byte before the name.
  */
 s32 Status_FormatRightAlignedPreviewName(struct Field *item) {
     s8 *outputCursor;
@@ -82,12 +82,13 @@ s32 Status_FormatRightAlignedPreviewName(struct Field *item) {
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
 /* g_pakPreviewNoteType is read through a struct view so the compiler keeps the load behind the preceding store. */
 typedef struct { s8 value; } PakModeByte;
-/* Select the pak status label and right-align its eleven characters. */
 /**
- * Refreshes the note type text of the status screen.
- * @param item status field.
- * @return zero.
- * @behavior Shows the default type label when preview defaults are on, and otherwise the label of the previewed note type.
+ * Text callback that shows the label of the previewed character type on the status screen.
+ * @param item Status field; the template line MUST hold at least 11 characters.
+ * @return Always 0.
+ * @behavior Uses the default label when g_pakUseDefaultPreviewLabels is set. Otherwise it selects the template and
+ * overwrites its last 11 characters according to g_pakPreviewNoteType: 2 Campaigner, 3 Fireborn, 5 Adon, 14 Telset,
+ * and the default text for any other value.
  */
 s32 Status_UpdateStatusText(struct Field *item) {
     char *src;

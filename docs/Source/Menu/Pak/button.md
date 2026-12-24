@@ -18,18 +18,18 @@ None.
 s32 Pak_AdjustPackedButtonOption(void *first, void *second);
 ```
 
-Steps the packed button option value.
+Input handler that steps the lighting gamma setting up or down from the controller.
 
 Behavior:
 
-- Moves the value in steps of 16 between 0 and 128 without wrapping.
+- Updates g_gameSettings.lightingGamma (offset 0x10) in steps of 16, clamped to 0 through 128: left lowers it, right or A raises it.
 
 Parameters:
 
-- `first`: menu entry, not used.
-- `second`: row that carries the step request.
+- `first`: Menu entry; not used.
+- `second`: Menu whose input is read by Menu_AdjustValue; MUST be valid.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Button_StepNumberField_button
 
@@ -37,14 +37,18 @@ Returns: zero.
 static inline char *Button_StepNumberField_button(u8 *text, s32 textLength);
 ```
 
-Finds the step number at the end of a button text.
+Locates the four-character number field at the end of a step label.
+
+Behavior:
+
+- No side effects.
 
 Parameters:
 
-- `text`: Button text.
-- `textLength`: Length of the text.
+- `text`: Start of the label text.
+- `textLength`: Length of the label in characters; SHOULD be at least 4.
 
-Returns: Address of the number.
+Returns: text + textLength - 4.
 
 ### Pak_FormatPackedButtonOption
 
@@ -52,17 +56,17 @@ Returns: Address of the number.
 s32 Pak_FormatPackedButtonOption(LayeredText *item);
 ```
 
-Shows the packed button option value as text.
+Text callback that shows the lighting gamma setting as a step number, or an off label at step zero.
 
 Behavior:
 
-- Shows the zero label for step 0 and otherwise the step label with the number written into its last four characters.
+- Derives the step as lightingGamma / 16 and adds 2 to the resource activity state. Step 0 selects the zero label. Otherwise it selects the step label and formats the number over the last four characters of that shared text.
 
 Parameters:
 
-- `item`: text row to fill.
+- `item`: Text entry to point at the label; the step label MUST end in a four-character number field.
 
-Returns: zero.
+Returns: Always 0.
 
 ---
 

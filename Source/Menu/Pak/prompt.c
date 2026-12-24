@@ -22,25 +22,21 @@
 #include "Menu/Pak/prompt.h"
 #include "Control/control.h"
 
-/* Closes the current pak menu prompt by its kind g_controllerPakPromptKind: kind 8 is refused (returns 0); kinds
-   9 and 5 release the slot's controller through Control_ResetControllerPakDe and Control_SetProfileModeDe; kind 9 then either
-   hands the channel back through Control_DisableControllerPakDe and reopens the player's menu 0x5EC (load menu
-   without a pending save) or returns to the main menu g_gameSession; kind 5 hands the channel back and
-   reopens menu g_worldSelectionMenu; kind 6 in the pak manager sets g_pakRecheckRequested; kinds 4 and 3 recheck the pak
-   and show g_controllerPakReadyDialogResource_PakClosepromptbykind or g_controllerPakNotReadyDialogResource, or g_pakAlternateReadyDialogResource, and any other kind shows the menu's pending prompt
-   (clearing the placeholder 1) in the player's message box. Returns 1. */
-
 /* Value of menu->prompt while the pak ready dialog is still awaiting its confirmation (a marker, not a text pointer). */
 #define PAK_PROMPT_PENDING ((char *)1)
 
 struct GameSession;
 
 /**
- * Handles the confirm answer of the pak profile or note delete prompt.
- * @param entry menu entry, not used.
- * @param menu prompt context.
- * @return one when the prompt is handled.
- * @behavior Checks the pak status for the chosen channel and either accepts the prompt at once or goes on to load the profile or delete the note.
+ * Confirm handler that either applies the loaded profile to the player or deletes the note picked for overwrite.
+ * @param entry Menu entry; not used.
+ * @param menu Prompt context; slot MUST be valid, and player and prompt are used when deleting.
+ * @return Always 1.
+ * @behavior Checks the pak first and stops with g_pakMenuPromptAccepted set on a problem. With g_pakProfileLoaded
+ * set it finds the controller's player, stores it in menu->player, copies the profile globals into the player's
+ * profile, starts the preview animation and opens the character preview menu. Otherwise it deletes
+ * g_controllerPakOverwriteNoteIndex and opens the result dialog.
+ * @hazard The player found for the controller is dereferenced without a null check.
  */
 s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuPakConfirmProfileOrDeleteNote *menu) {
 
@@ -83,11 +79,16 @@ s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuPakConfirmProfileOrDeleteNot
 }
 
 /**
- * Closes the active pak prompt according to its kind.
- * @param owner prompt owner.
- * @param menu prompt context.
- * @return one when the prompt closes, zero when it stays open.
- * @behavior Leaves kind 8 open. For the other kinds it resets the pak and continues a pending profile load or save.
+ * Dismisses the active pak prompt and continues whatever its kind (g_controllerPakPromptKind) was waiting on.
+ * @param owner Menu entry; not used.
+ * @param menu Prompt context; slot MUST be valid, and prompt is the follow-up dialog, null, or the value 1 meaning
+ * pending.
+ * @return 0 for kind 8, which stays open, otherwise 1.
+ * @behavior Kinds 9 and 5 reset the pak and set profile mode 1; kind 9 then disables the pak and sets the scene
+ * selection, or restarts the match. Kind 5 disables the pak and selects a scene, kind 6 in scan mode requests a
+ * recheck. Kinds 4 (snapshot load) and 3 (alternate prompt enabled) re-probe and open a dialog; all others open the
+ * follow-up dialog, if any.
+ * @note Kind 3 opens nothing when its pak condition fails.
  */
 s32 Pak_ClosePromptByKind(void *owner, PakPromptContext *menu) {
 
@@ -158,12 +159,14 @@ s32 Pak_ClosePromptByKind(void *owner, PakPromptContext *menu) {
 }
 
 /**
- * Confirms the operation that waits behind a pak prompt.
- * @param owner prompt owner.
- * @param menu prompt context.
- * @param arg extra argument of the operation.
- * @return one when handled.
- * @behavior Acts on the current load stage. It checks the pak, opens the follow up dialog when the check passes and otherwise probes the pak status again.
+ * Carries out the confirmed pak operation selected by g_frontendResourceLoadStage.
+ * @param owner Menu entry, forwarded to the snapshot save.
+ * @param menu Prompt context; slot, player and prompt MUST be valid.
+ * @param arg Event value, forwarded to the snapshot save.
+ * @return Always 1.
+ * @behavior Stage 0 repairs the pak ID area, 4 deletes the selected note, 3 deletes the overwrite note and then
+ * saves the snapshot, each after a quiet status check that reopens menu->prompt on failure; results open success or
+ * failure dialogs. Stages 1 and 2 request a probe in scan mode and reopen menu->prompt. Other stages do nothing.
  */
 s32 Pak_ConfirmPendingOperation(void *owner, PakPromptContext *menu, void *arg) {
 

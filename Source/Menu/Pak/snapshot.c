@@ -115,9 +115,15 @@ const char g_digitDotFormat[5] =
 /* eu-x splits this function one word late (its leading lui sits in the
  * preceding data blob), so that version keeps the split asm. */
 /**
- * Builds a save snapshot of the world for a player.
- * @param player player record to snapshot.
- * @behavior Frees any earlier snapshot buffer, allocates a new one sized for the world notes, and fills it from the player and the world state.
+ * Captures the current game into a freshly allocated Controller Pak snapshot buffer, ready to be checksummed and
+ * written as a note.
+ * @param player Player record (a Player *) whose 0x70-byte state block is saved; MUST be valid.
+ * @behavior Releases the previous buffer behind g_pakSnapshotResourceHandle (draining the cache first), allocates
+ * g_worldSnapshotNoteBytes + 1552 zeroed bytes, and sets g_pakSaveSnapshot and g_pakSnapshotResourceHandle. Fills
+ * it with the player state, a copy of g_gameSettings, the four game clock fields, the size, g_world.noteCount and
+ * that many bytes of g_worldSnapshotNoteData.
+ * @hazard The allocation result is dereferenced without a null check.
+ * @note The trailing checksum word is not written here; the caller stores it.
  */
 void Snapshot_CreateSaveSnapshot(u8 *player) {
     s32 snapshotSize = g_worldSnapshotNoteBytes + 1552;
@@ -160,17 +166,24 @@ void Snapshot_CreateSaveSnapshot(u8 *player) {
 /* Inlined into each title lookup: the loop pass merges the two address loads into one hoisted register,
  * which then outranks the loop-hoisted length constants 4 and 2 (a local pointer loses that race). */
 /**
- * Reads the game settings record.
- * @return The game settings.
+ * Returns the address of the global game settings, used to read the language index when picking localised note
+ * names.
+ * @return &g_gameSettings.
+ * @behavior No side effects.
  */
 static __inline__ Shared_Game *getSettings_snapshotCheckstatusprompt(void) {
     return &g_gameSettings;
 }
 
 /**
- * Marks the pak notes that belong to the game save.
- * @param menu pak menu.
- * @behavior Walks the notes of the selected pak and flags those whose name, company and game code match the save files of this game.
+ * Brightens the note rows of the pak browser that hold a save relevant to the current operation and dims all
+ * others.
+ * @param menu Pak menu; items 3 to 18 MUST be the 16 note rows, and owner MUST be valid when no scanned channel is
+ * in use.
+ * @behavior Uses g_introSelectedItem in scan mode, else the owner's port. Sets flag 0x01000000 on a row whose slot
+ * holds a note that passes g_pakNoteTitleSelector and clears it otherwise. Selector 1 requires the profile note
+ * name and 2 the snapshot note name, both with this game's game and company codes. Any other value accepts every
+ * existing note. Empty or unreadable slots are cleared.
  */
 void Snapshot_MarkSaveNotes(Shared_PakMenu *menu) {
     s32 ch;
@@ -232,9 +245,10 @@ void Snapshot_MarkSaveNotes(Shared_PakMenu *menu) {
 }
 
 /**
- * Chooses the prompt that names a controller port.
- * @param channel Address of the channel. An unknown channel gives the first port.
- * @return The prompt text.
+ * Picks the dialog definition that names a controller port.
+ * @param channel Address of the port number, 0 to 3; any other value selects the first port's entry. MUST be valid.
+ * @return The g_pakControllerPortPrompts entry for the port.
+ * @behavior No side effects.
  */
 static __inline__ char *pakPrompt_snapshotCheckstatusprompt(s32 *channel) {
     char *result;
@@ -249,12 +263,19 @@ static __inline__ char *pakPrompt_snapshotCheckstatusprompt(s32 *channel) {
 }
 
 /**
- * Checks the pak status of a channel and shows the matching prompt for a problem.
- * @param menu pak menu.
- * @param channel controller port to check.
- * @param quiet nonzero skips the prompt.
- * @return nonzero when a prompt was raised or the pak is not usable, zero when the pak is fine.
- * @behavior Probes the pak first. A healthy pak raises no prompt, and every error status maps to its own prompt text.
+ * Verifies that the pak on a port can be used for the current pak operation and raises the matching problem dialog
+ * when it cannot.
+ * @param menu Pak menu that supplies the player and controller for any dialog; MUST be valid.
+ * @param channel Controller port, 0 to 3.
+ * @param quiet Nonzero suppresses the dialog for a port without a Rumble Pak; the Rumble Pak and pak-changed
+ * dialogs are still shown.
+ * @return 0 when the flow has no follow-up prompt or the pak is healthy; -1 when the pak was swapped; otherwise the
+ * pak status (-2 means no mounted pak). With quiet set and no Rumble Pak, the result is -2 or 0.
+ * @behavior Always probes the port. A follow-up prompt is chosen from the save, load and scan flags; without one
+ * nothing else happens. Otherwise it consumes the port's pak-change flag, may open a dialog on
+ * g_playerViewRenderContext.dialogOwner, and sets g_pakMenuPromptAccepted for the Rumble Pak and problem dialogs.
+ * @note A snapshot save (g_pakSaveMenuActiveDe set, g_pakProfileLoadMode_de clear) has no follow-up prompt, so this
+ * returns 0 there.
  */
 s32 Snapshot_CheckStatusPrompt(MenuPakBeginProfileLoad *menu, s32 channel, s32 quiet)
 {
@@ -301,14 +322,13 @@ s32 Snapshot_CheckStatusPrompt(MenuPakBeginProfileLoad *menu, s32 channel, s32 q
     return result;
 }
 
-/* Enters pak menu mode 1 on the selected channel: shows the pending message (g_pakPlayerMessagePending) with the channel's
-   prompt, else probes the Controller Pak; with no pak data it saves the player's profile (flags, four words
-   and eight name bytes) with its checksum and opens the note list through Snapshot_MarkSaveNotes, otherwise it
-   shows the g_pakDialogDamagedPak, g_pakDialogIdRepair_SnapshotCheckeuropeansaveavailability or g_pakChannelNotReadyDialog_SnapshotCheckstatusprompt prompt. */
 /**
- * Starts the save of a player profile to a controller pak.
- * @param menu pak menu.
- * @behavior Puts the pak menu into profile save mode, picks a channel and opens either the save dialog or the pak problem dialog.
+ * Menu entry point for saving the player's profile to the Controller Pak in the player's own port.
+ * @param menu Pak menu; player, its profile and slot MUST be valid.
+ * @behavior Sets the pak mode globals for a profile save. With g_pakPlayerMessagePending set it only opens the port
+ * prompt. Otherwise it probes the port: a healthy pak gets the profile copied into g_pakControllerRecord and the
+ * preview globals, checksummed, and the notes marked; a Rumble Pak, a damaged ID area or any other failure opens
+ * the matching dialog and sets g_pakMenuPromptAccepted.
  */
 void Snapshot_BeginProfileSave(Shared_PakMenu *menu) {
     Player *owner = menu->player;
@@ -369,15 +389,12 @@ void Snapshot_BeginProfileSave(Shared_PakMenu *menu) {
 #undef PAK_TITLE1
 #undef PAK_TITLE2
 
-/* Enters pak menu mode 1: sets the mode flags, clears the owner's 0x01000000 flag and, when a
-   message is pending (g_pakPlayerMessagePending), shows the player's message at 0x554 through Menu_OpenDialog;
-   otherwise probes the Controller Pak on the selected channel, falls back to Snapshot_MarkSaveNotes when
-   Note_GetStatus reports none, and shows the g_pakChannelReadyMessage_SnapshotEvaluatesavechannel, g_pakDialogIdRepair_SnapshotEvaluatesavechannel or g_pakChannelNotReadyDialog_SnapshotEvaluatesavechannel prompt according to
-   Note_IsChannelReady_SnapshotEvaluatesavechannel and Note_NeedsIdRepair. */
 /**
- * Starts the load of a player profile from a controller pak.
- * @param menu pak menu.
- * @behavior Puts the pak menu into profile load mode, hides the note entry and opens the dialog that matches the state of the pak.
+ * Menu entry point for loading a player profile from the Controller Pak in the player's own port.
+ * @param menu Pak menu; items[20], player and slot MUST be valid.
+ * @behavior Sets the pak mode globals for a profile load and dims items[20]. With g_pakPlayerMessagePending set it
+ * opens the pending status dialog. Otherwise it probes the port and either marks the profile notes or opens the
+ * Rumble Pak, ID repair or not-ready dialog and sets g_pakMenuPromptAccepted.
  */
 void Snapshot_BeginProfileLoad(Shared_PakMenu *menu) {
     s32 ch;
@@ -411,16 +428,14 @@ void Snapshot_BeginProfileLoad(Shared_PakMenu *menu) {
     }
 }
 
-/* Rates the Controller Pak on channel ch as a save target: when one of its 16 notes is named
-   g_pakProfileGameNameFixed or g_pakSnapshotGameNameFixed it selects the pak with score 123 and returns 1; otherwise it reads the
-   pak's free space and note count and, when the pak is readable but has no notes or lacks the
-   space the save image needs, records the pak as the best candidate if that need beats the
-   current score and returns 0; a readable pak with room returns 1 and a read error returns 0. */
 /**
- * Tests whether one of the sixteen notes of a pak has a game name.
- * @param name Name to find.
- * @param channel Controller channel.
- * @return 1 when a note has the name, otherwise 0.
+ * Tests whether any of the sixteen note slots of a pak has a given game name.
+ * @param name Decoded game name to look for.
+ * @param channel Controller port, 0 to 3; SHOULD have a mounted pak.
+ * @return 1 when a slot's name matches, otherwise 0.
+ * @behavior Decodes each slot name from the cached note table. Company and game codes are not checked.
+ * @hazard When the channel is not mounted Note_GetNoteGameName leaves the name pointer unset, and it is decoded
+ * anyway.
  */
 static inline s32 Pak_HasNamedNote_snapshotCheckeuropeansaveavailability(char *name, s32 channel) {
     u8 text[16];
@@ -437,13 +452,19 @@ static inline s32 Pak_HasNamedNote_snapshotCheckeuropeansaveavailability(char *n
 }
 
 /**
- * Scores a controller pak channel as a place to save a profile.
- * @param menu pak menu.
- * @param ch channel to score.
- * @param bestCh best channel so far, updated when this one is better.
- * @param bestScore best score so far, updated when this one is better.
- * @return zero when the channel is usable, otherwise a status code.
- * @behavior Prefers a pak that already holds this game's notes, then one with enough free space. It updates the best choice only for a higher score.
+ * Rates the pak on a channel as a target for the availability scan: whether it can be used at once, or should be
+ * remembered as the fallback.
+ * @param menu Pak menu; not used.
+ * @param ch Controller port to rate, 0 to 3.
+ * @param bestCh Receives ch when this pak holds a game note or becomes the fallback.
+ * @param bestScore In and out score; a note match stores 123, a fallback stores the pages a snapshot needs.
+ * @return 1 when the pak holds a profile or snapshot note, or reads cleanly with a free slot and enough pages; 0
+ * when it is full or a read fails.
+ * @behavior Updates the two outputs only as described above and never opens a dialog.
+ * @note The free space and free note queries use g_introSelectedItem, not ch; the caller in this unit passes that
+ * same value.
+ * @note Every full pak needs the same page count, so with a starting score of -1 only the first full pak becomes
+ * the fallback.
  */
 s32 Snapshot_EvaluateSaveChannel(void *menu, s32 ch, s32 *bestCh, s32 *bestScore) {
     s32 freeSpace;
@@ -494,10 +515,6 @@ s32 Snapshot_EvaluateSaveChannel(void *menu, s32 ch, s32 *bestCh, s32 *bestScore
 #if defined(VERSION_EU_X)
 #define Snapshot_CheckControllerPak Snapshot_CheckLocalizedSaveAvailability
 #endif
-/* Selects a usable Controller Pak, checks its notes and free space, and opens the appropriate prompt. */
-
-
-
 /* Per-version dialog scripts opened by Snapshot_CheckControllerPak. */
 #if defined(VERSION_DE)
 #define PAK_DIALOG_NO_CONTROLLER g_pakSnapshotNoControllerPromptDe
@@ -534,10 +551,10 @@ s32 Snapshot_EvaluateSaveChannel(void *menu, s32 ch, s32 *bestCh, s32 *bestScore
 #define PAK_NOTE_NAME_2 g_pakSnapshotGameNameFixed
 #endif
 /**
- * Finds the first channel after the current one whose probe is not -2. This is the scan of
- * Timer_FindNextAvailableChannel.
- * @param currentChannel Channel to start after, or -1 to start at channel 0.
- * @return The channel, or -1 when none answers.
+ * Finds the next port, in cyclic order, that has a mounted pak.
+ * @param currentChannel Port to start after, or -1 to start at port 0.
+ * @return The first port whose status is not -2, or -1 when all four report -2.
+ * @behavior Probes each port it examines, up to four.
  */
 static inline s32 Pak_ScanNextChannel_snapshotCheckeuropeansaveavailability(s32 currentChannel) {
     s32 channel = 0;
@@ -566,13 +583,15 @@ static inline s32 Pak_ScanNextChannel_snapshotCheckeuropeansaveavailability(s32 
     return channel;
 }
 
-/* Ends the availability check: refreshes the save notes unless a prompt was already accepted, then clears the scan flags. */
-
-
 /**
- * Checks the controller paks for a save of this game.
- * @param menu pak menu.
- * @behavior Looks across the paks for existing notes and free space, retries on a busy pak, and stores the chosen channel and a status for the menu to act on.
+ * Runs the Controller Pak availability check: chooses a pak that already holds a game save or has room for one, and
+ * warns the player otherwise.
+ * @param menu Pak menu; player and slot MUST be valid.
+ * @behavior Sets the scan mode globals and may change g_introSelectedItem. With no controller or no pak it opens
+ * that dialog and clears g_pakUsable. A Start press or probe request only re-probes the current port; otherwise all
+ * ports are rated. Without a game note, too few pages or no free slot opens a warning. Marks the notes if no prompt
+ * was raised, then clears g_pakScanActive and latches Start.
+ * @note Any error from the page or note count queries opens the ID repair dialog, whatever the error was.
  */
 void Snapshot_CheckControllerPak(Shared_PakMenu *menu) {
     s32 firstChannel;
@@ -704,10 +723,10 @@ void Snapshot_CheckControllerPak(Shared_PakMenu *menu) {
 }
 
 /**
- * Chooses the channel a pak menu works on: the scanned channel while one is in use, otherwise the port of the
- * menu's owner.
- * @param menu Pak menu.
- * @param channel Receives the channel.
+ * Selects the port a pak menu works on: the scanned port in scan mode, otherwise the menu owner's.
+ * @param menu Pak menu; owner MUST be valid outside scan mode.
+ * @param channel Receives the port number.
+ * @behavior Writes only *channel.
  */
 static __inline__ void pakGetChannel_snapshotCheckeuropeansaveavailability(Shared_PakMenu *menu, s32 *channel) {
     if (g_pakUseScannedChannel != 0) {
@@ -717,21 +736,22 @@ static __inline__ void pakGetChannel_snapshotCheckeuropeansaveavailability(Share
     }
 }
 /**
- * Stores the snapshot checksum after the note bytes of the saved snapshot.
- * @param offset Address of the snapshot.
+ * Stores a snapshot's checksum word after its note data, overlapping the snapshot's name field onwards.
+ * @param offset Address of the snapshot buffer, passed as an integer.
  * @param value Checksum to store.
- * @behavior The checksum word follows the g_worldSnapshotNoteBytes bytes of note data, as Timer_SetSaveTrailerValue does.
+ * @behavior Writes one word at offset + offsetof(SaveSnapshot, name) + g_worldSnapshotNoteBytes. The buffer MUST be
+ * at least g_worldSnapshotNoteBytes + 1552 bytes.
  */
 static __inline__ void pakSetChecksum_snapshotCheckeuropeansaveavailability(s32 offset, s32 value) {
     ((SaveSnapshotTrailer *)(g_worldSnapshotNoteBytes + offset + offsetof(SaveSnapshot, name)))->checksum = value;
 }
-/* Opens the pak menu for a snapshot save: unless a message is pending (g_pakPlayerMessagePending), probes the channel's
-   Controller Pak; a ready pak gets the save snapshot with its checksum and the note list (Snapshot_MarkSaveNotes),
-   otherwise the damaged-pak (g_pakDialogDamagedPak) or g_pakDialogIdRepair_SnapshotCheckeuropeansaveavailability prompt opens. Twin of Snapshot_BeginProfileSave. */
 /**
- * Starts the save of a world snapshot to a controller pak.
- * @param menu pak menu.
- * @behavior Puts the pak menu into snapshot save mode, finds a channel with room and opens the save dialog or the pak problem dialog.
+ * Menu entry point for saving a game snapshot to the Controller Pak.
+ * @param menu Pak menu; player, owner and slot MUST be valid.
+ * @behavior Sets the pak mode globals for a snapshot save. With g_pakPlayerMessagePending set it only marks the
+ * prompt accepted. Otherwise it probes the port: a healthy pak gets a new checksummed snapshot (seed 11) and marked
+ * notes; a Rumble Pak or damaged ID area opens its dialog. Every failure sets g_pakMenuPromptAccepted.
+ * @note Any other failure, including a missing pak, opens no dialog here.
  */
 void Snapshot_BeginSnapshotSave(Shared_PakMenu *menu) {
     Player *owner = menu->player;
@@ -777,11 +797,12 @@ void Snapshot_BeginSnapshotSave(Shared_PakMenu *menu) {
 #undef PAK_NOTE_NAME_1
 #undef PAK_NOTE_NAME_2
 
-/* Enters pak menu mode 2: sets the mode flags, shows the g_controllerPakNotReadyDialogResource prompt when a message is pending (g_pakPlayerMessagePending), and otherwise clears the owner's 0x01000000 flag, probes the Controller Pak on the selected channel, falls back to Snapshot_MarkSaveNotes when Note_GetStatus reports none, and shows the g_pakChannelReadyMessage_SnapshotCheckstatusprompt, g_pakDialogIdRepair_SnapshotCheckeuropeansaveavailability or g_pakChannelNotReadyDialog_SnapshotCheckstatusprompt prompt according to Note_IsChannelReady_SnapshotEvaluatesavechannel and Note_NeedsIdRepair. */
 /**
- * Starts the load of a saved snapshot block from a controller pak.
- * @param menu pak menu.
- * @behavior Puts the pak menu into block load mode and opens the dialog that matches the state of the selected pak, or the unavailable dialog.
+ * Menu entry point for loading a saved game snapshot from the Controller Pak in the player's own port.
+ * @param menu Pak menu; items[20], player and slot MUST be valid.
+ * @behavior Sets the pak mode globals for a snapshot load. With g_pakPlayerMessagePending set it opens the
+ * not-ready dialog. Otherwise it dims items[20], probes the port and either marks the snapshot notes or opens the
+ * Rumble Pak, ID repair or not-ready dialog and sets g_pakMenuPromptAccepted.
  */
 void Snapshot_BeginBlockLoad(Shared_PakMenu *menu)
 {
@@ -833,13 +854,12 @@ void Snapshot_BeginBlockLoad(Shared_PakMenu *menu)
 }
 
 
-/* Save the small controller-pak record when capacity allows, release the
- * pending resources, and show the channel-specific success/error dialog. */
 /**
- * Chooses the channel and the player that save the controller record.
- * @param menu Pak menu.
- * @param channel Receives the channel.
- * @return The menu's player, or null while a scanned channel is in use.
+ * Selects the save port and, outside scan mode, the player that owns the menu.
+ * @param menu Pak menu; owner and player MUST be valid outside scan mode.
+ * @param channel Receives the port number.
+ * @return The menu's player, or null in scan mode.
+ * @behavior Writes only *channel.
  */
 static inline Player *pakRecordChannel_snapshotSavecontrollerrecord(Shared_PakMenu *menu, s32 *channel) {
     if (g_pakUseScannedChannel != 0) {
@@ -851,9 +871,10 @@ static inline Player *pakRecordChannel_snapshotSavecontrollerrecord(Shared_PakMe
 }
 
 /**
- * Chooses the prompt that names a controller port.
- * @param channel Controller channel. An unknown channel gives the first port.
- * @return The prompt text.
+ * Picks the dialog definition that names a controller port.
+ * @param channel Port number, 0 to 3; any other value selects the first port's entry.
+ * @return The g_pakControllerPortPrompts entry for the port.
+ * @behavior No side effects.
  */
 static inline char *pakRecordChannelLabel_snapshotSavecontrollerrecord(s32 channel) {
     switch (channel) {
@@ -866,12 +887,15 @@ static inline char *pakRecordChannelLabel_snapshotSavecontrollerrecord(s32 chann
 }
 
 /**
- * Saves the controller record of the selected player to the pak.
- * @param owner menu owner.
- * @param menu pak menu.
- * @param unusedEvent event code, not used.
- * @return one when the event is handled.
- * @behavior Checks the free pages of the channel first and writes the record only when it fits, otherwise it opens the not enough space dialog.
+ * Writes the profile record to the selected pak as a 24-byte note, then drops the temporary pak buffers.
+ * @param owner Menu entry that triggered the save; not used.
+ * @param menu Pak menu; dialogData is the follow-up of the no-space dialog.
+ * @param unusedEvent Not used.
+ * @return 0 when the no-space dialog was opened, otherwise 1.
+ * @behavior Saves only when g_pakSaveMenuActiveDe is set, a page and a note slot are free, and a free extension
+ * letter is found. A written or failed save opens the success or error dialog. Every return of 1 releases the
+ * snapshot and loaded-note buffers and clears their globals.
+ * @note A failed free-page query or extension search returns 1 with no dialog and nothing saved.
  */
 s32 Snapshot_SaveControllerRecord(s32 owner, struct Shared_PakMenu *menu, s32 unusedEvent)
 {
@@ -926,40 +950,46 @@ s32 Snapshot_SaveControllerRecord(s32 owner, struct Shared_PakMenu *menu, s32 un
 /* The capacity prompt is per release. */
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /**
- * Chooses the text that reports a pak without room for a snapshot in the EU and EU X builds.
- * @return The prompt text.
+ * Supplies the EU and EU X builds dialog shown when a pak lacks room for a snapshot note.
+ * @return The capacity dialog definition for this version.
+ * @behavior No side effects.
  */
 static inline char *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void) { return (char *)&g_pakSnapshotCapacityPromptEu; }
 #else
 #if defined(VERSION_US_REV1)
 /**
- * Chooses the text that reports a pak without room for a snapshot in the US rev 1 build.
- * @return The prompt text.
+ * Supplies the US rev 1 build dialog shown when a pak lacks room for a snapshot note.
+ * @return The capacity dialog definition for this version.
+ * @behavior No side effects.
  */
 static inline char *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void) { return g_pakSnapshotCapacityPromptEuX; }
 #elif defined(VERSION_US)
 /**
- * Chooses the text that reports a pak without room for a snapshot in the US build.
- * @return The prompt text.
+ * Supplies the US build dialog shown when a pak lacks room for a snapshot note.
+ * @return The capacity dialog definition for this version.
+ * @behavior No side effects.
  */
 static inline char *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void) { return (char *)&g_pakSnapshotCapacityPromptUsRevision; }
 #else
 /**
- * Chooses the text that reports a pak without room for a snapshot in the DE build.
- * @return The prompt text.
+ * Supplies the DE build dialog shown when a pak lacks room for a snapshot note.
+ * @return The capacity dialog definition for this version.
+ * @behavior No side effects.
  */
 static inline char *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void) { return (char *)&g_pakSnapshotCapacityPromptDe; }
 #endif
 #endif
-/* Save the snapshot only when both page and note capacity are available;
- * retain pending resources while showing the insufficient-capacity prompt. */
 /**
- * Saves the world snapshot to the pak and closes the menu.
- * @param owner menu owner.
- * @param menu pak menu.
- * @param event menu event.
- * @return one when the event is handled.
- * @behavior Checks the free pages and notes of the channel, writes the snapshot when it fits and otherwise shows the not enough space prompt.
+ * Writes the prepared game snapshot to the selected pak and releases the temporary pak buffers.
+ * @param owner Menu entry that triggered the save; not used.
+ * @param menu Pak menu; player MUST be valid outside scan mode and dialogData follows the no-space dialog.
+ * @param event Not used.
+ * @return 0 when the no-space dialog was opened (buffers kept), otherwise 1.
+ * @behavior With g_pakSaveMenuActiveDe set, saves g_pakSaveSnapshot when enough pages and a note slot are free and
+ * an extension letter is found. Otherwise a capacity shortfall or failed note count opens the dialog. Every return
+ * of 1 releases both buffers and clears their globals.
+ * @bug The result of Note_SaveNote is ignored and no success or error dialog follows. A failed free-page query or
+ * extension search also returns 1 silently.
  */
 s32 Snapshot_SaveSnapshotAndClose(void *owner, Shared_PakMenu *menu, void *event) {
     Player *player, *selectedPlayer;
@@ -1001,32 +1031,36 @@ s32 Snapshot_SaveSnapshotAndClose(void *owner, Shared_PakMenu *menu, void *event
 }
 
 /**
- * Tests whether a note's company and game codes are those of this game.
- * @param company Company code of the note.
- * @param code Game code of the note.
- * @return 1 when both match, otherwise 0.
+ * Tests whether a note's codes identify it as belonging to this game.
+ * @param company Null terminated company code of the note.
+ * @param code Null terminated game code of the note.
+ * @return 1 when the game code has 4 characters, the company code 2, and both equal this game's codes, otherwise 0.
+ * @behavior No side effects.
  */
 static __inline__ s32 pakNoteHasGameId_snapshotSelectnote(u8 *company, u8 *code) { if ((XPlus_StringLength(code) == 4) && (XPlus_StringLength(company) == 2) && (XPlus_CompareStrings(code, rw_pak_game_code(&g_playerViewRenderContext.game)) == 0) && (XPlus_CompareStrings(company, rw_pak_company(&g_playerViewRenderContext.game)) == 0)) return 1; return 0; }
 #define PAK_SNAPSHOT_CHECKSUM_SEED 11
 /**
- * Tests whether a pak payload has the expected length.
- * @param data Payload with its header.
- * @param expected Expected length.
- * @return 1 when it does, otherwise 0.
+ * Tests whether a loaded pak payload records the expected total length.
+ * @param data Payload beginning with its header; MUST be valid.
+ * @param expected Length in bytes.
+ * @return 1 when the header length equals expected, otherwise 0.
+ * @behavior No side effects.
  */
 static __inline__ s32 pakBlockHasSize_snapshotSelectnote(ControllerPakPayload *data, s32 expected) { return data->header.length == expected; }
-/* Reports whether the payload's checksum word (stored after its data) and note byte count match this save. */
-/* Ends a note selection: opens the load-error dialog when the read failed (returns 1), otherwise returns 0. */
-
-
-/* Load a Controller Pak note, validate its profile or save-block
- * checksum, and open the corresponding selection or error dialog. */
 /**
- * Moves the note selection of the pak browser.
- * @param selection selection index, updated in place.
- * @param menu pak menu.
- * @return zero.
- * @behavior Steps to the next note that belongs to the chosen game and keeps the selection on a real note.
+ * Confirm handler for a note row: loads or validates the chosen note according to the current pak operation and
+ * opens the next dialog.
+ * @param selection Address of the row's entry id; the note slot is that value minus 3. Read only.
+ * @param menu Pak menu; player and slot MUST be valid.
+ * @return 1 when a status or note dialog was raised, otherwise 0.
+ * @behavior In save and scan flows a profile or snapshot note is read and verified, and any other or unverifiable
+ * note is offered for overwrite, its name copied to the dialog text. In load flows only a matching note is read.
+ * Reading fills g_pakControllerRecord or a new loaded-note buffer; an empty slot sets menu->state to 20 and
+ * re-marks the notes.
+ * @note In save and scan flows a corrupt profile or snapshot falls through to the other-note dialog; the load error
+ * dialog appears only in load flows.
+ * @hazard A snapshot note smaller than the expected length is read into a smaller buffer, yet the checksum runs
+ * over the header's length.
  */
 s32 Snapshot_SelectNote(s32 *selection, Shared_PakMenu *menu) {
     u8 extension[8];
@@ -1271,9 +1305,10 @@ show_error:
 
 /* Native resident constant storage; absolute access symbols retain their addresses. */
 /**
- * Computes the pak pages a snapshot needs, including its 1552 byte header.
- * @param size Size of the snapshot data in bytes.
- * @return Number of pages.
+ * Computes the pak pages needed by a snapshot note, including its 1552-byte fixed part.
+ * @param size Note data size in bytes, excluding the fixed part.
+ * @return Number of 256-byte pages, rounded up.
+ * @behavior No side effects.
  */
 static inline int spaceRequired_snapshotHandlemenuaction(int size) {size += 1552; return Note_BytesToPakPages(size);}
 
@@ -1284,10 +1319,10 @@ static inline int spaceRequired_snapshotHandlemenuaction(int size) {size += 1552
 #endif
 
 /**
- * Chooses the channel a pak menu works on: the scanned channel while one is in use, otherwise the port of the
- * menu's owner.
- * @param menu Pak menu.
- * @param ch Receives the channel.
+ * Selects the port a pak menu works on: the scanned port in scan mode, otherwise the menu owner's.
+ * @param menu Pak menu; owner MUST be valid outside scan mode.
+ * @param ch Receives the port number.
+ * @behavior Writes only *ch.
  */
 static inline void pickChannel_snapshotHandlemenuaction(Shared_PakMenu *menu, s32 *ch)
 {
@@ -1299,10 +1334,12 @@ static inline void pickChannel_snapshotHandlemenuaction(Shared_PakMenu *menu, s3
 }
 
 /**
- * Searches the sixteen notes of a pak for a snapshot of this game and clears the overwrite choice first.
- * @param ch Controller channel.
- * @param found Receives the note number, or null when it is not wanted.
- * @return 1 when a snapshot was found, otherwise 0.
+ * Looks for an existing snapshot note that a new save could overwrite.
+ * @param ch Controller port, 0 to 3; SHOULD have a mounted pak.
+ * @param found Receives the slot number of the first match; may be null.
+ * @return 1 when a slot has the snapshot game name, otherwise 0.
+ * @behavior Sets g_controllerPakOverwriteNoteIndex to -1 before searching; *found is written only on a match.
+ * @hazard When the channel is not mounted the name pointer is left unset and decoded anyway.
  */
 static inline s32 findNote_snapshotHandlemenuaction(s32 ch, s32 *found)
 {
@@ -1330,11 +1367,16 @@ static inline s32 findNote_snapshotHandlemenuaction(s32 ch, s32 *found)
 }
 
 /**
- * Refreshes the note label of the pak browser.
- * @param entry text entry to fill.
- * @param menu pak notes menu.
- * @return zero.
- * @behavior Writes the name, extension and size of the selected note into the label, and a blank label when there is no note.
+ * Per-frame text callback for a note row, showing the slot's name, extension and size in pages.
+ * @param entry Row text entry; id minus 3 is the note slot and its text MUST have room for the columns written.
+ * @param menu Pak notes menu; owner MUST be valid outside scan mode.
+ * @return Always 0.
+ * @behavior Does nothing once g_pakMenuPromptAccepted is set. Otherwise it writes into the entry text from offset
+ * 3: 16 name characters and, after one skipped column, 4 extension characters, then the size. Empty or unreadable
+ * slots show the placeholder and size 0.
+ * @bug The statement meant to skip two columns before the size adds 2 to the character instead, so the number
+ * starts right after the extension.
+ * @hazard The invalid character check reads 17 bytes of the 16-byte name buffer.
  */
 s32 Snapshot_UpdateNoteLabel(PakNoteTextEntry *entry, PakNotesMenu *menu) {
     u8 name[16];
@@ -1417,11 +1459,13 @@ s32 Snapshot_UpdateNoteLabel(PakNoteTextEntry *entry, PakNotesMenu *menu) {
 }
 
 /**
- * Refreshes the free space label of the pak save menu.
- * @param entry text entry to fill.
- * @param menu pak save menu.
- * @return zero.
- * @behavior Writes the free space of the chosen channel as digits into the label, and the space needed for the save when it is known.
+ * Text callback that shows the chosen pak's free pages and the pages the pending operation needs.
+ * @param entry Label entry; its text pointer is replaced for the current flow.
+ * @param menu Pak save menu; slot MUST be valid outside scan mode.
+ * @return Always 0.
+ * @behavior Selects the label text for save, scan, load or idle. In save, scan and load flows, when the free-page
+ * query succeeds, writes three digits of free pages at offset 14 and of required pages at offset 31 into the shared
+ * label text. A profile save requires the pages of 24 bytes, all other cases the pages of a snapshot.
  */
 s32 Snapshot_UpdateSpaceLabel(PakNoteTextEntry *entry, PakStatusPakSaveMenu *menu) {
     Digits digits;
@@ -1487,12 +1531,16 @@ s32 Snapshot_UpdateSpaceLabel(PakNoteTextEntry *entry, PakStatusPakSaveMenu *men
 }
 
 /**
- * Handles the confirm action of the pak menu.
- * @param entry menu entry, not used.
- * @param menu pak menu.
- * @param unusedEvent event code, not used.
- * @return one when the action is handled.
- * @behavior Picks the channel to use, tries the next one when a pak is busy, and opens the dialog for the save or load that the menu is in.
+ * Confirm handler of the pak menu's action row: saves the profile or snapshot in save flows, or moves to the next
+ * pak in scan mode.
+ * @param entry Menu entry, forwarded to the save routines, which ignore it.
+ * @param menu Pak menu; player and owner MUST be valid for the flows that use them.
+ * @param unusedEvent Forwarded to the save routines, which ignore it.
+ * @return 1 when a save, dialog or status problem handled the press, otherwise 0.
+ * @behavior Checks the pak first. A snapshot save opens the overwrite dialog if a snapshot note exists. In scan
+ * mode it advances g_introSelectedItem to the next mounted pak, requests a recheck if none, else checks it and
+ * re-marks the notes.
+ * @note Outside save and scan flows the initial status check uses port 0, not the menu owner's port.
  */
 s32 Snapshot_HandleMenuAction(s32 entry, Shared_PakMenu *menu, s32 unusedEvent)
 {
@@ -1573,11 +1621,11 @@ s32 Snapshot_HandleMenuAction(s32 entry, Shared_PakMenu *menu, s32 unusedEvent)
 #undef PAK_HEADER_376C
 #undef PAK_OVERWRITE_NOTE_DIALOG
 
-/* Releases temporary profile buffers and opens the controller-pak prompt for the selected player and channel, labelling the port prompt by channel. */
 /**
- * Chooses the channel of the note browser: the scanned channel while one is in use, otherwise the port of its slot.
- * @param menu Note browser.
- * @param channel Receives the channel.
+ * Selects the port of the note browser: the scanned port in scan mode, otherwise its controller's port.
+ * @param menu Note browser context; slot MUST be valid outside scan mode.
+ * @param channel Receives the port number.
+ * @behavior Writes only *channel.
  */
 static inline void getChannel_snapshotClosenotebrowser(PakNoteBrowserContext *menu, s32 *channel) {
     if (g_pakUseScannedChannel != 0) {
@@ -1588,11 +1636,14 @@ static inline void getChannel_snapshotClosenotebrowser(PakNoteBrowserContext *me
 }
 
 /**
- * Closes the pak note browser.
- * @param entry menu entry, not used.
- * @param menu note browser context.
- * @return one.
- * @behavior Frees the snapshot and loaded note buffers and returns the player to the menu that opened the browser.
+ * Cancel handler of the note browser: discards the temporary pak buffers and reopens the dialog the flow came from.
+ * @param entry Menu entry; not used.
+ * @param menu Note browser context; slot MUST be valid.
+ * @return 1 when the flow was handled, 0 when no save or load flow is active outside scan mode.
+ * @behavior Releases the snapshot and loaded-note buffers and clears their globals and g_pakCancelStateWord. In
+ * scan mode it resets the scan flags, marks the pak usable and opens the scan prompt. Otherwise it opens the dialog
+ * for the active profile or snapshot flow and sets g_pakMenuPromptAccepted; a snapshot save only sets the flag.
+ * @hazard The player found for the controller is dereferenced without a null check.
  */
 s32 Snapshot_CloseNoteBrowser(void *entry, PakNoteBrowserContext *menu) {
     s32 channel;
@@ -1673,11 +1724,17 @@ s32 Snapshot_CloseNoteBrowser(void *entry, PakNoteBrowserContext *menu) {
 /* The ROM stores the clock's seconds/minutes/hours through three separate objects (no shared base
    register, each store ordered after the block load), not through g_gameSettings.counters. */
 /**
- * Restores the world from a saved block on the pak.
- * @param menuOwner menu owner.
- * @param menu prompt context.
- * @return one.
- * @behavior Reads the saved block of the chosen channel back into the world and the player, keeping the fields that must survive a restore.
+ * Confirm handler for a selected note: restores the game from the loaded snapshot, or deletes the note chosen for
+ * overwrite.
+ * @param menuOwner Menu entry; not used.
+ * @param menu Prompt context; slot MUST be valid and prompt follows the delete result dialogs.
+ * @return Always 1.
+ * @behavior Checks the pak first. With g_pakAlternateOptionEnabled set it overwrites the player state,
+ * g_gameSettings, the clock, persisted unlock flags and world note data from the payload, keeps the saved video
+ * mode index, clears two words of g_gameStateBlock and opens the restore dialog. Otherwise it deletes
+ * g_controllerPakOverwriteNoteIndex and reports the result.
+ * @hazard Restoring requires a payload already loaded and verified in g_controllerPakSnapshotPayload; it is not
+ * checked here.
  */
 s32 Snapshot_RestoreSaveBlock(void *menuOwner, PakPromptContext *menu) {
     Player *owner;
@@ -1727,16 +1784,12 @@ s32 Snapshot_RestoreSaveBlock(void *menuOwner, PakPromptContext *menu) {
 }
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
-/* Writes the 11-character rank title for the score g_pakProfileRankScore into the end of the item's text:
-   the title comes from the band the score falls in (below 50, 150, 300, 500, 800, 1300, 2000,
-   3000, 4500, 6500 and 9999 and above), and the text position is the text length from
-   Menu_CountLineChars minus 11; returns 0. */
-
 /**
- * Refreshes the rank title that matches the profile score.
- * @param item text entry to fill.
- * @return zero.
- * @behavior Picks the title from score bands that start at 50, 150, 300, and so on, and copies it into the entry text.
+ * Text callback that writes the rank title matching g_pakProfileRankScore into the end of a text line.
+ * @param item Text entry whose first line MUST hold at least 11 characters.
+ * @return Always 0.
+ * @behavior Picks one of 12 titles for scores below 50, 150, 300, 500, 800, 1300, 2000, 3000, 4500, 6500, 9999, or
+ * from 9999 up, and overwrites the last 11 characters of the line with it.
  */
 s32 Snapshot_UpdateScoreTitle(PakNoteTextEntry *item) {
     char *title;
@@ -1783,12 +1836,12 @@ s32 Snapshot_UpdateScoreTitle(PakNoteTextEntry *item) {
 #endif
 
 #if defined(VERSION_DE)
-/* Copies the 12-byte rank label chosen by the value g_pakProfileRankScore (banded 0, 50, 150, 300, 500, 800, 1300, 2000, 3000, 4500, 6500, 9999) into the label's text after its fixed prefix; returns zero. */
 /**
- * Refreshes the rank threshold label of the loaded profile.
- * @param label label to fill.
- * @return zero.
- * @behavior Picks the threshold text from the same score bands as the rank title and copies it into the label.
+ * Text callback that writes the rank text matching the loaded profile's score into a label.
+ * @param label Label whose table points at a text with at least 20 writable characters.
+ * @return Always 0.
+ * @behavior Picks one of 12 texts by the score bands 50, 150, 300, 500, 800, 1300, 2000, 3000, 4500, 6500 and 9999
+ * applied to g_pakLoadedProfile.values[2], and copies 12 bytes of it after the first 8 characters.
  */
 s32 Snapshot_UpdateThresholdLabel(struct MenuBuildEntry *label) {
     u32 v = g_pakLoadedProfile.values[2];

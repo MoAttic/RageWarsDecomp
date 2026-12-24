@@ -5,14 +5,13 @@
 #include "Menu/Pak/profile.h"
 #include "Menu/Pak/button.h"
 
-/* Replaces a field of the option block g_gameSettings with what Menu_AdjustValue returns
-   for the second argument, that word, 0x10, 0, 0x80 and 0, and returns zero. */
 /**
- * Steps the packed button option value.
- * @param first menu entry, not used.
- * @param second row that carries the step request.
- * @return zero.
- * @behavior Moves the value in steps of 16 between 0 and 128 without wrapping.
+ * Input handler that steps the lighting gamma setting up or down from the controller.
+ * @param first Menu entry; not used.
+ * @param second Menu whose input is read by Menu_AdjustValue; MUST be valid.
+ * @return Always 0.
+ * @behavior Updates g_gameSettings.lightingGamma (offset 0x10) in steps of 16, clamped to 0 through 128: left
+ * lowers it, right or A raises it.
  */
 s32 Pak_AdjustPackedButtonOption(void *first, void *second) {
     struct OptionsPakAdjustPackedButtonOption *options = &g_gameSettings;
@@ -25,22 +24,23 @@ s32 Pak_AdjustPackedButtonOption(void *first, void *second) {
 #define BUTTON_STEP_NUMBER_LENGTH 4
 
 /**
- * Finds the step number at the end of a button text.
- * @param text Button text.
- * @param textLength Length of the text.
- * @return Address of the number.
+ * Locates the four-character number field at the end of a step label.
+ * @param text Start of the label text.
+ * @param textLength Length of the label in characters; SHOULD be at least 4.
+ * @return text + textLength - 4.
+ * @behavior No side effects.
  */
 static inline char *Button_StepNumberField_button(u8 *text, s32 textLength) {
     return (char *)text + (textLength - BUTTON_STEP_NUMBER_LENGTH);
 }
 
-/* Shows the packed button option: the zero text when the step is 0, otherwise the step text
-   with the step number written into its trailing number field. */
 /**
- * Shows the packed button option value as text.
- * @param item text row to fill.
- * @return zero.
- * @behavior Shows the zero label for step 0 and otherwise the step label with the number written into its last four characters.
+ * Text callback that shows the lighting gamma setting as a step number, or an off label at step zero.
+ * @param item Text entry to point at the label; the step label MUST end in a four-character number field.
+ * @return Always 0.
+ * @behavior Derives the step as lightingGamma / 16 and adds 2 to the resource activity state. Step 0 selects the
+ * zero label. Otherwise it selects the step label and formats the number over the last four characters of that
+ * shared text.
  */
 s32 Pak_FormatPackedButtonOption(LayeredText *item) {
     u32 code;

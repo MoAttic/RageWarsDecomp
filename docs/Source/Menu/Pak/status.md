@@ -24,17 +24,19 @@ No docblock yet.
 s32 Status_FormatRightAlignedPreviewName(struct Field *item);
 ```
 
-Writes the previewed note name into a status field, right aligned.
+Text callback that shows the previewed profile name right aligned in an eight-character field.
 
 Behavior:
 
-- Shows the default preview name when preview defaults are on, and otherwise the eight character name padded with spaces on the left.
+- Points item->text at the default name when g_pakUseDefaultPreviewLabels is set. Otherwise it points it at the preview text, blanks the last 8 characters of the line and writes g_controllerPakPreviewName there without its trailing spaces.
 
 Parameters:
 
-- `item`: status field.
+- `item`: Status field; its line MUST hold at least 8 characters.
 
-Returns: zero.
+Returns: Always 0.
+
+Note: An all blank name makes the trimming loop read one byte before the name.
 
 ### Status_UpdateStatusText
 
@@ -42,17 +44,17 @@ Returns: zero.
 s32 Status_UpdateStatusText(struct Field *item);
 ```
 
-Refreshes the note type text of the status screen.
+Text callback that shows the label of the previewed character type on the status screen.
 
 Behavior:
 
-- Shows the default type label when preview defaults are on, and otherwise the label of the previewed note type.
+- Uses the default label when g_pakUseDefaultPreviewLabels is set. Otherwise it selects the template and overwrites its last 11 characters according to g_pakPreviewNoteType: 2 Campaigner, 3 Fireborn, 5 Adon, 14 Telset, and the default text for any other value.
 
 Parameters:
 
-- `item`: status field.
+- `item`: Status field; the template line MUST hold at least 11 characters.
 
-Returns: zero.
+Returns: Always 0.
 
 ---
 
