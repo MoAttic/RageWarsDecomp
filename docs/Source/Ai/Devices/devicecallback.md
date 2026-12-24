@@ -18,16 +18,18 @@ None.
 void Device_RespondToActivation(Obj54E0 *actor, void *responseContext);
 ```
 
-Dispatches the actor's activation links and, in play mode, plays its activation sound and spawns its effects.
+Pointer hazard: The definition pointer is not NULL checked.
+
+Fires the links and effects of a device that has been activated.
 
 Behavior:
 
-- A device that switches on tells its links, and in play it also plays its sound and shows its effect.
+- Clears actor flag 0x10000, dispatches links with event 0x40000, and clears flags 0x2000 and 0x100 when the activation mode is 0. When `g_world.mode` is 4 it plays the definition sound at the actor unless it is -1, spawns the effect kind unless it is -1 and plays the flagged effect masks once (emission flag 8).
 
 Parameters:
 
 - `actor`: Activated device actor.
-- `responseContext`: Context passed to the flagged effect spawn.
+- `responseContext`: State record whose first word takes the emission flags.
 
 ### Device_ClearCollisionFlagsOnHit
 
@@ -35,16 +37,16 @@ Parameters:
 void Device_ClearCollisionFlagsOnHit(void *levelActor, void *hitState);
 ```
 
-Clears the actor's collision flags 0x2000 and 0x100 when the hit state is active and the definition flag 0x20 is set.
+Removes a device once an animation cycle of its state has finished, if its definition asks for it.
 
 Behavior:
 
-- A hit that makes the device active also makes it non solid and hidden.
+- When the state record's `actionPending` (finished cycles) is nonzero and definition flag 0x20 is set, clears actor flags 0x2000 and 0x100.
 
 Parameters:
 
 - `levelActor`: Level actor to change.
-- `hitState`: Breakable hit state view.
+- `hitState`: The actor's state record.
 
 ### Device_DrawSpawnedModel
 
@@ -52,17 +54,19 @@ Parameters:
 void Device_DrawSpawnedModel(void *levelActor, void *spawnDispatchOwner, void *modelLookup);
 ```
 
-Sets the actor's draw mask from the owner's spawn index and queues its model instance when the lookup allows drawing.
+Pointer hazard: The shift count `owner->spawn` is not range checked.
+
+Draws an actor's model with the part selected by its state record.
 
 Behavior:
 
-- A spawned model shows the variant its spawn index selects.
+- Sets the actor's `mask` to `1 << owner->spawn`. When `lookup->drawModel` is nonzero, queues one model instance with the current lighting buffer and `owner->remaining` as the last argument.
 
 Parameters:
 
-- `levelActor`: Level actor being drawn.
-- `spawnDispatchOwner`: Spawn dispatch owner with the spawn index and remaining count.
-- `modelLookup`: Lookup with the draw flag and the model.
+- `levelActor`: Actor being drawn.
+- `spawnDispatchOwner`: The actor's state record.
+- `modelLookup`: Draw settings with the draw flag and model.
 
 ### Device_RequestAndSetActiveState
 
@@ -70,16 +74,16 @@ Parameters:
 void Device_RequestAndSetActiveState(void *actor, void *requestContext);
 ```
 
-Requests actor state 1 and sets the actor's world state bit.
+Switches a device to its active state and saves that in its state bit.
 
 Behavior:
 
-- The actor is asked to switch on and counts as on in the world.
+- Requests state 1, then sets the actor's world state bit.
 
 Parameters:
 
 - `actor`: Actor to change.
-- `requestContext`: State controller passed to the state request.
+- `requestContext`: The actor's state record.
 
 ### Device_EnableTriggerActor
 
@@ -87,15 +91,17 @@ Parameters:
 void Device_EnableTriggerActor(Trigger *trigger);
 ```
 
-Sets the world state bit of the trigger's actor.
+Pointer hazard: The level and actor indices are not range checked here.
+
+Sets the saved state bit of the actor a trigger targets.
 
 Behavior:
 
-- The actor the trigger controls is switched on.
+- Calls Scene_SetLevelActorStateBit with level `trigger->owner`, actor index `trigger->actor` and value 1.
 
 Parameters:
 
-- `trigger`: Trigger with the owner and actor.
+- `trigger`: Trigger naming the target level and actor.
 
 ### Device_GetHitStateBit
 
@@ -103,17 +109,17 @@ Parameters:
 unsigned int Device_GetHitStateBit(void *object);
 ```
 
-Returns the hit flag bit 0x200 that marks the object active.
+Extracts bit 0x200 of a hit's flags.
 
 Behavior:
 
-- A nonzero result means a hit has marked the object active.
+- Reads the flags word at offset 0x0C of the hit record.
 
 Parameters:
 
 - `object`: Hit record to read.
 
-Returns: The masked bit, nonzero when set.
+Returns: 0x200 when the bit is set, otherwise 0.
 
 ### Device_IsHitStateBitClear
 
@@ -121,11 +127,11 @@ Returns: The masked bit, nonzero when set.
 int Device_IsHitStateBitClear(Hit *hitRecord);
 ```
 
-Reports whether the hit flag bit 0x200 is clear.
+Reports whether bit 0x200 of a hit's flags is clear.
 
 Behavior:
 
-- A nonzero result means no hit has marked the object active.
+- Reads the flags word of the hit record without changing it.
 
 Parameters:
 

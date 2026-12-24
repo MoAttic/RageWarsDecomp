@@ -18,16 +18,16 @@ None.
 void Action_UpdateBreakableProximity(u8 *self, u8 *hit);
 ```
 
-Handles proximity pickups for flag actors, then clears the actor flags and requests state changes when its action is pending.
+Runs the pickup and capture rules of the flag and frag tag action objects, then applies the pending state change.
 
 Behavior:
 
-- A flag actor picks up nearby items, and its flags clear and its state changes when its action is pending.
+- Switches on `self->objectId`. 1614: if the marker carrier (profile `bonus` 1) is alive, `hit->ownerTeam` differs from `hit->mode`, `m_FragTagFlipTimer` is 0 and `hit->reservedWord12C` is 0, clears the carrier's `bonus`, sets `state90`, `m_FragTagMode` and `reservedWord12C` to 1 and plays sound 3597. 1619 to 1622: returns at once when `ownerTeam` equals `mode`, there is no carrier or the carrier is 122.88 units away or more (distance truncated to an integer). Otherwise clears `bonus`, sets `state90`, increments `roundTotals` entry 4, calls Playerai_UpdateTeamScore with mode 3, clears `m_CTFMode` and `m_CTFPlayerWithFlag`, plays sound 742, 740, 744, 748 or 746 for team 0 to 4 and posts a message to every listed player that has a camera. Then, when `hit->actionPending` is nonzero: clears actor flags 0x2000 and 0x100 if definition flag 2 is set, requests state 0 if `hit->remainingCount` is nonzero, and requests state 2 for type 1612. EU and EU X post the message in the current language; other builds post entry 0.
 
 Parameters:
 
-- `self`: Breakable actor being updated.
-- `hit`: Motion state with the owner team, mode and pending action.
+- `self`: Actor being updated (a level actor).
+- `hit`: The actor's state record.
 
 ### Action_ShowTriggerMessage
 
@@ -35,21 +35,21 @@ Parameters:
 s32 Action_ShowTriggerMessage(struct NavigationPlatform *object, ActorMotionState *guard, struct Player *player);
 ```
 
-Posts the trigger's message and plays its dialog sound when the player's weapon flags allow it.
+Pointer hazard: `soundIndex` is not range checked against the gameplay table, and the linked player pointer is not NULL checked.
+
+Posts a trigger's targeted screen message and plays its dialog group for a qualifying player.
 
 Behavior:
 
-- A trigger shows its message to the player who walked into it and plays its dialog sound.
+- Requires a nonzero definition `soundEnabled`, `guard->mode` 0, `player->kind` 1 and player weapon flags sharing a bit with 0x300000. With a nonzero `soundIndex`, posts that gameplay table entry's text through Gsky_PostTargetedScreenMessage to the camera of the player linked at `actorParts[0].controller` (the fallback emitter when it has none), targeting `object`, then plays the entry's hook as a dialog group when nonzero. EU and EU X take the text for the current language and the size from their sound table; other builds use a constant size.
 
 Parameters:
 
-- `object`: Navigation platform whose motion record holds the sound index.
-- `guard`: Motion state, its mode must be zero.
-- `player`: Player that must be kind 1 with weapon flags 0x300000.
+- `object`: Trigger object whose definition holds the enable flag and the message index.
+- `guard`: State record of `object`.
+- `player`: Actor that touched the trigger.
 
-Returns: 0 when the message was posted, otherwise 1.
-
-Note: The early exits use gotos to one label because that shape builds the ROM word in all versions.
+Returns: 0 when all the conditions hold (even when `soundIndex` is 0 and nothing is posted), otherwise 1.
 
 ### Actionai_CopyTrackBytes
 
@@ -57,16 +57,18 @@ Note: The early exits use gotos to one label because that shape builds the ROM w
 void Actionai_CopyTrackBytes(char *ownerRecord, char *eventRecord);
 ```
 
-Runs the motion state's step hook, then copies one of two byte pairs of the track segment into the record header by mode.
+Pointer hazard: The actor's definition pointer is not NULL checked.
+
+Runs the current state's update callback, then loads the actor's team and render pass bytes from its definition.
 
 Behavior:
 
-- The record header takes the track bytes of the current segment, chosen by mode, after the motion step runs.
+- Calls `hooks->onStep(ownerRecord, eventRecord)` when both are set. Then writes `ownerRecord[1]` and `ownerRecord[3]` from bytes 14 and 15 of the definition's track segment when the state record's `mode` is 0, and from bytes 26 and 27 otherwise.
 
 Parameters:
 
-- `ownerRecord`: Owner record that receives the bytes.
-- `eventRecord`: Motion state with the hooks and mode.
+- `ownerRecord`: Actor; its definition pointer supplies the bytes.
+- `eventRecord`: The actor's state record.
 
 ### Actionai_InitBreakableMotion
 
@@ -74,16 +76,16 @@ Parameters:
 void Actionai_InitBreakableMotion(LevelActor *actor, ActorMotionState *motionState);
 ```
 
-Installs the motion dispatch table and update entry, clears the counters and sets flag 0x10000 from the definition.
+Initializes the state record of an action object.
 
 Behavior:
 
-- A breakable gets its motion handlers and starts with cleared counters.
+- Installs `g_actionMotionDispatchTable` and `g_actionUpdateRomEntry`, zeroes `animation`, `remainingCount` and `reservedWord12C`, and sets actor flag 0x10000 when definition flag 1 is set, else clears it.
 
 Parameters:
 
-- `actor`: Level actor whose flags are set.
-- `motionState`: Motion state to initialize.
+- `actor`: Actor being initialized.
+- `motionState`: The actor's state record.
 
 ### Action_ActivateBreakableState
 
@@ -91,16 +93,16 @@ Parameters:
 void Action_ActivateBreakableState(Player *actor, void *state);
 ```
 
-Requests state 1 and clears actor flags by its kind when its world state bit is set, otherwise requests state 0.
+Restores an action object to the state saved in its world state bit.
 
 Behavior:
 
-- A breakable that is on starts its active state and loses the flags of its kind, and one that is off goes idle.
+- When the bit is set, requests state 1 and then clears actor flags 0x2000 and 0x100 for type 1612, or flag 0x08000000 for types 1611 and 1614. Otherwise requests state 0 with `g_actionStateTransitionPending` set to 1 for the duration, which keeps Action_SetBreakableState from dispatching links, then resets it to 0.
 
 Parameters:
 
-- `actor`: Actor to change.
-- `state`: State controller passed to the state request.
+- `actor`: Actor to restore.
+- `state`: The actor's state record.
 
 ### Actionai_UpdateTriggerFlag
 
@@ -108,17 +110,17 @@ Parameters:
 s32 Actionai_UpdateTriggerFlag(LevelActor *actor);
 ```
 
-Sets or clears flag 0x2000 from the definition's trigger value.
+Makes actor flag 0x2000 follow the definition's trigger value.
 
 Behavior:
 
-- The actor is solid or not according to the trigger value of its definition.
+- Sets flag 0x2000 when `triggerValue` is nonzero and clears it when it is 0.
 
 Parameters:
 
-- `actor`: Level actor whose definition is read.
+- `actor`: Actor whose definition is read and whose flags are written.
 
-Returns: The trigger value.
+Returns: The sign-extended 16-bit `triggerValue`.
 
 ### Action_ClearBreakableState
 
@@ -126,16 +128,16 @@ Returns: The trigger value.
 void Action_ClearBreakableState(void *actor, void *actorMotionState);
 ```
 
-Clears the actor's world state bit, dispatches its links and clears the reserved word of the motion state.
+Switches an action object off and fires its off links.
 
 Behavior:
 
-- A breakable switches off and tells its links.
+- Clears the actor's world state bit, dispatches its links with event 0x200000 and the actor as context, and zeroes `reservedWord12C` of the state record.
 
 Parameters:
 
-- `actor`: Actor to change.
-- `actorMotionState`: Motion state whose reserved word is cleared.
+- `actor`: Actor to switch off.
+- `actorMotionState`: The actor's state record.
 
 ### Actionai_UpdateHealthFlag
 
@@ -143,17 +145,17 @@ Parameters:
 s32 Actionai_UpdateHealthFlag(LevelActor *actor);
 ```
 
-Sets flag 0x2000 when the definition has health, otherwise clears flags 0x2000 and 0x100.
+Makes actor flags 0x2000 and 0x100 follow the definition's health.
 
 Behavior:
 
-- An actor with health is solid, and one without is not solid and not visible.
+- With nonzero health, sets flag 0x2000. With zero health, clears flags 0x2000 and 0x100.
 
 Parameters:
 
-- `actor`: Level actor whose definition is read.
+- `actor`: Actor whose definition is read and whose flags are written.
 
-Returns: The definition's health.
+Returns: The definition's sign-extended 16-bit `health`.
 
 ### Action_SetBreakableState
 
@@ -161,15 +163,15 @@ Returns: The definition's health.
 void Action_SetBreakableState(void *actor);
 ```
 
-Sets the actor's world state bit, dispatches its links, recycles its particles and updates its flags outside play mode.
+Switches an action object on: saves the state bit, fires its on links and releases its particles.
 
 Behavior:
 
-- A breakable switches on, tells its links and releases its particles, and outside play it also updates its flags.
+- Sets the actor's world state bit, dispatches links with event 0x80000 unless `g_actionStateTransitionPending` is set, and recycles the particles the actor owns. When `g_world.mode` is not 4 it also sets actor flag 0x08000000, clears flags 0x2000 and 0x100 if definition flag 2 is set, and clears flag 0x100 if the definition's health is 0.
 
 Parameters:
 
-- `actor`: Breakable actor to change.
+- `actor`: Level actor to switch on.
 
 ### Actionai_SetDrawHandler
 
@@ -177,16 +179,16 @@ Parameters:
 void Actionai_SetDrawHandler(void *ownerActor, void *motionState);
 ```
 
-Installs the action draw entry in the state.
+Installs the draw handler of an action object.
 
 Behavior:
 
-- An action actor gets its draw routine.
+- Stores `g_actionDrawRomEntry` in the state record's `draw` slot.
 
 Parameters:
 
-- `ownerActor`: Owner actor, unused.
-- `motionState`: State that receives the draw handler.
+- `ownerActor`: Unused.
+- `motionState`: State record that receives the handler.
 
 ### Actionai_ClearMotionFlags
 
@@ -194,15 +196,15 @@ Parameters:
 void Actionai_ClearMotionFlags(LevelActor *object);
 ```
 
-Clears flags 0x2000 and 0x100 when the object's motion threshold exceeds the tunable.
+Removes an action object once its current state has lasted long enough.
 
 Behavior:
 
-- An object that moves fast enough stops colliding and is hidden.
+- When `motionThreshold` (actor offset 0x1B0, the state record's timer) exceeds `k_actionMotionThreshold`, clears actor flags 0x2000 and 0x100.
 
 Parameters:
 
-- `object`: Level actor to change.
+- `object`: Actor to test and change.
 
 ### Action_RequestStateOn
 
@@ -210,16 +212,16 @@ Parameters:
 void Action_RequestStateOn(void *actor, void *eventSource);
 ```
 
-Requests actor state 1.
+Requests the on state of an action object.
 
 Behavior:
 
-- The actor is asked to switch on.
+- Calls Actor_RequestActorState with state 1.
 
 Parameters:
 
 - `actor`: Actor to change.
-- `eventSource`: State controller passed to the state request.
+- `eventSource`: The actor's state record.
 
 ### Actionai_EnableTrigger
 
@@ -227,15 +229,17 @@ Parameters:
 void Actionai_EnableTrigger(Trigger *trigger);
 ```
 
-Sets the world state bit of the trigger's actor.
+Pointer hazard: The level and actor indices are not range checked here.
+
+Sets the saved state bit of the actor a trigger targets.
 
 Behavior:
 
-- The actor the trigger controls is switched on.
+- Calls Scene_SetLevelActorStateBit with level `trigger->owner`, actor index `trigger->actor` and value 1.
 
 Parameters:
 
-- `trigger`: Trigger with the owner and actor.
+- `trigger`: Trigger naming the target level and actor.
 
 ### Action_RequestStateOff
 
@@ -243,16 +247,16 @@ Parameters:
 void Action_RequestStateOff(void *actor, void *eventSource);
 ```
 
-Requests actor state 0.
+Requests the off state of an action object.
 
 Behavior:
 
-- The actor is asked to switch off.
+- Calls Actor_RequestActorState with state 0.
 
 Parameters:
 
 - `actor`: Actor to change.
-- `eventSource`: State controller passed to the state request.
+- `eventSource`: The actor's state record.
 
 ### Actionai_DisableTrigger
 
@@ -260,15 +264,17 @@ Parameters:
 void Actionai_DisableTrigger(Trigger *trigger);
 ```
 
-Clears the world state bit of the trigger's actor.
+Pointer hazard: The level and actor indices are not range checked here.
+
+Clears the saved state bit of the actor a trigger targets.
 
 Behavior:
 
-- The actor the trigger controls is switched off.
+- Calls Scene_SetLevelActorStateBit with level `trigger->owner`, actor index `trigger->actor` and value 0.
 
 Parameters:
 
-- `trigger`: Trigger with the owner and actor.
+- `trigger`: Trigger naming the target level and actor.
 
 ### Actionai_DrawFadedActor
 
@@ -276,17 +282,17 @@ Parameters:
 void Actionai_DrawFadedActor(LevelActor *actor, struct ActionFadeInput *input, Lookup *lookup);
 ```
 
-Draws the actor with a fill alpha that fades with the input strength.
+Draws an action object fading out as its current state ages.
 
 Behavior:
 
-- The actor looks more or less see through depending on the strength of its input.
+- Computes `k_actionFadeMaximum - input->strength * k_actionFadeStrengthScale`, clamped below at 0, stores it as the model fill alpha, sets `g_menuModelFillEnabled` to 1 and draws the actor through Gobjinst_DrawActorModelWithViewEffects.
 
 Parameters:
 
 - `actor`: Actor to draw.
-- `input`: Fade input with the strength.
-- `lookup`: Animation lookup passed to the draw.
+- `input`: The actor's state record; `strength` (offset 0x40) is the state timer.
+- `lookup`: Draw settings passed to the model draw.
 
 ---
 

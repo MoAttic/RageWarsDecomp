@@ -17,10 +17,19 @@ typedef struct BreakableContactRule {
 } BreakableContactRule;
 
 /**
- * Applies the descriptor hit rule to a breakable, raising the hit event when the scaled count allows, then updates the contact response timer.
- * @param ctx Breakable hit context with the descriptor, hit counts and limits.
- * @param hit Motion state with the contact team, speed and timer.
- * @behavior A breakable object reacts to hits by its rule, raising its hit event when enough hits land.
+ * Raises the object's "on" event when its animation reaches the point set in its definition, and runs the
+ * delayed switch to state 1 that follows a finished animation cycle.
+ * @behavior Unless the definition byte at 0x1C (`damageFactor`) is -1, the test passes when the actor's animation
+ * count (0xE6) is 1. It also passes when both the current and next animation equal the state's chosen animation
+ * (`contactTeam`, 0xCA) and either a cycle has finished (`actionPending`, 0xCB) with no blend running (actor flag
+ * 0x400), or the animation time has reached `damageFactor / 127` of the frame count (the blend time and blend
+ * frames while blending with fewer than 3 frames). On a pass it dispatches event 6 at the actor's position and sets
+ * the world state bit. If definition flag 1 is set and `actionPending` is nonzero, it raises the state delay
+ * (`speed`) to the definition value at 0x18, restarting the timer if the delay was 0; a value of 0 cancels the delay.
+ * Finally requests state 1 when the delay is nonzero and the timer has reached it.
+ * @param ctx The level actor, viewed as a hit context.
+ * @param hit The actor's state record.
+ * @note The threshold test is not latched: event 6 is dispatched on every call for which it passes.
  */
 void Action_UpdateBreakableHit(BreakableHitContext *ctx, ActorMotionState *hit) {
     BreakableContactRule *rule = (BreakableContactRule *)(&((ActorDefinitionHeader *)ctx->descriptor)->flags);
@@ -76,10 +85,15 @@ void Action_UpdateBreakableHit(BreakableHitContext *ctx, ActorMotionState *hit) 
 
 
 /**
- * Destroys a breakable after a hit when it is forced or the scaled hit count reaches its limit for the hit's team, raising event 7.
- * @param breakableHitContext Breakable hit context with the descriptor, hit counts and limits.
- * @param hitState Hit state with the team and active flag.
- * @behavior A breakable object is destroyed once forced or once enough hits land.
+ * Raises the object's "off" event when its animation reaches the point set in its definition.
+ * @behavior Returns when the definition byte at 0x1D (`damageScale`) is -1. The test passes when the actor's
+ * animation count (0xE6) is 1, or when both the current and next animation equal the state's chosen animation
+ * (`contactTeam`) and either a cycle has finished (`actionPending`) with no blend running (actor flag 0x400), or the
+ * animation time has reached `damageScale * k_breakableDamageScale` of the frame count (blend time against blend
+ * frames while blending with fewer than 3 frames). On a pass it dispatches event 7 at the actor's position and
+ * clears the world state bit.
+ * @param breakableHitContext The level actor, viewed as a hit context.
+ * @param hitState The actor's state record.
  */
 void Action_ResolveBreakableHit(void *breakableHitContext, ActorMotionState *hitState) {
     ResourceManagerState local;
@@ -116,10 +130,10 @@ void Action_ResolveBreakableHit(void *breakableHitContext, ActorMotionState *hit
 }
 
 /**
- * Installs the action enter dispatch table and enter entry in the dispatch state.
- * @param ownerActor Owner actor, unused.
- * @param dispatchState Dispatch state that receives the table and enter handler.
- * @behavior An action actor gets its enter handlers, so it reacts when it enters a state.
+ * Installs the state table and enter handler of an action object.
+ * @behavior Stores `g_actionEnterDispatchTable` in `table` and `g_actionEnterRomEntry` in `enter`.
+ * @param ownerActor Unused.
+ * @param dispatchState State record that receives both.
  */
 void Action_SetEnterHandler(void *ownerActor, Dest *dispatchState) {
     dispatchState->table = &g_actionEnterDispatchTable;
@@ -127,10 +141,10 @@ void Action_SetEnterHandler(void *ownerActor, Dest *dispatchState) {
 }
 
 /**
- * Requests actor state 0 when its world state bit is set, otherwise state 1.
+ * Toggles an action object according to its saved state bit.
+ * @behavior Requests state 0 when the world state bit is set, otherwise state 1. Does not write the bit itself.
  * @param actor Actor to toggle.
- * @param requestContext State controller passed to the state request.
- * @behavior An actor that is on switches off, and one that is off switches on.
+ * @param requestContext The actor's state record.
  */
 void Action_ToggleActorState(void *actor, void *requestContext) {
     s32 different = Rumble_TestActorStateBit(&g_world, actor) != 1;
@@ -143,10 +157,10 @@ void Action_ToggleActorState(void *actor, void *requestContext) {
 }
 
 /**
- * Calls the owner hook's callback when one is set.
- * @param callbackContext Context passed to the callback.
- * @param callbackOwner Callback owner holding the hook.
- * @behavior An owner with a callback gets it called, and an owner without one is unaffected.
+ * Runs the update callback of the actor's current state.
+ * @behavior Calls `callbackOwner->hook->callback(callbackContext, callbackOwner)` when both pointers are set.
+ * @param callbackContext Actor passed to the callback.
+ * @param callbackOwner State record whose current state entry holds the callback.
  */
 void Action_InvokeOwnerCallback(void *callbackContext, Shared_CallbackOwner *callbackOwner) {
     Shared_CallbackHook *obj = callbackOwner->hook;
@@ -159,10 +173,13 @@ void Action_InvokeOwnerCallback(void *callbackContext, Shared_CallbackOwner *cal
 }
 
 /**
- * Sets the actor's world state bit, dispatches its links, clears its motion speed and recycles its particles.
- * @param actor Actor to activate.
- * @param motionState Motion state whose speed is cleared.
- * @behavior An actor switches on, tells its links, stops moving and releases its particles.
+ * Switches an object on, fires its links and cancels any pending state delay.
+ * @behavior Sets the world state bit, dispatches links with event 0x4000, zeroes the state record's delay (`speed`)
+ * and recycles the actor's particles. When `g_world.mode` is not 4 it also dispatches event 6 at the actor's
+ * position and sets actor flag 0x08000000.
+ * @param actor Level actor to switch on.
+ * @param motionState The actor's state record.
+ * @hazard Only `active` of the event parameter pair is initialized; `count` is passed with stack contents.
  */
 void Action_ActivateActorAndClearMotion(void *actor, ActorMotionState *motionState) {
     ResourceManagerState local;
@@ -182,9 +199,11 @@ void Action_ActivateActorAndClearMotion(void *actor, ActorMotionState *motionSta
 }
 
 /**
- * Clears the breakable's world state bit, dispatches its deactivation links and recycles its particles.
- * @param breakableHitContext Breakable to deactivate.
- * @behavior A breakable switches off, tells its links and releases its particles.
+ * Switches an object off and fires its deactivation links.
+ * @behavior Clears the world state bit, dispatches links with event 0x8000 and recycles the actor's particles. When
+ * `g_world.mode` is not 4 it also dispatches event 7 at the actor's position and sets actor flag 0x08000000.
+ * @param breakableHitContext Level actor to switch off.
+ * @hazard Only `active` of the event parameter pair is initialized; `count` is passed with stack contents.
  */
 void Action_DeactivateBreakable(BreakableHitContext *breakableHitContext) {
     ResourceManagerState local;
@@ -203,36 +222,38 @@ void Action_DeactivateBreakable(BreakableHitContext *breakableHitContext) {
 }
 
 /**
- * Requests actor state 0.
+ * Requests the inactive state.
+ * @behavior Calls Actor_RequestActorState with state 0.
  * @param actor Actor to change.
- * @param eventSource State controller passed to the state request.
- * @behavior The actor is asked to switch off.
+ * @param eventSource The actor's state record.
  */
 void Action_RequestInactiveState(void *actor, void *eventSource) {
     Actor_RequestActorState(actor, eventSource, 0); }
 
 /**
- * Sets the world state bit of the trigger's actor.
- * @param trigger Trigger with the owner and actor.
- * @behavior The actor the trigger controls is switched on.
+ * Sets the saved state bit of the actor a trigger targets.
+ * @behavior Calls Scene_SetLevelActorStateBit with level `trigger->owner`, actor index `trigger->actor` and value 1.
+ * @param trigger Trigger naming the target level and actor.
+ * @hazard The level and actor indices are not range checked here.
  */
 void Action_EnableTriggerActor(Trigger *trigger) {
     Scene_SetLevelActorStateBit(&g_world, trigger->owner, trigger->actor, 1);
 }
 
 /**
- * Requests actor state 1.
+ * Requests the active state.
+ * @behavior Calls Actor_RequestActorState with state 1.
  * @param actor Actor to change.
- * @param eventSource State controller passed to the state request.
- * @behavior The actor is asked to switch on.
+ * @param eventSource The actor's state record.
  */
 void Action_RequestActiveState(void *actor, void *eventSource) {
     Actor_RequestActorState(actor, eventSource, 1); }
 
 /**
- * Clears the world state bit of the trigger's actor.
- * @param trigger Trigger with the owner and actor.
- * @behavior The actor the trigger controls is switched off.
+ * Clears the saved state bit of the actor a trigger targets.
+ * @behavior Calls Scene_SetLevelActorStateBit with level `trigger->owner`, actor index `trigger->actor` and value 0.
+ * @param trigger Trigger naming the target level and actor.
+ * @hazard The level and actor indices are not range checked here.
  */
 void Action_DisableTriggerActor(Trigger *trigger) {
     Scene_SetLevelActorStateBit(&g_world, trigger->owner, trigger->actor, 0);
@@ -240,19 +261,21 @@ void Action_DisableTriggerActor(Trigger *trigger) {
 
 
 /**
- * Reports whether the actor's world state bit is set.
- * @param actor Actor to test.
+ * Reports whether an actor's saved state bit is set.
+ * @behavior Reads the bit with Rumble_TestActorStateBit on `g_world`.
+ * @param actor Address of the level actor.
  * @return 1 when the bit is set, otherwise 0.
- * @behavior A nonzero result means the actor is switched on in the world.
  */
 int Action_IsActorStateActive(int actor) {
     return Rumble_TestActorStateBit(&g_world, actor) == 1;
 }
 
 /**
- * Raises event 6 at the actor's position and sets its world state bit.
+ * Raises the activation event of an actor and records it as on.
+ * @behavior Dispatches event 6 at the actor's position with the actor as source and target, then sets its world
+ * state bit.
  * @param actor Actor that was activated.
- * @behavior Switching an actor on raises an event where it stands, and the actor counts as on.
+ * @hazard Only `active` of the event parameter pair is initialized; `count` is passed with stack contents.
  */
 void Action_NotifyActorActivated(LevelActor *actor) {
     ResourceManagerState pair;
@@ -263,9 +286,11 @@ void Action_NotifyActorActivated(LevelActor *actor) {
 }
 
 /**
- * Raises event 7 at the actor's position and clears its world state bit.
+ * Raises the deactivation event of an actor and records it as off.
+ * @behavior Dispatches event 7 at the actor's position with the actor as source and target, then clears its world
+ * state bit.
  * @param actor Actor that was deactivated.
- * @behavior Switching an actor off raises an event where it stands, and the actor counts as off.
+ * @hazard Only `active` of the event parameter pair is initialized; `count` is passed with stack contents.
  */
 void Action_NotifyActorDeactivated(LevelActor *actor) {
     ResourceManagerState pair;
@@ -276,11 +301,12 @@ void Action_NotifyActorDeactivated(LevelActor *actor) {
 }
 
 /**
- * Raises the motion speed to the value, restarting the timer from rest, when the value is zero or higher than the speed.
- * @param ownerActor Owner actor, unused.
- * @param object Motion state to change.
- * @param value Speed to apply.
- * @behavior The actor's motion speed rises to the given value, restarting from rest when needed.
+ * Lengthens or cancels the delay of the current state.
+ * @behavior When `value` is 0 or greater than the state record's delay (`speed`, 0x64), stores `value` there; if
+ * the old delay was 0 it first zeroes the state timer. A smaller nonzero value changes nothing.
+ * @param ownerActor Unused.
+ * @param object State record to change.
+ * @param value New delay in state timer units; 0 cancels the delay.
  */
 void Action_RaiseMotionSpeed(void *ownerActor, char *object, float value) {
     ActorMotionState *state = (void *)object;
@@ -296,12 +322,15 @@ void Action_RaiseMotionSpeed(void *ownerActor, char *object, float value) {
 
 
 /**
- * Reports whether the actor on the cell is within the scaled trigger range.
- * @param actor Trigger range view with the levels and ranges.
- * @param cell Cell with the position and open flag.
- * @param scale Scale applied to the level values.
- * @return 1 when in range, otherwise 0.
- * @behavior A nonzero result means the actor is close enough to set off the trigger at the given range scale.
+ * Tests whether the actor's current animation has reached a given fraction of its length.
+ * @behavior Passes when `actor->forced` (the animation count at 0xE6) is 1. Otherwise both the current and next
+ * animation must equal `cell->pos` (the state's chosen animation), and then either `cell->open` (finished cycles)
+ * is nonzero with no blend running (flag 0x400), or the scaled frame count is not above the animation time (blend
+ * frames against blend time while blending with fewer than 3 frames).
+ * @param actor The level actor, viewed as a hit context.
+ * @param cell The actor's state record, viewed at offsets 0xCA and 0xCB.
+ * @param scale Fraction of the frame count to reach.
+ * @return 1 when the test passes, otherwise 0.
  */
 int Action_TestScaledTriggerRange(BreakableHitContext *actor, Cell *cell, float scale) {
     if (actor->forced == 1) {

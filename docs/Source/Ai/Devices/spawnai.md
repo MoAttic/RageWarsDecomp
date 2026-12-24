@@ -18,9 +18,13 @@ None.
 static __inline__ SpawnChoice *spawnTable0(void);
 ```
 
-Returns the first spawn choice table, the ammo pickup choices.
+Returns the ammo pickup choice table.
 
-Returns: Pointer to the first spawn choice.
+Behavior:
+
+- Returns `g_spawnChoices`, the table filtered by ammo capacity when `g_gameSettings.local` is 0.
+
+Returns: Pointer to the first entry of a table ended by id -1.
 
 ### spawnTable1
 
@@ -28,9 +32,13 @@ Returns: Pointer to the first spawn choice.
 static __inline__ SpawnChoice *spawnTable1(void);
 ```
 
-Returns the spawn choice table that starts at the second entry of the shared spawn choices.
+Returns the unfiltered table for definition flag 0x20 when `g_gameSettings.local` is nonzero.
 
-Returns: Pointer to the table.
+Behavior:
+
+- Returns `g_spawnChoices + 1`.
+
+Returns: Pointer into the shared spawn choices.
 
 ### spawnTable2
 
@@ -38,7 +46,11 @@ Returns: Pointer to the table.
 static __inline__ SpawnChoice *spawnTable2(void);
 ```
 
-Returns the health spawn choice table.
+Returns the default health pickup choice table.
+
+Behavior:
+
+- Returns `g_spawnHealthChoices`.
 
 Returns: Pointer to the table.
 
@@ -48,7 +60,11 @@ Returns: Pointer to the table.
 static __inline__ SpawnChoice *spawnTable3(void);
 ```
 
-Returns the health spawn choice table used when visibility is enabled.
+Returns the health pickup choice table used when `g_world.visibilityEnabled` is nonzero.
+
+Behavior:
+
+- Returns `g_spawnHealthChoicesVisible`.
 
 Returns: Pointer to the table.
 
@@ -58,9 +74,13 @@ Returns: Pointer to the table.
 static __inline__ SpawnChoice *spawnTable4(void);
 ```
 
-Returns the spawn choice table that starts at entry 9 of the shared spawn choices.
+Returns the unfiltered table for definition flag 0x40 when `g_gameSettings.local` is nonzero.
 
-Returns: Pointer to the table.
+Behavior:
+
+- Returns `g_spawnChoices + 9`.
+
+Returns: Pointer into the shared spawn choices.
 
 ### spawnTable5
 
@@ -68,9 +88,13 @@ Returns: Pointer to the table.
 static __inline__ SpawnChoice *spawnTable5(void);
 ```
 
-Returns the spawn choice table that starts at entry 13 of the shared spawn choices.
+Returns the table for definition flag 0x80 when `g_gameSettings.local` is 0.
 
-Returns: Pointer to the table.
+Behavior:
+
+- Returns `g_spawnChoices + 13`.
+
+Returns: Pointer into the shared spawn choices.
 
 ### spawnTable6
 
@@ -78,9 +102,13 @@ Returns: Pointer to the table.
 static __inline__ SpawnChoice *spawnTable6(void);
 ```
 
-Returns the spawn choice table that starts at entry 14 of the shared spawn choices.
+Returns the availability-filtered table for definition flag 0x80 when `g_gameSettings.local` is nonzero.
 
-Returns: Pointer to the table.
+Behavior:
+
+- Returns `g_spawnChoices + 14`.
+
+Returns: Pointer into the shared spawn choices.
 
 ### spawnBlocked
 
@@ -88,9 +116,13 @@ Returns: Pointer to the table.
 static __inline__ s32 spawnBlocked(void);
 ```
 
-Returns the id of the player who holds the flag.
+Returns the flag carrier value that blocks spawning another flag.
 
-Returns: The capture the flag carrier value, nonzero when a flag is carried.
+Behavior:
+
+- Reads `g_gameSettings.counters.m_CTFPlayerWithFlag`.
+
+Returns: Nonzero while a player carries the flag, otherwise 0.
 
 ### available
 
@@ -98,13 +130,17 @@ Returns: The capture the flag carrier value, nonzero when a flag is carried.
 static __inline__ s32 available(s32 id);
 ```
 
-Reports whether a spawn id may be used, where id 2127 needs no existing kind 4 actor and no local active player.
+Gates the spawning of id 2127; every other id is always allowed.
+
+Behavior:
+
+- For 2127, refuses when any actor in `g_spawnedActorList` has definition kind 4, or when any human player holds ammo in slot 5.
 
 Parameters:
 
 - `id`: Spawn id to test.
 
-Returns: 1 when the id is available, otherwise 0.
+Returns: 1 when the spawn is allowed, otherwise 0.
 
 ### availableChoice
 
@@ -112,13 +148,17 @@ Returns: 1 when the id is available, otherwise 0.
 static __inline__ s32 availableChoice(s32 id);
 ```
 
-Reports whether a spawn choice id may be used, where id 2127 needs no existing kind 4 actor and no local active player.
+Applies the id 2127 spawn restriction to a weighted choice entry.
+
+Behavior:
+
+- For 2127, refuses when any actor in `g_spawnedActorList` has definition kind 4, or when any human player holds ammo in slot 5. Other ids pass.
 
 Parameters:
 
-- `id`: Spawn choice id to test.
+- `id`: Choice id to test.
 
-Returns: 1 when the choice is available, otherwise 0.
+Returns: 1 when the choice is allowed, otherwise 0.
 
 ### copySpawnId
 
@@ -126,13 +166,17 @@ Returns: 1 when the choice is available, otherwise 0.
 static __inline__ s32 copySpawnId(s32 id);
 ```
 
-Returns the spawn id unchanged.
+Identity copy of a spawn id.
+
+Behavior:
+
+- Returns `id` on both sides of a sign test; it has no other effect.
 
 Parameters:
 
 - `id`: Spawn id.
 
-Returns: The same id.
+Returns: `id` unchanged.
 
 ### spawn
 
@@ -140,15 +184,19 @@ Returns: The same id.
 static __inline__ void spawn(SpawnDispatchObject *object, s32 id, CVector3 position, SpawnDispatchOwner *owner, void *world);
 ```
 
-Spawns a model effect for an id at a position, mapping id 5000 to the stage preset reward and skipping a blocked flag spawn.
+Spawns one model effect for a spawner and charges it against the spawner's budget.
+
+Behavior:
+
+- Skips id 3031 while CTF is on and a player carries the flag. In controller mode 1, id 5000 becomes `g_currentStagePreset->recorded + 5000`, and nothing spawns if that is 5000. On a successful SetN64_SpawnModelEffect (with `owner->spawn` as the live counter) it zeroes the effect's state, decrements `owner->remaining` and spawns effect group 285 on it.
 
 Parameters:
 
-- `object`: Spawn dispatch object with the rotation.
-- `id`: Spawn id.
+- `object`: Spawning actor, which supplies the rotation.
+- `id`: Model id.
 - `position`: Spawn position.
-- `owner`: Spawn dispatch owner whose remaining count is lowered.
-- `world`: World passed to the spawn.
+- `owner`: The spawner's state record.
+- `world`: Passed as the effect owner word.
 
 ### spawnSelected
 
@@ -156,14 +204,18 @@ Parameters:
 static __inline__ void spawnSelected(SpawnDispatchObject *object, SpawnDispatchOwner *owner, s32 id, void *world, CVector3 position);
 ```
 
-Spawns the selected model effect at a position, mapping id 5000 to the stage preset reward and skipping a blocked flag spawn.
+Spawns the pickup chosen by the weighted draw and charges it against the spawner's budget.
+
+Behavior:
+
+- Skips id 3031 while CTF is on and a player carries the flag. In controller mode 1, id 5000 becomes `g_currentStagePreset->recorded + 5000`, and nothing spawns if that is 5000. On a successful spawn it zeroes the effect's state, decrements `owner->remaining` and spawns effect group 285 on it.
 
 Parameters:
 
-- `object`: Spawn dispatch object with the rotation.
-- `owner`: Spawn dispatch owner whose remaining count is lowered.
-- `id`: Spawn id.
-- `world`: World passed to the spawn.
+- `object`: Spawning actor, which supplies the rotation.
+- `owner`: The spawner's state record.
+- `id`: Chosen model id.
+- `world`: Passed as the effect owner word.
 - `position`: Spawn position.
 
 ### spawnParticles
@@ -172,17 +224,21 @@ Parameters:
 static __inline__ void spawnParticles(SpawnDispatchObject *object, SpawnDispatchOwner *owner, CVector3 position, CVector3 velocity, s32 type, s32 *entry, void *world);
 ```
 
-Spawns a scene effect of the given type and lowers the owner's remaining count on success.
+Spawns one scene effect for a spawner and charges it against the spawner's budget.
+
+Behavior:
+
+- Calls Animpool_SpawnSceneEffect with the object's scale and rotation and `owner->spawn` as the live counter; decrements `owner->remaining` when an effect results.
 
 Parameters:
 
-- `object`: Spawn dispatch object with the scale and rotation.
-- `owner`: Spawn dispatch owner whose remaining count is lowered.
+- `object`: Spawning actor.
+- `owner`: The spawner's state record.
 - `position`: Spawn position.
-- `velocity`: Spawn velocity.
-- `type`: Effect type.
-- `entry`: Actor definition entry.
-- `world`: World passed to the spawn.
+- `velocity`: Passed as the effect's color vector.
+- `type`: Effect model id.
+- `entry`: Actor definition pointer, passed as the count argument.
+- `world`: Passed as the effect owner word.
 
 ### spawnGroup
 
@@ -190,14 +246,18 @@ Parameters:
 static __inline__ void spawnGroup(SpawnDispatchObject *object, SpawnDispatchOwner *owner, CVector3 position, s32 count);
 ```
 
-Spawns a particle effect group and lowers the owner's remaining count by the number spawned.
+Spawns a particle group for a spawner and charges each particle against the spawner's budget.
+
+Behavior:
+
+- Calls Particle_SpawnEffectGroup with the object as source and owner and `owner->spawn` as the live counter, then subtracts the returned number from `owner->remaining`.
 
 Parameters:
 
-- `object`: Spawn dispatch object with the rotation and motion.
-- `owner`: Spawn dispatch owner whose remaining count is lowered.
+- `object`: Spawning actor.
+- `owner`: The spawner's state record.
 - `position`: Spawn position.
-- `count`: Number of particles in the group.
+- `count`: Effect group id, passed as the `kind` argument.
 
 ### SpawnAI_DispatchSpawnChoice
 
@@ -205,16 +265,18 @@ Parameters:
 void SpawnAI_DispatchSpawnChoice(SpawnDispatchObject *object, SpawnDispatchOwner *owner);
 ```
 
-Spawns what the definition selects: a model, a particle effect, a particle group or a weighted pickup choice by ammo, health and flag tables.
+Pointer hazard: `Lists_ChooseWeightedEntry` takes a modulus by the table's total weight without a zero check.
+
+Spawns what a spawner's definition selects: a model, a scene effect, a particle group or a weighted pickup.
 
 Behavior:
 
-- A spawner makes what its definition selects, which is a model, a particle effect, a particle group or a weapon pickup.
+- Raises the spawn height to the floor when `object->world` is set. Kind 0 reads the definition named by `selector`: type 8 spawns its model if id 2127 rules allow; types 1 to 7, 9 and 10 spawn a scene effect. Kind 1 spawns a particle group. Kind 2 draws up to three candidates for definition flags 0x20, 0x40 and 0x80: from fixed tables when `g_gameSettings.local` is nonzero, else filtered by the first player's ammo room and health below 25600. It then draws one with equal weight and spawns it. It does nothing with no candidate, no player, or another kind.
 
 Parameters:
 
-- `object`: Spawn dispatch object with the definition, position and world.
-- `owner`: Spawn dispatch owner that tracks the spawned count.
+- `object`: Spawner actor.
+- `owner`: The spawner's state record.
 
 ### SpawnAI_InitializeActorDispatch
 
@@ -222,16 +284,16 @@ Parameters:
 void SpawnAI_InitializeActorDispatch(void *levelActor, void *actorMotionState);
 ```
 
-Installs the spawn dispatch table and update entry and clears flag 0x2000 for type 1604 or definition flag 8.
+Installs the handlers of a spawner actor.
 
 Behavior:
 
-- A spawner actor gets its spawn handlers, and some types start non solid.
+- Stores the spawn state table and update entry, and clears actor flag 0x2000 when the actor type is 1604 or definition flag 8 is set.
 
 Parameters:
 
-- `levelActor`: Level actor whose flags are changed.
-- `actorMotionState`: Motion state that receives the table and update.
+- `levelActor`: Actor being initialized.
+- `actorMotionState`: The actor's state record.
 
 ### SpawnAI_InitializeActionDelay
 
@@ -239,16 +301,18 @@ Parameters:
 void SpawnAI_InitializeActionDelay(LevelActor *actor, Action *action);
 ```
 
-Starts an eligible actor action with a random delay and the descriptor duration and requests state 0, clearing the pending flag when required.
+Arms a spawner with its first random delay and its spawn budget.
 
 Behavior:
 
-- An eligible spawner waits a random time before acting and then acts for the duration of its descriptor.
+- When definition flag 0x10 is set and `g_gameSettings.local` is 0 or `mode1E` is not 1, only clears actor flag 0x100. Otherwise sets the delay to a random value between `k_spawnActionMinimumDelay` and `k_spawnActionMaximumDelay`, zeroes the live count (`timer`), sets the remaining spawn count (`duration`) from the definition, clears actor flag 0x2000 for type 1604 or definition flag 8, and requests state 0.
 
 Parameters:
 
-- `actor`: Actor trigger view with the descriptor and flags.
-- `action`: Action record that receives the delay, timer and duration.
+- `actor`: Spawner actor.
+- `action`: The actor's state record.
+
+Note: The final clear of flag 0x100 after the state request cannot be reached with unchanged settings, because every flag 0x10 spawner that gets that far has `mode1E` equal to 1.
 
 ### SpawnAI_InvokeActiveActorCallback
 
@@ -256,16 +320,16 @@ Parameters:
 void SpawnAI_InvokeActiveActorCallback(void *actor, ActorLinkCallbackEvent *callbackRecord);
 ```
 
-Calls the holder's callback when the actor's world state bit is set.
+Runs the current state's update callback only while the actor's state bit is set.
 
 Behavior:
 
-- An actor that is on tells its holder, and an actor that is off stays silent.
+- When the bit is set, calls `holder->callback(actor, callbackRecord)` if both pointers are set.
 
 Parameters:
 
-- `actor`: Actor to test.
-- `callbackRecord`: Callback event with the holder.
+- `actor`: Spawner actor.
+- `callbackRecord`: The actor's state record; `holder` is its current state entry.
 
 ---
 

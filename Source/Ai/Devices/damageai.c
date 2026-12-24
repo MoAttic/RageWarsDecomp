@@ -19,11 +19,16 @@
 
 
 /**
- * Applies a hit to a damageable object, lowering its health and picking the damage stage, and requests the destroyed state at zero health.
- * @param damageable Damageable object with its damage descriptor and stage.
- * @param health Health record that is lowered and given the model and time.
- * @param hit Hit with the damage and flags.
- * @behavior A hit lowers a damageable object's health and moves it to the matching damage stage, and a spent object is destroyed.
+ * Applies a hit to a damageable object, picks its damage stage and requests the destroyed state at zero health.
+ * @behavior Accepts a hit without flag 0x200 when damage flag 1 is set, and one with 0x200 when damage flag 2 is
+ * set. It subtracts the damage from the health, floored at 0, and takes the stage with the lowest nonzero threshold
+ * (below 100) above the remaining percentage, or stage 0 if none. It writes that stage's `model` byte to
+ * `health->model` and `damageable->stage`, and its `time` byte to `health->time`. At zero health it requests state
+ * 2 when damage flag 0x40 is set, else state 1. Compiled for the US, US rev 1 and EU X builds.
+ * @param damageable Level actor whose definition holds the damage descriptor.
+ * @param health The actor's state record.
+ * @param hit Hit with the damage amount and flags.
+ * @hazard `health->maxHealth` is not checked for 0 before the division.
  */
 void DamageAI_ApplyHitEuropeanExtended(Damageable *damageable, Health *health, Hit *hit)
 {
@@ -90,11 +95,16 @@ unsigned int k_damageaiFragment[2] = {
 
 
 /**
- * Applies a hit to a damageable object, lowering its health and picking the damage stage, and requests the destroyed state at zero health.
- * @param damageable Damageable object with its damage descriptor and stage.
- * @param health Health record that is lowered and given the model and time.
- * @param hit Hit with the damage and flags.
- * @behavior A hit lowers a damageable object's health and moves it to the matching damage stage, and a spent object is destroyed.
+ * Applies a hit to a damageable object, picks its damage stage and requests the destroyed state at zero health.
+ * @behavior Accepts a hit without flag 0x200 when damage flag 1 is set, and one with 0x200 when damage flag 2 is
+ * set. It subtracts the damage from the health, floored at 0, and takes the stage with the lowest nonzero threshold
+ * (below 100) above the remaining percentage, or stage 0 if none. It writes that stage's `model` byte to
+ * `health->model` and `damageable->stage`, and its `time` byte to `health->time`. At zero health it requests state
+ * 2 when damage flag 0x40 is set, else state 1. Compiled for the EU build.
+ * @param damageable Level actor whose definition holds the damage descriptor.
+ * @param health The actor's state record.
+ * @param hit Hit with the damage amount and flags.
+ * @hazard `health->maxHealth` is not checked for 0 before the division.
  */
 void DamageAI_ApplyHitEuropean(Damageable *damageable, Health *health, Hit *hit)
 {
@@ -148,11 +158,16 @@ void DamageAI_ApplyHitEuropean(Damageable *damageable, Health *health, Hit *hit)
 
 #if defined(VERSION_DE)
 /**
- * Applies a hit to a damageable object, lowering its health and picking the damage stage, and requests the destroyed state at zero health.
- * @param damageable Damageable object with its damage descriptor and stage.
- * @param health Health record that is lowered and given the model and time.
- * @param hit Hit with the damage and flags.
- * @behavior A hit lowers a damageable object's health and moves it to the matching damage stage, and a spent object is destroyed.
+ * Applies a hit to a damageable object, picks its damage stage and requests the destroyed state at zero health.
+ * @behavior Accepts a hit without flag 0x200 when damage flag 1 is set, and one with 0x200 when damage flag 2 is
+ * set. It subtracts the damage from the health, floored at 0, and takes the stage with the lowest nonzero threshold
+ * (below 100) above the remaining percentage, or stage 0 if none. It writes that stage's `model` byte to
+ * `health->model` and `damageable->stage`, and its `time` byte to `health->time`. At zero health it requests state
+ * 2 when damage flag 0x40 is set, else state 1. Compiled for the DE build.
+ * @param damageable Level actor whose definition holds the damage descriptor.
+ * @param health The actor's state record.
+ * @param hit Hit with the damage amount and flags.
+ * @hazard `health->maxHealth` is not checked for 0 before the division.
  */
 void DamageAI_ApplyHitGerman(Damageable *damageable, Health *health, Hit *hit)
 {
@@ -214,10 +229,11 @@ void *k_DamageaiData[2] = {
 struct Owner;
 
 /**
- * Installs the damage callbacks, update, draw and hit entries in the dispatch owner and copies the actor's render pass.
+ * Installs the handlers of a damageable actor and resets its draw selectors.
+ * @behavior Stores the damage state table and the update, draw and hit entries in the state record, sets its
+ * `spawn` word (0x124) to 0 and copies the actor's `renderPass` to `remaining` (0x128).
  * @param source Level actor whose render pass is copied.
- * @param dest Spawn dispatch owner to initialize.
- * @behavior A damageable actor gets its damage, update, draw and hit handlers and keeps its render pass.
+ * @param dest The actor's state record.
  */
 void DamageAI_InitializeDispatch(LevelActor *source, void *dest) {
     ((SpawnDispatchOwner *)dest)->callbacks = &g_damageDispatchTable;
@@ -229,10 +245,10 @@ void DamageAI_InitializeDispatch(LevelActor *source, void *dest) {
 }
 
 /**
- * Requests actor state 1 when its world state bit is set, otherwise state 0 and sets flag 0x10000.
- * @param actor Actor to change.
- * @param requestContext State controller passed to the state request.
- * @behavior An actor that is on stays on, and one that is off goes idle and becomes solid.
+ * Restores a damageable actor to the state saved in its world state bit.
+ * @behavior Requests state 1 when the bit is set. Otherwise requests state 0 and sets actor flag 0x10000.
+ * @param actor Actor to restore.
+ * @param requestContext The actor's state record.
  */
 void DamageAI_RequestCurrentActorState(LevelActor *actor, void *requestContext) {
     if (Rumble_TestActorStateBit(&g_world, actor) == 1) {
@@ -244,10 +260,10 @@ void DamageAI_RequestCurrentActorState(LevelActor *actor, void *requestContext) 
 }
 
 /**
- * Calls the owner hook's callback when one is set.
- * @param callbackContext Context passed to the callback.
- * @param callbackOwner Callback owner holding the hook.
- * @behavior An owner with a callback gets it called, and an owner without one is unaffected.
+ * Runs the update callback of the actor's current state.
+ * @behavior Calls `callbackOwner->hook->callback(callbackContext, callbackOwner)` when both pointers are set.
+ * @param callbackContext Actor passed to the callback.
+ * @param callbackOwner State record whose current state entry holds the callback.
  */
 void DamageAI_InvokeOwnerCallback(void *callbackContext, Shared_CallbackOwner *callbackOwner) {
     void *callbackHook = callbackOwner->hook;
@@ -260,10 +276,11 @@ void DamageAI_InvokeOwnerCallback(void *callbackContext, Shared_CallbackOwner *c
 }
 
 /**
- * Returns the activation sound of the owner's track record, or 21300 when it is zero.
- * @param owner Owner whose track record is read.
- * @return The activation sound id.
- * @behavior Callers learn which sound plays when the actor switches on, with a stock sound when none is set.
+ * Returns the actor definition's activation sound, with a default.
+ * @behavior Reads the word at definition offset 0x24.
+ * @param owner Actor whose definition is read.
+ * @return That word when nonzero, otherwise 21300.
+ * @hazard The definition pointer is not NULL checked.
  */
 int DamageAI_GetActivationSound(void *owner) {
     int activationSound = ((Hold5324 *)((struct Owner *)owner)->track)->r.sound;
@@ -274,20 +291,25 @@ int DamageAI_GetActivationSound(void *owner) {
 }
 
 /**
- * Returns the activation mode of the actor's holder record.
- * @param actor Actor whose holder record is read.
- * @return The activation mode.
- * @behavior Callers learn how the actor switches on.
+ * Returns the activation mode from the actor's definition.
+ * @behavior Reads `activationMode` at definition offset 0x2C.
+ * @param actor Actor whose definition is read.
+ * @return The mode word; DamageAI_ActivateActor treats 0 as "clear flags 0x2000 and 0x100".
+ * @hazard The definition pointer is not NULL checked.
  */
 int DamageAI_GetActivationMode(void *actor) {
     return ((Obj5324 *)actor)->holder->r.activationMode;
 }
 
 /**
- * Activates an actor: sets its world state bit, dispatches its links and, in play mode, plays its sound and spawns its effects.
+ * Activates a damageable actor: saves its state bit, fires its links and plays its activation effects.
+ * @behavior Sets the world state bit and dispatches links with event 0x40000. Clears actor flag 0x10000 when
+ * `activationContext[1]` (health) is 0, and flags 0x2000 and 0x100 when the activation mode is 0. When
+ * `g_world.mode` is 4 it plays the definition sound unless it is -1, spawns the effect kind unless it is -1, plays
+ * the flagged effect masks once (emission flag 4) and recycles the actor's particles. Otherwise, or if the mode is
+ * no longer 4 afterwards, it clears flag 0x100 and sets flag 0x08000000.
  * @param actor Actor to activate.
- * @param activationContext Activation context, its second word clears flag 0x10000 when zero.
- * @behavior An actor switches on and tells its links, and in play it also plays its sound and shows its effect.
+ * @param activationContext The actor's state record: word 0 takes the emission flags, word 1 is the health.
  */
 void DamageAI_ActivateActor(Obj5324 *actor, s32 *activationContext) {
     s32 mode;
@@ -327,10 +349,11 @@ block_10:
 }
 
 /**
- * Clears the collision flags 0x2000 and 0x100 when the hit state is active and the descriptor damage flag 4 is set.
- * @param breakableHitContext Breakable context with the descriptor and flags.
- * @param hitState Breakable hit state view.
- * @behavior A hit that makes the actor active also makes it non solid and hidden.
+ * Removes a damageable actor once an animation cycle of its state has finished, if its definition asks for it.
+ * @behavior When `hitState->actionPending` (finished cycles) is nonzero and damage flag 4 is set, clears actor
+ * flags 0x2000 and 0x100.
+ * @param breakableHitContext Level actor, viewed as a hit context.
+ * @param hitState The actor's state record.
  */
 void DamageAI_ClearCollisionFlagsOnHit(BreakableHitContext *breakableHitContext, ActorMotionState *hitState) {
     char *nested = breakableHitContext->descriptor;
@@ -344,10 +367,11 @@ void DamageAI_ClearCollisionFlagsOnHit(BreakableHitContext *breakableHitContext,
 }
 
 /**
- * Returns the field of the owner's track record.
- * @param object Owner whose track record is read.
- * @return The field value.
- * @behavior Callers read one value from the track record of the owner.
+ * Returns the word at offset 0x40 of the actor's definition.
+ * @behavior Reads and returns that word without changing anything.
+ * @param object Actor whose definition is read.
+ * @return The 32-bit value.
+ * @hazard The definition pointer is not NULL checked.
  */
 int DamageAI_GetDefinitionValue(void *object) {
     return ((struct Access_s32_40 *) ((struct Owner *) object)->track)->field;

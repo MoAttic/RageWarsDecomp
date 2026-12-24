@@ -21,23 +21,26 @@ struct Context;
 
 
 /**
- * Returns the first spawn choice table, the ammo pickup choices.
- * @return Pointer to the first spawn choice.
+ * Returns the ammo pickup choice table.
+ * @behavior Returns `g_spawnChoices`, the table filtered by ammo capacity when `g_gameSettings.local` is 0.
+ * @return Pointer to the first entry of a table ended by id -1.
  */
 static __inline__ SpawnChoice *spawnTable0(void) {
     return g_spawnChoices;
 }
 
 /**
- * Returns the spawn choice table that starts at the second entry of the shared spawn choices.
- * @return Pointer to the table.
+ * Returns the unfiltered table for definition flag 0x20 when `g_gameSettings.local` is nonzero.
+ * @behavior Returns `g_spawnChoices + 1`.
+ * @return Pointer into the shared spawn choices.
  */
 static __inline__ SpawnChoice *spawnTable1(void) {
     return g_spawnChoices + 1;
 }
 
 /**
- * Returns the health spawn choice table.
+ * Returns the default health pickup choice table.
+ * @behavior Returns `g_spawnHealthChoices`.
  * @return Pointer to the table.
  */
 static __inline__ SpawnChoice *spawnTable2(void) {
@@ -45,7 +48,8 @@ static __inline__ SpawnChoice *spawnTable2(void) {
 }
 
 /**
- * Returns the health spawn choice table used when visibility is enabled.
+ * Returns the health pickup choice table used when `g_world.visibilityEnabled` is nonzero.
+ * @behavior Returns `g_spawnHealthChoicesVisible`.
  * @return Pointer to the table.
  */
 static __inline__ SpawnChoice *spawnTable3(void) {
@@ -53,41 +57,47 @@ static __inline__ SpawnChoice *spawnTable3(void) {
 }
 
 /**
- * Returns the spawn choice table that starts at entry 9 of the shared spawn choices.
- * @return Pointer to the table.
+ * Returns the unfiltered table for definition flag 0x40 when `g_gameSettings.local` is nonzero.
+ * @behavior Returns `g_spawnChoices + 9`.
+ * @return Pointer into the shared spawn choices.
  */
 static __inline__ SpawnChoice *spawnTable4(void) {
     return g_spawnChoices + 9;
 }
 
 /**
- * Returns the spawn choice table that starts at entry 13 of the shared spawn choices.
- * @return Pointer to the table.
+ * Returns the table for definition flag 0x80 when `g_gameSettings.local` is 0.
+ * @behavior Returns `g_spawnChoices + 13`.
+ * @return Pointer into the shared spawn choices.
  */
 static __inline__ SpawnChoice *spawnTable5(void) {
     return g_spawnChoices + 13;
 }
 
 /**
- * Returns the spawn choice table that starts at entry 14 of the shared spawn choices.
- * @return Pointer to the table.
+ * Returns the availability-filtered table for definition flag 0x80 when `g_gameSettings.local` is nonzero.
+ * @behavior Returns `g_spawnChoices + 14`.
+ * @return Pointer into the shared spawn choices.
  */
 static __inline__ SpawnChoice *spawnTable6(void) {
     return g_spawnChoices + 14;
 }
 
 /**
- * Returns the id of the player who holds the flag.
- * @return The capture the flag carrier value, nonzero when a flag is carried.
+ * Returns the flag carrier value that blocks spawning another flag.
+ * @behavior Reads `g_gameSettings.counters.m_CTFPlayerWithFlag`.
+ * @return Nonzero while a player carries the flag, otherwise 0.
  */
 static __inline__ s32 spawnBlocked(void) {
     return g_gameSettings.counters.m_CTFPlayerWithFlag;
 }
 
 /**
- * Reports whether a spawn id may be used, where id 2127 needs no existing kind 4 actor and no local active player.
+ * Gates the spawning of id 2127; every other id is always allowed.
+ * @behavior For 2127, refuses when any actor in `g_spawnedActorList` has definition kind 4, or when any human
+ * player holds ammo in slot 5.
  * @param id Spawn id to test.
- * @return 1 when the id is available, otherwise 0.
+ * @return 1 when the spawn is allowed, otherwise 0.
  */
 static __inline__ s32 available(s32 id) {
     SpawnDispatchActor *actor;
@@ -105,9 +115,11 @@ static __inline__ s32 available(s32 id) {
 }
 
 /**
- * Reports whether a spawn choice id may be used, where id 2127 needs no existing kind 4 actor and no local active player.
- * @param id Spawn choice id to test.
- * @return 1 when the choice is available, otherwise 0.
+ * Applies the id 2127 spawn restriction to a weighted choice entry.
+ * @behavior For 2127, refuses when any actor in `g_spawnedActorList` has definition kind 4, or when any human
+ * player holds ammo in slot 5. Other ids pass.
+ * @param id Choice id to test.
+ * @return 1 when the choice is allowed, otherwise 0.
  */
 static __inline__ s32 availableChoice(s32 id) {
     SpawnDispatchActor *actor;
@@ -128,9 +140,10 @@ done:
 }
 
 /**
- * Returns the spawn id unchanged.
+ * Identity copy of a spawn id.
+ * @behavior Returns `id` on both sides of a sign test; it has no other effect.
  * @param id Spawn id.
- * @return The same id.
+ * @return `id` unchanged.
  */
 static __inline__ s32 copySpawnId(s32 id) {
     if (id < 0) {
@@ -140,12 +153,16 @@ static __inline__ s32 copySpawnId(s32 id) {
 }
 
 /**
- * Spawns a model effect for an id at a position, mapping id 5000 to the stage preset reward and skipping a blocked flag spawn.
- * @param object Spawn dispatch object with the rotation.
- * @param id Spawn id.
+ * Spawns one model effect for a spawner and charges it against the spawner's budget.
+ * @behavior Skips id 3031 while CTF is on and a player carries the flag. In controller mode 1, id 5000 becomes
+ * `g_currentStagePreset->recorded + 5000`, and nothing spawns if that is 5000. On a successful
+ * SetN64_SpawnModelEffect (with `owner->spawn` as the live counter) it zeroes the effect's state, decrements
+ * `owner->remaining` and spawns effect group 285 on it.
+ * @param object Spawning actor, which supplies the rotation.
+ * @param id Model id.
  * @param position Spawn position.
- * @param owner Spawn dispatch owner whose remaining count is lowered.
- * @param world World passed to the spawn.
+ * @param owner The spawner's state record.
+ * @param world Passed as the effect owner word.
  */
 static __inline__ void spawn(SpawnDispatchObject *object, s32 id,
         CVector3 position, SpawnDispatchOwner *owner, void *world) {
@@ -170,11 +187,14 @@ static __inline__ void spawn(SpawnDispatchObject *object, s32 id,
 }
 
 /**
- * Spawns the selected model effect at a position, mapping id 5000 to the stage preset reward and skipping a blocked flag spawn.
- * @param object Spawn dispatch object with the rotation.
- * @param owner Spawn dispatch owner whose remaining count is lowered.
- * @param id Spawn id.
- * @param world World passed to the spawn.
+ * Spawns the pickup chosen by the weighted draw and charges it against the spawner's budget.
+ * @behavior Skips id 3031 while CTF is on and a player carries the flag. In controller mode 1, id 5000 becomes
+ * `g_currentStagePreset->recorded + 5000`, and nothing spawns if that is 5000. On a successful spawn it zeroes the
+ * effect's state, decrements `owner->remaining` and spawns effect group 285 on it.
+ * @param object Spawning actor, which supplies the rotation.
+ * @param owner The spawner's state record.
+ * @param id Chosen model id.
+ * @param world Passed as the effect owner word.
  * @param position Spawn position.
  */
 static __inline__ void spawnSelected(SpawnDispatchObject *object, SpawnDispatchOwner *owner, s32 id,
@@ -199,14 +219,16 @@ static __inline__ void spawnSelected(SpawnDispatchObject *object, SpawnDispatchO
 }
 
 /**
- * Spawns a scene effect of the given type and lowers the owner's remaining count on success.
- * @param object Spawn dispatch object with the scale and rotation.
- * @param owner Spawn dispatch owner whose remaining count is lowered.
+ * Spawns one scene effect for a spawner and charges it against the spawner's budget.
+ * @behavior Calls Animpool_SpawnSceneEffect with the object's scale and rotation and `owner->spawn` as the live
+ * counter; decrements `owner->remaining` when an effect results.
+ * @param object Spawning actor.
+ * @param owner The spawner's state record.
  * @param position Spawn position.
- * @param velocity Spawn velocity.
- * @param type Effect type.
- * @param entry Actor definition entry.
- * @param world World passed to the spawn.
+ * @param velocity Passed as the effect's color vector.
+ * @param type Effect model id.
+ * @param entry Actor definition pointer, passed as the count argument.
+ * @param world Passed as the effect owner word.
  */
 static __inline__ void spawnParticles(SpawnDispatchObject *object, SpawnDispatchOwner *owner,
         CVector3 position, CVector3 velocity, s32 type, s32 *entry, void *world) {
@@ -217,11 +239,13 @@ static __inline__ void spawnParticles(SpawnDispatchObject *object, SpawnDispatch
 }
 
 /**
- * Spawns a particle effect group and lowers the owner's remaining count by the number spawned.
- * @param object Spawn dispatch object with the rotation and motion.
- * @param owner Spawn dispatch owner whose remaining count is lowered.
+ * Spawns a particle group for a spawner and charges each particle against the spawner's budget.
+ * @behavior Calls Particle_SpawnEffectGroup with the object as source and owner and `owner->spawn` as the live
+ * counter, then subtracts the returned number from `owner->remaining`.
+ * @param object Spawning actor.
+ * @param owner The spawner's state record.
  * @param position Spawn position.
- * @param count Number of particles in the group.
+ * @param count Effect group id, passed as the `kind` argument.
  */
 static __inline__ void spawnGroup(SpawnDispatchObject *object, SpawnDispatchOwner *owner,
         CVector3 position, s32 count) {
@@ -238,10 +262,16 @@ const u32 k_spawnaiConstants[2] = {
 #endif
 
 /**
- * Spawns what the definition selects: a model, a particle effect, a particle group or a weighted pickup choice by ammo, health and flag tables.
- * @param object Spawn dispatch object with the definition, position and world.
- * @param owner Spawn dispatch owner that tracks the spawned count.
- * @behavior A spawner makes what its definition selects, which is a model, a particle effect, a particle group or a weapon pickup.
+ * Spawns what a spawner's definition selects: a model, a scene effect, a particle group or a weighted pickup.
+ * @behavior Raises the spawn height to the floor when `object->world` is set. Kind 0 reads the definition named by
+ * `selector`: type 8 spawns its model if id 2127 rules allow; types 1 to 7, 9 and 10 spawn a scene effect. Kind 1
+ * spawns a particle group. Kind 2 draws up to three candidates for definition flags 0x20, 0x40 and 0x80: from fixed
+ * tables when `g_gameSettings.local` is nonzero, else filtered by the first player's ammo room and health below
+ * 25600. It then draws one with equal weight and spawns it. It does nothing with no candidate, no player, or
+ * another kind.
+ * @param object Spawner actor.
+ * @param owner The spawner's state record.
+ * @hazard `Lists_ChooseWeightedEntry` takes a modulus by the table's total weight without a zero check.
  */
 void SpawnAI_DispatchSpawnChoice(SpawnDispatchObject *object, SpawnDispatchOwner *owner) {
     CVector3 position;
@@ -368,10 +398,11 @@ void SpawnAI_DispatchSpawnChoice(SpawnDispatchObject *object, SpawnDispatchOwner
 }
 
 /**
- * Installs the spawn dispatch table and update entry and clears flag 0x2000 for type 1604 or definition flag 8.
- * @param levelActor Level actor whose flags are changed.
- * @param actorMotionState Motion state that receives the table and update.
- * @behavior A spawner actor gets its spawn handlers, and some types start non solid.
+ * Installs the handlers of a spawner actor.
+ * @behavior Stores the spawn state table and update entry, and clears actor flag 0x2000 when the actor type is 1604
+ * or definition flag 8 is set.
+ * @param levelActor Actor being initialized.
+ * @param actorMotionState The actor's state record.
  */
 void SpawnAI_InitializeActorDispatch(void *levelActor, void *actorMotionState) {
     LevelActor *actor = levelActor;
@@ -387,10 +418,15 @@ void SpawnAI_InitializeActorDispatch(void *levelActor, void *actorMotionState) {
 }
 
 /**
- * Starts an eligible actor action with a random delay and the descriptor duration and requests state 0, clearing the pending flag when required.
- * @param actor Actor trigger view with the descriptor and flags.
- * @param action Action record that receives the delay, timer and duration.
- * @behavior An eligible spawner waits a random time before acting and then acts for the duration of its descriptor.
+ * Arms a spawner with its first random delay and its spawn budget.
+ * @behavior When definition flag 0x10 is set and `g_gameSettings.local` is 0 or `mode1E` is not 1, only clears
+ * actor flag 0x100. Otherwise sets the delay to a random value between `k_spawnActionMinimumDelay` and
+ * `k_spawnActionMaximumDelay`, zeroes the live count (`timer`), sets the remaining spawn count (`duration`) from
+ * the definition, clears actor flag 0x2000 for type 1604 or definition flag 8, and requests state 0.
+ * @param actor Spawner actor.
+ * @param action The actor's state record.
+ * @note The final clear of flag 0x100 after the state request cannot be reached with unchanged settings, because
+ * every flag 0x10 spawner that gets that far has `mode1E` equal to 1.
  */
 void SpawnAI_InitializeActionDelay(LevelActor *actor, Action *action) {
     ActionInfo *info = &((ActorActionDescriptor *)actor->definition)->info;
@@ -408,10 +444,10 @@ void SpawnAI_InitializeActionDelay(LevelActor *actor, Action *action) {
 }
 
 /**
- * Calls the holder's callback when the actor's world state bit is set.
- * @param actor Actor to test.
- * @param callbackRecord Callback event with the holder.
- * @behavior An actor that is on tells its holder, and an actor that is off stays silent.
+ * Runs the current state's update callback only while the actor's state bit is set.
+ * @behavior When the bit is set, calls `holder->callback(actor, callbackRecord)` if both pointers are set.
+ * @param actor Spawner actor.
+ * @param callbackRecord The actor's state record; `holder` is its current state entry.
  */
 void SpawnAI_InvokeActiveActorCallback(void *actor, ActorLinkCallbackEvent *callbackRecord) {
     CallbackHolder *holder;
