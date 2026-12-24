@@ -54,9 +54,7 @@ struct HeapArenaBlock {
     s32 offset;
     /** Free bytes after the used part. */
     s32 size;
-    /** Bytes that round the header to 0x20 so the data is 16 byte aligned; nothing reads them. */
-    u8 allocationPadding[8];
-};
+} __attribute__((aligned(16)));
 
 struct HeapArenaBlock;
 typedef struct HeapArenaBlock HeapArenaBlock;

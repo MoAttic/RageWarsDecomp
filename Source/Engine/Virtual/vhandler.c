@@ -477,7 +477,7 @@ void *Vhandler_AllocateVirtualRegion(s32 sourceAddress, s32 unusedArgument, s32 
   void *unusedPointer;
   u32 rounded;
   struct CacheResourceNode *resourceResult;
-  struct Draw *regionAllocation;
+  Region *regionAllocation;
   int evenPageCount;
   pageCount = ((u32) (sourceAddress + 0xFFF)) >> 12;
   evenPageCount = (pageCount + 1) & (~1);
@@ -492,9 +492,9 @@ void *Vhandler_AllocateVirtualRegion(s32 sourceAddress, s32 unusedArgument, s32 
     resourceResult = Cache_AllocateResource(0, pageTableBytes + rounded, 3, &s_virtualRegionText);
     regionAllocation = resourceResult->data;
     blk.region = regionAllocation;
-    regionAllocation->model = (void **)resourceResult;
+    regionAllocation->resource = resourceResult;
   }
-  ((struct Draw *)blk.region)->allocationMode = regionLabel;
+  ((Region *)blk.region)->source = (u8 (*)[4096])regionLabel;
   osSendMesg(&g_resourcePager.completion, &blk.operation, 1);
   osRecvMesg(completionQueueStorage, &unusedPointer, 1);
   return unusedPointer;
@@ -511,7 +511,7 @@ void Vhandler_FreeVirtualRegion(s32 regionHandle) {
     char completionQueueStorage[24];
     BlockVirtualFreeVirtualRegion block;
     s32 completionMessage;
-    struct Draw *unusedPointer;
+    Region *unusedPointer;
 
     osCreateMesgQueue(completionQueueStorage, (intptr_t)&completionMessage, 1);
     block.type = 2;
@@ -519,7 +519,7 @@ void Vhandler_FreeVirtualRegion(s32 regionHandle) {
     block.data = completionQueueStorage;
     osSendMesg(&g_resourcePager.completion, &block, 1);
     osRecvMesg(completionQueueStorage, &unusedPointer, 1);
-    Cache_ReleaseResource(0, (unusedPointer)->model);
+    Cache_ReleaseResource(0, unusedPointer->resource);
 }
 
 /**

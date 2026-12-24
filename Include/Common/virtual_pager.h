@@ -74,13 +74,11 @@ struct Region {
     u16 pages;
     /** Cartridge pages that back the region. */
     u8 (*source)[4096];
-    /** Word that no code reads or writes. */
-    s32 unusedSourceWord;
+    /** Cache node of the block that holds this record; unset on the pager's first region. */
+    struct CacheResourceNode *resource;
     /** Page table: the mapping index of each resident page, or 0xFF. */
     u8 *map;
-    /** Word that no code reads or writes. */
-    s32 unusedTailWord;
-};
+} __attribute__((aligned(8)));
 
 struct Region;
 struct RegionDesc;
