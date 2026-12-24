@@ -19,13 +19,14 @@ enum { MENU_RESOURCE = 914 };
 #if !(defined(VERSION_US))
 
 /**
- * Steps the edited join request back to the previous model variant, wrapping across models and skipping empty ids, then copies its name, redraws it and plays a sound.
- * @param element unused menu element.
- * @param eventId unused event identifier.
- * @param eventPayload unused event data.
- * @param event event value, only 1 acts.
- * @return always zero.
- * @behavior Changes the edited join request to the previous model variant, skipping empty ids and wrapping around. The name and display refresh and a sound plays.
+ * Steps the character of the selected join request to the previous one in the reward item table.
+ * @behavior On value 1 marks the event handled. Unless the screen below is owner 22, moves the entry to the previous existing item, running through the three tiers of each of the 17 columns and wrapping, stores its tier and id, copies its name, redraws the row and plays sound 3713.
+ * @param element Unused menu element.
+ * @param eventId Unused event identifier.
+ * @param eventPayload Unused event data.
+ * @param event Event value; only 1 acts.
+ * @return Always zero.
+ * @bug The name copy indexes the tier row with the character id instead of the column; the redraw that follows overwrites the name from the correct column.
  */
 s32 Frontend_SelectPreviousJoinModel(void *element, void *eventId, void *eventPayload, s32 event) {
     s32 variant;
@@ -68,13 +69,14 @@ s32 Frontend_SelectPreviousJoinModel(void *element, void *eventId, void *eventPa
 }
 
 /**
- * Steps the edited join request forward to the next model variant, wrapping across models and skipping empty ids, then copies its name, redraws it and plays a sound.
- * @param element unused menu element.
- * @param eventId unused event identifier.
- * @param eventPayload unused event data.
- * @param event event value, only 1 acts.
- * @return always zero.
- * @behavior Changes the edited join request to the next model variant, skipping empty ids and wrapping around. The name and display refresh and a sound plays.
+ * Steps the character of the selected join request to the next one in the reward item table.
+ * @behavior On value 1 marks the event handled. Unless the screen below is owner 22, moves the entry to the next existing item, running through the three tiers of each of the 17 columns and wrapping, stores its tier and id, copies its name, redraws the row and plays sound 3713.
+ * @param element Unused menu element.
+ * @param eventId Unused event identifier.
+ * @param eventPayload Unused event data.
+ * @param event Event value; only 1 acts.
+ * @return Always zero.
+ * @bug The name copy indexes the tier row with the character id instead of the column; the redraw that follows overwrites the name from the correct column.
  */
 s32 Frontend_SelectNextJoinModel(void *element, void *eventId, void *eventPayload, s32 event) {
     s32 variant;
@@ -127,9 +129,11 @@ enum { DRAW_ICON=903, DRAW_NAME=905, DRAW_VARIANT=904, DRAW_FIRST=906, DRAW_SECO
 enum { DRAW_ICON=909, DRAW_NAME=911, DRAW_VARIANT=910, DRAW_FIRST=912, DRAW_SECOND=913 };
 #endif
 /**
- * Refreshes one join request row: hides it when the entry is empty, otherwise sets its portrait, name, rank text and the two draw values.
- * @param index join request entry to draw.
- * @behavior Redraws one join request row with its portrait, name, rank and values. An empty request is hidden.
+ * Draws one join request row from its entry.
+ * @behavior Hides the row when the index is above the used count or the entry id is negative. Otherwise it rewrites the entry name from the reward table and sets the portrait, name, tier text and the two rank images, each at alpha 125.
+ * @param index Join request entry and row, 0 to 2.
+ * @invariant g_courseOptionsScreen MUST be valid with its three row widgets set.
+ * @note A hidden row is not shown again here: the visible path never sets the row visible flag.
  */
 void Join_UpdateJoinRequestDisplay(s32 index) {
     void *window;
@@ -187,8 +191,9 @@ void Join_UpdateJoinRequestDisplay(s32 index) {
 }
 
 /**
- * Seats the three join requests in free player settings slots, searching down from slot 7.
- * @behavior Places the three join requests into free player settings slots, taking the highest free slots first.
+ * Seats the used join requests as players in free settings slots, from slot 7 downwards.
+ * @behavior For each of the three entries with an id, takes the next slot down that is not enabled, marks it locked and enabled and copies the character, tier, rank, variant and name into its player settings.
+ * @bug The free slot search stops at slot 0 without testing it, so when slots 1 to 7 are all enabled an enabled slot 0 is overwritten.
  */
 void Join_SeatJoinRequests(void) {
     Shared_PlayerSettingsRecord *player;
@@ -221,8 +226,10 @@ void Join_SeatJoinRequests(void) {
 
 /* unit JOIN_GETJOINREQUESTRANK.CPP */
 /**
- * Sums the points of the active join request entries, 5, 10 or 20 by variant, repeating the previous award for other variants.
- * @return the total score.
+ * Totals the points of the used join request entries.
+ * @behavior Adds 5, 10 or 20 for tier 0, 1 or 2 of each entry with an id. No state changes.
+ * @return The total score.
+ * @note An entry with another tier repeats the previous award, or adds zero when there is none.
  */
 static inline s32 entryScore(void) {
     s32 score;
@@ -252,8 +259,9 @@ static inline s32 entryScore(void) {
 
 
 /**
- * Counts the join request entries that hold a non-negative id.
- * @return the number of active entries.
+ * Counts the used join request entries.
+ * @behavior Counts entries with a non negative id. No state changes.
+ * @return The number of used entries, 0 to 3.
  */
 static inline s32 activeCount(void) {
     s32 count;
@@ -269,9 +277,9 @@ static inline s32 activeCount(void) {
 }
 
 /**
- * Compares the entry score with the per-count thresholds and finds the first of five ranks whose threshold reaches it.
- * @return the rank, 4 when none does, or zero with no active entry.
- * @behavior Returns the rank of the current join entries, found by checking their score against the thresholds for the player count.
+ * Rates the current join request line-up against the score budget table.
+ * @behavior Finds the first of five budget rows whose threshold for the used entry count is at least the entry score. No state changes.
+ * @return The row index 0 to 4, 4 when no row reaches the score, or zero with no used entry.
  */
 s32 Join_GetJoinRequestRank(void) {
     s32 score;
@@ -299,10 +307,11 @@ s32 Join_GetJoinRequestRank(void) {
 #include "Frontend/join_randomizejoinrequestentries.h"
 
 /**
- * Deals random reward entries for the given count from the level's score budget, doubling entries until the budget is spent, then picks a valid item of each tier and copies its localized name.
- * @param count number of entries to fill.
- * @param level difficulty row of the score budget table.
- * @behavior Fills the join request entries with random reward items worth up to the level's score budget, each with its localized name.
+ * Fills join request entries with random opponents worth up to a score budget.
+ * @behavior Does nothing when count is not positive. Otherwise gives each entry 5 points, doubles random entries up to 20 while the budget of the level and count lasts, at most 10001 picks, then sets rank 4 and tier points / 10 and draws one of 17 items of that tier until the id is not -1, copying its localized name. Advances the random generator.
+ * @param count Number of entries to fill, 1 to 3; it MUST NOT exceed 3.
+ * @param level Row of the score budget table, 0 to 4.
+ * @hazard A count above 3 overruns the three element points array and the entry table.
  */
 void Join_RandomizeJoinRequestEntries(s32 count, s32 level) {
     Shared_Game *game;
@@ -373,10 +382,11 @@ void Join_RandomizeJoinRequestEntries(s32 count, s32 level) {
    g_rewardItemTiers, copying the item's name, until it gets one that exists. */
 
 /**
- * Deals random reward entries for the given count from the level's score budget, doubling entries until the budget is spent, then picks a valid item of each tier and copies its name.
- * @param count number of entries to fill.
- * @param level difficulty row of the score budget table.
- * @behavior Fills the join request entries with random reward items worth up to the level's score budget, each with its name.
+ * Fills join request entries with random opponents worth up to a score budget.
+ * @behavior Does nothing when count is not positive. Otherwise gives each entry 5 points, doubles random entries up to 20 while the budget of the level and count lasts, at most 10001 picks, then sets rank 4 and tier points / 10 and draws one of 17 items of that tier until the id is not -1, copying its name. Advances the random generator.
+ * @param count Number of entries to fill, 1 to 3; it MUST NOT exceed 3.
+ * @param level Row of the score budget table, 0 to 4.
+ * @hazard A count above 3 overruns the three element points array and the entry table.
  */
 void Join_RandomizeJoinRequestEntries(s32 count, s32 level) {
     s32 points[3];
@@ -432,8 +442,8 @@ void Join_RandomizeJoinRequestEntries(s32 count, s32 level) {
 #endif
 
 /**
- * Resets the three join request entries, giving each id -1 and clearing the other fields.
- * @behavior Empties the three join request entries so none holds an item.
+ * Empties the three join request entries.
+ * @behavior Sets each id to -1 and clears the tier, rank and variant words. The names are left as they are.
  */
 void Join_ResetJoinRequestEntries(void) {
     s32 i;
@@ -446,9 +456,9 @@ void Join_ResetJoinRequestEntries(void) {
     }
 }
 /**
- * Counts the enabled players among the first four.
- * @return 3, 2 or 1 for one, two or three players, otherwise zero.
- * @behavior Returns how many of the first four player slots are enabled.
+ * Counts the places left beside the players of the first four slots.
+ * @behavior Counts enabled players among the first four settings slots. No state changes.
+ * @return Four minus that count for one to three enabled players, otherwise zero, including when none is enabled.
  */
 s32 Join_CountOpenPlayerSlots(void) {
     s32 count;
@@ -478,9 +488,9 @@ s32 Join_CountOpenPlayerSlots(void) {
     return result;
 }
 /**
- * Counts the join request entries that hold a non-negative id.
- * @return the number of used entries.
- * @behavior Returns how many join request entries hold an item.
+ * Counts the used join request entries.
+ * @behavior Counts entries with a non negative id. No state changes.
+ * @return The number of used entries, 0 to 3.
  */
 s32 Join_CountUsedSlots(void) {
     s32 count = 0;
@@ -494,11 +504,11 @@ s32 Join_CountUsedSlots(void) {
     return count;
 }
 /**
- * Reads one threshold of the reward score budget table.
- * @param column one-based threshold column.
- * @param row budget row.
- * @return the threshold at column - 1, or zero when the column is not positive.
- * @behavior Returns one score threshold of the reward budget table for a column and row.
+ * Reads one score threshold of the reward budget table.
+ * @behavior Indexes the table by row and one based column. No state changes.
+ * @param column One based threshold column, normally the entry count 1 to 3.
+ * @param row Budget row, 0 to 4; it is not range checked.
+ * @return The threshold, or zero when the column is not positive.
  */
 s32 Join_GetJoinRankThreshold(s32 column, s32 row) {
     s32 previous = column - 1;
@@ -509,9 +519,10 @@ s32 Join_GetJoinRankThreshold(s32 column, s32 row) {
     return g_rewardScoreBudgets[row].thresholds[previous];
 }
 /**
- * Sums the points of the active join request entries, 5, 10 or 20 by variant, repeating the previous award for other variants.
- * @return the total score.
- * @behavior Returns the total score of the filled join request entries, where each entry is worth points by its variant.
+ * Totals the points of the used join request entries.
+ * @behavior Adds 5, 10 or 20 for tier 0, 1 or 2 of each entry with an id. No state changes.
+ * @return The total score.
+ * @note An entry with another tier repeats the previous award, or adds zero when there is none.
  */
 s32 Join_ScoreJoinRequestEntries(void) {
     s32 score;
@@ -539,11 +550,12 @@ s32 Join_ScoreJoinRequestEntries(void) {
     return score;
 }
 /**
- * Searches one row of the reward item table for an identifier.
- * @param row variant row to search.
- * @param id identifier to find.
- * @return the column of the first match, or zero when none matches.
- * @behavior Returns the position of an identifier within one row of the reward item table.
+ * Finds the column of a character id within one tier of the reward item table.
+ * @behavior Searches the 17 entries of the row. No state changes.
+ * @param row Tier row, 0 to 2; it is not range checked.
+ * @param id Character id to find.
+ * @return The column of the first match, or zero when none matches.
+ * @note Zero is also a valid column, so a miss cannot be told apart from it.
  */
 s32 Join_FindJoinModelIndex(s32 row, s32 id) {
     s32 i;
@@ -556,9 +568,10 @@ s32 Join_FindJoinModelIndex(s32 row, s32 id) {
     return 0;
 }
 /**
- * Frees the join options screen and clears the pointer to it.
- * @return always zero.
- * @behavior Closes the join options screen and releases its memory.
+ * Tears the join request screen down.
+ * @behavior Frees the screen block and clears g_courseOptionsScreen.
+ * @return Always zero.
+ * @hazard Handlers of this screen MUST NOT run afterwards: the screen pointer is null.
  */
 s32 Join_DestroyJoinOptionsMenu(void) {
     Cache_FreeMemory(g_courseOptionsScreen);
@@ -566,12 +579,12 @@ s32 Join_DestroyJoinOptionsMenu(void) {
     return 0;
 }
 /**
- * Advances the pulse timer and sets the selected row's highlight alpha to 150 plus 100 times the cosine of the scaled timer.
- * @param element unused menu element.
- * @param eventId unused event identifier.
- * @param delta ticks added to the pulse timer.
- * @return always zero.
- * @behavior Makes the highlight of the selected row fade in and out each frame.
+ * Pulses the highlight of the selected join request row.
+ * @behavior Adds delta to the screen timer and sets the highlight alpha of the selected row to 150 plus 100 times the cosine of the scaled timer, a range of 50 to 250.
+ * @param element Unused menu element.
+ * @param eventId Unused event identifier.
+ * @param delta Ticks added to the pulse timer.
+ * @return Always zero.
  */
 s32 Join_PulseJoinSelectionHighlight(void *element, void *eventId, s32 delta) {
     MenuWidget *node;
@@ -581,9 +594,9 @@ s32 Join_PulseJoinSelectionHighlight(void *element, void *eventId, s32 delta) {
     return 0;
 }
 /**
- * Marks the event handled, sets the menu choice result to -1 or 21 by the previous screen owner and returns to the previous screen.
- * @return always zero.
- * @behavior Leaves the join options screen, reports a result chosen by the screen that opened it and returns to that screen.
+ * Leaves the join request screen with a result chosen by the screen below it.
+ * @behavior Marks the event handled, sends menu choice result -1 when the screen below is owner 22 and 21 otherwise, and returns to the previous screen.
+ * @return Always zero.
  */
 s32 Join_RequestJoinOptionsExit(void) {
     MarkMenuEventHandled();
@@ -592,9 +605,9 @@ s32 Join_RequestJoinOptionsExit(void) {
     return 0;
 }
 /**
- * Same exit as Join_RequestJoinOptionsExit, reached through the alternate event binding.
- * @return always zero.
- * @behavior Leaves the join options screen exactly like the main exit. It is the entry used by the alternate event binding.
+ * Leaves the join request screen through the alternate event binding.
+ * @behavior Marks the event handled, sends menu choice result -1 when the screen below is owner 22 and 21 otherwise, and returns to the previous screen.
+ * @return Always zero.
  */
 s32 Join_RequestJoinOptionsExitAlternate(void) {
     MarkMenuEventHandled();
@@ -603,13 +616,13 @@ s32 Join_RequestJoinOptionsExitAlternate(void) {
     return 0;
 }
 /**
- * Moves the highlight to the previous join row, wrapping to the last, and restarts the pulse timer.
- * @param element unused menu element.
- * @param eventId unused event identifier.
- * @param eventPayload unused event data.
- * @param eventValue event value, only 1 acts.
- * @return always zero.
- * @behavior Moves the highlight up to the previous join row, wrapping to the last row, and restarts the highlight pulse.
+ * Moves the highlight to the previous join request row.
+ * @behavior On value 1 marks the event handled, hides the old row highlight and shows the previous one at alpha 255, wrapping from the first to the last used row, restarts the pulse timer and plays sound 3712.
+ * @param element Unused menu element.
+ * @param eventId Unused event identifier.
+ * @param eventPayload Unused event data.
+ * @param eventValue Event value; only 1 acts.
+ * @return Always zero.
  */
 s32 Join_SelectPreviousJoinRow(s32 element, s32 eventId, s32 eventPayload, s32 eventValue) {
     s32 prevSelection;
@@ -638,13 +651,14 @@ s32 Join_SelectPreviousJoinRow(s32 element, s32 eventId, s32 eventPayload, s32 e
     return 0;
 }
 /**
- * Moves the highlight to the next join row, wrapping to the first, and restarts the pulse timer.
- * @param unusedObject unused menu element.
- * @param unusedEvent unused event identifier.
- * @param unusedEventData unused event data.
- * @param eventValue event value, only 1 acts.
- * @return always zero.
- * @behavior Moves the highlight down to the next join row, wrapping to the first row, and restarts the highlight pulse.
+ * Moves the highlight to the next join request row.
+ * @behavior On value 1 marks the event handled, hides the old row highlight and shows the next one at alpha 255, wrapping after the last used row, restarts the pulse timer and plays sound 3712.
+ * @param unusedObject Unused menu element.
+ * @param unusedEvent Unused event identifier.
+ * @param unusedEventData Unused event data.
+ * @param eventValue Event value; only 1 acts.
+ * @return Always zero.
+ * @hazard The used row count MUST NOT be zero: it is the divisor of the wrap.
  */
 s32 Join_SelectNextJoinRow(s32 unusedObject, s32 unusedEvent, s32 unusedEventData, s32 eventValue) {
     s32 nextSelection;
@@ -672,13 +686,13 @@ s32 Join_SelectNextJoinRow(s32 unusedObject, s32 unusedEvent, s32 unusedEventDat
     return 0;
 }
 /**
- * On a type 3 event with value 0, advances the selected request's rank modulo 5, redraws it and copies the rank into the player settings when the previous owner is 22.
- * @param element unused menu element.
- * @param eventId unused event identifier.
- * @param eventData event data whose high 16 bits give the event kind.
- * @param eventValue event value, only 0 acts.
- * @return always zero.
- * @behavior Advances the selected request to the next of five ranks and redraws it, wrapping after the last.
+ * Advances the rank of the selected join request.
+ * @behavior For event kind 3 with value 0 marks the event handled, steps the entry rank through 0 to 4 with wrap and redraws the row. When the screen below is owner 22 it also copies the rank into player settings slot 7 minus the row.
+ * @param element Unused menu element.
+ * @param eventId Unused event identifier.
+ * @param eventData Event word whose high 16 bits give the event kind.
+ * @param eventValue Event value; only 0 acts.
+ * @return Always zero.
  */
 s32 Join_CycleJoinRequestRank(s32 element, s32 eventId, u32 eventData, s32 eventValue) {
     struct PlayerJoinRequestEntry *selectedEntry;
@@ -700,14 +714,14 @@ s32 Join_CycleJoinRequestRank(s32 element, s32 eventId, u32 eventData, s32 event
 }
 #if defined(VERSION_EU_X) || defined(VERSION_US_REV1)
 /**
- * Calls the join options handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
- * @param object widget the event targets.
- * @param event event identifier to match.
- * @param eventData first event argument passed to the handler.
- * @param eventValue second event argument passed to the handler.
- * @param eventContext third event argument passed to the handler.
- * @return the handler's result, or zero when none matches.
- * @behavior Routes a join options event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+ * Routes a join options event to the first handler registered for it and this widget.
+ * @behavior Walks the handler table until a null handler. A row matches when its event id equals event and its kind is the widget resource id or the wildcard 30000; the matching handler receives all five arguments. Any side effects are those of the handler.
+ * @param object Widget the event targets; MUST be non null when a row has the event id.
+ * @param event Event identifier to match.
+ * @param eventData First event argument, passed through.
+ * @param eventValue Second event argument, passed through.
+ * @param eventContext Third event argument, passed through.
+ * @return The result of the handler, or zero when no row matches.
  */
 s32 Join_DispatchJoinOptionsEvent(MenuWidget *object, s32 event, s32 eventData, s32 eventValue, s32 eventContext) {
     s32 i = 0;
@@ -1007,14 +1021,14 @@ void *g_GMenuplayerscissorrectsEncodedWords[1] = {
 #if defined(VERSION_US)
 
 /**
- * Calls the join options handler whose event matches and whose actor kind equals the actor's character or the 30000 wildcard.
- * @param actor actor the event targets.
- * @param event event identifier to match.
- * @param eventData first event argument passed to the handler.
- * @param eventValue second event argument passed to the handler.
- * @param eventContext third event argument passed to the handler.
- * @return the handler's result, or zero when none matches.
- * @behavior Routes a join options event to the first handler that matches the actor's character. Handlers that name the wildcard kind accept any actor.
+ * Routes a join options event to the first handler registered for it and this widget.
+ * @behavior Walks the handler table until a null handler. A row matches when its event id equals event and its kind is the target character field or the wildcard 30000; the matching handler receives all five arguments. Any side effects are those of the handler.
+ * @param actor Widget the event targets; MUST be non null when a row has the event id.
+ * @param event Event identifier to match.
+ * @param eventData First event argument, passed through.
+ * @param eventValue Second event argument, passed through.
+ * @param eventContext Third event argument, passed through.
+ * @return The result of the handler, or zero when no row matches.
  */
 s32 Frontend_DispatchUsJoinOptionsEvent(ActorDefinitionHeader *actor, s32 event, s32 eventData, s32 eventValue, s32 eventContext) {
     s32 index;
@@ -1037,14 +1051,14 @@ s32 Frontend_DispatchUsJoinOptionsEvent(ActorDefinitionHeader *actor, s32 event,
 #if defined(VERSION_EU)
 
 /**
- * Calls the join options handler whose event matches and whose actor kind equals the actor's character or the 30000 wildcard.
- * @param actor actor the event targets.
- * @param event event identifier to match.
- * @param eventData first event argument passed to the handler.
- * @param eventValue second event argument passed to the handler.
- * @param eventContext third event argument passed to the handler.
- * @return the handler's result, or zero when none matches.
- * @behavior Routes a join options event to the first handler that matches the actor's character. Handlers that name the wildcard kind accept any actor.
+ * Routes a join options event to the first handler registered for it and this widget.
+ * @behavior Walks the handler table until a null handler. A row matches when its event id equals event and its kind is the target character field or the wildcard 30000; the matching handler receives all five arguments. Any side effects are those of the handler.
+ * @param actor Widget the event targets; MUST be non null when a row has the event id.
+ * @param event Event identifier to match.
+ * @param eventData First event argument, passed through.
+ * @param eventValue Second event argument, passed through.
+ * @param eventContext Third event argument, passed through.
+ * @return The result of the handler, or zero when no row matches.
  */
 s32 Join_DispatchEuJoinOptionsEvent(ActorDefinitionHeader *actor, s32 event, s32 eventData, s32 eventValue, s32 eventContext) {
     s32 index;
@@ -1067,10 +1081,11 @@ s32 Join_DispatchEuJoinOptionsEvent(ActorDefinitionHeader *actor, s32 event, s32
 #if defined(VERSION_US)
 
 /**
- * Builds the three-row join request screen, shows the overlay slots, redraws each request and highlights the selected row.
- * @param root root widget of the join menu.
- * @return always zero.
- * @behavior Opens the three row join request screen with each request drawn and the selected row highlighted.
+ * Builds the join request screen with its three request rows and highlights the first one.
+ * @behavior Allocates g_courseOptionsScreen, creates the overlay node, shows resource 905 in its four slots, dims item 907 and hides it when the screen below is owner 22, records the three row widgets and the used entry count, redraws every row, activates the controller state and shows the highlight of the selected row.
+ * @param root Root widget of the join menu; it MUST contain the resources looked up here.
+ * @return Always zero.
+ * @hazard The allocation and the widget lookups are not checked for null.
  */
 s32 Join_CreateUsJoinOptionsMenu(void *root) {
     MenuWidget *item;
@@ -1117,13 +1132,14 @@ s32 Join_CreateUsJoinOptionsMenu(void *root) {
 #if defined(VERSION_US)
 
 /**
- * Steps the edited join request back to the previous model variant, wrapping across models and skipping empty ids, then copies its name, redraws it and plays a sound.
- * @param sender unused menu element.
- * @param context unused event identifier.
- * @param argument unused event data.
- * @param event event value, only 1 acts.
- * @return always zero.
- * @behavior Changes the edited join request to the previous model variant, skipping empty ids and wrapping around. The name and display refresh and a sound plays.
+ * Steps the character of the selected join request to the previous one in the reward item table.
+ * @behavior On value 1 marks the event handled. Unless the screen below is owner 22, moves the entry to the previous existing item, running through the three tiers of each of the 17 columns and wrapping, stores its tier and id, copies its name, redraws the row and plays sound 3713.
+ * @param sender Unused menu element.
+ * @param context Unused event identifier.
+ * @param argument Unused event data.
+ * @param event Event value; only 1 acts.
+ * @return Always zero.
+ * @bug The name copy indexes the tier row with the character id instead of the column; the redraw that follows overwrites the name from the correct column.
  */
 s32 Join_SelectPreviousUsJoinModel(void *sender, void *context, void *argument, s32 event) {
     s32 variant;
@@ -1158,13 +1174,14 @@ s32 Join_SelectPreviousUsJoinModel(void *sender, void *context, void *argument, 
 #if defined(VERSION_US)
 
 /**
- * Steps the edited join request forward to the next model variant, wrapping across models and skipping empty ids, then copies its name, redraws it and plays a sound.
- * @param element unused menu element.
- * @param eventId unused event identifier.
- * @param eventPayload unused event data.
- * @param event event value, only 1 acts.
- * @return always zero.
- * @behavior Changes the edited join request to the next model variant, skipping empty ids and wrapping around. The name and display refresh and a sound plays.
+ * Steps the character of the selected join request to the next one in the reward item table.
+ * @behavior On value 1 marks the event handled. Unless the screen below is owner 22, moves the entry to the next existing item, running through the three tiers of each of the 17 columns and wrapping, stores its tier and id, copies its name, redraws the row and plays sound 3713.
+ * @param element Unused menu element.
+ * @param eventId Unused event identifier.
+ * @param eventPayload Unused event data.
+ * @param event Event value; only 1 acts.
+ * @return Always zero.
+ * @bug The name copy indexes the tier row with the character id instead of the column; the redraw that follows overwrites the name from the correct column.
  */
 s32 CJoinCharacter_CycleModelSelection(void *element, void *eventId, void *eventPayload, s32 event) {
     s32 variant;
@@ -1205,10 +1222,11 @@ s32 CJoinCharacter_CycleModelSelection(void *element, void *eventId, void *event
 /* unit FRONTEND_CREATECOURSEOPTIONSMENU.CPP */
 #if defined(VERSION_US_REV1)
 /**
- * Builds the three-row join request screen, shows the overlay slots, redraws each request and highlights the selected row.
- * @param root root widget of the join menu.
- * @return always zero.
- * @behavior Opens the three row join request screen with each request drawn and the selected row highlighted.
+ * Builds the join request screen with its three request rows and highlights the first one.
+ * @behavior Allocates g_courseOptionsScreen, creates the overlay node, shows resource 905 in its four slots, dims item 907 and hides it when the screen below is owner 22, records the three row widgets and the used entry count, redraws every row, activates the controller state and shows the highlight of the selected row.
+ * @param root Root widget of the join menu; it MUST contain the resources looked up here.
+ * @return Always zero.
+ * @hazard The allocation and the widget lookups are not checked for null.
  */
 s32 Frontend_CreateCourseOptionsMenu(void *root) {
     SlotSelectionWidget *item;

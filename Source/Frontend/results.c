@@ -22,12 +22,13 @@
 
 
 /**
- * Runs the results options screen state machine each frame: slides the side panels, handles the reply from the options dialog and pulses the highlight.
- * @param element unused menu element.
- * @param eventId unused event identifier.
- * @param delta ticks added to the highlight clock.
- * @return always zero.
- * @behavior Steps the results options screen once per frame. The side panels slide, the reply of the options dialog is handled and the highlight pulses.
+ * Runs the results options screen once per frame: slides the side panels, acts on a pending menu choice reply and pulses the highlight.
+ * @behavior Consumes a ready menu choice reply first: a value other than -1 dims the item to alpha 90, marks the event handled and switches to that screen; -1 restores alpha 255 and reloads the completion flags. It then steps the screen state: slide in, flicker, idle, slide out, choice (state 8 sends result 11) or reload. The finished slide out switches to screen 3 in controller mode 4 and 7 otherwise. While idle it advances the clock and, with no reply, pulses the selected window alpha between 50 and 250.
+ * @param element Unused menu element.
+ * @param eventId Unused event identifier.
+ * @param delta Ticks added to the highlight clock while the screen is idle.
+ * @return Always zero.
+ * @invariant g_trialCatalogueScreen MUST be valid while this handler is installed.
  */
 s32 Results_AnimateResultsOptionsScreen(void *element, void *eventId, s32 delta) {
     s32 clock;
@@ -137,12 +138,12 @@ s32 Results_AnimateResultsOptionsScreen(void *element, void *eventId, s32 delta)
 
 
 /**
- * On draw event 1 in the display states, draws the player model previews inside their scissor rectangles and fades out the preview banner.
- * @param element unused menu element.
- * @param eventId unused event identifier.
- * @param event draw event, only 1 acts.
- * @return always zero.
- * @behavior Draws the player model previews inside their frames on the draw event and fades the preview banner away.
+ * Draws the player model previews inside their frames and fades the preview banner away.
+ * @behavior Acts only on event 1 in states 3, 8 and 9. It turns the menu model fill off, resets its colour to opaque white and draws one preview, or two in controller mode 2, each scissored to its rectangle. Outside mode 2, unless screen 25 owns the dispatch, it requests track selection + 601 on the 20th frame, starts the banner fade six frames later and lowers banner and shadow alpha by 30 per frame until both are hidden.
+ * @param element Unused menu element.
+ * @param eventId Unused event identifier.
+ * @param event Event code; only 1 (draw) acts.
+ * @return Always zero.
  */
 s32 Results_RenderResultsOptionsPreview(void *element, void *eventId, s32 event) {
     s32 views;
@@ -197,8 +198,9 @@ s32 Results_RenderResultsOptionsPreview(void *element, void *eventId, s32 event)
 }
 
 /**
- * Clears the owned and pending trial bits, loads the owned bits from the profile for the current controller mode and refreshes the catalogue widgets.
- * @behavior Loads which trials the current profile has finished and refreshes the catalogue to show them. No trial is pending afterwards.
+ * Reloads the completed trial bits of the selected player for the current controller mode and redraws the catalogue.
+ * @behavior Clears the 36 owned and pending bits, copies into the owned bits the profile level flags of the selected player for controller mode 1, 2, 3 or 4, and refreshes the catalogue widgets. In any other mode no bits are loaded.
+ * @invariant g_trialCatalogueScreen MUST be valid and its player index set.
  */
 void Results_LoadTrialCompletionFlags(void) {
     s32 i;
@@ -244,11 +246,12 @@ void Results_LoadTrialCompletionFlags(void) {
 
 
 /**
- * Searches the 36 trial nodes by backtracking, extending a path with the first remaining node linked to its last node.
- * @param remaining bit set of nodes not yet on the path.
- * @param path node indices ending with -1, extended in place.
- * @return always 1.
- * @behavior Searches the trial graph for a chain that visits every remaining node, building the chain in the path array. It reports whether such a chain exists.
+ * Extends a chain of linked trials, depth first, with the remaining trial nodes.
+ * @behavior Appends to the path the first remaining node linked to the last node of the path, clears its remaining bit and recurses. The arrays are modified in place and no other state changes.
+ * @param remaining Bit set of the 36 nodes not yet on the path; bits of appended nodes are cleared.
+ * @param path Node indices ending with -1; it MUST hold at least one node and have room for 36 indices plus the terminator.
+ * @return Always 1, even when no chain covers every remaining node.
+ * @bug Every return is 1, so the recursive result test always succeeds and the backtracking code that restores a node never runs.
  */
 s32 Results_FindUnlockPath(u8 *remaining, s32 *path) {
     s32 anyLeft;
@@ -308,11 +311,12 @@ const char k_ResultsUpdateresultsheadingEncodedBytes[27] =
 
 /* unit RESULTS_SETTRIALWEAPONROW.CPP */
 /**
- * Shows one weapon row: finds the row's option window, hides its child and sets the weapon icon with alpha 100.
- * @param row row index from 0 to 4.
- * @param weaponId weapon whose icon is shown.
- * @param amount zero selects the alternate window id for the row.
- * @behavior Shows one weapon row of the trial screen with the icon of the given weapon and its amount.
+ * Shows a weapon icon on one row of the weapon list.
+ * @behavior Finds the window of the row, hides its empty-row child and gives its icon child alpha 100 and the icon value of the weapon.
+ * @param row Row index, 0 to 4; a larger value selects the first window of the first list.
+ * @param weaponId Weapon whose icon is shown.
+ * @param amount Zero selects the first list of row windows, nonzero the second list; the two player listing passes the player column here.
+ * @hazard The window and its children MUST exist in the screen; the lookups are not checked for null.
  */
 void Results_SetTrialWeaponRow(u32 row, s32 weaponId, s32 amount) {
     s32 id;
@@ -364,10 +368,10 @@ void Results_SetTrialWeaponRow(u32 row, s32 weaponId, s32 amount) {
 }
 
 /**
- * Looks up the icon value for a weapon id in the main, bonus and special weapon tables.
- * @param id weapon id to find.
- * @return the icon value, or the first bonus entry when no table holds the id.
- * @behavior Returns the icon value that stands for a weapon id, searching the main, bonus and special weapon tables in turn.
+ * Maps a weapon id to its icon value.
+ * @behavior Searches the 8 entry main table, then the 4 entry bonus table and the 3 entry special table. No state changes.
+ * @param id Weapon id to find.
+ * @return The icon value of the first matching entry, or the first bonus entry when no table holds the id.
  */
 int Results_GetWeaponIconValue(int id) {
  int i;
@@ -395,8 +399,9 @@ enum { RESULTS_OPTION_329 = 329, RESULTS_OPTION_331 = 331, RESULTS_OPTION_332 = 
 
 
 /**
- * Shows the child item of each of the five option windows of the results screen.
- * @behavior Makes the child item of each of the five option windows visible.
+ * Puts the five weapon rows of the first list back into their empty look.
+ * @behavior Shows the empty-row child of each of the five row windows. Results_SetTrialWeaponRow hides that child again on the rows it fills. The second list of row windows is not touched.
+ * @invariant g_trialCatalogueScreen MUST be valid.
  */
 void CTrialCatalogue_ShowTrialOptionChildren(void) {
     s32 id = 0;
@@ -425,9 +430,10 @@ void CTrialCatalogue_ShowTrialOptionChildren(void) {
 }
 
 /**
- * Frees the trial catalogue screen, reactivates the controller state, clears the pointer and releases the cinema sequence context.
- * @return always zero.
- * @behavior Closes the trial catalogue screen, releases its memory and the cinema sequence it held, and returns control to the menu.
+ * Tears the trial catalogue screen down.
+ * @behavior Frees the screen block, activates the controller state, clears g_trialCatalogueScreen and releases the cinema sequence context.
+ * @return Always zero.
+ * @hazard Handlers of this screen MUST NOT run afterwards: the screen pointer is null.
  */
 s32 CTrialCatalogue_CloseTrialOptionsScreen(void) {
     Cache_FreeMemory(g_trialCatalogueScreen);
@@ -438,13 +444,13 @@ s32 CTrialCatalogue_CloseTrialOptionsScreen(void) {
 }
 
 /**
- * On event 3 with value 0, marks the event handled, sets the screen state to 8, dims the item and plays a sound.
- * @param first unused.
- * @param second unused.
- * @param event event word whose high 16 bits give the event kind.
- * @param value event value, only 0 acts.
- * @return always zero.
- * @behavior Moves the screen into its selection state when the confirm control is released. The item dims and a sound plays.
+ * Moves the screen into its choice state when the confirm control reports its release value.
+ * @behavior For event kind 3 with value 0 it marks the event handled, sets screen state 8, dims the item to alpha 90 and plays sound 3708. Other events do nothing.
+ * @param first Unused.
+ * @param second Unused.
+ * @param event Event word; its high 16 bits give the event kind.
+ * @param value Event value; only 0 acts.
+ * @return Always zero.
  */
 s32 CTrialCatalogue_HandleTrialOptionRelease(void *first, void *second, u32 event, s32 value) {
     ResultsOptionsScreen *state;
@@ -460,13 +466,13 @@ s32 CTrialCatalogue_HandleTrialOptionRelease(void *first, void *second, u32 even
 }
 
 /**
- * On event 1, moves the cursor to the upper neighbor of the current trial when it is owned, replays the highlight and refreshes the label, banner, heading and character preview.
- * @param parent widget tree holding the trial windows.
- * @param eventId unused event identifier.
- * @param eventPayload unused event data.
- * @param event event value, only 1 acts.
- * @return always zero.
- * @behavior Moves the cursor to the trial above the current one when the player owns it. The highlight, label, banner, heading and character preview refresh.
+ * Moves the trial cursor up.
+ * @behavior Marks the event handled. On value 1, when the upper neighbor exists and its owned bit is set, plays sound 3709, restores the old window alpha (70 pending, 170 otherwise), selects the neighbor and refreshes the label. Outside controller mode 2 it also reshows the banner, restarts its timer and updates the heading; in mode 4 it reloads the character preview.
+ * @param parent Widget tree that holds the trial windows.
+ * @param eventId Unused event identifier.
+ * @param eventPayload Unused event data.
+ * @param event Event value; only 1 moves the cursor.
+ * @return Always zero.
  */
 s32 CTrialCatalogue_SelectNeighborAbove(void *parent, s32 eventId, s32 eventPayload, s32 event) {
     s32 next;
@@ -507,13 +513,13 @@ s32 CTrialCatalogue_SelectNeighborAbove(void *parent, s32 eventId, s32 eventPayl
 }
 
 /**
- * On event 1, moves the cursor to the lower neighbor of the current trial when it is owned, replays the highlight and refreshes the label, banner, heading and character preview.
- * @param parent widget tree holding the trial windows.
- * @param eventId unused event identifier.
- * @param eventPayload unused event data.
- * @param event event value, only 1 acts.
- * @return always zero.
- * @behavior Moves the cursor to the trial below the current one when the player owns it. The highlight, label, banner, heading and character preview refresh.
+ * Moves the trial cursor down.
+ * @behavior Marks the event handled. On value 1, when the lower neighbor exists and its owned bit is set, plays sound 3709, restores the old window alpha (70 pending, 170 otherwise), selects the neighbor and refreshes the label. Outside controller mode 2 it also reshows the banner, restarts its timer and updates the heading; in mode 4 it reloads the character preview.
+ * @param parent Widget tree that holds the trial windows.
+ * @param eventId Unused event identifier.
+ * @param eventPayload Unused event data.
+ * @param event Event value; only 1 moves the cursor.
+ * @return Always zero.
  */
 s32 CTrialCatalogue_SelectNeighborBelow(void *parent, s32 eventId, s32 eventPayload, s32 event) {
     s32 next;
@@ -554,13 +560,13 @@ s32 CTrialCatalogue_SelectNeighborBelow(void *parent, s32 eventId, s32 eventPayl
 }
 
 /**
- * On event 1, moves the cursor to the left neighbor of the current trial when it is owned, replays the highlight and refreshes the label, banner, heading and character preview.
- * @param parent widget tree holding the trial windows.
- * @param eventId unused event identifier.
- * @param eventPayload unused event data.
- * @param event event value, only 1 acts.
- * @return always zero.
- * @behavior Moves the cursor to the trial left of the current one when the player owns it. The highlight, label, banner, heading and character preview refresh.
+ * Moves the trial cursor left.
+ * @behavior Marks the event handled. On value 1, when the left neighbor exists and its owned bit is set, plays sound 3709, restores the old window alpha (70 pending, 170 otherwise), selects the neighbor and refreshes the label. Outside controller mode 2 it also reshows the banner, restarts its timer and updates the heading; in mode 4 it reloads the character preview.
+ * @param parent Widget tree that holds the trial windows.
+ * @param eventId Unused event identifier.
+ * @param eventPayload Unused event data.
+ * @param event Event value; only 1 moves the cursor.
+ * @return Always zero.
  */
 s32 CTrialCatalogue_SelectNeighborLeft(void *parent, s32 eventId, s32 eventPayload, s32 event) {
     s32 next;
@@ -601,13 +607,13 @@ s32 CTrialCatalogue_SelectNeighborLeft(void *parent, s32 eventId, s32 eventPaylo
 }
 
 /**
- * On event 1, moves the cursor to the right neighbor of the current trial when it is owned, replays the highlight and refreshes the label, banner, heading and character preview.
- * @param parent widget tree holding the trial windows.
- * @param eventId unused event identifier.
- * @param eventPayload unused event data.
- * @param event event value, only 1 acts.
- * @return always zero.
- * @behavior Moves the cursor to the trial right of the current one when the player owns it. The highlight, label, banner, heading and character preview refresh.
+ * Moves the trial cursor right.
+ * @behavior Marks the event handled. On value 1, when the right neighbor exists and its owned bit is set, plays sound 3709, restores the old window alpha (70 pending, 170 otherwise), selects the neighbor and refreshes the label. Outside controller mode 2 it also reshows the banner, restarts its timer and updates the heading; in mode 4 it reloads the character preview.
+ * @param parent Widget tree that holds the trial windows.
+ * @param eventId Unused event identifier.
+ * @param eventPayload Unused event data.
+ * @param event Event value; only 1 moves the cursor.
+ * @return Always zero.
  */
 s32 CTrialCatalogue_SelectNeighborRight(void *parent, s32 eventId, s32 eventPayload, s32 event) {
     s32 next;
@@ -648,9 +654,9 @@ s32 CTrialCatalogue_SelectNeighborRight(void *parent, s32 eventId, s32 eventPayl
 }
 
 /**
- * Hides the catalogue widgets and sends menu choice result 14.
- * @return always zero.
- * @behavior Hides the catalogue and reports that the player left it.
+ * Leaves the trial catalogue without choosing a trial.
+ * @behavior Marks the event handled, hides the catalogue widgets and sends menu choice result 14.
+ * @return Always zero.
  */
 s32 CTrialCatalogue_ExitTrialCatalogue(void) {
     MarkMenuEventHandled();
@@ -660,9 +666,9 @@ s32 CTrialCatalogue_ExitTrialCatalogue(void) {
 }
 
 /**
- * Hides the catalogue widgets, stores the selected trial's stage pair as the selected stage and sends menu choice result 25.
- * @return always zero.
- * @behavior Hides the catalogue, records the selected trial's stage as the stage to play and reports that a trial was chosen.
+ * Chooses the selected trial to play.
+ * @behavior Marks the event handled, hides the catalogue widgets, stores the stage pair of the selected trial as the selected stage and sends menu choice result 25.
+ * @return Always zero.
  */
 s32 CTrialCatalogue_ConfirmTrialStage(void) {
     s32 selection;
@@ -676,14 +682,14 @@ s32 CTrialCatalogue_ConfirmTrialStage(void) {
 }
 
 /**
- * Calls the trial catalogue handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
- * @param eventObject widget the event targets.
- * @param eventId event identifier to match.
- * @param eventPayload first event argument passed to the handler.
- * @param eventValue second event argument passed to the handler.
- * @param eventExtra third event argument passed to the handler.
- * @return the handler's result, or zero when none matches.
- * @behavior Routes a catalogue event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+ * Routes a trial catalogue event to the first handler registered for it and this widget.
+ * @behavior Walks the handler table until a null handler. A row matches when its event id equals eventId and its kind is the widget resource id or the wildcard 30000; the matching handler receives all five arguments. Any side effects are those of the handler.
+ * @param eventObject Widget the event targets; MUST be non null when a row has the event id.
+ * @param eventId Event identifier to match.
+ * @param eventPayload First event argument, passed through.
+ * @param eventValue Second event argument, passed through.
+ * @param eventExtra Third event argument, passed through.
+ * @return The result of the handler, or zero when no row matches.
  */
 s32 CTrialCatalogue_DispatchCatalogueEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra) {
     TrialCatalogueEventHandlerFn *entry;
@@ -714,14 +720,14 @@ s32 CTrialCatalogue_DispatchCatalogueEvent(void *eventObject, s32 eventId, s32 e
 }
 
 /**
- * Calls the trial options handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
- * @param eventObject widget the event targets.
- * @param eventId event identifier to match.
- * @param eventPayload first event argument passed to the handler.
- * @param eventValue second event argument passed to the handler.
- * @param eventExtra third event argument passed to the handler.
- * @return the handler's result, or zero when none matches.
- * @behavior Routes a trial options event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+ * Routes a trial options event to the first handler registered for it and this widget.
+ * @behavior Walks the handler table until a null handler. A row matches when its event id equals eventId and its kind is the widget resource id or the wildcard 30000; the matching handler receives all five arguments. Any side effects are those of the handler.
+ * @param eventObject Widget the event targets; MUST be non null when a row has the event id.
+ * @param eventId Event identifier to match.
+ * @param eventPayload First event argument, passed through.
+ * @param eventValue Second event argument, passed through.
+ * @param eventExtra Third event argument, passed through.
+ * @return The result of the handler, or zero when no row matches.
  */
 s32 CTrialCatalogue_DispatchOptionsEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra) {
     TrialOptionsEventHandlerFn *entry;
@@ -753,9 +759,10 @@ s32 CTrialCatalogue_DispatchOptionsEvent(void *eventObject, s32 eventId, s32 eve
 
 /* unit RESULTS_CREATERESULTSOPTIONSSCREEN.CPP */
 /**
- * Maps a resource id of the results options screen to the id used by the current version.
- * @param id resource id of the US layout.
- * @return the id shifted for this version.
+ * Converts a US resource id of the results options screen to the id of the built version.
+ * @behavior Subtracts 2 on de, adds 4 on eu-x and keeps the id elsewhere. No state changes.
+ * @param id Resource id in the US numbering.
+ * @return The id in the numbering of this build.
  */
 static inline s32 resultsRes(s32 id) {
 #if defined(VERSION_DE)
@@ -778,10 +785,11 @@ struct GameOptions {
     u8 mode;
 };
 /**
- * Builds the results options screen: slides its two side panels in over four frames, finds the first active player, clears pending flags and runs the per-mode setup.
- * @param rootWidget root widget of the screen.
- * @return always zero.
- * @behavior Opens the results options screen with its side panels sliding in. The first active player is selected and the setup for the controller mode runs.
+ * Builds the results options screen with its side panels about to slide in.
+ * @behavior Allocates and publishes g_trialCatalogueScreen, creates the overlay node and flicker widget, moves both side panels off screen for a four frame slide and selects the first active player, or 0. It deactivates players marked for clearing, loads completion flags, picks the suggested trial, resets the menu choice reply to -1, sets up the preview banner, weapon rows and heading by controller mode, and plays sound 3704.
+ * @param rootWidget Root widget of the screen; it MUST contain the panel, item and label resources looked up here.
+ * @return Always zero.
+ * @hazard The allocation and the widget lookups are not checked for null.
  */
 s32 Results_CreateResultsOptionsScreen(MenuWidget *rootWidget) {
     ResultsOptionsScreen *screen;
@@ -892,9 +900,10 @@ s32 Results_CreateResultsOptionsScreen(MenuWidget *rootWidget) {
 #endif
 
 /**
- * Starts a model preview for each of the first two active players, using each character's portrait record.
- * @return always zero.
- * @behavior Starts a model preview for each of the first two active players, using that player's character portrait.
+ * Starts the character model previews of the first two active players.
+ * @behavior Sets the menu model flag, deactivates the controller state, clears the flag that records its reactivation and initialises one preview per active player, up to two, with the portrait scale, position, distance and light of that character.
+ * @return Always zero.
+ * @invariant g_trialCatalogueScreen MUST be valid.
  */
 s32 Results_ShowResultsPlayerModels(void) {
     s32 shown;
@@ -949,8 +958,9 @@ done:
    is -1. The identifiers are passed as their low halfword, and the loop walks a manual byte offset
    so the table address is not hoisted. */
 /**
- * Hides every widget named by the 64 entries of the arena compatibility table.
- * @behavior Hides every widget of the trial catalogue.
+ * Hides the whole trial catalogue.
+ * @behavior Hides every widget named by the 64 entries of the arena compatibility table: the first two ids of each entry and the third unless it is -1.
+ * @invariant g_trialCatalogueScreen MUST be valid and its root widget tree MUST contain those ids.
  */
 void Results_HideTrialCatalogueWidgets(void) {
     s32 absentResource;
@@ -976,9 +986,10 @@ void Results_HideTrialCatalogueWidgets(void) {
 
 
 /**
- * Finds the catalogue stage whose id matches a resource key.
- * @param resourceKey id to look for.
- * @return the stage index, or zero when none matches.
+ * Finds the catalogue index of a stage id.
+ * @behavior Searches the 36 catalogue stages. No state changes.
+ * @param resourceKey Stage id to look for.
+ * @return The stage index, or zero when none matches.
  */
 static inline s32 Results_FindTrialCatalogueStageIndex(s32 resourceKey) {
     s32 index;
@@ -992,8 +1003,10 @@ static inline s32 Results_FindTrialCatalogueStageIndex(s32 resourceKey) {
 }
 
 /**
- * Rebuilds the catalogue display: hides all entries, shows those available to the player and sets each one's alpha by whether it is owned or pending.
- * @behavior Redraws the trial catalogue so only the trials open to the player show. Owned trials appear solid and pending ones appear dimmed.
+ * Redraws the trial catalogue so that only the trials open to the player show, each shaded by its progress.
+ * @behavior Hides everything, then treats every trial as available, except in controller mode 1 where only trial 0 and the trials some preset of the player character unlocks are. Available entries show at alpha 20. It marks trials unlocked by completed ones as pending, adds pending bits to the owned bits and sets completed entries to alpha 170 and pending ones to 70.
+ * @note After this call the owned bits mean selectable trials: completed ones plus pending ones.
+ * @hazard The preset lookup of controller mode 1 is not checked for null.
  */
 void Results_RefreshTrialCatalogueWidgets(void) {
     u8 availableFlags[8];
@@ -1084,8 +1097,9 @@ void Results_RefreshTrialCatalogueWidgets(void) {
 
 
 /**
- * In controller mode 4, fills the weapon rows for the selected trial and starts a model preview of its character.
- * @behavior Shows the weapons and character model of the selected trial. It only acts in the controller mode that offers trials.
+ * Shows the weapons and character model of the selected trial.
+ * @behavior Only in controller mode 4: fills the weapon rows from the level data of the selected trial, stores the trial character in the selected player settings and starts a model preview of it in the first panel.
+ * @invariant g_trialCatalogueScreen MUST be valid with its selection and player set.
  */
 void Results_RefreshTrialCharacterPreview(void) {
     CVector3 scale;
@@ -1143,8 +1157,9 @@ enum { HEADING_ITEM = 339, NAME_PHRASE = 105, TIME_PHRASE = 61, TIME_ITEM = 342 
 
 
 /**
- * Sets the results heading text and, by controller mode, the character name or the best time of the selected trial.
- * @behavior Sets the heading text of the results screen. It shows the character name or the best time of the selected trial, depending on the controller mode.
+ * Writes the heading of the trial catalogue for the current controller mode.
+ * @behavior Points the heading widget at the screen heading buffer. Mode 1 writes the character phrase with the character name. Mode 3 shows the time widget with the best time of the selected trial, or the preset time when none is saved, and writes the time trial heading. Mode 4 writes the frag fest heading. eu and eu-x pick strings by language.
+ * @hazard The heading and time buffers hold 50 bytes and the copies are not bounded.
  */
 void Results_UpdateResultsHeading(void) {
     Shared_Game *settings;
@@ -1187,9 +1202,10 @@ void Results_UpdateResultsHeading(void) {
 
 
 /**
- * Marks the trials a completed trial unlocks as pending when they are not yet owned, using the preset for the current mode.
- * @param trialBits trial whose unlocks are marked.
- * @behavior Flags the trials unlocked by a finished trial as pending. Trials the player already owns stay as they are.
+ * Flags the trials that completing one trial unlocks.
+ * @behavior Reads the preset of the trial for the controller mode and player character and sets the pending bit of each of its up to four follow-up trials whose owned bit is clear.
+ * @param trialBits Trial index, passed in a pointer typed parameter; callers pass an integer.
+ * @hazard The preset lookup is not checked for null.
  */
 void Results_MarkLinkedTrialsAvailable(void *trialBits) {
     struct Shared_Game *globals;
@@ -1243,8 +1259,10 @@ preset_selected:
 
 /* unit RESULTS_SELECTSUGGESTEDTRIAL.CPP */
 /**
- * Selects the trial the last won trial suggests next, or the previously selected one when it was not won.
- * @behavior Moves the cursor to the trial suggested by the last won trial. When the last trial was not won the earlier selection stays.
+ * Places the catalogue cursor on the trial that follows the last one played.
+ * @behavior Selects the last selected level. When its owned bit is set and the human won, moves to the first follow-up trial of its preset for the current mode, or to trial 0 when it names none. Only the screen selection changes.
+ * @bug The range checks reject indices from 37 up although the catalogue has 36 trials, so index 36 is accepted.
+ * @hazard The preset lookup is not checked for null.
  */
 void Results_SelectSuggestedTrial(void) {
     CGameStatus *state;
@@ -1325,8 +1343,9 @@ void Results_SelectSuggestedTrial(void) {
 /* Enumerates the eight item identifiers of the record Scene_GetBlLevelData finds for a key and registers each nonzero identifier above 0x4C3 through Results_SetTrialWeaponRow, translated by 0x4C3 and numbered in order. */
 
 /**
- * Copies the selected trial's level name, in upper case, into the selection label.
- * @behavior Shows the name of the selected trial's level in capitals on the selection label.
+ * Shows the level name of the selected trial in capitals.
+ * @behavior Copies up to 63 bytes of the level name, upper cases it into the screen text buffer and points the label widget at that buffer.
+ * @invariant g_trialCatalogueScreen MUST be valid with its label widget set.
  */
 void Results_RefreshTrialSelectionLabel(void) {
     char buffer[64];
@@ -1337,10 +1356,11 @@ void Results_RefreshTrialSelectionLabel(void) {
 }
 
 /**
- * Finds the catalogue stage whose id matches.
- * @param id id to look for.
- * @return the stage index, or zero when none matches.
- * @behavior Returns the catalogue position of the stage with the given id.
+ * Finds the catalogue position of a stage id.
+ * @behavior Searches the 36 catalogue stages. No state changes.
+ * @param id Stage id to look for.
+ * @return The stage index, or zero when none matches.
+ * @note Zero is also the index of the first stage, so a miss cannot be told apart from it.
  */
 s32 Results_FindTrialValueIndex(s32 id) {
     s32 i;
@@ -1354,11 +1374,11 @@ s32 Results_FindTrialValueIndex(s32 id) {
 }
 
 /**
- * Tells whether two stage ids are the same or form a pair in the arena compatibility table.
- * @param a first stage id.
- * @param b second stage id.
- * @return 1 when they are linked, otherwise 0.
- * @behavior Returns nonzero when two stage ids are the same stage or a linked pair.
+ * Tells whether one trial stage links to another.
+ * @behavior Compares the ids and searches the first two words of the 64 compatibility entries for the ordered pair. No state changes.
+ * @param a Stage id the link starts from.
+ * @param b Stage id the link leads to.
+ * @return 1 when the ids are equal or the pair (a, b) is listed, otherwise 0; the reversed pair does not count.
  */
 s32 Results_IsUnlockLinked(s32 a, s32 b) {
     s32 i;
@@ -1375,8 +1395,9 @@ s32 Results_IsUnlockLinked(s32 a, s32 b) {
 }
 
 /**
- * Makes the preview banner and its shadow fully opaque, shows both and clears the blinking flag.
- * @behavior Shows the preview banner and its shadow at full opacity without blinking.
+ * Brings the preview banner back at full strength.
+ * @behavior Sets banner and shadow alpha to 255, shows both and clears the fading flag.
+ * @invariant The banner widgets MUST have been set up, which screen creation does only in controller modes 1, 3 and 4.
  */
 void Results_ShowTrialPreviewBanner(void) {
     (g_trialCatalogueScreen->banner)->alpha = 0xFF;
@@ -1387,8 +1408,9 @@ void Results_ShowTrialPreviewBanner(void) {
 }
 
 /**
- * Lists the weapons owned by the first two enabled players as weapon rows, skipping weapon 0.
- * @behavior Lists the weapons owned by the first two enabled players as weapon rows. The empty first weapon is left out.
+ * Lists the weapons of the first two enabled players side by side.
+ * @behavior For each of the first two enabled players of the four, shows every owned weapon from 1 to 21 on successive rows of that player list. Weapon 0 is left out.
+ * @note The row number is not capped: a sixth or later weapon is drawn on the first window of the first list.
  */
 void Results_FillTwoPlayerWeaponRows(void) {
     Shared_Game *st;
@@ -1418,8 +1440,9 @@ void Results_FillTwoPlayerWeaponRows(void) {
 }
 
 /**
- * Rebuilds the weapon rows from the selected player's character model, listing the weapons the player's profile has unlocked.
- * @behavior Lists the weapons of the selected player's character that the profile has unlocked as weapon rows.
+ * Lists the weapons of the selected character that the player profile has unlocked.
+ * @behavior Empties the rows, then walks the eight item slots of the character definition and adds a row for each weapon item, from id 1219 up, other than weapon 0 that the profile has unlocked.
+ * @hazard The character definition lookup is not checked for null.
  */
 void Results_FillProfileWeaponRows(void) {
     struct Model *model;
@@ -1445,8 +1468,9 @@ void Results_FillProfileWeaponRows(void) {
 }
 
 /**
- * Rebuilds the weapon rows from the weapons the selected player owns, skipping weapon 0.
- * @behavior Lists the weapons the selected player owns as weapon rows. The empty first weapon is left out.
+ * Lists the weapons the selected player owns.
+ * @behavior Empties the rows, then adds a row for each owned weapon from 1 to 21 of the selected player settings. Weapon 0 is left out.
+ * @note The row number is not capped: a sixth or later weapon is drawn on the first window.
  */
 void Results_FillSelectedPlayerWeaponRows(void) {
     s32 count;
@@ -1467,9 +1491,10 @@ void Results_FillSelectedPlayerWeaponRows(void) {
 }
 
 /**
- * Rebuilds the weapon rows from the eight item ids of the level data for a trial, skipping weapon 0.
- * @param key trial key used to find the level data.
- * @behavior Lists the weapons that the level data preset gives for a trial as weapon rows. The empty first weapon is left out.
+ * Lists the weapons a trial provides.
+ * @behavior Empties the rows, then adds a row for each of the eight level data items from id 1219 up other than weapon 0. The profile is not consulted.
+ * @param key Trial index used to find the level data.
+ * @hazard The level data lookup is not checked for null.
  */
 void Results_FillTrialPresetWeaponRows(s32 key) {
     RecordFrontendFillTrialPresetWeaponRows *record;
@@ -1497,9 +1522,10 @@ void Results_FillTrialPresetWeaponRows(s32 key) {
 
 
 /**
- * Handles the focused results element unless the screen image is busy: restarts the match, opens the pak screen or leaves the results, by controller mode.
- * @return always zero.
- * @behavior Acts on the focused results element. Depending on the controller mode it restarts the match, opens the pak screen or leaves the results. The call is ignored while the screen image is busy.
+ * Acts on the focused element of the results menu.
+ * @behavior Marks the event handled and does nothing more while the screen image is transitioning. Otherwise it clears the pause flag and acts on the focused element: replay starts the image transition in controller mode 0, else clears the replay and exit flags and switches to screen 15; the pak entry sets pak screen phase 5 and switches to screen 19; leave sends result 33 during a cup, else switches to screen 20 in mode 0 and 15 otherwise.
+ * @return Always zero.
+ * @note The three element ids are 567, 568 and 572 on us, us-rev1 and eu, 4 lower on de and 5 higher on eu-x.
  */
 s32 Frontend_ActivateResultsAction(void) {
     s32 *paused;
@@ -1560,9 +1586,9 @@ s32 Frontend_ActivateResultsAction(void) {
 }
 
 /**
- * Marks the menu event as handled.
- * @return always zero.
- * @behavior Swallows the event so no other handler sees it.
+ * Swallows a results screen event.
+ * @behavior Marks the current menu event handled and does nothing else.
+ * @return Always zero.
  */
 s32 Frontend_ConsumeResultsEvent(void) {
     MarkMenuEventHandled();
@@ -1570,13 +1596,13 @@ s32 Frontend_ConsumeResultsEvent(void) {
 }
 
 /**
- * When the fourth argument is 1, scrolls the result rows back one step if not at the start.
- * @param first unused.
- * @param second unused.
- * @param third unused.
- * @param fourth event value, only 1 acts.
- * @return always zero.
- * @behavior Scrolls the result rows back by one step when the control is pressed. Nothing happens at the first row.
+ * Scrolls the result rows back by one.
+ * @behavior On value 1 marks the event handled and, unless the first row is already shown, moves the window up one row and refills the rows.
+ * @param first Unused.
+ * @param second Unused.
+ * @param third Unused.
+ * @param fourth Event value; only 1 acts.
+ * @return Always zero.
  */
 s32 Frontend_ScrollResultsBackward(void *first, void *second, void *third, s32 fourth) {
     MatchScoreScreen *state;
@@ -1594,13 +1620,13 @@ s32 Frontend_ScrollResultsBackward(void *first, void *second, void *third, s32 f
 }
 
 /**
- * When the fourth argument is 1, scrolls the result rows forward one step while more than four rows remain below.
- * @param first unused.
- * @param second unused.
- * @param third unused.
- * @param fourth event value, only 1 acts.
- * @return always zero.
- * @behavior Scrolls the result rows forward by one step when the control is pressed. Nothing happens once the last four rows are in view.
+ * Scrolls the result rows forward by one.
+ * @behavior On value 1 marks the event handled and, while rows remain below the four shown, moves the window down one row and refills the rows.
+ * @param first Unused.
+ * @param second Unused.
+ * @param third Unused.
+ * @param fourth Event value; only 1 acts.
+ * @return Always zero.
  */
 s32 Frontend_ScrollResultsForward(void *first, void *second, void *third, s32 fourth) {
     MatchScoreScreen *state;
@@ -1620,14 +1646,14 @@ s32 Frontend_ScrollResultsForward(void *first, void *second, void *third, s32 fo
 }
 
 /**
- * Calls the results handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
- * @param eventObject widget the event targets.
- * @param eventId event identifier to match.
- * @param eventPayload first event argument passed to the handler.
- * @param eventValue second event argument passed to the handler.
- * @param eventExtra third event argument passed to the handler.
- * @return the handler's result, or zero when none matches.
- * @behavior Routes a results screen event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+ * Routes a results screen event to the first handler registered for it and this widget.
+ * @behavior Walks the handler table until a null handler. A row matches when its event id equals eventId and its kind is the widget resource id or the wildcard 30000; the matching handler receives all five arguments. Any side effects are those of the handler.
+ * @param eventObject Widget the event targets; MUST be non null when a row has the event id.
+ * @param eventId Event identifier to match.
+ * @param eventPayload First event argument, passed through.
+ * @param eventValue Second event argument, passed through.
+ * @param eventExtra Third event argument, passed through.
+ * @return The result of the handler, or zero when no row matches.
  */
 s32 Frontend_DispatchResultsEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra) {
     ResultsEventHandler *entry;
