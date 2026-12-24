@@ -70,9 +70,13 @@
 
 
 /**
- * Steps a route cursor one frame forward or backward along its clip, wrapping a looping clip and reversing a ping pong clip at the ends.
- * @param cursor Route cursor with the clip, frame and state.
- * @behavior A route cursor walks its path one frame per call, loops at the end of a looping path and turns around on a ping pong path.
+ * Steps a route cursor one frame along its platform route, looping or turning around at the ends.
+ * @behavior Looks up the route record for cursor->clip in g_world and copies frame into previous. States 1 and 2
+ * set state to 1 and increment frame; states 3 and 4 set state to 3 and decrement it. Past an end, clip mode 1
+ * wraps to the other end; mode 0 reflects to the second frame from that end and flips the direction state. Any
+ * other state changes only previous.
+ * @param cursor Route cursor holding the route index, current and previous frame, and direction state.
+ * @hazard A clip mode other than 0 or 1 leaves frame outside the route once it passes an end.
  */
 void Playerai_AdvanceRouteCursor(Cursor *cursor) {
     Clip *clip;
@@ -122,11 +126,12 @@ void Playerai_AdvanceRouteCursor(Cursor *cursor) {
 
 
 /**
- * Starts a route cursor at the clip frame nearest to a position.
- * @param cursorState Route cursor state to initialize.
- * @param initialState Clip index.
- * @param position Position to find the nearest frame to.
- * @behavior A new route cursor begins at the point of its path that lies closest to the given position.
+ * Starts a forward-moving route cursor at the route frame nearest to a position.
+ * @behavior Sets state to 1, stores the route index in clip, sets frame from Scene_FindNearestRouteFrame on
+ * g_world and clears previous to 0.
+ * @param cursorState Route cursor to initialize.
+ * @param initialState Platform route index, stored in clip (not a direction state).
+ * @param position World position to search from.
  */
 void Playerai_InitializeRouteCursor(RouteCursorState *cursorState, s32 initialState, void *position) {
     cursorState->state = 1;
@@ -138,19 +143,22 @@ void Playerai_InitializeRouteCursor(RouteCursorState *cursorState, s32 initialSt
 
 /**
  * Returns the route point at the cursor's current frame.
+ * @behavior Returns Scene_GetPlatformRoutePoint of g_world for cursor->clip and cursor->frame.
  * @param cursor Route cursor.
- * @return The route point.
- * @behavior The caller gets the point the cursor stands on now.
+ * @return Pointer into the route's point table.
+ * @hazard Neither the route index nor the frame is range checked.
  */
 ApproachLocation *Playerai_GetRouteCursorPoint(Cursor *cursor) {
     return Scene_GetPlatformRoutePoint(&g_world, cursor->clip, cursor->frame);
 }
 
 /**
- * Returns the route point at the cursor's previous frame.
+ * Returns the route point at the cursor's previous frame, despite the name.
+ * @behavior Returns Scene_GetPlatformRoutePoint of g_world for cursor->clip and cursor->previous, the frame held
+ * before the last advance (0 right after initialization).
  * @param cursor Route cursor.
- * @return The route point at the previous frame.
- * @behavior The caller gets the point one frame behind the cursor, which is where a cursor moving the other way would step.
+ * @return Pointer into the route's point table.
+ * @hazard Neither the route index nor the frame is range checked.
  */
 void *Playerai_GetRouteCursorNextPoint(Cursor *cursor) {
     return Scene_GetPlatformRoutePoint(&g_world, cursor->clip, cursor->previous);
@@ -158,8 +166,8 @@ void *Playerai_GetRouteCursorNextPoint(Cursor *cursor) {
 
 /**
  * Sets a compact animation state record to its defaults.
+ * @behavior Writes active = 1, state = 0, cursor = 0, flags = 0 and clip = -1.
  * @param record Record to initialize.
- * @behavior A fresh animation record starts from a known default, with nothing playing.
  */
 void Playerai_InitializeCompactAnimationState(CompactAnimationState *record) {
     record->active = 1;
@@ -170,10 +178,10 @@ void Playerai_InitializeCompactAnimationState(CompactAnimationState *record) {
 }
 
 /**
- * Empty weapon effect hook that reserves the original stack frame.
- * @param effect Effect, unused.
- * @param player Player, unused.
- * @behavior Does nothing, so a weapon effect that uses it adds no extra step.
+ * Provides an empty weapon effect hook.
+ * @behavior Does nothing; it only reserves a 16 byte stack frame.
+ * @param effect Weapon effect record, unused.
+ * @param player Owning player, unused.
  */
 void Playerai_EmptyWeaponEffectHook(void *effect, void *player) {
     char unusedStackPadding[0x10]; /* reserves the original stack frame size */
@@ -181,10 +189,14 @@ void Playerai_EmptyWeaponEffectHook(void *effect, void *player) {
 
 
 /**
- * Draws an animated sprite model in front of the camera view with its own matrix and lighting.
- * @param object Animated sprite with the model, scale and position.
- * @param camera Gameplay camera whose view rectangle is cleared and drawn into.
- * @behavior An animated sprite model appears in front of the camera, lit and placed by its own matrix.
+ * Draws a player's animated effect model into a camera view with its own matrix and fixed lighting.
+ * @behavior Invalidates material keys and returns if the model is 0 or active is 0. Otherwise appends
+ * perspective and bilinear commands to g_displayListCursor, clears the depth rectangle of the camera view, builds
+ * a scale, yaw, pitch and translate matrix, and stores it in fixed point inside the object, in the slot chosen by
+ * g_lightingBufferIndex. Video mode index 2 rescales it first. Queues the model with g_playerModelLighting,
+ * flushes the batch, then resets color dither and the alpha override.
+ * @param object AnimationSprite record with model, active flag, scale, angles, position and matrix buffers.
+ * @param camera GameplayCamera whose view rectangle is used.
  */
 void Playerai_DrawAnimatedSprite(char *object, char *camera) {
     f32 first[16];
@@ -247,26 +259,30 @@ void Playerai_DrawAnimatedSprite(char *object, char *camera) {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /**
- * Returns the text for the current language from a text table, or the single text outside the European builds.
- * @param text Text or table of texts.
- * @param settings Menu settings with the language.
- * @return The selected text.
+ * Selects the current language's string from a per-language text pointer table (European builds).
+ * @behavior Returns entry settings->language of the pointer table at text.
+ * @param text Table of string pointers, one per language.
+ * @param settings Menu settings supplying the language index.
+ * @return The selected string.
+ * @hazard The language index is not range checked.
  */
 static inline char *reactionText(void *text, MenuSettings *settings) { return ((char **)text)[settings->language]; }
 #else
 /**
- * Returns the text for the current language from a text table, or the single text outside the European builds.
- * @param text Text or table of texts.
- * @param settings Menu settings with the language.
- * @return The selected text.
+ * Reads the string from a single-entry text pointer slot (non-European builds).
+ * @behavior Returns the first pointer stored at text; the language setting is ignored.
+ * @param text Slot holding a string pointer.
+ * @param settings Menu settings, unused.
+ * @return The string.
  */
 static inline char *reactionText(void *text, MenuSettings *settings) { return *(char **)text; }
 #endif
 
 
 /**
- * Advances a message index through four slots.
- * @param next Index to advance in place.
+ * Advances a message slot index around the four-entry message ring.
+ * @behavior Increments the value and reduces it modulo 4.
+ * @param next Slot index updated in place.
  */
 static inline void nextMessage(s32 *next) {
     (*next)++;
@@ -274,11 +290,16 @@ static inline void nextMessage(s32 *next) {
 }
 
 /**
- * Posts the kill and death messages of frag tag and capture the flag kills to the killer and victim views.
- * @param killer Player that scored the kill.
- * @param victim Player that died.
- * @param interaction Interaction, unused.
- * @behavior The killer and the victim each see an on screen message for frag tag and capture the flag kills.
+ * Posts the frag tag or capture the flag kill messages to the dead player's and the scorer's views.
+ * @behavior Returns unless the match is local. For two different players it returns unless the first one's
+ * profile byte 0x8F (the frag tag or flag marker) is set, and unless frag tag or capture the flag is on. It formats
+ * "tagged by" or "killed by" plus a name, and "you tagged" plus a name, into each player's four-slot message
+ * ring; capture the flag adds one follow-up line each. Messages are posted only where the player has a view.
+ * Finally advances the second player's messageNext, also when killer equals victim.
+ * @param killer Despite the name, the player who died (the only caller passes the damaged player).
+ * @param victim Despite the name, the player credited with the kill.
+ * @param interaction Damage packet, unused.
+ * @note Capture the flag reuses the frag tag "you tagged" string for the scorer.
  */
 void Player_PostKillMessages(Shared_ReactionPlayer *killer, Shared_ReactionPlayer *victim, Shared_ReactionInteraction *interaction) {
     MenuSettings *settings = &g_frontendScreenStatus.settings;
@@ -324,11 +345,19 @@ void Player_PostKillMessages(Shared_ReactionPlayer *killer, Shared_ReactionPlaye
 
 
 /**
- * Applies a damage packet to the damaged player: handles special sources, stun and healing, credits the attacker and records scores and statistics.
- * @param attacker Reaction actor that holds the damaged player.
+ * Applies a damage packet to a player and, on death, records kill statistics and scores.
+ * @behavior Does nothing during cinema or when g_gameSettings.flags bit 0 is set. Some projectile types only
+ * stun and return, add stun, heal (reactionFlags 0x1000) or zero the damage. Otherwise calls
+ * Playerai_CreditDamageSource and Player_ApplyPlayerDamage, sets hitDirection, counts g_playerHitCounts and
+ * marks a bot's lastAttacker. On the first processed death with a credited player it updates kill and death
+ * tables, kill history, lastKiller, scores, g_teamScores and navigation node counters, posts messages and
+ * retires the victim's particles. A suicide lowers the score; frag tag and flag modes keep the team score.
+ * @param attacker Actor record of the DAMAGED player (its player field takes the damage).
  * @param damageState Damage state, unused.
- * @param packet Interaction packet with the damage and source.
- * @behavior A hit changes the victim's health, stun or healing by the packet, and the attacker earns credit for it.
+ * @param packet Damage packet with source object, amount and flags; its amount may be rewritten.
+ * @hazard packet is tested for NULL but then dereferenced by the normal damage path anyway.
+ * @bug A killing hit from projectile type 1003 or 1046 increments special_hits through the credited player
+ * without checking that one was found.
  */
 void Playerai_ApplyDamagePacket(struct Shared_ReactionActor *attacker, void *damageState, struct Shared_ReactionInteraction *packet) {
     f32 facingSine;
@@ -728,11 +757,15 @@ reaction_statistics_done:
 
 
 /**
- * Draws a player's body, with a ghost or tint effect when active, and its held weapon model.
- * @param actor Level actor with the controller and matrices.
- * @param animationContext Animation context passed to the tinted draw.
- * @param context Draw context with the model.
- * @behavior A player appears as a body and a held weapon, ghosted or tinted while those effects are on.
+ * Draws a player's body, with stun, tint or overlay effects, followed by its held weapon model.
+ * @behavior While cooldown (stun) is positive, draws the body with a green (flags 0x4000) or blue model fill and
+ * returns the fill globals and flag 0x8000 to normal. Otherwise skips dead tagged or overkilled players in local
+ * matches, then draws tinted (flags 0x20) or normal plus a color overlay while opacity is positive. Sets
+ * actor->team to the frag tag skin or definition default. The weapon is drawn unless the state is 15, 17 or 18,
+ * the player is tagged in frag tag, dead, flags 0x20, or uses the frag tag model.
+ * @param actor Player's level actor; controller points to the player.
+ * @param animationContext Passed to Player_DrawTintedPlayer.
+ * @param context Draw context holding the body model.
  */
 void Player_DrawPlayerBodyAndWeapon(LevelActor *actor, s32 animationContext, Draw *context)
 {
@@ -814,9 +847,12 @@ weapon:
 }
 
 /**
- * Clears a player's movement, aim and bob state, initializes its controller input and sets player state 2.
- * @param playerObject Player to initialize.
- * @behavior A new player starts still, aiming straight ahead with no bob, and begins in the standing state.
+ * Resets a player's movement, aim, bob and camera state and binds its controller profile.
+ * @behavior Initializes the tuning block with g_botControllerProfile for computer players or
+ * g_controllerProfiles[slot] otherwise. Clears motion, pitch, sway, crouch, charge and controller fields, sets
+ * baseHeight from the owner height, copies pos into previousPosition and previousTarget, takes heightDelta from
+ * the definition (0 without one), requests player state 2 and clears profile->roundFlags[0].
+ * @param playerObject Player to initialize; its profile MUST be valid.
  */
 void Playerai_InitializeMovementAndAim(void *playerObject) {
     struct Player *player = playerObject;
@@ -925,10 +961,12 @@ void Playerai_InitializeMovementAndAim(void *playerObject) {
 
 
 /**
- * Searches up to three weapon class entries for one that holds the effect.
- * @param entries Weapon class entry table.
+ * Tests whether any of a weapon's fire class records belongs to an effect.
+ * @behavior Scans up to three record pointers, stopping at the first NULL, and compares each record's third
+ * halfword with the effect id.
+ * @param entries Table of up to three fire record pointers.
  * @param effect Effect id to find.
- * @return 1 when found, otherwise 0.
+ * @return 1 when a record matches, otherwise 0.
  */
 static __inline__ s32 containsFire(s16 **entries, s32 effect) {
  s32 i = 0; s16 **p = entries;
@@ -940,10 +978,14 @@ static __inline__ s32 containsFire(s16 **entries, s32 effect) {
  return 0;
 }
 /**
- * Spawns the effect group of a weapon fire effect, consuming ammo, advancing the fire animation and counting the shot.
- * @param aimPlayer Player that fires.
- * @param effect Fire effect id.
- * @behavior Firing a weapon spawns its effects, spends ammo, advances the fire animation and counts the shot.
+ * Fires a weapon effect for a player, spending ammo, advancing the fire animation and counting the shot.
+ * @behavior Returns for states below 2, 16 and 17. Ammo is spent when the effect matches the weapon's fire
+ * records, or for weapons 0 and 16 (which spend none); an emptied weapon whose slot type is 3 or 7 is removed.
+ * That path also advances the fire animation or consumes its timer and clears firing. Always spawns the group
+ * with Particle_SpawnEffectGroup, decrements shots for effects 1044 and 1069 and increments g_playerCountedShots
+ * except for weapons 9, 20 and 21. Some effect ids leave weaponActionMode set to 1.
+ * @param aimPlayer Firing player.
+ * @param effect Effect group id.
  */
 void Playerai_DispatchWeaponFireEffect(AimPlayer *aimPlayer, s32 effect) {
 
@@ -1052,9 +1094,13 @@ spawn:
 
 
 /**
- * Resets a player's ammo and weapon actions for a round and chooses the starting weapon and its animation table.
+ * Resets a player's ammo and weapon slots for a round and selects the starting weapon.
+ * @behavior Clears the ammo and owned flags. In local matches with a definition, applies the profile, level or
+ * option unlocks by controllerMode, first emptying slots 1 to 21 unless a tagged frag tag player. Gives ammo
+ * 100/100/50 without a definition, else 50. Selects weapon 16 (state 17), 17 (state 18), 0 (tagged in frag tag),
+ * the definition loadout for computer players, or the first slot marked 1. In local matches loads the weapon
+ * animation table and count.
  * @param player Player to reset.
- * @behavior A round starts with the player's ammo and weapons refilled and its first weapon in hand.
  */
 void Player_ResetPlayerWeapons(struct Player *player) {
     Shared_Game *game;
@@ -1150,12 +1196,15 @@ void Player_ResetPlayerWeapons(struct Player *player) {
 }
 
 /**
- * Places the player at a level spawn point, choosing the one farthest from other players in multiplayer, and updates its navigation cell.
+ * Moves a player to a spawn point matching a key and refreshes its floor and navigation cell.
+ * @behavior Stops the player's sounds and resets its controller profile mode. In local matches picks, from up to
+ * 32 matching points, the one farthest from its nearest player. Otherwise uses the first match; if that lies in
+ * another link sequence, or nothing matches, calls Scene_SetSelection. On placement writes position, yaw and
+ * floor and calls Player_InitActorHudState. Always stores the nearest navigation point in the AI controller.
  * @param player Player to place.
- * @param model Spawn key to look up.
- * @param scale Scale value passed to the selection fallback.
- * @param reset Nonzero to clear the reserved words.
- * @behavior A player spawns at a level start point, and in multiplayer at the one farthest from the other players.
+ * @param model Spawn object key.
+ * @param scale Selection mode passed to Scene_SetSelection.
+ * @param reset Nonzero clears reservedWord864 and reservedWord868.
  */
 void Player_PlacePlayerAtSpawnPoint(struct Player *player, s32 model, s32 scale, s32 reset) {
     Shared_World *world;
@@ -1246,9 +1295,14 @@ s32 Player_CheckTeamPointWin(struct Shared_World *);
    when Player_CheckTeamPointWin_PlayerUpdatefragtagselection reports it over. */
 
 /**
- * Advances an elimination round: counts the players still in, revives the first waiting player by the round state and ends the round on a team point win.
- * @param world World state block that holds the round and players.
- * @behavior An elimination round brings back waiting players as the round state allows and ends when a team wins on points.
+ * Runs the frag tag state machine that picks and revives the tagged players.
+ * @behavior Acts only in frag tag outside cinema. Ends the round on a total score win. Otherwise, by
+ * m_FragTagMode: resets everyone, chooses a random or next player, spins an icon over eligible players until the
+ * tick count expires, or flips every player's tag after a countdown. Newly tagged players get the marker, a
+ * sound and a respawn; tagged health is counters.mask, others get character health plus any controller mode 1
+ * bonus. Updates player health, camera sprites, the timers and possibly music playback.
+ * @param world World block holding the player list.
+ * @note The rotating states restore the same chosen player once per eligible player plus one, not each player.
  */
 void Player_UpdateFragTagSelection(s8 *world) {
     CGameStatus *initial_rules;
@@ -1715,16 +1769,18 @@ state_end:;
 }
 
 /**
- * Increments a counter.
+ * Adds one point to a halfword score counter.
+ * @behavior Increments the value at counter.
  * @param counter Counter to increment.
  */
 static inline void Weapons_CountRelease(s16 *counter) {
     (*counter)++;
 }
 /**
- * Counts the players of a round whose wait state is 0.
- * @param round Round with the player list.
- * @return The number of players in.
+ * Counts the players of a round that are not sitting out.
+ * @behavior Walks the player list and counts records whose waitState is 0.
+ * @param round Round holding the player list.
+ * @return Number of such players.
  */
 static inline s32 Weapons_CountPlayersIn(Round *round) {
     ActorNode *node;
@@ -1737,9 +1793,10 @@ static inline s32 Weapons_CountPlayersIn(Round *round) {
     return count;
 }
 /**
- * Finds the first player of a round that is waiting or has a waiting request.
- * @param round Round with the player list.
- * @return The waiting player, or null when none.
+ * Finds the first player waiting to come back into a round.
+ * @behavior Returns the first list entry whose waitingRequest or waitState is 1.
+ * @param round Round holding the player list.
+ * @return The waiting player, or NULL.
  */
 static inline ActorNode *Weapons_FindWaitingPlayer(Round *round) {
     ActorNode *node;
@@ -1751,9 +1808,12 @@ static inline ActorNode *Weapons_FindWaitingPlayer(Round *round) {
     return node;
 }
 /**
- * Releases the first waiting player in a capture the flag round by its mode and ends the round on a team point win.
- * @param round Round whose players are released.
- * @behavior A capture the flag round lets the next waiting player back in and ends when a team wins on points.
+ * Lets a waiting player back into a capture the flag round and checks for a team point win.
+ * @behavior Acts only in capture the flag outside cinema with at least one player in. Clears
+ * g_ctfWaitingPlayerFlag if someone waits. In CTF mode 0 (or unlisted) revives the first waiting player and
+ * sets mode 3; in mode 1 sets mode 2, revives that player and adds a point to it. Then calls Playerai_EndRound if
+ * Player_CheckTeamPointWin succeeds and the round has not ended.
+ * @param round Round holding the player list.
  */
 void Player_ReleaseWaitingPlayer(Round *round) {
     s32 count;
@@ -1802,29 +1862,31 @@ void Player_ReleaseWaitingPlayer(Round *round) {
 }
 
 /**
- * Returns the shared game settings.
+ * Gives access to the shared game settings record.
+ * @behavior Returns the address of g_gameSettings.
  * @return Pointer to g_gameSettings.
  */
 static inline Shared_Game *currentGame(void) {
     return &g_gameSettings;
 }
 /**
- * Returns the game status counters.
- * @return Pointer to the counters of g_gameSettings.
+ * Gives access to the match status counters.
+ * @behavior Returns the address of g_gameSettings.counters.
+ * @return Pointer to the counters.
  */
 static inline CGameStatus *gameStatus(void) {
     return &g_gameSettings.counters;
 }
 /**
- * Checks whether a team (team rounds) or a player has reached the score limit.
- * With a controller mode set, humanWon records whether a human got there; in
- * mode 1 a computer winner does not end the round.
- *
- * @note Retail bug: Frag Tag stores a score limit of 0, so every score meets
- *       the limit and this returns 1 for a Frag Tag match from the start.
- * @param round Round whose player list is scanned in non-team rounds.
- * @return 1 when the score limit is reached, otherwise 0.
- * @behavior A nonzero result means a team or a player has reached the score limit of the match.
+ * Reports whether a team or player has reached the match score limit (counters.mode).
+ * @behavior Returns 0 during cinema and, per version, for a limit of 0. Team matches test the five team scores,
+ * others every player's score. With a controller mode set it writes counters.humanWon by whether the winner is
+ * the human team or a human player (index below 4); in mode 1 a computer winner is ignored.
+ * @param round Round whose player list is scanned in non-team matches.
+ * @return 1 when the limit is reached, otherwise 0.
+ * @bug In VERSION_US the zero-limit check covers only team matches, and frag tag stores a limit of 0, so any
+ * player score of 0 or more counts as reaching it. Other versions return 0 for a zero limit.
+ * @hazard In team matches with a controller mode set, the search for an enabled player slot is unbounded.
  */
 s32 Player_CheckScoreLimit(Round *round) {
     Shared_Game *game;
@@ -1909,10 +1971,11 @@ s32 Player_CheckScoreLimit(Round *round) {
 
 
 /**
- * Returns the player at an index of the world's player list, or null past its end.
- * @param world World with the player list.
- * @param index Player index below 8.
- * @return The player, or null when not found.
+ * Fetches a player by its position in the world player list.
+ * @behavior Walks the list from world->players, only for indices below 8.
+ * @param world World holding the player list.
+ * @param index Zero-based list position.
+ * @return The player, or NULL when the index is 8 or more or past the list end.
  */
 static inline Player *player_at(PlayerWorldActorTables *world, u32 index) {
     Player *player;
@@ -1939,10 +2002,12 @@ static inline Player *player_at(PlayerWorldActorTables *world, u32 index) {
 
 
 /**
- * Reports a win when, for some player, the scores earned against the other seven players reach the total score target.
- * @param root Root with the player list.
- * @return 1 when the target is reached, otherwise 0.
- * @behavior A nonzero result means one player scored enough against the seven others to win on total score.
+ * Reports whether one player's summed score against the other seven reaches the total score target.
+ * @behavior Returns 0 when the target (match rules totalScoreTarget) is 0. For each player sums its eight
+ * per-opponent scores, skipping its own index. With a trial kind set, writes humanWon by whether the winner has
+ * an index below 4; in trial kind 1 a computer winner is ignored.
+ * @param root Root holding the player list.
+ * @return 1 when a qualifying player reaches the target, otherwise 0.
  */
 s32 Player_CheckTotalScoreWin(Root *root) {
     GameRules *initial = g_gameSession.match.rules; GameRules *state;
@@ -1972,10 +2037,13 @@ s32 Player_CheckTotalScoreWin(Root *root) {
 }
 
 /**
- * Reports whether a team's points reached the point target, recording in humanWon whether it is the human side.
+ * Reports whether a team has reached the point target, recording whether it is the human team.
+ * @behavior Returns 0 when the match rules pointTarget is 0. With a trial kind set, the human team is that of
+ * the first active roster entry. Scans five team point totals: a human team win sets humanWon to 1; another
+ * team's win clears it and counts only when no trial kind is set.
  * @param world World, unused.
- * @return 1 when a team won, otherwise 0.
- * @behavior A nonzero result means a team reached the point target, and the world notes whether the humans won.
+ * @return 1 for a counted win, otherwise 0.
+ * @hazard The search for an active roster entry is unbounded.
  */
 s32 Player_CheckTeamPointWin(struct Shared_World *world) {
     GameRules *target;
@@ -2018,9 +2086,13 @@ s32 Player_CheckTeamPointWin(struct Shared_World *world) {
 }
 
 /**
- * Counts the time limit down, ends the round on expiry, a reached score limit or all players out, unless paused or locked.
- * @param world World with the players.
- * @behavior The round clock runs down, and the round ends on timeout, on the score limit or when every player is out. Pause and locks hold it.
+ * Runs the round clock and ends the round on time, score limit or elimination.
+ * @behavior Does nothing during cinema, after the round ended, or when settings.allowed is 0. With no live menu
+ * messages it subtracts g_frameElapsedTime from timeLimit while players are active and the clock is not paused;
+ * expiry ends the round (humanWon = 0 in trial kind 3). A positive score limit ends it outside frag tag. In last
+ * standing matches it ends when every displayed player has 0 health and sets humanWon to 1; if a character 14
+ * is displayed this waits for rounds to reach 3.
+ * @param world World holding the player list.
  */
 void Playerai_UpdateRoundLimits(PlayerWorldActorTables *world) {
     Player *player;
@@ -2089,9 +2161,12 @@ void Playerai_UpdateRoundLimits(PlayerWorldActorTables *world) {
 }
 
 /**
- * Stops the sounds of inactive players and updates the actor state of players that are active and not shielded.
- * @param game Menu data block with the transient player list.
- * @behavior Players who are out of play go quiet, and active players that are not shielded keep their state current.
+ * Silences out-of-play players and keeps the animation state of unshielded players advancing.
+ * @behavior Returns in round states 8 and 11. For each player, during a cinema window or when the halfword at
+ * 0x5EA is 0, stops and clears both voice handles. Otherwise, while g_frontendScreenStatus.status[7] is 0 and the
+ * camera is not shielded, updates the actor controller (and root displacement once cooldown is 0 or less),
+ * restores g_frameElapsedTime and saves position, yaw, source handle and resource block.
+ * @param game Menu data block holding the transient player list.
  */
 void Playerai_StopInactivePlayerSounds(char *game) {
     char *actor;
@@ -2152,10 +2227,12 @@ void Playerai_StopInactivePlayerSounds(char *game) {
 }
 
 /**
- * Updates the model bounds of each transient player for a view, with a blob shadow for the view's own player.
- * @param game Menu data block with the transient player list.
- * @param view View being drawn.
- * @behavior Each player model gets its screen bounds for a view, and the view's own player gets a blob shadow.
+ * Updates the bounds of player models for a view and draws the blob shadow of the view's own player.
+ * @behavior For each player with a camera and model flag 0x40000, loads the model resource, updates bounds and
+ * unlocks it. The view's own player with camera bobSuppressed 0 uses the second actor part and also gets
+ * GameObject_DrawBlobShadow toward the camera; all others use the first actor part.
+ * @param game Menu data block holding the transient player list.
+ * @param view Camera being drawn.
  */
 void Playerai_UpdateViewModelBounds(void *game, void *view) {
     void *node;
@@ -2226,10 +2303,13 @@ generic:
 }
 
 /**
- * Draws the zoom models, the red marker quads and the team aim markers of the players for a view.
- * @param game Menu data block with the transient player list.
- * @param view View being drawn.
- * @behavior A view shows the zoom models, the red marker quads and the team aim markers of the players.
+ * Draws the per-view player markers: force markers, the red marker quad and teammate aim markers.
+ * @behavior For every player with zoom above 0, queues model 3204 (zoomMode set) or 3205 at its transform1600.
+ * The view's own player with an overlay gets Weaponai_DrawRedMarkerQuad. In team or capture the flag matches,
+ * teammates of the viewer (not the viewer) get Playerai_DrawAimMarker. Runs inside one model batch.
+ * @param game Menu data block holding the transient player list.
+ * @param view Camera address of the view being drawn.
+ * @hazard In team matches the player found for the view is dereferenced without a NULL check.
  */
 void Playerai_DrawPlayerModelsForCamera(Shared_MenuData *game, s32 view) {
     char *player;
@@ -2274,10 +2354,12 @@ void Playerai_DrawPlayerModelsForCamera(Shared_MenuData *game, s32 view) {
 }
 
 /**
- * Draws the match countdown digits and label over a view while the timer runs, blinking in its last seconds.
- * @param unusedPlayer Player, unused.
- * @param viewState View state with the width and height.
- * @behavior The match countdown digits and label appear over the view while the timer runs, and blink in the last seconds.
+ * Draws the remaining match time as minutes and seconds over a view.
+ * @behavior Returns during cinema or when the timer (counters.timeLimit, 15 units per second) is 0 or less.
+ * Under one minute and 30 seconds it is hidden 5 of every 15 frames. Position and scale depend on the view size,
+ * g_playerWeaponClassMode and the video mode. Draws two numbers and the separator text.
+ * @param unusedPlayer Unused.
+ * @param viewState View supplying width and height.
  */
 void Player_DrawMatchCountdown(void *unusedPlayer, ViewState *viewState) {
     f32 x;
@@ -2342,10 +2424,12 @@ void Player_DrawMatchCountdown(void *unusedPlayer, ViewState *viewState) {
 
 
 /**
- * Builds the force marker transform from a surface normal and stores it in the player.
- * @param player Player that receives the transform.
- * @param attract Attract flag, unused.
- * @param normal Surface normal of the marker.
+ * Builds the force marker matrix at the player's aim position, facing along a surface normal (European builds).
+ * @behavior Builds a direction matrix from normal, offsets it 5.12 units along the normal from aimPosition and
+ * writes the fixed point result to player->transform1600.
+ * @param player Player owning the marker.
+ * @param attract Unused.
+ * @param normal Surface normal at the marker.
  */
 static inline void buildForceMarkerTransform(Player *player, s32 attract, CVector3 *normal) {
     Matrix matrix;
@@ -2359,10 +2443,12 @@ static inline void buildForceMarkerTransform(Player *player, s32 attract, CVecto
 }
 
 /**
- * Removes the force marker or places it at the aim point as attract or repulse and posts the localized notice.
+ * Places the player's attract or repulse force marker at its aim point, or removes an active one (European builds).
+ * @behavior Does nothing without aimTarget. If zoom (marker time) is above 0 clears it; otherwise copies aimPoint
+ * to aimPosition, sets zoomMode and the duration and builds the transform. Plays sound 1400 and, when the player
+ * has a camera, posts the localized removed, attract or repulse message.
  * @param player Player whose marker is toggled.
- * @param attract Nonzero for attract, zero for repulse.
- * @behavior The force marker is placed as an attractor or repeller or removed again, and the notice is shown in the local language.
+ * @param attract Nonzero for attract, 0 for repulse.
  */
 void Playerai_ToggleForceMarkerEuropean(Player *player, s32 attract) {
     void *screen;
@@ -2392,17 +2478,23 @@ void Playerai_ToggleForceMarkerEuropean(Player *player, s32 attract) {
 #endif
 
 /**
- * Reports whether the player's force strength is above zero.
+ * Tests whether a player's force marker strength is positive.
+ * @behavior Compares player->strength against the supplied zero.
  * @param player Force player to test.
- * @param zero Zero value to compare with.
- * @return 1 when the strength is positive, otherwise 0.
+ * @param zero Value compared against, 0.0 from the caller.
+ * @return 1 when strength exceeds zero, otherwise 0.
  */
 static inline s32 playerHasForce(ForcePlayer *player, f32 zero) { s32 value = 0; if (zero < player->strength) value = 1; return value; }
 /**
- * Adds the pull or push of every active force marker to the body's velocity and refreshes its direction.
- * @param listObject List of force players.
- * @param bodyObject Body whose velocity and direction are updated.
- * @behavior Each active force marker pulls or pushes the body, so players can be dragged around by another player's marker.
+ * Adds the pull or push of every active force marker to a body's velocity.
+ * @behavior For each listed player that is active with positive strength, takes the unit vector from the body to
+ * the marker and scales it by g_playerForceMarkerStrength over squared distance (times the frame time when below
+ * 1), negated for repulse and weighted by its alignment with the velocity. Adds it to velocity. If any marker
+ * applied, sets direction to the normalized velocity.
+ * @param listObject Record holding the force player list head.
+ * @param bodyObject Moving body whose velocity and direction are written.
+ * @note At squared distance at or below g_playerForceMarkerMaximumDistance the unscaled unit vector toward the
+ * marker is added, even for repulse.
  */
 void Playerai_ApplyPlayerForces(void *listObject, void *bodyObject) {
     ForcePlayerList *list = listObject;
