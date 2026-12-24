@@ -512,7 +512,7 @@ Parameters:
 s32 Audio_PlayPositionedSoundWithScale(GameAudioContext *context, s32 track, CVector3 position, s32 spatialMode, s32 owner, f32 volumeScale);
 ```
 
-Plays a sound with a temporary volume scale.
+Plays a sound with a temporary pitch scale.
 
 Behavior:
 
@@ -525,7 +525,7 @@ Parameters:
 - `position`: Sound position.
 - `spatialMode`: Spatial mode.
 - `owner`: Owner key.
-- `volumeScale`: Scale applied while the sound starts.
+- `volumeScale`: Pitch scale applied while the sound starts, despite its name.
 
 Returns: The play id, or -1.
 

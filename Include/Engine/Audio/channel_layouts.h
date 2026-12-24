@@ -32,14 +32,12 @@ typedef struct SoundVoiceParameters {
     s16 fxMix; /* effect send */
     s32 pitchWord; /* cleared before the pitch motion sets it */
     s16 pan; /* 64 is center */
-    u16 unusedAfterPan; /* alignment half no code reads */
     f32 attenuation; /* distance attenuation */
     f32 baseAttenuation; /* attenuation at start */
     f32 pitchFactor; /* starts at 1 */
     s16 priority; /* voice priority, higher survives stealing */
     s16 channel; /* sound group */
     s16 variant; /* sound variant */
-    u16 unusedAfterVariant; /* high half no code reads */
     s32 ownerSerial; /* handle of a queued voice, -1 otherwise */
     CVector3 position; /* sound position */
     s32 trackedPosition; /* followed position, 0 for none */
@@ -68,7 +66,7 @@ typedef struct SoundVoice {
     s32 releasePending; /* 0xAC */
     struct GameAudioContext *context; /* 0xB0 */
     s32 ownerKey; /* 0xB4 */
-    f32 volumeAlpha; /* 0xB8 */
+    f32 pitchScale; /* 0xB8 */
     s32 followTrack; /* 0xBC, nonzero stops the voice when the track changes */
     s32 fixed; /* 0xC0, nonzero keeps pan and volume */
     s32 attenuate; /* 0xC4, nonzero applies music volume ducking */
@@ -84,8 +82,7 @@ typedef struct {
     u16 start; /* packed level the sweep starts from */
     u16 end; /* packed level the sweep ends at */
     s16 duration; /* frames of the sweep */
-    s16 delay; /* frames before the sweep starts */
-    u16 unusedAfterDelay; /* half no code reads */
+    s16 delayHalves[2]; /* frames before the sweep starts, in the first half */
 } VoiceEnvelopeBlock;
 typedef struct VoicePanEnvelopeState VoicePanEnvelopeState;
 typedef struct SoundPanEnvelopeDescriptor SoundPanEnvelopeDescriptor;
@@ -105,17 +102,14 @@ struct VoicePanEnvelopeState {
     s32 left; /* left level */
     s32 right; /* right level */
     s16 fxMix; /* effect send before the context offset */
-    u16 unusedAfterFxMix; /* alignment half no code reads */
     f32 pitchRatio; /* playback pitch ratio */
     s16 pan; /* 0x28, 64 is center */
-    u16 unusedAfterPan; /* alignment half no code reads */
     f32 attenuation; /* distance attenuation */
     f32 baseAttenuation; /* attenuation at start */
     f32 pitchFactor; /* second pitch factor */
     s16 priority; /* voice priority, higher survives stealing */
     s16 channel; /* exclusive key of the sound group */
     s16 variant; /* sound variant */
-    u16 unusedAfterVariant; /* high half no code reads */
     s32 ownerSerial; /* handle of a queued voice, -1 otherwise */
     CVector3 position; /* 0x44 */
     s32 trackedPosition; /* followed position, 0 for none */
@@ -134,7 +128,7 @@ struct VoicePanEnvelopeState {
     s32 releasePending; /* nonzero releases the voice */
     struct GameAudioContext *context; /* 0xB0 */
     s32 ownerKey; /* owner key of the sound */
-    f32 volumeAlpha; /* volume scale given when the sound started */
+    f32 pitchScale; /* pitch scale given when the sound started */
     s32 followTrack; /* nonzero stops the voice when the track changes */
     s32 fixedPan; /* 0xC0 */
 };

@@ -1112,7 +1112,7 @@ void Audio_StopAudioByMask(GameAudioContext *context, s32 matchMask) {
 }
 
 /**
- * Plays a sound with a temporary volume scale.
+ * Plays a sound with a temporary pitch scale.
  *
  * @behavior Sets context alpha to the scale, plays the sound and restores the default.
  * @param context Audio context.
@@ -1120,7 +1120,7 @@ void Audio_StopAudioByMask(GameAudioContext *context, s32 matchMask) {
  * @param position Sound position.
  * @param spatialMode Spatial mode.
  * @param owner Owner key.
- * @param volumeScale Scale applied while the sound starts.
+ * @param volumeScale Pitch scale applied while the sound starts, despite its name.
  * @return The play id, or -1.
  */
 s32 Audio_PlayPositionedSoundWithScale(GameAudioContext *context, s32 track, CVector3 position, s32 spatialMode, s32 owner, f32 volumeScale) {
@@ -2059,7 +2059,7 @@ void AudioWorld_RecyclePendingSoundsByTrack(AudioPendingSoundListOwner *listNode
         loop_sentinel = sentinel;
         do {
             next = node->next;
-            if (node->voice.reservedWordB4 == matchingValue) {
+            if (node->voice.ownerKey == matchingValue) {
                 node->prev->next = next;
                 node->next->prev = node->prev;
                 tail = (ListNode *)listNode->otherPrev;

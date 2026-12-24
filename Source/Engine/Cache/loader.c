@@ -61,7 +61,7 @@ void Cartridge_StartReadWorker(CartridgeReadWorker *worker, s32 count) {
         requestOffset += 32;
     } while (requestIndex < 528);
     XPlus_FillMemory(&worker->stack, count, 0x400);
-    osCreateThread(&worker->thread, count, &addrLow_Cartridge_RunReadWorker, worker, &worker->stack[sizeof(((CartridgeReadWorker *)0)->stack)], g_cartridgeReadWorkerPriority);
+    osCreateThread(&worker->thread, count, &addrLow_Cartridge_RunReadWorker, worker, &worker->stack[sizeof(((CartridgeReadWorker *)0)->stack) / sizeof(((CartridgeReadWorker *)0)->stack[0])], g_cartridgeReadWorkerPriority);
     osStartThread(&worker->thread);
 }
 

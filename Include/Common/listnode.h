@@ -46,17 +46,14 @@ typedef struct VoiceMixState {
     s32 left; /* left level */
     s32 right; /* right level */
     s16 fxMix; /* effect send */
-    u16 unusedAfterFxMix; /* alignment half no code reads */
     f32 pitch; /* playback pitch ratio */
     s16 pan; /* 0 left, 64 center, 127 right */
-    u16 unusedAfterPan; /* alignment half no code reads */
     f32 attenuation; /* distance attenuation */
     f32 baseAttenuation; /* attenuation at start */
-    f32 reservedFloat34; /* pitch factor, 1 until the pitch motion changes it */
+    f32 pitchFactor; /* pitch ratio factor of the pitch motion */
     s16 priority; /* queue priority */
     s16 channel; /* exclusive key of the sound group */
     s16 variant; /* sound variant */
-    u16 unusedAfterVariant; /* high half no code reads */
     s32 clearedBeforePosition; /* handle of a queued voice, -1 otherwise */
     CVector3 position; /* world position */
     s32 flag; /* address of a followed position */
@@ -142,7 +139,7 @@ struct AudioPendingSoundListOwner;
  * @behavior Holds the owner word, the links of the active list, its sentinel voice and the links of the other list.
  */
 struct AudioPendingSoundListOwner {
-    s32 reservedWord; /* owning context address */
+    s32 owner; /* owning context address */
     struct NodeAudioWorldRecyclePendingSoundsExceptKey *activePrev; /* head link of the pending list */
     struct NodeAudioWorldRecyclePendingSoundsExceptKey *activeNext; /* first pending node */
     Voice activeSentinel; /* voice record of the list head */
@@ -161,7 +158,7 @@ struct NodeAudioWorldRecyclePendingSoundsByIdentifier;
 struct NodeAudioWorldRecyclePendingSoundsByIdentifier {
     struct NodeAudioWorldRecyclePendingSoundsByIdentifier *prev; /* previous link */
     struct NodeAudioWorldRecyclePendingSoundsByIdentifier *next; /* next link */
-    s32 unused; /* voice slot word the recycle skips */
+    s32 soundHandleIndex; /* voice slot word, which the recycle skips */
     s32 value; /* play id of the queued sound */
 };
 

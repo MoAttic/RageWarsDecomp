@@ -20,7 +20,7 @@ typedef struct SoundEnvelope {
     u16 initial; /* packed level the ramp starts from */
     u16 target; /* packed level the ramp ends at */
     s16 frames; /* frames of the ramp */
-    u32 unusedAfterFrames; /* word no code reads */
+    u32 delayWord; /* sweep start delay in the high half */
 } __attribute__((packed)) SoundEnvelope;
 /**
  * Channel fields the voice playback update reads.
@@ -38,7 +38,6 @@ struct ViewChannelUpdateVoicePlayback {
     s32 finished; /* left level, zero once a ramp ends silent */
     s32 right; /* right level */
     s16 fxMix; /* effect send */
-    u16 unusedAfterFxMix; /* alignment half no code reads */
     f32 pitchRatio; /* playback pitch ratio */
     s16 pan; /* 0x28, 64 is center */
     f32 attenuation; /* 0x2C */
@@ -47,7 +46,6 @@ struct ViewChannelUpdateVoicePlayback {
     s16 voicePriority; /* voice priority */
     s16 channel; /* exclusive key of the sound group */
     s16 variant; /* sound variant */
-    u16 unusedAfterVariant; /* high half no code reads */
     s32 ownerSerial; /* handle of a queued voice, -1 otherwise */
     Triple position; /* world position of the sound */
     struct Triple *tracked; /* followed position, 0 for none */
@@ -55,13 +53,7 @@ struct ViewChannelUpdateVoicePlayback {
     s32 pitchRateOne; /* first pitch motion rate */
     s32 pitchRateTwo; /* second pitch motion rate */
     VoicePitchSweep pitchSweep; /* 0x60 */
-    u16 volumeInitial; /* 0x74 */
-    u16 unusedAfterVolumeInitial; /* half no code reads */
-    u16 volumeTarget; /* 0x78 */
-    u16 unusedAfterVolumeTarget; /* half no code reads */
-    s16 volumeDelay; /* 0x7C */
-    f32 volume; /* 0x80 */
-    f32 volumeStep; /* 0x84 */
+    VoiceGainSweep gainSweep; /* 0x74, volume ramp */
     s32 sweeping; /* 0x88 */
     SoundEnvelope envelope; /* 0x8C */
     f32 value; /* 0x98 */
@@ -72,7 +64,7 @@ struct ViewChannelUpdateVoicePlayback {
     s32 done; /* nonzero releases the voice */
     struct GameAudioContext *context; /* owning audio context */
     s32 clearedAfterContext; /* owner key */
-    f32 volumeAlpha; /* volume scale given when the sound started */
+    f32 pitchScale; /* pitch scale given when the sound started */
     s32 followTrack; /* nonzero stops the voice when the track changes */
     s32 fixed; /* 0xC0 */
     s32 attenuate; /* 0xC4 */
@@ -94,17 +86,14 @@ struct Emitter {
     s32 left; /* left level */
     s32 right; /* right level */
     s16 fxMix; /* effect send before the context offset */
-    u16 unusedAfterFxMix; /* alignment half no code reads */
     f32 pitchRatio; /* playback pitch ratio */
     s16 pan; /* 0 left, 64 center, 127 right */
-    u16 unusedAfterPan; /* alignment half no code reads */
     f32 attenuation; /* distance attenuation */
     f32 baseAttenuation; /* attenuation at start */
     f32 level; /* 0x34, distance pitch factor */
     s16 priority; /* voice priority, higher survives stealing */
     s16 channel; /* exclusive key of the sound group */
     s16 variant; /* sound variant */
-    u16 unusedAfterVariant; /* high half no code reads */
     s32 ownerSerial; /* handle of a queued voice, -1 otherwise */
     f32 x; /* 0x44, sound position */
     f32 y; /* sound position, y */
@@ -122,7 +111,7 @@ struct Emitter {
     s32 releasePending; /* nonzero releases the voice */
     void *scene; /* audio context */
     s32 ownerKey; /* owner key of the sound */
-    f32 volumeAlpha; /* volume scale given when the sound started */
+    f32 pitchScale; /* pitch scale given when the sound started */
     s32 followTrack; /* nonzero stops the voice when the track changes */
     s32 reset; /* 0xC0, nonzero restores the initial factor */
 };
@@ -178,7 +167,7 @@ struct VoiceChannelUpdateVoicePan {
     s32 releasePending; /* nonzero releases the voice */
     struct GameAudioContext *owner; /* 0xB0 */
     s32 ownerKey; /* owner key of the sound */
-    f32 volumeAlpha; /* volume scale given when the sound started */
+    f32 pitchScale; /* pitch scale given when the sound started */
     s32 followTrack; /* nonzero stops the voice when the track changes */
     s32 fixed; /* 0xC0 */
 };

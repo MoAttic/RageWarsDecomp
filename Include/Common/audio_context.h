@@ -85,7 +85,7 @@ struct GameAudioContext {
     s32 spatialPanMode; /* nonzero pans by position */
     s32 spatialAudioEnabled; /* nonzero replays the track sound */
     s32 dialogEnabled; /* nonzero ducks music for dialog */
-    f32 alpha; /* volume scale of sounds being started */
+    f32 alpha; /* pitch scale of sounds being started */
     char dialog[1]; /* start of the dialog player record */
 };
 /* The game's audio context: SoundElement_InitializeContext initialises it through Sound_InitializeContext. */

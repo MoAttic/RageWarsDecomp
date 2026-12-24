@@ -900,7 +900,7 @@ SoundVoice *Channel_StartNoteVoice(SoundPlayer *player, SoundDescriptor *note, s
     }
     voice->ownerKey = player->engine->selectedOwner;
     voice->releasePending = 0;
-    voice->volumeAlpha = player->engine->alpha;
+    voice->pitchScale = player->engine->alpha;
     parameters = &voice->parameters;
     parameters->priority = priority;
     parameters->right = 32000;
@@ -986,7 +986,7 @@ void Audio_InitializeVoiceRecord(void *voiceRecord, int owner, int slotIndex) {
     slot->primaryKey = -1;
     slot->channel = -1;
     slot->clearedBeforePosition = -1;
-    slot->reservedWordB4 = -1;
+    slot->ownerKey = -1;
     slot->context = (GameAudioContext *)owner;
     slot->soundHandleIndex = slotIndex;
     slot->priority = 0;
@@ -995,12 +995,12 @@ void Audio_InitializeVoiceRecord(void *voiceRecord, int owner, int slotIndex) {
     slot->clearedBeforeEnvelope = 0;
     slot->flags = 0;
     slot->releasePending = 0;
-    slot->reservedWordBC = 0;
+    slot->followTrack = 0;
     slot->fixedPosition = 0;
     slot->musicGainScalingEnabled = 1;
     slot->attenuation = unitScale;
-    slot->reservedFloat34 = unitScale;
-    slot->reservedFloat = unitScale;
+    slot->pitchFactor = unitScale;
+    slot->pitchScale = unitScale;
 }
 
 /**
@@ -1056,12 +1056,12 @@ void Audio_InitializeVoicePool(s32 *voicePool, s32 ownerAddress) {
         rec->attenuation = initialScale;
         rec->clearedAfterDistanceMode = 0;
         rec->clearedBeforeEnvelope = 0;
-        rec->reservedFloat34 = initialScale;
+        rec->pitchFactor = initialScale;
         rec->flags = 0;
         rec->releasePending = 0;
-        rec->reservedWordB4 = negone;
-        rec->reservedFloat = initialScale;
-        rec->reservedWordBC = 0;
+        rec->ownerKey = negone;
+        rec->pitchScale = initialScale;
+        rec->followTrack = 0;
         rec->fixedPosition = 0;
         rec->musicGainScalingEnabled = one;
         off += 204;
@@ -1321,7 +1321,7 @@ void Audio_UpdateVoicePool(void **voicePool) {
  */
 int Audio_FindVoiceByKeyPair(VoicePool *obj, int keyA, int keyB) {
     int i;
-    int *keys = &obj->voices[0].reservedWordB4;
+    int *keys = &obj->voices[0].ownerKey;
 
     for (i = 0; i < 16; i++) {
         if (keys[i * 51 - 43] != -1 && obj->context->selectedHandle != i && keys[i * 51 - 3] == keyA &&
@@ -1376,7 +1376,7 @@ void Audio_StopVoicesBySecondaryValue(VoicePool *record, s32 value) {
     Voice *slot = record->voices;
 
     for (i = 0; i < 17; slot++, i++) {
-        if (slot->primaryKey != -1 && record->context->selectedHandle != i && slot->reservedWordB4 == value) {
+        if (slot->primaryKey != -1 && record->context->selectedHandle != i && slot->ownerKey == value) {
             GameAudioContext *owner = slot->context;
             void *sound;
 
@@ -1621,8 +1621,8 @@ void Audio_SetScaledVoicePitch(void *voiceRecord, f32 pitch) {
     owner = (GameAudioContext *)ownerValue;
     sound = owner->list;
     alSndpSetSound(sound, owner->handles[slot->soundHandleIndex]);
-    scaled = pitch * (slot->reservedFloat34);
-    scaled = scaled * (slot->reservedFloat);
+    scaled = pitch * (slot->pitchFactor);
+    scaled = scaled * (slot->pitchScale);
     alSndpSetPitch(sound, scaled);
 }
 
@@ -1720,7 +1720,7 @@ void Audio_DeallocateVoiceSlot(Voice *voiceRecord) {
     voiceRecord->primaryKey = -1;
     voiceRecord->soundId = -1;
     voiceRecord->channel = -1;
-    voiceRecord->reservedWordB4 = -1;
+    voiceRecord->ownerKey = -1;
 }
 
 struct GameAudioContext;
@@ -1814,7 +1814,7 @@ int Audio_DeallocatePoolVoice(VoicePool *pool, short index) {
     entry->primaryKey = -1;
     entry->soundId = -1;
     entry->channel = -1;
-    entry->reservedWordB4 = -1;
+    entry->ownerKey = -1;
     return 0;
 }
 
