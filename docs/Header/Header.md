@@ -1351,9 +1351,8 @@ Page: [propgeometry](../Include/Common/propgeometry.md)
 
 - [propgeometry struct PackedPlacedPropDefinition](../Include/Common/propgeometry.md#struct-packedplacedpropdefinition): No docblock yet.
 - [propgeometry struct PlacedPropRecord](../Include/Common/propgeometry.md#struct-placedproprecord): No docblock yet.
-- [propgeometry struct PropGeometry](../Include/Common/propgeometry.md#struct-propgeometry): No docblock yet.
 - [propgeometry struct StaticModelAnimationDescriptor](../Include/Common/propgeometry.md#struct-staticmodelanimationdescriptor): No docblock yet.
-- [propgeometry struct ResourceOwner](../Include/Common/propgeometry.md#struct-resourceowner): No docblock yet.
+- [propgeometry struct ResourceOwner](../Include/Common/propgeometry.md#struct-resourceowner): Static instance seen as the owner of its cached model geometry.
 
 ## Include/Common/rec.h
 

@@ -105,9 +105,9 @@ void Simple_DrawCachedModel(ObjB *obj) {
     Graphu64_LimitVectorLength(&obj->position, 20000.0f);
     TranslateMatrix(&matrix, obj->position.x, obj->position.y + obj->height, obj->position.z);
     SwapMatrixUpForward(&matrix);
-    Graphu64_ConvertMatrixToFixed(&matrix, obj->matrices[g_lightingBufferIndex]);
+    Graphu64_ConvertMatrixToFixed(&matrix, &obj->matrices[g_lightingBufferIndex]);
     if (obj->definition->kind != 12) {
-        Geometry_DrawModelResource(resource, obj->matrices[g_lightingBufferIndex], 0, &obj->lights, 0, obj->material);
+        Geometry_DrawModelResource(resource, &obj->matrices[g_lightingBufferIndex], 0, &obj->lights, 0, obj->material);
         Simpinst_SpawnModelEffect(obj, resource);
     }
     gSPEndDisplayList(g_displayListCursor++);
@@ -327,12 +327,12 @@ void Simpinst_UpdateModelAndScale(void *staticObject) {
     f32 final_value;
 
     ((ObjB *)(o))->type = Simpinst_SelectModelVariant(staticObject);
-    ((ObjB *)(o))->material = ((PropGeometry *)(((ObjB *)(o))->definition))->material;
+    ((ObjB *)(o))->material = ((StaticModelAnimationDescriptor *)(((ObjB *)(o))->definition))->argument;
 
     if (g_gameSettings.simpleObjectsPaused == 0) {
         char *state = ((ObjB *)(o))->definition;
         if (*(s32 *)state == 12) {
-            ((ObjB *)(o))->frameDelta = g_frameElapsedTime * ((PropGeometry *)(state))->speed;
+            ((ObjB *)(o))->frameDelta = g_frameElapsedTime * ((StaticModelAnimationDescriptor *)(state))->speed;
         } else if (((ObjB *)(o))->flags & 0x10) {
             elapsedScaleTime = ((ObjB *)(o))->scaleTime + g_frameElapsedTime * g_simpleObjectScaleTransitionTiming;
             threshold = (&g_simpleObjectScaleTransitionTiming)[1];
@@ -389,7 +389,7 @@ void Simpinst_UpdateScaleTransition(ObjB *staticObject) {
  */
 void Simpinst_UpdateAnimationFrameDelta(ObjB *staticObject) {
     void *p = staticObject->definition;
-    staticObject->frameDelta = (g_frameElapsedTime) * (((PropGeometry *)(p))->speed);
+    staticObject->frameDelta = (g_frameElapsedTime) * (((StaticModelAnimationDescriptor *)(p))->speed);
 }
 
 /**
@@ -480,7 +480,7 @@ s32 Simpinst_SelectModelVariant(ObjB *staticObject) {
         return 0;
     }
 
-    value = ((PropGeometry *)(obj))->variant;
+    value = ((StaticModelAnimationDescriptor *)(obj))->key;
     index = Scene_GetModelIdAtIndex(&g_world, staticObject->id);
     if (index < 1707) {
         if (index < 1705) {

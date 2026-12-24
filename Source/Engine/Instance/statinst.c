@@ -40,7 +40,7 @@ static inline s32 advancePropKey(void) {
 void Statinst_InitializePlacedProp(ObjA *prop, PackedPlacedPropDefinition *record, s32 owner, char *segments, f32 spacing) {
     char matrix[64];
     CVector3 position;
-    PropGeometry *model;
+    StaticModelAnimationDescriptor *model;
     f32 turn;
     f32 x;
     f32 z;
@@ -49,15 +49,15 @@ void Statinst_InitializePlacedProp(ObjA *prop, PackedPlacedPropDefinition *recor
     prop->state = 0;
     prop->id = record->id;
     prop->owner = owner;
-    prop->renderIndex = -1;
-    prop->renderState[0] = 0;
-    prop->renderState[1] = 0;
-    prop->renderState[2] = 0;
+    prop->geometryIndex = -1;
+    prop->geometryKey = 0;
+    prop->geometrySize = 0;
+    prop->geometryResource = 0;
     turn = 0.0f;
     prop->descriptor = Scene_GetActorDefinition(&g_world, record->model);
     prop->fade = 16;
     prop->timer = 0;
-    model = (PropGeometry *)prop->descriptor;
+    model = prop->descriptor;
     model->radiusSquared = model->radius * model->radius;
     x = record->cellX * spacing;
     position.x = x;
@@ -156,20 +156,20 @@ static inline s32 advancePropKey_statinst_initplacedprop(void) {
 void Statinst_InitPlacedProp(ObjA *prop, PlacedPropRecord *record, s32 owner, char *segments) {
     f32 rotation[4];
     char matrix[64];
-    PropGeometry *model;
+    StaticModelAnimationDescriptor *model;
 
     Insthdr_ResetInstanceRenderIndices(prop);
     prop->state = 0;
     prop->id = record->id;
     prop->owner = owner;
-    prop->renderIndex = -1;
-    prop->renderState[0] = 0;
-    prop->renderState[1] = 0;
-    prop->renderState[2] = 0;
+    prop->geometryIndex = -1;
+    prop->geometryKey = 0;
+    prop->geometrySize = 0;
+    prop->geometryResource = 0;
     prop->descriptor = Scene_GetActorDefinition(&g_world, record->model);
     prop->fade = 16;
     prop->timer = 0;
-    model = (PropGeometry *)prop->descriptor;
+    model = prop->descriptor;
     model->radiusSquared = model->radius * model->radius;
     prop->flagsD8 = record->flags;
     rotation[0] = record->rotation[0] * 0.007874016f;
@@ -502,26 +502,26 @@ void *Statinst_AcquireGeometry(ResourceOwner *owner,s32 index) {
     s32 key;
     void *table;
     s32 *entries;
-    if (owner->resource != 0) {
-        Cache_LockResource(0,owner->resource);
-        return owner->resource;
+    if (owner->instance.geometryResource != 0) {
+        Cache_LockResource(0,owner->instance.geometryResource);
+        return owner->instance.geometryResource;
     }
-    if (index != owner->index) {
-        block = Cache_RequestResource(0,owner->key,owner->key,24,0,0,0,g_statObjectIndexText,1);
+    if (index != owner->instance.geometryIndex) {
+        block = Cache_RequestResource(0,owner->instance.owner,owner->instance.owner,24,0,0,0,g_statObjectIndexText,1);
         if (block != 0) {
-            key = SetN64_GetDirectoryEntry(*block,owner->key,1);
+            key = SetN64_GetDirectoryEntry(*block,owner->instance.owner,1);
             Cache_ReleaseResource(0,block);
             allocation = Cache_RequestWordCountedResource(0,&table,key,s_statModelsIndexText,1);
             if (allocation != 0) {
                 entries = table;
-                owner->selected = SetN64_LocatePackSection(table,key,index % *entries,&owner->size);
-                owner->index = index;
+                owner->instance.geometryKey = SetN64_LocatePackSection(table,key,index % *entries,&owner->instance.geometrySize);
+                owner->instance.geometryIndex = index;
                 Cache_ReleaseResource(0,allocation);
             }
         }
     }
-    if (owner->selected != 0) {
-        return Cache_RequestResource(0,owner->selected,owner->selected,owner->size,0,0,g_Geometry_ExpandBasicModelAddressDe,s_statModelText,0);
+    if (owner->instance.geometryKey != 0) {
+        return Cache_RequestResource(0,owner->instance.geometryKey,owner->instance.geometryKey,owner->instance.geometrySize,0,0,g_Geometry_ExpandBasicModelAddressDe,s_statModelText,0);
     } else { return 0; }
 }
 
@@ -638,7 +638,7 @@ s32 *Statinst_CollectPropResources(void *prop, s32 model, s32 geometryVariant, s
     resourceCursor = nextResource;
     geometryResource = Statinst_AcquireGeometry(prop, geometryVariant);
     if (geometryResource != 0) {
-        o->renderState[2] = (s32)geometryResource;
+        o->geometryResource = geometryResource;
         *resourceCursor = (s32) geometryResource;
         resourceCursor = Geometry_CollectMaterialResources(geometryResource, model, resourceCursor + 1);
         ret2 = Cache_RequestPairedResource(0, o->flagsD0 | g_litGeometryResourceKeyFlags, geometryResource, (CachedResource *)o->block, 8, prop, &g_Statinst_BuildLitGeometryResourceAddress, s_staticLitGeometryResourceTag, 1);

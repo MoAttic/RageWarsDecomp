@@ -184,7 +184,7 @@
   - [player_pool_and_inode_cache_views](Include/Common/player_pool_and_inode_cache_views.md): 3 types, 0 functions
   - [player_score_table](Include/Common/player_score_table.md): 4 types, 0 functions
   - [probe](Include/Common/probe.md): 7 types, 0 functions
-  - [propgeometry](Include/Common/propgeometry.md): 5 types, 0 functions
+  - [propgeometry](Include/Common/propgeometry.md): 4 types, 0 functions
   - [rec](Include/Common/rec.md): 7 types, 0 functions
   - [record](Include/Common/record.md): 1 type, 0 functions
   - [rectangle_draw](Include/Common/rectangle_draw.md): 1 type, 0 functions

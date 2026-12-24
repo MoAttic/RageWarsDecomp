@@ -41,6 +41,7 @@
 #include "Common/manager.h"
 #include "Common/runtime_declarations.h"
 #include "Common/probe.h"
+#include "Common/objb.h"
 #include "Simpinst/simpinst_drawgroundshadow.h"
 
 
@@ -58,27 +59,22 @@ extern float g_simpleObjectAlternateScaleTransitionTarget;
 
 
 
-struct PropGeometry;
-typedef struct PropGeometry PropGeometry;
-
-
-
 struct PackedPlacedPropDefinition;
 /**
  * @behavior Stores the packed on-disk definition of a placed prop with its scale, ids, model, extents and grid cell.
  */
 struct PackedPlacedPropDefinition {
-    s32 value;
-    f32 scale;
-    u16 id;
-    u16 segment;
-    u16 flags;
-    u16 model;
-    s16 height;
-    s8 extents[6];
-    u8 placement;
-    u8 cellX;
-    u8 cellZ;
+    s32 value; /* surface type of the placement */
+    f32 scale; /* uniform scale */
+    u16 id; /* placement id */
+    u16 segment; /* path segment index */
+    u16 flags; /* instance flags */
+    u16 model; /* actor definition index */
+    s16 height; /* height in grid units */
+    s8 extents[6]; /* bounds around the position */
+    u8 placement; /* quarter turn and mirror bits */
+    u8 cellX; /* grid cell x */
+    u8 cellZ; /* grid cell z */
 };
 
 
@@ -88,33 +84,15 @@ struct PlacedPropRecord;
  * @behavior Holds one unpacked placed prop with its position, scale, extents, ids, model, flags and rotation bytes.
  */
 struct PlacedPropRecord {
-    s32 value;
-    CVector3 position;
-    CVector3 scale;
-    char pad1C[0];
-    u16 extents[6];
-    u16 id;
-    u16 segment;
-    u16 model;
-    u8 flags;
-    s8 rotation[4];
-};
-
-struct PropGeometry;
-/**
- * @behavior Describes the collision geometry of a prop with its kind, radius, variant, material, speed and squared radius.
- */
-struct PropGeometry {
-    s32 kind;
-    char pad4[4];
-    f32 radius;
-    char padC[2];
-    s8 variant;
-    char padF[3];
-    u8 material;
-    char pad13[0xD];
-    f32 speed;
-    u32 radiusSquared;
+    s32 value; /* surface type of the placement */
+    CVector3 position; /* world position */
+    CVector3 scale; /* model scale */
+    u16 extents[6]; /* bounds around the position, as float high halves */
+    u16 id; /* placement id */
+    u16 segment; /* path segment index */
+    u16 model; /* actor definition index */
+    u8 flags; /* instance flags */
+    s8 rotation[4]; /* rotation quaternion scaled by 127 */
 };
 
 struct StaticModelAnimationDescriptor;
@@ -126,17 +104,22 @@ struct StaticModelAnimationDescriptor;
  * @behavior Describes the animation of a static model with its kind, gate, keys, argument, scene visibility flags and period.
  */
 struct StaticModelAnimationDescriptor {
-    s32 kind;
-    s32 gate;
-    char pad8[6];
-    s8 key;
-    s8 key2;
-    char pad10[2];
-    s8 argument;
-    char pad13;
+    s32 kind; /* definition kind */
+    s32 gate; /* scene mask that shows the object */
+    f32 radius; /* collision and draw radius */
+    s16 character; /* definition id */
+    s8 key; /* near model variant, -1 for none */
+    s8 key2; /* far model variant, -1 for none */
+    s8 shadowModel; /* near shadow model variant */
+    s8 shadowModel2; /* far shadow model variant */
+    s8 argument; /* texture variant */
     s32 flags; /* +0x14: scene visibility */
-    char pad18[0xC];
-    s32 period;
+    u8 pad18[8];
+    f32 speed; /* animation speed */
+    union {
+        s32 period; /* squared distance that selects the far model at twice this value */
+        u32 radiusSquared; /* radius squared, stored when an instance is placed */
+    };
 };
 
 struct StaticModelAnimationDescriptor;
@@ -183,9 +166,14 @@ extern char g_Simpinst_BuildLitGeometryResourceAddress;
 extern const char s_litVerticesText[];
 
 /**
- * @behavior Overlays a resource owner to expose its key, index, selected entry, size and resource pointer.
+ * Static instance seen as the owner of its cached model geometry.
+ *
+ * @behavior Geometry acquisition reads the directory key and caches the selected variant on the instance.
  */
-typedef struct ResourceOwner { u8 pad0[0x1c]; s32 key; u8 pad20[0x88]; s32 index; s32 selected; s32 size; void *resource; } ResourceOwner;
+struct ResourceOwner {
+    struct ObjA instance; /* static instance that holds the geometry */
+};
+typedef struct ResourceOwner ResourceOwner;
 extern const char s_statModelsIndexText[];
 extern const char s_statModelText[];
 extern char g_Geometry_ExpandBasicModelAddressDe[];

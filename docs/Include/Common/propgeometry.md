@@ -32,18 +32,6 @@ Behavior:
 
 - Holds one unpacked placed prop with its position, scale, extents, ids, model, flags and rotation bytes.
 
-### struct PropGeometry
-
-```c
-struct PropGeometry
-```
-
-No docblock yet.
-
-Behavior:
-
-- Describes the collision geometry of a prop with its kind, radius, variant, material, speed and squared radius.
-
 ### struct StaticModelAnimationDescriptor
 
 ```c
@@ -62,11 +50,11 @@ Behavior:
 struct ResourceOwner
 ```
 
-No docblock yet.
+Static instance seen as the owner of its cached model geometry.
 
 Behavior:
 
-- Overlays a resource owner to expose its key, index, selected entry, size and resource pointer.
+- Geometry acquisition reads the directory key and caches the selected variant on the instance.
 
 ## Functions
 
@@ -76,6 +64,6 @@ None.
 
 ## Related
 
-- Uses: [manager](manager.md), [probe](probe.md), [resident_event_handler](resident_event_handler.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [types](../types.md)
+- Uses: [manager](manager.md), [objb](objb.md), [probe](probe.md), [resident_event_handler](resident_event_handler.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [types](../types.md)
 - Used By: [simpinst](../../Source/Engine/Instance/simpinst.md), [statinst](../../Source/Engine/Instance/statinst.md), [linked](../../Source/Ui/Tsmos/Smp/linked.md)
 - Related Blobs: none
