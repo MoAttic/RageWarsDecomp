@@ -15,9 +15,10 @@ struct MenuWidget;
 #include "Control/control_cycleactorsnapshotmode.h"
 
 /**
- * Creates the image transition of the options menu.
- * @return zero.
- * @behavior Allocates the transition record and loads the menu image in its starting state.
+ * Allocates the image transition that leads from the options menu into a match.
+ * @return Always 0.
+ * @behavior Allocates 36 bytes into g_optionsImageTransition (not freed here), clears the words at indices 7 and 8
+ * (index 8 is the start request) and initialises the menu image with resource 103 and zero tints.
  */
 s32 Menu_CreateOptionsImageTransition(void) {
     s32 *record = Cache_AllocateMemory(36);
@@ -28,11 +29,10 @@ s32 Menu_CreateOptionsImageTransition(void) {
     return 0;
 }
 
-/* Dispatches event event through this file's 12-byte handler table, whose rows hold an event at g_optionsTransitionEventCodes, an actor kind at g_optionsTransitionActorKinds and a handler at g_optionsTransitionEventCallbacks: the first row whose event equals event and whose kind equals the actor's input kind, or is the wildcard 0x7530, receives all five arguments and its result is returned; with no such row, or an empty table, the result is zero. */
 /**
- * Destroys the image transition of the options menu.
- * @return zero.
- * @behavior Frees the transition record so no record remains.
+ * Releases the options image transition.
+ * @return Always 0.
+ * @behavior Frees g_optionsImageTransition and sets it to null.
  */
 s32 Menu_DestroyOptionsImageTransition(void) {
     Cache_FreeMemory(g_optionsImageTransition);
@@ -41,12 +41,13 @@ s32 Menu_DestroyOptionsImageTransition(void) {
 }
 
 /**
- * Draws the image transition of the options menu.
- * @param element menu element, not used.
- * @param eventId event id, not used.
- * @param event draw event code.
- * @return zero.
- * @behavior Draws and advances the image only on event 1 while the transition runs.
+ * Draws the running transition image and starts the match when it completes.
+ * @param element Not used.
+ * @param eventId Not used.
+ * @param event Draw event code; only 1 has an effect.
+ * @return Always 0.
+ * @behavior While the image state is 1, draws the image and advances it one frame. When that completes the
+ * animation (state 2), releases the options scene, starts the configured match and sets controller mode 1.
  */
 s32 Menu_DrawOptionsImageTransition(s32 element, s32 eventId, s32 event) {
     if (event == 1) {
@@ -76,9 +77,12 @@ Menu_ReleaseOptionsScene_Optiontransition
 }
 
 /**
- * Starts the image transition of the options menu.
- * @return zero.
- * @behavior Does nothing while the transition already runs. Otherwise it activates the controller state and starts the transition.
+ * Per-frame handler that starts the image transition once it has been requested.
+ * @return Always 0.
+ * @behavior Does nothing while the image is running. Otherwise activates controller handling, and if the request
+ * word is 1, deactivates it again, releases the cinema sequence and resets the scenario selection indicators when
+ * g_gameSettings.controllerMode is 0, then starts the image animation, which plays a sound.
+ * @note The request word is not cleared here.
  */
 s32 Menu_StartOptionsImageTransition(void) {
     s32 one = 1;
@@ -100,13 +104,13 @@ s32 Menu_StartOptionsImageTransition(void) {
 }
 
 /**
- * Handles a request to start the options transition.
- * @param first not used.
- * @param second not used.
- * @param event event word.
- * @param value event value.
- * @return zero.
- * @behavior Marks the event handled and requests the transition for event type 3 with value 11.
+ * Requests the transition when the reply value 11 arrives.
+ * @param first Not used.
+ * @param second Not used.
+ * @param event Packed event word; its high 16 bits MUST be 3 to take effect.
+ * @param value Reply value; only 11 takes effect.
+ * @return Always 0.
+ * @behavior On a match, marks the event handled and sets the start request word; otherwise does nothing.
  */
 s32 Menu_HandleOptionsTransitionRequest(void *first, void *second, u32 event, s32 value) {
     if ((event >> 16) == 3 && value == 11) {
@@ -117,9 +121,9 @@ s32 Menu_HandleOptionsTransitionRequest(void *first, void *second, u32 event, s3
 }
 
 /**
- * Requests the options image transition.
- * @return zero.
- * @behavior Sets the request flag that the next update acts on.
+ * Requests that the image transition start on the next update.
+ * @return Always 0.
+ * @behavior Sets the start request word of g_optionsImageTransition, which MUST be allocated.
  */
 s32 Menu_RequestOptionsImageTransition(void) {
     g_optionsImageTransition[8] = 1;
@@ -127,9 +131,9 @@ s32 Menu_RequestOptionsImageTransition(void) {
 }
 
 /**
- * Swallows an event on the options transition.
- * @return zero.
- * @behavior Marks the event as handled so nothing else reacts to it.
+ * Swallows an event so that nothing else reacts to it.
+ * @return Always 0.
+ * @behavior Marks the current menu event handled.
  */
 s32 Menu_ConsumeOptionsTransitionEvent(void) {
     MarkMenuEventHandled();
@@ -137,14 +141,15 @@ s32 Menu_ConsumeOptionsTransitionEvent(void) {
 }
 
 /**
- * Routes an event to the options transition handlers.
- * @param object actor that received the event.
- * @param event event kind.
- * @param eventData first event value.
- * @param eventValue second event value.
- * @param eventContext third event value.
- * @return the result of the handler that took the event, or zero.
- * @behavior Looks for a handler that matches the actor and event kind and passes the event to the first match.
+ * Routes a widget event to the options transition handler table.
+ * @param object Widget that received the event; its resource id is the actor kind.
+ * @param event Event code.
+ * @param eventData First handler argument, passed through.
+ * @param eventValue Second handler argument, passed through.
+ * @param eventContext Third handler argument, passed through.
+ * @return The first matching handler's result, or 0 when none matches or the table is empty.
+ * @behavior Calls the first table row whose event equals event and whose actor kind equals the widget's resource id
+ * or the wildcard 30000, passing all five arguments.
  */
 s32 Menu_DispatchOptionsTransitionEvent(void *object, s32 event, s32 eventData, s32 eventValue, s32 eventContext) {
     char *entry;

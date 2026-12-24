@@ -14,11 +14,6 @@
 #include "Menu/menu_address_symbols.h"
 #include "Menu/title.h"
 
-/* Advances a menu selection on its countdown and dispatches the exit action. */
-
-
-
-
 #if defined(VERSION_DE)
 enum { TITLE_BUTTON_CHOICE_RESET_PLAYED_LEVELS = 970, TITLE_BUTTON_CHOICE_CLEAR_PENDING_SCREEN = 971 };
 #elif defined(VERSION_EU_X)
@@ -27,15 +22,12 @@ enum { TITLE_BUTTON_CHOICE_RESET_PLAYED_LEVELS = 980, TITLE_BUTTON_CHOICE_CLEAR_
 enum { TITLE_BUTTON_CHOICE_RESET_PLAYED_LEVELS = 976, TITLE_BUTTON_CHOICE_CLEAR_PENDING_SCREEN = 977 };
 #endif
 
-/* Calls MarkMenuEventHandled; when Menu_GetFocusedElementId reports 0x3D0 it sets a field of the menu block
-   g_titleButtonScreen points to to 7 and clears five bytes at g_profileModePlayedLevels[0] through XPlus_FillMemory, for 0x3D1 it
-   sets that word to -1; then it calls SmpSlider_SetTransitionMode on the block's first word with 2. Returns
-   zero. */
- /* const */
 /**
- * Updates the title button screen each frame.
- * @return zero.
- * @behavior Runs the transition and switches to the chosen next screen once the fade has finished.
+ * Per-frame handler of the title button screen: scrolls its text and leaves after the fade.
+ * @return Always 0.
+ * @behavior In transition mode 3, every third call moves the text widget up one unit and, when it has fully left
+ * the top, sets its y to the height of the fade widget's frame. In mode 4, marks the event handled and switches to
+ * the chosen screen, or returns to the previous screen when none (-1) was chosen.
  */
 s32 Menu_UpdateTitleButtonScreen(void) {
     s32 nextScreen;
@@ -73,9 +65,10 @@ s32 Menu_UpdateTitleButtonScreen(void) {
 }
 
 /**
- * Cancels the title button screen.
- * @return zero.
- * @behavior Marks the event handled, sets no next screen and starts the fade out.
+ * Back-button handler of the title button screen.
+ * @return Always 0.
+ * @behavior Marks the event handled, sets the next screen to -1 (previous screen) and starts the fade out
+ * (transition mode 2).
  */
 s32 Menu_CancelTitleButtonScreen(void) {
     ChoiceMenuState *state;
@@ -88,9 +81,11 @@ s32 Menu_CancelTitleButtonScreen(void) {
 }
 
 /**
- * Handles a choice on the title button screen.
- * @return zero.
- * @behavior Marks the event handled, turns the focused row into the next screen and starts the fade out.
+ * Confirm-button handler of the title button screen.
+ * @return Always 0.
+ * @behavior Marks the event handled. Element 976 (DE 970, EU-X 980) targets screen 7 and zeroes the first 5 bytes
+ * of g_profileModePlayedLevels[0]; element 977 (DE 971, EU-X 981) sets -1. Any other element leaves the target
+ * unchanged. In every case starts the fade out (transition mode 2).
  */
 s32 Menu_HandleTitleButtonChoice(void) {
     s32 choice;
@@ -113,14 +108,15 @@ s32 Menu_HandleTitleButtonChoice(void) {
 #if defined(VERSION_EU)
 
 /**
- * Routes an event through the title button event table.
- * @param actor actor that received the event.
- * @param event event kind.
- * @param eventData0 first event value.
- * @param eventData1 second event value.
- * @param eventData2 third event value.
- * @return the result of the handler that took the event, or zero.
- * @behavior Calls the first table handler whose event matches and whose actor kind matches or is the wildcard 30000.
+ * Routes a widget event to the title button handler table on EU.
+ * @param actor Widget that received the event; its character field is the actor kind.
+ * @param event Event code.
+ * @param eventData0 First handler argument, passed through.
+ * @param eventData1 Second handler argument, passed through.
+ * @param eventData2 Third handler argument, passed through.
+ * @return The first matching handler's result, or 0 when no row matches.
+ * @behavior Walks the table up to the null handler and calls the first row whose event equals event and whose actor
+ * kind matches or is the wildcard 30000.
  */
 s32 Menu_DispatchTitleButtonTableEvent(ActorDefinitionHeader *actor, s32 event, s32 eventData0, s32 eventData1, s32 eventData2) {
     s32 index;
@@ -140,16 +136,16 @@ s32 Menu_DispatchTitleButtonTableEvent(ActorDefinitionHeader *actor, s32 event, 
 #endif
 
 #if defined(VERSION_EU_X)
-/* Dispatches event eventId through this file's 12-byte handler table, whose rows hold an event at g_titleButtonEventTable, an actor kind at g_titleButtonEventActorKinds and a handler at g_titleButtonEventHandlers: the first row whose event equals eventId and whose kind equals the actor's input kind, or is the wildcard 0x7530, receives all five arguments and its result is returned; with no such row, or an empty table, the result is zero. */
 /**
- * Routes an event through the offset handler list of the title buttons.
- * @param widget widget that received the event.
- * @param eventId event kind.
- * @param eventData0 first event value.
- * @param eventData1 second event value.
- * @param eventData2 third event value.
- * @return the result of the handler that took the event, or zero.
- * @behavior Calls the first handler whose event and actor kind match, with the wildcard kind matching any actor.
+ * Routes a widget event to the title button handler table on EU-X.
+ * @param widget Widget that received the event; its resource id is the actor kind.
+ * @param eventId Event code.
+ * @param eventData0 First handler argument, passed through.
+ * @param eventData1 Second handler argument, passed through.
+ * @param eventData2 Third handler argument, passed through.
+ * @return The first matching handler's result, or 0 when none matches or the table is empty.
+ * @behavior Calls the first table row whose event equals eventId and whose actor kind equals the widget's resource
+ * id or the wildcard 30000, passing all five arguments.
  */
 s32 Menu_DispatchTitleButtonOffsetEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2) {
     char *entry;
@@ -179,18 +175,17 @@ s32 Menu_DispatchTitleButtonOffsetEvent(void *widget, s32 eventId, s32 eventData
 #endif
 
 #if defined(VERSION_DE)
-/* Dispatches event eventId through this file's 12-byte handler table, whose rows hold an event at g_titleButtonEventTable, an actor kind at g_titleButtonEventActorKinds and a handler at g_titleButtonEventHandlers: the first row whose event equals eventId and whose kind equals the actor's input kind, or is the wildcard 0x7530, receives all five arguments and its result is returned; with no such row, or an empty table, the result is zero. */
-
 
 /**
- * Routes an event through the column handler list of the title buttons.
- * @param widget widget that received the event.
- * @param eventId event kind.
- * @param eventData0 first event value.
- * @param eventData1 second event value.
- * @param eventData2 third event value.
- * @return the result of the handler that took the event, or zero.
- * @behavior Calls the first handler whose event and actor kind match, with the wildcard kind matching any actor.
+ * Routes a widget event to the title button handler table on DE.
+ * @param widget Widget that received the event; its resource id is the actor kind.
+ * @param eventId Event code.
+ * @param eventData0 First handler argument, passed through.
+ * @param eventData1 Second handler argument, passed through.
+ * @param eventData2 Third handler argument, passed through.
+ * @return The first matching handler's result, or 0 when none matches or the table is empty.
+ * @behavior Calls the first table row whose event equals eventId and whose actor kind equals the widget's resource
+ * id or the wildcard 30000, passing all five arguments.
  */
 s32 Menu_DispatchTitleButtonColumnEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2) {
     TitleButtonColumnEventHandler *entry;
@@ -225,21 +220,17 @@ s32 Menu_DispatchTitleButtonColumnEvent(void *widget, s32 eventId, s32 eventData
 #endif
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
-/* Dispatches event eventId through this file's 12-byte handler table, whose rows hold an event at g_titleButtonEventTable, an actor kind at g_titleButtonEventActorKinds and a handler at g_titleButtonEventHandlers: the first row whose event equals eventId and whose kind equals the actor's input kind, or is the wildcard 0x7530, receives all five arguments and its result is returned; with no such row, or an empty table, the result is zero. */
-
-
-
-
 
 /**
- * Routes an event to the title button handlers.
- * @param widget widget that received the event.
- * @param eventId event kind.
- * @param eventData0 first event value.
- * @param eventData1 second event value.
- * @param eventData2 third event value.
- * @return the result of the handler that took the event, or zero.
- * @behavior Calls the first handler whose event and actor kind match, with the wildcard kind matching any actor.
+ * Routes a widget event to the title button handler table on the US builds.
+ * @param widget Widget that received the event; its resource id is the actor kind.
+ * @param eventId Event code.
+ * @param eventData0 First handler argument, passed through.
+ * @param eventData1 Second handler argument, passed through.
+ * @param eventData2 Third handler argument, passed through.
+ * @return The first matching handler's result, or 0 when none matches or the table is empty.
+ * @behavior Calls the first table row whose event equals eventId and whose actor kind equals the widget's resource
+ * id or the wildcard 30000, passing all five arguments.
  */
 s32 Menu_DispatchTitleButtonEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2) {
     TitleButtonColumnEventHandler *entry;

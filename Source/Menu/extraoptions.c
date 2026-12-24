@@ -49,11 +49,10 @@ enum { k_keypadHiddenWidget = 939, k_keypadDigitWidgetBase = 952 };
 #define EXTRA_OPTION_ALL_UNLOCKED_EARNED 40
 
 /**
- * Copies the four extra option button selections into the game flag bits.
- */
-/**
- * Copies the extra option buttons into the game flags.
- * @behavior Sets or clears each game flag to match the selection of its button.
+ * Commits the four extra option toggle buttons of the open extra options screen to the game settings.
+ * @behavior For buttons 0 to 3 in order, clears the matching bit of g_gameSettings.flags when the button's list
+ * selection is 0 and sets it otherwise. The bits are 0x08000000, 0x10000000, 0x8 and 0x20000000.
+ * @note g_extraOptionsScreen MUST be allocated and its four buttons created.
  */
 void Menu_ApplyExtraOptionFlags(void) {
     if (SmpButton_GetListSelection(g_extraOptionsScreen->buttons[0]) == 0) {
@@ -79,12 +78,11 @@ void Menu_ApplyExtraOptionFlags(void) {
 }
 
 /**
- * Locks every extra option tier, then unlocks the tiers the player's earned
- * achievement total reaches.
- */
-/**
- * Refreshes which extra options are locked.
- * @behavior Counts the profile slots in use and shows or hides the locked options to match.
+ * Locks or unlocks the four extra option buttons according to the achievements earned across the profiles in use.
+ * @behavior Sums Achieve_CountEarnedAchievements over every profile 0 to 3 whose g_profileSlotIndices entry is not
+ * negative, or uses 40 when the screen's full field is 1. Sets widget flag 0x100 on the four option widgets, then
+ * clears it for buttons 0, 1, 2 and 3 when the total is at least 6, 10, 12 and 14 respectively.
+ * @note g_extraOptionsScreen MUST be allocated and its window MUST contain the four option widgets.
  */
 void Menu_RefreshExtraOptionLocks(void) {
     s32 total;
@@ -117,13 +115,12 @@ void Menu_RefreshExtraOptionLocks(void) {
     }
 }
 
-/* Resets the number pad of the screen g_extraOptionsScreen: shows the screen's number pad item, hides item 0x3AB of its
-   window, sets four number pad settings to 1, 8, 0 and 0, then for keys 0 to
-   9 takes item 0x3B8 plus the key, sets its alpha to 0x96 and clears its pending flag, and
-   finishes through Menu_AdvanceTextRows. */
 /**
- * Opens the keypad of the extra options screen.
- * @behavior Shows the keypad, hides the option panel and starts the scroll in.
+ * Starts the scrolling credits of the extra options screen (named a keypad in this code) from the beginning.
+ * @behavior Shows the screen's scroller widget and hides the option panel widget. Sets the scroll countdown to 1,
+ * the leading row count to 8, the credits line index to 0 and the panel-open flag to 0. Sets alpha 150 and a null
+ * text on the ten row widgets, then fills the first rows with Menu_AdvanceTextRows.
+ * @note The row widgets are resource ids 952 to 961 (946 to 955 on DE, 956 to 965 on EU-X).
  */
 void Menu_OpenOptionsKeypad(void) {
     MenuWidget *item;
@@ -191,8 +188,15 @@ void Menu_OpenOptionsKeypad(void) {
 #define ID_CLOSE 939
 #endif
 /**
- * Moves the entered text up by a row.
- * @behavior Shifts each text row to the one above it and clears the last row.
+ * Feeds the next credits lines into the ten row widgets of the scroller and ends the credits once the line table
+ * runs out.
+ * @behavior Starting at the row given by the screen's length field, assigns successive credits lines (from the
+ * current line index, stopping at the null terminator, after which rows get null) to the remaining rows up to row
+ * 9. If the line at the current index is not null and length is 0, advances the index by one. If it is null, hides
+ * the scroller, shows the option panel widget and sets the panel-open flag to 1. Finally decrements length when it
+ * is positive.
+ * @invariant length MUST be between 0 and 9.
+ * @note The line table is g_creditsLocalizedLines[g_languageIndex] on EU and EU-X and entry 0 of it elsewhere.
  */
 void Menu_AdvanceTextRows(void) {
     MenuWidget *item;
@@ -335,9 +339,6 @@ struct {
 };
 #endif
 
-/* Opens the options screen: allocates its screen state into g_extraOptionsScreen for window window, builds
-   its title, heading and the four toggle buttons 0x3B4, 0x3B1, 0x3AD and 0x3AF set from bits of
-   g_gameSettings, creates the item list and refreshes the limit markers through Menu_RefreshExtraOptionLocks. */
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* Per-language label pointer tables, indexed by the settings language. */
 #define SETTINGS_DECL Shared_Game *settings;
@@ -369,10 +370,15 @@ struct {
 #define COLOR 136
 #endif
 /**
- * Opens the rule toggle screen.
- * @param window window that hosts the screen.
- * @return zero.
- * @behavior Allocates the screen state, builds the toggle buttons from the current game flags and starts the transition in.
+ * Builds the extra options screen: its state, the four option toggles seeded from the game flags, and the lock
+ * state.
+ * @param window Root widget of the screen; it MUST contain the screen's widgets.
+ * @return Always 0.
+ * @behavior Allocates 60 bytes into g_extraOptionsScreen (not freed here), recolours one title widget, creates the
+ * title fade widget, wraps two plain buttons, creates four two-entry list buttons selected from flag bits
+ * 0x08000000, 0x10000000, 0x8 and 0x20000000 of g_gameSettings, creates a flicker widget, marks the option panel
+ * open and calls Menu_RefreshExtraOptionLocks.
+ * @note EU and EU-X take the two list labels from the settings language; other builds use entry 0.
  */
 s32 Menu_OpenRuleToggleScreen(void *window) {
     struct OptionsOpenScreen *screen;
@@ -442,16 +448,10 @@ s32 Menu_OpenRuleToggleScreen(void *window) {
 #undef ID
 #undef COLOR
 
-/* Advances the animation frame countdown and wraps exhausted frames. */
-
-
-/* Polls the dialog of screen g_extraOptionsScreen through SmpSlider_GetTransitionMode: state 3 opens the screen through
-   Menu_ScrollOptionsKeypad while its word at 0x34 is zero, and otherwise, when g_combinedControllerProfile.buttons is 0x433, marks the
-   screen confirmed at 0x38 and calls Menu_RefreshExtraOptionLocks; state 4 calls MarkMenuEventHandled and waits 3
-   through SmXlate_SwitchScreen. Returns zero. */
 /**
- * Shows the panel of extra options.
- * @behavior Hides the keypad and shows the option panel for the current build.
+ * Leaves the credits scroller and returns to the option panel.
+ * @behavior Hides the scroller widget, shows the option panel widget (939, DE 933, EU-X 943) and sets the
+ * panel-open flag to 1.
  */
 void Menu_ShowExtraOptionsPanel(void) {
     Widget_SetWidgetFlag08(g_extraOptionsScreen->keypadWidget, 0);
@@ -466,8 +466,10 @@ void Menu_ShowExtraOptionsPanel(void) {
 }
 
 /**
- * Scrolls the keypad of the extra options screen.
- * @behavior Steps the scroll one frame and wraps the pad into place at the end.
+ * Scrolls the credits of the extra options screen by one step.
+ * @behavior Decrements the scroll countdown; when it reaches 0 or less, moves the scroller widget up one unit and
+ * resets the countdown to 1. Once the widget's y plus the height of the first row widget is negative, sets y to 2
+ * and calls Menu_AdvanceTextRows.
  */
 void Menu_ScrollOptionsKeypad(void) {
     s32 currentMode;
@@ -496,9 +498,9 @@ void Menu_ScrollOptionsKeypad(void) {
 }
 
 /**
- * Destroys the extra options screen.
- * @return zero.
- * @behavior Frees the screen state so no state remains.
+ * Releases the extra options screen state.
+ * @return Always 0.
+ * @behavior Frees g_extraOptionsScreen and sets it to null.
  */
 s32 Menu_DestroyExtraOptionsMenu(void) {
     Cache_FreeMemory(g_extraOptionsScreen);
@@ -507,9 +509,13 @@ s32 Menu_DestroyExtraOptionsMenu(void) {
 }
 
 /**
- * Updates the extra options screen each frame.
- * @return zero.
- * @behavior Runs the transition and scrolls the keypad when the panel is not open.
+ * Per-frame handler of the extra options screen: scrolls the credits, checks the unlock button combination and
+ * leaves the screen after the fade.
+ * @return Always 0.
+ * @behavior In transition mode 3, scrolls the credits while the option panel is closed; otherwise, when
+ * g_combinedControllerProfile.buttons equals exactly 0x433, sets the screen's full field to 1 (unlocking all
+ * options) and refreshes the locks. In mode 4, marks the event handled and switches to screen 3. Other modes do
+ * nothing.
  */
 s32 Menu_UpdateExtraOptionsMenu(void) {
     switch (SmpSlider_GetTransitionMode(g_extraOptionsScreen->dialog)) {
@@ -534,9 +540,11 @@ s32 Menu_UpdateExtraOptionsMenu(void) {
 
 #if defined(VERSION_EU_X)
 /**
- * Handles a choice on the extra options screen of the extended European build.
- * @return zero.
- * @behavior Opens the option panel first. Once it is open, the focused row confirms or cancels the screen.
+ * Confirm-button handler of the extra options screen on EU-X.
+ * @return Always 0.
+ * @behavior Marks the event handled. While the credits are showing, returns to the option panel. Otherwise, focused
+ * element 954 starts the fade out (transition mode 2) and commits the option flags, element 946 starts the credits,
+ * and other elements do nothing.
  */
 s32 Menu_HandleEuxExtraOptionsChoice(void) {
     s32 message;
@@ -560,13 +568,13 @@ s32 Menu_HandleEuxExtraOptionsChoice(void) {
 #endif
 #if defined(VERSION_DE)
 enum { menuId3ac = 934, menuId3b6 = 944 };
-/* Calls MarkMenuEventHandled, then Menu_ShowExtraOptionsPanel when a field of the object g_extraOptionsScreen
-   points to is clear, or SmpSlider_SetTransitionMode on its first word with 2 and Menu_ApplyExtraOptionFlags otherwise.
-   Returns zero. */
 /**
- * Handles a choice on the extra options screen of the German build.
- * @return zero.
- * @behavior Ignores input until the transition has finished, opens the panel first, and then confirms or cancels from the focused row.
+ * Confirm-button handler of the extra options screen on DE.
+ * @return Always 0.
+ * @behavior Does nothing, leaving the event unhandled, unless the transition mode is 3. Then marks the event
+ * handled. While the credits are showing, returns to the option panel. Otherwise, focused element 934 starts the
+ * fade out (transition mode 2) and commits the option flags, element 944 starts the credits, and other elements do
+ * nothing.
  */
 s32 Menu_HandleGermanExtraOptionsChoice(void) {
     if (SmpSlider_GetTransitionMode(g_extraOptionsScreen->dialog) != 3) {
@@ -596,15 +604,11 @@ s32 Menu_HandleGermanExtraOptionsChoice(void) {
 #define EXTRA_OPTIONS_CODE_ENTRY_ITEM 950
 
 /**
- * Handles a choice on the extra options screen: opens the panel when closed,
- * otherwise confirms the option flags or opens the cheat code keypad.
- *
+ * Confirm-button handler of the extra options screen on the US and EU builds.
  * @return Always 0.
- */
-/**
- * Handles a choice on the extra options screen.
- * @return zero.
- * @behavior Opens the option panel first. Once it is open, the focused row confirms or cancels the screen.
+ * @behavior Marks the event handled. While the credits are showing, returns to the option panel. Otherwise, focused
+ * element 940 starts the fade out (transition mode 2) and commits the option flags, element 950 starts the credits,
+ * and other elements do nothing.
  */
 s32 Menu_HandleExtraOptionsChoice(void) {
     MarkMenuEventHandled();
@@ -626,15 +630,13 @@ s32 Menu_HandleExtraOptionsChoice(void) {
 #endif
 
 #if !(defined(VERSION_DE))
-/* Calls MarkMenuEventHandled, then Menu_ShowExtraOptionsPanel when a field of the object g_extraOptionsScreen
-   points to is clear, or SmpSlider_SetTransitionMode on its first word with 2 and Menu_ApplyExtraOptionFlags otherwise.
-   Returns zero. */
 struct StateMenuConfirmGermanExtraOptions;
 
 /**
- * Confirms the extra options.
- * @return zero.
- * @behavior Opens the panel when it is not ready and otherwise applies the option flags and starts the fade out.
+ * Back-button handler of the extra options screen: closes the credits, or saves the options and leaves.
+ * @return Always 0.
+ * @behavior Marks the event handled. When the panel-open flag (read through the ready field) is 0, returns to the
+ * option panel. Otherwise starts the fade out (transition mode 2) and commits the option flags.
  */
 s32 Menu_ConfirmExtraOptions(void) {
     struct StateMenuConfirmGermanExtraOptions *state;
@@ -652,16 +654,16 @@ s32 Menu_ConfirmExtraOptions(void) {
 #endif
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US) || defined(VERSION_US_REV1)
-/* Dispatches event event through this file's 12-byte handler table, whose rows hold an event at g_extraOptionsEventCodes, an actor kind at g_extraOptionsActorKinds and a handler at g_extraOptionsEventCallbacks: the first row whose event equals event and whose kind equals the actor's input kind, or is the wildcard 0x7530, receives all five arguments and its result is returned; with no such row, or an empty table, the result is zero. */
 /**
- * Routes an event to the extra options handlers.
- * @param object actor that received the event.
- * @param event event kind.
- * @param eventData first event value.
- * @param eventValue second event value.
- * @param eventContext third event value.
- * @return the result of the handler that took the event, or zero.
- * @behavior Looks for a handler that matches the actor and event kind and passes the event to the first match.
+ * Routes a widget event to the extra options screen's handler table.
+ * @param object Widget that received the event; its resource id is the actor kind matched against the table.
+ * @param event Event code.
+ * @param eventData First handler argument, passed through.
+ * @param eventValue Second handler argument, passed through.
+ * @param eventContext Third handler argument, passed through.
+ * @return The first matching handler's result, or 0 when none matches or the table is empty.
+ * @behavior Calls the first table row whose event code equals event and whose actor kind equals the widget's
+ * resource id or the wildcard 30000, passing all five arguments.
  */
 s32 Menu_DispatchExtraOptionsEvent(void *object, s32 event, s32 eventData, s32 eventValue, s32 eventContext) {
     char *entry;

@@ -6,16 +6,16 @@
 
 #if defined(VERSION_EU_X) || defined(VERSION_US_REV1)
 /**
- * Resource range hook that does nothing.
- * @behavior Returns at once and changes nothing.
+ * Empty function compiled into the EU-X and US rev 1 builds.
+ * @behavior Has no side effects.
  */
 void Menu_EmptyResourceRangeHookEuX(void) { }
 #endif
 
 #if defined(VERSION_US)
 /**
- * Resource range hook that does nothing.
- * @behavior Returns at once and changes nothing.
+ * Empty function compiled into the US build.
+ * @behavior Has no side effects.
  */
 void Menu_EmptyResourceRangeHookUs(void) {
 }
@@ -23,10 +23,11 @@ void Menu_EmptyResourceRangeHookUs(void) {
 
 #if !(defined(VERSION_DE))
 /**
- * Classifies a resource id into a range.
- * @param resourceId resource id.
- * @return zero for the last id of a thousand block, otherwise the range index of the id.
- * @behavior Groups ids by thousand and gives the block end ids their own answer.
+ * Maps a resource id to its thousands block, treating a few block-end ids as a separate class.
+ * @param resourceId Resource id to classify.
+ * @return 0 for 99, 1999, 2999, 3999, 4999, 5999 and 6999; otherwise 1 to 6 for ids in the matching thousand from
+ * 1000 to 6999; -1 for every other value.
+ * @behavior Pure calculation with no side effects.
  */
 s32 Menu_ClassifyResourceRange(s32 resourceId) {
     if ((resourceId == 1999) || (resourceId == 2999) || (resourceId == 3999) ||

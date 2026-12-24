@@ -18,11 +18,11 @@ None.
 void Menu_EmptyResourceRangeHookEuX(void);
 ```
 
-Resource range hook that does nothing.
+Empty function compiled into the EU-X and US rev 1 builds.
 
 Behavior:
 
-- Returns at once and changes nothing.
+- Has no side effects.
 
 ### Menu_EmptyResourceRangeHookUs
 
@@ -30,11 +30,11 @@ Behavior:
 void Menu_EmptyResourceRangeHookUs(void);
 ```
 
-Resource range hook that does nothing.
+Empty function compiled into the US build.
 
 Behavior:
 
-- Returns at once and changes nothing.
+- Has no side effects.
 
 ### Menu_ClassifyResourceRange
 
@@ -42,17 +42,17 @@ Behavior:
 s32 Menu_ClassifyResourceRange(s32 resourceId);
 ```
 
-Classifies a resource id into a range.
+Maps a resource id to its thousands block, treating a few block-end ids as a separate class.
 
 Behavior:
 
-- Groups ids by thousand and gives the block end ids their own answer.
+- Pure calculation with no side effects.
 
 Parameters:
 
-- `resourceId`: resource id.
+- `resourceId`: Resource id to classify.
 
-Returns: zero for the last id of a thousand block, otherwise the range index of the id.
+Returns: 0 for 99, 1999, 2999, 3999, 4999, 5999 and 6999; otherwise 1 to 6 for ids in the matching thousand from 1000 to 6999; -1 for every other value.
 
 ---
 

@@ -32,17 +32,19 @@ No docblock yet.
 s32 Menu_CreatePakActionMenu(s32 root);
 ```
 
-Creates the pak action choice screen.
+Builds the Controller Pak action menu: its state, fade, six buttons, scrolling text and label flicker.
 
 Behavior:
 
-- Allocates the choice state, builds the fade and choice widgets and starts the transition in.
+- Allocates 20 bytes into g_pakActionMenuState (not freed here), activates controller handling, creates and enables the fade widget, wraps six row widgets as buttons, sets the scrolling widget to alpha 15, creates the flicker widget and sets a 3 frame scroll delay.
 
 Parameters:
 
-- `root`: root screen.
+- `root`: Root widget of the screen; it MUST contain the menu's widgets.
 
-Returns: zero.
+Returns: Always 0.
+
+Note: nextScreen is not initialised here; the choice and cancel handlers set it before starting the fade out.
 
 ### Menu_DestroyPakActionMenu
 
@@ -50,13 +52,13 @@ Returns: zero.
 s32 Menu_DestroyPakActionMenu(void);
 ```
 
-Destroys the pak action choice screen.
+Releases the Controller Pak action menu state.
 
 Behavior:
 
-- Frees the choice state so no state remains.
+- Frees g_pakActionMenuState and sets it to null.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Menu_UpdatePakActionMenu
 
@@ -64,13 +66,13 @@ Returns: zero.
 s32 Menu_UpdatePakActionMenu(void);
 ```
 
-Updates the pak action choice screen each frame.
+Per-frame handler of the Pak action menu: suspends input while a selection message is up, scrolls the text and leaves after the fade.
 
 Behavior:
 
-- Runs the fade transition and moves to the chosen next screen once the fade has finished.
+- When g_selectionMessageStage is 2 or more, deactivates controller handling and does nothing else. Otherwise activates it. In transition mode 3, every third call moves the text widget up one unit and wraps it to the height of the fade widget's frame once it has left the top. In mode 4, marks the event handled and switches to nextScreen, or screen 3 when it is -1.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Menu_ChoosePakActionOption
 
@@ -78,13 +80,15 @@ Returns: zero.
 s32 Menu_ChoosePakActionOption(void);
 ```
 
-Handles a choice on the pak action screen.
+Confirm-button handler of the Pak action menu: requests the Pak screen phase of the focused row and leaves.
 
 Behavior:
 
-- Marks the event handled, turns the focused row into the next screen and starts the fade out.
+- Marks the event handled. For a focused element outside the six rows returns without more effect. The cancel row sets nextScreen to -1; each other row passes its phase to PAKInterface_SetScreenPhase and sets nextScreen to 19. Then starts the fade out (transition mode 2).
 
-Returns: zero.
+Returns: Always 0.
+
+Note: Row ids start at 930 (DE 924, EU-X 934); EU-X orders the rows differently.
 
 ### Menu_CancelPakActionMenu
 
@@ -92,13 +96,13 @@ Returns: zero.
 s32 Menu_CancelPakActionMenu(void);
 ```
 
-Cancels the pak action choice screen.
+Back-button handler of the Pak action menu.
 
 Behavior:
 
-- Marks the event handled, sets no next screen and starts the fade out.
+- Marks the event handled, sets nextScreen to -1 (screen 3) and starts the fade out (transition mode 2).
 
-Returns: zero.
+Returns: Always 0.
 
 ### Menu_DispatchPakActionEvent
 
@@ -106,21 +110,21 @@ Returns: zero.
 s32 Menu_DispatchPakActionEvent(void *menuActor, s32 eventKind, s32 eventDataOne, s32 eventDataTwo, s32 eventDataThree);
 ```
 
-Routes an event to the pak action screen handlers.
+Routes a widget event to the Pak action menu's handler table.
 
 Behavior:
 
-- Looks for a handler that matches the actor and event kind, and passes the event to the first match.
+- Calls the first table row whose event equals eventKind and whose actor kind equals the widget's resource id or the wildcard 30000, passing all five arguments.
 
 Parameters:
 
-- `menuActor`: actor that received the event.
-- `eventKind`: event kind.
-- `eventDataOne`: first event value.
-- `eventDataTwo`: second event value.
-- `eventDataThree`: third event value.
+- `menuActor`: Widget that received the event; its resource id is the actor kind.
+- `eventKind`: Event code.
+- `eventDataOne`: First handler argument, passed through.
+- `eventDataTwo`: Second handler argument, passed through.
+- `eventDataThree`: Third handler argument, passed through.
 
-Returns: the result of the handler that took the event, or zero.
+Returns: The first matching handler's result, or 0 when none matches or the table is empty.
 
 ### Menu_GetFadeMeterDone
 
@@ -128,17 +132,17 @@ Returns: the result of the handler that took the event, or zero.
 s32 Menu_GetFadeMeterDone(struct Meter *record);
 ```
 
-Tells whether a fade meter has finished.
+Reports whether a fade meter has reached its end.
 
 Behavior:
 
-- Reads the flag only.
+- Reads the meter without changing it.
 
 Parameters:
 
-- `record`: fade meter.
+- `record`: Meter to read; MUST NOT be null.
 
-Returns: the done flag.
+Returns: The meter's done field: 1 once finished, 0 while running.
 
 ### Menu_SetFadeMeterDirection
 
@@ -146,16 +150,16 @@ Returns: the done flag.
 void Menu_SetFadeMeterDirection(struct Meter *timer, s32 mode);
 ```
 
-Sets the direction of a fade meter.
+Changes a fade meter's direction and restarts it from the matching end.
 
 Behavior:
 
-- Changes nothing when the direction is already set. Otherwise it restarts the meter at full for a fall or empty for a rise and clears the done flag.
+- Does nothing when mode equals the current falling field, even if the meter is done. Otherwise stores mode, sets amount to 0 (mode 0) or 1000 and clears done. The bar widget is not touched.
 
 Parameters:
 
-- `timer`: fade meter.
-- `mode`: nonzero for falling, zero for rising.
+- `timer`: Meter to change; MUST NOT be null.
+- `mode`: 0 to fade the value up from 0, nonzero to fade it down from 1000.
 
 ### Menu_AdvanceFadeMeter
 
@@ -163,18 +167,18 @@ Parameters:
 s32 Menu_AdvanceFadeMeter(struct Meter *meter, s32 step);
 ```
 
-Advances a fade meter by one step.
+Steps a fade meter and writes the matching 0 to 255 level to its bar widget.
 
 Behavior:
 
-- Moves the amount between 0 and 1000 in its direction, updates the bar widget and marks the meter done at the end.
+- Does nothing once done. While amount is short of its end, writes amount scaled by the fade constant to the bar's value and then moves amount by step. On the first call that finds amount at or past the end, writes 255 (rising) or 0 (falling), sets done, activates controller handling and still moves amount.
 
 Parameters:
 
-- `meter`: fade meter.
-- `step`: amount to move.
+- `meter`: Meter to advance; meter and its bar MUST NOT be null.
+- `step`: Amount added when rising or subtracted when falling, on a 0 to 1000 scale; SHOULD be positive.
 
-Returns: the done flag.
+Returns: The meter's done field: 1 once finished, 0 otherwise.
 
 ### Menu_InitializeFadeMeter
 
@@ -182,16 +186,16 @@ Returns: the done flag.
 void Menu_InitializeFadeMeter(struct FadeMeterRecord *record, s32 value);
 ```
 
-Prepares a fade meter record.
+Resets a fade meter, attaches its bar and suspends controller handling.
 
 Behavior:
 
-- Clears the reset state, stores the value, marks the record initialized and turns off the controller state.
+- Zeroes the first three words (amount, done and direction in the meter layout), stores value, sets the word at 0x10 to 1 and deactivates controller handling.
 
 Parameters:
 
-- `record`: meter record.
-- `value`: starting value.
+- `record`: Meter storage viewed as FadeMeterRecord; MUST NOT be null.
+- `value`: Word stored at offset 0x0C, the slot the fade meter layout uses for its bar widget.
 
 ---
 

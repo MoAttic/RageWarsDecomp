@@ -27,10 +27,12 @@
 
 #define ST ((void **)g_playerSettingsScreen)
 /**
- * Builds the player settings screen.
- * @param root root screen.
- * @return zero.
- * @behavior Allocates the screen state and creates the fade, button, list and slider widgets for the player settings.
+ * Builds the player settings screen and loads player 0's settings into it.
+ * @param root Root widget of the screen; it MUST contain the screen's widgets.
+ * @return Always 0.
+ * @behavior Allocates 100 bytes into g_playerSettingsScreen (not freed here), creates the fade, flicker, two plain
+ * buttons, three list buttons and two 248 step sliders, sets the current player to 0 and the next screen to -1,
+ * keeps the player number label widget, and calls Player_SelectPlayerSettingsEntry(0).
  */
 s32 Player_InitPlayerSettingsScreen(s32 root) {
     g_playerSettingsScreen = (struct StateMenuSelectPlayerSettingsEntry *)Cache_AllocateMemory(100);
@@ -68,10 +70,12 @@ s32 Player_InitPlayerSettingsScreen(s32 root) {
 
 #define ST ((void **)g_playerSettingsScreen)
 /**
- * Builds the player settings screen with labels in the selected language.
- * @param root root screen.
- * @return zero.
- * @behavior Allocates the screen state and creates the fade, button, list and slider widgets for the player settings.
+ * Builds the player settings screen with labels in the selected language and loads player 0's settings into it.
+ * @param root Root widget of the screen; it MUST contain the screen's widgets.
+ * @return Always 0.
+ * @behavior Allocates 100 bytes into g_playerSettingsScreen (not freed here), creates the fade, flicker, two plain
+ * buttons, three list buttons and two 248 step sliders, sets the current player to 0 and the next screen to -1,
+ * keeps the player number label widget, and calls Player_SelectPlayerSettingsEntry(0).
  */
 s32 Player_InitPlayerSettingsScreen(s32 root) {
     u8 *settings = (u8 *)&g_gameSettings;
@@ -103,11 +107,11 @@ s32 Player_InitPlayerSettingsScreen(s32 root) {
 #undef EU_ID
 #endif
 
-/* Stores entryIndex into its own g_playerSettingsSlotByteBase entry and pushes the five settings of slot entryIndex of the g_profileSlotSettingsPrimaryListSelection table into the objects g_playerSettingsScreen holds through SmpButton_SelectListEntry_PlayerInitplayersettingsscreen and SmpSlider_SetSliderItem. */
 /**
- * Shows the stored settings of one player on the settings screen.
- * @param entryIndex player slot.
- * @behavior Sets the lists and sliders to the saved values of the slot.
+ * Loads one player's saved settings into the controls of the player settings screen.
+ * @param entryIndex Player index 0 to 3; not checked.
+ * @behavior Writes entryIndex to that player's slot field in g_gameSettings.playerSettings, then sets the three
+ * list buttons and two sliders of g_playerSettingsScreen from the profile's saved values.
  */
 void Player_SelectPlayerSettingsEntry(s32 entryIndex) {
     u8 *slot = &g_gameSettings.playerSettings[entryIndex].slot;
@@ -120,11 +124,11 @@ void Player_SelectPlayerSettingsEntry(s32 entryIndex) {
     SmpButton_SelectListEntry(g_playerSettingsScreen->e, g_profileSlotSettingsExtraListSelection[entryIndex * 400]);
 }
 
-/* Reads five settings from the objects g_playerSettingsScreen holds through SmpButton_GetListSelection and SmpSlider_GetSliderItem into slot entryIndex of the g_profileSlotSettingsPrimaryListSelection table and copies them into the matching bytes of the entryIndex entry of g_playerSettings_Achieve. */
 /**
- * Saves the settings screen values of one player.
- * @param entryIndex player slot.
- * @behavior Reads the lists and sliders and stores their values for the slot.
+ * Saves the controls of the player settings screen for one player.
+ * @param entryIndex Player index 0 to 3; not checked.
+ * @behavior Copies the three list selections and two slider positions of g_playerSettingsScreen into the profile's
+ * saved settings and into bytes 121, 122, 123, 125 and 130 of g_playerSettings[entryIndex].
  */
 void Player_StorePlayerSettingsEntry(s32 entryIndex) {
     u8 *config;
@@ -152,13 +156,13 @@ void Player_SelectAlternatePlayerSettingsEntry(s32 entryIndex);
 #define ID(id) (id)
 #endif
 
-/* Builds the 0x50-byte confirm popup: its three button rows (ids 0x1C9, 0x1D1, 0x1CB) get the labels of the current language,
-   the two fade windows ID(0x1CF)/ID(0x1CD) are created, and item ID(0x1C7) is kept as the cursor. Returns 0. */
 /**
- * Builds the alternate player settings screen.
- * @param window window that hosts the screen.
- * @return zero.
- * @behavior Allocates the screen state and creates the button, list and slider widgets for the alternate layout.
+ * Builds the alternate player settings screen on EU and EU-X and loads player 0's settings into it.
+ * @param window Root widget of the screen; it MUST contain the screen's widgets.
+ * @return Always 0.
+ * @behavior Allocates 80 bytes into g_alternatePlayerSettingsScreen (not freed here), creates two plain buttons,
+ * three list buttons and two 255 step sliders, keeps the player number label widget, sets the current player to 0
+ * and calls Player_SelectAlternatePlayerSettingsEntry(0).
  */
 s32 Player_OpenAlternatePlayerSettingsScreen(void *window) {
     u8 *settings;
@@ -191,13 +195,11 @@ s32 Player_OpenAlternatePlayerSettingsScreen(void *window) {
 #undef ST
 #undef EU_ID
 
-/* Calls MarkMenuEventHandled; when Menu_GetFocusedElementId reports 0x60, passes a field of the object
-   g_playerSettingsScreen points to to Player_StorePlayerSettingsEntry, then sets its word at 0x20 to -1 and calls SmpSlider_SetTransitionMode
-   on its first word with 2. Returns zero. */
 /**
- * Shows the stored settings of one player on the alternate screen.
- * @param entryIndex player slot.
- * @behavior Sets the lists and sliders to the saved values of the slot.
+ * Loads one player's saved settings into the controls of the alternate player settings screen.
+ * @param entryIndex Player index 0 to 3; not checked.
+ * @behavior Writes entryIndex to that player's slot field in g_gameSettings.playerSettings, then sets the three
+ * list buttons and two sliders of g_alternatePlayerSettingsScreen from the profile's saved values.
  */
 void Player_SelectAlternatePlayerSettingsEntry(s32 entryIndex) {
     u8 *slot = &g_gameSettings.playerSettings[entryIndex].slot;
@@ -211,9 +213,10 @@ void Player_SelectAlternatePlayerSettingsEntry(s32 entryIndex) {
 }
 
 /**
- * Saves the alternate screen values of one player.
- * @param entryIndex player slot.
- * @behavior Reads the lists and sliders and stores their values for the slot.
+ * Saves the controls of the alternate player settings screen for one player.
+ * @param entryIndex Player index 0 to 3; not checked.
+ * @behavior Copies the three list selections and two slider positions of g_alternatePlayerSettingsScreen into the
+ * profile's saved settings and into bytes 121, 122, 123, 125 and 130 of g_playerSettings[entryIndex].
  */
 void Player_StoreAlternatePlayerSettingsEntry(s32 entryIndex) {
     u8 *config;
@@ -234,9 +237,9 @@ void Player_StoreAlternatePlayerSettingsEntry(s32 entryIndex) {
 }
 
 /**
- * Frees the player settings screen.
- * @return zero.
- * @behavior Releases the screen state so no state remains.
+ * Releases the player settings screen state.
+ * @return Always 0.
+ * @behavior Frees g_playerSettingsScreen and sets it to null.
  */
 s32 Player_FreePlayerSettingsScreen(void) {
     Cache_FreeMemory(g_playerSettingsScreen);
@@ -244,21 +247,20 @@ s32 Player_FreePlayerSettingsScreen(void) {
     return 0;
 }
 
-/* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
-   either reached through a pointer built at run time or never used. */
 /**
- * Placeholder settings entry hook.
- * @return zero.
- * @behavior Always returns zero and changes nothing.
+ * Stub handler of the player settings screen that does nothing.
+ * @return Always 0.
+ * @behavior Has no side effects.
  */
 s32 Player_EmptySettingsEntryHook(void) {
     return 0;
 }
 
 /**
- * Updates the exit transition of the player settings screen.
- * @return zero.
- * @behavior Waits for the transition to end and then switches to the chosen next screen.
+ * Per-frame handler that leaves the player settings screen once its fade out ends.
+ * @return Always 0.
+ * @behavior In transition mode 4, marks the event handled and switches to the stored next screen, or returns to the
+ * previous screen when it is -1. Other modes do nothing.
  */
 s32 Player_UpdatePlayerSettingsExit(void) {
     switch (SmpSlider_GetTransitionMode(((struct MenuStepState *)g_playerSettingsScreen)->menu)) {
@@ -276,21 +278,20 @@ s32 Player_UpdatePlayerSettingsExit(void) {
     return 0;
 }
 
-/* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
-   either reached through a pointer built at run time or never used. */
 /**
- * Placeholder settings confirm hook.
- * @return zero.
- * @behavior Always returns zero and changes nothing.
+ * Stub handler of the player settings screen that does nothing.
+ * @return Always 0.
+ * @behavior Has no side effects.
  */
 s32 Player_EmptySettingsConfirmHook(void) {
     return 0;
 }
 
 /**
- * Handles the confirm button of the player settings screen.
- * @return zero.
- * @behavior Marks the event handled, saves the entry when the confirm row is focused and starts the fade out.
+ * Confirm-button handler of the player settings screen.
+ * @return Always 0.
+ * @behavior Marks the event handled. Only when element 96 (DE 94, EU-X 100) is focused, saves the current player's
+ * settings, sets the next screen to -1 and starts the fade out (transition mode 2).
  */
 s32 Player_ConfirmPlayerSettingsEntry(void) {
     struct MenuStepState *state;
@@ -310,14 +311,12 @@ s32 Player_ConfirmPlayerSettingsEntry(void) {
     return 0;
 }
 
-/* Calls MarkMenuEventHandled, then sets a field of the object g_playerSettingsScreen points to to -1 and
-   calls SmpSlider_SetTransitionMode on the object's first word with 2, returning zero. */
-
-
-
-/* Dispatches event eventId through this file's 12-byte handler table, whose rows hold an event at g_playerSettingsEventIds, an actor kind at g_playerSettingsEventActorKinds and a handler at g_playerSettingsEventHandlers: the first row whose event equals eventId and whose kind equals the actor's input kind, or is the wildcard 0x7530, receives all five arguments and its result is returned; with no such row, or an empty table, the result is zero. */
-
-
+/**
+ * Back-button handler of the player settings screen.
+ * @return Always 0.
+ * @behavior Marks the event handled, sets the next screen to -1 and starts the fade out (transition mode 2).
+ * @note The shown player's controls are not saved; players stepped away from earlier keep what was saved then.
+ */
 s32 Player_CancelPlayerSettingsEntry(void) {
     struct MenuStepState *state;
 
@@ -328,6 +327,17 @@ s32 Player_CancelPlayerSettingsEntry(void) {
     return 0;
 }
 
+/**
+ * Saves the shown player's settings and switches the player settings screen to the next player.
+ * @param element Not used.
+ * @param eventId Not used.
+ * @param eventPayload Not used.
+ * @param buttonState The step happens only when this is 1.
+ * @return Always 0.
+ * @behavior Marks the event handled. On a press, calls Player_StorePlayerSettingsEntry for the current player,
+ * moves the index by one with wrap-around over 0 to 3, calls Player_SelectPlayerSettingsEntry, and formats the
+ * player number (index + 1) into the screen's text buffer shown by its label, then plays sound 3713.
+ */
 s32 Player_SelectNextPlayerSettingsEntry(s32 element, s32 eventId, s32 eventPayload, s32 buttonState) {
     s32 nextItem;
 
@@ -348,6 +358,17 @@ s32 Player_SelectNextPlayerSettingsEntry(s32 element, s32 eventId, s32 eventPayl
     return 0;
 }
 
+/**
+ * Saves the shown player's settings and switches the player settings screen to the previous player.
+ * @param element Not used.
+ * @param eventId Not used.
+ * @param eventPayload Not used.
+ * @param buttonState The step happens only when this is 1.
+ * @return Always 0.
+ * @behavior Marks the event handled. On a press, calls Player_StorePlayerSettingsEntry for the current player,
+ * moves the index by one with wrap-around over 0 to 3, calls Player_SelectPlayerSettingsEntry, and formats the
+ * player number (index + 1) into the screen's text buffer shown by its label, then plays sound 3713.
+ */
 s32 Player_SelectPreviousPlayerSettingsEntry(s32 element, s32 eventId, s32 eventPayload, s32 buttonState) {
     s32 previousItem;
 
@@ -368,6 +389,17 @@ s32 Player_SelectPreviousPlayerSettingsEntry(s32 element, s32 eventId, s32 event
     return 0;
 }
 
+/**
+ * Routes a widget event to the player settings screen handler table.
+ * @param eventTarget Widget that received the event; its resource id is the actor kind.
+ * @param eventId Event code.
+ * @param eventCode First handler argument, passed through.
+ * @param eventValue Second handler argument, passed through.
+ * @param repeatCount Third handler argument, passed through.
+ * @return The first matching handler's result, or 0 when none matches or the table is empty.
+ * @behavior Calls the first table row whose event equals eventId and whose actor kind equals the widget's resource
+ * id or the wildcard 30000, passing all five arguments.
+ */
 s32 Player_DispatchPlayerSettingsEvent(void *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount) {
     PlayerSettingsEventHandler *entry;
     s32 index;
@@ -403,9 +435,14 @@ enum { k_altPlayerSettingsHeadButtonId = 450, k_altPlayerSettingsWindowWidgetId 
 enum { k_altPlayerSettingsHeadButtonId = 454, k_altPlayerSettingsWindowWidgetId = 455, k_altPlayerSettingsTailButtonId = 456, k_altPlayerSettingsPrimaryListId = 457, k_altPlayerSettingsPrimaryListItemId = 458, k_altPlayerSettingsModeListId = 459, k_altPlayerSettingsModeListItemId = 460, k_altPlayerSettingsSliderBId = 461, k_altPlayerSettingsSliderBChildId = 462, k_altPlayerSettingsSliderAId = 463, k_altPlayerSettingsSliderAChildId = 464, k_altPlayerSettingsToggleListId = 465, k_altPlayerSettingsToggleListItemId = 466 };
 #endif
 
-/* Builds the alternate player settings screen under a parent window: allocates its state, opens the three
-   item lists and the two panels, opens the window, resets the selection through
-   Player_SelectAlternatePlayerSettingsEntry(0) and returns zero. */
+/**
+ * Builds the alternate player settings screen on US and DE and loads player 0's settings into it.
+ * @param parent Root widget of the screen; it MUST contain the screen's widgets.
+ * @return Always 0.
+ * @behavior Allocates 80 bytes into g_alternatePlayerSettingsScreen (not freed here), creates two plain buttons,
+ * three list buttons and two 255 step sliders, keeps the player number label widget, sets the current player to 0
+ * and calls Player_SelectAlternatePlayerSettingsEntry(0).
+ */
 s32 Player_BuildItemLabelList(void *parent) {
     void *list;
 
@@ -434,31 +471,42 @@ s32 Player_BuildItemLabelList(void *parent) {
 }
 #endif
 
-/* Calls MarkMenuEventHandled, then passes -1 to Random_SetMenuChoiceResult when Menu_GetPreviousScreenOwner reports 0x16 for zero
-   and 0xB otherwise, then calls Menu_ReturnToPreviousScreen. Returns zero. */
-
-
-/* Dispatches event eventId through this file's 12-byte handler table, whose rows hold an event at g_alternatePlayerSettingsEventIds, an actor kind at g_alternatePlayerSettingsEventActorKinds and a handler at g_alternatePlayerSettingsEventHandlers: the first row whose event equals eventId and whose kind equals the actor's input kind, or is the wildcard 0x7530, receives all five arguments and its result is returned; with no such row, or an empty table, the result is zero. */
-
-
+/**
+ * Releases the alternate player settings screen state.
+ * @return Always 0.
+ * @behavior Frees g_alternatePlayerSettingsScreen and sets it to null.
+ */
 s32 Player_FreeAlternatePlayerSettingsScreen(void) {
     Cache_FreeMemory(g_alternatePlayerSettingsScreen);
     g_alternatePlayerSettingsScreen = 0;
     return 0;
 }
 
-/* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
-   either reached through a pointer built at run time or never used. */
+/**
+ * Stub handler of the alternate settings screen that does nothing.
+ * @return Always 0.
+ * @behavior Has no side effects.
+ */
 s32 Player_EmptyAlternateSettingsEntryHook(void) {
     return 0;
 }
 
-/* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
-   either reached through a pointer built at run time or never used. */
+/**
+ * Stub handler of the alternate settings screen that does nothing.
+ * @return Always 0.
+ * @behavior Has no side effects.
+ */
 s32 Player_EmptyAlternateSettingsExitHook(void) {
     return 0;
 }
 
+/**
+ * Confirm-button handler of the alternate player settings screen.
+ * @return Always 0.
+ * @behavior Marks the event handled. Only when element 456 (DE 452, EU-X 460) is focused, saves the current
+ * player's settings, posts the menu reply -1 if the previous screen is 22 and 11 otherwise, and returns to that
+ * screen.
+ */
 s32 Player_ConfirmAlternatePlayerSettingsEntry(void) {
     MarkMenuEventHandled();
 #if defined(VERSION_DE)
@@ -475,6 +523,13 @@ s32 Player_ConfirmAlternatePlayerSettingsEntry(void) {
     return 0;
 }
 
+/**
+ * Back-button handler of the alternate player settings screen.
+ * @return Always 0.
+ * @behavior Marks the event handled, posts the menu reply -1 if the previous screen is 22 and 11 otherwise, and
+ * returns to that screen.
+ * @note The shown player's controls are not saved.
+ */
 s32 Player_CancelAlternatePlayerSettingsEntry(void) {
     MarkMenuEventHandled();
     Random_SetMenuChoiceResult(Menu_GetPreviousScreenOwner(0) == 22 ? -1 : 11);
@@ -482,6 +537,17 @@ s32 Player_CancelAlternatePlayerSettingsEntry(void) {
     return 0;
 }
 
+/**
+ * Saves the shown player's settings and switches the alternate settings screen to the next player.
+ * @param element Not used.
+ * @param eventId Not used.
+ * @param eventPayload Not used.
+ * @param selectionPressed The step happens only when this is 1.
+ * @return Always 0.
+ * @behavior Marks the event handled. On a press, calls Player_StoreAlternatePlayerSettingsEntry for the current
+ * player, moves the index by one with wrap-around over 0 to 3, calls Player_SelectAlternatePlayerSettingsEntry, and
+ * formats the player number (index + 1) into the screen's text buffer shown by its label.
+ */
 s32 Player_SelectNextAlternatePlayerSettingsEntry(s32 element, s32 eventId, s32 eventPayload, s32 selectionPressed) {
     s32 selectedEntry;
 
@@ -501,6 +567,17 @@ s32 Player_SelectNextAlternatePlayerSettingsEntry(s32 element, s32 eventId, s32 
     return 0;
 }
 
+/**
+ * Saves the shown player's settings and switches the alternate settings screen to the previous player.
+ * @param element Not used.
+ * @param eventId Not used.
+ * @param eventPayload Not used.
+ * @param selectionPressed The step happens only when this is 1.
+ * @return Always 0.
+ * @behavior Marks the event handled. On a press, calls Player_StoreAlternatePlayerSettingsEntry for the current
+ * player, moves the index by one with wrap-around over 0 to 3, calls Player_SelectAlternatePlayerSettingsEntry, and
+ * formats the player number (index + 1) into the screen's text buffer shown by its label.
+ */
 s32 Player_SelectPreviousAlternatePlayerSettingsEntry(s32 element, s32 eventId, s32 eventPayload, s32 selectionPressed) {
     s32 selectedEntry;
 
@@ -520,6 +597,17 @@ s32 Player_SelectPreviousAlternatePlayerSettingsEntry(s32 element, s32 eventId, 
     return 0;
 }
 
+/**
+ * Routes a widget event to the alternate settings screen handler table.
+ * @param eventObject Widget that received the event; its resource id is the actor kind.
+ * @param eventId Event code.
+ * @param eventPayload First handler argument, passed through.
+ * @param eventValue Second handler argument, passed through.
+ * @param eventExtra Third handler argument, passed through.
+ * @return The first matching handler's result, or 0 when none matches or the table is empty.
+ * @behavior Calls the first table row whose event equals eventId and whose actor kind equals the widget's resource
+ * id or the wildcard 30000, passing all five arguments.
+ */
 s32 Player_DispatchAlternatePlayerSettingsEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra) {
     AlternatePlayerSettingsEventHandler *entry;
     s32 index;

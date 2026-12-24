@@ -18,17 +18,17 @@ None.
 s32 Player_InitPlayerSettingsScreen(s32 root);
 ```
 
-Builds the player settings screen.
+Builds the player settings screen and loads player 0's settings into it.
 
 Behavior:
 
-- Allocates the screen state and creates the fade, button, list and slider widgets for the player settings.
+- Allocates 100 bytes into g_playerSettingsScreen (not freed here), creates the fade, flicker, two plain buttons, three list buttons and two 248 step sliders, sets the current player to 0 and the next screen to -1, keeps the player number label widget, and calls Player_SelectPlayerSettingsEntry(0).
 
 Parameters:
 
-- `root`: root screen.
+- `root`: Root widget of the screen; it MUST contain the screen's widgets.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Player_SelectPlayerSettingsEntry
 
@@ -36,15 +36,15 @@ Returns: zero.
 void Player_SelectPlayerSettingsEntry(s32 entryIndex);
 ```
 
-Shows the stored settings of one player on the settings screen.
+Loads one player's saved settings into the controls of the player settings screen.
 
 Behavior:
 
-- Sets the lists and sliders to the saved values of the slot.
+- Writes entryIndex to that player's slot field in g_gameSettings.playerSettings, then sets the three list buttons and two sliders of g_playerSettingsScreen from the profile's saved values.
 
 Parameters:
 
-- `entryIndex`: player slot.
+- `entryIndex`: Player index 0 to 3; not checked.
 
 ### Player_StorePlayerSettingsEntry
 
@@ -52,15 +52,15 @@ Parameters:
 void Player_StorePlayerSettingsEntry(s32 entryIndex);
 ```
 
-Saves the settings screen values of one player.
+Saves the controls of the player settings screen for one player.
 
 Behavior:
 
-- Reads the lists and sliders and stores their values for the slot.
+- Copies the three list selections and two slider positions of g_playerSettingsScreen into the profile's saved settings and into bytes 121, 122, 123, 125 and 130 of g_playerSettings[entryIndex].
 
 Parameters:
 
-- `entryIndex`: player slot.
+- `entryIndex`: Player index 0 to 3; not checked.
 
 ### Player_OpenAlternatePlayerSettingsScreen
 
@@ -68,17 +68,17 @@ Parameters:
 s32 Player_OpenAlternatePlayerSettingsScreen(void *window);
 ```
 
-Builds the alternate player settings screen.
+Builds the alternate player settings screen on EU and EU-X and loads player 0's settings into it.
 
 Behavior:
 
-- Allocates the screen state and creates the button, list and slider widgets for the alternate layout.
+- Allocates 80 bytes into g_alternatePlayerSettingsScreen (not freed here), creates two plain buttons, three list buttons and two 255 step sliders, keeps the player number label widget, sets the current player to 0 and calls Player_SelectAlternatePlayerSettingsEntry(0).
 
 Parameters:
 
-- `window`: window that hosts the screen.
+- `window`: Root widget of the screen; it MUST contain the screen's widgets.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Player_SelectAlternatePlayerSettingsEntry
 
@@ -86,15 +86,15 @@ Returns: zero.
 void Player_SelectAlternatePlayerSettingsEntry(s32 entryIndex);
 ```
 
-Shows the stored settings of one player on the alternate screen.
+Loads one player's saved settings into the controls of the alternate player settings screen.
 
 Behavior:
 
-- Sets the lists and sliders to the saved values of the slot.
+- Writes entryIndex to that player's slot field in g_gameSettings.playerSettings, then sets the three list buttons and two sliders of g_alternatePlayerSettingsScreen from the profile's saved values.
 
 Parameters:
 
-- `entryIndex`: player slot.
+- `entryIndex`: Player index 0 to 3; not checked.
 
 ### Player_StoreAlternatePlayerSettingsEntry
 
@@ -102,15 +102,15 @@ Parameters:
 void Player_StoreAlternatePlayerSettingsEntry(s32 entryIndex);
 ```
 
-Saves the alternate screen values of one player.
+Saves the controls of the alternate player settings screen for one player.
 
 Behavior:
 
-- Reads the lists and sliders and stores their values for the slot.
+- Copies the three list selections and two slider positions of g_alternatePlayerSettingsScreen into the profile's saved settings and into bytes 121, 122, 123, 125 and 130 of g_playerSettings[entryIndex].
 
 Parameters:
 
-- `entryIndex`: player slot.
+- `entryIndex`: Player index 0 to 3; not checked.
 
 ### Player_FreePlayerSettingsScreen
 
@@ -118,13 +118,13 @@ Parameters:
 s32 Player_FreePlayerSettingsScreen(void);
 ```
 
-Frees the player settings screen.
+Releases the player settings screen state.
 
 Behavior:
 
-- Releases the screen state so no state remains.
+- Frees g_playerSettingsScreen and sets it to null.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Player_EmptySettingsEntryHook
 
@@ -132,13 +132,13 @@ Returns: zero.
 s32 Player_EmptySettingsEntryHook(void);
 ```
 
-Placeholder settings entry hook.
+Stub handler of the player settings screen that does nothing.
 
 Behavior:
 
-- Always returns zero and changes nothing.
+- Has no side effects.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Player_UpdatePlayerSettingsExit
 
@@ -146,13 +146,13 @@ Returns: zero.
 s32 Player_UpdatePlayerSettingsExit(void);
 ```
 
-Updates the exit transition of the player settings screen.
+Per-frame handler that leaves the player settings screen once its fade out ends.
 
 Behavior:
 
-- Waits for the transition to end and then switches to the chosen next screen.
+- In transition mode 4, marks the event handled and switches to the stored next screen, or returns to the previous screen when it is -1. Other modes do nothing.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Player_EmptySettingsConfirmHook
 
@@ -160,13 +160,13 @@ Returns: zero.
 s32 Player_EmptySettingsConfirmHook(void);
 ```
 
-Placeholder settings confirm hook.
+Stub handler of the player settings screen that does nothing.
 
 Behavior:
 
-- Always returns zero and changes nothing.
+- Has no side effects.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Player_ConfirmPlayerSettingsEntry
 
@@ -174,13 +174,13 @@ Returns: zero.
 s32 Player_ConfirmPlayerSettingsEntry(void);
 ```
 
-Handles the confirm button of the player settings screen.
+Confirm-button handler of the player settings screen.
 
 Behavior:
 
-- Marks the event handled, saves the entry when the confirm row is focused and starts the fade out.
+- Marks the event handled. Only when element 96 (DE 94, EU-X 100) is focused, saves the current player's settings, sets the next screen to -1 and starts the fade out (transition mode 2).
 
-Returns: zero.
+Returns: Always 0.
 
 ---
 

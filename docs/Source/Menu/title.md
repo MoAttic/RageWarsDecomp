@@ -18,13 +18,13 @@ None.
 s32 Menu_UpdateTitleButtonScreen(void);
 ```
 
-Updates the title button screen each frame.
+Per-frame handler of the title button screen: scrolls its text and leaves after the fade.
 
 Behavior:
 
-- Runs the transition and switches to the chosen next screen once the fade has finished.
+- In transition mode 3, every third call moves the text widget up one unit and, when it has fully left the top, sets its y to the height of the fade widget's frame. In mode 4, marks the event handled and switches to the chosen screen, or returns to the previous screen when none (-1) was chosen.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Menu_CancelTitleButtonScreen
 
@@ -32,13 +32,13 @@ Returns: zero.
 s32 Menu_CancelTitleButtonScreen(void);
 ```
 
-Cancels the title button screen.
+Back-button handler of the title button screen.
 
 Behavior:
 
-- Marks the event handled, sets no next screen and starts the fade out.
+- Marks the event handled, sets the next screen to -1 (previous screen) and starts the fade out (transition mode 2).
 
-Returns: zero.
+Returns: Always 0.
 
 ### Menu_HandleTitleButtonChoice
 
@@ -46,13 +46,13 @@ Returns: zero.
 s32 Menu_HandleTitleButtonChoice(void);
 ```
 
-Handles a choice on the title button screen.
+Confirm-button handler of the title button screen.
 
 Behavior:
 
-- Marks the event handled, turns the focused row into the next screen and starts the fade out.
+- Marks the event handled. Element 976 (DE 970, EU-X 980) targets screen 7 and zeroes the first 5 bytes of g_profileModePlayedLevels[0]; element 977 (DE 971, EU-X 981) sets -1. Any other element leaves the target unchanged. In every case starts the fade out (transition mode 2).
 
-Returns: zero.
+Returns: Always 0.
 
 ### Menu_DispatchTitleButtonTableEvent
 
@@ -60,21 +60,21 @@ Returns: zero.
 s32 Menu_DispatchTitleButtonTableEvent(ActorDefinitionHeader *actor, s32 event, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
-Routes an event through the title button event table.
+Routes a widget event to the title button handler table on EU.
 
 Behavior:
 
-- Calls the first table handler whose event matches and whose actor kind matches or is the wildcard 30000.
+- Walks the table up to the null handler and calls the first row whose event equals event and whose actor kind matches or is the wildcard 30000.
 
 Parameters:
 
-- `actor`: actor that received the event.
-- `event`: event kind.
-- `eventData0`: first event value.
-- `eventData1`: second event value.
-- `eventData2`: third event value.
+- `actor`: Widget that received the event; its character field is the actor kind.
+- `event`: Event code.
+- `eventData0`: First handler argument, passed through.
+- `eventData1`: Second handler argument, passed through.
+- `eventData2`: Third handler argument, passed through.
 
-Returns: the result of the handler that took the event, or zero.
+Returns: The first matching handler's result, or 0 when no row matches.
 
 ### Menu_DispatchTitleButtonOffsetEvent
 
@@ -82,21 +82,21 @@ Returns: the result of the handler that took the event, or zero.
 s32 Menu_DispatchTitleButtonOffsetEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
-Routes an event through the offset handler list of the title buttons.
+Routes a widget event to the title button handler table on EU-X.
 
 Behavior:
 
-- Calls the first handler whose event and actor kind match, with the wildcard kind matching any actor.
+- Calls the first table row whose event equals eventId and whose actor kind equals the widget's resource id or the wildcard 30000, passing all five arguments.
 
 Parameters:
 
-- `widget`: widget that received the event.
-- `eventId`: event kind.
-- `eventData0`: first event value.
-- `eventData1`: second event value.
-- `eventData2`: third event value.
+- `widget`: Widget that received the event; its resource id is the actor kind.
+- `eventId`: Event code.
+- `eventData0`: First handler argument, passed through.
+- `eventData1`: Second handler argument, passed through.
+- `eventData2`: Third handler argument, passed through.
 
-Returns: the result of the handler that took the event, or zero.
+Returns: The first matching handler's result, or 0 when none matches or the table is empty.
 
 ### Menu_DispatchTitleButtonColumnEvent
 
@@ -104,21 +104,21 @@ Returns: the result of the handler that took the event, or zero.
 s32 Menu_DispatchTitleButtonColumnEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
-Routes an event through the column handler list of the title buttons.
+Routes a widget event to the title button handler table on DE.
 
 Behavior:
 
-- Calls the first handler whose event and actor kind match, with the wildcard kind matching any actor.
+- Calls the first table row whose event equals eventId and whose actor kind equals the widget's resource id or the wildcard 30000, passing all five arguments.
 
 Parameters:
 
-- `widget`: widget that received the event.
-- `eventId`: event kind.
-- `eventData0`: first event value.
-- `eventData1`: second event value.
-- `eventData2`: third event value.
+- `widget`: Widget that received the event; its resource id is the actor kind.
+- `eventId`: Event code.
+- `eventData0`: First handler argument, passed through.
+- `eventData1`: Second handler argument, passed through.
+- `eventData2`: Third handler argument, passed through.
 
-Returns: the result of the handler that took the event, or zero.
+Returns: The first matching handler's result, or 0 when none matches or the table is empty.
 
 ### Menu_DispatchTitleButtonEvent
 
@@ -126,21 +126,21 @@ Returns: the result of the handler that took the event, or zero.
 s32 Menu_DispatchTitleButtonEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
-Routes an event to the title button handlers.
+Routes a widget event to the title button handler table on the US builds.
 
 Behavior:
 
-- Calls the first handler whose event and actor kind match, with the wildcard kind matching any actor.
+- Calls the first table row whose event equals eventId and whose actor kind equals the widget's resource id or the wildcard 30000, passing all five arguments.
 
 Parameters:
 
-- `widget`: widget that received the event.
-- `eventId`: event kind.
-- `eventData0`: first event value.
-- `eventData1`: second event value.
-- `eventData2`: third event value.
+- `widget`: Widget that received the event; its resource id is the actor kind.
+- `eventId`: Event code.
+- `eventData0`: First handler argument, passed through.
+- `eventData1`: Second handler argument, passed through.
+- `eventData2`: Third handler argument, passed through.
 
-Returns: the result of the handler that took the event, or zero.
+Returns: The first matching handler's result, or 0 when none matches or the table is empty.
 
 ---
 

@@ -18,13 +18,17 @@ None.
 static inline s32 unlockRes_menuCreateunlockgatedlistscreen(s32 id);
 ```
 
-Converts a resource id of this screen to the one of the version built. Relative to the US ids, EU X adds 4 and DE subtracts 2.
+Converts a US resource id of the unlock gated list screen to the id used by the build.
+
+Behavior:
+
+- Pure calculation with no side effects.
 
 Parameters:
 
-- `id`: Resource id in the US builds.
+- `id`: Resource id as numbered in the US builds.
 
-Returns: Resource id in this build.
+Returns: id + 4 on EU-X, id - 2 on DE, id unchanged otherwise.
 
 ### Menu_CreateUnlockGatedListScreen
 
@@ -32,17 +36,17 @@ Returns: Resource id in this build.
 s32 Menu_CreateUnlockGatedListScreen(void *window);
 ```
 
-Builds the unlock gated list screen.
+Builds the list screen whose character selection row stays locked until profile 0 has its first level bit.
 
 Behavior:
 
-- Allocates the screen state and creates the fade and list widgets, showing only the rows that are unlocked.
+- Allocates 24 bytes into g_unlockGatedListScreen (not freed here) and creates its fade and flicker widgets. Sets widget flag 0x100 on row 314 when bit 0 of g_profileModePlayedLevels[0] is clear. Sets widget 312 to alpha 15 as the scrolling text, with a 3 frame scroll delay and no target screen (-1). Ids are the US ones; EU-X adds 4 and DE subtracts 2.
 
 Parameters:
 
-- `window`: window that hosts the screen.
+- `window`: Root widget of the screen; it MUST contain the screen's widgets.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Menu_FreeScrollingChoiceScreen
 
@@ -50,13 +54,13 @@ Returns: zero.
 s32 Menu_FreeScrollingChoiceScreen(void);
 ```
 
-Frees the scrolling choice screen.
+Releases the unlock gated list screen state.
 
 Behavior:
 
-- Releases the screen state so no state remains.
+- Frees g_unlockGatedListScreen and sets it to null.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Menu_WrapScrollingChoiceNodes
 
@@ -64,13 +68,13 @@ Returns: zero.
 s32 Menu_WrapScrollingChoiceNodes(void);
 ```
 
-Wraps the buttons of the scrolling choice screen.
+Turns the three choice rows of the list screen into buttons.
 
 Behavior:
 
-- Wraps the three choice buttons so each one responds to input.
+- Wraps widgets 315, 314 and 316 (DE 313, 312 and 314; EU-X 319, 318 and 320) of the current screen as button widgets, which allocates the wrappers.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Menu_UpdateScrollingChoiceScreen
 
@@ -78,13 +82,13 @@ Returns: zero.
 s32 Menu_UpdateScrollingChoiceScreen(void);
 ```
 
-Updates the scrolling choice screen each frame.
+Per-frame handler of the list screen: sets the initial focus, scrolls the text and switches screens after the fade.
 
 Behavior:
 
-- Runs the transition and switches to the chosen target screen once the fade has finished.
+- In transition mode 1, once per screen, focuses row 315 (DE 313, EU-X 319) if bit 0 of profile 0's first level flags is clear. In mode 3, every third call moves the text widget up one unit and, when it has fully left the top, sets its y to the height of the fade widget's frame. In mode 4, marks the event handled and switches to the target screen, or screen 3 when the target is -1.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Menu_CancelScrollingChoiceScreen
 
@@ -92,13 +96,13 @@ Returns: zero.
 s32 Menu_CancelScrollingChoiceScreen(void);
 ```
 
-Cancels the scrolling choice screen.
+Back-button handler of the list screen.
 
 Behavior:
 
-- Marks the event handled, sets no target screen and starts the fade out.
+- Marks the event handled, sets the target to -1 (screen 3) and starts the fade out (transition mode 2).
 
-Returns: zero.
+Returns: Always 0.
 
 ### Menu_HandleScrollingChoice
 
@@ -106,13 +110,15 @@ Returns: zero.
 s32 Menu_HandleScrollingChoice(void);
 ```
 
-Handles a choice on the scrolling choice screen.
+Confirm-button handler of the list screen: picks the target screen from the focused row and leaves.
 
 Behavior:
 
-- Marks the event handled, turns the focused row into the target screen and starts the fade out.
+- Marks the event handled. Row 314 points g_activeProfileCharacterSelections at profile 0's selections and targets screen 10; row 315 targets screen 7, or 30 once bit 0 of g_profileModePlayedLevels[0] is set; row 316 sets -1. Any other element leaves the target unchanged. In every case starts the fade out (transition mode 2).
 
-Returns: zero.
+Returns: Always 0.
+
+Note: Row ids are the US and EU ones; DE subtracts 2 and EU-X adds 4.
 
 ### Menu_DispatchSettingsColumnEvent
 
@@ -120,21 +126,21 @@ Returns: zero.
 s32 Menu_DispatchSettingsColumnEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra);
 ```
 
-Routes an event through the column handler list of the settings screen.
+Routes a widget event to the list screen's handler table on DE.
 
 Behavior:
 
-- Calls the first handler whose event and actor kind match, with the wildcard kind matching any actor.
+- Calls the first table row whose event equals eventId and whose actor kind equals the widget's resource id or the wildcard 30000, passing all five arguments.
 
 Parameters:
 
-- `eventObject`: object that received the event.
-- `eventId`: event kind.
-- `eventPayload`: first event value.
-- `eventValue`: second event value.
-- `eventExtra`: third event value.
+- `eventObject`: Widget that received the event; its resource id is the actor kind.
+- `eventId`: Event code.
+- `eventPayload`: First handler argument, passed through.
+- `eventValue`: Second handler argument, passed through.
+- `eventExtra`: Third handler argument, passed through.
 
-Returns: the result of the handler that took the event, or zero.
+Returns: The first matching handler's result, or 0 when none matches or the table is empty.
 
 ### Menu_DispatchScrollingChoiceEvent
 
@@ -142,21 +148,21 @@ Returns: the result of the handler that took the event, or zero.
 s32 Menu_DispatchScrollingChoiceEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra);
 ```
 
-Routes an event to the scrolling choice handlers.
+Routes a widget event to the list screen's handler table on the US and EU builds.
 
 Behavior:
 
-- Calls the first handler whose event and actor kind match, with the wildcard kind matching any actor.
+- Calls the first table row whose event equals eventId and whose actor kind equals the widget's resource id or the wildcard 30000, passing all five arguments.
 
 Parameters:
 
-- `eventObject`: object that received the event.
-- `eventId`: event kind.
-- `eventPayload`: first event value.
-- `eventValue`: second event value.
-- `eventExtra`: third event value.
+- `eventObject`: Widget that received the event; its resource id is the actor kind.
+- `eventId`: Event code.
+- `eventPayload`: First handler argument, passed through.
+- `eventValue`: Second handler argument, passed through.
+- `eventExtra`: Third handler argument, passed through.
 
-Returns: the result of the handler that took the event, or zero.
+Returns: The first matching handler's result, or 0 when none matches or the table is empty.
 
 ### Menu_DispatchSettingsTableEvent
 
@@ -164,21 +170,21 @@ Returns: the result of the handler that took the event, or zero.
 s32 Menu_DispatchSettingsTableEvent(MenuWidget *pThis, s32 event, s32 eventPayload, s32 eventValue, s32 eventExtra);
 ```
 
-Routes an event through the settings handler table.
+Routes a widget event to the list screen's handler table on EU-X.
 
 Behavior:
 
-- Calls the first table handler whose event matches and whose actor kind matches or is the wildcard 30000.
+- Walks the table up to the null handler and calls the first row whose event equals event and whose actor kind equals the widget's resource id or the wildcard 30000.
 
 Parameters:
 
-- `pThis`: widget that received the event.
-- `event`: event kind.
-- `eventPayload`: first event value.
-- `eventValue`: second event value.
-- `eventExtra`: third event value.
+- `pThis`: Widget that received the event; its resource id is the actor kind.
+- `event`: Event code.
+- `eventPayload`: First handler argument, passed through.
+- `eventValue`: Second handler argument, passed through.
+- `eventExtra`: Third handler argument, passed through.
 
-Returns: the result of the handler that took the event, or zero.
+Returns: The first matching handler's result, or 0 when no row matches.
 
 ### Menu_CreateTitleButtonScreen
 
@@ -186,17 +192,19 @@ Returns: the result of the handler that took the event, or zero.
 s32 Menu_CreateTitleButtonScreen(void *list);
 ```
 
-Builds the title button screen.
+Builds the two-button title screen: its state, title fade, flicker and scrolling text.
 
 Behavior:
 
-- Allocates the screen state and creates the fade and flicker widgets of the title buttons.
+- Allocates 20 bytes into g_titleButtonScreen (not freed here), creates the fade and flicker widgets, sets the scrolling widget to alpha 15 with a 3 frame scroll delay and no next screen (-1).
 
 Parameters:
 
-- `list`: screen that hosts the buttons.
+- `list`: Root widget of the screen; it MUST contain the screen's widgets.
 
-Returns: zero.
+Returns: Always 0.
+
+Note: Widget ids start at 972 (DE 966, EU-X 976).
 
 ### Menu_FreeTitleButtonScreen
 
@@ -204,13 +212,13 @@ Returns: zero.
 s32 Menu_FreeTitleButtonScreen(void);
 ```
 
-Frees the title button screen.
+Releases the title button screen state.
 
 Behavior:
 
-- Releases the screen state so no state remains.
+- Frees g_titleButtonScreen and sets it to null.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Menu_WrapTitleButtonScreenNodes
 
@@ -218,13 +226,13 @@ Returns: zero.
 s32 Menu_WrapTitleButtonScreenNodes(void);
 ```
 
-Wraps the buttons of the title button screen.
+Turns the two choice rows of the title button screen into buttons.
 
 Behavior:
 
-- Wraps the two title buttons so each one responds to input.
+- Wraps widgets 976 and 977 of the current screen as button widgets, which allocates the wrappers.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Menu_WrapSettingsNodePair
 
@@ -232,13 +240,13 @@ Returns: zero.
 s32 Menu_WrapSettingsNodePair(void);
 ```
 
-Wraps the pair of settings buttons.
+Turns the two choice rows of the title button screen into buttons on DE.
 
 Behavior:
 
-- Wraps the two settings buttons so each one responds to input.
+- Wraps widgets 970 and 971 of the current screen as button widgets, which allocates the wrappers.
 
-Returns: zero.
+Returns: Always 0.
 
 ---
 
