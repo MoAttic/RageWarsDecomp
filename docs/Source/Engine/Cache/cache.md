@@ -88,12 +88,12 @@ Builds the resource cache manager and starts its completion worker thread.
 
 Behavior:
 
-- Takes the heap lock, sizes the node pool at 1024 entries (doubled when the console has more than 4 MiB), and carves the node, slot and link arrays from the front of the runtime heap. It resets the lists, fills the free slot stack with every node, links every request record into the free list, and initializes the resource hash table and request queue. After releasing the lock it creates and starts the completion worker thread. The US build starts with the activity flag clear and the other builds start with it set.
+- Under the heap lock sizes the pool at 1024 nodes (2048 above 4 MiB), carves the node, slot and link arrays from the front of the runtime heap, resets the lists, frees every node and request and sets up the hash table and request queue. Then creates and starts the completion worker. The activity flag starts clear on US and set elsewhere.
 
 Parameters:
 
-- `cacheContext`: Unused context word.
-- `count`: Thread id given to the completion worker, also used as its stack fill value.
+- `cacheContext`: Unused.
+- `count`: Thread id of the completion worker, also the stack fill value.
 
 ### find_stale
 
@@ -101,13 +101,17 @@ Parameters:
 static inline CMemEntry *find_stale(CMemEntry **recent);
 ```
 
-Finds an unlocked resource node last used five or more frames ago, searching in list order.
+Finds the first unlocked node last used five or more frames ago, walking from the least recently used end.
+
+Behavior:
+
+- Walks from g_resourceCompactionEntries, the tail of the recency list, skipping nodes with any of flags 0x702. Writes only recent.
 
 Parameters:
 
-- `recent`: Receives the first unlocked node that is too recent, when one is met first.
+- `recent`: Receives the first unlocked node when that one is too recent; otherwise untouched.
 
-Returns: The stale node, or null when there is none.
+Returns: The stale node, or NULL when there is none.
 
 ### pool_alloc
 
@@ -115,13 +119,19 @@ Returns: The stale node, or null when there is none.
 static inline void *pool_alloc(s32 byteCount);
 ```
 
-Takes a free resource node, resets it, stamps it with the current frame and puts it at the head of the entry list.
+Takes a free resource node and puts it at the head of the recency list.
+
+Behavior:
+
+- Pops the free node stack, clears the node, sets flags 0x800 plus the caller bits 0xC and stamps the current frame.
 
 Parameters:
 
-- `byteCount`: Allocation flags, of which bits 2 and 3 are kept on the node.
+- `byteCount`: Allocation flags; only bits 2 and 3 are kept.
 
-Returns: The node, or null when the pool is empty.
+Returns: The node, or NULL when the pool is empty.
+
+Note: The caller MUST hold the heap lock.
 
 ### Cache_WaitForResourceSlotRelease
 
@@ -129,15 +139,17 @@ Returns: The node, or null when the pool is empty.
 void Cache_WaitForResourceSlotRelease(s32 slot);
 ```
 
-Waits until every busy resource slot other than the locked one has been released.
+Waits until no resource stays protected by either frame slot.
 
 Behavior:
 
-- Scans both slots. The locked slot has its protection cleared. Each other active slot is flagged as owned and counted. With the heap lock held it drops the lock while it receives one completion message per counted slot, then takes the lock again.
+- For the selected slot, clears its protected flag and node bits at once. Every other slot with marked resources is flagged as waited on; the heap lock is then dropped while one wake message per such slot is received, and taken again.
 
 Parameters:
 
-- `slot`: Unused slot argument.
+- `slot`: Unused.
+
+Note: The caller MUST hold the heap lock.
 
 ### Cache_EvictResource
 
@@ -145,19 +157,21 @@ Parameters:
 s32 Cache_EvictResource(s32 cacheContext, s32 evictionMode, s32 keep_recent);
 ```
 
-Frees the oldest reclaimable resource node and returns it to the free node stack.
+Frees one reclaimable resource, preferring the least recently used stale one.
 
 Behavior:
 
-- Picks the first unlocked node last used five or more frames ago, or falls back to the first unlocked node when keep_recent is zero. The chosen node is detached, its heap block freed, and it is removed from the recency and address lists and cleared. It is pushed on the free node stack. Returns zero when no node qualified.
+- Picks the first unlocked node unused for five or more frames, else, when keep_recent is zero, the first unlocked node. Detaches its request, frees its heap block, unlinks it, clears the compaction cursor if it points there and pushes it on the free node stack.
 
 Parameters:
 
-- `cacheContext`: Unused context word.
-- `evictionMode`: Unused eviction mode.
-- `keep_recent`: Nonzero to refuse nodes used in the last five frames.
+- `cacheContext`: Unused.
+- `evictionMode`: Unused.
+- `keep_recent`: Nonzero to spare nodes used in the last five frames.
 
-Returns: The result of freeing the heap block, or 0 when nothing was evicted.
+Returns: Heap_FreeAllocation result, the largest data size the freed region can now hold; 0 when nothing was evicted.
+
+Note: The caller MUST hold the heap lock.
 
 ### Cache_AcquireResourceNodeWithEviction
 
@@ -165,18 +179,20 @@ Returns: The result of freeing the heap block, or 0 when nothing was evicted.
 void *Cache_AcquireResourceNodeWithEviction(s32 cacheContext, s32 flags);
 ```
 
-Takes a free resource node, evicting one resource if the pool is empty.
+Takes a free resource node, evicting one resource when the pool is empty.
 
 Behavior:
 
-- Tries the node pool first. If it is empty it evicts one resource, permitting recent victims only when flag 0x10 is set, and retries once when the eviction freed something.
+- Tries the pool; if empty evicts one resource, allowing recently used victims only with flag 0x10, and retries when that freed something.
 
 Parameters:
 
-- `cacheContext`: Unused context word.
-- `flags`: Allocation flags that become part of the node flags, with 0x10 allowing recent victims.
+- `cacheContext`: Unused.
+- `flags`: Allocation flags; bits 0xC are stored on the node and 0x10 permits recent victims.
 
-Returns: The acquired node, or null when no node could be made available.
+Returns: The node, or NULL when none could be made available.
+
+Note: The caller MUST hold the heap lock.
 
 ### Cache_CompactResourceHeap
 
@@ -184,16 +200,18 @@ Returns: The acquired node, or null when no node could be made available.
 void Cache_CompactResourceHeap(s32 cacheContext, s32 compactAll);
 ```
 
-Slides resource blocks down toward the start of the heap to close gaps.
+Slides movable resource blocks toward the start of the heap to close gaps.
 
 Behavior:
 
-- Walks the compaction cursor over the recent list, restarting it when compactAll is set or it is empty. Each unlocked node above the heap floor has its block freed, reallocated from the front of the heap and copied down if the new address is lower. Moved nodes are queued and, after the walk, reinserted in address order into the by-address list with flag 0x1000 set. Without compactAll it moves at most one node.
+- Walks a persistent cursor over the address list, restarting when compactAll is set or it is empty. A node without flags 0x701 that lies above the first free block is freed, reallocated from the front and, if lower, moved and reinserted in address order. Without compactAll it stops after the first such node.
 
 Parameters:
 
-- `cacheContext`: Unused context word.
-- `compactAll`: Nonzero to process the whole list instead of a single node.
+- `cacheContext`: Unused.
+- `compactAll`: Nonzero to process the whole list in one call.
+
+Note: The caller MUST hold the heap lock.
 
 ### Cache_RetainResourceByKey
 
@@ -201,18 +219,18 @@ Parameters:
 void *Cache_RetainResourceByKey(s32 unusedCache, s32 resourceKey);
 ```
 
-Looks up a resource by key and takes a reference on it.
+Looks a resource up by key and takes a reference on it.
 
 Behavior:
 
-- Under the heap lock it hashes the key and walks the bucket chain. A found resource has its reference count raised, its retained flag set, the frame stamp recorded and is moved to the head of the recency list. The lock is released before returning.
+- Under the heap lock walks the hash chain; a hit raises the reference count, sets flag 0x100, stamps the frame and moves the node to the head of the recency list.
 
 Parameters:
 
-- `unusedCache`: Unused cache context.
-- `resourceKey`: Key of the resource to find.
+- `unusedCache`: Unused.
+- `resourceKey`: Resource key.
 
-Returns: The retained resource node, or null when the key is not cached.
+Returns: The resource node, or NULL when the key is not registered.
 
 ### Cache_LockHeap
 
@@ -220,7 +238,11 @@ Returns: The retained resource node, or null when the key is not cached.
 static inline void Cache_LockHeap(void);
 ```
 
-Takes the heap lock: the first user passes straight through and later users wait on the manager's lock queue.
+Takes the heap lock.
+
+Behavior:
+
+- Raises g_resourceHeapLockUsers with interrupts masked and, unless it became 1, blocks on the request manager lock queue.
 
 ### Cache_UnlockHeap
 
@@ -228,7 +250,11 @@ Takes the heap lock: the first user passes straight through and later users wait
 static inline void Cache_UnlockHeap(void);
 ```
 
-Drops the heap lock and wakes the next waiting user, if any.
+Releases the heap lock.
+
+Behavior:
+
+- Lowers g_resourceHeapLockUsers with interrupts masked and, unless it reached 0, posts to the request manager lock queue.
 
 ### Cache_FindRequestByKey
 
@@ -236,12 +262,18 @@ Drops the heap lock and wakes the next waiting user, if any.
 static inline void Cache_FindRequestByKey(u32 key, ResourceLoadRequest **out);
 ```
 
-Looks up the load request registered under a key: the home bucket first, then its collision chain.
+Looks up the load request registered under a key.
+
+Behavior:
+
+- Checks the home hash bucket, then its collision chain. Writes only out.
 
 Parameters:
 
 - `key`: Resource key.
-- `out`: Receives the request, or null when the key is not registered.
+- `out`: Receives the request, or NULL when the key is not registered.
+
+Note: The caller MUST hold the heap lock.
 
 ### Cache_AddResourceReference
 
@@ -249,7 +281,11 @@ Parameters:
 static inline void Cache_AddResourceReference(CachedResource *node);
 ```
 
-Adds one reference to a cached resource and marks it referenced.
+Adds one reference to a cached resource.
+
+Behavior:
+
+- Raises count and sets flag 0x100.
 
 Parameters:
 
@@ -261,7 +297,11 @@ Parameters:
 static inline void Cache_StampResource(CachedResource *node);
 ```
 
-Records the current frame stamp on a resource and moves it to the head of the recency list.
+Marks a resource as used this frame.
+
+Behavior:
+
+- Stores the frame stamp and moves the node to the head of the recency list.
 
 Parameters:
 
@@ -273,14 +313,20 @@ Parameters:
 static inline CachedResource *Cache_AllocateResourceNode(u32 size, u32 flags);
 ```
 
-Takes a resource node and a heap block of the requested size for it, and gives the node back when the heap has no room.
+Allocates a referenced resource node with a heap block.
+
+Behavior:
+
+- Takes a node with eviction, adds a reference, allocates size bytes (from the back with flag 0x20) and inserts the node in the address list. On heap failure it drops the reference and returns the node to the pool.
 
 Parameters:
 
-- `size`: Size of the block in bytes.
+- `size`: Block size in bytes.
 - `flags`: Allocation flags kept on the node.
 
-Returns: The node, or null when no node or block was free.
+Returns: The node, or NULL when no node or block was available.
+
+Note: The caller MUST hold the heap lock.
 
 ### Cache_RequestResource
 
@@ -288,25 +334,27 @@ Returns: The node, or null when no node or block was free.
 void *Cache_RequestResource(s32 cacheContext, u32 key, u32 source, u32 size, u32 mode, s32 owner, void *tag, const char *spare, u32 direct);
 ```
 
-Requests a resource by key, loading it from the cartridge when it is not cached.
+Returns a cached resource by key, loading it from the cartridge when needed.
 
 Behavior:
 
-- A cached resource with enough priority is returned at once with an added reference. Otherwise it allocates a request, a node and a heap block, and registers the request as active. A direct request reads the cartridge and finalizes before returning the node. A queued request hands the read to the cartridge worker and returns null.
+- A registered request of no more than size bytes is a hit: its node gains a reference and is returned. Otherwise a request, node and block are allocated. A direct load reads, post-processes and registers before returning. A queued load is handed to the cartridge worker and returns NULL; one already in flight also returns NULL.
 
 Parameters:
 
-- `cacheContext`: Unused context word.
-- `key`: Resource key to look up.
-- `source`: Cartridge address to read from.
-- `size`: Number of bytes to load.
-- `mode`: Allocation mode flags.
-- `owner`: Owner word stored on the request.
-- `tag`: Optional post-load work marker, nonzero adds the extra load step.
-- `spare`: Unused.
-- `direct`: Nonzero to load synchronously.
+- `cacheContext`: Unused.
+- `key`: Resource key.
+- `source`: Cartridge address.
+- `size`: Bytes to load, rounded up to even for the request.
+- `mode`: Allocation flags; replaced by (mode & 0x1C) | 0x22 when tag is set.
+- `owner`: Word stored on the request.
+- `tag`: Post-load step, or NULL.
+- `spare`: Unused; callers pass a name string.
+- `direct`: Nonzero to load synchronously; also forced by the manager mask.
 
-Returns: The resource node when it is available now, or null when it is still loading or could not be allocated.
+Returns: The resource node, or NULL when it is still loading or cannot be allocated.
+
+Note: A returned node carries a reference the caller MUST release; a queued load drops its own reference once it completes.
 
 ### addref
 
@@ -314,7 +362,11 @@ Returns: The resource node when it is available now, or null when it is still lo
 static inline void addref(CachedResource *node);
 ```
 
-Adds one reference to a cached resource and marks it referenced.
+Adds one reference to a cached resource.
+
+Behavior:
+
+- Raises count and sets flag 0x100.
 
 Parameters:
 
@@ -326,7 +378,11 @@ Parameters:
 static inline void stamp(CachedResource *node);
 ```
 
-Records the current frame stamp on a resource and moves it to the head of the recency list.
+Marks a resource as used this frame.
+
+Behavior:
+
+- Stores the frame stamp and moves the node to the head of the recency list.
 
 Parameters:
 
@@ -338,7 +394,11 @@ Parameters:
 static inline void unref(CachedResource *node);
 ```
 
-Drops one reference to a cached resource and clears its referenced mark with the last one.
+Drops one reference to a cached resource.
+
+Behavior:
+
+- Lowers count and clears flag 0x100 at zero.
 
 Parameters:
 
@@ -350,7 +410,11 @@ Parameters:
 static inline void acquire(void);
 ```
 
-Takes the heap lock: the first user passes and later users wait on the manager's lock queue.
+Takes the heap lock for a paired request.
+
+Behavior:
+
+- Raises g_resourceHeapLockUsers with interrupts masked and, unless it became 1, blocks on the heap lock queue.
 
 ### release
 
@@ -358,7 +422,11 @@ Takes the heap lock: the first user passes and later users wait on the manager's
 static inline void release(void);
 ```
 
-Drops the heap lock and wakes the next waiting user, if any.
+Releases the heap lock of a paired request.
+
+Behavior:
+
+- Lowers g_resourceHeapLockUsers with interrupts masked and, unless it reached 0, posts to the heap lock queue.
 
 ### lock
 
@@ -366,7 +434,11 @@ Drops the heap lock and wakes the next waiting user, if any.
 static inline void lock(void);
 ```
 
-Takes the heap lock for the manager thread: the first user passes and later users wait on the lock queue.
+Takes the heap lock for the completion worker.
+
+Behavior:
+
+- Raises g_resourceHeapLockUsers with interrupts masked and, unless it became 1, blocks on the heap lock queue.
 
 ### unlock
 
@@ -374,7 +446,11 @@ Takes the heap lock for the manager thread: the first user passes and later user
 static inline void unlock(void);
 ```
 
-Drops the heap lock of the manager thread and wakes the next waiting user, if any.
+Releases the heap lock of the completion worker.
+
+Behavior:
+
+- Lowers g_resourceHeapLockUsers with interrupts masked and, unless it reached 0, posts to the heap lock queue.
 
 ### Cache_RequestPairedResource
 
@@ -382,25 +458,27 @@ Drops the heap lock of the manager thread and wakes the next waiting user, if an
 CachedResource *Cache_RequestPairedResource(s32 cacheContext, s32 key, CachedResource *first, CachedResource *second, s32 mode, void *owner, void *tag, void *spare, s32 async);
 ```
 
-Requests a resource that depends on two other resources and loads it asynchronously.
+Returns a resource built from two input resources, building it when not cached.
 
 Behavior:
 
-- Under the lock it looks the key up and returns an existing node with an added reference. Otherwise, unless a request for the key is already active, it takes a fresh request and fills it from the arguments with the two input nodes. It then runs the load either synchronously or by submitting it to the resource worker. A failed submit gives back the references on both input nodes and recycles the request.
+- A registered key returns its node with a new reference. Unless the key is in flight, a request holding both inputs, each referenced, is filled and queued. It is then built by the resource worker, waiting when async is nonzero, else submitted without waiting; a failed submit drops both references and recycles the request.
 
 Parameters:
 
-- `cacheContext`: Unused context word.
-- `key`: Resource key to look up.
-- `first`: First input node, may be null.
-- `second`: Second input node, may be null.
-- `mode`: Allocation mode flags.
-- `owner`: Owner word stored on the request.
-- `tag`: Optional marker for post-load work.
+- `cacheContext`: Unused.
+- `key`: Resource key.
+- `first`: First input node, or NULL.
+- `second`: Second input node, or NULL.
+- `mode`: Allocation flags stored on the request.
+- `owner`: Word stored on the request.
+- `tag`: Build step run by the resource worker.
 - `spare`: Unused.
-- `async`: Nonzero to load without waiting, combined with the manager's global mask.
+- `async`: Despite the name, nonzero builds before returning; also forced by the manager mask.
 
-Returns: The resource node when it is available now, or null.
+Returns: The resource node when available now, otherwise NULL.
+
+Note: The manager MUST stay one object so the compiler can reach its lock queue from any member already in a base register. g_resourceHeapLockUsers MUST stay a separate symbol: each reference materialises its own address.
 
 ### Cache_RunResourceCompletionWorker
 
@@ -408,15 +486,15 @@ Returns: The resource node when it is available now, or null.
 void Cache_RunResourceCompletionWorker(void *arg);
 ```
 
-Thread body that finishes resource loads as the cartridge reads complete.
+Thread body that finishes resource loads and frame slot releases.
 
 Behavior:
 
-- Loops forever receiving messages from the request manager queue. A message below 2 acknowledges a released resource slot. Otherwise the request clears flag 2. Flag 8 retries the submit and, if it fails, drops the node's references, frees an unreferenced node and recycles the request. Any other request is finalized through Cache_FinalizeResourceLoad.
+- Loops on the request manager queue. A message below 2 acknowledges that frame slot. Otherwise it clears request flag 2; with flag 8 it submits the post-load step and, on failure, drops all node references, frees the node unless locked and recycles the request. Without flag 8 it registers the load and drops one reference.
 
 Parameters:
 
-- `arg`: Unused thread argument.
+- `arg`: Unused.
 
 ### find
 
@@ -424,12 +502,18 @@ Parameters:
 static inline void find(s32 key, ResourceLoadRequest **out);
 ```
 
-Looks up the load request registered under a key: the home bucket first, then its collision chain.
+Looks up the load request registered under a key.
+
+Behavior:
+
+- Checks the home hash bucket, then its collision chain. Writes only out.
 
 Parameters:
 
 - `key`: Resource key.
-- `out`: Receives the request, or null when the key is not registered.
+- `out`: Receives the request, or NULL when the key is not registered.
+
+Note: The caller MUST hold the heap lock.
 
 ### release_cache_drawmemoryusage
 
@@ -437,11 +521,17 @@ Parameters:
 static inline void release_cache_drawmemoryusage(s32 node);
 ```
 
-Unlinks a resource node from the entry and recency lists, clears its flags and returns it to the free node stack.
+Returns a resource node to the free node stack.
+
+Behavior:
+
+- Unlinks it from the recency and address lists, clears the compaction cursor if it points there, zeroes its flags and pushes it. The heap block is not freed.
 
 Parameters:
 
 - `node`: Address of the node.
+
+Note: The caller MUST hold the heap lock.
 
 ### Cache_FinalizeResourceLoad
 
@@ -449,19 +539,21 @@ Parameters:
 ResourceLoadRequest *Cache_FinalizeResourceLoad(s32 cacheContext, ResourceLoadRequest *request, s32 dropReference);
 ```
 
-Registers a loaded request under its key and resolves duplicate requests.
+Registers a loaded request under its key, resolving duplicates.
 
 Behavior:
 
-- Moves the request to the pending list. When it has a node and another request is already registered for the same key, the one with the lower priority is dropped and its data freed. The winner is stored in the hash table and owns its node. With dropReference set it also gives back one node reference. A request without a node is recycled.
+- Moves the request off the in-flight list. Against an existing entry for the key the larger byte count wins (the existing one on a tie); the loser is recycled and its block freed, unless a replaced node is locked. The winner is hashed and owns its node. A request without a node is recycled.
 
 Parameters:
 
-- `cacheContext`: Unused context word.
-- `request`: The request that finished loading.
-- `dropReference`: Nonzero to release one reference on the request's node.
+- `cacheContext`: Unused.
+- `request`: Request that finished loading.
+- `dropReference`: Nonzero to drop one reference of the newly registered node.
 
-Returns: The request now registered for the key, or null when the request had no node.
+Returns: The request now registered for the key, or NULL when the request had no node.
+
+Note: The caller MUST hold the heap lock.
 
 ### mainHeap
 
@@ -469,7 +561,11 @@ Returns: The request now registered for the key, or null when the request had no
 static inline struct Heap *mainHeap(void);
 ```
 
-Reads the main heap through its heap record.
+Views the main heap through its heap record.
+
+Behavior:
+
+- Casts g_runtimeHeap, which other units declare as a plain byte.
 
 Returns: The main heap.
 
@@ -479,7 +575,11 @@ Returns: The main heap.
 static inline void lock_cache_drawmemoryusage(void);
 ```
 
-Takes the heap lock while the memory display reads the cache: the first user passes and later users wait.
+Takes the heap lock for the memory display.
+
+Behavior:
+
+- Raises g_resourceHeapLockUsers with interrupts masked and, unless it became 1, blocks on the heap lock queue.
 
 ### unlock_cache_drawmemoryusage
 
@@ -487,7 +587,11 @@ Takes the heap lock while the memory display reads the cache: the first user pas
 static inline void unlock_cache_drawmemoryusage(void);
 ```
 
-Drops the heap lock after the memory display has read the cache and wakes the next waiting user, if any.
+Releases the heap lock of the memory display.
+
+Behavior:
+
+- Lowers g_resourceHeapLockUsers with interrupts masked and, unless it reached 0, posts to the heap lock queue.
 
 ### Cache_DrawMemoryUsage
 
@@ -495,19 +599,19 @@ Drops the heap lock after the memory display has read the cache and wakes the ne
 void Cache_DrawMemoryUsage(s32 cacheContext, s32 left, s32 top, s32 right, s32 bottom);
 ```
 
-Draws a vertical bar chart of heap usage into a rectangle.
+Draws a debug bar of runtime heap usage into a rectangle.
 
 Behavior:
 
-- Fills a bordered background, then paints the used part of the main heap and every cached resource in address order. Flag 0x1 is yellow, a referenced resource red, a flag 0x600 resource blue and the rest green, each with a darker edge. Unlocked resources that are five or more frames stale get a white marker. The heap lock is held while it walks the lists.
+- Appends display list commands: a grey frame, the region below the first block in olive, then each resource by address (flag 1 yellow, referenced red, slot-protected blue, else green), referenced non-fixed ones last. Unlocked nodes five or more frames stale get a white inset. Holds the heap lock while walking.
 
 Parameters:
 
-- `cacheContext`: Unused context word.
-- `left`: Left edge of the chart.
-- `top`: Top edge of the chart.
-- `right`: Right edge of the chart.
-- `bottom`: Bottom edge of the chart.
+- `cacheContext`: Unused.
+- `left`: Left edge in pixels.
+- `top`: Top edge in pixels.
+- `right`: Right edge in pixels.
+- `bottom`: Bottom edge in pixels.
 
 ### Cache_AllocateMemory
 
@@ -515,17 +619,19 @@ Parameters:
 struct Record *Cache_AllocateMemory(s32 size);
 ```
 
-Allocates a block from the resource heap, compacting once if the first try fails.
+Allocates a fixed block from the resource heap, evicting and compacting if needed.
 
 Behavior:
 
-- Adds 16 bytes for a header and tries to allocate a node under the heap lock. On failure it waits for resource slots, runs allocation candidate selection until it returns zero, compacts the whole heap and tries again. On success it stores the node pointer at the start of the block and returns the address 16 bytes in.
+- Allocates size + 16 bytes as a node with flags 0x33. On failure it waits for frame slots, evicts every unlocked resource, compacts and retries once. Stores the node pointer at the start of the block.
 
 Parameters:
 
 - `size`: Payload size in bytes.
 
-Returns: The payload address, or null when the allocation fails twice.
+Returns: The address 16 bytes into the block, or NULL when both attempts fail.
+
+Note: Release it with Cache_FreeMemory.
 
 ### Cache_IsResourceRetained
 
@@ -537,13 +643,13 @@ Tests whether a cached resource is referenced.
 
 Behavior:
 
-- Returns the retained bit 0x100 of the node flags.
+- Reads flag 0x100; writes nothing.
 
 Parameters:
 
-- `resource`: Resource node to test.
+- `resource`: Resource node.
 
-Returns: Nonzero when the retained flag is set.
+Returns: 0x100 when referenced, otherwise 0.
 
 ### Cache_RetainResource
 
@@ -551,15 +657,15 @@ Returns: Nonzero when the retained flag is set.
 void Cache_RetainResource(CacheResourceNode *resource);
 ```
 
-Adds one reference to a cached resource.
+Adds one reference to a cached resource without locking.
 
 Behavior:
 
-- Raises the reference count by one and sets the retained flag 0x100.
+- Raises the reference count and sets flag 0x100.
 
 Parameters:
 
-- `resource`: Resource node to retain.
+- `resource`: Resource node.
 
 ### Cache_ReleaseResourceReference
 
@@ -567,15 +673,15 @@ Parameters:
 void Cache_ReleaseResourceReference(CacheResourceNode *resource);
 ```
 
-Drops one reference from a cached resource.
+Drops one reference from a cached resource without locking.
 
 Behavior:
 
-- Lowers the reference count by one and clears the retained flag 0x100 when it reaches zero.
+- Lowers the reference count and clears flag 0x100 at zero.
 
 Parameters:
 
-- `resource`: Resource node to release.
+- `resource`: Resource node with at least one reference.
 
 ### Cache_RunCompactionPasses
 
@@ -583,15 +689,15 @@ Parameters:
 void Cache_RunCompactionPasses(s32 cacheContext);
 ```
 
-Per-frame cache maintenance that advances the activity counters and compacts the heap.
+Runs the per-frame cache upkeep and incremental heap compaction.
 
 Behavior:
 
-- Decrements the activity counter on the US build, or sets it on the other builds, and advances the frame counter. Under the heap lock it runs ten single-node compaction passes and then releases the lock.
+- Advances the frame stamp; US decrements a nonzero activity flag while other builds set it to 1. Then, under the heap lock, runs ten single-node compaction passes.
 
 Parameters:
 
-- `cacheContext`: Unused context word.
+- `cacheContext`: Unused.
 
 ---
 

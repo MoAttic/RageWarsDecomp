@@ -21,26 +21,19 @@ struct CollisionSegmentSurface; struct Query; void CCollision_ProjectSegmentOnto
 
 struct ActorMotion; void CCollision_IntegrateGravityAndDrag(struct ActorMotion *motion);
 
-/* Moves an actor through collision queries and updates its contact flags and resolved position. */
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x2d0, 0x2d4, 0x2d8, 0x2dc, 0x2e0, 0x2e4, 0x2e8, 0x2f8, 0x2fc, 0x300, 0x304], gap at: 0x2ec. */
 typedef Shared_CollisionMoveFrame UnicolMotionFrame;
 
 typedef CVector3 UnicolPosition;
 
 /**
- * Moves an actor toward a position with full collision handling.
+ * Moves an actor toward a position with full collision response.
  *
- * @behavior Sets the sweep range from the actor's reach, radius, height and base offset and applies gravity and
- *    drag. When the destination differs from the position it traces and responds up to one, three or four times
- *    by the settings, counting the collisions. With settings flag 0x40000 it then probes the floor below, snaps
- *    the actor to the ground and attaches it to the platform actor it stands on. It also probes behind the
- *    actor to slide along a wall, and with flag 0x80000 it resolves the floor polygon and updates the ceiling
- *    flags. The actor's position, surface and flags are written back.
+ * @behavior Applies gravity and drag, then traces and responds up to 1, 3 or 4 times as the settings and actor type select. Flag 0x40000 adds a floor probe that snaps to ground and attaches platform actors, a rear wall probe may slide and turn the actor, and flag 0x80000 resolves the floor polygon and its flags. Writes the actor's position, room, velocity, flags, ground and attachment, and the sweep counters.
  * @param actor Actor to move.
  * @param position Destination.
- * @param motionSettings Motion settings word.
- * @return The number of collisions, or 0 when the actor did not move.
+ * @param motionSettings Pointer to the settings word; the floor probe may clear its bit 8.
+ * @return The number of collision responses; 0 when there were none or the actor did not move.
+ * @note The addresses of four global settings words are tested so that sweeps using them keep the actor's attachment and motion flags.
  */
 s32 Unicol_MoveActorWithCollision(UnicolActor *actor, CVector3 position, u32 *motionSettings) {
     UnicolMotionFrame frame;
@@ -320,15 +313,14 @@ s32 Unicol_MoveActorWithCollision(UnicolActor *actor, CVector3 position, u32 *mo
 }
 
 /**
- * Sweeps a point from one position toward another.
+ * Sweeps a point of zero extent from one position toward another.
  *
- * @behavior Sets a zero sweep extent, clears the result flags and repeats trace and response steps until the
- *    move finishes or the iteration limit is reached.
- * @param actorStorage Actor.
+ * @behavior Returns at once when the positions are equal. Otherwise counts the sweep in g_collisionSweepCount and its peak, runs one trace and, on a hit, stores the contact and applies one motion response in a local work area.
+ * @param actorStorage Actor making the sweep, or NULL.
  * @param startPosition Start.
  * @param desired Destination.
- * @param motionSettings Motion settings.
- * @return Nonzero when the sweep ended in a collision.
+ * @param motionSettings Address of the motion settings record.
+ * @return 1 when the trace hit something, otherwise 0.
  */
 s32 CCollision_SweepPoint(char *actorStorage, CVector3 startPosition, CVector3 desired, s32 motionSettings) {
     CollisionSweepWork work;
@@ -408,16 +400,15 @@ s32 CCollision_SweepPoint(char *actorStorage, CVector3 startPosition, CVector3 d
 }
 
 /**
- * Sweeps a body with a uniform extent between two positions.
+ * Sweeps a body of one uniform extent between two positions.
  *
- * @behavior Sets the sweep extent to the given value, clears the result flags and repeats trace and response
- *    steps until the move finishes or the iteration limit is reached.
- * @param actorStorage Actor.
+ * @behavior Sets the extent and returns at once when the positions are equal. Otherwise counts the sweep in g_collisionSweepCount and its peak, then runs one trace and, on a hit, stores the contact and applies one motion response.
+ * @param actorStorage Actor making the sweep, or NULL.
  * @param startPosition Start.
  * @param endPosition End.
- * @param sweepSurfaceSettings Surface settings.
- * @param sweepExtent Extent of the sweep.
- * @return Nonzero when the sweep ended in a collision.
+ * @param sweepSurfaceSettings Motion settings record.
+ * @param sweepExtent Extent applied to every axis of the sweep, in world units.
+ * @return 1 when the trace hit something, otherwise 0.
  */
 s32 CCollision_SweepUniformExtent(char *actorStorage, CVector3 startPosition, CVector3 endPosition, CCollisionInfo2_t *sweepSurfaceSettings,
     f32 sweepExtent) {
@@ -498,17 +489,16 @@ s32 CCollision_SweepUniformExtent(char *actorStorage, CVector3 startPosition, CV
 }
 
 /**
- * Sweeps an actor's body between two positions.
+ * Sweeps an actor's body between two positions without moving the actor.
  *
- * @behavior Sets the sweep range from the motion extents and the base offset, clears the result flags and
- *    repeats trace and response steps until the move finishes or the iteration limit is reached.
- * @param actorStorage Actor.
+ * @behavior Sets the sweep range from the extents and base offset and returns at once when the positions are equal. Otherwise counts the sweep in g_collisionSweepCount and its peak, then runs one trace and, on a hit, stores the contact and applies one motion response.
+ * @param actorStorage Actor making the sweep, or NULL.
  * @param startPosition Start.
  * @param endPosition End.
- * @param motionSettings Surface settings.
- * @param motionExtents Extents of the body.
+ * @param motionSettings Motion settings record.
+ * @param motionExtents The x, y and z range values passed to CCollision_SetSweepRange (reach, radius and height at the callers).
  * @param baseOffset Offset of the body base.
- * @return Nonzero when the sweep ended in a collision.
+ * @return 1 when the trace hit something, otherwise 0.
  */
 s32 Unicol_SweepActorMotion(char *actorStorage, CVector3 startPosition, CVector3 endPosition, CCollisionInfo2_t *motionSettings,
     CVector3 motionExtents, f32 baseOffset) {
@@ -589,17 +579,15 @@ s32 Unicol_SweepActorMotion(char *actorStorage, CVector3 startPosition, CVector3
 }
 
 /**
- * Sweeps with a caller supplied work buffer.
+ * Sweeps in a caller-supplied work area that keeps the result.
  *
- * @behavior Clears the result flags and returns 0 when the positions are equal. Otherwise it counts the sweep
- *    and repeats trace and response steps in the buffer until the move finishes or the iteration limit is
- *    reached.
- * @param actorStorage Actor.
- * @param motionWork Work buffer.
+ * @behavior Clears the result flags and returns 0 when the positions are equal. Otherwise counts the sweep in g_collisionSweepCount and its peak, then runs one trace and, on a hit, stores the contact and applies one motion response in motionWork.
+ * @param actorStorage Actor making the sweep, or NULL.
+ * @param motionWork Work area; the caller MUST set its sweep range beforehand.
  * @param first Start.
  * @param second End.
- * @param motionSurface Surface settings.
- * @return Nonzero when the sweep ended in a collision.
+ * @param motionSurface Address of the motion settings record.
+ * @return 1 when the trace hit something, otherwise 0.
  */
 s32 CCollision_SweepWithWorkBuffer(char *actorStorage, char *motionWork, CVector3 first, CVector3 second,
     s32 motionSurface) {

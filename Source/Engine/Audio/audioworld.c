@@ -27,24 +27,11 @@
 
 /* SOUND.CPP */
 
-/* Returns the physical address of a cached copy of a data block: finds the cache entry keyed by the
- * block's address and refreshes the copy (and flushes it from the data cache) when the size changed;
- * otherwise reuses a free entry or allocates and links a new one, copies the block into it and
- * marks it in use. */
-
-/* Returns the physical address of a ROM offset through the ROM window cache: a cached window
- * covering the offset and length is stamped with the current frame; otherwise a free window node is
- * linked in address order (or at the head), aligned to an even start, stamped, counted, filled from ROM
- * through Cartridge_SubmitReadChunks and its buffer address returned with the odd byte added back. */
-
-/* AUDIOMGR passes the AudioFrameTask pointer. This routine drains DMA completions
- * and retires windows using global state, without reading the incoming argument. */
 /**
- * Finishes the sample reads of one audio frame and frees old sample windows.
+ * Waits for the frame's sample reads and frees old sample windows.
  *
- * @behavior Receives one completion message for every pending DMA read. Then it walks the used window list and
- *    frees each window last used more than one frame ago. It clears the pending count and advances the frame
- *    index.
+ * @behavior Receives one completion per pending DMA read, moves every used window last touched more than one frame ago to the free list, clears the pending count and advances the audio frame index.
+ * @note AUDIOMGR passes its frame task; the function takes and reads no argument.
  */
 void Sound_RetireCompletedSampleWindows(void) {
     u32 i;
@@ -83,14 +70,13 @@ void Sound_RetireCompletedSampleWindows(void) {
 }
 
 /**
- * Returns the physical address of an audio block copied to the audio cache.
+ * Returns the physical address of a RAM copy of an audio block.
  *
- * @behavior Looks for the block among the cache entries. A hit is marked in use, and its data is copied again
- *    when the size changed. A miss takes a free entry or allocates one, copies the block and writes the cache
- *    back. The entry is marked in use and its physical address is returned.
- * @param block Source block to cache.
- * @param size Block size in bytes.
- * @return Physical address of the cached copy.
+ * @behavior Finds the cache entry keyed by the block address, or takes the last idle one, or allocates a 144-byte one from the audio heap. Copies the block on a miss or a size change and sets the entry countdown to 3. Only the size-change copy is written back from the data cache.
+ * @param block Source block, also the cache key.
+ * @param size Block size in bytes; MUST NOT exceed 128.
+ * @return Physical address of the copy.
+ * @hazard The entry holds 128 data bytes and size is not checked; a miss leaves the copy without a data cache writeback.
  */
 u32 Sound_GetCachedAudioBlockAddress(void *block, s32 size) {
     CacheEntry *entry;
@@ -125,14 +111,13 @@ u32 Sound_GetCachedAudioBlockAddress(void *block, s32 size) {
 }
 
 /**
- * Returns the physical address of a sample inside a loaded DMA window.
+ * Returns the physical address of sample data in a 768-byte DMA window.
  *
- * @behavior Adds the sample ROM base to the offset and looks for a used window of 768 bytes that already covers
- *    the range, which it reuses. Otherwise it takes a free window, aligns the start to an even byte and queues
- *    a cartridge read of 768 bytes. The returned address points into the window plus the odd byte.
- * @param offset Sample offset in the sample ROM.
- * @param length Number of bytes needed.
- * @return Physical address of the data in a window.
+ * @behavior Adds the sample ROM base to the offset. A used window covering the range is stamped with the frame and reused. Otherwise the first free window is linked in address order, a 768-byte cartridge read from the even address is queued and the pending count rises.
+ * @param offset Offset in the sample ROM data.
+ * @param length Bytes needed.
+ * @return Physical address of the data; a new window's read may still be pending.
+ * @hazard The free window list is not checked for empty.
  */
 u32 Sound_GetSampleDmaWindowAddress(s32 offset, s32 length) {
     Window *window;
@@ -194,8 +179,11 @@ typedef struct AudioBankHeader {
 } AudioBankHeader;
 
 void *Vhandler_AllocateVirtualRegion(s32 byteCount, s32 arg1_unused, s32 allocationMode);
+
 /**
- * Enters a lock: the first user passes and every later user waits on the lock's queue.
+ * Enters a queue lock.
+ *
+ * @behavior Raises the lock count with interrupts masked and, unless it became 1, blocks on the lock queue.
  * @param lock Lock to enter.
  */
 static inline void LockEnter(MenuRules *lock) {
@@ -207,8 +195,11 @@ static inline void LockEnter(MenuRules *lock) {
         __osRestoreInt(mask);
     }
 }
+
 /**
- * Leaves a lock and wakes the next waiting user, if any.
+ * Leaves a queue lock.
+ *
+ * @behavior Lowers the lock count with interrupts masked and, unless it reached 0, posts to the lock queue.
  * @param lock Lock to leave.
  */
 static inline void LockLeave(MenuRules *lock) {
@@ -221,15 +212,10 @@ static inline void LockLeave(MenuRules *lock) {
     }
 }
 
-/* Initialises the audio context: creates and takes its lock, sets up the frame heap and the synthesizer,
- * loads the sound bank and sorts the first instrument sounds by address, creates the sound player, clears the
- * voice handles and seeds the mix volumes from the saved settings bytes, then releases the lock. */
 /**
- * Initializes the audio context and the audio library behind it.
+ * Initializes the audio context, the audio library and its worker.
  *
- * @behavior Takes the context lock, sets up the heap and the synthesizer with 37 voices and 256 updates, and
- *    starts the sound player. It loads the sound tables, sets the volumes from the game settings, enables
- *    spatial audio, creates the dialog player and marks audio as initialized.
+ * @behavior Creates and takes the context lock, sets up the audio heap and a 37-voice synthesizer, loads the bank and sound tables, sorts instrument 0 sounds by address, creates the players and pools, clears the handles, seeds volumes and pan mode from g_gameSettings and sets g_audioContextInitialized.
  * @param ctx Audio context to initialize.
  */
 void Sound_InitializeContext(GameAudioContext *ctx) {
@@ -310,10 +296,9 @@ void Sound_InitializeContext(GameAudioContext *ctx) {
 }
 
 /**
- * Loads the sound and sequence tables of the audio context.
+ * Loads the sound and sequence pack and records its tables in the context.
  *
- * @behavior Allocates the sound data from the resource range, locates the metadata sections and records the
- *    counts and pointers of the sound, instrument and sequence tables and the sequence index.
+ * @behavior Allocates the pack from the ROM resource range and stores the pointers and counts of the instrument, weight, metadata and sequence tables.
  * @param ctx Audio context to fill.
  */
 void Sound_LoadSoundAndSequenceTables(GameAudioContext *ctx) {
@@ -355,18 +340,13 @@ void Sound_LoadSoundAndSequenceTables(GameAudioContext *ctx) {
     ctx->sequenceIndex = SetN64_GetPackSection(group, 1);
 }
 
-/* Refreshes the voice playing sound id: an unknown id returns -1, slot 16 is handed to the spatial voice
- * update with the passed-through position, a finished voice is flagged and the selection cleared; otherwise
- * pitch, volume, pan and gain are pushed to the player. The not-found path has a dead conditional store:
- * flow deletes it but its label stays until jump2, so the -1 return value is hoisted above the test. */
-
 /**
- * Finds the voice that holds a sound id.
+ * Finds the voice with a handle.
  *
- * @behavior Scans the 17 voices of the pool for the one whose secondary key equals the id.
+ * @behavior Scans the 17 voices for a matching secondaryKey; writes nothing.
  * @param context Audio context.
- * @param id Sound id to find.
- * @return The voice index, or -1 when no voice holds the id.
+ * @param id Voice handle.
+ * @return The voice index, or -1.
  */
 static inline s32 findVoiceById(GameAudioContext *context, s32 id) {
     s32 i;
@@ -378,17 +358,16 @@ static inline s32 findVoiceById(GameAudioContext *context, s32 id) {
     }
     return -1;
 }
+
 /**
- * Updates a playing sound slot with new flags and position.
+ * Pushes a voice's pitch, mix, pan and volume to the sound player and starts it.
  *
- * @behavior Returns -1 for id -1 or an unknown id. Slot 16 is started as a spatial voice. Otherwise it
- *    recomputes the voice's volume from its mix, gain and attenuation and starts the voice if it is not
- *    pending. The selected handle is cleared.
+ * @behavior Slot 16 is queued as a spatial voice. A voice with zero volume and without flag 4 gets flag 8. A voice not already sounding takes pitch, FX mix plus the context offset, pan and gain (dialog or sfx volume, halved for scaled voices during dialog) and is played unless pending. Clears selectedHandle on the success paths.
  * @param context Audio context.
- * @param id Sound id to update.
- * @param updateFlags Flags selecting what changes.
- * @param position Sound position.
- * @return The slot id, or -1 when not found.
+ * @param id Voice handle.
+ * @param updateFlags Unused.
+ * @param position Position, used only for slot 16.
+ * @return -1 for id -1, an unknown id or slot 16, otherwise 0.
  */
 s32 Sound_UpdateSoundSlot(GameAudioContext *context, s32 id, s32 updateFlags, CVector3 *position) {
     s16 index;
@@ -437,22 +416,13 @@ s32 Sound_UpdateSoundSlot(GameAudioContext *context, s32 id, s32 updateFlags, CV
     return 0;
 }
 
-/* Stops every voice playing a sound id while holding the manager's recursive lock: tells
- * AudioWorld_RecyclePendingSoundsByIdentifier about the id, then for each of the 17 voice records whose sound matches it counts the voice
- * and either resets the spare record 16 or clears the voice's pending flag and stops its channel through
- * Audio_StopVoiceSlot when it has a handle; returns the number of voices found (0 for id -1). Lock handling
- * adapted from Audio_StopAudioBySecondaryValue; the voice records are addressed by offset from the manager.
- */
-
 /**
- * Stops every sound with an identifier.
+ * Stops every sound of one play identifier.
  *
- * @behavior Takes the context lock and recycles the pending sounds with the id. It then clears voice slot 16
- *    when it plays the id, and for any other voice slot that plays it cancels the pending start and stops the
- *    voice. It releases the lock and returns how many slots matched.
+ * @behavior Under the context lock recycles the pending sounds with the identifier, then for each of 17 voices with it resets slot 16, or cancels a pending start and stops the voice.
  * @param context Audio context.
- * @param id Identifier to stop, -1 does nothing.
- * @return The number of matching voice slots.
+ * @param id Play identifier; -1 does nothing.
+ * @return Number of matching voices.
  */
 s32 Sound_StopSoundsByIdentifier(void *context, s32 id) {
     void *contextLock;
@@ -516,21 +486,18 @@ s32 Sound_StopSoundsByIdentifier(void *context, s32 id) {
 }
 
 /**
- * Starts one voice of a sound record.
+ * Starts one voice record of a sound.
  *
- * @behavior Finds the nearest listener camera. Records with flag 1 are skipped when the sound already plays or
- *    its distance attenuation is zero. Records with flag 0x1000 are skipped when the same sound and owner pair
- *    plays. A record with a priority is queued as a prioritized sound. Otherwise it releases a matching
- *    exclusive voice for flag 0x40, starts a note voice, sets its position tracking, track id and parameters
- *    and updates its sound slot under the context lock.
+ * @behavior Selects the nearest camera. Flag 1 skips a sound already playing or out of range; flag 0x1000 skips a repeated sound and owner pair; a record with priority is queued. Otherwise flag 0x40 releases an exclusive match, a voice is started, set up and updated under the context lock.
  * @param context Audio context.
- * @param soundRecord Voice record to start.
+ * @param soundRecord Voice record.
  * @param position Sound position.
- * @param playbackValue Playback value stored on the voice.
- * @param voiceUserData User data stored on the voice.
- * @param extra Extra parameter.
- * @param trackedPosition Spatial mode for the voice.
- * @return The voice handle, or -1 when no voice started.
+ * @param playbackValue Instrument index given to the voice.
+ * @param voiceUserData Play identifier stored on the voice.
+ * @param extra Voice flags.
+ * @param trackedPosition Spatial mode.
+ * @return The queued handle for a prioritized record, 0 when a voice started, or -1.
+ * @note The caller sets selectedSound and selectedOwner beforehand.
  */
 s32 Sound_StartSoundRecord(void *context, SoundVoiceGroupRecord *soundRecord, CVector3 *position, s32 playbackValue,
     s32 voiceUserData, s32 extra, s32 trackedPosition) {
@@ -594,7 +561,9 @@ s32 Sound_StartSoundRecord(void *context, SoundVoiceGroupRecord *soundRecord, CV
 }
 
 /**
- * Enters the sound lock: the first user passes and every later user waits on the lock's queue.
+ * Enters the sound lock.
+ *
+ * @behavior Raises the lock count with interrupts masked and, unless it became 1, blocks on the lock queue.
  * @param lock Lock to enter.
  */
 static inline void soundAcquireLock(MenuRules *lock) {
@@ -610,7 +579,9 @@ static inline void soundAcquireLock(MenuRules *lock) {
 }
 
 /**
- * Leaves the sound lock and wakes the next waiting user, if any.
+ * Leaves the sound lock.
+ *
+ * @behavior Lowers the lock count with interrupts masked and, unless it reached 0, posts to the lock queue.
  * @param lock Lock to leave.
  */
 static inline void soundReleaseLock(MenuRules *lock) {
@@ -631,9 +602,11 @@ typedef struct SoundVoiceGroup {
 } SoundVoiceGroup;
 
 /**
- * Finds a voice record of a group. The records follow the group header back to back, one stride apart.
- * @param group Group whose records are read.
- * @param index Record number.
+ * Finds a voice record of a group; the records follow the header one stride apart.
+ *
+ * @behavior Computes an address only.
+ * @param group Voice group header.
+ * @param index Record number, not range checked.
  * @return Address of the record.
  */
 static inline SoundVoiceGroupRecord *voiceGroupRecord(SoundVoiceGroup *group, u32 index) {
@@ -641,11 +614,13 @@ static inline SoundVoiceGroupRecord *voiceGroupRecord(SoundVoiceGroup *group, u3
 }
 
 /**
- * Picks one variant of a sound at random by its signed weight. The range of variants is inclusive.
- * @param context Audio context that holds the instrument table and the weights.
- * @param sound Sound whose variants are searched.
- * @param avoidPrevious Nonzero to avoid the variant picked last.
- * @return Index of the picked variant, or -1 when there is none.
+ * Picks a variant of a sound at random by weight.
+ *
+ * @behavior Finds the inclusive entry range of the sound. One entry is returned as is; otherwise draws over ten times the weights and, with avoidPrevious, steps off the last pick. Advances the random generator.
+ * @param context Audio context.
+ * @param sound Sound id.
+ * @param avoidPrevious Nonzero to avoid lastInstrument.
+ * @return The entry index, or -1 when the sound has none.
  */
 static inline s32 selectSoundVariant(GameAudioContext *context, s32 sound, s16 avoidPrevious) {
     s32 first;
@@ -684,14 +659,14 @@ static inline s32 selectSoundVariant(GameAudioContext *context, s32 sound, s16 a
     }
     return -1;
 }
+
 /**
  * Tells whether a new voice of a sound may not start.
  *
- * @behavior Returns 1 while a handle is selected, or when a sound effect below 256 already plays on six
- *    voices. Otherwise it returns 0.
+ * @behavior Counts voices of an id below 256; writes nothing.
  * @param context Audio context.
- * @param sound Sound id to start.
- * @return 1 when the limit is reached, otherwise 0.
+ * @param sound Sound id.
+ * @return 1 while selectedHandle is set or six voices already play the id, otherwise 0.
  */
 static inline s32 soundVoiceLimitReached(GameAudioContext *context, s32 sound) {
     s32 count;
@@ -713,22 +688,17 @@ static inline s32 soundVoiceLimitReached(GameAudioContext *context, s32 sound) {
     return 0;
 }
 
-/* Plays sound-bank entry `sound` at `position`: refuses while a handle is selected or when six voices
- * already play the same sound effect, picks a weighted random variant of the entry (sound effects below
- * 0x100 avoid repeating the previous variant and get a random pan), records the entry, sound and owner as
- * the current selection, hands out a play id under the recursive lock and starts every voice record of the
- * variant; returns the play id, or -1 when nothing was started. */
 /**
- * Plays a sound at a position.
+ * Plays a sound id at a position.
  *
- * @behavior Returns -1 when the voice limit is reached. It picks a variant, a random pan for ids below 256,
- *    takes a new play id under the lock and starts every voice record of the variant at the position.
+ * @behavior Unless the voice limit is reached, picks a weighted variant (ids below 256 avoid the last one and draw a random pan), records the entry, sound and owner, takes a play id under the lock, starts every record of the variant and resets selectedOwner.
  * @param context Audio context.
  * @param sound Sound id.
  * @param position Sound position.
- * @param spatialMode Spatial mode.
- * @param owner Owner key of the sound.
- * @return The play id, or -1 when nothing started.
+ * @param spatialMode Spatial mode of the voices.
+ * @param owner Owner key, or -1.
+ * @return The play id, or -1 when limited, unknown or without records.
+ * @note lastInstrument is passed as the avoid flag, so a last pick of 0 disables avoidance.
  */
 s32 Sound_PlaySoundAtPosition(GameAudioContext *context, s32 sound, CVector3 position, s32 spatialMode, s32 owner) {
     SoundVoiceGroup *group;
@@ -772,20 +742,15 @@ s32 Sound_PlaySoundAtPosition(GameAudioContext *context, s32 sound, CVector3 pos
     return -1;
 }
 
-/* Starts a sound-bank entry: looks up the entry's record in the bank table, resets the current
- * selection (0x2B88/0x2B8C/0x2B90), takes the recursive lock to hand out a new play id (counter
- *), then starts every voice record of the entry through Sound_StartSoundRecord at the given position;
- * returns the play id, or -1 for an out-of-range index or an empty entry. */
 /**
- * Plays an instrument sound at a position.
+ * Plays one instrument entry at a position.
  *
- * @behavior Returns -1 for an index past the instrument count. Otherwise it selects the instrument entry, takes
- *    a new play id under the lock when it has voices and starts each voice record.
+ * @behavior Selects the entry as sound 256 with no owner, takes a play id under the lock when it has records and starts each of them.
  * @param self Audio context.
- * @param index Instrument index.
+ * @param index Entry index below instrumentCount.
  * @param position Sound position.
- * @param voiceParameter Spatial mode passed to each voice.
- * @return The play id, or -1 when it has no voices.
+ * @param voiceParameter Spatial mode of the voices.
+ * @return The play id, or -1 for an index past the count or an entry without records.
  */
 s32 Sound_PlayInstrumentAtPosition(GameAudioContext *self, s32 index, CVector3 position, s32 voiceParameter) {
     SoundVoiceGroup *group;
@@ -815,18 +780,10 @@ s32 Sound_PlayInstrumentAtPosition(GameAudioContext *self, s32 index, CVector3 p
 
 /* SOUND_UPDATEAUDIOCONTEXT.CPP */
 
-
-
-/* Per-frame update of the audio context: refreshes the gain colours and pan mode from the volume settings, updates the
- * voice pool under the context lock, dispatches pending sounds, advances dialog and music, and plays the spatial-audio
- * test sound every fourth frame. Returns the new frame count. */
 /**
- * Runs one frame of audio context maintenance.
+ * Runs one frame of audio maintenance.
  *
- * @behavior Copies the volume settings into the context. Under the lock it updates the voice pool, then it
- *    dispatches the pending sounds, updates the dialog player and runs the music fade and playback updates.
- *    When audio and spatial sound are enabled it plays the track sound at the nearest camera every fourth
- *    frame. It returns the frame counter after the increment.
+ * @behavior Copies the volume settings and pan mode into the context, updates the voice pool under the lock, dispatches pending sounds, updates the dialog player, music fade and playback, and replays the track sound every fourth frame when enabled.
  * @param context Audio context.
  * @return The frame counter after the increment.
  */
@@ -895,14 +852,12 @@ s32 Sound_UpdateAudioContext(void *context) {
 }
 
 /**
- * Tests whether a sound is active or waiting to play.
+ * Tests whether a sound id is playing or waiting to play.
  *
- * @behavior Takes the context lock and checks the voice pool for a voice or reserved slot with the key, then
- *    the pending sound list for a pending sound with it. It releases the lock and returns 1 on the first hit,
- *    otherwise 0.
+ * @behavior Under the context lock checks the voices, then the pending list.
  * @param context Audio context.
- * @param queryValue Sound key to find.
- * @return Nonzero when found.
+ * @param queryValue Sound id.
+ * @return 1 when found, otherwise 0.
  */
 s32 Sound_HasActiveOrPendingSound(struct GameAudioContext *context, s32 queryValue) {
     {
@@ -977,7 +932,7 @@ s32 Sound_HasActiveOrPendingSound(struct GameAudioContext *context, s32 queryVal
 /**
  * Takes the audio context lock.
  *
- * @behavior Counts the claim with interrupts off and waits on the lock queue when another user holds it.
+ * @behavior Raises the lock count with interrupts masked and, unless it became 1, blocks on the lock queue.
  * @param engine Audio context.
  */
 void Sound_AcquireContextLock(s32 *engine) {
@@ -1000,7 +955,7 @@ void Sound_AcquireContextLock(s32 *engine) {
 /**
  * Releases the audio context lock.
  *
- * @behavior Lowers the claim count with interrupts off and wakes the next waiter when there is one.
+ * @behavior Lowers the lock count with interrupts masked and, unless it reached 0, posts to the lock queue.
  * @param engine Audio context.
  */
 void Sound_ReleaseContextLock(s32 *engine) {
@@ -1022,22 +977,12 @@ void Sound_ReleaseContextLock(s32 *engine) {
 
 /* AUDIO_CHOOSEWEIGHTEDSOUNDVARIANT.CPP */
 
-
-
-
-
-/* Picks a weighted random entry from the range Defs_FindSortedGroupRange finds for an id in a scene's table: -1 when
- * the scene has no table or no range, the single entry when the range has one; otherwise each entry weighs
- * ten times its table value, a random draw selects one, and when avoidance is requested and it equals the
- * scene's last pick it steps to the next entry (or back from the last). */
-
 /**
- * Stops every voice whose key matches.
+ * Stops the voices and pending sounds of a sound id.
  *
- * @behavior Under the context lock it stops the voices with the key and recycles the pending sounds with the
- *    key.
+ * @behavior Under the context lock stops matching voices and recycles matching pending sounds.
  * @param context Audio context.
- * @param matchValue Key to match.
+ * @param matchValue Sound id.
  */
 void Audio_StopAudioByKey(GameAudioContext *context, s32 matchValue) {
     {
@@ -1077,11 +1022,11 @@ void Audio_StopAudioByKey(GameAudioContext *context, s32 matchValue) {
 }
 
 /**
- * Stops every voice whose secondary key matches.
+ * Stops the voices and pending sounds of an owner key.
  *
- * @behavior Under the context lock it stops the voice records whose secondary key equals the value.
+ * @behavior Under the context lock stops matching voices and recycles matching pending sounds.
  * @param context Audio context.
- * @param matchValue Secondary key to match.
+ * @param matchValue Owner key.
  */
 void Audio_StopAudioBySecondaryValue(GameAudioContext *context, s32 matchValue) {
     void *contextLock;
@@ -1117,11 +1062,11 @@ void Audio_StopAudioBySecondaryValue(GameAudioContext *context, s32 matchValue) 
 }
 
 /**
- * Stops every voice whose flags match a mask.
+ * Stops the voices and pending sounds whose flags match a mask.
  *
- * @behavior Under the context lock it stops the voice records whose flags intersect the mask.
+ * @behavior Under the context lock stops and recycles every entry whose flags intersect the mask.
  * @param context Audio context.
- * @param matchMask Flag mask to match.
+ * @param matchMask Flag mask.
  */
 void Audio_StopAudioByMask(GameAudioContext *context, s32 matchMask) {
     void *contextLock;
@@ -1159,15 +1104,14 @@ void Audio_StopAudioByMask(GameAudioContext *context, s32 matchMask) {
 /**
  * Plays a sound with a temporary volume scale.
  *
- * @behavior Sets the context gain scale, plays the sound at the position, resets the scale to its default and
- *    returns the handle.
+ * @behavior Sets context alpha to the scale, plays the sound and restores the default.
  * @param context Audio context.
  * @param track Sound id.
  * @param position Sound position.
  * @param spatialMode Spatial mode.
  * @param owner Owner key.
- * @param volumeScale Gain scale for this sound.
- * @return The play handle.
+ * @param volumeScale Scale applied while the sound starts.
+ * @return The play id, or -1.
  */
 s32 Audio_PlayPositionedSoundWithScale(GameAudioContext *context, s32 track, CVector3 position, s32 spatialMode, s32 owner, f32 volumeScale) {
     s32 handle;
@@ -1179,10 +1123,9 @@ s32 Audio_PlayPositionedSoundWithScale(GameAudioContext *context, s32 track, CVe
 }
 
 /**
- * Replays the context's track sound while it is enabled.
+ * Replays the context's track sound while enabled.
  *
- * @behavior When audio is initialized, spatial audio is on, the mode test passes and a track is set, it plays
- *    the track at the nearest camera every fourth frame.
+ * @behavior When audio is initialized, periodic sound is on, SetN64_IsModeThirteen passes and track is positive, plays it at the nearest camera on every fourth frame count.
  * @param context Audio context.
  */
 void Audio_PlayPeriodicTrackSound(GameAudioContext *context) {
@@ -1210,23 +1153,22 @@ void Audio_PlayPeriodicTrackSound(GameAudioContext *context) {
 }
 
 /**
- * Sets the first volume setting.
+ * Sets the sound effect volume.
  *
- * @behavior Stores the value in the red volume field.
+ * @behavior Writes the red field.
  * @param audioContext Audio context.
- * @param volume Volume value.
+ * @param volume Gain.
  */
 void Audio_SetVolumeSettingOne(GameAudioContext *audioContext, float volume) {
     audioContext->red = volume;
 }
 
 /**
- * Sets the second volume setting from an integer.
+ * Sets the music volume from an integer.
  *
- * @behavior Converts the integer to a float, correcting for the unsigned range, and stores it in the green
- *    field.
+ * @behavior Converts the value as unsigned and writes the green field.
  * @param audioContext Audio context.
- * @param volume Volume value.
+ * @param volume Volume, read as unsigned.
  */
 void Audio_SetVolumeSettingZero(GameAudioContext *audioContext, int volume) {
     double d = (double)volume;
@@ -1237,59 +1179,58 @@ void Audio_SetVolumeSettingZero(GameAudioContext *audioContext, int volume) {
 }
 
 /**
- * Set the dialog volume of the audio context.
+ * Sets the dialog volume.
  *
- * @behavior Stores the value in the blue field.
+ * @behavior Writes the blue field.
  * @param audioContext Audio context.
- * @param value Volume value.
+ * @param value Gain.
  */
 void Audio_SetDialogVolume(GameAudioContext *audioContext, float value) {
     audioContext->blue = value;
 }
 
 /**
- * Return the indexed 12-byte record of metadata section three.
+ * Returns a 12-byte record of metadata section three.
  *
- * @behavior Returns the address of the entry at the index.
+ * @behavior Computes the address; writes nothing.
  * @param audioContext Audio context.
- * @param index Entry index.
- * @return The entry address.
+ * @param index Record index, not range checked.
+ * @return Address of the record.
  */
 char *Audio_GetMetadataSectionThreeEntry(GameAudioContext *audioContext, int index) {
     return (char *)&audioContext->metadataSectionThree[index];
 }
 
 /**
- * Return the indexed 12-byte record of metadata section four.
+ * Returns a 12-byte record of metadata section four.
  *
- * @behavior Returns the address of the entry at the index.
+ * @behavior Computes the address; writes nothing.
  * @param audioContext Audio context.
- * @param entryIndex Entry index.
- * @return The entry address.
+ * @param entryIndex Record index, not range checked.
+ * @return Address of the record.
  */
 void *Audio_GetMetadataSectionFourEntry(GameAudioContext *audioContext, int entryIndex) {
     return &audioContext->metadataSectionFour[entryIndex];
 }
 
 /**
- * Return the indexed 12-byte record of metadata section five.
+ * Returns a 12-byte record of metadata section five.
  *
- * @behavior Returns the address of the entry at the index.
+ * @behavior Computes the address; writes nothing.
  * @param audioContext Audio context.
- * @param entryIndex Entry index.
- * @return The entry address.
+ * @param entryIndex Record index, not range checked.
+ * @return Address of the record.
  */
 void *Audio_GetMetadataSectionFiveEntry(GameAudioContext *audioContext, int entryIndex) {
     return &audioContext->metadataSectionFive[entryIndex];
 }
 
 /**
- * Stops every voice except those with a key, and the dialog.
+ * Stops every sound except one sound id, and the dialog.
  *
- * @behavior Under the context lock it stops all voice records whose key differs from the value, then stops the
- *    dialog player.
+ * @behavior Under the context lock stops the other voices, recycles the other pending sounds and clears the FX mix offset; then stops the dialog player.
  * @param context Audio context.
- * @param matchValue Key to keep.
+ * @param matchValue Sound id to keep, or -1 to stop all.
  */
 void Audio_StopAudioExceptKey(void *context, s32 matchValue) {
     {
@@ -1331,9 +1272,9 @@ void Audio_StopAudioExceptKey(void *context, s32 matchValue) {
 }
 
 /**
- * Calls Audio_FadeOutMusic on the panel of the audio context at the given address.
+ * Fades out the music of an audio context.
  *
- * @behavior Forwards the context's music panel to Audio_FadeOutMusic.
+ * @behavior Forwards the music panel to Audio_FadeOutMusic.
  * @param contextAddress Audio context address.
  */
 void Audio_FadeOutContextMusic(int contextAddress) {
@@ -1341,9 +1282,9 @@ void Audio_FadeOutContextMusic(int contextAddress) {
 }
 
 /**
- * Set the voice mix value of the audio context.
+ * Sets the mix value given to newly queued sounds.
  *
- * @behavior Stores the value in the context.
+ * @behavior Writes voiceMixValue.
  * @param context Audio context.
  * @param mixValue Mix value.
  */
@@ -1352,9 +1293,9 @@ void Audio_SetVoiceMixValue(GameAudioContext *context, int mixValue) {
 }
 
 /**
- * Returns the voice mix value.
+ * Returns the mix value of newly queued sounds.
  *
- * @behavior Reads the value from the context.
+ * @behavior Reads voiceMixValue.
  * @param context Audio context.
  * @return The mix value.
  */
@@ -1363,9 +1304,9 @@ int Audio_GetVoiceMixValue(GameAudioContext *context) {
 }
 
 /**
- * Enable or disable spatial audio for the context.
+ * Enables or disables spatial audio and the periodic track sound.
  *
- * @behavior Stores the value in the spatial audio enabled field.
+ * @behavior Writes spatialAudioEnabled.
  * @param audioContext Audio context.
  * @param value Nonzero to enable.
  */
@@ -1374,20 +1315,20 @@ void Audio_SetPeriodicSoundEnabled(GameAudioContext *audioContext, int value) {
 }
 
 /**
- * Set the camera that spatial audio listens from.
+ * Sets the camera that spatial audio listens from.
  *
- * @behavior Stores the value in the listener camera field.
+ * @behavior Writes listenerCamera.
  * @param object Audio context.
- * @param value Camera value.
+ * @param value Camera address.
  */
 void Audio_SetListenerCamera(GameAudioContext *object, int value) {
     object->listenerCamera = value;
 }
 
 /**
- * Return the spatial pan mode of the context.
+ * Returns the spatial pan mode.
  *
- * @behavior Reads the pan mode field.
+ * @behavior Reads spatialPanMode.
  * @param audioContext Audio context.
  * @return The pan mode.
  */
@@ -1396,9 +1337,9 @@ int Audio_GetSpatialPanMode(GameAudioContext *audioContext) {
 }
 
 /**
- * Set the spatial pan mode of the context.
+ * Sets the spatial pan mode.
  *
- * @behavior Stores the value in the pan mode field.
+ * @behavior Writes spatialPanMode; the next context update overwrites it from the settings.
  * @param audioContext Audio context.
  * @param panMode Pan mode.
  */
@@ -1409,7 +1350,7 @@ void Audio_SetSpatialPanMode(GameAudioContext *audioContext, int panMode) {
 /**
  * Returns the sound player of a context.
  *
- * @behavior Returns the address of the first entry of the player list.
+ * @behavior Computes the address of the context list field.
  * @param audioContext Audio context.
  * @return The sound player.
  */
@@ -1418,23 +1359,23 @@ void *Audio_GetSoundPlayer(void *audioContext) {
 }
 
 /**
- * Enable or disable music gain scaling for dialog.
+ * Turns volume ducking for dialog on or off.
  *
- * @behavior Stores the value in the dialog enabled field.
+ * @behavior Writes dialogEnabled, which lowers music and flagged voices.
  * @param object Audio context.
- * @param value Nonzero to enable.
+ * @param value Nonzero to duck.
  */
 void Audio_SetMusicGainScalingEnabled(GameAudioContext *object, int value) {
     object->dialogEnabled = value;
 }
 
 /**
- * Counts the voices of an owner.
+ * Counts the voices of one play identifier.
  *
- * @behavior Under the context lock it counts the voice records whose owner matches.
+ * @behavior Scans 17 voices under the context lock.
  * @param obj Audio context.
- * @param owner Owner to match.
- * @return The number of voices.
+ * @param owner Play identifier.
+ * @return Number of matching voices.
  */
 s32 Audio_CountSoundVoices(char *obj, s32 owner)
 {
@@ -1483,24 +1424,21 @@ s32 Audio_CountSoundVoices(char *obj, s32 owner)
 }
 
 /**
- * Calls Audio_StopMusic on the panel of the audio context at the given address.
+ * Stops the music of an audio context.
  *
- * @behavior Forwards the context's music panel to Audio_StopMusic.
+ * @behavior Forwards the music panel to Audio_StopMusic.
  * @param contextAddress Audio context address.
  */
 void Audio_StopContextMusic(int contextAddress) {
     Audio_StopMusic((char *)&((GameAudioContext *)contextAddress)->panel);
 }
 
-/* Clamps a level to between zero and g_audioLevelMaximum, scales it by g_audioLevelIntegerScale and stores it as an integer
-   at 0x2B9C of the object. */
-
 /**
- * Sets the audio level from a float clamped to the maximum.
+ * Sets the global FX mix offset from a level.
  *
- * @behavior Clamps the value between zero and the maximum and stores it times the integer scale.
- * @param obj Audio context view.
- * @param value Level value.
+ * @behavior Clamps the value to 0 through g_audioLevelMaximum and stores it times g_audioLevelIntegerScale as effectMixOffset.
+ * @param obj Audio context.
+ * @param value Level.
  */
 void Audio_SetClampedAudioLevel(GameAudioContext *obj, float value) {
     float v;
@@ -1517,9 +1455,9 @@ void Audio_SetClampedAudioLevel(GameAudioContext *obj, float value) {
 }
 
 /**
- * Calls Audio_EnableMusicGainOverride on the panel of the audio context at the given address.
+ * Fades the music override gain toward silence.
  *
- * @behavior Forwards the context's music panel to Audio_EnableMusicGainOverride.
+ * @behavior Forwards the music panel to Audio_EnableMusicGainOverride.
  * @param contextAddress Audio context address.
  */
 void Audio_EnableContextMusicGainOverride(int contextAddress) {
@@ -1527,9 +1465,9 @@ void Audio_EnableContextMusicGainOverride(int contextAddress) {
 }
 
 /**
- * Calls Audio_DisableMusicGainOverride on the panel of the audio context at the given address.
+ * Ends the music gain override.
  *
- * @behavior Forwards the context's music panel to Audio_DisableMusicGainOverride.
+ * @behavior Forwards the music panel to Audio_DisableMusicGainOverride.
  * @param contextAddress Audio context address.
  */
 void Audio_DisableContextMusicGainOverride(int contextAddress) {
@@ -1537,9 +1475,9 @@ void Audio_DisableContextMusicGainOverride(int contextAddress) {
 }
 
 /**
- * Calls Audio_ClearVoiceFlags on the panel of the audio context at the given address.
+ * Stops every voice of an audio context from following a position.
  *
- * @behavior Forwards the context's menu voice list to Audio_ClearVoiceFlags.
+ * @behavior Forwards the voice pool to Audio_ClearVoiceFlags, which zeroes each voice's tracked position pointer.
  * @param contextAddress Audio context address.
  */
 void Audio_ClearContextVoiceFlags(int contextAddress) {
@@ -1547,12 +1485,12 @@ void Audio_ClearContextVoiceFlags(int contextAddress) {
 }
 
 /**
- * Plays a dialog group at the dialog volume.
+ * Requests a dialog group at the dialog volume.
  *
- * @behavior Starts the dialog group with the dialog volume capped at 1 and a priority of 64.
+ * @behavior Passes the dialog volume, capped at 1, and pan 64 to Audio_StartDialogGroup.
  * @param audioContext Audio context.
- * @param group Dialog group.
- * @return The result of starting the dialog.
+ * @param group Dialog group key.
+ * @return The request number, or -1 when the group has no song.
  */
 int Audio_PlayDialogGroup(GameAudioContext *audioContext, int group) {
     float scale = (1.0f);
@@ -1564,9 +1502,9 @@ int Audio_PlayDialogGroup(GameAudioContext *audioContext, int group) {
 }
 
 /**
- * Calls Audio_StopDialogPlayer on the panel of the audio context at the given address.
+ * Stops the dialog of an audio context.
  *
- * @behavior Forwards the context's dialog player to Audio_StopDialogPlayer.
+ * @behavior Forwards the dialog player to Audio_StopDialogPlayer.
  * @param contextAddress Audio context address.
  */
 void Audio_StopContextDialog(int contextAddress) {
@@ -1574,10 +1512,10 @@ void Audio_StopContextDialog(int contextAddress) {
 }
 
 /**
- * Sort the table's word entries into ascending unsigned order.
+ * Sorts a table of words into ascending unsigned order.
  *
- * @behavior Exchanges entries that are out of order until the table is sorted, with a quadratic pass.
- * @param table Table to sort.
+ * @behavior Exchanges out-of-order pairs in place, quadratic in the count.
+ * @param table Table with count and entries.
  */
 void Audio_SortTableEntries(SortTable *table) {
     int i;
@@ -1597,17 +1535,13 @@ void Audio_SortTableEntries(SortTable *table) {
     }
 }
 
-/* Returns the index of the first of seventeen slots whose id
-   equals the given id, or -1 when the id is -1 or absent. */
-
 /**
- * Finds the voice slot with a secondary key.
+ * Finds the voice slot with a voice handle.
  *
- * @behavior Scans the 17 voice slots and returns the index of the first whose secondary key equals the id, or
- *    -1.
+ * @behavior Scans the 17 slots; writes nothing.
  * @param context Audio context.
- * @param id Secondary key to find.
- * @return The slot index, or -1.
+ * @param id Voice handle.
+ * @return The first matching slot, or -1 when id is -1 or absent.
  */
 int Audio_FindVoiceSlotById(char *context, int id) {
     Voice *slot;
@@ -1625,15 +1559,14 @@ int Audio_FindVoiceSlotById(char *context, int id) {
 }
 
 /**
- * Picks one variant of a sound by weight.
+ * Picks a variant of a sound at random by weight.
  *
- * @behavior Finds the range of entries with the id in the sorted id list and returns -1 when there is none. It
- *    sums the weights times ten, skipping the avoided variant, draws a random value and walks to the entry that
- *    covers it.
- * @param scene Sound table view.
+ * @behavior Finds the inclusive entry range of the id. One entry is returned as is; otherwise draws over ten times the weights and, with avoid set, steps off lastInstrument. Advances the random generator.
+ * @param scene Audio context.
  * @param id Sound id.
- * @param avoid Variant to avoid.
- * @return The chosen entry, or -1.
+ * @param avoid Nonzero to avoid the last pick.
+ * @return The entry index, or -1 when there is none.
+ * @hazard A range whose weights are all zero divides by zero.
  */
 s32 Audio_ChooseWeightedSoundVariant(GameAudioContext *scene, s16 id, s16 avoid) {
     s32 first;
@@ -1675,9 +1608,9 @@ s32 Audio_ChooseWeightedSoundVariant(GameAudioContext *scene, s16 id, s16 avoid)
 }
 
 /**
- * Resolves section zero of an instrument.
+ * Looks up section zero of an instrument entry and discards it.
  *
- * @behavior Looks up the instrument pack entry and its first section and discards the result.
+ * @behavior Calls SetN64_GetPackSection twice; returns nothing and writes no state.
  * @param audioContext Audio context.
  * @param index Instrument index.
  */
@@ -1686,9 +1619,9 @@ void Audio_ResolveInstrumentSectionZero(void *audioContext, s16 index) {
 }
 
 /**
- * Resolves section one of an instrument.
+ * Looks up section one of an instrument entry and discards it.
  *
- * @behavior Looks up the instrument pack entry and its second section and discards the result.
+ * @behavior Calls SetN64_GetPackSection twice; returns nothing and writes no state.
  * @param audioContext Audio context.
  * @param index Instrument index.
  */
@@ -1696,17 +1629,13 @@ void Audio_ResolveInstrumentSectionOne(void *audioContext, s16 index) {
     SetN64_GetPackSection(SetN64_GetPackSection((((GameAudioContext *) ((s8 *) audioContext))->instrumentIndex), (s32) index), 1);
 }
 
-/* Returns 1 when the object's owner is set, or when the id is below 256 and at least six of
-   its seventeen 0xCC-byte slots at 0x1E64 already carry that id; otherwise 0. */
-
 /**
- * Tests whether a sound has too many instances playing.
+ * Tests whether a sound may not start another instance.
  *
- * @behavior Returns 1 when an owner is already set. For ids below 256 it counts the voice slots playing the id
- *    and returns 1 at six or more. Otherwise it returns 0.
- * @param obj Audio context view.
+ * @behavior Counts slots of an id below 256; writes nothing.
+ * @param obj Audio context viewed by its selection and voice slots.
  * @param id Sound id.
- * @return 1 when the limit is reached, otherwise 0.
+ * @return 1 while the selection field is not -1 or six slots play the id, otherwise 0.
  */
 int Audio_IsSoundInstanceLimitReached(AudioInstanceLimitOwner *obj, int id) {
     int count;
@@ -1731,18 +1660,12 @@ int Audio_IsSoundInstanceLimitReached(AudioInstanceLimitOwner *obj, int id) {
 
 /* AUDIOWORLD.CPP */
 
-/* Starts a sound instance from a description: when the scene's free node list is not empty it takes the
- * first node under the audio lock (Sound_AcquireContextLock/Sound_ReleaseContextLock), unlinks it, gives it the next handle, the
- * volume, sample, priority, pan and pitch fields decoded from the description, full gain, the scene frame
- * and the position, prepares its channel through Audio_SetVoiceTrackId and Audio_InitializeVoiceParameters and inserts it into the
- * active list ahead of the first lower-priority node; returns the handle or -1 when no node is free. */
-
-/* Services the pending glyph requests of a text cache: each request still counting down its delay is ticked and, when it reaches zero, stamped with the current frame and the next sequence number; a request older than sixteen frames is moved to the done list, otherwise it reserves a cell for its glyph and a texture for its bitmap, stopping when none is free, copies itself into the cell, uploads the cell through Sound_UpdateSoundSlot and moves to the done list. The slot address is written as the doubled slot plus the table address because the cartridge adds the scaled index first; array indexing puts the table first (1 word). */
-
 /**
- * Links an entry in at the tail of a circular list.
+ * Links an entry at the tail of a circular list.
+ *
+ * @behavior Rewrites the neighbour links of head and entry.
  * @param head List head.
- * @param entry Entry to link.
+ * @param entry Unlinked entry.
  */
 static inline void append(ListHead *head, EntryAudioWorldDispatchPendingSounds *entry) {
     entry->prev = head->prev;
@@ -1752,16 +1675,15 @@ static inline void append(ListHead *head, EntryAudioWorldDispatchPendingSounds *
 }
 
 /**
- * Queues a sound in the priority ordered pending list.
+ * Queues a sound in the priority-ordered pending list.
  *
- * @behavior Returns -1 when the free list is empty. Otherwise it takes a node under the context lock, gives it
- *    the next sound handle, fills it from the descriptor, position and volume and inserts it in priority order.
- * @param manager Queue manager.
+ * @behavior Takes an unused node under the context lock, assigns the next handle, fills it from the descriptor, position and context and inserts it before the first entry of lower priority.
+ * @param manager Pending sound pool.
  * @param desc Sound descriptor.
  * @param position Sound position.
- * @param volume Volume of the sound.
- * @param extra Extra parameter.
- * @return The handle of the queued sound, or -1.
+ * @param volume Stored on the node.
+ * @param extra Voice flags.
+ * @return The handle, or -1 when no node is free.
  */
 s32 AudioWorld_QueuePrioritizedSound(ChannelSet *manager, void *desc, Vec3Words *position, s32 volume, s32 extra) {
     AudioQueuedSoundNode *node;
@@ -1817,11 +1739,10 @@ s32 AudioWorld_QueuePrioritizedSound(ChannelSet *manager, void *desc, Vec3Words 
 }
 
 /**
- * Starts the pending sounds that are ready.
+ * Ticks delayed sounds and moves ready ones into voice slots.
  *
- * @behavior Under the context lock it walks the pending list and updates the sound slot of each ready entry.
- *    Handled entries are moved to the done list.
- * @param cache Pending sound queue.
+ * @behavior Under the context lock counts down delays. An entry 16 or more frames old is dropped. Otherwise it claims a voice slot and player handle, copies the 204-byte record there, updates the slot and recycles the entry; it stops at the first entry that cannot get one.
+ * @param cache Pending sound pool.
  */
 void AudioWorld_DispatchPendingSounds(Cache *cache) {
     s16 *slots;
@@ -1884,11 +1805,11 @@ void AudioWorld_DispatchPendingSounds(Cache *cache) {
 }
 
 /**
- * Initializes the sentinel of a voice list.
+ * Initializes a voice list sentinel.
  *
- * @behavior Links the sentinel to itself and initializes its voice record with the owner and -1.
- * @param sentinel List sentinel.
- * @param owner Owner value.
+ * @behavior Links it to itself and initializes its voice record with slot -1.
+ * @param sentinel Sentinel node.
+ * @param owner Owning audio context.
  */
 void AudioWorld_InitializeVoiceListSentinel(void *sentinel, s32 owner) {
     (((struct AudioVoiceListLinks *) ((s8 *) sentinel))->next) = sentinel;
@@ -1897,10 +1818,10 @@ void AudioWorld_InitializeVoiceListSentinel(void *sentinel, s32 owner) {
 }
 
 /**
- * Unlinks a node from its list.
+ * Unlinks a node from its circular list.
  *
- * @behavior Joins the node's previous and next neighbours.
- * @param channelNode Node to unlink.
+ * @behavior Joins the two neighbours; the node's own links are unchanged.
+ * @param channelNode Linked node.
  * @return The node.
  */
 void *AudioWorld_UnlinkChannelNode(LinkPair *channelNode) {
@@ -1910,7 +1831,9 @@ void *AudioWorld_UnlinkChannelNode(LinkPair *channelNode) {
 }
 
 /**
- * Makes a link point at itself, which is an empty circular list.
+ * Makes a link an empty circular list.
+ *
+ * @behavior Points both links at itself.
  * @param link Link to reset.
  */
 static inline void AudioWorld_InitializeListLink(ListLink *link) {
@@ -1919,9 +1842,11 @@ static inline void AudioWorld_InitializeListLink(ListLink *link) {
 }
 
 /**
- * Inserts a link right after another one in a circular list.
+ * Inserts a link after another in a circular list.
+ *
+ * @behavior Rewrites the neighbour links.
  * @param at Link that stays in front.
- * @param link Link to insert.
+ * @param link Unlinked link.
  */
 static inline void AudioWorld_InsertLinkAfter(ListLink *at, ListLink *link) {
     link->next = at->next;
@@ -1931,28 +1856,23 @@ static inline void AudioWorld_InsertLinkAfter(ListLink *at, ListLink *link) {
 }
 
 /**
- * Resets a pooled voice: its list link stands alone and its record has no slot.
- * @param voice Voice node to reset.
- * @param owner Audio context that owns the voice.
+ * Resets a pooled voice node.
+ *
+ * @behavior Makes its link stand alone and initializes its record with slot -1.
+ * @param voice Voice node.
+ * @param owner Owning audio context.
  */
 static inline void AudioWorld_InitializePoolVoice(AudioChannelVoiceNode *voice, s32 owner) {
     AudioWorld_InitializeListLink(&voice->link);
     Audio_InitializeVoiceRecord(&voice->header, owner, -1);
 }
 
-/* Starts a copy of a sound table entry when that entry is idle: takes the first node of the scene's free
- * list, copies the entry into it, sets its owner value and position, clears its timer and
- * inserts it into the active list ahead of the first node with lower priority; the scene's
- * current selection fields are then reset. */
-
-/* Initialises a channel set: records the owner, sets up its free and active lists with headers, and appends 32 initialised voices to the active list. */
 /**
- * Sets up a pending sound pool.
+ * Sets up the pending sound pool.
  *
- * @behavior Stores the owner, initializes the free and active lists with their headers and links 32 pool voices
- *    into the active list.
- * @param set Pool to initialize.
- * @param owner Owner value.
+ * @behavior Stores the owner, empties the pending list (field free) and the unused list (field active) and links 32 voices into the unused list.
+ * @param set Pool.
+ * @param owner Owning audio context.
  */
 void AudioWorld_InitializePendingSoundPool(ChannelSet *set, s32 owner) {
     s32 i;
@@ -1969,14 +1889,12 @@ void AudioWorld_InitializePendingSoundPool(ChannelSet *set, s32 owner) {
 }
 
 /**
- * Starts a spatial voice from a scene entry.
+ * Queues the voice record of a slot as a positioned pending sound.
  *
- * @behavior Does nothing when the entry is busy. Otherwise it takes a node from the free list, copies the 204
- *    byte entry descriptor, fills it from the owner and position and inserts it in priority order. It then
- *    clears the selection fields.
- * @param manager Voice manager.
- * @param index Entry index.
- * @param owner Owner value.
+ * @behavior Does nothing when the slot is busy. Otherwise moves an unused node to the pending list by priority, holding a copy of the 204-byte record with the handle and position, then resets the selection fields even when no node was free.
+ * @param manager Pending sound pool.
+ * @param index Voice slot, 16 at the caller.
+ * @param owner Voice handle given to the node.
  * @param position Sound position.
  */
 void AudioWorld_StartSpatialVoice(ChannelSet *manager, s32 index, s32 owner, CVector3 *position) {
@@ -2021,11 +1939,11 @@ void AudioWorld_StartSpatialVoice(ChannelSet *manager, s32 index, s32 owner, CVe
 }
 
 /**
- * Moves the pending sounds with an identifier to the active list.
+ * Discards the pending sounds of one play identifier.
  *
- * @behavior Walks the free list and moves each node whose value equals the id to the active list.
- * @param channelSet Pool to process.
- * @param soundId Identifier to match.
+ * @behavior Moves matching nodes from the pending list to the unused list.
+ * @param channelSet Pending sound pool.
+ * @param soundId Play identifier.
  */
 void AudioWorld_RecyclePendingSoundsByIdentifier(ChannelSet *channelSet, s32 soundId) {
     NodeAudioWorldRecyclePendingSoundsByIdentifier *node;
@@ -2054,15 +1972,12 @@ void AudioWorld_RecyclePendingSoundsByIdentifier(ChannelSet *channelSet, s32 sou
     }
 }
 
-/* Moves nodes whose key differs from retainedKey (or every node when retainedKey is -1) from the active list to the tail of the retained list. */
-
 /**
- * Moves the pending sounds without a key to the other list.
+ * Discards pending sounds other than one sound id.
  *
- * @behavior Walks the active list and moves every node whose key differs from the retained key, or every node
- *    when the key is -1.
- * @param channelOwner List owner.
- * @param retainedKey Key to keep, or -1.
+ * @behavior Moves every pending node with another key to the unused list.
+ * @param channelOwner Pending sound pool.
+ * @param retainedKey Sound id to keep, or -1 to discard all.
  */
 void AudioWorld_RecyclePendingSoundsExceptKey(AudioPendingSoundListOwner *channelOwner, s32 retainedKey) {
     NodeAudioWorldRecyclePendingSoundsExceptKey *node;
@@ -2079,13 +1994,12 @@ void AudioWorld_RecyclePendingSoundsExceptKey(AudioPendingSoundListOwner *channe
     }
 }
 
-/* Move nodes with the requested key from the active list to the other list. */
 /**
- * Moves the pending sounds with a key to the other list.
+ * Discards the pending sounds of a sound id.
  *
- * @behavior Walks the active list and moves each node whose key equals the value to the end of the other list.
- * @param channelOwner List owner.
- * @param matchingKey Key to match.
+ * @behavior Moves matching nodes to the unused list.
+ * @param channelOwner Pending sound pool.
+ * @param matchingKey Sound id.
  */
 void AudioWorld_RecyclePendingSoundsByKey(void *channelOwner, s32 matchingKey)
 {
@@ -2114,12 +2028,11 @@ void AudioWorld_RecyclePendingSoundsByKey(void *channelOwner, s32 matchingKey)
 }
 
 /**
- * Moves the pending sounds of a track to the other list.
+ * Discards the pending sounds of an owner key.
  *
- * @behavior Walks the active list and moves each node whose track value equals the value to the end of the
- *    other list.
- * @param listNode List owner.
- * @param matchingValue Track value to match.
+ * @behavior Moves nodes whose word at 0xBC matches to the unused list.
+ * @param listNode Pending sound pool.
+ * @param matchingValue Owner key.
  */
 void AudioWorld_RecyclePendingSoundsByTrack(AudioPendingSoundListOwner *listNode, s32 matchingValue) {
     ListNode *node;
@@ -2151,11 +2064,10 @@ void AudioWorld_RecyclePendingSoundsByTrack(AudioPendingSoundListOwner *listNode
 }
 
 /**
- * Moves the pending sounds that match flags to the second list.
+ * Discards the pending sounds whose flags match a mask.
  *
- * @behavior Walks the first list and moves every node whose flags intersect the mask to the end of the second
- *    list.
- * @param lists Pair of lists.
+ * @behavior Moves matching nodes from the first list to the second.
+ * @param lists Pending and unused lists.
  * @param matchingFlags Flag mask.
  */
 void AudioWorld_RecyclePendingSoundsByFlags(Lists *lists, s32 matchingFlags) {
@@ -2189,11 +2101,11 @@ void AudioWorld_RecyclePendingSoundsByFlags(Lists *lists, s32 matchingFlags) {
 }
 
 /**
- * Tests whether a pending sound has a key.
+ * Tests whether a sound id is pending.
  *
- * @behavior Walks the active list and returns 1 when a node's key equals the value.
- * @param channelOwner List owner.
- * @param wantedKey Key to find.
+ * @behavior Walks the pending list; writes nothing.
+ * @param channelOwner Pending sound pool.
+ * @param wantedKey Sound id.
  * @return 1 when found, otherwise 0.
  */
 int AudioWorld_HasPendingSoundWithKey(void *channelOwner, int wantedKey) {
@@ -2526,11 +2438,12 @@ const float g_audio_PlayPositionedSoundWithScaleConstant[1] = {
 };
 
 /**
- * Links an audio channel at the front of a doubly linked list.
+ * Links a channel node at the front of a doubly linked list.
  *
- * @behavior The channel's first word points to the old head, its second word points back to the list head slot, the old head's back pointer points to the channel, and the head slot now holds the channel.
- * @param listHead Slot holding the first node of the list.
- * @param channelLink Channel node to insert.
+ * @behavior Points the node at the old head and back at the head slot, updates the old head and stores the node in the slot.
+ * @param listHead Slot holding the first node; MUST NOT be empty.
+ * @param channelLink Node to insert.
+ * @hazard The old head is written without a null check.
  */
 void Audio_InsertChannelLink(void **listHead, ListLink *channelLink) {
     channelLink->next = *listHead;

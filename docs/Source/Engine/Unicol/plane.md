@@ -18,11 +18,11 @@ None.
 s32 CCollision_CopyProbePosition(struct LevelActor *unusedActor, CVector3 t, s32 room, s32 unusedRadius, CVector3 *outputPoint);
 ```
 
-Copies a probe position to an output.
+Accepts a probe position unchanged.
 
 Behavior:
 
-- Writes the position to the output and returns a fixed value. The actor, room and radius are not used.
+- Copies t to outputPoint; touches nothing else.
 
 Parameters:
 
@@ -32,7 +32,7 @@ Parameters:
 - `unusedRadius`: Unused.
 - `outputPoint`: Receives the position.
 
-Returns: A fixed value.
+Returns: Always 1.
 
 ### CCollision_CopyPositionAndGetModelFlags
 
@@ -40,11 +40,11 @@ Returns: A fixed value.
 s32 CCollision_CopyPositionAndGetModelFlags(void *modelStorage, s32 unusedFlags, CVector3 t, s32 unusedRoom, s32 unusedRadius, void *outputStorage);
 ```
 
-Copies a position and returns the model's flags.
+Copies a probe position and returns the model's flags.
 
 Behavior:
 
-- Writes the position to the output and returns the flags of the model.
+- Copies t to the output; touches nothing else.
 
 Parameters:
 
@@ -53,9 +53,9 @@ Parameters:
 - `t`: Position to copy.
 - `unusedRoom`: Unused.
 - `unusedRadius`: Unused.
-- `outputStorage`: Receives the position.
+- `outputStorage`: Receives the position (CVector3).
 
-Returns: The model flags.
+Returns: The flags field of the model.
 
 ### Plane_TestPointNearPolygon
 
@@ -63,19 +63,19 @@ Returns: The model flags.
 s32 Plane_TestPointNearPolygon(Polygon *polygon, CVector3 *point, f32 radius);
 ```
 
-Tests whether a point is within a radius of a polygon.
+Tests whether a point is inside a polygon's edge prism or within a radius of its edges.
 
 Behavior:
 
-- Tests the point against the polygon's plane and then its edges, returning 1 when the point is inside the polygon or closer than the radius to an edge.
+- A one-vertex polygon always passes. For each edge (normal x edge points outward) that the point is outside of, types 3 and 4 require a distance to the edge segment of at most radius; other types require the distance to the edge line, with the projection past either end by at most radius. The height above the polygon plane is not tested.
 
 Parameters:
 
 - `polygon`: Polygon to test.
 - `point`: Point to test.
-- `radius`: Allowed distance.
+- `radius`: Allowed distance; zero or less accepts only points inside the edges.
 
-Returns: 1 when near, otherwise 0.
+Returns: 1 when every edge passes, otherwise 0.
 
 ### CPlane_GetHeightAt
 
@@ -83,7 +83,11 @@ Returns: 1 when near, otherwise 0.
 static inline f32 CPlane_GetHeightAt(Plane *plane, f32 x, f32 z);
 ```
 
-Computes the height of a plane above a horizontal point. A plane whose normal has no vertical part reports its anchor height.
+Computes the height of a plane above a horizontal point.
+
+Behavior:
+
+- Solves the plane equation for y, or returns the anchor height when the normal has no vertical part. Writes nothing.
 
 Parameters:
 
@@ -99,21 +103,21 @@ Returns: The height.
 f32 CPlane_GetSlopeAngle(Plane *plane, f32 x0, f32 z0, f32 x1, f32 z1);
 ```
 
-Returns the slope angle of a plane along a horizontal segment.
+Returns the signed incline of a plane along a horizontal segment.
 
 Behavior:
 
-- Returns 0 without a plane. Otherwise it samples the plane height at both ends of the segment and returns the angle of the slope between them, negative when it descends.
+- Samples the plane height at both ends and takes the arc cosine of the horizontal to slant length ratio. Writes nothing.
 
 Parameters:
 
-- `plane`: Plane to measure.
+- `plane`: Plane to measure, or NULL.
 - `x0`: Start x.
 - `z0`: Start z.
 - `x1`: End x.
 - `z1`: End z.
 
-Returns: The slope angle.
+Returns: The angle from Graphu64_ArcCos, positive when the end is higher and negated otherwise; 0 for a NULL plane or a zero-length segment.
 
 ### CPlane_ResetContact
 
@@ -121,15 +125,15 @@ Returns: The slope angle.
 void CPlane_ResetContact(void *contactStorage);
 ```
 
-Resets a plane contact record.
+Resets a polygon contact record to no contact.
 
 Behavior:
 
-- Clears the first two words, sets the contact index to -1 and the distance to the initial contact distance.
+- Sets type and the input pointer to 0, index to -1 and the distance t to g_planeInitialContactDistance.
 
 Parameters:
 
-- `contactStorage`: Contact record.
+- `contactStorage`: Contact record (Polygon).
 
 ### quad_normal
 
@@ -139,9 +143,15 @@ static inline void quad_normal(struct Quad *quad);
 
 Computes the normalized face normal of a quad from two of its edges.
 
+Behavior:
+
+- Crosses edge corner2 - corner1 with edge corner1 - corner0, normalizes and stores the result in quad->normal.
+
 Parameters:
 
-- `quad`: Quad whose first three corners are read and whose normal is stored.
+- `quad`: Quad whose first three corners are read.
+
+Note: The edge vectors live in this helper: declared in a face function itself, GCC 2.8.1 keeps the second edge's frame address in a saved register and grows the frame.
 
 ### CPlane_BuildTriangleNormal
 
@@ -149,15 +159,15 @@ Parameters:
 void CPlane_BuildTriangleNormal(void *query);
 ```
 
-Builds the normal of a triangle.
+Builds the unit normal of a triangle.
 
 Behavior:
 
-- Takes the two edges at the middle vertex, crosses them and normalizes the result into the query's result vector.
+- Crosses edge v2 - v1 with edge v1 - v0, normalizes and stores the result in the query's result vector.
 
 Parameters:
 
-- `query`: Query with the three vertices.
+- `query`: Record holding the three vertices and the result (QueryE0).
 
 ### Plane_BuildBoxFace0
 
@@ -169,12 +179,14 @@ Builds the first face quad of a box.
 
 Behavior:
 
-- Sets the quad kind to 4, takes its corners from the box points 0 to 3 in reverse order and computes its normal.
+- Sets kind 4, sets corners 0 to 3 from box points 3, 2, 1 and 0 and computes the normal.
 
 Parameters:
 
 - `quad`: Quad to fill.
-- `points`: Box points.
+- `points`: The eight box corners.
+
+Note: The edge vectors belong to the normal helper; declared here, GCC 2.8.1 keeps the second edge's frame address in a saved register, grows the frame and breaks the ROM match.
 
 ### Plane_BuildBoxFace1
 
@@ -186,12 +198,14 @@ Builds the second face quad of a box.
 
 Behavior:
 
-- Sets the quad kind to 4, takes its corners from the box points 4 to 7 in reverse order and computes its normal.
+- Sets kind 4, sets corners 0 to 3 from box points 4, 5, 6 and 7 and computes the normal.
 
 Parameters:
 
 - `quad`: Quad to fill.
-- `points`: Box points.
+- `points`: The eight box corners.
+
+Note: The edge vectors belong to the normal helper; declared here, GCC 2.8.1 keeps the second edge's frame address in a saved register, grows the frame and breaks the ROM match.
 
 ### Plane_BuildBoxFace2
 
@@ -203,12 +217,14 @@ Builds the third face quad of a box.
 
 Behavior:
 
-- Sets the quad kind to 4, takes its corners from the box points 7, 6, 2 and 3 and computes its normal.
+- Sets kind 4, sets corners 0 to 3 from box points 7, 6, 2 and 3 and computes the normal.
 
 Parameters:
 
 - `quad`: Quad to fill.
-- `points`: Box points.
+- `points`: The eight box corners.
+
+Note: The edge vectors belong to the normal helper; declared here, GCC 2.8.1 keeps the second edge's frame address in a saved register, grows the frame and breaks the ROM match.
 
 ### Plane_BuildBoxFace3
 
@@ -220,12 +236,14 @@ Builds the fourth face quad of a box.
 
 Behavior:
 
-- Sets the quad kind to 4, takes its corners from the box points 0, 1, 5 and 4 and computes its normal.
+- Sets kind 4, sets corners 0 to 3 from box points 0, 1, 5 and 4 and computes the normal.
 
 Parameters:
 
 - `quad`: Quad to fill.
-- `points`: Box points.
+- `points`: The eight box corners.
+
+Note: The edge vectors belong to the normal helper; declared here, GCC 2.8.1 keeps the second edge's frame address in a saved register, grows the frame and breaks the ROM match.
 
 ### Plane_BuildBoxFace4
 
@@ -237,12 +255,14 @@ Builds the fifth face quad of a box.
 
 Behavior:
 
-- Sets the quad kind to 4, takes its corners from the box points 4, 7, 3 and 0 and computes its normal.
+- Sets kind 4, sets corners 0 to 3 from box points 4, 7, 3 and 0 and computes the normal.
 
 Parameters:
 
 - `quad`: Quad to fill.
-- `points`: Box points.
+- `points`: The eight box corners.
+
+Note: The edge vectors belong to the normal helper; declared here, GCC 2.8.1 keeps the second edge's frame address in a saved register, grows the frame and breaks the ROM match.
 
 ### Plane_BuildBoxFace5
 
@@ -254,12 +274,14 @@ Builds the sixth face quad of a box.
 
 Behavior:
 
-- Sets the quad kind to 4, takes its corners from the box points 6, 5, 1 and 2 and computes its normal.
+- Sets kind 4, sets corners 0 to 3 from box points 6, 5, 1 and 2 and computes the normal.
 
 Parameters:
 
 - `quad`: Quad to fill.
-- `points`: Box points.
+- `points`: The eight box corners.
+
+Note: The edge vectors belong to the normal helper; declared here, GCC 2.8.1 keeps the second edge's frame address in a saved register, grows the frame and breaks the ROM match.
 
 ### CPlane_IsPointBehind
 
@@ -271,14 +293,14 @@ Tests whether a point lies behind a plane.
 
 Behavior:
 
-- Returns 1 when the dot product of the plane normal and the offset from the plane position is negative.
+- Dots the plane normal with the offset from the plane position. Writes nothing.
 
 Parameters:
 
 - `plane`: Plane to test.
 - `testPoint`: Point to test.
 
-Returns: 1 or 0.
+Returns: 0 when the dot product is zero or positive, otherwise 1.
 
 ### CCollision_IntersectFrontPlaneFraction
 
@@ -286,20 +308,22 @@ Returns: 1 or 0.
 s32 CCollision_IntersectFrontPlaneFraction(void *poly, void *start, void *segmentEnd, f32 *outputFraction);
 ```
 
-Finds where a segment crosses the front of a plane.
+Finds the fraction along a segment where it meets the front of a polygon's plane.
 
 Behavior:
 
-- Returns 0 for a disabled plane or when the segment does not head into the front face. Otherwise it stores the crossing fraction along the segment and returns 1.
+- Rejects a polygon of kind 0 and writes nothing. Otherwise, a segment heading into the front face stores the fraction measured through vertex 0; any other segment stores g_frontPlaneIntersectionInitialFraction.
 
 Parameters:
 
-- `poly`: Plane record.
+- `poly`: Polygon record.
 - `start`: Segment start.
 - `segmentEnd`: Segment end.
-- `outputFraction`: Receives the fraction.
+- `outputFraction`: Receives the fraction; left unwritten for kind 0.
 
-Returns: 1 when crossed, otherwise 0.
+Returns: 1 when the segment heads into the front face, otherwise 0.
+
+Note: The fraction is not range checked: it may lie outside 0..1, and the caller MUST check it.
 
 ### CCollision_IntersectFrontPlanePoint
 
@@ -307,20 +331,22 @@ Returns: 1 when crossed, otherwise 0.
 s32 CCollision_IntersectFrontPlanePoint(void *contactPlane, void *segmentStart, void *segmentEnd, void *outputPoint);
 ```
 
-Finds the point where a segment crosses the front of a plane.
+Finds the point where a segment's line meets the front of a polygon's plane.
 
 Behavior:
 
-- Returns 0 for a disabled plane or when the segment does not head into the front face. Otherwise it interpolates the crossing point along the segment and returns 1.
+- Rejects a polygon of kind 0 or a segment not heading into the front face. Otherwise interpolates the point through Graphu64_InterpolateVector.
 
 Parameters:
 
-- `contactPlane`: Plane record.
+- `contactPlane`: Polygon record.
 - `segmentStart`: Segment start.
 - `segmentEnd`: Segment end.
-- `outputPoint`: Receives the crossing point.
+- `outputPoint`: Receives the point; unwritten on failure.
 
-Returns: 1 when crossed, otherwise 0.
+Returns: 1 when a point was written, otherwise 0.
+
+Note: The fraction is not clamped, so the point may lie outside the segment.
 
 ### CCollision_IsPointInsidePolygon
 
@@ -328,18 +354,18 @@ Returns: 1 when crossed, otherwise 0.
 s32 CCollision_IsPointInsidePolygon(Polygon *poly, void *testPoint);
 ```
 
-Tests whether a point lies inside a convex polygon.
+Tests whether a point lies inside the edge prism of a convex polygon.
 
 Behavior:
 
-- A one vertex polygon accepts the point. Otherwise it builds the edge plane normal of each edge from the polygon normal and returns 0 when the point is outside any edge.
+- A one-vertex polygon accepts every point. Otherwise returns 0 at the first edge whose outward vector (normal x edge) has a positive dot with the offset to the point. Writes nothing.
 
 Parameters:
 
 - `poly`: Polygon.
-- `testPoint`: Point to test.
+- `testPoint`: Point to test (CVector3).
 
-Returns: 1 when inside, otherwise 0.
+Returns: 1 when inside or on every edge, otherwise 0.
 
 ### CCollision_IsPointInsideDisk
 
@@ -347,20 +373,20 @@ Returns: 1 when inside, otherwise 0.
 s32 CCollision_IsPointInsideDisk(void *poly, void *point, f32 radius, void *testPoint);
 ```
 
-Tests whether a point lies inside a horizontal disk.
+Tests whether a point lies within a horizontal disk.
 
 Behavior:
 
-- Returns 1 when the horizontal distance between the point and the disk center is at most the radius.
+- Compares the x and z distance between point and testPoint with the radius; y is ignored.
 
 Parameters:
 
-- `poly`: Unused polygon.
-- `point`: Disk center.
+- `poly`: Unused.
+- `point`: Disk center (CVector3).
 - `radius`: Disk radius.
-- `testPoint`: Point to test.
+- `testPoint`: Point to test (CVector3).
 
-Returns: 1 or 0.
+Returns: 1 when the distance is at most radius, otherwise 0.
 
 ### CCollision_IsPointInsideFootprint
 
@@ -368,18 +394,18 @@ Returns: 1 or 0.
 s32 CCollision_IsPointInsideFootprint(Footprint *fp, CVector3 *p);
 ```
 
-Tests whether a point lies inside a four corner footprint.
+Tests whether a point lies inside a four-corner footprint in the x-z plane.
 
 Behavior:
 
-- Tests the point against each of the four edges in the footprint's winding order and returns 0 when it is outside any of them.
+- Checks each of the four edges, walking them reversed when the winding value is negative. Writes nothing.
 
 Parameters:
 
 - `fp`: Footprint.
-- `p`: Point to test.
+- `p`: Point to test; y is ignored.
 
-Returns: 1 or 0.
+Returns: 0 when the point is outside any edge, otherwise 1.
 
 ### CCollision_GetSurfaceHeight
 
@@ -391,11 +417,11 @@ Returns the height of a surface plane at x and z.
 
 Behavior:
 
-- Returns the plane point's height when the normal has no vertical part. Otherwise it solves the plane equation for the height at the given x and z.
+- Solves the plane equation for y, or returns the plane point's height when the normal has no vertical part. Writes nothing.
 
 Parameters:
 
-- `query`: Surface plane with point and normal.
+- `query`: Surface record with point and normal (SurfaceHit).
 - `x`: X position.
 - `z`: Z position.
 
@@ -407,17 +433,17 @@ Returns: The height.
 f32 CCollision_GetContactYaw(f32 *contactRecord);
 ```
 
-Returns the yaw of a contact's horizontal direction.
+Returns the yaw of the horizontal part of a contact normal.
 
 Behavior:
 
-- Returns 0 when the horizontal part has no length. Otherwise it takes the arc cosine of the normalized z part, negated when the x part is not positive.
+- Reads the x and z of the normal at words 18 and 20, takes the arc cosine of the normalized z and negates it when x is not positive. Writes nothing.
 
 Parameters:
 
-- `contactRecord`: Contact record.
+- `contactRecord`: Contact record viewed as floats.
 
-Returns: The yaw angle.
+Returns: The yaw angle, or 0 when the horizontal part has no length.
 
 ### CCollision_DistanceToSegment
 
@@ -429,7 +455,7 @@ Returns the distance from a point to a line segment.
 
 Behavior:
 
-- Projects the point on the segment, clamps the projection to the segment ends and returns the length of the remaining offset.
+- Projects the point onto the segment, clamps to its ends and measures the remaining offset. Writes nothing.
 
 Parameters:
 

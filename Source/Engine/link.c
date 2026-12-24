@@ -10,11 +10,11 @@
 /* LINK.CPP */
 
 /**
- * Reads the light animation offset of a light volume for this frame.
+ * Samples the animated brightness offset of a light volume for this frame.
  *
- * @behavior Offsets the frame counter by a step of 16 to 112 chosen from the volume's animation seed, wraps it at 90 and returns that entry of the light animation table.
- * @param link Light volume that holds the animation seed.
- * @return Offset from the light animation table.
+ * @behavior Adds a phase of 16 to 112, chosen by animationSeed % 7, to g_gameFrameCounter, wraps the sum at 90 and returns that entry of g_lightAnimationOffsetTable. Writes nothing.
+ * @param link Light volume that supplies the animation seed.
+ * @return The signed table entry converted to f32.
  */
 f32 Link_GetLightAnimationOffset(SceneLightVolume *link)
 {
@@ -27,11 +27,11 @@ f32 Link_GetLightAnimationOffset(SceneLightVolume *link)
 }
 
 /**
- * Pulses the vertex colors of a mesh around their saved base colors.
+ * Pulses the flagged vertex colors of a mesh around their saved base colors.
  *
- * @behavior Runs on even frames only. Each vertex whose flag bits 0x70 are set takes an offset from the light animation table, shifted down by flag bits 0xC, adds it to the saved red, green and blue and clamps to 0 through 255.
- * @param object Mesh whose vertices are updated.
- * @param colors Saved base colors, 4 bytes per vertex.
+ * @behavior Acts only when g_gameFrameCounter is even. For each vertex with any of flag bits 0x70 set, reads the light animation table at (counter + (bits 0x70 >> 2)) & 0x3F, shifts the offset right by flag bits 0xC >> 2, adds it to the saved red, green and blue, clamps to 0..255 and writes the vertex color. Alpha and other vertices are untouched.
+ * @param object Mesh whose vertex colors are rewritten.
+ * @param colors Saved base colors, 4 bytes per vertex, indexed like the vertex list.
  */
 void Link_AnimateVertexColors(LitModelObject *object, u8 *colors) {
     s32 state;
@@ -81,9 +81,9 @@ void Link_AnimateVertexColors(LitModelObject *object, u8 *colors) {
 /**
  * Saves the base color of each vertex for the color pulse.
  *
- * @behavior Copies the red, green and blue of every vertex of the object into colors, 4 bytes per vertex, each clamped to 30 through 225.
- * @param object Mesh whose vertex colors are saved.
- * @param colors Destination, 4 bytes per vertex.
+ * @behavior Copies the red, green and blue of every vertex of the object into colors, each clamped to 30..225. The fourth byte of each entry is left as it was.
+ * @param object Mesh whose vertex colors are read.
+ * @param colors Destination, MUST hold 4 bytes per vertex.
  */
 void Link_CaptureVertexColors(LitModelObject *object, u8 *colors) {
     s32 i, count;
@@ -112,10 +112,10 @@ void Link_CaptureVertexColors(LitModelObject *object, u8 *colors) {
 }
 
 /**
- * Totals the event table entries of every world sector.
+ * Totals the animation event table entries of every world sector.
  *
- * @behavior Reads section 2 of each sector resource of the world and adds up its entry count.
- * @return Sum of the entry counts over all sectors.
+ * @behavior Reads section 2 of the resource pack of each of the g_world sectors and adds its entryCount to a running sum. Writes nothing.
+ * @return Sum of the entry counts over all sectorEntryCount sectors.
  */
 s32 Link_SumWorldSectionCounts(void) {
     s32 total = 0;
@@ -129,12 +129,13 @@ s32 Link_SumWorldSectionCounts(void) {
 }
 
 /**
- * Adds packed per-axis byte offsets to a vertex list.
+ * Adds packed per-axis byte offsets to a vertex position list.
  *
- * @behavior Reads section 1 of the table and does nothing when it holds no deltas. Otherwise each of the first count words carries three signed byte offsets that are added to the x, y and z of the matching vertex, the y byte doubled and the x and z bytes halved.
+ * @behavior Reads section 1 of the pack and does nothing when its count is zero. Otherwise each of the first count words holds three signed bytes, x in bits 16..23, y in bits 8..15 and z in bits 0..7. Each byte is doubled and added to the matching vertex component.
  * @param table Address of the packed section table.
- * @param count Number of vertices.
+ * @param count Number of vertices; a value of zero or less changes nothing.
  * @param vtx Vertex positions, changed in place.
+ * @hazard The stored delta count only gates the pass. The loop reads count words, so count MUST NOT exceed the number of stored deltas.
  */
 void Link_ApplyPackedVertexDeltas(s32 table, s32 count, CVector3 *vtx) {
     Table *t;

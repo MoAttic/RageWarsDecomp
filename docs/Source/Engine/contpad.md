@@ -40,16 +40,16 @@ Behavior:
 void ContPad_BuildControllerState(ControllerInput *input, Player *player);
 ```
 
-Builds the player's analog input from its controller.
+Builds the player's analog axes and button masks from its controller.
 
 Behavior:
 
-- Remaps the buttons through g_controllerButtonRemap when the profile asks for it (control modes 0 and 1). It then turns stick and C buttons into turn, pitch, strafe and forward for the profile's control mode. Pitch steps scale with the profile sensitivity, the frame time g_frameElapsedTime and the player's damping, and mode 1 recentres the pitch through Graphu64_DecayToZero while moving. It finally writes the cubic-shaped turn and strafe and the pitch and forward copies.
+- Copies the controller button masks, remapped through g_controllerButtonRemap when controlMode is 0 or 1 and remap is 1. For control mode 0 or 1 it sets turn, pitch, strafe and forward from the stick (1/80 per unit) and buttons; pitch steps scale with profile sensitivity, g_frameElapsedTime and chargeBlend damping, and mode 1 may recentre pitch through Graphu64_DecayToZero while moving. It then writes cubed turn and strafe and copies of pitch and forward.
 
 Parameters:
 
-- `input`: Controller input record to fill.
-- `player`: Player that owns the controller and its profile.
+- `input`: Controller input record to update; its controller pointer MUST be set, and pitch carries over between calls.
+- `player`: Player that supplies the profile, lock state and charge state.
 
 Note: The ROM keeps two pieces of dead source: a first per-mode table choice that the reset to NULL overrides, and a pitch-mode test whose two arms are the same. gcc deletes the dead stores and the merged branches, but their tests still load controlMode once more and keep the profile live in a saved register across Graphu64_DecayToZero.
 
@@ -59,16 +59,16 @@ Note: The ROM keeps two pieces of dead source: a first per-mode table choice tha
 void ContPad_InitControllerInput(struct ControllerInput *input, s32 attributes);
 ```
 
-Resets a controller input record and attaches its controller profile.
+Resets a controller input record and attaches its controller.
 
 Behavior:
 
-- Clears the record through ContPad_ClearControllerInput, then stores attributes as the controller pointer.
+- Clears the record through ContPad_ClearControllerInput, then stores attributes as its controller pointer.
 
 Parameters:
 
 - `input`: Controller input record.
-- `attributes`: Controller profile pointer to store.
+- `attributes`: Address of the controller record the input will read.
 
 ### ContPad_ClearControllerInput
 
@@ -80,7 +80,7 @@ Clears the analog and button fields of a controller input record.
 
 Behavior:
 
-- Zeroes the stick words, the held and pressed button masks and the reserved words. The controller pointer stays as it was.
+- Zeroes the four axes, the four shaped axes, the held and pressed button masks, both history words and the button state. The controller pointer stays as it was.
 
 Parameters:
 
@@ -96,7 +96,7 @@ Swaps two pairs of button bits in a button mask.
 
 Behavior:
 
-- Moves bit 0x10000 to bit 8 and bit 8 to bit 0x10000, then bit 0x80000 to bit 4 and bit 4 to bit 0x80000. All other bits pass through.
+- Exchanges bit 0x10000 with bit 0x8 and bit 0x80000 with bit 0x4. All other bits pass through; touches no state.
 
 Parameters:
 

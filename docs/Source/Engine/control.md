@@ -148,11 +148,11 @@ Behavior:
 void Control_ReadControllerStates(void);
 ```
 
-Reads the controller state from the serial interface.
+Completes the pending serial interface transaction chosen by the pak front end state.
 
 Behavior:
 
-- By the pak front end state. State 0 waits for the pad read, updates each of the four profiles from its stick and buttons and builds the combined profile by merging them, scaling the sticks. State 1 waits for the status query and refreshes every profile's connection. State 3 resets the controllers and state 2 does nothing.
+- State 0 blocks for the pad read, feeds the four profiles and rebuilds g_combinedControllerProfile (ORed flags and buttons, stick sums scaled by g_controllerInputScale). State 1 blocks for the status query and refreshes all four connections. State 3 resets the controllers; state 2 does nothing.
 
 ### Control_PollControllerPaks
 
@@ -160,11 +160,11 @@ Behavior:
 void Control_PollControllerPaks(void);
 ```
 
-Per frame controller update.
+Runs the once-per-frame controller and rumble update.
 
 Behavior:
 
-- Does nothing until input is ready. It recycles finished rumble nodes and tries to take the read lock without waiting. With the lock it reads the controller states and updates the rumble of the four profiles. Then it starts a status query when state is 0 and some pak is enabled, otherwise a pad read, returning states 1 to 3 to state 0. It releases the lock.
+- Does nothing until g_controllerInputReady. Recycles finished rumble nodes and tries the read lock without waiting; with it, reads the controller states, updates all four rumble motors, then starts a status query (state 0 with a pak enabled, moving to state 1) or a pad read (other cases, returning to state 0), and releases the lock.
 
 ### Control_TrackControllerPakChanges
 
@@ -172,11 +172,11 @@ Behavior:
 void Control_TrackControllerPakChanges(void);
 ```
 
-Tracks the insertion and removal of controller paks.
+Tracks removal and reinsertion of controller paks.
 
 Behavior:
 
-- For each of the four ports with the pak enabled it marks a present pak as seen and, if a reinitialize was pending, sets its state to 1. A pak that disappeared is flagged for reinitialize. Ports without the pak enabled are cleared.
+- For each port with the pak enabled, a present pak is marked as seen and, if it had gone missing, raises the port's change state to 1; a seen pak that is now absent is marked for that. Ports without the pak enabled have all three flags cleared.
 
 ### Control_RefreshControllerConnection
 
@@ -184,15 +184,15 @@ Behavior:
 void Control_RefreshControllerConnection(ControllerProfile *profile);
 ```
 
-Refreshes the connection state of a controller profile.
+Refreshes the connection state of a controller profile after a status query.
 
 Behavior:
 
-- Reads the plugged status of the profile's port. A newly plugged controller is reset, its pak data cleared and its rumble pool set up. The connected flag is set to the current plug state.
+- A newly plugged controller has its mode, listener position, sticks, input buttons and button history cleared (repeat delay 48), its pak fields cleared and its rumble pool set up. The connected flag is always set to the plug state from the port's status byte.
 
 Parameters:
 
-- `profile`: Controller profile to refresh.
+- `profile`: Controller profile whose port is checked.
 
 ### Control_UpdateControllerInput
 
@@ -200,18 +200,18 @@ Parameters:
 void Control_UpdateControllerInput(ControllerProfile *state, s8 x, s8 y, u32 buttons);
 ```
 
-Feeds the stick and buttons of a controller into its profile.
+Feeds one pad reading into a controller profile's latched input.
 
 Behavior:
 
-- Returns when the profile is not connected. It adds the stick direction bits to the button mask beyond a dead zone of 30, shifts the stick toward zero by 3 and updates the button history, press and repeat tracking with a repeat of 48 frames.
+- Does nothing when not connected. Adds stick direction bits 0x10000..0x80000 beyond 30, shrinks the stick toward zero by 3 and clamps it to 80, then latches buttons and new presses. For 20 button bits it tracks double taps within 30 frames, a press with repeat after 48 frames then every 5, and releases after at most 8 held frames.
 
 Parameters:
 
-- `state`: Controller profile.
-- `x`: Stick x.
-- `y`: Stick y.
-- `buttons`: Button bits.
+- `state`: Controller profile to update.
+- `x`: Raw stick x.
+- `y`: Raw stick y.
+- `buttons`: Raw pad buttons; only the low 16 bits are used.
 
 ### Control_UpdateControllerRumble
 
@@ -219,11 +219,11 @@ Parameters:
 void Control_UpdateControllerRumble(ControllerProfile *profile);
 ```
 
-Steps the rumble motor of a controller.
+Pulses the rumble motor of a controller according to its active effects.
 
 Behavior:
 
-- For an active profile it clears the rumble amount and frees its effect nodes when the state is 0, the clock is paused, the world is frozen or the game is not in the playing mode. Otherwise it recycles finished effects and sums the spatial rumble levels into the amount. It adds the amount to the timer and starts the motor when the timer passes the update interval, and stops the motor otherwise.
+- Acts only with an active pak. Zeroes the level and frees the effects when mode is 0, the clock is paused, the world is frozen or the game mode word is not 13; otherwise sums the global pool's level at the profile's position and its own pool. The level accumulates in pakTimer; reaching the update interval starts the motor, any other frame stops it.
 
 Parameters:
 
@@ -235,15 +235,17 @@ Parameters:
 void Control_ResetControllerPak(ControllerProfile *pakProfile);
 ```
 
-Resets a controller pak profile.
+Reinitializes the rumble pak of a connected controller.
 
 Behavior:
 
-- When input is ready and the profile has flags, it takes the read lock, reads the controller states and clears the rumble state, amount and timer. It sets up the rumble effect nodes, initializes the motor, stops it twice and initializes it again, marking the pak active when that succeeds. It releases the lock.
+- When input is ready and the controller is connected, waits for the read lock, reads the controller states, sets mode, level and timer to 0, rebuilds the rumble nodes, initializes the motor, stops it twice and initializes it again, setting pakActive on success. Leaves the front end state at 2 and releases the lock.
 
 Parameters:
 
 - `pakProfile`: Controller profile to reset.
+
+Note: The profile mode is left 0, and pakActive is not cleared when the second initialization fails.
 
 ### Control_IsStartPressed
 
@@ -251,17 +253,17 @@ Parameters:
 int Control_IsStartPressed(Shared_Effect *object);
 ```
 
-Report whether flag 0x1000 is set in the word.
+Tests whether START was newly pressed.
 
 Behavior:
 
-- Returns whether flag 0x1000 is set in the state.
+- Reads bit 0x1000 of the word at 0xB4, the pressed buttons of a controller profile.
 
 Parameters:
 
-- `object`: Controller state.
+- `object`: Controller profile viewed as Shared_Effect.
 
-Returns: 1 or 0.
+Returns: 1 when the bit is set, otherwise 0.
 
 ### Control_IsStartButtonSet
 
@@ -269,17 +271,17 @@ Returns: 1 or 0.
 int Control_IsStartButtonSet(Shared_Effect *effect);
 ```
 
-Tests the start button state.
+Tests the START press bit; same test as Control_IsStartPressed.
 
 Behavior:
 
-- Returns whether flag 0x1000 is set in the state.
+- Reads bit 0x1000 of the word at 0xB4, the pressed buttons of a controller profile.
 
 Parameters:
 
-- `effect`: Controller state.
+- `effect`: Controller profile viewed as Shared_Effect.
 
-Returns: 1 or 0.
+Returns: 1 when the bit is set, otherwise 0.
 
 ### Control_IsAButtonPressed
 
@@ -287,17 +289,17 @@ Returns: 1 or 0.
 unsigned int Control_IsAButtonPressed(struct ControllerProfile *profile);
 ```
 
-Return the high bit of the byte.
+Tests whether A was newly pressed.
 
 Behavior:
 
-- Returns the top bit of the second byte of the pressed buttons.
+- Reads bit 0x8000 of the pressed buttons.
 
 Parameters:
 
 - `profile`: Controller profile.
 
-Returns: 1 or 0.
+Returns: 1 when the bit is set, otherwise 0.
 
 ### Control_IsLeftPressed
 
@@ -305,11 +307,11 @@ Returns: 1 or 0.
 int Control_IsLeftPressed(struct ControllerProfile *object);
 ```
 
-Report whether any of the selected object flag bytes are set.
+Tests for a left press or repeat from any left input.
 
 Behavior:
 
-- Returns whether any of the left bits 0x20202 is set in the button state.
+- Tests buttonState against 0x20202 (D-pad, C and stick left).
 
 Parameters:
 
@@ -323,11 +325,11 @@ Returns: 1 or 0.
 int Control_IsRightPressed(struct ControllerProfile *object);
 ```
 
-Report whether any selected status bit is set.
+Tests for a right press or repeat from any right input.
 
 Behavior:
 
-- Returns whether any of the right bits 0x40101 is set in the button state.
+- Tests buttonState against 0x40101 (D-pad, C and stick right).
 
 Parameters:
 
@@ -341,11 +343,11 @@ Returns: 1 or 0.
 int Control_IsNavUp(ControllerProfile *controllerProfile);
 ```
 
-Tests the up direction.
+Tests for an up press or repeat from any up input.
 
 Behavior:
 
-- Returns whether any of the up bits 0x10808 is set in the button state.
+- Tests buttonState against 0x10808 (D-pad, C and stick up).
 
 Parameters:
 
@@ -359,11 +361,11 @@ Returns: 1 or 0.
 int Control_IsNavDown(ControllerProfile *controllerProfile);
 ```
 
-Tests the down direction.
+Tests for a down press or repeat from any down input.
 
 Behavior:
 
-- Returns whether any of the down bits 0x80404 is set in the button state.
+- Tests buttonState against 0x80404 (D-pad, C and stick down).
 
 Parameters:
 
@@ -377,17 +379,17 @@ Returns: 1 or 0.
 int Control_IsButtonBSet(Shared_Effect *effect);
 ```
 
-Tests the B button state.
+Tests the B press bit.
 
 Behavior:
 
-- Returns whether flag 0x4000 is set in the state.
+- Reads bit 0x4000 of the word at 0xB4, the pressed buttons of a controller profile.
 
 Parameters:
 
-- `effect`: Controller state.
+- `effect`: Controller profile viewed as Shared_Effect.
 
-Returns: 1 or 0.
+Returns: 1 when the bit is set, otherwise 0.
 
 ### Control_IsButtonAPressed
 
@@ -395,17 +397,17 @@ Returns: 1 or 0.
 int Control_IsButtonAPressed(struct ControllerProfile *controllerProfile);
 ```
 
-Tests the A button press.
+Tests the A press bit; same test as Control_IsAButtonPressed.
 
 Behavior:
 
-- Returns the top bit of the second byte of the pressed buttons.
+- Reads bit 0x8000 of the pressed buttons.
 
 Parameters:
 
 - `controllerProfile`: Controller profile.
 
-Returns: 1 or 0.
+Returns: 1 when the bit is set, otherwise 0.
 
 ### Control_CommitControllerInputs
 
@@ -413,11 +415,11 @@ Returns: 1 or 0.
 void Control_CommitControllerInputs(void);
 ```
 
-Commits the inputs of all controllers for the frame.
+Commits the latched input of all controllers for the frame.
 
 Behavior:
 
-- When input is ready it commits each of the four profiles, dispatches profile changes unless the front end is active in the way that suppresses them, and then commits the combined profile.
+- When input is ready, commits each of the four profiles and, only when both Tsmos_IsFrontendActive and Tsmos_IsControllerStateActive return 1, dispatches that profile's changes. Then commits g_combinedControllerProfile.
 
 ### Control_CommitProfileInput
 
@@ -425,11 +427,11 @@ Behavior:
 void Control_CommitProfileInput(ControllerProfile *controllerProfile);
 ```
 
-Shift the trailing state-history slots down and clear the newest slot.
+Moves a profile's latched input into the fields the game reads.
 
 Behavior:
 
-- Moves the current stick and buttons to the previous values, computes the new pressed buttons and history from the raw state and stores the buttons, pressed buttons, history and button state.
+- Saves buttons as previousButtons, copies stickX and stickY to previousStickX and previousStickY, copies the input buttons, presses and three history words to buttons, pressedButtons, history and buttonState, and clears the latched presses and histories.
 
 Parameters:
 
@@ -445,11 +447,11 @@ Takes the controller read lock.
 
 Behavior:
 
-- Receives from the read queue, blocking when asked, and records the audio thread id on success.
+- Receives from g_controllerReadMessageQueue and records the calling thread id on success.
 
 Parameters:
 
-- `block`: Nonzero to wait for the lock.
+- `block`: Message queue flag: 1 waits for the lock, 0 returns at once.
 
 Returns: 1 when the lock was taken, otherwise 0.
 
@@ -463,7 +465,7 @@ Releases the controller read lock.
 
 Behavior:
 
-- Clears the audio thread id and sends the lock message back to the read queue.
+- Sets the recorded thread id to -1 and sends the token back to the read queue, waiting if it is full.
 
 ### Control_TakePakChange
 
@@ -471,17 +473,17 @@ Behavior:
 s32 Control_TakePakChange(s32 controllerPort);
 ```
 
-Fetch-and-clear: return the old slot value, then zero it.
+Reads and clears the pak reinsertion state of a port.
 
 Behavior:
 
-- Returns 0 when the port's pak is not enabled. Otherwise it returns the pak state and clears it.
+- Returns 0 without touching anything when the port's pak is not enabled. Otherwise clears the port's g_controllerPakState.
 
 Parameters:
 
-- `controllerPort`: Controller port.
+- `controllerPort`: Controller port, 0..3.
 
-Returns: The previous pak state.
+Returns: The state before clearing.
 
 ### Control_PeekPakChange
 
@@ -489,17 +491,17 @@ Returns: The previous pak state.
 s32 Control_PeekPakChange(s32 controllerPort);
 ```
 
-Reads the pak change state of a port.
+Reads the pak reinsertion state of a port without clearing it.
 
 Behavior:
 
-- Returns 0 when the port's pak is not enabled, otherwise the pak state without clearing it.
+- Reads g_controllerPakState; writes nothing.
 
 Parameters:
 
-- `controllerPort`: Controller port.
+- `controllerPort`: Controller port, 0..3.
 
-Returns: The pak state.
+Returns: The state, or 0 when the port's pak is not enabled.
 
 ### Control_IsControllerConnected
 
@@ -511,11 +513,11 @@ Tests whether a controller is plugged in.
 
 Behavior:
 
-- Reads the inverse of the not-connected bit of the port's status byte.
+- Reads bit 3 of the port's status byte; a clear bit means connected.
 
 Parameters:
 
-- `controllerPort`: Controller port.
+- `controllerPort`: Controller port, 0..3.
 
 Returns: 1 or 0.
 
@@ -529,11 +531,11 @@ Tests whether a controller pak is inserted.
 
 Behavior:
 
-- Reads the low bit of the port's pak status byte.
+- Reads bit 0 of the port's pak status byte.
 
 Parameters:
 
-- `controllerPort`: Controller port.
+- `controllerPort`: Controller port, 0..3.
 
 Returns: 1 or 0.
 
@@ -547,7 +549,7 @@ Tests whether any controller is plugged in.
 
 Behavior:
 
-- Scans the four ports and returns 1 at the first connected one.
+- Scans the four status bytes and stops at the first connected port.
 
 Returns: 1 or 0.
 
@@ -561,9 +563,9 @@ Counts the plugged controllers.
 
 Behavior:
 
-- Counts the connected ports of the four.
+- Reads the four status bytes; writes nothing.
 
-Returns: The number of connected controllers.
+Returns: Number of connected ports, 0..4.
 
 ### Control_FindConnectedControllerPort
 
@@ -575,13 +577,13 @@ Finds the port of the nth connected controller.
 
 Behavior:
 
-- Scans the ports in order counting the connected ones and returns the port of the requested ordinal, or -1.
+- Scans the ports in order, counting the connected ones.
 
 Parameters:
 
-- `connectedOrdinal`: Zero based position among the connected controllers.
+- `connectedOrdinal`: Zero-based position among connected controllers; MUST NOT be negative.
 
-Returns: The port, or -1.
+Returns: The port 0..3, or -1 when there are not that many controllers.
 
 ### Control_IsAnyControllerPakEnabled
 
@@ -589,11 +591,11 @@ Returns: The port, or -1.
 s32 Control_IsAnyControllerPakEnabled(void);
 ```
 
-Tests whether any controller pak is enabled.
+Tests whether the pak of any port is enabled.
 
 Behavior:
 
-- Scans the four enabled bytes and returns 1 at the first set one.
+- Scans the four enable bytes.
 
 Returns: 1 or 0.
 
@@ -603,17 +605,17 @@ Returns: 1 or 0.
 int Control_IsControllerPakEnabled(int controllerPort);
 ```
 
-Tests whether the pak of a port is enabled.
+Reads whether the pak of a port is enabled.
 
 Behavior:
 
-- Reads the enabled byte of the port.
+- Reads the port's enable byte.
 
 Parameters:
 
-- `controllerPort`: Controller port.
+- `controllerPort`: Controller port, 0..3.
 
-Returns: The enabled flag.
+Returns: The enable byte.
 
 ### Control_EnableControllerPak
 
@@ -625,11 +627,11 @@ Enables the pak of a port.
 
 Behavior:
 
-- Sets the enabled byte of the port to 1.
+- Sets the port's enable byte to 1.
 
 Parameters:
 
-- `controllerPort`: Controller port.
+- `controllerPort`: Controller port, 0..3.
 
 ### Control_DisableControllerPak
 
@@ -641,11 +643,11 @@ Disables the pak of a port.
 
 Behavior:
 
-- Sets the enabled byte of the port to 0.
+- Sets the port's enable byte to 0.
 
 Parameters:
 
-- `controllerPort`: Controller port.
+- `controllerPort`: Controller port, 0..3.
 
 ### Control_EnableAllControllerPaks
 
@@ -657,7 +659,7 @@ Enables the paks of all four ports.
 
 Behavior:
 
-- Sets the enabled byte of each port to 1.
+- Sets the four enable bytes to 1, from port 3 down.
 
 ### Control_DisableAllControllerPaks
 
@@ -669,7 +671,7 @@ Disables the paks of all four ports.
 
 Behavior:
 
-- Sets the enabled byte of each port to 0.
+- Sets the four enable bytes to 0, from port 3 down.
 
 ### Control_SetProfileMode
 
@@ -677,16 +679,16 @@ Behavior:
 void Control_SetProfileMode(ControllerProfile *slot, s32 profileMode);
 ```
 
-Sets the mode of one controller profile.
+Sets the rumble mode of one controller profile.
 
 Behavior:
 
-- Stores the mode and resets the profile's pak when the mode is 0.
+- Stores the mode; mode 0 also reinitializes the profile's pak through Control_ResetControllerPak.
 
 Parameters:
 
 - `slot`: Controller profile.
-- `profileMode`: New mode.
+- `profileMode`: New mode; 0 disables rumble.
 
 ### Control_ResetControllerProfiles
 
@@ -694,7 +696,7 @@ Parameters:
 void Control_ResetControllerProfiles(void);
 ```
 
-Resets the pak of every controller profile.
+Reinitializes the pak of every controller profile.
 
 Behavior:
 
@@ -706,15 +708,15 @@ Behavior:
 void Control_SetControllerMode(s32 a);
 ```
 
-Sets the mode of all controller profiles.
+Sets the rumble mode of all four controller profiles.
 
 Behavior:
 
-- Stores the mode in the four profiles and resets their paks when the mode is 0, in which case it also frees all rumble pool nodes.
+- Stores the mode in each profile. Mode 0 also reinitializes each pak and frees all global rumble nodes.
 
 Parameters:
 
-- `a`: New mode.
+- `a`: New mode; 0 disables rumble.
 
 ### Control_SaveControllerSetup
 
@@ -722,11 +724,11 @@ Parameters:
 void Control_SaveControllerSetup(void);
 ```
 
-Saves the controller mode setup.
+Saves the four rumble modes and resets the paks.
 
 Behavior:
 
-- Copies the mode value of each profile into the snapshot array, resets each profile's pak and marks the setup as saved.
+- Copies each profile's mode into g_controllerSnapshotProfileValues, frees all global rumble nodes, reinitializes the four paks (which leaves connected profiles at mode 0) and sets g_controllerSetupSaved.
 
 ### Control_RestoreControllerSetup
 
@@ -734,11 +736,11 @@ Behavior:
 void Control_RestoreControllerSetup(void);
 ```
 
-Restores the saved controller mode setup.
+Restores the saved rumble modes.
 
 Behavior:
 
-- Does nothing unless a setup was saved. It resets each profile's pak, writes the saved mode values back, frees all rumble pool nodes and clears the saved flag.
+- Does nothing unless a setup was saved. Reinitializes the four paks, then writes the saved modes back, frees all global rumble nodes and clears g_controllerSetupSaved.
 
 ### Control_ClearMenuControlFlag
 
@@ -750,7 +752,7 @@ Clears the menu control flag.
 
 Behavior:
 
-- Sets the flag to 0.
+- Sets g_controlMenuControlFlag to 0.
 
 ### Control_SetMenuControlFlag
 
@@ -762,7 +764,7 @@ Sets the menu control flag.
 
 Behavior:
 
-- Sets the flag to 1.
+- Sets g_controlMenuControlFlag to 1.
 
 ### Control_CycleActorSnapshotMode
 
@@ -770,11 +772,13 @@ Behavior:
 void Control_CycleActorSnapshotMode(void);
 ```
 
-Cycles the actor snapshot between its modes from the debug input.
+Cycles the actor snapshot through its modes.
 
 Behavior:
 
-- When the mode test and the session option allow it, it steps the snapshot mode through 0, 1 and 2, saves the actors and records the actor id. In single player mode 1 falls back to mode 2 when the player's model differs from the active kind or its pose is in the range 22 to 33. A nonzero mode sets the countdown to 240 and activates the snapshot, otherwise both are cleared.
+- When SetN64_IsModeThirteen and g_sessionOptionResetMode allow, steps the mode 0, 1, 2, 0, saves the actors and records the active actor kind; with game.local 0 it records the first player's model instead and turns mode 1 into 2 when that model differs from the active kind or the pose is 22..33. Otherwise the mode is 0. A nonzero mode arms a 240-frame countdown and activates the snapshot.
+
+Note: A test of the address of g_world.mode against zero never fires.
 
 ### Control_ResetActorSnapshot
 
@@ -786,7 +790,7 @@ Clears the actor snapshot state.
 
 Behavior:
 
-- Sets the active flag, mode and countdown to 0.
+- Sets the snapshot's active flag, mode and countdown to 0.
 
 ### Control_GetSnapshotActorId
 
@@ -794,13 +798,13 @@ Behavior:
 s32 Control_GetSnapshotActorId(void);
 ```
 
-Returns the saved actor id of the snapshot.
+Returns the actor id recorded with the snapshot.
 
 Behavior:
 
-- Reads the saved actor id.
+- Reads savedActorId; writes nothing.
 
-Returns: The actor id.
+Returns: The saved actor id.
 
 ### Control_IsSnapshotActive
 
@@ -812,9 +816,9 @@ Tests whether the actor snapshot is active.
 
 Behavior:
 
-- Returns the active flag.
+- Reads the active flag; writes nothing.
 
-Returns: The active flag.
+Returns: The active flag, 1 or 0.
 
 ### Control_DeactivateActorSnapshot
 
@@ -826,7 +830,7 @@ Deactivates the actor snapshot.
 
 Behavior:
 
-- Sets the active flag to 0.
+- Sets the active flag to 0, leaving mode and countdown.
 
 ### Control_RestoreActorSnapshot
 
@@ -834,11 +838,13 @@ Behavior:
 void Control_RestoreActorSnapshot(void);
 ```
 
+Pointer hazard: The snapshot holds 8 entries and the actor count is not checked against it.
+
 Restores the actors from the snapshot.
 
 Behavior:
 
-- For each actor of the player view list it restores the saved block, and in mode 1 also the position, yaw and the model record looked up from the saved handle.
+- Copies each listed actor's saved state block back. In snapshot mode 1 it also restores position and heading and sets the first actor part's model from the saved section index.
 
 ### Control_TickSnapshotCountdown
 
@@ -850,7 +856,7 @@ Counts down the snapshot timer.
 
 Behavior:
 
-- Lowers a nonzero countdown by one and clears the snapshot mode when it reaches zero.
+- Lowers a nonzero countdown by one and sets the snapshot mode to 0 when it reaches zero.
 
 ### Control_SaveActorSnapshot
 
@@ -858,11 +864,13 @@ Behavior:
 void Control_SaveActorSnapshot(void);
 ```
 
+Pointer hazard: The snapshot holds 8 entries and the actor count is not checked against it.
+
 Saves the actors into the snapshot.
 
 Behavior:
 
-- For each actor of the player view list it saves the block, position, yaw and the handle of its model section.
+- For each listed actor stores its state block, position, heading and the model section index of its first part.
 
 ### Control_InitializeCurvePlayer
 
@@ -870,16 +878,16 @@ Behavior:
 void Control_InitializeCurvePlayer(unsigned int *record, unsigned int value);
 ```
 
-Initialize a three-word record with a value and two zero words.
+Binds a curve player to a curve and rewinds it.
 
 Behavior:
 
-- Stores the curve in the first word and clears the second and third words.
+- Writes value to the first word and zeroes the time and value words.
 
 Parameters:
 
-- `record`: Curve player record.
-- `value`: Curve pointer value.
+- `record`: Curve player of three words.
+- `value`: Address of the curve.
 
 ### Control_AdvanceEffectCurve
 
@@ -887,17 +895,17 @@ Parameters:
 s32 Control_AdvanceEffectCurve(SampledEffectCurveState *curvePlayer);
 ```
 
-Advances a sampled effect curve by one frame.
+Advances an effect curve player by one frame.
 
 Behavior:
 
-- A sampled curve of type 0 advances its time by one frame and returns 1 when the time reaches its length. A random curve of type 1 counts its time down and, at zero, adds its period and picks a new random value between its minimum and maximum. Both return 0 otherwise.
+- Type 0 adds a frame step, divided by the refresh rate, to the time. Type 1 subtracts a step and, at or below zero, adds the period and picks a new random value between the scaled minimum and maximum. Other types do nothing.
 
 Parameters:
 
 - `curvePlayer`: Curve player.
 
-Returns: 1 when a sampled curve ended, otherwise 0.
+Returns: 1 when a type 0 curve's time has reached its length, otherwise 0.
 
 ### Control_SampleEffectCurve
 
@@ -905,17 +913,19 @@ Returns: 1 when a sampled curve ended, otherwise 0.
 float Control_SampleEffectCurve(SampledEffectCurveState *p);
 ```
 
-Samples the current value of an effect curve.
+Pointer hazard: A type 0 player whose time has reached length indexes past the samples; callers MUST drop it once Control_AdvanceEffectCurve returns 1.
+
+Returns the current value of an effect curve.
 
 Behavior:
 
-- A type 0 curve returns the sample at the current time position scaled to 0 to 1. A type 1 curve returns its current random value and other types return 0.
+- Type 0 indexes its 16 byte samples by time * 16 / length and scales by 1/255. Type 1 returns the player's random value. Writes nothing.
 
 Parameters:
 
 - `p`: Curve player.
 
-Returns: The curve value.
+Returns: The curve value, or 0 for other types.
 
 ---
 

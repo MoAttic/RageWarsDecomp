@@ -18,11 +18,11 @@ None.
 void Collision_EmptyUsHook(void);
 ```
 
-Collision acceptance hook of the US build, which has no work to do.
+Empty function of the accepts unit, compiled in the US build only.
 
 Behavior:
 
-- Returns at once and touches no state.
+- Returns at once and touches no state. No C code in the tree calls it.
 
 ### Collision_EmptyEuXHook
 
@@ -30,11 +30,11 @@ Behavior:
 void Collision_EmptyEuXHook(void);
 ```
 
-Collision acceptance hook of the EU X and US rev 1 builds, which has no work to do.
+Empty function of the accepts unit, compiled in the EU X and US rev 1 builds only.
 
 Behavior:
 
-- Returns at once and touches no state.
+- Returns at once and touches no state. No C code in the tree calls it.
 
 ### Collision_EmptyEuHook
 
@@ -42,11 +42,11 @@ Behavior:
 void Collision_EmptyEuHook(void);
 ```
 
-Collision acceptance hook of the EU build, which has no work to do.
+Empty function of the accepts unit, compiled in the EU build only.
 
 Behavior:
 
-- Returns at once and touches no state.
+- Returns at once and touches no state. No C code in the tree calls it.
 
 ---
 

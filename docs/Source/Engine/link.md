@@ -40,17 +40,17 @@ Behavior:
 f32 Link_GetLightAnimationOffset(SceneLightVolume *link);
 ```
 
-Reads the light animation offset of a light volume for this frame.
+Samples the animated brightness offset of a light volume for this frame.
 
 Behavior:
 
-- Offsets the frame counter by a step of 16 to 112 chosen from the volume's animation seed, wraps it at 90 and returns that entry of the light animation table.
+- Adds a phase of 16 to 112, chosen by animationSeed % 7, to g_gameFrameCounter, wraps the sum at 90 and returns that entry of g_lightAnimationOffsetTable. Writes nothing.
 
 Parameters:
 
-- `link`: Light volume that holds the animation seed.
+- `link`: Light volume that supplies the animation seed.
 
-Returns: Offset from the light animation table.
+Returns: The signed table entry converted to f32.
 
 ### Link_AnimateVertexColors
 
@@ -58,16 +58,16 @@ Returns: Offset from the light animation table.
 void Link_AnimateVertexColors(LitModelObject *object, u8 *colors);
 ```
 
-Pulses the vertex colors of a mesh around their saved base colors.
+Pulses the flagged vertex colors of a mesh around their saved base colors.
 
 Behavior:
 
-- Runs on even frames only. Each vertex whose flag bits 0x70 are set takes an offset from the light animation table, shifted down by flag bits 0xC, adds it to the saved red, green and blue and clamps to 0 through 255.
+- Acts only when g_gameFrameCounter is even. For each vertex with any of flag bits 0x70 set, reads the light animation table at (counter + (bits 0x70 >> 2)) & 0x3F, shifts the offset right by flag bits 0xC >> 2, adds it to the saved red, green and blue, clamps to 0..255 and writes the vertex color. Alpha and other vertices are untouched.
 
 Parameters:
 
-- `object`: Mesh whose vertices are updated.
-- `colors`: Saved base colors, 4 bytes per vertex.
+- `object`: Mesh whose vertex colors are rewritten.
+- `colors`: Saved base colors, 4 bytes per vertex, indexed like the vertex list.
 
 ### Link_CaptureVertexColors
 
@@ -79,12 +79,12 @@ Saves the base color of each vertex for the color pulse.
 
 Behavior:
 
-- Copies the red, green and blue of every vertex of the object into colors, 4 bytes per vertex, each clamped to 30 through 225.
+- Copies the red, green and blue of every vertex of the object into colors, each clamped to 30..225. The fourth byte of each entry is left as it was.
 
 Parameters:
 
-- `object`: Mesh whose vertex colors are saved.
-- `colors`: Destination, 4 bytes per vertex.
+- `object`: Mesh whose vertex colors are read.
+- `colors`: Destination, MUST hold 4 bytes per vertex.
 
 ### Link_SumWorldSectionCounts
 
@@ -92,13 +92,13 @@ Parameters:
 s32 Link_SumWorldSectionCounts(void);
 ```
 
-Totals the event table entries of every world sector.
+Totals the animation event table entries of every world sector.
 
 Behavior:
 
-- Reads section 2 of each sector resource of the world and adds up its entry count.
+- Reads section 2 of the resource pack of each of the g_world sectors and adds its entryCount to a running sum. Writes nothing.
 
-Returns: Sum of the entry counts over all sectors.
+Returns: Sum of the entry counts over all sectorEntryCount sectors.
 
 ### Link_ApplyPackedVertexDeltas
 
@@ -106,16 +106,18 @@ Returns: Sum of the entry counts over all sectors.
 void Link_ApplyPackedVertexDeltas(s32 table, s32 count, CVector3 *vtx);
 ```
 
-Adds packed per-axis byte offsets to a vertex list.
+Pointer hazard: The stored delta count only gates the pass. The loop reads count words, so count MUST NOT exceed the number of stored deltas.
+
+Adds packed per-axis byte offsets to a vertex position list.
 
 Behavior:
 
-- Reads section 1 of the table and does nothing when it holds no deltas. Otherwise each of the first count words carries three signed byte offsets that are added to the x, y and z of the matching vertex, the y byte doubled and the x and z bytes halved.
+- Reads section 1 of the pack and does nothing when its count is zero. Otherwise each of the first count words holds three signed bytes, x in bits 16..23, y in bits 8..15 and z in bits 0..7. Each byte is doubled and added to the matching vertex component.
 
 Parameters:
 
 - `table`: Address of the packed section table.
-- `count`: Number of vertices.
+- `count`: Number of vertices; a value of zero or less changes nothing.
 - `vtx`: Vertex positions, changed in place.
 
 ---
