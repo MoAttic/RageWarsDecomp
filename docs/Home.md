@@ -663,7 +663,7 @@
 - Ovlgame
   - [confirming](Source/Ovlgame/confirming.md): 0 types, 4 functions
   - [dynlight](Source/Ovlgame/dynlight.md): 0 types, 1 function
-  - [player](Source/Ovlgame/player.md): 1 type, 15 functions
+  - [player](Source/Ovlgame/player.md): 0 types, 15 functions
   - [scene](Source/Ovlgame/scene.md): 2 types, 24 functions
 - Pickup
   - [early_definitions](Source/Pickup/early_definitions.md): 3 types, 0 functions

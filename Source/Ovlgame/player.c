@@ -208,7 +208,7 @@ void Player_ResetPlayerForRound(void *actor, s32 character, s32 force_active) {
         ((Player *)actor)->respawnHealth = 3;
     }
     ((Player *)actor)->overkill = 0;
-    Player_ResetPlayerWeapons((struct RespawnPlayer *)((Player *)actor));
+    Player_ResetPlayerWeapons((Player *)actor);
     ((Player *)actor)->damageCooldown = 0;
     ((Player *)actor)->europeanEffectTimer = 0;
     ((Player *)actor)->animation = -1;
@@ -353,16 +353,6 @@ void Player_InitActorHudState(Player *actor) {
     Cinema_SetPlaybackFlag();
 }
 #include "Ai/Devices/Movingai/movingai.h"
-/**
- * One timed action slot of a respawning player.
- * @behavior Respawn MUST clear a slot in state 3 or 7 and set its state to -1.
- */
-typedef struct RespawnPair {
-    /** Action kind. @behavior It MUST be 0 when cleared. */
-    signed char kind;
-    /** Action state. @behavior It MUST be -1 when free. */
-    signed char state;
-} RespawnPair;
 #include "Ovlgame/player_layouts.h"
 /**
  * Reports whether the session runs in local mode.
@@ -385,7 +375,7 @@ static inline void releaseState(LevelActor *carried, s32 *state) {
 }
 /**
  * Resets a player for a new life: restores health, clears timers, effects and the carried object.
- * @param player Respawn player view to reset.
+ * @param player Player record to reset.
  * @behavior A respawned player gets full health, cleared timers and effects and drops what it carried.
  */
 void Player_ResetRespawnedPlayer(struct RespawnPlayer *player) {
@@ -393,56 +383,56 @@ void Player_ResetRespawnedPlayer(struct RespawnPlayer *player) {
     LevelActor *carried;
 
     Playerai_ClearDamageTimers(player);
-    player->moving = 0;
-    player->fade = g_respawnPlayerInitialFade;
-    Control_SetProfileMode(player->anim, 1);
+    player->record.movementFlags = 0;
+    player->record.reserve = g_respawnPlayerInitialFade;
+    Control_SetProfileMode(player->record.weaponAnimation, 1);
     if (g_frontendScreenStatus.settings.local != 0) {
-        Playerai_InitializePlayerHealth(player);
+        Playerai_InitializePlayerHealth(&player->record);
     } else {
-        if (player->isBot == 0) {
-            player->health = g_characterHealthBonuses[player->character].value + 25600;
+        if (player->record.computer == 0) {
+            player->record.health = g_characterHealthBonuses[player->record.slot].value + 25600;
         } else {
-            player->health = 25600;
+            player->record.health = 25600;
         }
-        player->maxHealth = player->health;
+        player->record.actorHealth = player->record.health;
     }
-    player->bob = g_respawnPlayerInitialBob;
+    player->record.damageCooldown = g_respawnPlayerInitialBob;
     Playerai_InitializeMovementAndAim(player);
-    player->recoil = 0;
-    player->reservedWordD = 0;
-    player->reservedWordH = 0;
-    player->reservedWordE = 0;
-    player->reservedWordC = 0;
-    player->reservedWordB = 0;
-    player->heldActor = 0;
-    player->reservedWordG = 0;
-    player->attachedSpecialEffectCount = 0;
-    player->reservedWordF = 0;
-    if (SetN64_IsModeThirteen() != 0 && g_frontendScreenStatus.settings.local == 0 && (u32)g_gameLoopFrameCount > 10U && player->state < 11) {
-        SoundElement_PlayDialogGroup(g_playerStateDialogGroups[player->state]);
+    player->record.cooldown = 0;
+    player->record.zoom = 0;
+    player->record.effectSource = 0;
+    player->record.overlay = 0;
+    player->record.glow = 0;
+    player->record.pending = 0;
+    player->record.reactionOwner = 0;
+    player->respawnClearedWord = 0;
+    player->record.attachedSpecialEffectCount = 0;
+    player->record.toggle = 0;
+    if (SetN64_IsModeThirteen() != 0 && g_frontendScreenStatus.settings.local == 0 && (u32)g_gameLoopFrameCount > 10U && player->record.respawnHealth < 11) {
+        SoundElement_PlayDialogGroup(g_playerStateDialogGroups[player->record.respawnHealth]);
     }
     if (isOnline()) {
-        Player_ResetPlayerWeapons(player);
+        Player_ResetPlayerWeapons(&player->record);
     }
-    player->reservedWordA = 0;
-    player->movementBlocked = 0;
-    player->sequenceRunEndActive = 0;
-    if (player->isBot != 0) {
-        Nav_ResetPlayerState(player->brain);
+    player->record.locked = 0;
+    player->record.lockState = 0;
+    player->record.overkill = 0;
+    if (player->record.computer != 0) {
+        Nav_ResetPlayerState((s32 *)player->record.controller);
     }
     for (i = 1; i < 22; i++) {
-        if (player->effects[i].state == 3 || player->effects[i].state == 7) {
-            player->effects[i].kind = 0;
-            player->effects[i].state = -1;
+        if (player->record.actions[i][1] == 3 || player->record.actions[i][1] == 7) {
+            player->record.actions[i][0] = 0;
+            player->record.actions[i][1] = -1;
         }
     }
-    carried = player->carried;
+    carried = (LevelActor *)player->record.reservedWord11E8;
     if (carried != 0) {
         releaseState(carried, &carried->behaviorFlags);
         carried->flags &= ~0x2000;
         carried->flags &= ~0x100;
-        Animpool_ReleaseSceneEffect(player->carried);
-        player->carried = 0;
+        Animpool_ReleaseSceneEffect((LevelActor *)player->record.reservedWord11E8);
+        player->record.reservedWord11E8 = 0;
     }
 }
 

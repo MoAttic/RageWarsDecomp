@@ -3163,7 +3163,7 @@ Page: [ovlgame_initializeplayerpool](../Include/Ovlgame/ovlgame_initializeplayer
 
 Page: [Include/Ovlgame/player_layouts](../Include/Ovlgame/player_layouts.md)
 
-- [Include/Ovlgame/player_layouts struct RespawnPlayer](../Include/Ovlgame/player_layouts.md#struct-respawnplayer): Player fields reset on respawn.
+- [Include/Ovlgame/player_layouts struct RespawnPlayer](../Include/Ovlgame/player_layouts.md#struct-respawnplayer): Player record as the respawn reset sees it.
 
 ## Include/Ovlgame/render_buffer_resources.h
 

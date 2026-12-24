@@ -8,17 +8,7 @@ Source: `Source/Ovlgame/player.c`
 
 ## Data
 
-### struct RespawnPair
-
-```c
-struct RespawnPair
-```
-
-One timed action slot of a respawning player.
-
-Behavior:
-
-- Respawn MUST clear a slot in state 3 or 7 and set its state to -1.
+None.
 
 ## Functions
 
@@ -112,7 +102,7 @@ Behavior:
 
 Parameters:
 
-- `player`: Respawn player view to reset.
+- `player`: Player record to reset.
 
 ### Player_PlacePlayerForRound
 
