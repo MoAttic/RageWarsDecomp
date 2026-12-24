@@ -35,8 +35,8 @@ void Nav_ResetPlayerState(s32 *state) {
     s32 i;
     s32 none;
 
-    ((Brain *)state)->start = -1;
-    ((Brain *)state)->route = -1;
+    ((Brain *)state)->currentNode = -1;
+    ((Brain *)state)->previousNode = -1;
     ((Brain *)state)->destination = 11;
     ((Brain *)state)->node = -1;
     ((Brain *)state)->goalCounters[0] = 0;
@@ -54,7 +54,7 @@ void Nav_ResetPlayerState(s32 *state) {
     ((Brain *)state)->goalHistory[0] = 0;
     ((Brain *)state)->target = 0;
     ((Brain *)state)->preferred = 0;
-    ((Brain *)state)->targetAux = 0;
+    ((Brain *)state)->routeObject = 0;
     ((Brain *)state)->routeState = -1;
     ((Brain *)state)->patrolRoute = -1;
     ((Brain *)state)->patrolPosition = 0;
@@ -116,8 +116,8 @@ void Nav_UpdateComputerPlayerStatus(Brain *brain) {
     if (brain->player->computer == 0) {
         return;
     }
-    if (brain->route == -1) {
-        brain->route = brain->start;
+    if (brain->previousNode == -1) {
+        brain->previousNode = brain->currentNode;
     }
     Scaled_UpdateTargetPitch(brain);
     if (brain->behaviour->update.address != 0) {

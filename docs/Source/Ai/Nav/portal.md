@@ -54,7 +54,7 @@ Parameters:
 ### Portal_UpdateCountedEffectAction
 
 ```c
-void Portal_UpdateCountedEffectAction(CountedEffectActionState *controller, CountedEffectActionConfig *config);
+void Portal_UpdateCountedEffectAction(Brain *controller, AiConfig *config);
 ```
 
 Pointer hazard: controller->targetView is dereferenced without a NULL check.

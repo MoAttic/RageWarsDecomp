@@ -2351,6 +2351,830 @@ Behavior:
 
 - Does nothing.
 
+### SetN64_BeginFrameDisplayList
+
+```c
+void SetN64_BeginFrameDisplayList(void *world);
+```
+
+No docblock yet.
+
+### SetN64_SubmitFrameTasks
+
+```c
+void SetN64_SubmitFrameTasks(Display *display, Frame *frame);
+```
+
+No docblock yet.
+
+### SetN64_ClearDepthRect
+
+```c
+void SetN64_ClearDepthRect(void *session, s32 ulx, s32 lrx, s32 uly, s32 lry, s32 interlaced);
+```
+
+No docblock yet.
+
+### SetN64_DrawTextLines
+
+```c
+void SetN64_DrawTextLines(void *state, s32 drawBackdrop, char **lines, s32 x, s32 y, s32 lineStep, f32 scaleX, f32 scaleY);
+```
+
+No docblock yet.
+
+### hasFadeMode
+
+```c
+static __inline__ s32 hasFadeMode(u8 *mode);
+```
+
+No docblock yet.
+
+### SetN64_BuildAndSubmitSessionFrame
+
+```c
+void SetN64_BuildAndSubmitSessionFrame(TimingWorld *world);
+```
+
+No docblock yet.
+
+### averageFour
+
+```c
+static inline u32 averageFour(void);
+```
+
+No docblock yet.
+
+### idlePause
+
+```c
+static inline s32 idlePause(TimingWorld *world);
+```
+
+No docblock yet.
+
+### SetN64_UpdateFrameTiming
+
+```c
+void SetN64_UpdateFrameTiming(TimingWorld *world);
+```
+
+No docblock yet.
+
+### SetN64_StartSessionThreads
+
+```c
+void SetN64_StartSessionThreads(void);
+```
+
+No docblock yet.
+
+### SetN64_StartBootstrapThread
+
+```c
+void SetN64_StartBootstrapThread(s32 *session);
+```
+
+No docblock yet.
+
+### SetN64_StartGameThreadAndIdle
+
+```c
+void SetN64_StartGameThreadAndIdle(s32 *gameSession, s32 threadArgument);
+```
+
+No docblock yet.
+
+### SetN64_AdvanceDisplayFrame
+
+```c
+void SetN64_AdvanceDisplayFrame(Display *display);
+```
+
+No docblock yet.
+
+### SetN64_DrawColorRectangle
+
+```c
+void SetN64_DrawColorRectangle(void *session, u8 *color, s32 left, s32 top, s32 right, s32 bottom);
+```
+
+No docblock yet.
+
+### SetN64_CommitSessionInputs
+
+```c
+void SetN64_CommitSessionInputs(void *session);
+```
+
+Thin wrapper around Control_CommitControllerInputs.
+
+### SetN64_SelectSpawnAndStartSession
+
+```c
+void SetN64_SelectSpawnAndStartSession(GameSession *gameSession, s32 target);
+```
+
+No docblock yet.
+
+### SetN64_ResetSessionPlayerPools
+
+```c
+void SetN64_ResetSessionPlayerPools(GameSession *owner, s32 count, s32 forceActive);
+```
+
+No docblock yet.
+
+### SetN64_DrawSessionFade
+
+```c
+void SetN64_DrawSessionFade(struct GameSession *session);
+```
+
+No docblock yet.
+
+### SetN64_CompareByteStrings
+
+```c
+int SetN64_CompareByteStrings(u8 *a, u8 *b);
+```
+
+No docblock yet.
+
+### SetN64_CopyString
+
+```c
+u8 *SetN64_CopyString(u8 *destination, u8 *source);
+```
+
+No docblock yet.
+
+### SetN64_IsModeThirteen
+
+```c
+int SetN64_IsModeThirteen(void);
+```
+
+No docblock yet.
+
+### SetN64_RunBootstrapThread
+
+```c
+void SetN64_RunBootstrapThread(s32 threadArgument);
+```
+
+No docblock yet.
+
+### SetN64_RunGameThread
+
+```c
+void SetN64_RunGameThread(void);
+```
+
+No docblock yet.
+
+### SetN64_BeginSessionFadeIn
+
+```c
+void SetN64_BeginSessionFadeIn(struct GameSession *gameSession);
+```
+
+Reset three large-offset fields and mark the record active.
+
+### SetN64_UpdateFadeTransition
+
+```c
+void SetN64_UpdateFadeTransition(GameSession *session);
+```
+
+No docblock yet.
+
+### SetN64_BeginModeTransition
+
+```c
+void SetN64_BeginModeTransition(GameSession *session, s32 targetMode);
+```
+
+No docblock yet.
+
+### SetN64_SetTransitionTarget
+
+```c
+void SetN64_SetTransitionTarget(GameSession *object, int value);
+```
+
+Set the state byte and linked value in a large object.
+
+### SetN64_UpdateGameMode
+
+```c
+void SetN64_UpdateGameMode(GameSession *session);
+```
+
+No docblock yet.
+
+### SetN64_CheckTimedSessionTransition
+
+```c
+s32 SetN64_CheckTimedSessionTransition(GameSession *session, f32 duration, s32 eight, s32 inputTargetMode);
+```
+
+No docblock yet.
+
+### SetN64_ResetPlayerItems
+
+```c
+void SetN64_ResetPlayerItems(s32 sessionAddress, s32 selectionKey);
+```
+
+No docblock yet.
+
+### SetN64_HandleSessionTransitionInput
+
+```c
+void SetN64_HandleSessionTransitionInput(GameSession *session, s32 cancelTarget, s32 target);
+```
+
+No docblock yet.
+
+### SetN64_DrawSessionWithAttractTimeout
+
+```c
+void SetN64_DrawSessionWithAttractTimeout(void *session);
+```
+
+No docblock yet.
+
+### SetN64_AdvanceGameClock
+
+```c
+void SetN64_AdvanceGameClock(GameSession *world);
+```
+
+No docblock yet.
+
+### SetN64_DrawSessionWithRoundTimeout
+
+```c
+void SetN64_DrawSessionWithRoundTimeout(GameSession *session);
+```
+
+No docblock yet.
+
+### SetN64_OnOpeningCinemaDrawn
+
+```c
+void SetN64_OnOpeningCinemaDrawn(s32 session);
+```
+
+Perform no work for callers.
+
+### SetN64_InitializeFrontendScreenState
+
+```c
+void SetN64_InitializeFrontendScreenState(GameSession *gameSession);
+```
+
+No docblock yet.
+
+### SetN64_ExitSessionAndDisablePaks
+
+```c
+void SetN64_ExitSessionAndDisablePaks(void *session);
+```
+
+No docblock yet.
+
+### SetN64_DrawRoundTimeoutSession
+
+```c
+void SetN64_DrawRoundTimeoutSession(GameSession *session);
+```
+
+Thin wrapper around SetN64_DrawSessionWithRoundTimeout.
+
+### SetN64_ResetSceneForIntro
+
+```c
+void SetN64_ResetSceneForIntro(void *owner);
+```
+
+No docblock yet.
+
+### SetN64_AdvanceIntroForMemorySize
+
+```c
+void SetN64_AdvanceIntroForMemorySize(GameSession *session);
+```
+
+No docblock yet.
+
+### SetN64_DrawIntroBackdrop
+
+```c
+void SetN64_DrawIntroBackdrop(void);
+```
+
+No docblock yet.
+
+### SetN64_ClearSessionPlayerPools
+
+```c
+void SetN64_ClearSessionPlayerPools(void *owner);
+```
+
+No docblock yet.
+
+### SetN64_AdvanceLoadingToSplashImage
+
+```c
+void SetN64_AdvanceLoadingToSplashImage(struct GameSession *value);
+```
+
+No docblock yet.
+
+### SetN64_InitializeIntroText
+
+```c
+void SetN64_InitializeIntroText(void);
+```
+
+Preserve the empty hook.
+
+### SetN64_AdvanceIntroTextToOpeningCinema
+
+```c
+void SetN64_AdvanceIntroTextToOpeningCinema(struct GameSession *session);
+```
+
+No docblock yet.
+
+### SetN64_DrawCenteredIntroText
+
+```c
+void SetN64_DrawCenteredIntroText(void *state);
+```
+
+No docblock yet.
+
+### SetN64_ResetSplashImageEffects
+
+```c
+void SetN64_ResetSplashImageEffects(void);
+```
+
+No docblock yet.
+
+### SetN64_AdvanceSplashImageToMainMenu
+
+```c
+void SetN64_AdvanceSplashImageToMainMenu(struct GameSession *session);
+```
+
+No docblock yet.
+
+### SetN64_DrawSplashImage
+
+```c
+void SetN64_DrawSplashImage(void);
+```
+
+No docblock yet.
+
+### SetN64_StartOpeningCinema
+
+```c
+void SetN64_StartOpeningCinema(s32 sessionAddress);
+```
+
+No docblock yet.
+
+### SetN64_HandleOpeningCinemaInput
+
+```c
+void SetN64_HandleOpeningCinemaInput(s32 session);
+```
+
+No docblock yet.
+
+### SetN64_DrawOpeningCinema
+
+```c
+void SetN64_DrawOpeningCinema(s32 session);
+```
+
+No docblock yet.
+
+### SetN64_InitializeUnusedModeAfterOpeningCinema
+
+```c
+void SetN64_InitializeUnusedModeAfterOpeningCinema(void);
+```
+
+Perform no operation.
+
+### SetN64_UpdateUnusedModeAfterOpeningCinema
+
+```c
+void SetN64_UpdateUnusedModeAfterOpeningCinema(void);
+```
+
+Perform no operation.
+
+### SetN64_DrawUnusedModeAfterOpeningCinema
+
+```c
+void SetN64_DrawUnusedModeAfterOpeningCinema(void);
+```
+
+Perform no operation.
+
+### SetN64_StartTitleMusic
+
+```c
+void SetN64_StartTitleMusic(void);
+```
+
+Thin wrapper calling SoundElement_SetMusicPlaybackEnabled with a fixed argument.
+
+### SetN64_HandleTitleScreenInput
+
+```c
+void SetN64_HandleTitleScreenInput(struct GameSession *session);
+```
+
+No docblock yet.
+
+### SetN64_InitializeMainMenuScene
+
+```c
+void SetN64_InitializeMainMenuScene(void *owner);
+```
+
+No docblock yet.
+
+### SetN64_UpdateMainMenu
+
+```c
+void SetN64_UpdateMainMenu(void);
+```
+
+No docblock yet.
+
+### SetN64_DrawMainMenu
+
+```c
+void SetN64_DrawMainMenu(GameSession *session);
+```
+
+Thin wrapper around SetN64_DrawSessionWithRoundTimeout.
+
+### SetN64_StartAttractCinema
+
+```c
+void SetN64_StartAttractCinema(s32 sessionAddress);
+```
+
+No docblock yet.
+
+### SetN64_HandleAttractCinemaInput
+
+```c
+void SetN64_HandleAttractCinemaInput(s32 session);
+```
+
+No docblock yet.
+
+### SetN64_DrawAttractCinema
+
+```c
+void SetN64_DrawAttractCinema(void *session);
+```
+
+No docblock yet.
+
+### SetN64_StartPreRoundCinema
+
+```c
+void SetN64_StartPreRoundCinema(s32 sessionAddress);
+```
+
+No docblock yet.
+
+### SetN64_HandlePreRoundCinemaInput
+
+```c
+void SetN64_HandlePreRoundCinemaInput(s32 session);
+```
+
+No docblock yet.
+
+### SetN64_DrawPreRoundCinema
+
+```c
+void SetN64_DrawPreRoundCinema(void *session);
+```
+
+No docblock yet.
+
+### SetN64_StartSkippablePreRoundCinema
+
+```c
+void SetN64_StartSkippablePreRoundCinema(s32 sessionAddress);
+```
+
+No docblock yet.
+
+### SetN64_HandleSkippablePreRoundCinemaInput
+
+```c
+void SetN64_HandleSkippablePreRoundCinemaInput(s32 session);
+```
+
+No docblock yet.
+
+### SetN64_DrawSkippablePreRoundCinema
+
+```c
+void SetN64_DrawSkippablePreRoundCinema(void *session);
+```
+
+No docblock yet.
+
+### SetN64_StartLevelIntroCinema
+
+```c
+void SetN64_StartLevelIntroCinema(int sessionAddress);
+```
+
+No docblock yet.
+
+### SetN64_HandleLevelIntroCinemaInput
+
+```c
+void SetN64_HandleLevelIntroCinemaInput(s32 session);
+```
+
+No docblock yet.
+
+### SetN64_DrawLevelIntroCinema
+
+```c
+void SetN64_DrawLevelIntroCinema(void *session);
+```
+
+No docblock yet.
+
+### SetN64_ResumeSelectedSession
+
+```c
+void SetN64_ResumeSelectedSession(GameSession *session);
+```
+
+No docblock yet.
+
+### SetN64_StartRound
+
+```c
+void SetN64_StartRound(GameSession *session);
+```
+
+No docblock yet.
+
+### SetN64_UpdateActiveSession
+
+```c
+void SetN64_UpdateActiveSession(void);
+```
+
+No docblock yet.
+
+### SetN64_InitializeUnusedModeAfterResume
+
+```c
+void SetN64_InitializeUnusedModeAfterResume(void);
+```
+
+No docblock yet.
+
+### SetN64_UpdateUnusedModeAfterResume
+
+```c
+void SetN64_UpdateUnusedModeAfterResume(void);
+```
+
+No docblock yet.
+
+### SetN64_DrawUnusedModeAfterResume
+
+```c
+void SetN64_DrawUnusedModeAfterResume(void);
+```
+
+No docblock yet.
+
+### SetN64_SelectSpawnAfterCredits
+
+```c
+void SetN64_SelectSpawnAfterCredits(GameSession *scene, s32 spawnIndex);
+```
+
+No docblock yet.
+
+### SetN64_InitializeCreditsRoll
+
+```c
+void SetN64_InitializeCreditsRoll(s32 sessionAddress);
+```
+
+No docblock yet.
+
+### SetN64_HandleCreditsRollInput
+
+```c
+void SetN64_HandleCreditsRollInput(s32 session);
+```
+
+No docblock yet.
+
+### SetN64_DrawCreditsRoll
+
+```c
+void SetN64_DrawCreditsRoll(s32 session);
+```
+
+No docblock yet.
+
+### SetN64_InitializeSkippableCreditsRoll
+
+```c
+void SetN64_InitializeSkippableCreditsRoll(s32 sessionAddress);
+```
+
+No docblock yet.
+
+### SetN64_HandleSkippableCreditsRollInput
+
+```c
+void SetN64_HandleSkippableCreditsRollInput(s32 session);
+```
+
+No docblock yet.
+
+### SetN64_DrawSkippableCreditsRoll
+
+```c
+void SetN64_DrawSkippableCreditsRoll(s32 session);
+```
+
+No docblock yet.
+
+### SetN64_InitializeTransitionMode
+
+```c
+void SetN64_InitializeTransitionMode(void);
+```
+
+Perform the no-op callback.
+
+### SetN64_ConfigureVideoAndEnterModeUs
+
+```c
+void SetN64_ConfigureVideoAndEnterModeUs(ScreenModeState *state);
+```
+
+No docblock yet.
+
+### SetN64_EnterPendingSessionMode
+
+```c
+void SetN64_EnterPendingSessionMode(void *gameSession);
+```
+
+No docblock yet.
+
+### SetN64_DrawTransitionMode
+
+```c
+void SetN64_DrawTransitionMode(void);
+```
+
+No docblock yet.
+
+### SetN64_InitializeUnusedModeAfterCredits
+
+```c
+void SetN64_InitializeUnusedModeAfterCredits(void);
+```
+
+No docblock yet.
+
+### SetN64_UpdateUnusedModeAfterCredits
+
+```c
+void SetN64_UpdateUnusedModeAfterCredits(void);
+```
+
+No docblock yet.
+
+### SetN64_DrawUnusedModeAfterCredits
+
+```c
+void SetN64_DrawUnusedModeAfterCredits(void);
+```
+
+No docblock yet.
+
+### SetN64_InitializeUnusedModeBeforeTransition
+
+```c
+void SetN64_InitializeUnusedModeBeforeTransition(void);
+```
+
+No docblock yet.
+
+### SetN64_UpdateUnusedModeBeforeTransition
+
+```c
+void SetN64_UpdateUnusedModeBeforeTransition(void);
+```
+
+No docblock yet.
+
+### SetN64_DrawUnusedModeBeforeTransition
+
+```c
+void SetN64_DrawUnusedModeBeforeTransition(void);
+```
+
+No docblock yet.
+
+### SetN64_EmptyVideoModeHookUs
+
+```c
+void SetN64_EmptyVideoModeHookUs(void);
+```
+
+Perform no operation.
+
+### SetN64_EmptyVideoModeHookSecondUs
+
+```c
+void SetN64_EmptyVideoModeHookSecondUs(void);
+```
+
+Perform no operation.
+
+### Simppool_CheckSequencePromptRequest
+
+```c
+s32 Simppool_CheckSequencePromptRequest(struct GameSession *request);
+```
+
+No docblock yet.
+
+### Simppool_ResetEffectsAndControllers
+
+```c
+void Simppool_ResetEffectsAndControllers(void);
+```
+
+No docblock yet.
+
+### CCredits_UpdateScroll
+
+```c
+void CCredits_UpdateScroll(void *object);
+```
+
+No docblock yet.
+
+### SetN64_EmptySessionHookEuX
+
+```c
+void SetN64_EmptySessionHookEuX(void);
+```
+
+Perform no operation.
+
+### SetN64_EmptySessionHookSecondEuX
+
+```c
+void SetN64_EmptySessionHookSecondEuX(void);
+```
+
+Perform no operation.
+
+### SetN64_EmptyBackdropHookUs
+
+```c
+void SetN64_EmptyBackdropHookUs(void);
+```
+
+Perform no operation.
+
 ---
 
 ## Related

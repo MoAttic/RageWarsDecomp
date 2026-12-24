@@ -916,6 +916,246 @@ Parameters:
 - `node`: Node to insert; its key MUST be set and unused in the tree.
 - `current`: Parent found by Geometry_FindMaterialNodeOrParent, or null for an empty tree.
 
+### Geometry_ExpandBasicModel
+
+```c
+void Geometry_ExpandBasicModel(s32 cacheContext, s32 modelResource);
+```
+
+No docblock yet.
+
+### Geometry_ExpandModelWithSentinel
+
+```c
+void Geometry_ExpandModelWithSentinel(s32 cacheContext, s32 modelResource);
+```
+
+No docblock yet.
+
+### Geometry_ExpandExtendedModel
+
+```c
+void Geometry_ExpandExtendedModel(s32 cacheContext, s32 modelResource);
+```
+
+No docblock yet.
+
+### Geometry_AlternateNoOperation
+
+```c
+void Geometry_AlternateNoOperation(void);
+```
+
+No docblock yet.
+
+### Geometry_NoOperation
+
+```c
+void Geometry_NoOperation(void);
+```
+
+No docblock yet.
+
+### Geometry_InitializeModelRenderState
+
+```c
+void Geometry_InitializeModelRenderState(void);
+```
+
+No docblock yet.
+
+### Geometry_SelectEffectModes
+
+```c
+void Geometry_SelectEffectModes(void);
+```
+
+No docblock yet.
+
+### Geometry_InvalidateMaterialKeys
+
+```c
+void Geometry_InvalidateMaterialKeys(void);
+```
+
+Reset two global indices to minus one.
+
+### Geometry_SetColorDither
+
+```c
+void Geometry_SetColorDither(s32 ditherMode);
+```
+
+No docblock yet.
+
+### Geometry_BeginModelBatch
+
+```c
+void Geometry_BeginModelBatch(void);
+```
+
+No docblock yet.
+
+### Geometry_FlushModelBatch
+
+```c
+void Geometry_FlushModelBatch(void);
+```
+
+No docblock yet.
+
+### Geometry_DrawModelResource
+
+```c
+void Geometry_DrawModelResource(void **resource, void *matrix, s32 segment, void *lights, void *textures, s32 pass);
+```
+
+No docblock yet.
+
+### Geometry_QueueModelInstance
+
+```c
+void Geometry_QueueModelInstance(void **a, void *b, s32 c, void *d, void *e, s32 f);
+```
+
+No docblock yet.
+
+### Geometry_DrawBlendParts
+
+```c
+void Geometry_DrawBlendParts(void **resource, s32 drawView, s32 matrix, s32 segment, s32 lights, void *textures, s32 pass);
+```
+
+No docblock yet.
+
+### Geometry_QueueDirectModel
+
+```c
+void Geometry_QueueDirectModel(s32 model, void *matrix, void *lights, s32 textures, s32 pass);
+```
+
+No docblock yet.
+
+### Geometry_QueueDeferredModel
+
+```c
+void Geometry_QueueDeferredModel(s32 modelIndex, void *matrix, void *lights, s32 textures, s32 pass);
+```
+
+No docblock yet.
+
+### Geometry_DrawWithMaterialOverride
+
+```c
+void Geometry_DrawWithMaterialOverride(void *shared, s32 mode, void **resource, s32 matrix, s32 segment, s32 lights, void *textures, s32 pass);
+```
+
+No docblock yet.
+
+### Geometry_UnlockMaterialResources
+
+```c
+void Geometry_UnlockMaterialResources(void **modelResource);
+```
+
+No docblock yet.
+
+### Geometry_RefreshMaterialResources
+
+```c
+void Geometry_RefreshMaterialResources(void **resource);
+```
+
+No docblock yet.
+
+### Geometry_CollectMaterialResources
+
+```c
+s32 *Geometry_CollectMaterialResources(void **modelResource, s32 variation, s32 *resourcesOut);
+```
+
+No docblock yet.
+
+### Geometry_SetViewEffect
+
+```c
+void Geometry_SetViewEffect(int viewEffect);
+```
+
+No docblock yet.
+
+### Geometry_GetViewEffect
+
+```c
+int Geometry_GetViewEffect(void);
+```
+
+Return the global word at g_geometryViewEffect.
+
+### Geometry_SetPrimitiveColorOverride
+
+```c
+void Geometry_SetPrimitiveColorOverride(unsigned char first, unsigned char second, unsigned char third, unsigned char fourth);
+```
+
+Store four bytes in the global color-like value.
+
+### Geometry_SetPrimitiveAlphaOverride
+
+```c
+void Geometry_SetPrimitiveAlphaOverride(int enabled, int alpha);
+```
+
+No docblock yet.
+
+### Geometry_LoadRenderMicrocode
+
+```c
+void Geometry_LoadRenderMicrocode(void);
+```
+
+No docblock yet.
+
+### Geometry_SwitchRenderMicrocode
+
+```c
+void Geometry_SwitchRenderMicrocode(void);
+```
+
+No docblock yet.
+
+### Geometry_ResetDisplayListState
+
+```c
+void Geometry_ResetDisplayListState(int *state);
+```
+
+Initialize the two-word state to minus one and zero.
+
+### Geometry_ClearMaterialGroups
+
+```c
+void Geometry_ClearMaterialGroups(void);
+```
+
+Clear four related global state words.
+
+### Geometry_FindMaterialNodeOrParent
+
+```c
+void *Geometry_FindMaterialNodeOrParent(MaterialTreeNode **root, u32 materialKey);
+```
+
+No docblock yet.
+
+### Geometry_InsertMaterialNode
+
+```c
+void Geometry_InsertMaterialNode(TreeNode **root, TreeNode **emptyRoot, TreeNode *node, TreeNode *current);
+```
+
+Insert a node adjacent to the supplied node in an intrusive ordered tree.
+
 ---
 
 ## Related

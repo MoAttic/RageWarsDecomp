@@ -14,23 +14,11 @@ Source: `Include/Common/actorrec.h`
 struct ObjNavComputeScaledPointCentroid
 ```
 
-No docblock yet.
+The brain as the detour centroid step sees it.
 
 Behavior:
 
-- Scratch view for the scaled point centroid computation. Holds up to ten input points, their count and the resulting centroid.
-
-### struct NavigationStage
-
-```c
-struct NavigationStage
-```
-
-No docblock yet.
-
-Behavior:
-
-- One leg of a navigation route. Stores the source node, destination node and the distance between them.
+- The step MUST average the candidate directions into the aim point.
 
 ### struct SelectionNavAppendDirectionalRouteStage
 
@@ -38,23 +26,11 @@ Behavior:
 struct SelectionNavAppendDirectionalRouteStage
 ```
 
-No docblock yet.
+The brain as the detour scoring and splicing steps see it.
 
 Behavior:
 
-- Working state for appending a directional route stage. Holds candidate ids and objects, up to ten stages with directions, and the result vector.
-
-### struct BallisticInstance
-
-```c
-struct BallisticInstance
-```
-
-No docblock yet.
-
-Behavior:
-
-- Full ballistic instance. Extends the 20 byte instance header with the trajectory mode stored at 0x62E.
+- Scoring MUST finish before a leg is spliced into the route.
 
 ### struct ActorRec
 
@@ -62,11 +38,11 @@ Behavior:
 struct ActorRec
 ```
 
-No docblock yet.
+The brain as the ballistic pitch solver sees it.
 
 Behavior:
 
-- Ballistic aiming record of an actor. Holds the instance pointer, pitch history, destination, trajectory flags and the pitch search bounds.
+- The solver MUST keep its state here between calls.
 
 ### struct ObjNavFindSpecialLinkedCandidate
 
@@ -74,11 +50,11 @@ Behavior:
 struct ObjNavFindSpecialLinkedCandidate
 ```
 
-No docblock yet.
+The brain as the detour node search sees it.
 
 Behavior:
 
-- Working state for finding a special linked navigation candidate. Holds four node ids, a hit count, the chosen node and a pending count.
+- The search MUST test the four queued nodes in order.
 
 ### struct BallisticResourceKeys
 
@@ -112,6 +88,6 @@ None.
 
 ## Related
 
-- Uses: [aiprofile](aiprofile.md), [resident_event_handler](resident_event_handler.md), [sharedplayer](sharedplayer.md), [widget_records](../Menu/widget_records.md), [types](../types.md)
+- Uses: [aiprofile](aiprofile.md), [brain](brain.md), [resident_event_handler](resident_event_handler.md), [sharedplayer](sharedplayer.md), [widget_records](../Menu/widget_records.md), [types](../types.md)
 - Used By: [reselect](../../Source/Ai/Nav/reselect.md)
 - Related Blobs: none

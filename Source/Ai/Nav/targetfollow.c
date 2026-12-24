@@ -30,10 +30,10 @@ void Nav_InitTargetFollowing(struct LevelActor *actor) {
  */
 void Nav_ResetTargetFollowStateDe(void *object) {
     CloseAttackActor *actor = object;
-    CloseAttackBrain *brain = actor->self->brain;
+    Brain *brain = (Brain *)actor->record.linkedPlayer->controller;
     brain->state = 0;
     Scaled_ResetBehaviorState(brain);
-    brain->reset2FC = 0;
+    brain->behaviorResetFlag = 0;
 }
 #endif
 

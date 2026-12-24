@@ -10,7 +10,7 @@
  * @param brainAddress AI controller to update.
  */
 void ReselectCloseAttack(void *brainAddress) {
-    CloseAttackBrain *brain = brainAddress;
+    Brain *brain = brainAddress;
     WeightSource *weights;
     s32 selectedState;
     if (Graphu64_NextRandom() % 4 == 1) {

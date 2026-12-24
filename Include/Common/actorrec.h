@@ -4,7 +4,7 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/aiprofile.h"
-struct BallisticInstance;
+#include "Common/brain.h"
 struct Player;
 struct ActorRec;
 typedef struct ActorRec ActorRec;
@@ -13,88 +13,35 @@ extern const float g_pointCentroidUnitScale;
 
 struct ObjNavComputeScaledPointCentroid;
 /**
- * @behavior Scratch view for the scaled point centroid computation. Holds up to ten input points, their count and the resulting centroid.
+ * The brain as the detour centroid step sees it.
+ * @behavior The step MUST average the candidate directions into the aim point.
  */
 struct ObjNavComputeScaledPointCentroid {
-    char pad0[0x38];
-    s32 count;
-    char pad3C[0x138-0x3C];
-    CVector3 points[10];
-    CVector3 result;
-    char pad1BC[0x1C4-0x1BC];
-    s32 infoIndex;
+    /** The brain. @behavior Its candidate count MUST NOT exceed ten. */
+    Brain brain;
 };
 
 extern float g_ballisticInverseDistanceScale;
 
-struct NavigationStage;
-/**
- * @behavior One leg of a navigation route. Stores the source node, destination node and the distance between them.
- */
-struct NavigationStage {
-    s32 to;
-    s32 from;
-    f32 distance;
-};
-
-struct NavigationStage;
-typedef struct NavigationStage NavigationStage;
-
 struct SelectionNavAppendDirectionalRouteStage;
 /**
- * @behavior Working state for appending a directional route stage. Holds candidate ids and objects, up to ten stages with directions, and the result vector.
+ * The brain as the detour scoring and splicing steps see it.
+ * @behavior Scoring MUST finish before a leg is spliced into the route.
  */
 struct SelectionNavAppendDirectionalRouteStage {
-    char pad0[0xC];
-    s32 node;
-    char pad10[4];
-    s32 ids[4];
-    char pad24[0x14];
-    s32 objectCount;
-    struct Player *objects[33];
-    NavigationStage stages[10];
-    CVector3 dirs[10];
-    CVector3 result;
-    s32 stageCount;
-    s32 id;
-    s32 lastNode;
-    s32 failed;
+    /** The brain. @behavior Its chosen detour node MUST be valid. */
+    Brain brain;
 };
 
-
-/**
- * @behavior Full ballistic instance. Extends the 20 byte instance header with the trajectory mode stored at 0x62E.
- */
-typedef struct BallisticInstance {
-    InstanceHdr header;
-    u8 pad014[0x62E - 0x14];
-    s16 trajectoryMode;
-} BallisticInstance;
 
 struct ActorRec;
 /**
- * @behavior Ballistic aiming record of an actor. Holds the instance pointer, pitch history, destination, trajectory flags and the pitch search bounds.
+ * The brain as the ballistic pitch solver sees it.
+ * @behavior The solver MUST keep its state here between calls.
  */
 struct ActorRec {
-    struct BallisticInstance *instance;
-    u8 pad004[0x248 - 4];
-    f32 initialPitch;
-    f32 previousPitch;
-    f32 pitchDelta;
-    f32 previousPitchDelta;
-    union {
-        struct { f32 destinationX; f32 destinationY; f32 destinationZ; };
-        CVector3 destination;
-    };
-    f32 trajectoryDistance;
-    s32 trajectoryInitialized;
-    s32 trajectoryMode;
-    s32 trajectoryPending;
-    s32 trajectoryComplete;
-    f32 targetPitch;
-    f32 upperPitchBound;
-    f32 lowerPitchBound;
-    s32 pitchSearchStep;
+    /** The brain. @behavior Its player MUST be non null while solving. */
+    Brain brain;
 };
 
 
@@ -113,16 +60,12 @@ extern float g_ballisticArcSampleRate;
 
 struct ObjNavFindSpecialLinkedCandidate;
 /**
- * @behavior Working state for finding a special linked navigation candidate. Holds four node ids, a hit count, the chosen node and a pending count.
+ * The brain as the detour node search sees it.
+ * @behavior The search MUST test the four queued nodes in order.
  */
 struct ObjNavFindSpecialLinkedCandidate {
-    char pad0[0x14];
-    int nodes[4];
-    char pad24[0x1BC - 0x24];
-    int hits;
-    int node;
-    char pad1C4[4];
-    int pending;
+    /** The brain. @behavior Its route queue MUST hold the nodes to test. */
+    Brain brain;
 };
 
 struct Brain;

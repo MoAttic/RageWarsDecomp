@@ -8,30 +8,6 @@ Source: `Include/Common/integerstate2c.h`
 
 ## Data
 
-### struct CountedEffectActionConfig
-
-```c
-struct CountedEffectActionConfig
-```
-
-No docblock yet.
-
-Behavior:
-
-- Tuning values of the counted effect action, giving the base and spread of the first and second wait times.
-
-### struct CountedEffectActionState
-
-```c
-struct CountedEffectActionState
-```
-
-No docblock yet.
-
-Behavior:
-
-- Controller state read by the counted effect action, holding the target view, effect count shortfall flag, action flag frames, phase countdown and wait timer.
-
 ### struct Shared_Node
 
 ```c

@@ -328,12 +328,10 @@ Page: [actor_header](../Include/Common/actor_header.md)
 
 Page: [actorrec](../Include/Common/actorrec.md)
 
-- [actorrec struct ObjNavComputeScaledPointCentroid](../Include/Common/actorrec.md#struct-objnavcomputescaledpointcentroid): No docblock yet.
-- [actorrec struct NavigationStage](../Include/Common/actorrec.md#struct-navigationstage): No docblock yet.
-- [actorrec struct SelectionNavAppendDirectionalRouteStage](../Include/Common/actorrec.md#struct-selectionnavappenddirectionalroutestage): No docblock yet.
-- [actorrec struct BallisticInstance](../Include/Common/actorrec.md#struct-ballisticinstance): No docblock yet.
-- [actorrec struct ActorRec](../Include/Common/actorrec.md#struct-actorrec): No docblock yet.
-- [actorrec struct ObjNavFindSpecialLinkedCandidate](../Include/Common/actorrec.md#struct-objnavfindspeciallinkedcandidate): No docblock yet.
+- [actorrec struct ObjNavComputeScaledPointCentroid](../Include/Common/actorrec.md#struct-objnavcomputescaledpointcentroid): The brain as the detour centroid step sees it.
+- [actorrec struct SelectionNavAppendDirectionalRouteStage](../Include/Common/actorrec.md#struct-selectionnavappenddirectionalroutestage): The brain as the detour scoring and splicing steps see it.
+- [actorrec struct ActorRec](../Include/Common/actorrec.md#struct-actorrec): The brain as the ballistic pitch solver sees it.
+- [actorrec struct ObjNavFindSpecialLinkedCandidate](../Include/Common/actorrec.md#struct-objnavfindspeciallinkedcandidate): The brain as the detour node search sees it.
 - [actorrec struct BallisticResourceKeys](../Include/Common/actorrec.md#struct-ballisticresourcekeys): No docblock yet.
 - [actorrec struct BallisticResourceRecords](../Include/Common/actorrec.md#struct-ballisticresourcerecords): No docblock yet.
 
@@ -568,7 +566,8 @@ Page: [box_contact](../Include/Common/box_contact.md)
 
 Page: [brain](../Include/Common/brain.md)
 
-- [brain struct Brain](../Include/Common/brain.md#struct-brain): No docblock yet.
+- [brain struct NavigationStage](../Include/Common/brain.md#struct-navigationstage): One leg of a navigation route: its two nodes and the score computed for it.
+- [brain struct Brain](../Include/Common/brain.md#struct-brain): State of one computer player: route, goals, target, wheel probe, combat timers and ballistic solver. Hazard: Several words hold a different meaning per update; a reader MUST use the member of its own phase.
 
 ## Include/Common/breakable_hits.h
 
@@ -888,8 +887,6 @@ Page: [hud_effects](../Include/Common/hud_effects.md)
 
 Page: [integerstate2c](../Include/Common/integerstate2c.md)
 
-- [integerstate2c struct CountedEffectActionConfig](../Include/Common/integerstate2c.md#struct-countedeffectactionconfig): No docblock yet.
-- [integerstate2c struct CountedEffectActionState](../Include/Common/integerstate2c.md#struct-countedeffectactionstate): No docblock yet.
 - [integerstate2c struct Shared_Node](../Include/Common/integerstate2c.md#struct-shared_node): No docblock yet.
 - [integerstate2c struct Shared_Arg0](../Include/Common/integerstate2c.md#struct-shared_arg0): No docblock yet.
 - [integerstate2c struct NavigationRawByteStorage](../Include/Common/integerstate2c.md#struct-navigationrawbytestorage): No docblock yet.
@@ -1714,12 +1711,11 @@ Page: [selectionscreenstate](../Include/Common/selectionscreenstate.md)
 
 Page: [self](../Include/Common/self.md)
 
-- [self struct Self](../Include/Common/self.md#struct-self): No docblock yet.
-- [self struct BrainNavUpdateVisiblePursuit](../Include/Common/self.md#struct-brainnavupdatevisiblepursuit): No docblock yet.
-- [self struct CloseAttackActor](../Include/Common/self.md#struct-closeattackactor): No docblock yet.
-- [self struct CloseAttackBrain](../Include/Common/self.md#struct-closeattackbrain): No docblock yet.
-- [self struct WheelProbeState](../Include/Common/self.md#struct-wheelprobestate): No docblock yet.
-- [self struct WheelProbeClipState](../Include/Common/self.md#struct-wheelprobeclipstate): No docblock yet.
+- [self struct Self](../Include/Common/self.md#struct-self): A player record as the visible pursuit update receives it.
+- [self struct CloseAttackBrain](../Include/Common/self.md#struct-closeattackbrain): The brain as the close attack pickup search sees it.
+- [self struct CloseAttackActor](../Include/Common/self.md#struct-closeattackactor): A player record as the close attack updates receive it.
+- [self struct WheelProbeState](../Include/Common/self.md#struct-wheelprobestate): The brain as the wheel probe reset sees it.
+- [self struct WheelProbeClipState](../Include/Common/self.md#struct-wheelprobeclipstate): The brain as the wheel probe step sees it.
 
 ## Include/Common/session_state.h
 
@@ -2936,7 +2932,7 @@ Page: [Include/Game/soundinfo](../Include/Game/soundinfo.md)
 
 Page: [weaponselect](../Include/Game/weaponselect.md)
 
-- [weaponselect struct WeaponSelectBrain](../Include/Game/weaponselect.md#struct-weaponselectbrain): Brain fields used to select a weapon.
+- [weaponselect struct WeaponSelectBrain](../Include/Game/weaponselect.md#struct-weaponselectbrain): The brain as weapon selection sees it.
 
 ## Include/Gfx/player_updatefragtagselection_data.h
 

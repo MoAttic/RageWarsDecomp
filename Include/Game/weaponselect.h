@@ -2,16 +2,15 @@
 #define GAME_WEAPONSELECT_H
 #include "types.h"
 #include "Common/weapon_select_brain.h"
+#include "Common/brain.h"
 typedef struct WeaponSelectBrain WeaponSelectBrain;
-struct Player;
 /**
- * Brain fields used to select a weapon.
- * @behavior Weapon selection reads the player and the switch timer through this layout.
+ * The brain as weapon selection sees it.
+ * @behavior Selection MUST reset the action delay when it picks another weapon.
  */
 struct WeaponSelectBrain {
-    struct Player *player;
-    char pad4[0x2E0];
-    s32 switchTimer;
+    /** The brain. @behavior Its player MUST be non null. */
+    Brain brain;
 };
 struct AiController;
 #endif

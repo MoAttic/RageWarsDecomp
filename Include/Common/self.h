@@ -2,65 +2,34 @@
 #define COMMON_SELF_H
 #include "types.h"
 #include "Common/sharedplayer.h"
+#include "Common/aiprofile.h"
+#include "Common/brain.h"
 #include "Common/navigation_node_and_route_views.h"
 extern float g_wheelNegativeAngleWrap;
 
 
 
 struct Self;
-struct BrainNavUpdateVisiblePursuit;
 /**
- * @behavior Partial player actor view that exposes position, flags, yaw, slot and strafe, plus the brain pointer used for navigation.
+ * A player record as the visible pursuit update receives it.
+ * @behavior The pursuit update MUST treat it as a whole player.
  */
 struct Self {
-    char pad0[8];
-    CVector3 pos;
-    char pad14[0x24];
-    s32 flags;
-    char pad3C[0x30];
-    f32 yaw;
-    char pad70[0x168];
-    struct Self *self;
-    char pad1DC[0x3F8];
-    s32 slot;
-    char pad5D8[0xCC];
-    f32 strafe;
-    char pad6A8[0xDAC];
-    struct BrainNavUpdateVisiblePursuit *brain;
+    /** The player. @behavior MUST be linked to a computer player brain. */
+    Player record;
 };
-
-/**
- * @behavior Partial bot brain view for visible pursuit that holds the route, route nodes, target, clearance values and visibility counters.
- */
-struct BrainNavUpdateVisiblePursuit {
-    struct Self *player;
-    s32 route;
-    char pad8[8];
-    s32 node;
-    s32 routeNodes[4]; /* 0x14 */
-    char pad24[0x40];
-    struct Self *target;
-    struct Player *routeObject; /* 0x68 */
-    char pad6C[0x50];
-    s32 routeState; /* 0xBC */
-    char padC0[0x130];
-    f32 clearance[8]; /* 0x1F0 */
-    char pad210[0x20];
-    s32 combat;
-    char pad234[0xA4];
-    s32 timer;
-    s32 pattern;
-    char pad2E0[0x38];
-    s32 frames;
-    s32 visible;
-};
-
-
-struct CloseAttackActor;
 
 
 struct CloseAttackBrain;
 typedef struct CloseAttackBrain CloseAttackBrain;
+/**
+ * The brain as the close attack pickup search sees it.
+ * @behavior The search MUST set the route phase of the brain.
+ */
+struct CloseAttackBrain {
+    /** The brain. @behavior Its current node MUST be valid. */
+    Brain brain;
+};
 
 
 extern float g_wheelMinimumSectorAngle;
@@ -68,96 +37,40 @@ extern float g_wheelMinimumSectorAngle;
 struct CloseAttackActor;
 typedef struct CloseAttackActor CloseAttackActor;
 
-struct CloseAttackActor;
-struct CloseAttackBrain;
 /**
- * @behavior Partial player actor view for close attack logic that exposes position, yaw, slot, strafe, forward, buttons and brain.
+ * A player record as the close attack updates receive it.
+ * @behavior Combat updates MUST treat it as a whole player.
  */
 struct CloseAttackActor {
-    char pad0[8];
-    CVector3 pos;
-    char pad14[0x24];
-    s32 flags;
-    char pad3C[0x30];
-    f32 yaw;
-    char pad70[0x168];
-    struct CloseAttackActor *self;
-    char pad1DC[0x3F8];
-    s32 slot;
-    char pad5D8[0xCC];
-    f32 strafe;
-    f32 forward;
-    s32 w6AC;
-    s32 buttons;
-    char pad6B4[0xDA0];
-    struct CloseAttackBrain *brain;
-};
-
-/**
- * @behavior Partial bot brain view for close attack logic that holds route data, target, combat state, attack pattern and fire timer.
- */
-struct CloseAttackBrain {
-    struct CloseAttackActor *player;
-    s32 route;
-    s32 w8;
-    s32 destination;
-    s32 node;
-    s32 routeNodes[4]; /* 0x14 */
-    char pad24[0x40];
-    struct CloseAttackActor *target;
-    struct Player *routeObject; /* 0x68 */
-    char pad6C[0x50];
-    s32 routeState; /* 0xBC */
-    char padC0[0x130];
-    f32 clearance[8]; /* 0x1F0 */
-    char pad210[0x10];
-    s32 state; /* 0x220 */
-    char pad224[0xC];
-    s32 combat;
-    char pad234[0xA4];
-    s32 timer;
-    s32 pattern;
-    s32 distance;
-    char pad2E4[0x18];
-    s32 reset2FC; /* 0x2FC: reset after route initialization */
-    char pad300[0x18];
-    s32 frames;
-    s32 visible;
-    s32 fireTimer;
+    /** The player. @behavior MUST be linked to a computer player brain. */
+    Player record;
 };
 
 
-struct BrainNavUpdateVisiblePursuit;
-typedef struct BrainNavUpdateVisiblePursuit BrainNavUpdateVisiblePursuit;
 
 
 
 
 struct WheelProbeState;
 /**
- * @behavior State of the wheel probe that holds an active flag, a timer, two sets of eight probe values, a level and a ready flag.
+ * The brain as the wheel probe reset sees it.
+ * @behavior A reset MUST refill both wheel tables of a brain that has a player.
  */
 struct WheelProbeState {
-    s32 active;
-    char pad4[0x1CC - 4];
-    s32 timer;
-    f32 first[8];
-    f32 second[8];
-    f32 level;
-    char pad214[0x288 - 0x214];
-    s32 ready;
+    /** The brain. @behavior Its player MUST be non null for a reset. */
+    Brain brain;
 };
 
 
 
 struct WheelProbeClipState;
 /**
- * @behavior Clip playback state of the wheel probe that holds the clip pointer and the current frame.
+ * The brain as the wheel probe step sees it.
+ * @behavior Each step MUST measure one ray and advance the ray index.
  */
 struct WheelProbeClipState {
-    void *clip;
-    char pad4[0x1C8];
-    int frame;
+    /** The brain. @behavior Its wheel ray index MUST stay between 0 and 8. */
+    Brain brain;
 };
 
 struct WheelProbeClipState;

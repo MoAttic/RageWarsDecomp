@@ -278,36 +278,36 @@ s32 Nav_AppendDirectionalRouteStage(SelectionNavAppendDirectionalRouteStage *sel
     route = &g_navigationGraph;
     for (; i < route->m_nNavLinks; i++) {
         link = Portal_GetStridedTableEntry((CNavData *)route, i);
-        if (link->from == sel->id && link->type == 6) {
+        if (link->from == sel->brain.selection && link->type == 6) {
             node = Portal_GetGraphPoint(route, link->to);
-            sel->stages[stage].from = link->from;
-            sel->stages[stage].to = link->to;
-            if (stage + 1 == sel->stageCount) {
+            sel->brain.stages[stage].from = link->from;
+            sel->brain.stages[stage].to = link->to;
+            if (stage + 1 == sel->brain.stage) {
                 break;
             }
             stage++;
         }
     }
-    distance = Graphu64_GetSquaredDistance(node, Portal_GetGraphPoint(route, sel->node));
+    distance = Graphu64_GetSquaredDistance(node, Portal_GetGraphPoint(route, sel->brain.destination));
     facing.x = facing.y = facing.z = 1.0f;
-    for (i = 0; i < sel->objectCount; i++) {
-        if (sel->objects[i] == 0) {
+    for (i = 0; i < sel->brain.candidateCount; i++) {
+        if (sel->brain.candidates[i] == 0) {
             break;
         }
-        sel->dirs[stage].x = node->x - sel->objects[i]->pos.x;
-        sel->dirs[stage].y = node->y - sel->objects[i]->pos.y;
-        sel->dirs[stage].z = node->z - sel->objects[i]->pos.z;
-        Graphu64_NormalizeVec3(&sel->dirs[stage]);
-        facing.x *= sel->dirs[stage].x;
-        facing.y *= sel->dirs[stage].y;
-        facing.z *= sel->dirs[stage].z;
+        sel->brain.directions[stage].x = node->x - sel->brain.candidates[i]->pos.x;
+        sel->brain.directions[stage].y = node->y - sel->brain.candidates[i]->pos.y;
+        sel->brain.directions[stage].z = node->z - sel->brain.candidates[i]->pos.z;
+        Graphu64_NormalizeVec3(&sel->brain.directions[stage]);
+        facing.x *= sel->brain.directions[stage].x;
+        facing.y *= sel->brain.directions[stage].y;
+        facing.z *= sel->brain.directions[stage].z;
     }
     term = facing.x + facing.y + facing.z;
-    if (sel->objectCount == 1 && term < 0.0f) {
+    if (sel->brain.candidateCount == 1 && term < 0.0f) {
         term = -term;
     }
-    sel->stages[stage].distance = term * distance;
-    sel->stageCount++;
+    sel->brain.stages[stage].distance = term * distance;
+    sel->brain.stage++;
     return 0;
 }
 
@@ -335,64 +335,64 @@ s32 Nav_InsertPickupRouteNode(SelectionNavAppendDirectionalRouteStage *sel) {
 
     next = -1;
     count = 0;
-    best = sel->objectCount;
+    best = sel->brain.candidateCount;
     list = &g_navigationGraph;
-    for (i = 0; i < sel->objectCount; i++) {
-        if (sel->stages[i].distance > count) {
+    for (i = 0; i < sel->brain.candidateCount; i++) {
+        if (sel->brain.stages[i].distance > count) {
             best = i;
         }
     }
-    count = sel->objectCount;
+    count = sel->brain.candidateCount;
     if (best == count) {
-        sel->failed = 0;
-        sel->stageCount += 20;
+        sel->brain.matches = 0;
+        sel->brain.stage += 20;
         return 1;
     }
-    if (sel->stages[best].to < 0) {
-        sel->failed = 0;
-        sel->stageCount += 20;
+    if (sel->brain.stages[best].to < 0) {
+        sel->brain.matches = 0;
+        sel->brain.stage += 20;
         return 1;
     }
     for (i = 0; i < 3; i++) {
-        if (sel->ids[i] == sel->id) {
-            next = sel->ids[i + 1];
+        if (sel->brain.recentNodes[i] == sel->brain.selection) {
+            next = sel->brain.recentNodes[i + 1];
             break;
         }
     }
-    if (next == -1 || Portal_FindLinkIndex((CNavData *)list, sel->id, sel->stages[best].to) == -1 ||
-        Portal_FindLinkIndex((CNavData *)list, next, sel->stages[best].to) == -1) {
-        sel->failed = 0;
-        sel->stageCount += 20;
+    if (next == -1 || Portal_FindLinkIndex((CNavData *)list, sel->brain.selection, sel->brain.stages[best].to) == -1 ||
+        Portal_FindLinkIndex((CNavData *)list, next, sel->brain.stages[best].to) == -1) {
+        sel->brain.matches = 0;
+        sel->brain.stage += 20;
         return 1;
     }
     for (i = 3; i > 0; i--) {
-        if (sel->ids[i - 1] == sel->id) {
-            sel->ids[i] = sel->stages[best].to;
+        if (sel->brain.recentNodes[i - 1] == sel->brain.selection) {
+            sel->brain.recentNodes[i] = sel->brain.stages[best].to;
             break;
         }
-        sel->ids[i] = sel->ids[i - 1];
+        sel->brain.recentNodes[i] = sel->brain.recentNodes[i - 1];
     }
     avg.x = avg.y = avg.z = 0.0f;
-    for (i = 0; i < sel->objectCount; i++) {
-        avg.x += sel->dirs[i].x;
-        avg.y += sel->dirs[i].y;
-        avg.z += sel->dirs[i].z;
+    for (i = 0; i < sel->brain.candidateCount; i++) {
+        avg.x += sel->brain.directions[i].x;
+        avg.y += sel->brain.directions[i].y;
+        avg.z += sel->brain.directions[i].z;
     }
-    count = sel->objectCount;
+    count = sel->brain.candidateCount;
     inv = 1.0f / (f32)count;
     avg.x = avg.x * inv;
     avg.y = avg.y * inv;
     avg.z = avg.z * inv;
-    info = Portal_FindSearchNode(list, sel->stages[best].to);
+    info = Portal_FindSearchNode(list, sel->brain.stages[best].to);
     avg.x = avg.x * info->radius;
     avg.y = avg.y * info->radius;
     avg.z = avg.z * info->radius;
-    node = Portal_GetGraphPoint(list, sel->stages[best].to);
-    sel->result.x = node->x + avg.x;
-    sel->result.y = node->y + avg.y;
-    sel->result.z = node->z + avg.z;
-    sel->lastNode = sel->stages[best].to;
-    sel->stageCount++;
+    node = Portal_GetGraphPoint(list, sel->brain.stages[best].to);
+    sel->brain.home.x = node->x + avg.x;
+    sel->brain.home.y = node->y + avg.y;
+    sel->brain.home.z = node->z + avg.z;
+    sel->brain.lastNode = sel->brain.stages[best].to;
+    sel->brain.stage++;
     return 0;
 }
 
@@ -414,26 +414,26 @@ s32 Nav_ComputeScaledPointCentroid(ObjNavComputeScaledPointCentroid *request) {
 
     sum.x = sum.y = sum.z = 0.0f;
     global = &g_navigationGraph;
-    for (i = 0; i < request->count; i++) {
-        sum.x += request->points[i].x;
-        sum.y += request->points[i].y;
-        sum.z += request->points[i].z;
+    for (i = 0; i < request->brain.candidateCount; i++) {
+        sum.x += request->brain.directions[i].x;
+        sum.y += request->brain.directions[i].y;
+        sum.z += request->brain.directions[i].z;
     }
-    if (request->count == 0)
+    if (request->brain.candidateCount == 0)
         return 1;
 
-    scale = g_pointCentroidUnitScale / (f32)request->count;
+    scale = g_pointCentroidUnitScale / (f32)request->brain.candidateCount;
     sum.x *= scale;
     sum.y *= scale;
     sum.z *= scale;
-    info = (Info *)Portal_FindSearchNode((CNavData *)global, request->infoIndex);
+    info = (Info *)Portal_FindSearchNode((CNavData *)global, request->brain.lastNode);
     sum.x *= info->scale;
     sum.y *= info->scale;
     sum.z *= info->scale;
-    base = Portal_GetGraphPoint(global, request->infoIndex);
-    request->result.x = base->x + sum.x;
-    request->result.y = base->y + sum.y;
-    request->result.z = base->z + sum.z;
+    base = Portal_GetGraphPoint(global, request->brain.lastNode);
+    request->brain.home.x = base->x + sum.x;
+    request->brain.home.y = base->y + sum.y;
+    request->brain.home.z = base->z + sum.z;
     return 1;
 }
 
@@ -450,14 +450,14 @@ int Nav_FindSpecialLinkedCandidate(ObjNavFindSpecialLinkedCandidate *request) {
     Link *link;
     CNavData *graph = (CNavData *)&g_navigationGraph;
 
-    request->node = -1;
-    request->pending = 0;
+    request->brain.selection = -1;
+    request->brain.matches = 0;
     for (j = 0; j < 4; j++) {
         for (i = 0; i < graph->m_nNavLinks; i++) {
             link = Portal_GetStridedTableEntry(graph, i);
-            if (link->from == request->nodes[j] && link->type == 6) {
-                request->hits++;
-                request->node = request->nodes[j];
+            if (link->from == request->brain.recentNodes[j] && link->type == 6) {
+                request->brain.stage++;
+                request->brain.selection = request->brain.recentNodes[j];
                 return 0;
             }
         }
@@ -498,8 +498,8 @@ s32 Nav_RefineBallisticAim(ActorRec *actor) {
     CVector3 delta;
     s32 first, last;
     s32 keyCount;
-    BallisticInstance *instance;
-    BallisticInstance *activeInstance;
+    CloseAttackActor *instance;
+    CloseAttackActor *activeInstance;
     f32 angleCosineSquared;
     f32 horizontalDistance;
     f32 heightDelta;
@@ -529,25 +529,25 @@ s32 Nav_RefineBallisticAim(ActorRec *actor) {
     EffectMotion *speedParameters;
     EffectMotion *gravityParameters;
 
-    trajectoryMode = actor->instance->trajectoryMode;
+    trajectoryMode = actor->brain.player->selectedAction;
     resourceKey = 0;
-    if (trajectoryMode != actor->trajectoryMode) {
-        actor->trajectoryInitialized = 0;
-        actor->trajectoryMode = (s32) trajectoryMode;
+    if (trajectoryMode != actor->brain.trajectoryMode) {
+        actor->brain.trajectoryInitialized = 0;
+        actor->brain.trajectoryMode = (s32) trajectoryMode;
     }
     if (actor != 0) {
-        iterationState = actor->trajectoryInitialized;
+        iterationState = actor->brain.trajectoryInitialized;
         if (iterationState == 0) {
-            instance = actor->instance;
-            current = instance->header.spatial.position;
-            delta = actor->destination;
+            instance = (CloseAttackActor *)actor->brain.player;
+            current = instance->record.pos;
+            delta = actor->brain.targetPosition;
             initialDeltaX = delta.x - current.x;
             initialHeightDelta = delta.y - current.y;
             deltaZ = delta.z - current.z;
             delta.x = initialDeltaX;
             delta.y = initialHeightDelta;
             delta.z = deltaZ;
-            actor->trajectoryDistance = Gu_Sqrtf((initialDeltaX * initialDeltaX) + (initialHeightDelta * initialHeightDelta) + (deltaZ * deltaZ));
+            actor->brain.trajectoryDistance = Gu_Sqrtf((initialDeltaX * initialDeltaX) + (initialHeightDelta * initialHeightDelta) + (deltaZ * deltaZ));
             heightDelta = delta.y;
             delta.y = 0;
             horizontalDistance = Gu_Sqrtf((delta.x * delta.x) + (delta.z * delta.z));
@@ -555,66 +555,66 @@ s32 Nav_RefineBallisticAim(ActorRec *actor) {
                 switch (trajectoryMode) {
                 case 10:
                 case 12:
-                    actor->trajectoryInitialized = 1;
-                    actor->trajectoryPending = 1;
-                    actor->trajectoryComplete = 0;
+                    actor->brain.trajectoryInitialized = 1;
+                    actor->brain.trajectoryPending = 1;
+                    actor->brain.trajectoryComplete = 0;
                     break;
                 case 6:
                 case 8:
-                    actor->trajectoryInitialized = 11;
-                    actor->trajectoryPending = 0;
-                    actor->trajectoryComplete = 1;
+                    actor->brain.trajectoryInitialized = 11;
+                    actor->brain.trajectoryPending = 0;
+                    actor->brain.trajectoryComplete = 1;
                     break;
                 case 9:
-                    actor->trajectoryInitialized = 1;
-                    actor->trajectoryPending = 1;
-                    actor->trajectoryComplete = 1;
+                    actor->brain.trajectoryInitialized = 1;
+                    actor->brain.trajectoryPending = 1;
+                    actor->brain.trajectoryComplete = 1;
                     break;
                 default:
                 case 7:
                 case 11:
                 if (horizontalDistance == 0.0f) {
                     if (heightDelta < 0.0f) {
-                        actor->initialPitch = (f32) -90.0f;
+                        actor->brain.initialPitch = (f32) -90.0f;
                     } else {
-                        actor->initialPitch = (f32) 90.0f;
+                        actor->brain.initialPitch = (f32) 90.0f;
                     }
                 } else {
-                    actor->initialPitch = (f32) (XMath_EvaluateArcTangentTwo(heightDelta, horizontalDistance) * 57.2957764f);
+                    actor->brain.initialPitch = (f32) (XMath_EvaluateArcTangentTwo(heightDelta, horizontalDistance) * 57.2957764f);
                 }
-                actor->trajectoryPending = 0;
-                actor->trajectoryComplete = 0;
-                actor->previousPitch = actor->initialPitch;
-                actor->previousPitchDelta = actor->pitchDelta = 0.0f;
+                actor->brain.trajectoryPending = 0;
+                actor->brain.trajectoryComplete = 0;
+                actor->brain.previousPitch = actor->brain.initialPitch;
+                actor->brain.previousPitchDelta = actor->brain.pitchDelta = 0.0f;
                 return 1;
                 }
                     if (horizontalDistance == 0.0f) {
                         if (heightDelta < 0.0f) {
-                            actor->targetPitch = -90.0f;
+                            actor->brain.targetPitch = -90.0f;
                         } else {
-                            actor->targetPitch = 90.0f;
+                            actor->brain.targetPitch = 90.0f;
                         }
                     } else {
-                        actor->targetPitch = XMath_EvaluateArcTangentTwo(heightDelta, horizontalDistance) * 57.2957764f;
+                        actor->brain.targetPitch = XMath_EvaluateArcTangentTwo(heightDelta, horizontalDistance) * 57.2957764f;
                     }
-                    actor->previousPitch = actor->targetPitch;
-                    if (45.0f < actor->targetPitch) {
-                        actor->pitchSearchStep = 0;
+                    actor->brain.previousPitch = actor->brain.targetPitch;
+                    if (45.0f < actor->brain.targetPitch) {
+                        actor->brain.pitchSearchStep = 0;
                     } else {
                         initialQuadrant = 1;
-                        if (!(actor->targetPitch > 0.0f)) {
+                        if (!(actor->brain.targetPitch > 0.0f)) {
                             initialQuadrant = 2;
-                            if (!(-45.0f < actor->targetPitch)) {
+                            if (!(-45.0f < actor->brain.targetPitch)) {
                                 initialQuadrant = 3;
                             }
                         }
-                        actor->pitchSearchStep = initialQuadrant;
+                        actor->brain.pitchSearchStep = initialQuadrant;
                     }
-                    actor->upperPitchBound = 90.0f - ((f32) actor->pitchSearchStep * 45.0f);
-                    actor->lowerPitchBound = actor->targetPitch;
-                    actor->targetPitch = (actor->upperPitchBound + actor->lowerPitchBound) * 0.5f;
-                    if (actor->trajectoryPending != 0) {
-                        actor->previousPitch = actor->targetPitch;
+                    actor->brain.upperPitchBound = 90.0f - ((f32) actor->brain.pitchSearchStep * 45.0f);
+                    actor->brain.lowerPitchBound = actor->brain.targetPitch;
+                    actor->brain.targetPitch = (actor->brain.upperPitchBound + actor->brain.lowerPitchBound) * 0.5f;
+                    if (actor->brain.trajectoryPending != 0) {
+                        actor->brain.previousPitch = actor->brain.targetPitch;
                     }
                     return 0;
             }
@@ -627,7 +627,7 @@ s32 Nav_RefineBallisticAim(ActorRec *actor) {
                 case 12: resourceKey = 302; break;
                 }
             } else if (iterationState < 21) {
-                actor->trajectoryPending = 0;
+                actor->brain.trajectoryPending = 0;
                 switch (trajectoryMode) {
                 case 6: resourceKey = 302; break;
                 case 8: resourceKey = 302; break;
@@ -638,14 +638,14 @@ s32 Nav_RefineBallisticAim(ActorRec *actor) {
             }
             {
 block_43:
-                if (actor->trajectoryInitialized < 21) {
+                if (actor->brain.trajectoryInitialized < 21) {
                     ballisticResource = g_ballisticParameterResource;
                     resourceKeys = (void *)SetN64_GetPackSection(ballisticResource, 1);
                     keyCount = resourceKeys->count;
                     if (Defs_FindSortedGroupRange(resourceKeys->keys, keyCount, resourceKey, &first, &last) == 0) {
-                        actor->trajectoryPending = 0;
-                        actor->trajectoryComplete = 0;
-                        actor->trajectoryInitialized = 0;
+                        actor->brain.trajectoryPending = 0;
+                        actor->brain.trajectoryComplete = 0;
+                        actor->brain.trajectoryInitialized = 0;
                         return 1;
                     }
                     {
@@ -657,46 +657,46 @@ block_43:
                     scale = Rumble_SamplePackedFloatRange((speedParameters->speedHi << 16) | speedParameters->speedLo);
                     gravityParameters = parameterRecord->motion;
                     lateral = Rumble_SamplePackedFloatRange((gravityParameters->gravityHi << 16) | gravityParameters->gravityLo);
-                    activeInstance = actor->instance;
-                    current = activeInstance->header.spatial.position;
-                    delta = actor->destination;
+                    activeInstance = (CloseAttackActor *)actor->brain.player;
+                    current = activeInstance->record.pos;
+                    delta = actor->brain.targetPosition;
                     deltaX = delta.x - current.x;
                     currentDeltaY = delta.y - current.y;
                     currentDeltaZ = delta.z - current.z;
                     delta.x = deltaX;
                     delta.y = currentDeltaY;
                     delta.z = currentDeltaZ;
-                    actor->trajectoryDistance = Gu_Sqrtf((deltaX * deltaX) + (currentDeltaY * currentDeltaY) + (currentDeltaZ * currentDeltaZ));
+                    actor->brain.trajectoryDistance = Gu_Sqrtf((deltaX * deltaX) + (currentDeltaY * currentDeltaY) + (currentDeltaZ * currentDeltaZ));
                     heightDelta = delta.y;
                     delta.y = 0;
                     horizontalDistance = Gu_Sqrtf((delta.x * delta.x) + (delta.z * delta.z));
-                    angleCosine = Math_Cosf(actor->targetPitch * 0.0174532942f);
+                    angleCosine = Math_Cosf(actor->brain.targetPitch * 0.0174532942f);
                     angleCosineSquared = angleCosine * angleCosine;
-                    trajectoryHeight = (XMath_EvaluateTangent(actor->targetPitch * 0.0174532942f) * horizontalDistance)
+                    trajectoryHeight = (XMath_EvaluateTangent(actor->brain.targetPitch * 0.0174532942f) * horizontalDistance)
                         + ((lateral * (horizontalDistance * horizontalDistance)) / (2.0f * (scale * scale) * angleCosineSquared));
                     if (((heightDelta - 1.0f) <= trajectoryHeight) && (trajectoryHeight <= (heightDelta + 1.0f))) {
                         if (Nav_IsBallisticArcObstructed(actor, scale, lateral) != 0) {
-                            obstructedQuadrant = actor->pitchSearchStep;
+                            obstructedQuadrant = actor->brain.pitchSearchStep;
                             if (obstructedQuadrant > 0) {
-                                actor->pitchSearchStep--;
-                                actor->upperPitchBound = (f32) (90.0f - ((f32) actor->pitchSearchStep * 45.0f));
-                                actor->lowerPitchBound = (f32) (45.0f - ((f32) actor->pitchSearchStep * 45.0f));
-                                if (actor->trajectoryPending != 0) {
-                                    actor->trajectoryInitialized = 1;
+                                actor->brain.pitchSearchStep--;
+                                actor->brain.upperPitchBound = (f32) (90.0f - ((f32) actor->brain.pitchSearchStep * 45.0f));
+                                actor->brain.lowerPitchBound = (f32) (45.0f - ((f32) actor->brain.pitchSearchStep * 45.0f));
+                                if (actor->brain.trajectoryPending != 0) {
+                                    actor->brain.trajectoryInitialized = 1;
                                 } else {
-                                    actor->trajectoryInitialized = 11;
+                                    actor->brain.trajectoryInitialized = 11;
                                 }
 block_54:
                                 return 0;
                             }
                         }
-                        if ((actor->trajectoryPending != 0) && (actor->trajectoryComplete != 0)) {
-                            actor->trajectoryInitialized = 11;
-                            actor->trajectoryPending = 0;
-                            actor->pitchDelta = (f32) (actor->targetPitch - actor->initialPitch);
-                            secondaryPitch = actor->previousPitch;
+                        if ((actor->brain.trajectoryPending != 0) && (actor->brain.trajectoryComplete != 0)) {
+                            actor->brain.trajectoryInitialized = 11;
+                            actor->brain.trajectoryPending = 0;
+                            actor->brain.pitchDelta = (f32) (actor->brain.targetPitch - actor->brain.initialPitch);
+                            secondaryPitch = actor->brain.previousPitch;
                             if (45.0f < secondaryPitch) {
-                                actor->pitchSearchStep = 0;
+                                actor->brain.pitchSearchStep = 0;
                             } else {
                                 secondaryQuadrant = 1;
                                 if (!(secondaryPitch > 0.0f)) {
@@ -705,26 +705,26 @@ block_54:
                                         secondaryQuadrant = 3;
                                     }
                                 }
-                                actor->pitchSearchStep = secondaryQuadrant;
+                                actor->brain.pitchSearchStep = secondaryQuadrant;
                             }
-                            actor->upperPitchBound = (f32) (90.0f - ((f32) actor->pitchSearchStep * 45.0f));
-                            actor->lowerPitchBound = (f32) (45.0f - ((f32) actor->pitchSearchStep * 45.0f));
+                            actor->brain.upperPitchBound = (f32) (90.0f - ((f32) actor->brain.pitchSearchStep * 45.0f));
+                            actor->brain.lowerPitchBound = (f32) (45.0f - ((f32) actor->brain.pitchSearchStep * 45.0f));
                             return 0;
                         }
-                        actor->trajectoryPending = 0;
-                        actor->trajectoryComplete = 0;
-                        actor->trajectoryInitialized = (s32) (actor->trajectoryInitialized + 1);
-                        actor->pitchDelta = (f32) (actor->targetPitch - actor->initialPitch);
+                        actor->brain.trajectoryPending = 0;
+                        actor->brain.trajectoryComplete = 0;
+                        actor->brain.trajectoryInitialized = (s32) (actor->brain.trajectoryInitialized + 1);
+                        actor->brain.pitchDelta = (f32) (actor->brain.targetPitch - actor->brain.initialPitch);
                         return 1;
                     }
-                    nextIteration = actor->trajectoryInitialized + 1;
+                    nextIteration = actor->brain.trajectoryInitialized + 1;
                     if (nextIteration == 11) {
-                        fallbackPitch = actor->previousPitch;
-                        actor->trajectoryPending = 0;
-                        actor->trajectoryInitialized = (s32) (actor->trajectoryInitialized + 1);
-                        actor->pitchDelta = (f32) (actor->targetPitch - actor->initialPitch);
+                        fallbackPitch = actor->brain.previousPitch;
+                        actor->brain.trajectoryPending = 0;
+                        actor->brain.trajectoryInitialized = (s32) (actor->brain.trajectoryInitialized + 1);
+                        actor->brain.pitchDelta = (f32) (actor->brain.targetPitch - actor->brain.initialPitch);
                         if (45.0f < fallbackPitch) {
-                            actor->pitchSearchStep = 0;
+                            actor->brain.pitchSearchStep = 0;
                         } else {
                             fallbackQuadrant = 1;
                             if (!(fallbackPitch > 0.0f)) {
@@ -733,43 +733,43 @@ block_54:
                                     fallbackQuadrant = 3;
                                 }
                             }
-                            actor->pitchSearchStep = fallbackQuadrant;
+                            actor->brain.pitchSearchStep = fallbackQuadrant;
                         }
-                        actor->upperPitchBound = (f32) (90.0f - ((f32) actor->pitchSearchStep * 45.0f));
-                        actor->lowerPitchBound = (f32) (45.0f - ((f32) actor->pitchSearchStep * 45.0f));
-                        if (actor->trajectoryComplete == 0) {
-                            actor->trajectoryInitialized = 0;
+                        actor->brain.upperPitchBound = (f32) (90.0f - ((f32) actor->brain.pitchSearchStep * 45.0f));
+                        actor->brain.lowerPitchBound = (f32) (45.0f - ((f32) actor->brain.pitchSearchStep * 45.0f));
+                        if (actor->brain.trajectoryComplete == 0) {
+                            actor->brain.trajectoryInitialized = 0;
                         }
-                        return actor->trajectoryComplete == 0;
+                        return actor->brain.trajectoryComplete == 0;
                     }
                     if (nextIteration >= 21) {
-                        actor->trajectoryPending = 0;
-                        actor->trajectoryComplete = 0;
-                        actor->trajectoryInitialized = (s32) (actor->trajectoryInitialized + 1);
-                        actor->previousPitchDelta = (f32) (actor->targetPitch - actor->previousPitch);
+                        actor->brain.trajectoryPending = 0;
+                        actor->brain.trajectoryComplete = 0;
+                        actor->brain.trajectoryInitialized = (s32) (actor->brain.trajectoryInitialized + 1);
+                        actor->brain.previousPitchDelta = (f32) (actor->brain.targetPitch - actor->brain.previousPitch);
                         return 1;
                     }
                     if (trajectoryHeight < (heightDelta - 1.0f)) {
-                        switch (actor->pitchSearchStep) {
-                        case 0: actor->upperPitchBound = actor->targetPitch; break;
-                        case 1: case 2: case 3: actor->lowerPitchBound = actor->targetPitch; break;
+                        switch (actor->brain.pitchSearchStep) {
+                        case 0: actor->brain.upperPitchBound = actor->brain.targetPitch; break;
+                        case 1: case 2: case 3: actor->brain.lowerPitchBound = actor->brain.targetPitch; break;
                         }
                     } else {
-                        switch (actor->pitchSearchStep) {
-                        case 0: actor->lowerPitchBound = actor->targetPitch; break;
-                        case 1: case 2: case 3: actor->upperPitchBound = actor->targetPitch; break;
+                        switch (actor->brain.pitchSearchStep) {
+                        case 0: actor->brain.lowerPitchBound = actor->brain.targetPitch; break;
+                        case 1: case 2: case 3: actor->brain.upperPitchBound = actor->brain.targetPitch; break;
                         }
                     }
-                    actor->trajectoryInitialized = (s32) (actor->trajectoryInitialized + 1);
-                    actor->targetPitch = (actor->upperPitchBound + actor->lowerPitchBound) * 0.5f;
+                    actor->brain.trajectoryInitialized = (s32) (actor->brain.trajectoryInitialized + 1);
+                    actor->brain.targetPitch = (actor->brain.upperPitchBound + actor->brain.lowerPitchBound) * 0.5f;
                     return 0;
                 }
                 goto block_88;
             }
 block_88:
-            actor->trajectoryInitialized = 0;
-            actor->trajectoryPending = 0;
-            actor->trajectoryComplete = 0;
+            actor->brain.trajectoryInitialized = 0;
+            actor->brain.trajectoryPending = 0;
+            actor->brain.trajectoryComplete = 0;
             /* Duplicate return node #89. Try simplifying control flow for better match */
             return 1;
         }
@@ -806,22 +806,22 @@ s32 Nav_IsBallisticArcObstructed(ActorRec *actor, f32 scale, f32 lateral) {
     s32 count;
     s32 i;
 
-    if (actor == 0 || actor->trajectoryDistance == 0.0f) {
+    if (actor == 0 || actor->brain.trajectoryDistance == 0.0f) {
         return 0;
     }
 
-    invDuration = g_ballisticInverseDistanceScale / actor->trajectoryDistance;
-    delta.x = (actor->destinationX - actor->instance->header.spatial.position.x) * invDuration;
-    delta.x *= scale * Math_Cosf(actor->targetPitch);
-    delta.z = (actor->destinationZ - actor->instance->header.spatial.position.z) * invDuration;
-    delta.z *= scale * Math_Cosf(actor->targetPitch);
-    delta.y = scale * Gu_Sinf(actor->targetPitch);
+    invDuration = g_ballisticInverseDistanceScale / actor->brain.trajectoryDistance;
+    delta.x = (actor->brain.targetPosition.x - actor->brain.player->pos.x) * invDuration;
+    delta.x *= scale * Math_Cosf(actor->brain.targetPitch);
+    delta.z = (actor->brain.targetPosition.z - actor->brain.player->pos.z) * invDuration;
+    delta.z *= scale * Math_Cosf(actor->brain.targetPitch);
+    delta.y = scale * Gu_Sinf(actor->brain.targetPitch);
 
     acceleration.x = 0.0f;
     acceleration.y = lateral;
     acceleration.z = 0.0f;
 
-    total = (scale * Math_Cosf(actor->targetPitch)) / actor->trajectoryDistance;
+    total = (scale * Math_Cosf(actor->brain.targetPitch)) / actor->brain.trajectoryDistance;
     if (total == 0.0f) {
         return 0;
     }
@@ -831,7 +831,7 @@ s32 Nav_IsBallisticArcObstructed(ActorRec *actor, f32 scale, f32 lateral) {
     }
 
     segment = total / (f32)count;
-    current = actor->instance->header.spatial.position;
+    current = actor->brain.player->pos;
     accelScale = segment * segment * g_ballisticAccelerationScale;
     accelX = acceleration.x * accelScale;
     accelY = acceleration.y * accelScale;
@@ -843,7 +843,7 @@ s32 Nav_IsBallisticArcObstructed(ActorRec *actor, f32 scale, f32 lateral) {
 
     elapsed = segment;
 
-    if (CCollision_SweepPoint(&actor->instance->header, current, desired, &g_particleCollisionProbeResult) != 0 &&
+    if (CCollision_SweepPoint((InstanceHdr *)actor->brain.player, current, desired, &g_particleCollisionProbeResult) != 0 &&
         (unsigned)(g_collisionCurrentActor->typeFC - 7) >= 2) {
         return 1;
     }
@@ -860,7 +860,7 @@ s32 Nav_IsBallisticArcObstructed(ActorRec *actor, f32 scale, f32 lateral) {
         desired.y = current.y + delta.y * elapsed + accelY;
         desired.z = current.z + delta.z * elapsed + accelZ;
 
-        if (CCollision_SweepPoint(&actor->instance->header, current, desired, &g_particleCollisionProbeResult) != 0 &&
+        if (CCollision_SweepPoint((InstanceHdr *)actor->brain.player, current, desired, &g_particleCollisionProbeResult) != 0 &&
             (unsigned)(g_collisionCurrentActor->typeFC - 7) >= 2) {
             return 1;
         }
@@ -1470,22 +1470,22 @@ s32 Nav_SelectCloseAttackPickupGoal(CloseAttackBrain *closeAttackBrain) {
     }
     data[0] = 3031;
     if (Nav_AddPickupGoalsByObjectIds(data) == 0) {
-        closeAttackBrain->routeObject = 0;
-        closeAttackBrain->routeState = -1;
+        closeAttackBrain->brain.routeObject = 0;
+        closeAttackBrain->brain.routeState = -1;
         return 1;
     }
     value = -1;
     global->result = value;
-    Route_SearchPathByKey(global, closeAttackBrain->route);
+    Route_SearchPathByKey(global, closeAttackBrain->brain.currentNode);
     current = global->result;
     if (current != value) {
         entry = (NavigationSearchNode *)Portal_FindSearchNode((CNavData *)global, current);
-        closeAttackBrain->destination = global->result;
-        closeAttackBrain->routeObject = entry->object;
-        Route_ReconstructSearchPath(global, &closeAttackBrain->routeNodes[0], 4);
+        closeAttackBrain->brain.destination = global->result;
+        closeAttackBrain->brain.routeObject = entry->object;
+        Route_ReconstructSearchPath(global, &closeAttackBrain->brain.recentNodes[0], 4);
     } else {
-        closeAttackBrain->routeObject = 0;
-        closeAttackBrain->routeState = current;
+        closeAttackBrain->brain.routeObject = 0;
+        closeAttackBrain->brain.routeState = current;
     }
     return 1;
 }
@@ -2036,22 +2036,22 @@ void Nav_SelectAvailableWeapon(WeaponSelectBrain *brain, s32 *ammo) {
     s32 weapon;
     s32 pick;
 
-    if (brain->player->computer == 0) {
+    if (brain->brain.player->computer == 0) {
         return;
     }
-    if (brain->player->state == 14) {
+    if (brain->brain.player->state == 14) {
         Nav_RequestRandomArmedWeapon(brain);
         return;
     }
     holding = count = 0;
     for (i = count; i < 8; i++) {
-        weapon = (*(struct Model * *)&brain->player->definition)->slots[i];
+        weapon = (*(struct Model * *)&brain->brain.player->definition)->slots[i];
         weapon -= 1219;
-        if (weapon < 0 || ammo[i] == 0 || Playerai_PlayerHasAmmoForWeapon(brain->player, weapon) == 0) {
+        if (weapon < 0 || ammo[i] == 0 || Playerai_PlayerHasAmmoForWeapon(brain->brain.player, weapon) == 0) {
             continue;
         }
         if ((u32)weapon >= 2) {
-            switch (brain->player->record->difficulty) {
+            switch (brain->brain.player->record->difficulty) {
             case 1:
                 goto second;
             case 0:
@@ -2059,7 +2059,7 @@ void Nav_SelectAvailableWeapon(WeaponSelectBrain *brain, s32 *ammo) {
             case 2:
                 goto add;
             default:
-                brain->player->record->difficulty = 0;
+                brain->brain.player->record->difficulty = 0;
                 break;
             }
             if (*((WeaponInfo *)g_weaponInfoByType[weapon])->weaponClass == 1) {
@@ -2075,15 +2075,15 @@ void Nav_SelectAvailableWeapon(WeaponSelectBrain *brain, s32 *ammo) {
         }
     add:
         choices[count++] = weapon;
-        if (weapon == brain->player->selectedAction) {
+        if (weapon == brain->brain.player->selectedAction) {
             holding = 1;
         }
     }
     if (holding) {
-        if (brain->player->selectedAction == 4 && brain->player->gear == 2) {
+        if (brain->brain.player->selectedAction == 4 && brain->brain.player->gear == 2) {
             return;
         }
-        if (Particle_CountOwnerListOneEffects(g_actorParticleEffectSystem, brain->player) > 0) {
+        if (Particle_CountOwnerListOneEffects(g_actorParticleEffectSystem, brain->brain.player) > 0) {
             return;
         }
         if (Graphu64_NextRandom() % 100 >= 21) {
@@ -2094,9 +2094,9 @@ void Nav_SelectAvailableWeapon(WeaponSelectBrain *brain, s32 *ammo) {
         return;
     }
     pick = choices[Graphu64_NextRandom() % count];
-    brain->player->weapon = pick;
-    if (pick != brain->player->selectedAction) {
-        brain->switchTimer = 0;
+    brain->brain.player->weapon = pick;
+    if (pick != brain->brain.player->selectedAction) {
+        brain->brain.actionDelay = 0;
     }
 }
 
@@ -2108,7 +2108,7 @@ void Nav_SelectAvailableWeapon(WeaponSelectBrain *brain, s32 *ammo) {
  */
 int Nav_SelectWeaponFromFirstAmmoGroup(void *controller) {
     WeaponSelectBrain *brain = controller;
-    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->player->definition);
+    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->brain.player->definition);
     Nav_SelectAvailableWeapon(brain, definition->ammoGroups[0]);
     return 1;
 }
@@ -2121,7 +2121,7 @@ int Nav_SelectWeaponFromFirstAmmoGroup(void *controller) {
  */
 int Nav_SelectWeaponFromSecondAmmoGroup(void *controller) {
     WeaponSelectBrain *brain = controller;
-    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->player->definition);
+    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->brain.player->definition);
     Nav_SelectAvailableWeapon(brain, definition->ammoGroups[1]);
     return 1;
 }
@@ -2134,7 +2134,7 @@ int Nav_SelectWeaponFromSecondAmmoGroup(void *controller) {
  */
 int Nav_SelectWeaponFromThirdAmmoGroup(void *controller) {
     WeaponSelectBrain *brain = controller;
-    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->player->definition);
+    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->brain.player->definition);
     Nav_SelectAvailableWeapon(brain, definition->ammoGroups[2]);
     return 1;
 }
@@ -2147,7 +2147,7 @@ int Nav_SelectWeaponFromThirdAmmoGroup(void *controller) {
  */
 int Nav_SelectSecondAmmoGroupVariantOne(void *controller) {
     WeaponSelectBrain *brain = controller;
-    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->player->definition);
+    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->brain.player->definition);
     Nav_SelectAvailableWeapon(brain, definition->ammoGroups[1]);
     return 1;
 }
@@ -2160,7 +2160,7 @@ int Nav_SelectSecondAmmoGroupVariantOne(void *controller) {
  */
 int Nav_SelectSecondAmmoGroupVariantTwo(void *controller) {
     WeaponSelectBrain *brain = controller;
-    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->player->definition);
+    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->brain.player->definition);
     Nav_SelectAvailableWeapon(brain, definition->ammoGroups[1]);
     return 1;
 }
@@ -2288,7 +2288,7 @@ void Nav_UpdatePursuitStrafe(Player *actor) {
             Scaled_SetBehaviourState(brain, 12);
             return;
         }
-        route = ((Brain *)target->controller)->start;
+        route = ((Brain *)target->controller)->currentNode;
         if (brain->visible != 0) {
             if (Graphu64_GetSquaredDistance(&target->pos, &((Player *)brain->player)->pos) < 360000.0f) {
                 brain->combat = 3;
@@ -2341,7 +2341,7 @@ halt:
         }
         if (route != brain->node) {
             brain->node = route;
-            if (Route_GetRouteRelation(&g_navigationGraph, brain->start, route) == 0) {
+            if (Route_GetRouteRelation(&g_navigationGraph, brain->currentNode, route) == 0) {
                 Scaled_SetBehaviourState(brain, 1);
             }
         }
@@ -2364,7 +2364,7 @@ void Nav_UpdateRangedCombat(CloseAttackActor *actor) {
     CloseAttackActor *target;
     CloseAttackActor *targetActor;
     CloseAttackActor *playerValue;
-    CloseAttackBrain *brain;
+    Brain *brain;
     CVector3 *targetPosition;
     f32 squaredDistance;
     f32 approachThreshold;
@@ -2385,7 +2385,7 @@ void Nav_UpdateRangedCombat(CloseAttackActor *actor) {
     s32 unusedValue5;
     s32 unusedValue6;
 
-    brain = actor->self->brain;
+    brain = (Brain *)actor->record.linkedPlayer->controller;
     Nav_RunBehaviorHandler(brain);
     target = brain->target;routes = (char *)&g_navigationGraph;
     if (target != 0) {
@@ -2393,12 +2393,12 @@ void Nav_UpdateRangedCombat(CloseAttackActor *actor) {
             brain->visible = Scaled_HasLineOfSight(brain, target);
         }
         brain->frames += 1;
-        targetActor = brain->target->self;
-        ownStatusBits = brain->player->flags&0x3000;targetHasStatus = (targetActor->flags&0x3000)!=0;
+        targetActor = (CloseAttackActor *)brain->target->linkedPlayer;
+        ownStatusBits = brain->player->movementFlags&0x3000;targetHasStatus = (targetActor->record.movementFlags&0x3000)!=0;
         if (ownStatusBits && !targetHasStatus) {
             Scaled_SetBehaviourState(brain, 12);return;
         }
-        route = targetActor->brain->route;
+        route = ((Brain *)targetActor->record.controller)->currentNode;
         if (((NavigationPoint *)Portal_GetGraphPoint(routes, route))->flags & 0x400) {
             brain->target = 0;
             Nav_SelectPlayerState(brain);
@@ -2414,7 +2414,7 @@ void Nav_UpdateRangedCombat(CloseAttackActor *actor) {
                 brain->pattern = Graphu64_NextRandom() % 2;
                 brain->distance = (Graphu64_NextRandom() % 250000) + 360000;
             }
-            targetPosition = &targetActor->pos;
+            targetPosition = &targetActor->record.pos;
             Nav_SteerTowardPoint(brain, targetPosition, 2.0f, Scaled_UpdateDifficultyAimJitter(brain));
             squaredDistance = Graphu64_GetSquaredDistance(targetPosition, &brain->player->pos);
             approachThreshold = squaredDistance + 10000.0f;
@@ -2427,10 +2427,10 @@ void Nav_UpdateRangedCombat(CloseAttackActor *actor) {
             }
             if (distance < approachThreshold) {
 block_19:
-                probeSector = Wheel_GetDirectionSector(brain->player->yaw - 3.1415927f);
-                player = brain->player;
-                if ((player->slot % 2) == g_lightingBufferIndex) {
-                    Wheel_MeasureWheelClearance(player, probeSector);
+                probeSector = Wheel_GetDirectionSector(brain->player->heading - 3.1415927f);
+                player = (CloseAttackActor *)brain->player;
+                if ((player->record.slot % 2) == g_lightingBufferIndex) {
+                    Wheel_MeasureWheelClearance(&player->record, probeSector);
                 }
                 if (!(brain->clearance[probeSector] < 100.0f)) {
                     brain->player->forward = 1.0f;
@@ -2449,10 +2449,10 @@ block_23:
                 }
                 if (retreatThreshold < desiredSquaredDistance) {
 block_27:
-                    probeSector = Wheel_GetDirectionSector(brain->player->yaw);
-                    player = brain->player;
-                    if ((player->slot % 2) == g_lightingBufferIndex) {
-                        Wheel_MeasureWheelClearance(player, probeSector);
+                    probeSector = Wheel_GetDirectionSector(brain->player->heading);
+                    player = (CloseAttackActor *)brain->player;
+                    if ((player->record.slot % 2) == g_lightingBufferIndex) {
+                        Wheel_MeasureWheelClearance(&player->record, probeSector);
                     }
                     if (!(brain->clearance[probeSector] < 100.0f)) {
                         brain->player->forward = -1.0f;
@@ -2466,10 +2466,10 @@ block_31:
             }
             pattern = brain->pattern;
             if (pattern == 0) {
-                probeSector = Wheel_GetDirectionSector((brain->player->yaw - 3.1415927f) - 1.5707964f);
-                player = brain->player;
-                if ((player->slot % 2) == g_lightingBufferIndex) {
-                    Wheel_MeasureWheelClearance(player, probeSector);
+                probeSector = Wheel_GetDirectionSector((brain->player->heading - 3.1415927f) - 1.5707964f);
+                player = (CloseAttackActor *)brain->player;
+                if ((player->record.slot % 2) == g_lightingBufferIndex) {
+                    Wheel_MeasureWheelClearance(&player->record, probeSector);
                 }
                 if (!(brain->clearance[probeSector] < 100.0f)) {
                     brain->player->strafe = -strafeSpeed;
@@ -2477,10 +2477,10 @@ block_31:
                     goto block_41;
                 }
             } else if (pattern == 1) {
-                probeSector = Wheel_GetDirectionSector((brain->player->yaw - 3.1415927f) + 1.5707964f);
-                player = brain->player;
-                if ((player->slot % 2) == g_lightingBufferIndex) {
-                    Wheel_MeasureWheelClearance(player, probeSector);
+                probeSector = Wheel_GetDirectionSector((brain->player->heading - 3.1415927f) + 1.5707964f);
+                player = (CloseAttackActor *)brain->player;
+                if ((player->record.slot % 2) == g_lightingBufferIndex) {
+                    Wheel_MeasureWheelClearance(&player->record, probeSector);
                 }
                 if (brain->clearance[probeSector] < 100.0f) {
 block_41:
@@ -2492,12 +2492,12 @@ block_41:
             } else {
                 brain->player->strafe = 0.0f;
             }
-            brain->routeNodes[0] = -1;
+            brain->recentNodes[0] = -1;
             fireTimer = brain->fireTimer - 1;
             brain->fireTimer = fireTimer;
             if ((fireTimer == 0) && ((Graphu64_NextRandom() % 100) < (s32) difficultySetting)) {
-                playerValue = brain->player;
-                playerValue->buttons |= 0x10;
+                playerValue = (CloseAttackActor *)brain->player;
+                playerValue->record.actionFlags |= 0x10;
             }
             if (brain->fireTimer < 0) {
                 brain->fireTimer = ((Graphu64_NextRandom() % 2) + 2) * 15;
@@ -2510,7 +2510,7 @@ block_41:
         }
         if (route != brain->node) {
             brain->node = route;
-            if (Route_GetRouteRelation(routes, brain->route, route) == 0) {
+            if (Route_GetRouteRelation(routes, brain->currentNode, route) == 0) {
                 Scaled_SetBehaviourState(brain, 1);
             }
         }
@@ -2531,28 +2531,28 @@ void Nav_UpdateCloseCombat(CloseAttackActor *actor) {
     s32 ownStatusBits, targetHasStatus, probeSector, route;
     CloseAttackActor *player;
     CloseAttackActor *target;
-    CloseAttackBrain *brain;
+    Brain *brain;
     CVector3 *pos;
     f32 dist, near, far, range, speed, strafe;
     s32 pattern;
 
-    brain = actor->self->brain;
+    brain = (Brain *)actor->record.linkedPlayer->controller;
     Nav_RunBehaviorHandler(brain);
-    player = brain->target;
+    player = (CloseAttackActor *)brain->target;
     routes = (char *)&g_navigationGraph;
     if (player != 0) {
         if (!(brain->frames & 3)) {
             brain->visible = Scaled_HasLineOfSight(brain, player);
         }
         brain->frames += 1;
-        target = brain->target->self;
-        ownStatusBits = brain->player->flags & 0x3000;
-        targetHasStatus = (target->flags & 0x3000) != 0;
+        target = (CloseAttackActor *)brain->target->linkedPlayer;
+        ownStatusBits = brain->player->movementFlags & 0x3000;
+        targetHasStatus = (target->record.movementFlags & 0x3000) != 0;
         if (ownStatusBits && !targetHasStatus) {
             Scaled_SetBehaviourState(brain, 12);
             return;
         }
-        route = target->brain->route;
+        route = ((Brain *)target->record.controller)->currentNode;
         if (((NavigationPoint *)Portal_GetGraphPoint(routes, route))->flags & 0x400) {
             brain->target = 0;
             Nav_SelectPlayerState(brain);
@@ -2566,7 +2566,7 @@ void Nav_UpdateCloseCombat(CloseAttackActor *actor) {
                 brain->pattern = Graphu64_NextRandom() % 2;
                 brain->distance = Graphu64_NextRandom() % 32400 + 10000;
             }
-            pos = &target->pos;
+            pos = &target->record.pos;
             Nav_SteerTowardPoint(brain, pos, 2.0f, Scaled_UpdateDifficultyAimJitter(brain));
             dist = Graphu64_GetSquaredDistance(pos, &brain->player->pos);
             if (dist > 377487.3f) {
@@ -2584,10 +2584,10 @@ void Nav_UpdateCloseCombat(CloseAttackActor *actor) {
             }
             if (range < near) {
 fwd:
-                probeSector = Wheel_GetDirectionSector(brain->player->yaw - 3.1415927f);
-                player = brain->player;
-                if ((player->slot % 2) == g_lightingBufferIndex) {
-                    Wheel_MeasureWheelClearance(player, probeSector);
+                probeSector = Wheel_GetDirectionSector(brain->player->heading - 3.1415927f);
+                player = (CloseAttackActor *)brain->player;
+                if ((player->record.slot % 2) == g_lightingBufferIndex) {
+                    Wheel_MeasureWheelClearance(&player->record, probeSector);
                 }
                 if (!(brain->clearance[probeSector] < 100.0f)) {
                     brain->player->forward = 1.0f;
@@ -2606,10 +2606,10 @@ back_test:
                 }
                 if (far < range) {
 back:
-                    probeSector = Wheel_GetDirectionSector(brain->player->yaw);
-                    player = brain->player;
-                    if ((player->slot % 2) == g_lightingBufferIndex) {
-                        Wheel_MeasureWheelClearance(player, probeSector);
+                    probeSector = Wheel_GetDirectionSector(brain->player->heading);
+                    player = (CloseAttackActor *)brain->player;
+                    if ((player->record.slot % 2) == g_lightingBufferIndex) {
+                        Wheel_MeasureWheelClearance(&player->record, probeSector);
                     }
                     if (!(brain->clearance[probeSector] < 100.0f)) {
                         brain->player->forward = -1.0f;
@@ -2623,10 +2623,10 @@ stop:
             }
             pattern = brain->pattern;
             if (pattern == 0) {
-                probeSector = Wheel_GetDirectionSector((brain->player->yaw - 3.1415927f) - 1.5707964f);
-                player = brain->player;
-                if ((player->slot % 2) == g_lightingBufferIndex) {
-                    Wheel_MeasureWheelClearance(player, probeSector);
+                probeSector = Wheel_GetDirectionSector((brain->player->heading - 3.1415927f) - 1.5707964f);
+                player = (CloseAttackActor *)brain->player;
+                if ((player->record.slot % 2) == g_lightingBufferIndex) {
+                    Wheel_MeasureWheelClearance(&player->record, probeSector);
                 }
                 if (!(brain->clearance[probeSector] < 100.0f)) {
                     brain->player->strafe = -strafe;
@@ -2634,10 +2634,10 @@ stop:
                     goto halt;
                 }
             } else if (pattern == 1) {
-                probeSector = Wheel_GetDirectionSector((brain->player->yaw - 3.1415927f) + 1.5707964f);
-                player = brain->player;
-                if ((player->slot % 2) == g_lightingBufferIndex) {
-                    Wheel_MeasureWheelClearance(player, probeSector);
+                probeSector = Wheel_GetDirectionSector((brain->player->heading - 3.1415927f) + 1.5707964f);
+                player = (CloseAttackActor *)brain->player;
+                if ((player->record.slot % 2) == g_lightingBufferIndex) {
+                    Wheel_MeasureWheelClearance(&player->record, probeSector);
                 }
                 if (brain->clearance[probeSector] < 100.0f) {
 halt:
@@ -2649,9 +2649,9 @@ halt:
             } else {
                 brain->player->strafe = 0.0f;
             }
-            brain->routeNodes[0] = -1;
+            brain->recentNodes[0] = -1;
             if (--brain->fireTimer == 0 && (Graphu64_NextRandom() % 100) < (s32)speed) {
-                brain->player->buttons |= 0x10;
+                brain->player->actionFlags |= 0x10;
             }
             if (brain->fireTimer < 0) {
                 brain->fireTimer = ((Graphu64_NextRandom() % 1) + 2) * 15;
@@ -2664,7 +2664,7 @@ halt:
         }
         if (route != brain->node) {
             brain->node = route;
-            if (Route_GetRouteRelation(routes, brain->route, route) == 0) {
+            if (Route_GetRouteRelation(routes, brain->currentNode, route) == 0) {
                 Scaled_SetBehaviourState(brain, 1);
             }
         }
@@ -2688,16 +2688,16 @@ halt:
  * @param actor Player whose AI controller is updated.
  */
 void Nav_UpdateVisiblePursuit(Self *actor) {
-    BrainNavUpdateVisiblePursuit *brain;
+    Brain *brain;
     s32 ownStatusBits;
-    Self *target;
+    CloseAttackActor *target;
     s32 node;
     f32 speed;
     s32 probeSector;
     s32 roll;
     s32 targetHasStatus;
 
-    brain = actor->self->brain;
+    brain = (Brain *)actor->record.linkedPlayer->controller;
     Nav_RunBehaviorHandler(brain);
     if (brain->target == 0) {
         brain->target = 0;
@@ -2708,16 +2708,16 @@ void Nav_UpdateVisiblePursuit(Self *actor) {
         brain->visible = Scaled_HasLineOfSight(brain, brain->target);
     }
     brain->frames++;
-    target = brain->target->self;
-    ownStatusBits = brain->player->flags & 0x3000;
-    targetHasStatus = (target->flags & 0x3000) != 0;
+    target = (CloseAttackActor *)brain->target->linkedPlayer;
+    ownStatusBits = brain->player->movementFlags & 0x3000;
+    targetHasStatus = (target->record.movementFlags & 0x3000) != 0;
     if (ownStatusBits && !targetHasStatus) {
         Scaled_SetBehaviourState(brain, 12);
         return;
     }
-    node = target->brain->route;
+    node = ((Brain *)target->record.controller)->currentNode;
     if (brain->visible != 0) {
-        if (Graphu64_GetSquaredDistance(&target->pos, &brain->player->pos) < 360000.0f) {
+        if (Graphu64_GetSquaredDistance(&target->record.pos, &brain->player->pos) < 360000.0f) {
             brain->combat = 13;
             Scaled_SetBehaviourState(brain, 7);
             return;
@@ -2731,9 +2731,9 @@ void Nav_UpdateVisiblePursuit(Self *actor) {
                 brain->pattern = 2;
             }
         }
-        Nav_SteerTowardPoint(brain, &target->pos, 2.0f, Scaled_UpdateDifficultyAimJitter(brain));
+        Nav_SteerTowardPoint(brain, &target->record.pos, 2.0f, Scaled_UpdateDifficultyAimJitter(brain));
         if (brain->pattern == 0) {
-            probeSector = Wheel_GetDirectionSector(brain->player->yaw - 3.1415927f - 1.5707964f);
+            probeSector = Wheel_GetDirectionSector(brain->player->heading - 3.1415927f - 1.5707964f);
             if (brain->player->slot % 2 == g_lightingBufferIndex) {
                 Wheel_MeasureWheelClearance(brain->player, probeSector);
             }
@@ -2742,7 +2742,7 @@ void Nav_UpdateVisiblePursuit(Self *actor) {
             }
             brain->player->strafe = -speed;
         } else if (brain->pattern == 1) {
-            probeSector = Wheel_GetDirectionSector(brain->player->yaw - 3.1415927f + 1.5707964f);
+            probeSector = Wheel_GetDirectionSector(brain->player->heading - 3.1415927f + 1.5707964f);
             if (brain->player->slot % 2 == g_lightingBufferIndex) {
                 Wheel_MeasureWheelClearance(brain->player, probeSector);
             }
@@ -2756,7 +2756,7 @@ void Nav_UpdateVisiblePursuit(Self *actor) {
         } else {
             brain->player->strafe = 0.0f;
         }
-        brain->routeNodes[0] = -1;
+        brain->recentNodes[0] = -1;
         Portal_DispatchActorBehavior(brain);
     } else {
         brain->target = 0;
@@ -2764,7 +2764,7 @@ void Nav_UpdateVisiblePursuit(Self *actor) {
     }
     if (node != brain->node) {
         brain->node = node;
-        if (Route_GetRouteRelation(&g_navigationGraph, brain->route, node) == 0) {
+        if (Route_GetRouteRelation(&g_navigationGraph, brain->currentNode, node) == 0) {
             brain->target = 0;
             Scaled_SetBehaviourState(brain, 2);
         }
@@ -2780,8 +2780,8 @@ void Nav_UpdateVisiblePursuit(Self *actor) {
  */
 void Nav_InitPursuitStrafe(void *closeAttackActor) {
     CloseAttackActor *actor = closeAttackActor;
-    CloseAttackActor *level1 = actor->self;
-    CloseAttackBrain *inner = level1->brain;
+    CloseAttackActor *level1 = (CloseAttackActor *)actor->record.linkedPlayer;
+    Brain *inner = (Brain *)level1->record.controller;
     s32 r1, r2;
 
     inner->state = 0;
@@ -2803,8 +2803,8 @@ void Nav_InitPursuitStrafe(void *closeAttackActor) {
  * @param actor Player whose AI controller is reset.
  */
 void Nav_InitRangedCombat(CloseAttackActor *actor) {
-    CloseAttackActor *level1 = actor->self;
-    CloseAttackBrain *inner = level1->brain;
+    CloseAttackActor *level1 = (CloseAttackActor *)actor->record.linkedPlayer;
+    Brain *inner = (Brain *)level1->record.controller;
     s32 r1, r2, r3;
 
     inner->state = 0;
@@ -2830,8 +2830,8 @@ void Nav_InitRangedCombat(CloseAttackActor *actor) {
  * @param actor Player whose AI controller is reset.
  */
 void Nav_InitCloseCombat(CloseAttackActor *actor) {
-    CloseAttackActor *level1 = actor->self;
-    CloseAttackBrain *inner = level1->brain;
+    CloseAttackActor *level1 = (CloseAttackActor *)actor->record.linkedPlayer;
+    Brain *inner = (Brain *)level1->record.controller;
     s32 r1, r2, r3;
 
     inner->state = 0;
@@ -2859,8 +2859,8 @@ void Nav_InitCloseCombat(CloseAttackActor *actor) {
  * @param actor Player whose AI controller is reset.
  */
 void Nav_InitVisiblePursuit(CloseAttackActor *actor) {
-    CloseAttackActor *level1 = actor->self;
-    CloseAttackBrain *inner = level1->brain;
+    CloseAttackActor *level1 = (CloseAttackActor *)actor->record.linkedPlayer;
+    Brain *inner = (Brain *)level1->record.controller;
     s32 r1, r2;
 
     inner->state = 0;
@@ -2970,26 +2970,26 @@ void Nav_InitCombatTargetApproach(void *actor) {
  */
 void Nav_ApproachCombatTargetAlongRoute(CloseAttackActor *actor)
 {
-    CloseAttackBrain *state;
+    Brain *state;
     CloseAttackActor *peer;
     CloseAttackActor *peer_actor;
-    CloseAttackBrain *peer_state;
+    Brain *peer_state;
     s32 value;
 
-    state = actor->self->brain;
-    peer = state->target;
+    state = (Brain *)actor->record.linkedPlayer->controller;
+    peer = (CloseAttackActor *)state->target;
     if (peer == 0) {
         Nav_RunBehaviorHandler(state);
         return;
     }
 
-    peer_actor = peer->self;
-    peer_state = peer_actor->brain;
-    value = peer_state->route;
+    peer_actor = (CloseAttackActor *)peer->record.linkedPlayer;
+    peer_state = (Brain *)peer_actor->record.controller;
+    value = peer_state->currentNode;
     state->destination = value;
     if (value != state->node) {
         state->node = value;
-        if (!Route_GetRouteRelation(&g_navigationGraph, state->route, value)) {
+        if (!Route_GetRouteRelation(&g_navigationGraph, state->currentNode, value)) {
             Scaled_SetBehaviourState(state, 1);
             return;
         }
@@ -2998,9 +2998,9 @@ void Nav_ApproachCombatTargetAlongRoute(CloseAttackActor *actor)
     Nav_RunBehaviorHandler(state);
     Nav_SteerAlongRoute(state);
     Nav_UpdateTargetSteering(state);
-    if (Graphu64_GetSquaredDistance(&peer_actor->pos.x,
+    if (Graphu64_GetSquaredDistance(&peer_actor->record.pos.x,
                        &state->player->pos.x) < g_navigationFarthestDistanceAndArrivalLimits[1] ||
-        state->route == state->destination) {
+        state->currentNode == state->destination) {
         Scaled_SetBehaviourState(state, state->combat);
     }
 }
@@ -3013,10 +3013,10 @@ void Nav_ApproachCombatTargetAlongRoute(CloseAttackActor *actor)
  */
 void Nav_InitRetreatMovement(LevelActor *actor) {
     Player *level1 = actor->controller;
-    CloseAttackBrain *inner = level1->controller;
+    Brain *inner = level1->controller;
     inner->state = 0;
     Scaled_ResetBehaviorState(inner);
-    inner->reset2FC = 0;
+    inner->behaviorResetFlag = 0;
     inner->destination = -1;
 }
 
@@ -3030,11 +3030,11 @@ void Nav_InitRetreatMovement(LevelActor *actor) {
  */
 void Nav_UpdateRetreatMovement(void *actorObject)
 {
-    CloseAttackBrain *brain;
+    Brain *brain;
     CloseAttackActor *actor = actorObject;
     s32 previousDestination;
 
-    brain = actor->self->brain;
+    brain = (Brain *)actor->record.linkedPlayer->controller;
     if (brain->target == 0) {
         Nav_RunBehaviorHandler(brain);
         return;
@@ -3044,14 +3044,14 @@ void Nav_UpdateRetreatMovement(void *actorObject)
     if (previousDestination == -1) {
         Nav_SelectFarthestReachableNeighbor((AiController *)brain);
         if (brain->destination == previousDestination ||
-            brain->destination == brain->route) {
+            brain->destination == brain->currentNode) {
             Scaled_SetBehaviourState(brain, 4);
             return;
         }
     }
 
     if (g_navigationRetreatDistanceLimit < Graphu64_GetSquaredDistance(
-            &brain->target->self->pos.x,
+            &brain->target->linkedPlayer->pos.x,
             &brain->player->pos.x)) {
         Scaled_SetBehaviourState(brain, brain->combat);
         return;
@@ -3060,7 +3060,7 @@ void Nav_UpdateRetreatMovement(void *actorObject)
     Nav_RunBehaviorHandler(brain);
     Nav_SteerAlongRoute(brain);
     Nav_UpdateTargetSteering(brain);
-    if (brain->route == brain->destination) {
+    if (brain->currentNode == brain->destination) {
         brain->destination = -1;
     }
 }
@@ -3073,11 +3073,11 @@ void Nav_UpdateRetreatMovement(void *actorObject)
  */
 void Nav_InitNearbyUnrestrictedGoal(LevelActor *actor) {
     Player *level1 = actor->controller;
-    CloseAttackBrain *inner = level1->controller;
+    Brain *inner = level1->controller;
     inner->state = 0;
     inner->destination = -1;
     Scaled_ResetBehaviorState(inner);
-    inner->reset2FC = 0;
+    inner->behaviorResetFlag = 0;
 }
 
 /**
@@ -3184,7 +3184,7 @@ void Nav_SeekUnclaimedMarker(void *actorStorage) {
 void Nav_InitCarrierRoute(AiTarget *aiTarget) {
     AiController *controller;
     controller = aiTarget->player->controller;
-    ((CloseAttackBrain *)controller)->state = 0;
+    ((Brain *)controller)->state = 0;
     Scaled_ResetBehaviorState(controller);
     controller->behaviorResetFlag = 0;
 }
@@ -3425,7 +3425,7 @@ void Nav_UpdateObjectArrivalChase(RouteChaseActor *actor)
 void Nav_ResetObjectArrivalChase(void *actor) {
     void *brain;
     brain = (((struct Player *) ((s8 *) ((struct LevelActor *) ((s8 *) actor))->controller))->controller);
-    (((Brain *) ((s8 *) brain))->targetAux) = 0;
+    (((Brain *) ((s8 *) brain))->routeObject) = 0;
     (((Brain *) ((s8 *) brain))->arrived) = 0;
     (((Brain *) ((s8 *) brain))->state) = 0;
     Scaled_ResetBehaviorState(brain);

@@ -9,7 +9,7 @@
  * @param actor Player whose AI controller is reset.
  */
 void Nav_InitPursuitStrafe(CloseAttackActor *actor) {
-    CloseAttackBrain *brain = actor->self->brain;
+    Brain *brain = (Brain *)actor->record.linkedPlayer->controller;
     brain->state = 0;
     Scaled_ResetBehaviorState(brain);
     brain->timer = Graphu64_NextRandom() % 4 + 12;
@@ -25,7 +25,7 @@ void Nav_InitPursuitStrafe(CloseAttackActor *actor) {
  * @param actor Player whose AI controller is reset.
  */
 void Nav_InitRangedCombat(CloseAttackActor *actor) {
-    CloseAttackBrain *brain = actor->self->brain;
+    Brain *brain = (Brain *)actor->record.linkedPlayer->controller;
     brain->state = 0;
     Scaled_ResetBehaviorState(brain);
     brain->timer = Graphu64_NextRandom() % 4 + 12;
@@ -45,7 +45,7 @@ void Nav_InitRangedCombat(CloseAttackActor *actor) {
  * @param actor Player whose AI controller is reset.
  */
 void Nav_InitCloseCombat(CloseAttackActor *actor) {
-    CloseAttackBrain *brain = actor->self->brain;
+    Brain *brain = (Brain *)actor->record.linkedPlayer->controller;
     brain->state = 0;
     brain->timer = Graphu64_NextRandom() % 4 + 2;
     brain->pattern = Graphu64_NextRandom() % 2;
@@ -65,8 +65,8 @@ void Nav_InitCloseCombat(CloseAttackActor *actor) {
  * @param actor Player whose AI controller is reset.
  */
 void Nav_InitVisiblePursuit(CloseAttackActor *actor) {
-    CloseAttackActor *level1 = actor->self;
-    CloseAttackBrain *inner = level1->brain;
+    CloseAttackActor *level1 = (CloseAttackActor *)actor->record.linkedPlayer;
+    Brain *inner = (Brain *)level1->record.controller;
     s32 r1, r2;
 
     inner->state = 0;

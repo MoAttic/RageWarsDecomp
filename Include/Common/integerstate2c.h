@@ -3,22 +3,8 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/aiprofile.h"
-struct CountedEffectActionConfig;
-struct CountedEffectActionState;
-struct CountedEffectActionConfig;
-/**
- * @behavior Tuning values of the counted effect action, giving the base and spread of the first and second wait times.
- */
-struct CountedEffectActionConfig {
-    char pad0[0x8];
-    s32 firstWaitBase;
-    char pad8[0xC - 0x8 - sizeof(s32)];
-    s32 firstWaitSpread;
-    char padC[0x24 - 0xC - sizeof(s32)];
-    s32 secondWaitBase;
-    char pad24[0x28 - 0x24 - sizeof(s32)];
-    s32 secondWaitSpread;
-};
+struct AiConfig;
+struct Brain;
 
 
 extern float g_actionBurstRestartRandomRange;
@@ -63,23 +49,6 @@ extern float g_difficultyAimNegativeJitter;
 extern float g_aiCharacterSettingBaseScale;
 
 extern float g_aiAttackRangeEasyScale;
-
-struct CountedEffectActionState;
-/**
- * @behavior Controller state read by the counted effect action, holding the target view, effect count shortfall flag, action flag frames, phase countdown and wait timer.
- */
-struct CountedEffectActionState {
-    char pad0[0x64];
-    char * targetView;
-    char pad64[0x23C - 0x64 - sizeof(char*)];
-    s32 effectCountShortfallFlag;
-    char pad23C[0x240 - 0x23C - sizeof(s32)];
-    s32 actionFlagFrames;
-    char pad240[0x2E4 - 0x240 - sizeof(s32)];
-    s32 phaseCountdown;
-    char pad2E4[0x2E8 - 0x2E4 - sizeof(s32)];
-    s32 waitTimer;
-};
 
 extern float g_aiAggressionEasyScale;
 
@@ -131,8 +100,6 @@ struct Shared_Arg0 {
 extern float g_alternatingActionWaitRandomScale;
 
 
-struct CountedEffectActionState;
-typedef struct CountedEffectActionState CountedEffectActionState;
 
 extern float g_meterActionChanceBase;
 
@@ -178,6 +145,7 @@ struct Shared_WeaponSlot;
 
 struct AiController;
 struct AiConfig;
+struct Brain;
 extern void Portal_UpdateAlternatingActionBursts(struct AiController *controller, struct AiConfig *aiConfig);
 
 extern void Portal_InitializeRandomActionSettings(void *object, void *settings);
@@ -193,8 +161,6 @@ extern float g_portalEngagementScale;
 extern float g_aiAggressionHardScale;
 
 
-struct CountedEffectActionConfig;
-typedef struct CountedEffectActionConfig CountedEffectActionConfig;
 
 
 extern float g_actionBurstAlternateAngleLimit;
@@ -209,7 +175,7 @@ extern void Portal_UpdateMeterGatedActionBurst(void *object, void *settings);
 
 
 
-extern void Portal_UpdateCountedEffectAction(struct CountedEffectActionState *controller, struct CountedEffectActionConfig *config);
+extern void Portal_UpdateCountedEffectAction(struct Brain *controller, struct AiConfig *config);
 
 extern float g_alternatingActionTargetRange;
 

@@ -201,16 +201,16 @@ int Wheel_AdvanceWheelProbe(WheelProbeClipState *probe) {
     if (probe == 0) {
         return 1;
     }
-    if (probe->clip == 0) {
+    if (probe->brain.player == 0) {
         return 1;
     }
-    if (probe->frame < 8) {
-        Wheel_MeasureWheelReach(probe->clip, probe->frame);
-        Wheel_MeasureWheelClearance(probe->clip, probe->frame);
-        probe->frame++;
+    if (probe->brain.wheelRay < 8) {
+        Wheel_MeasureWheelReach(probe->brain.player, probe->brain.wheelRay);
+        Wheel_MeasureWheelClearance(probe->brain.player, probe->brain.wheelRay);
+        probe->brain.wheelRay++;
         return 0;
     }
-    probe->frame = 0;
+    probe->brain.wheelRay = 0;
     return 1;
 }
 

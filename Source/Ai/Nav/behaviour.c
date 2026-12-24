@@ -60,13 +60,13 @@ void Nav_RunBehaviorHandler(void *aiController) {
 void Nav_ResetWheelProbeState(struct WheelProbeState *player) {
     u32 i;
 
-    if (player != 0 && player->active != 0) {
+    if (player != 0 && player->brain.player != 0) {
         for (i = 0; i < 8; i++) {
-            player->first[i] = g_behaviorInitialPlayerDistance;
-            player->second[i] = g_behaviorInitialPlayerDistance;
+            player->brain.reach[i] = g_behaviorInitialPlayerDistance;
+            player->brain.clearance[i] = g_behaviorInitialPlayerDistance;
         }
-        player->timer = 0;
-        player->ready = 1;
-        player->level = g_behaviorInitialPlayerLevel;
+        player->brain.wheelRay = 0;
+        player->brain.wheelReady = 1;
+        player->brain.wheelLength = g_behaviorInitialPlayerLevel;
     }
 }

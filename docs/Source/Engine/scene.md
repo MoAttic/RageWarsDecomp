@@ -2295,6 +2295,841 @@ Parameters:
 
 Returns: 0xFF when it qualifies, otherwise 0.
 
+### Scene_FindLightVolumes
+
+```c
+void Scene_FindLightVolumes(Shared_World *world, CVector3 *point, SceneLightVolume **volumes, s32 *total);
+```
+
+No docblock yet.
+
+### sampleDot
+
+```c
+static inline f32 sampleDot(CVector3 *a, f32 *b, s32 index);
+```
+
+No docblock yet.
+
+### Scene_SampleVolumeLighting
+
+```c
+void Scene_SampleVolumeLighting(SceneLightVolume **volumes, s32 count, CVector3 *position, Shared_ParticleLighting *lighting);
+```
+
+No docblock yet.
+
+### Scene_UpdateMovementTriggers
+
+```c
+void Scene_UpdateMovementTriggers(Shared_World *world, LevelActor *actor, CVector3 *before, CVector3 *after);
+```
+
+Fires the movement triggers an actor crosses between two positions.
+
+Behavior:
+
+- Only actors of kinds 11 and 1 trip triggers. Kind 6 triggers are rings that fire on crossing the enter radius inward or the exit radius outward. Kinds 10 and 7 fire inside their radius while the two actors overlap in height, and kind 10 asks for its message first. Distances are measured in the xz plane.
+
+Parameters:
+
+- `world`: World that lists the triggers.
+- `actor`: Actor that moved.
+- `before`: Position before the move.
+- `after`: Position after the move.
+
+### transitionId
+
+```c
+static inline s32 transitionId(Shared_World *scene);
+```
+
+No docblock yet.
+
+### Scene_UpdateSelectionTransition
+
+```c
+void Scene_UpdateSelectionTransition(Shared_World *scene);
+```
+
+No docblock yet.
+
+### copyLevelName
+
+```c
+static inline void copyLevelName(Shared_World *world, s32 level, char *out, s32 limit);
+```
+
+No docblock yet.
+
+### findLevelChallenge
+
+```c
+static inline LevelChallenge *findLevelChallenge(Shared_World *world, s32 level);
+```
+
+No docblock yet.
+
+### Scene_ShowResultsGoal
+
+```c
+void Scene_ShowResultsGoal(void);
+```
+
+No docblock yet.
+
+### Scene_GetLinkedResourceSection
+
+```c
+char *Scene_GetLinkedResourceSection(Shared_World *world, s32 resourceId);
+```
+
+No docblock yet.
+
+### Scene_GetStridedWorldRecord
+
+```c
+void *Scene_GetStridedWorldRecord(struct Shared_World *object, int index);
+```
+
+Return an indexed record from the table.
+
+### Scene_DrawOpaqueActors
+
+```c
+void Scene_DrawOpaqueActors(Shared_World *scene, void *camera);
+```
+
+No docblock yet.
+
+### Scene_DrawWorldParticles
+
+```c
+void Scene_DrawWorldParticles(s32 world, s32 view);
+```
+
+No docblock yet.
+
+### Scene_FindModelIdIndex
+
+```c
+s32 Scene_FindModelIdIndex(struct Shared_World *world, s32 modelId);
+```
+
+No docblock yet.
+
+### Scene_GetModelIdAtIndex
+
+```c
+int Scene_GetModelIdAtIndex(Shared_World *world, int modelIndex);
+```
+
+No docblock yet.
+
+### find
+
+```c
+static inline s32 find(SceneModelIdTable *table,u16 id);
+```
+
+No docblock yet.
+
+### Scene_ChangeInstanceModel
+
+```c
+void Scene_ChangeInstanceModel(Shared_World *modelBank,ObjectSceneChangeInstanceModel *draw,s32 modelId,s32 extra);
+```
+
+No docblock yet.
+
+### Scene_GetModelRecordByIndexPointer
+
+```c
+void *Scene_GetModelRecordByIndexPointer(Shared_World *world, u16 *modelIndex);
+```
+
+No docblock yet.
+
+### Scene_GetModelSectionTwoIndex
+
+```c
+u32 Scene_GetModelSectionTwoIndex(Shared_World *world, s32 modelId);
+```
+
+No docblock yet.
+
+### Scene_GetModelSectionTwoRecord
+
+```c
+s32 Scene_GetModelSectionTwoRecord(Shared_World *world, s32 modelId);
+```
+
+No docblock yet.
+
+### Scene_SetSecondaryLevelBit
+
+```c
+void Scene_SetSecondaryLevelBit(struct Shared_World *world, s32 index, s32 bitIndex, s32 enabled);
+```
+
+No docblock yet.
+
+### Scene_EmptyHandlerAfterSetSecondaryLevelBit
+
+```c
+void Scene_EmptyHandlerAfterSetSecondaryLevelBit(void);
+```
+
+No docblock yet.
+
+### Scene_SetCurrentSecondaryLevelBit
+
+```c
+void Scene_SetCurrentSecondaryLevelBit(struct Shared_World *world, s32 bitIndex, s32 enabled);
+```
+
+No docblock yet.
+
+### Scene_TestCurrentSecondaryLevelBit
+
+```c
+s32 Scene_TestCurrentSecondaryLevelBit(struct Shared_World *world, s32 bitIndex);
+```
+
+No docblock yet.
+
+### Scene_SetLevelActorStateBit
+
+```c
+void Scene_SetLevelActorStateBit(void *world, s32 index, s32 actorIndex, s32 enabled);
+```
+
+No docblock yet.
+
+### Scene_SetRecordBitForLevel
+
+```c
+void Scene_SetRecordBitForLevel(Shared_World *worldState, s32 index, s32 recordBitIndex, s32 enabled);
+```
+
+No docblock yet.
+
+### Scene_SetLevelRecordStateBit
+
+```c
+void Scene_SetLevelRecordStateBit(void *world, struct ObjB *levelBitRecord, s32 recordIndex);
+```
+
+No docblock yet.
+
+### Scene_TestLevelRecordStateBit
+
+```c
+s32 Scene_TestLevelRecordStateBit(void *world, struct ObjB *levelBitRecord);
+```
+
+No docblock yet.
+
+### Scene_SetTriggerBitForLevel
+
+```c
+void Scene_SetTriggerBitForLevel(Shared_World *worldState, s32 index, s32 triggerBitIndex, s32 enabled);
+```
+
+No docblock yet.
+
+### Scene_SetTriggerStateBit
+
+```c
+void Scene_SetTriggerStateBit(void *world, void *trigger, s32 triggerIndex);
+```
+
+No docblock yet.
+
+### Scene_TestTriggerStateBit
+
+```c
+s32 Scene_TestTriggerStateBit(Shared_World *world, WorldTrigger *trigger);
+```
+
+No docblock yet.
+
+### Scene_GetTriggerCounterById
+
+```c
+s32 Scene_GetTriggerCounterById(Shared_World *counterOwner, s32 counterId);
+```
+
+No docblock yet.
+
+### Scene_DecrementTriggerCounter
+
+```c
+void Scene_DecrementTriggerCounter(struct Shared_World *world, s32 triggerIndex);
+```
+
+No docblock yet.
+
+### Scene_TestTriggerCounterZero
+
+```c
+s32 Scene_TestTriggerCounterZero(struct Shared_World *world, s32 triggerIndex);
+```
+
+No docblock yet.
+
+### Scene_RequestBinaryResourceByKey
+
+```c
+void *Scene_RequestBinaryResourceByKey(Shared_World *world, s32 resourceId, s32 mode, s32 direct);
+```
+
+No docblock yet.
+
+### Scene_StartWorldEffect
+
+```c
+s32 Scene_StartWorldEffect(Shared_World *world, s32 id, s32 flags, s32 extra);
+```
+
+No docblock yet.
+
+### Scene_SpawnUnrotatedEffect
+
+```c
+void Scene_SpawnUnrotatedEffect(s32 worldAddress, s32 ownerId, Triple position, s32 modelId, f32 lifetime);
+```
+
+No docblock yet.
+
+### Scene_ResolveFloorPolygon
+
+```c
+void *Scene_ResolveFloorPolygon(Triangle *triangle, CVector3 *position);
+```
+
+No docblock yet.
+
+### Scene_FindSwitchByDefinitionId
+
+```c
+LevelActor *Scene_FindSwitchByDefinitionId(Shared_World *world, s32 id);
+```
+
+No docblock yet.
+
+### Scene_LocateTextureResource
+
+```c
+void Scene_LocateTextureResource(void *world, s32 sectionIndex, s32 *resourceAddressOutput, s32 *sectionSizeOut);
+```
+
+No docblock yet.
+
+### Scene_GetIndexedModelResource
+
+```c
+s32 Scene_GetIndexedModelResource(Shared_World *world, s32 type);
+```
+
+No docblock yet.
+
+### Scene_FindAlternateTriggerRange
+
+```c
+s32 Scene_FindAlternateTriggerRange(Shared_World *world, u16 *triggerIds, s32 *firstIndex, s32 *lastIndex);
+```
+
+No docblock yet.
+
+### Scene_FindActorTriggerRange
+
+```c
+void Scene_FindActorTriggerRange(Shared_World *world, LevelActor *levelActor, s32 *firstIndex, s32 *lastIndex);
+```
+
+No docblock yet.
+
+### Scene_ActivateTriggersOfKind
+
+```c
+void Scene_ActivateTriggersOfKind(Shared_World *world, s32 triggerKind);
+```
+
+No docblock yet.
+
+### Scene_TestTriggerKindFlags
+
+```c
+s32 Scene_TestTriggerKindFlags(Shared_World *object, s32 type);
+```
+
+No docblock yet.
+
+### Scene_DispatchSecondaryTriggersOfKind
+
+```c
+void Scene_DispatchSecondaryTriggersOfKind(Shared_World *world, s32 triggerKind);
+```
+
+No docblock yet.
+
+### Scene_QueueTriggerTimer
+
+```c
+s32 Scene_QueueTriggerTimer(Shared_World *world, WorldTrigger *trigger);
+```
+
+No docblock yet.
+
+### Scene_UpdateTriggerTimers
+
+```c
+void Scene_UpdateTriggerTimers(Shared_World *world);
+```
+
+No docblock yet.
+
+### worldHasLightVolumes
+
+```c
+static inline s32 worldHasLightVolumes(Shared_World *world);
+```
+
+No docblock yet.
+
+### Scene_SampleWorldLighting
+
+```c
+void Scene_SampleWorldLighting(Shared_World *world, CVector3 *position, Shared_ParticleLighting *out);
+```
+
+No docblock yet.
+
+### Scene_FindTypeFourteenActorByDefinitionId
+
+```c
+LevelActor *Scene_FindTypeFourteenActorByDefinitionId(Shared_World *world, s32 id);
+```
+
+No docblock yet.
+
+### Scene_FindNearestObjectToFirstPlayer
+
+```c
+Player *Scene_FindNearestObjectToFirstPlayer(Shared_World *world);
+```
+
+No docblock yet.
+
+### Scene_RegisterActorInSceneLists
+
+```c
+void Scene_RegisterActorInSceneLists(Shared_World *world, LevelActor *object);
+```
+
+No docblock yet.
+
+### Scene_FindNearestMatchingActor
+
+```c
+LevelActor *Scene_FindNearestMatchingActor(Shared_World *world, LevelActor *self, s32 team, s32 kind, s32 activeOnly);
+```
+
+No docblock yet.
+
+### Scene_FindNearestListedEntry
+
+```c
+LevelActor *Scene_FindNearestListedEntry(Shared_World *owner, LevelActor *pos);
+```
+
+No docblock yet.
+
+### Scene_ResolveActorLinkGroup
+
+```c
+LevelActor *Scene_ResolveActorLinkGroup(Shared_World *obj, int id);
+```
+
+No docblock yet.
+
+### Scene_ClearActorLinksById
+
+```c
+void Scene_ClearActorLinksById(Shared_World *scene, s32 linkId);
+```
+
+No docblock yet.
+
+### Scene_ApplyDamageToTypeOneActors
+
+```c
+void Scene_ApplyDamageToTypeOneActors(Shared_World *world, s32 damage, s32 flags);
+```
+
+No docblock yet.
+
+### Scene_SetTypeThreeActorStateBits
+
+```c
+void Scene_SetTypeThreeActorStateBits(Shared_World *world);
+```
+
+No docblock yet.
+
+### Scene_ClearTypeThreeActorStateBits
+
+```c
+void Scene_ClearTypeThreeActorStateBits(Shared_World *world);
+```
+
+No docblock yet.
+
+### Scene_GetEffectCurveRecord
+
+```c
+void *Scene_GetEffectCurveRecord(Shared_World *world, s32 index);
+```
+
+Return an indexed record from the world's strided table.
+
+### CScene_StartEventClips
+
+```c
+void CScene_StartEventClips(Shared_World *scene,s32 resource,s32 group,Triple pos,f32 firstValue,f32 secondValue);
+```
+
+No docblock yet.
+
+### Scene_GetActorDefinition
+
+```c
+void *Scene_GetActorDefinition(void *world, s32 index);
+```
+
+No docblock yet.
+
+### Scene_FindActorDefinition
+
+```c
+void *Scene_FindActorDefinition(Shared_World *world, s32 selection, s32 modelKind);
+```
+
+No docblock yet.
+
+### Scene_CollectMatchingLevelActors
+
+```c
+s32 Scene_CollectMatchingLevelActors(Shared_World *container, s32 key0, s32 key1, s32 key2, LevelActor **out, s32 max);
+```
+
+No docblock yet.
+
+### Scene_DrawTransitionColorOverlay
+
+```c
+void Scene_DrawTransitionColorOverlay(Shared_World *world);
+```
+
+No docblock yet.
+
+### Scene_GetPlatformRoute
+
+```c
+char *Scene_GetPlatformRoute(void *world, s32 index);
+```
+
+No docblock yet.
+
+### Scene_GetPlatformRoutePoint
+
+```c
+void *Scene_GetPlatformRoutePoint(Shared_World *world, s32 routeIndex, s32 pointIndex);
+```
+
+No docblock yet.
+
+### Scene_FindNearestRouteFrame
+
+```c
+s32 Scene_FindNearestRouteFrame(Shared_World *worldPointer, s32 routeIndex, void *queryPosition);
+```
+
+No docblock yet.
+
+### Scene_CopyLevelName
+
+```c
+void Scene_CopyLevelName(Shared_World *world, s32 type, void *levelName, s32 maximumBytes);
+```
+
+No docblock yet.
+
+### Scene_GetBlLevelData
+
+```c
+void *Scene_GetBlLevelData(Shared_World *world, s32 record);
+```
+
+No docblock yet.
+
+### Scene_ReleaseCachedGeometry
+
+```c
+void Scene_ReleaseCachedGeometry(Shared_World *world);
+```
+
+No docblock yet.
+
+### Scene_CollectVisibleEffects
+
+```c
+void Scene_CollectVisibleEffects(s32 results);
+```
+
+No docblock yet.
+
+### Scene_ClearTransparentInstanceCount
+
+```c
+void Scene_ClearTransparentInstanceCount(void *object);
+```
+
+Clear the object field.
+
+### Scene_ClearSceneObjectCounts
+
+```c
+void Scene_ClearSceneObjectCounts(Shared_World *object);
+```
+
+Clear the scene counters and linked state fields.
+
+### Scene_UpdateStaticEventInstances
+
+```c
+void Scene_UpdateStaticEventInstances(Shared_World *scene);
+```
+
+No docblock yet.
+
+### Scene_GetLevelActorIndex
+
+```c
+s32 Scene_GetLevelActorIndex(void *container, void *actorStorage);
+```
+
+No docblock yet.
+
+### Scene_FindSelectedTriggerRange
+
+```c
+void Scene_FindSelectedTriggerRange(Shared_World *world, s32 useAlternateRecords, s32 group, s32 *recordsOutput, s32 *countOutput);
+```
+
+No docblock yet.
+
+### Scene_UnlockActiveSectionResources
+
+```c
+void Scene_UnlockActiveSectionResources(Shared_World *owner);
+```
+
+No docblock yet.
+
+### Scene_ResetTransitionViewport
+
+```c
+void Scene_ResetTransitionViewport(void);
+```
+
+No docblock yet.
+
+### Scene_CacheBlLevelData
+
+```c
+void Scene_CacheBlLevelData(Shared_World *world, s32 sectionIndex);
+```
+
+No docblock yet.
+
+### Scene_ReleaseCachedLevelData
+
+```c
+void Scene_ReleaseCachedLevelData(Shared_World *world);
+```
+
+No docblock yet.
+
+### Scene_AccessLevelStateSection
+
+```c
+void Scene_AccessLevelStateSection(struct Shared_World *world, s32 usePrimaryLevels, s32 index, s32 levelIndex);
+```
+
+No docblock yet.
+
+### Scene_SetSelectedLevelStateBit
+
+```c
+void Scene_SetSelectedLevelStateBit(struct Shared_World *world, s32 usePrimaryLevels, s32 index, s32 levelIndex, s32 bitIndex, s32 enabled);
+```
+
+No docblock yet.
+
+### Scene_TestSelectedLevelStateBit
+
+```c
+s32 Scene_TestSelectedLevelStateBit(struct Shared_World *world, s32 usePrimaryLevels, s32 index, s32 levelIndex, s32 bitIndex);
+```
+
+No docblock yet.
+
+### Scene_TestSecondaryLevelBit
+
+```c
+s32 Scene_TestSecondaryLevelBit(Shared_World *worldStorage, s32 index, s32 bitIndex);
+```
+
+No docblock yet.
+
+### Scene_TestActorBitForLevel
+
+```c
+s32 Scene_TestActorBitForLevel(Shared_World *world, s32 index, s32 actorIndex);
+```
+
+No docblock yet.
+
+### Scene_TestRecordBitForLevel
+
+```c
+s32 Scene_TestRecordBitForLevel(Shared_World *world, s32 index, s32 recordIndex);
+```
+
+No docblock yet.
+
+### Scene_TestTriggerBitForLevel
+
+```c
+s32 Scene_TestTriggerBitForLevel(Shared_World *world, s32 index, s32 triggerIndex);
+```
+
+No docblock yet.
+
+### Scene_GetTriggerCounterAddress
+
+```c
+s32 Scene_GetTriggerCounterAddress(Shared_World *world, s32 triggerIndex);
+```
+
+No docblock yet.
+
+### Scene_SwapDistanceSortEntries
+
+```c
+void Scene_SwapDistanceSortEntries(WorldSortEntry *left, WorldSortEntry *right);
+```
+
+No docblock yet.
+
+### Scene_CompareDistanceAscending
+
+```c
+s32 Scene_CompareDistanceAscending(WorldSortEntry *left, WorldSortEntry *right);
+```
+
+No docblock yet.
+
+### Scene_CompareDistanceDescending
+
+```c
+s32 Scene_CompareDistanceDescending(WorldSortEntry *left, WorldSortEntry *right);
+```
+
+No docblock yet.
+
+### Scene_CollectTypeFourteenActors
+
+```c
+void Scene_CollectTypeFourteenActors(Shared_World *world);
+```
+
+No docblock yet.
+
+### Scene_FindTrackedActors
+
+```c
+void Scene_FindTrackedActors(Shared_World *world);
+```
+
+No docblock yet.
+
+### Scene_CollectSecondarySpecialActors
+
+```c
+void Scene_CollectSecondarySpecialActors(Shared_World *scene);
+```
+
+No docblock yet.
+
+### Scene_RemapFourBitImagePixels
+
+```c
+void Scene_RemapFourBitImagePixels(void *cacheContext, void *table, u8 *remap);
+```
+
+No docblock yet.
+
+### Scene_UnpackImagesWithLowBoost
+
+```c
+void Scene_UnpackImagesWithLowBoost(void *cacheContext, void **resource);
+```
+
+No docblock yet.
+
+### Scene_UnpackImagesWithHighBoost
+
+```c
+void Scene_UnpackImagesWithHighBoost(void *cacheContext, void **resource);
+```
+
+No docblock yet.
+
+### Scene_TestSectorSectionTwoEntries
+
+```c
+s32 Scene_TestSectorSectionTwoEntries(Shared_World *world);
+```
+
+No docblock yet.
+
+### Scene_GetStridedActorRecord
+
+```c
+void *Scene_GetStridedActorRecord(struct Shared_World *object, int index);
+```
+
+Return an indexed record from the table.
+
+### Scene_TestNearbyActiveActor
+
+```c
+s32 Scene_TestNearbyActiveActor(LevelActor *actor, CVector3 *rightVector);
+```
+
+No docblock yet.
+
+### Scene_ClassifyNearbySpecialActor
+
+```c
+s32 Scene_ClassifyNearbySpecialActor(LevelActor *player, CVector3 *rightVector);
+```
+
+No docblock yet.
+
 ---
 
 ## Related

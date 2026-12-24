@@ -14,11 +14,11 @@ Source: `Include/Game/weaponselect.h`
 struct WeaponSelectBrain
 ```
 
-Brain fields used to select a weapon.
+The brain as weapon selection sees it.
 
 Behavior:
 
-- Weapon selection reads the player and the switch timer through this layout.
+- Selection MUST reset the action delay when it picks another weapon.
 
 ## Functions
 
@@ -28,6 +28,6 @@ None.
 
 ## Related
 
-- Uses: [types](../types.md)
+- Uses: [brain](../Common/brain.md), [types](../types.md)
 - Used By: [nav](../../Source/Ai/nav.md)
 - Related Blobs: none
