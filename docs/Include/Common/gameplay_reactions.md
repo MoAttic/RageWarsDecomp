@@ -14,11 +14,11 @@ Source: `Include/Common/gameplay_reactions.h`
 struct CDamageInfo_t (typedef CDamageInfo)
 ```
 
-No docblock yet.
+Damage request handed to a damage hook.
 
 Behavior:
 
-- Damage request describing the target actor, hit count, damage radius, flags and the shield node involved.
+- Damage events fill it and the victim hook reads the target, hits, radius, flags and shield.
 
 ### struct Shared_ReactionObjectKind
 
@@ -26,11 +26,11 @@ Behavior:
 struct Shared_ReactionObjectKind
 ```
 
-No docblock yet.
+Leading bytes of a level actor that classify it.
 
 Behavior:
 
-- Object classification pair holding the category byte and the type half word of an actor.
+- Damage code reads category (1 player, 2 effect) and the type of the actor.
 
 ### struct Shared_ReactionActor
 
@@ -38,11 +38,11 @@ Behavior:
 struct Shared_ReactionActor
 ```
 
-No docblock yet.
+Level actor as seen by damage and reaction code.
 
 Behavior:
 
-- Actor view used for reaction selection, holding its object kind, position, heading, height, team, flags, owner, health and player link.
+- Damage events read its kind, position, heading, height and owner, and store health and flags.
 
 ### struct Shared_ReactionPlayer
 
@@ -50,11 +50,11 @@ Behavior:
 struct Shared_ReactionPlayer
 ```
 
-No docblock yet.
+Player record as seen by damage and reaction code.
 
 Behavior:
 
-- Player view used for reactions, holding position, damage state, health, kill history, last killer, reaction timers, message slots and bot record link.
+- Damage and kill handling reads and updates health, timers, kill history and messages.
 
 ### struct Shared_ReactionFlags
 
@@ -62,47 +62,11 @@ Behavior:
 struct Shared_ReactionFlags
 ```
 
-No docblock yet.
+Attributes of a level model record.
 
 Behavior:
 
-- Partial view of a reaction record exposing its height, flag words and the mask of enabled effect objects.
-
-### struct Shared_ReactionPlayerIndex
-
-```c
-struct Shared_ReactionPlayerIndex
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a player that exposes the profile index used to look up its statistics.
-
-### struct Shared_ReactionStatistics
-
-```c
-struct Shared_ReactionStatistics
-```
-
-No docblock yet.
-
-Behavior:
-
-- Per player match statistics holding deaths, score, special and normal kill and death counts, name, human flag and team.
-
-### struct Shared_ReactionPlayerRecord
-
-```c
-struct Shared_ReactionPlayerRecord
-```
-
-No docblock yet.
-
-Behavior:
-
-- Bot record holding the search node key, the attacker memory countdown and a pointer to the last attacker.
+- Sky effects read height, flags and mask; damage code reads flags52.
 
 ## Functions
 

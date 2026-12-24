@@ -113,7 +113,7 @@
   - [game_session](Include/Common/game_session.md): 1 type, 0 functions
   - [gameplay_camera](Include/Common/gameplay_camera.md): 12 types, 0 functions
   - [gameplay_movement](Include/Common/gameplay_movement.md): 10 types, 1 function
-  - [gameplay_reactions](Include/Common/gameplay_reactions.md): 8 types, 0 functions
+  - [gameplay_reactions](Include/Common/gameplay_reactions.md): 5 types, 0 functions
   - [gameplay_settings](Include/Common/gameplay_settings.md): 1 type, 0 functions
   - [gameplay_sound_table](Include/Common/gameplay_sound_table.md): 1 type, 3 functions
   - [gameplay_transition](Include/Common/gameplay_transition.md): 3 types, 0 functions

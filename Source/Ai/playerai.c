@@ -306,7 +306,7 @@ void Player_PostKillMessages(Shared_ReactionPlayer *killer, Shared_ReactionPlaye
     MatchModes *modes;
     if (!settings->local) return;
     if (killer != victim) {
-        if (!killer->statistics->isHuman) return;
+        if (!killer->statistics->bonus) return;
         modes = &g_frontendScreenStatus.modes;
         if (modes->tag) {
             SetN64_CopyString(killer->messages[killer->messageNext], reactionText(&g_tagKillerMessage, settings));
@@ -394,21 +394,21 @@ void Playerai_ApplyDamagePacket(struct Shared_ReactionActor *attacker, void *dam
     struct Shared_ReactionPlayer *projectileOwner;
     Player *reaction_source;
     Player *attributionSource;
-    struct Shared_ReactionPlayerIndex *attributed_actor;
+    Player *attributed_actor;
     s32 projectile_present;
-    struct Shared_ReactionStatistics *victimKillStatistics;
-    struct Shared_ReactionStatistics *killerTeamStatistics;
+    AiProfile *victimKillStatistics;
+    AiProfile *killerTeamStatistics;
     struct Shared_ReactionFlags *sourceFlags;
     NavigationSearchNode *actorStatisticsNode;
 
-    struct Shared_ReactionStatistics *suicideStatistics;
-    struct Shared_ReactionStatistics *suicideScoreStatistics;
-    struct Shared_ReactionStatistics *victimDeathStatistics;
-    struct Shared_ReactionStatistics *specialKillStatistics;
-    struct Shared_ReactionStatistics *specialScoreStatistics;
-    struct Shared_ReactionStatistics *killerScoreStatistics;
-    struct Shared_ReactionStatistics *specialHitStatistics;
-    struct Shared_ReactionStatistics *countedDeathStatistics;
+    AiProfile *suicideStatistics;
+    AiProfile *suicideScoreStatistics;
+    AiProfile *victimDeathStatistics;
+    AiProfile *specialKillStatistics;
+    AiProfile *specialScoreStatistics;
+    AiProfile *killerScoreStatistics;
+    AiProfile *specialHitStatistics;
+    AiProfile *countedDeathStatistics;
 
     creditedPlayer = 0;
     kind = -1;
@@ -542,7 +542,7 @@ block_47:
                             projectileType = (u16)reaction_source->actorParts[0].modelIndex;
                             if (((projectileType == 1003) || (projectileType == 1046)) && (wasAlive != 0) && (Playerai_IsPlayerInactive(damagedPlayer) != 0)) {
                                 specialHitStatistics = (void *)creditedPlayer->statistics;
-                                specialHitStatistics->special_hits = (u16) (specialHitStatistics->special_hits + 1);
+                                specialHitStatistics->roundTotals[5] = (u16) (specialHitStatistics->roundTotals[5] + 1);
                             }
                             facingSine = Gu_Sinf(attacker->heading);
                             sourceForwardProjection =
@@ -594,9 +594,9 @@ block_69:
                     }
                     } while (0);
                     if ((attributionSource != 0) && (attributionSource->kind == 1) && (attributionSource->weaponFlags & 0x300000)) {
-                        attributed_actor = (struct Shared_ReactionPlayerIndex *)attributionSource->linkedPlayer;
+                        attributed_actor = attributionSource->linkedPlayer;
                         if (!(packet->damageFlags & 0x100000)) {
-                            hitCounterIndex = attributed_actor->profileIndex;
+                            hitCounterIndex = attributed_actor->slot;
 block_86:
                             ++g_playerHitCounts[hitCounterIndex];
 
@@ -608,27 +608,27 @@ block_87:
                 if (creditedPlayer != 0) {
 block_88:
                     if ((creditedPlayer != damagedPlayer) && (damagedPlayer->isBot != 0)) {
-                        damagedPlayer->botRecord->lastAttacker = creditedPlayer;
-                        damagedPlayer->botRecord->attackerMemoryTicks = 500;
+                        damagedPlayer->botRecord->lastAttacker = (Player *)creditedPlayer;
+                        damagedPlayer->botRecord->attackedTimer = 500;
                     }
                     if ((creditedPlayer != 0) && (damagedPlayer->health == 0)) {
                         countedDeathStatistics = (void *)damagedPlayer->statistics;
-                        if (countedDeathStatistics->counted == 0) {
-                            countedDeathStatistics->counted = 1U;
+                        if (countedDeathStatistics->roundFlags[0] == 0) {
+                            countedDeathStatistics->roundFlags[0] = 1U;
                             killerPlayerIndex = Player_GetPlayerIndex(&g_playerViewRenderContext, (u32) creditedPlayer);
                             victimKillStatistics = (void *)damagedPlayer->statistics;
-                            if ((victimKillStatistics->isHuman == 1)
+                            if ((victimKillStatistics->bonus == 1)
                                     && (g_playerViewRenderContext.game.counters.m_bFragTagOn != 0)) {
-                                victimKillStatistics->kills_special[killerPlayerIndex]++;
+                                victimKillStatistics->roundCounts[0][killerPlayerIndex]++;
                             } else {
-                                damagedPlayer->statistics->kills_normal[killerPlayerIndex]++;
+                                damagedPlayer->statistics->roundCounts[2][killerPlayerIndex]++;
                             }
                             victimPlayerIndex = Player_GetPlayerIndex(&g_playerViewRenderContext, (u32) damagedPlayer);
-                            if ((damagedPlayer->statistics->isHuman == 1)
+                            if ((damagedPlayer->statistics->bonus == 1)
                                     && (g_playerViewRenderContext.game.counters.m_bFragTagOn != 0)) {
-                                creditedPlayer->statistics->deaths_special[victimPlayerIndex]++;
+                                creditedPlayer->statistics->roundCounts[1][victimPlayerIndex]++;
                             } else {
-                                creditedPlayer->statistics->deaths_normal[victimPlayerIndex]++;
+                                creditedPlayer->statistics->roundCounts[3][victimPlayerIndex]++;
                             }
                             Player_PostKillMessages(damagedPlayer, creditedPlayer, packet);
                             if (creditedPlayer != 0) {
@@ -649,10 +649,10 @@ block_88:
                             }
                             if (killerPlayerIndex == victimPlayerIndex) {
                                 suicideStatistics = (void *)damagedPlayer->statistics;
-                                suicideStatistics->deaths_self = (u16) (suicideStatistics->deaths_self + 1);
+                                suicideStatistics->roundTotals[0] = (u16) (suicideStatistics->roundTotals[0] + 1);
                                 suicideScoreStatistics = (void *)damagedPlayer->statistics;
-                                statisticsValue = suicideScoreStatistics->score - 1;
-                                suicideScoreStatistics->score = (u16) statisticsValue;
+                                statisticsValue = (u16)suicideScoreStatistics->roundTotals[2] - 1;
+                                suicideScoreStatistics->roundTotals[2] = (u16) statisticsValue;
                                 statisticsValue = g_teamScoringEnabled;
                                 if (statisticsValue != 0) {
                                     suicideTeam = damagedPlayer->statistics->team;
@@ -673,20 +673,20 @@ block_88:
                                 }
                             } else {
                                 victimDeathStatistics = (void *)damagedPlayer->statistics;
-                                victimDeathStatistics->deaths_other = (u16) (victimDeathStatistics->deaths_other + 1);
-                                actorStatisticsNode = Portal_FindSearchNode(&g_navigationGraph, damagedPlayer->botRecord->searchNodeKey);
+                                victimDeathStatistics->roundTotals[1] = (u16) (victimDeathStatistics->roundTotals[1] + 1);
+                                actorStatisticsNode = Portal_FindSearchNode(&g_navigationGraph, damagedPlayer->botRecord->current);
                                 actorStatisticsNode->ticks = (s32) (actorStatisticsNode->ticks + 1);
-                                actorStatisticsNode = Portal_FindSearchNode(&g_navigationGraph, creditedPlayer->botRecord->searchNodeKey);
+                                actorStatisticsNode = Portal_FindSearchNode(&g_navigationGraph, creditedPlayer->botRecord->current);
                                 actorStatisticsNode->delay = (s32) (actorStatisticsNode->delay + 1);
-                                if (damagedPlayer->statistics->isHuman == 1) {
+                                if (damagedPlayer->statistics->bonus == 1) {
                                     CGameStatus *counters = &g_playerViewRenderContext.game.counters;
                                     if (counters->m_bFragTagOn != 0) {
                                         specialKillStatistics = (void *)creditedPlayer->statistics;
                                         creditedPlayer->lastCountRuleVictim = damagedPlayer;
-                                        specialKillStatistics->special_kills = (u16) (specialKillStatistics->special_kills + 1);
+                                        specialKillStatistics->roundTotals[3] = (u16) (specialKillStatistics->roundTotals[3] + 1);
                                         specialScoreStatistics = (void *)creditedPlayer->statistics;
-                                        statisticsValue = specialScoreStatistics->score + 1;
-                                        specialScoreStatistics->score = (u16) statisticsValue;
+                                        statisticsValue = (u16)specialScoreStatistics->roundTotals[2] + 1;
+                                        specialScoreStatistics->roundTotals[2] = (u16) statisticsValue;
                                         statisticsValue = g_teamScoringEnabled;
                                         if (statisticsValue != 0) {
                                             specialKillerTeam = creditedPlayer->statistics->team;
@@ -716,13 +716,13 @@ block_124:
                                     if (g_teamScoringEnabled != 0) {
                                         killerTeamStatistics = (void *)creditedPlayer->statistics;
                                         if (killerTeamStatistics->team == damagedPlayer->statistics->team) {
-                                            killerTeamStatistics->score = (u16) (killerTeamStatistics->score - 1);
+                                            killerTeamStatistics->roundTotals[2] = (u16) (killerTeamStatistics->roundTotals[2] - 1);
                                         } else {
-                                            killerTeamStatistics->score = (u16) (killerTeamStatistics->score + 1);
+                                            killerTeamStatistics->roundTotals[2] = (u16) (killerTeamStatistics->roundTotals[2] + 1);
                                         }
                                     } else {
                                         killerScoreStatistics = (void *)creditedPlayer->statistics;
-                                        killerScoreStatistics->score = (u16) (killerScoreStatistics->score + 1);
+                                        killerScoreStatistics->roundTotals[2] = (u16) (killerScoreStatistics->roundTotals[2] + 1);
                                     }
                                     if (g_teamScoringEnabled != 0) {
                                         killerTeam = creditedPlayer->statistics->team;

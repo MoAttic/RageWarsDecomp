@@ -760,14 +760,11 @@ Page: [gameplay_movement](../Include/Common/gameplay_movement.md)
 
 Page: [gameplay_reactions](../Include/Common/gameplay_reactions.md)
 
-- [gameplay_reactions struct CDamageInfo_t](../Include/Common/gameplay_reactions.md#struct-cdamageinfo_t): No docblock yet.
-- [gameplay_reactions struct Shared_ReactionObjectKind](../Include/Common/gameplay_reactions.md#struct-shared_reactionobjectkind): No docblock yet.
-- [gameplay_reactions struct Shared_ReactionActor](../Include/Common/gameplay_reactions.md#struct-shared_reactionactor): No docblock yet.
-- [gameplay_reactions struct Shared_ReactionPlayer](../Include/Common/gameplay_reactions.md#struct-shared_reactionplayer): No docblock yet.
-- [gameplay_reactions struct Shared_ReactionFlags](../Include/Common/gameplay_reactions.md#struct-shared_reactionflags): No docblock yet.
-- [gameplay_reactions struct Shared_ReactionPlayerIndex](../Include/Common/gameplay_reactions.md#struct-shared_reactionplayerindex): No docblock yet.
-- [gameplay_reactions struct Shared_ReactionStatistics](../Include/Common/gameplay_reactions.md#struct-shared_reactionstatistics): No docblock yet.
-- [gameplay_reactions struct Shared_ReactionPlayerRecord](../Include/Common/gameplay_reactions.md#struct-shared_reactionplayerrecord): No docblock yet.
+- [gameplay_reactions struct CDamageInfo_t](../Include/Common/gameplay_reactions.md#struct-cdamageinfo_t): Damage request handed to a damage hook.
+- [gameplay_reactions struct Shared_ReactionObjectKind](../Include/Common/gameplay_reactions.md#struct-shared_reactionobjectkind): Leading bytes of a level actor that classify it.
+- [gameplay_reactions struct Shared_ReactionActor](../Include/Common/gameplay_reactions.md#struct-shared_reactionactor): Level actor as seen by damage and reaction code.
+- [gameplay_reactions struct Shared_ReactionPlayer](../Include/Common/gameplay_reactions.md#struct-shared_reactionplayer): Player record as seen by damage and reaction code.
+- [gameplay_reactions struct Shared_ReactionFlags](../Include/Common/gameplay_reactions.md#struct-shared_reactionflags): Attributes of a level model record.
 
 ## Include/Common/gameplay_settings.h
 
