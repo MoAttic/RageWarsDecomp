@@ -28,15 +28,15 @@ Behavior:
 void Audio_UpdateDialogPlayer(DialogPlaybackPlayer *player);
 ```
 
-Runs one frame of the dialog player.
+Advances the dialog player's state machine by one frame, starting the requested song or waiting for the current one to stop.
 
 Behavior:
 
-- Under the context lock it handles the player state. State 1 starts the song, opening the compressed stream at 22050 Hz and setting the pitch, volume, pan, priority and effect mix of the sound before it plays, and moves to state 3. State 2 waits for the sound to stop, clears the decode frames and returns to state 1 when a restart is pending or to idle otherwise.
+- Under the bank's context lock: state 1 resets the dialog decode stream record, loads the song's header and sequence, opens the compressed stream at 22050 Hz (its result becomes the default sample's decay time), sets pitch, volume, pan, priority and effect mix, plays the sound, clears the pending group and enters state 3. State 2 waits for the sound to stop, clears the remaining decode frames and enters state 1 when a group is pending, else state 0. States 0 and 3 change nothing.
 
 Parameters:
 
-- `player`: Dialog player.
+- `player`: Dialog player initialized by Audio_InitializeDialogPlayer.
 
 ### pick
 
@@ -44,14 +44,20 @@ Parameters:
 static inline s32 pick(BankAudioStartDialogGroup *bank, s32 group);
 ```
 
-Picks one entry of a sorted group at random with equal weight.
+Original bug: The first walk tests roll <= total, so the first entry wins one draw in (100 * entries) more than its share and the last one draw fewer.
+
+Picks one entry of a group at random with near-equal weight.
+
+Behavior:
+
+- Looks up the group's index range in the bank's sorted group table. A range of one entry is returned without drawing; a wider one draws Graphu64_NextRandom, advancing the primary random seed, and walks the range in steps of 100.
 
 Parameters:
 
-- `bank`: Bank that holds the sorted group table.
-- `group`: Group to pick from.
+- `bank`: Bank that holds the sorted group table and its count.
+- `group`: Group key to look up.
 
-Returns: Index of the picked entry, or -1 when the group has none.
+Returns: Index of the picked entry, or -1 when the group has no entry.
 
 ### restart
 
@@ -59,11 +65,15 @@ Returns: Index of the picked entry, or -1 when the group has none.
 static inline void restart(DialogGroupPlayer *player);
 ```
 
-Stops a playing dialog so that it can start again.
+Stops a dialog that is starting or playing so the update can start the pending one.
+
+Behavior:
+
+- Unless the state is 0 or 2, sets state 2 and stops the player's sound.
 
 Parameters:
 
-- `player`: Dialog player to stop. One that is already stopping or idle is left alone.
+- `player`: Dialog player to stop.
 
 ### Audio_StartDialogGroup
 
@@ -71,20 +81,20 @@ Parameters:
 s32 Audio_StartDialogGroup(DialogGroupPlayer *player, s32 group, f32 scale, int pan);
 ```
 
-Starts a dialog group.
+Requests a random song of a dialog group on the dialog player.
 
 Behavior:
 
-- Returns -1 when no song is picked for the group. Otherwise under the lock it stores the group and song, takes a new request number, sets the speed from the scale and the volume to 64, and restarts the player when it was playing or waiting. Otherwise it sets the waiting state.
+- Picks a song of the group and returns -1, changing nothing, when there is none. Otherwise under the context lock it stores the group and song, takes the next request number, picks once more and discards the result (advancing the random seed), sets the speed field to scale times the dialog timing constant and the volume field to 64, then stops a player in state 1 or 3 for restart or else sets state 1.
 
 Parameters:
 
 - `player`: Dialog player.
-- `group`: Dialog group.
-- `scale`: Speed scale.
-- `pan`: Pan value.
+- `group`: Dialog group key; only the low 16 bits are used for the lookup.
+- `scale`: Volume scale; multiplied by the dialog timing constant into the speed field, which the update uses for the sound volume.
+- `pan`: Not read; the volume field, which the update passes as the pan, is always set to 64.
 
-Returns: The request number, or -1.
+Returns: The new request number, or -1 when the group has no song.
 
 ### Audio_InitializeDialogPlayer
 
@@ -92,16 +102,16 @@ Returns: The request number, or -1.
 void Audio_InitializeDialogPlayer(struct DialogPlayerState *record, s32 resource);
 ```
 
-Initializes the dialog player.
+Prepares an idle dialog player and reserves its sound on the sound player.
 
 Behavior:
 
-- Stores the resource, sets the request and group to -1, the state to 0, the speed to 0 and the volume to 64, and allocates the default dialog sample on the sound player.
+- Stores the resource, sets request and group to -1, state and speed to 0 and volume to 64, and allocates a sound for g_dialogDefaultSample on the resource's sound player. The song field is not written.
 
 Parameters:
 
-- `record`: Dialog player record.
-- `resource`: Audio context resource.
+- `record`: Dialog player record to initialize.
+- `resource`: Address of the audio context that owns the sound player.
 
 ### Audio_StopDialogPlayer
 
@@ -109,11 +119,11 @@ Parameters:
 void Audio_StopDialogPlayer(void *dialogPlayer);
 ```
 
-Stops the dialog under the audio lock.
+Stops the dialog player's sound under the audio context lock.
 
 Behavior:
 
-- Takes the lock. When the player is not stopped or idle it sets the stopped state and stops the sound. It releases the lock.
+- Takes the lock; unless the state is 0 or 2 it sets state 2 and stops the sound; releases the lock. A pending group is kept, so the update MAY start it again once the sound has stopped.
 
 Parameters:
 
@@ -125,19 +135,21 @@ Parameters:
 s32 Audio_ChooseSequenceVariant(void **dialogPlayer, s16 id, s16 avoid);
 ```
 
-Picks one variant of a sequence by random choice.
+Original bug: The draw test total >= draw favours the first entry by one draw and disfavours the last. A one-entry group returns that entry even when it equals avoid.
+
+Picks a random entry of a sequence group while trying not to repeat a given one.
 
 Behavior:
 
-- Finds the range of entries for the id in the sorted table and returns -1 when there is none. It picks a random entry in the range, avoiding the one to avoid by moving to a neighbour.
+- Looks up the id's index range in the context's sorted sequence table. A single entry is returned as is. A wider range draws Graphu64_NextRandom, advancing the primary random seed; when the drawn entry equals a non-zero avoid it moves to the next entry, or to the previous one from the last.
 
 Parameters:
 
-- `dialogPlayer`: Pointer to the table holder.
-- `id`: Sequence id.
-- `avoid`: Variant to avoid.
+- `dialogPlayer`: Pointer to a field that holds the audio context with the sequence table.
+- `id`: Sequence group key.
+- `avoid`: Entry index to avoid; 0 disables the check.
 
-Returns: The chosen entry, or -1.
+Returns: The chosen entry index, or -1 when the id has no entry.
 
 ### Audio_LoadDialogMetadata
 
@@ -145,16 +157,16 @@ Returns: The chosen entry, or -1.
 void Audio_LoadDialogMetadata(void *dialogPlayer, s32 songIndex);
 ```
 
-Loads the tempo and volume of a dialog song.
+Loads the volume scale and effect mix of a dialog song into the player.
 
 Behavior:
 
-- Reads the song record, converts its tempo into a tempo scale and stores the song volume.
+- Reads the song header from the bank's sequence pack and stores its tempo field times g_dialogTempoScale in tempoScale and its volume field in volume. The sequence section is also looked up and the result discarded.
 
 Parameters:
 
-- `dialogPlayer`: Dialog player.
-- `songIndex`: Song index.
+- `dialogPlayer`: Dialog player with the extended playback fields.
+- `songIndex`: Song index; its header is pack section songIndex * 2 and its sequence section songIndex * 2 + 1.
 
 ### Audio_StopDialogPlayerUnlocked
 
@@ -162,11 +174,15 @@ Parameters:
 void Audio_StopDialogPlayerUnlocked(void *dialogPlayer);
 ```
 
-Stops the dialog without taking the lock.
+Stops the dialog player's sound for a caller that already holds the audio context lock.
 
 Behavior:
 
-- When the player is not stopped or idle it sets the stopped state and stops the sound.
+- Unless the state is 0 or 2 it sets state 2 and stops the sound.
+
+Invariants:
+
+- The caller MUST hold the context lock or otherwise exclude the audio thread.
 
 Parameters:
 

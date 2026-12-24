@@ -25,13 +25,13 @@
 
 /* GEOMETRY_SETUPMATERIAL.CPP */
 
-/* Selects a cached RDP color-combiner mode and emits the corresponding display-list command. */
 /**
- * Selects the color combiner mode.
+ * Selects one of the preset color combiner settings, skipping the command when it is already current.
  *
- * @behavior Does nothing when the mode is already set. Otherwise it stores it and emits the combine command
- *    that the mode number selects.
- * @param mode Combiner mode, 0 to 41.
+ * @behavior When mode differs from the cached g_geometryPreviousModePreset, stores it and appends that preset's
+ *    set-combine command at g_displayListCursor. A mode above 41 is cached but emits nothing.
+ * @param mode Combiner preset number, 0 to 41.
+ * @note Preset 30 falls through and also emits preset 31, which therefore takes effect.
  */
 void Geometry_SetCombineMode(u32 mode) {
  if (g_geometryPreviousModePreset != mode) {
@@ -85,12 +85,14 @@ void Geometry_SetCombineMode(u32 mode) {
 }
 
 /**
- * Selects the render mode preset.
+ * Selects one of the preset RDP render modes, skipping the command when it is already current.
  *
- * @behavior Returns 0 when the preset is already set. Otherwise it stores it and emits the render mode and the
- *    related state commands of the preset, 0 to 30.
- * @param tailEnum Preset number.
- * @return 0 when nothing changed.
+ * @behavior When tailEnum differs from the cached g_geometryPreviousCombineMode, stores it and appends the
+ *    set-render-mode command of that preset; several presets depend on the antialiasing setting and the current fog
+ *    render modes. A number above 30 is cached but emits nothing.
+ * @param tailEnum Render preset number, 0 to 30.
+ * @return 0 when the preset was already current, otherwise 1.
+ * @note The two cache globals are named the other way round: this function caches in the combine-mode global.
  */
 s32 Geometry_SetModePreset(s32 tailEnum) {
 
@@ -286,16 +288,15 @@ sw_mode_default:
     return 1;
 }
 
-/* Emits a 16 by 16 intensity texture, white tint, matrix and the selected pass list. */
 /**
- * Draws an intensity mask model.
+ * Draws the textured intensity mask used for effects such as ground shadows.
  *
- * @behavior Loads the intensity texture, sets the tile, sets the primitive color with the alpha and loads the
- *    matrix. It calls the default or the alternate material display list by the pass and resets the cached
- *    modes and the texture cache.
- * @param matrix Model matrix.
- * @param pass Nonzero for the alternate list.
- * @param alpha Alpha of the mask.
+ * @behavior Appends commands that load the 16 by 16 mask texture, set a white primitive color with the alpha, load
+ *    the matrix and call the default or alternate mask display list. Invalidates the cached combine and render
+ *    presets and the texture cache.
+ * @param matrix Fixed-point model matrix; MUST stay valid until the frame is rendered.
+ * @param pass Non-zero selects the alternate material display list.
+ * @param alpha Opacity of the mask, 0 to 255.
  */
 void Geometry_DrawIntensityMask(void *matrix, s32 pass, u32 alpha) {
     Gfx *list;
@@ -321,13 +322,16 @@ void Geometry_SetCombineMode(u32);
 s32 Geometry_SetModePreset(s32);
 
 /**
- * Sets the graphics state for a material.
+ * Sets all the graphics state a mesh material needs and reports whether the mesh should be drawn.
  *
- * @behavior Selects the combiner and render mode, textures, colors, fog and geometry mode from the material's
- *    flags and the view effect. It returns 0 when the material should not be drawn in this pass.
- * @param mat Material.
- * @param pass Draw pass.
- * @return Nonzero when the mesh should be drawn.
+ * @behavior Loads the material's texture frame when it has one and textures are allowed, chooses combine preset,
+ *    colors, render preset and geometry mode from the material flags, view effect, color overrides and model fill
+ *    state, and unlocks the texture variation. An animated material updates cachedTextureIndex.
+ * @param mat Material to apply.
+ * @param pass Texture frame selector: -1 animates by the game loop count, -2 picks random frames on the same
+ *    timing, otherwise the frame number.
+ * @return 0 when the material is invisible (flag 0x100 with zero alpha) or its texture is not available, otherwise
+ *    1.
  */
 s32 Geometry_SetupMaterial(struct Shared_GfxMaterial *mat, s32 pass) {
     struct Shared_AnimInfo info;
@@ -649,10 +653,10 @@ s32 Geometry_SetupMaterial(struct Shared_GfxMaterial *mat, s32 pass) {
 
 
 /**
- * Sets the graphics state for the intensity pass.
+ * Prepares the graphics state for the deferred intensity-textured pass.
  *
- * @behavior Resets the texture cache, loads the intensity texture, sets the tiles, the texture state, the
- *    geometry mode and render preset 29.
+ * @behavior Resets the texture cache, loads the 32 by 32 intensity texture, turns texturing on without a palette,
+ *    adds the effect geometry mode bits and selects render preset 29. Appends to the display list.
  */
 void Geometry_SetupIntensityPass(void) {
     Gfx *cmd;
@@ -683,16 +687,18 @@ void Geometry_SetupIntensityPass(void) {
     Geometry_SetModePreset(29);
 }
 
-/* Expand packed geometry commands into display lists while rebuilding resource offsets. */
 /**
- * Expands a model resource's display commands.
+ * Converts a packed model resource into one whose parts carry ready-to-run display lists.
  *
- * @behavior Builds a new resource block from the model sections, rewriting its display lists with the segment
- *    and texture references resolved and appending the sentinel entry. It then replaces the resource block.
- * @param cacheContext Unused context word.
- * @param res Resource handle.
- * @param extra Extra size.
- * @param sentinel Sentinel value.
+ * @behavior Unpacks the resource, allocates a larger block, copies sections 0 and 1, expands each part's material
+ *    and packed triangle, vertex, matrix and texture-coordinate commands into display commands, optionally copies
+ *    sections 3 to 5 or appends an end marker section, then replaces the resource's block with the new one.
+ * @param cacheContext Not read.
+ * @param res Cache resource handle to convert.
+ * @param extra Non-zero keeps three further sections (six in all).
+ * @param sentinel Non-zero appends a section holding the words -1 and 0 (four in all). MUST NOT be combined with
+ *    extra.
+ * @hazard When the block allocation fails, the handle is still replaced with null, which drops the original data.
  */
 void Geometry_ExpandModelCommands(s32 cacheContext, struct CacheResourceNode **res, s32 extra, s32 sentinel) {
     s32 len0, len1, len3, len4, len5;
@@ -917,14 +923,16 @@ void Geometry_ExpandModelCommands(s32 cacheContext, struct CacheResourceNode **r
 
 
 /**
- * Applies the lighting of a material.
+ * Loads the lights a model needs, with a highlight light for marked materials under the view effect.
  *
- * @behavior For a view effect material with flag 0x8000 it builds a light direction toward the first player and
- *    sets a light and an ambient light. Otherwise it loads the given lights into the light slots.
- * @param model Model matrix.
- * @param lights Light block, may be null.
- * @param material Material.
- * @return Nonzero when it set the lights.
+ * @behavior Under the view effect a material with flag 0x8000 gets a directional light pointing from the model
+ *    toward the first player, written into g_geometryMaterialLightDirection and loaded with its ambient light.
+ *    Otherwise a non-null lights block is loaded as one directional and one ambient light.
+ * @param model Packed fixed-point model matrix; read only for the highlight.
+ * @param lights Light block with the ambient light at offset 0 and the diffuse light at offset 8, or null to keep
+ *    the current lights.
+ * @param material Material of the model's first part.
+ * @return 1 when the view-effect highlight was set, otherwise 0.
  */
 s32 Geometry_ApplyMaterialLighting(void *model, void *lights, ModelMaterial *material) {
     CVector3 direction;
@@ -959,21 +967,20 @@ s32 Geometry_ApplyMaterialLighting(void *model, void *lights, ModelMaterial *mat
     return 0;
 }
 
-/* Draws an actor model's parts, choosing each part by the 0x38 bits of its material byte 6: on the special
- * character 0x12 the part must equal the bits for its variant (or be a fade/bonus part whose flag is set),
- * otherwise the 0x38/0x30/0x10 groups are drawn only when the matching flag (fade, bonus, glow) is set. */
 /**
- * Draws the parts of an actor model.
+ * Draws a player model, choosing the parts that match the owner's current state.
  *
- * @behavior Returns when fewer than 3000 display commands remain. Otherwise it walks the model's parts, skips
- *    the ones hidden by the owner's state and sets the material of each shown part before its display list.
- * @param resource Model resource.
+ * @behavior Returns when fewer than 3000 display commands remain. Marks the resource in use, sets the matrix and
+ *    vertex segment, lights from the first part and draws each part whose material accepts. Part groups (mode bits
+ *    0x38) depend on shield, capture-the-flag bonus and glow state; character 18 outside the frag tag bonus draws
+ *    only its variant's group plus the shield and bonus groups.
+ * @param resource Model resource handle.
  * @param owner Player that owns the model.
- * @param matrix Model matrix.
- * @param segment Nonzero to use the matrix as a segment.
- * @param lights Lighting block.
- * @param textures Texture pointer.
- * @param pass Draw pass.
+ * @param matrix Model matrix, or matrix array when segment is set.
+ * @param segment Non-zero binds matrix to segment 1 instead of loading it.
+ * @param lights Lighting block, may be null.
+ * @param textures Segment 2 base, or null for the model's section 0.
+ * @param pass Texture frame selector for Geometry_SetupMaterial.
  */
 void Geometry_DrawActorModelParts(void **resource, struct Player *owner, void *matrix, s32 segment, Shared_ParticleLighting *lights, void *textures, s32 pass) {
     struct Pack *header;
@@ -1061,20 +1068,19 @@ void Geometry_DrawActorModelParts(void **resource, struct Player *owner, void *m
 
 /* GEOMETRY_GROUPMODELINSTANCES.CPP */
 
-/* Draws the parts of a model resource that the owner has enabled, when the frame command buffer still has 3000 commands free: each part material's low two bits of byte 6 pick an owner flag at 0x102 (0x100, 0x8 or 0x2, 0x80 or 0x20 by bit 4) that must be set before Geometry_SetupMaterial accepts the material and its display list is emitted. */
-
 /**
- * Draws the parts of a model that the owner makes visible.
+ * Draws the parts of a model that the owner's part flags enable.
  *
- * @behavior Returns when fewer than 3000 display commands remain. Otherwise it marks the resource in use and
- *    draws each part whose visibility bit the owner allows.
- * @param resource Model resource.
- * @param owner Owner record.
- * @param matrix Model matrix.
- * @param segment Nonzero to use the matrix as a segment.
- * @param lights Lighting block.
- * @param textures Texture pointer.
- * @param pass Draw pass.
+ * @behavior Returns when fewer than 3000 display commands remain. Otherwise marks the resource in use and, per
+ *    part, checks the material's low flag bits against the owner flags (0x100, 0x8 or 0x2, 0x80 or 0x20) before
+ *    setting the material and calling its list.
+ * @param resource Model resource handle.
+ * @param owner Record whose flags select the parts.
+ * @param matrix Address of the model matrix or matrix array.
+ * @param segment Non-zero binds matrix to segment 1 instead of loading it.
+ * @param lights Address of the lighting block, or 0.
+ * @param textures Segment 2 base, or null for the model's section 0.
+ * @param pass Texture frame selector for Geometry_SetupMaterial.
  */
 void Geometry_DrawVisibleOwnerParts(void **resource, struct Owner104 *owner, s32 matrix, s32 segment, s32 lights, void *textures, s32 pass) {
     void *header;
@@ -1147,10 +1153,12 @@ void Geometry_DrawVisibleOwnerParts(void **resource, struct Owner104 *owner, s32
 }
 
 /**
- * Searches a key tree.
- * @param n Root of the tree.
+ * Searches a material group tree for a key.
+ *
+ * @behavior Walks the binary tree by key without changing it.
+ * @param n Root of the tree, may be null.
  * @param key Key to find.
- * @return The node with the key, or the node a new key would hang from.
+ * @return The node with the key, the node a new key would hang from, or null for an empty tree.
  */
 static inline NodeGeometryGroupModelInstances *find_node(NodeGeometryGroupModelInstances *n, u32 key) {
     NodeGeometryGroupModelInstances *parent = ((void *) 0);
@@ -1169,14 +1177,14 @@ static inline NodeGeometryGroupModelInstances *find_node(NodeGeometryGroupModelI
     return parent;
 }
 
-/* Files each entry of the list the resource g_modelBatchResource holds into one of two keyed trees, allocating a
- * node from g_materialGroups when its key is new, and appends one item per queued parameter in g_modelInstanceQueue
- * to that node's list; then clears the queue count g_modelInstanceQueueCount. */
 /**
- * Groups the queued model instances by material.
+ * Files the queued instances of the current model under one draw group per material.
  *
- * @behavior When instances are queued, it looks each up in the model's material list and links it into the
- *    group of its material, building the group list for the draw. It then clears the queue count.
+ * @behavior When instances are queued, finds or creates a group for each material of the batch resource (keyed by
+ *    material id and pass) in the opaque or translucent tree and ordered list, appends one draw item per queued
+ *    instance, and clears the queue count.
+ * @note At most 120 groups and 500 items exist per batch; materials after the group limit and items after the item
+ *    limit are silently not drawn.
  */
 void Geometry_GroupModelInstances(void) {
     s32 *list;
@@ -1319,15 +1327,14 @@ void Geometry_GroupModelInstances(void) {
 
 
 
-                          /* unable to generate initializer: unknown type */
-
-                          /* unable to generate initializer: unknown type */
-
 /**
- * Draws the grouped model instances.
+ * Emits the display commands for every grouped model instance, opaque first and translucent last.
  *
- * @behavior For each group with meshes, it sets up the group's material and then emits for each mesh the
- *    lighting, the matrix or segment, the vertex segment, the texture scale and the display list.
+ * @behavior For each group whose material accepts, draws its items with their lighting, matrix, vertex segment,
+ *    texture scale and list. Opaque groups with material flag 0x4000 are then redrawn in an intensity pass before the
+ *    translucent groups.
+ * @note Deferring a group rewrites its next link, so the opaque list is consumed and MUST be rebuilt before
+ *    another draw.
  */
 void Geometry_DrawMaterialGroups(void) {
  Group18 *group=g_opaqueMaterialGroupList,*deferred=0;
@@ -1397,16 +1404,18 @@ void Geometry_DrawMaterialGroups(void) {
 }
 
 /**
- * Queues a model instance by its model index.
+ * Queues one variant of a model type, looked up by index, for the batched draw.
  *
- * @behavior Requests the model's index and variant list, picks the variant, and queues an instance with the
- *    matrix, lights, textures and pass, or draws it directly when the direct flag is set.
- * @param modelIndex Model index.
- * @param matrix Model matrix.
- * @param lights Lighting block.
- * @param textures Texture value.
- * @param pass Draw pass.
- * @param direct Nonzero to draw at once.
+ * @behavior Requests the model index, the variant list and then the model. When the model or pass changes or 32
+ *    instances are queued, it groups the queue and locks the new resource into the batch. Appends an unsegmented
+ *    instance using section 0 as vertices and unlocks its own request.
+ * @param modelIndex Key of the model type.
+ * @param matrix Model matrix; MUST stay valid until the batch is flushed.
+ * @param lights Lighting block; MUST stay valid until the batch is flushed.
+ * @param textures Variant number, taken modulo the variant count; not a texture pointer.
+ * @param pass Texture frame selector stored for the batch.
+ * @param direct Passed to Cache_RequestResource as its direct flag for the model request.
+ * @note With 256 resources already locked in the batch the instance is dropped.
  */
 void Geometry_QueueModelById(s32 modelIndex, void *matrix, void *lights, s32 textures, s32 pass, s32 direct) {
         s32 *modelVariantTable;
@@ -1462,23 +1471,19 @@ void Geometry_QueueModelById(s32 modelIndex, void *matrix, void *lights, s32 tex
 
 
 
-/* Draws a pack resource model as a translucent decal: skips when fewer than 3000 display-list commands are
- * left, loads the matrix (or segment 1), points segment 2 at the textures (the sixth argument overrides the
- * texture section of the pack), sets a primitive-alpha combine with the fog render mode bits and the global
- * geometry mode, then emits the display list of each part; the cached texture and combine states are
- * invalidated before and after. The fifth and seventh arguments are unread. */
 /**
- * Draws a model resource with an opacity layer.
+ * Draws a model as a flat black translucent decal with a chosen opacity.
  *
- * @behavior Returns when fewer than 3000 display commands remain. Otherwise it sets the opacity from the alpha,
- *    loads the matrix and draws each part of the model's table. It resets the cached modes.
- * @param alpha Opacity value.
- * @param resource Model resource.
- * @param matrix Model matrix.
- * @param segment Nonzero to use the matrix as a segment.
- * @param unusedLighting Unused.
- * @param textureAddress Texture address.
- * @param unusedMode Unused.
+ * @behavior Returns when fewer than 3000 display commands remain. Marks the resource in use, sets the matrix and
+ *    vertex segment, sets a primitive-only black combine, decal render mode and geometry mode, and calls every part's
+ *    list. Invalidates the cached combine and render presets.
+ * @param alpha Opacity, low 8 bits used.
+ * @param resource Address of the model resource handle.
+ * @param matrix Model matrix, or matrix array when segment is set.
+ * @param segment Non-zero binds matrix to segment 1 instead of loading it.
+ * @param unusedLighting Not read.
+ * @param textureAddress Segment 2 base, or 0 for the model's section 0.
+ * @param unusedMode Not read.
  */
 void Geometry_DrawResourceModel(s32 alpha, s32 resource, void *matrix,
                      s32 segment, void *unusedLighting, s32 textureAddress, s32 unusedMode) {
@@ -1537,19 +1542,19 @@ void Geometry_DrawResourceModel(s32 alpha, s32 resource, void *matrix,
 
 /* GEOMETRY_DRAWCHARACTEREFFECTPARTS.CPP */
 
-/* Draws every part of a model resource with the shared material g_tintedModelSharedMaterial when the frame's command buffer still has 3000 commands free and Geometry_SetupMaterial accepts the material: sets the render mode, selects blend 2 through Geometry_SetCombineMode_GeometryDrawcharactereffectparts, loads the model matrix (or sets it as segment 1), loads an optional two-light block, registers the resource, sets segment 2 to the given texture base or the model's own and emits each part's display list. */
-
 /**
- * Draws a model with the shared tinted material.
+ * Draws every part of a model with the shared tinted material as currently configured.
  *
- * @behavior Returns when fewer than 3000 display commands remain or the shared material is not drawn. It sets
- *    the render and combine modes and draws each part's display list.
- * @param resource Model resource.
- * @param matrix Model matrix.
- * @param segment Nonzero to use the matrix as a segment.
- * @param lights Lighting block.
- * @param textures Texture pointer.
- * @param pass Draw pass.
+ * @behavior Returns when fewer than 3000 display commands remain or the material is rejected. Sets a fixed render
+ *    mode and combine preset 2, the matrix, optional lights and vertex segment, marks the resource in use and calls
+ *    every part's list.
+ * @param resource Model resource handle.
+ * @param matrix Address of the model matrix or matrix array.
+ * @param segment Non-zero binds matrix to segment 1 instead of loading it.
+ * @param lights Address of the lighting block, or 0.
+ * @param textures Segment 2 base, or null for the model's section 0.
+ * @param pass Texture frame selector for Geometry_SetupMaterial.
+ * @note The render mode is set directly, so the cached render preset no longer matches the RDP.
  */
 void Geometry_DrawSharedMaterialModel(void **resource, s32 matrix, s32 segment, s32 lights, void *textures, s32 pass) {
     void *header;
@@ -1599,19 +1604,21 @@ void Geometry_DrawSharedMaterialModel(void **resource, s32 matrix, s32 segment, 
 }
 
 
-/* Draws every part of a model resource with the shared material g_geometryOverrideMaterial when the frame's command buffer still has 3000 commands free and Geometry_SetupMaterial accepts the material: prepares through XPlus_NextRandomInteger, flags the material 0x20 and sets g_menuModelFillEnabled, sets the render mode, loads the model matrix (or sets it as segment 1), loads an optional two-light block, registers the resource, sets segment 2 to the given texture base or the model's own and emits each part's display list, skipping parts whose material blend bits are all set unless the owner's 0x122C flag 0x400 is set. */
 /**
- * Draws a model while filtering by the owner's damage flags.
+ * Draws an extra pass over a player model with the shared override material, as a fill effect.
  *
- * @behavior Sets flag 0x20 on the shared override material, advances the random number and draws the parts that
- *    the owner's damage flags allow.
- * @param resource Model resource.
- * @param owner Owner with the damage flags.
- * @param matrix Model matrix.
- * @param segment Nonzero to use the matrix as a segment.
- * @param lights Lighting block.
- * @param textures Texture pointer.
- * @param pass Draw pass.
+ * @behavior Advances the random generator, permanently sets flag 0x20 on g_geometryOverrideMaterial and sets model
+ *    fill mode 1. With room for 3000 commands and an accepted material it calls each part's list, skipping parts with
+ *    all 0x38 mode bits unless the owner has flag 0x400.
+ * @param resource Model resource handle.
+ * @param owner Player that owns the model.
+ * @param matrix Model matrix, or matrix array when segment is set.
+ * @param segment Non-zero binds matrix to segment 1 instead of loading it.
+ * @param lights Lighting block, may be null.
+ * @param textures Segment 2 base, or null for the model's section 0.
+ * @param pass Texture frame selector for Geometry_SetupMaterial.
+ * @note The fill mode is left set; the caller MUST set the fill color beforehand and reset g_menuModelFillEnabled
+ *    afterwards.
  */
 void Geometry_DrawOwnerFilteredPass(void **resource, struct Player *owner, void *matrix, s32 segment, Shared_ParticleLighting *lights, void *textures, s32 pass) {
     void *header;
@@ -1669,21 +1676,20 @@ void Geometry_DrawOwnerFilteredPass(void **resource, struct Player *owner, void 
     }
 }
 
-/* Draws a character model's parts with the shared material g_tintedModelSharedMaterial, choosing each part by the 0x38 bits of
- * its material byte 6: on the special state 0x12 the part must equal the bits for the actor's material variant, otherwise
- * the 0x38/0x30/0x10 groups are drawn only when the matching flag (fade, bonus, glow) was computed first. */
 /**
- * Draws the parts of a character model with its effects.
+ * Draws the state-dependent parts of a player model washed in the default tint.
  *
- * @behavior Returns without a matrix. Otherwise it draws each part, hiding or showing parts and applying the
- *    glow and bonus effects by the owner's state, and clears the model fill.
- * @param resource Model resource.
+ * @behavior Does nothing for a null matrix. Sets the shared material flags and tint fill mode 3, then, with
+ *    command room and an accepted material, sets the matrix, lights and vertex segment and draws the parts chosen by
+ *    shield, bonus, glow or character 18 variant with their own materials. Clears the fill mode at the end.
+ * @param resource Model resource handle.
  * @param owner Player that owns the model.
- * @param matrix Model matrix.
- * @param segment Nonzero to use the matrix as a segment.
- * @param lights Lighting block.
- * @param textures Texture pointer.
- * @param pass Draw pass.
+ * @param matrix Model matrix, or matrix array when segment is set.
+ * @param segment Non-zero binds matrix to segment 1 instead of loading it.
+ * @param lights Lighting block, may be null.
+ * @param textures Segment 2 base, or null for the model's section 0.
+ * @param pass Texture frame selector for Geometry_SetupMaterial.
+ * @bug The low command-buffer early return leaves model fill mode 3 set for later draws.
  */
 void Geometry_DrawCharacterEffectParts(void **resource, struct Player *owner, void *matrix, s32 segment, Shared_ParticleLighting *lights, void *textures, s32 pass) {
     void *header;
@@ -1809,20 +1815,19 @@ void Geometry_DrawCharacterEffectParts(void **resource, struct Player *owner, vo
     g_menuModelFillEnabled = 0;
 }
 
-/* Draws every part of a model resource with the shared material g_tintedModelSharedMaterial after setting its fixed colour
- * bytes (0x10..0x17) and flags 0x1402, when the frame's command buffer still has 3000 commands free; the first
- * part's material is registered through Geometry_ApplyMaterialLighting with the caller's two inputs. */
 /**
- * Draws a model with the shared tinted material.
+ * Draws a whole model with the shared material set to a fixed bronze-like pair of colors.
  *
- * @behavior Returns without a matrix. Otherwise it advances the random number, sets the shared material's flags
- *    and draws each part with it.
- * @param resource Model resource.
- * @param matrix Model matrix.
- * @param segment Nonzero to use the matrix as a segment.
- * @param lights Lighting block.
- * @param textures Texture pointer.
- * @param pass Draw pass.
+ * @behavior Does nothing for a null matrix. Advances the random generator, writes the shared material's colors and
+ *    flags and the fill alpha, sets fill mode 1, then, with command room and an accepted material, draws every part
+ *    under it.
+ * @param resource Model resource handle.
+ * @param matrix Model matrix, or matrix array when segment is set.
+ * @param segment Non-zero binds matrix to segment 1 instead of loading it.
+ * @param lights Lighting block, may be null.
+ * @param textures Segment 2 base, or null for the model's section 0.
+ * @param pass Texture frame selector for Geometry_SetupMaterial.
+ * @note The fill mode is left set; the caller MUST reset g_menuModelFillEnabled.
  */
 void Geometry_DrawModelWithSharedMaterial(void **resource, void *matrix, s32 segment, void *lights, void *textures, s32 pass) {
     void *header;
@@ -1888,24 +1893,24 @@ void Geometry_DrawModelWithSharedMaterial(void **resource, void *matrix, s32 seg
 /* GEOMETRY_DRAWBLENDPARTS.CPP */
 
 
-/* Draws the parts of a model resource tinted by an RGBA colour through the shared material g_tintedModelSharedMaterial: sets the tint mode g_menuModelFillEnabled to 3, clears the material's fog colour and sets its flags, records the colour as floats and its alpha on the material, advances the pass modulo 18, and when the frame's command buffer still has 3000 commands free and Geometry_SetupMaterial accepts the material sets the render mode, selects blend 1, registers the resource, loads the matrix (or sets it as segment 1), sets segment 2 to the given texture base or the model's own, sets the lighting on the first part and emits each part whose material blend bits are all set and accepted for the pass, clearing the tint mode afterwards. */
-
 /**
- * Draws a model's parts with a tint color.
+ * Draws the parts of a model that carry all the 0x38 group bits in a chosen tint.
  *
- * @behavior Sets the shared material with the red, green, blue and alpha tint, with fog off and the fill mode
- *    on, and draws each part of the model, choosing the render state by the part's flags and the pass.
- * @param resource Model resource.
- * @param ownerPlayer Player that owns the model.
- * @param matrix Model matrix.
- * @param segment Nonzero to use the matrix as a segment.
- * @param lights Lighting block.
- * @param textures Texture pointer.
- * @param pass Draw pass.
- * @param r Red.
- * @param g Green.
- * @param b Blue.
- * @param a Alpha.
+ * @behavior Sets fill mode 3, the fill color and the shared material's flags and fog alpha, then, with command
+ *    room and an accepted material, sets the matrix, segment and lights, and draws the matching parts with their own
+ *    materials, clearing the fill mode afterwards.
+ * @param resource Model resource handle.
+ * @param ownerPlayer Not read.
+ * @param matrix Model matrix, or matrix array when segment is set.
+ * @param segment Non-zero binds matrix to segment 1 instead of loading it.
+ * @param lights Lighting block, may be null.
+ * @param textures Segment 2 base, or null for the model's section 0.
+ * @param pass Frame selector; (pass + 1) modulo 18 is used.
+ * @param r Tint red, 0 to 255.
+ * @param g Tint green, 0 to 255.
+ * @param b Tint blue, 0 to 255.
+ * @param a Tint alpha, 0 to 255.
+ * @bug The low command-buffer early return leaves model fill mode 3 set for later draws.
  */
 void Geometry_DrawTintedModelParts(void **resource, void *ownerPlayer, void *matrix, s32 segment, void *lights, void *textures, s32 pass, u8 r, u8 g, u8 b, u8 a) {
     void *header;
@@ -1976,26 +1981,62 @@ void Geometry_DrawTintedModelParts(void **resource, void *ownerPlayer, void *mat
 }
 
 
+/**
+ * Cache load callback that expands a model with the three basic sections.
+ *
+ * @behavior Calls Geometry_ExpandModelCommands with neither extra sections nor end marker.
+ * @param cacheContext Passed through; not used.
+ * @param modelResource Address of the resource handle to convert.
+ */
 void Geometry_ExpandBasicModel(s32 cacheContext, s32 modelResource) {
     Geometry_ExpandModelCommands(cacheContext, modelResource, 0, 0);
 }
 
+/**
+ * Cache load callback that expands a model and appends an end marker section.
+ *
+ * @behavior Calls Geometry_ExpandModelCommands with the end marker requested.
+ * @param cacheContext Passed through; not used.
+ * @param modelResource Address of the resource handle to convert.
+ */
 void Geometry_ExpandModelWithSentinel(s32 cacheContext, s32 modelResource) {
     Geometry_ExpandModelCommands(cacheContext, modelResource, 0, 1);
 }
 
+/**
+ * Cache load callback that expands a model while keeping its three extra sections.
+ *
+ * @behavior Calls Geometry_ExpandModelCommands with the extra sections kept.
+ * @param cacheContext Passed through; not used.
+ * @param modelResource Address of the resource handle to convert.
+ */
 void Geometry_ExpandExtendedModel(s32 cacheContext, s32 modelResource) {
     Geometry_ExpandModelCommands(cacheContext, modelResource, 1, 0);
 }
 
+/**
+ * Placeholder for an empty function of the original.
+ *
+ * @behavior Returns at once and touches no state.
+ */
 void Geometry_AlternateNoOperation(void) {
 }
-/* An empty function. */
+/**
+ * Second placeholder for an empty function of the original.
+ *
+ * @behavior Returns at once and touches no state.
+ */
 void Geometry_NoOperation(void) {
 }
 
 
 
+/**
+ * Resets the material caches and prepares the shared model scale matrix.
+ *
+ * @behavior Invalidates the cached presets and writes a uniform scale of g_geometryInitialScale into
+ *    g_geometryInitialScaleMatrix in fixed point.
+ */
 void Geometry_InitializeModelRenderState(void) {
     char modelScale[64];
 
@@ -2004,6 +2045,12 @@ void Geometry_InitializeModelRenderState(void) {
     GraphU64_PackFixedMatrix(modelScale, &g_geometryInitialScaleMatrix);
 }
 
+/**
+ * Picks the fog-dependent geometry and render modes for the current frame.
+ *
+ * @behavior With fog enabled or the view effect on, sets the fog geometry bit and fog render modes; otherwise
+ *    clears the bit and sets pass-through render modes. Writes the three mode globals only.
+ */
 void Geometry_SelectEffectModes(void) {
     if (g_geometryFogEffectEnabled != 0 || g_geometryViewEffect != 0) {
         g_geometryEffectGeometryMode = 0x10000;
@@ -2016,16 +2063,32 @@ void Geometry_SelectEffectModes(void) {
     g_geometryTranslucentRenderMode = 0x0C080000;
 }
 
-/** Reset two global indices to minus one. */
+/**
+ * Forgets the cached combine and render presets so the next selection is emitted.
+ *
+ * @behavior Sets both cache globals to -1.
+ */
 void Geometry_InvalidateMaterialKeys(void) {
     g_geometryPreviousCombineMode = -1;
     g_geometryPreviousModePreset = -1;
 }
 
+/**
+ * Selects the color dither mode, forced to noise under the view effect.
+ *
+ * @behavior Appends a set-color-dither command.
+ * @param ditherMode Dither field value in its command bit position.
+ */
 void Geometry_SetColorDither(s32 ditherMode) {
     if (g_geometryViewEffect == 0) gDPSetColorDither(g_displayListCursor++, ditherMode) else gDPSetColorDither(g_displayListCursor++, G_CD_NOISE);
 }
 
+/**
+ * Starts a new batch of model instances to be grouped by material.
+ *
+ * @behavior Clears the batch resource, the queued, group, item and locked-resource counts and both group lists and
+ *    trees.
+ */
 void Geometry_BeginModelBatch(void) {
     g_modelBatchResource = 0;
     g_modelInstanceQueueCount = 0;
@@ -2038,6 +2101,12 @@ void Geometry_BeginModelBatch(void) {
     g_translucentMaterialGroupTree = 0;
 }
 
+/**
+ * Draws everything queued in the batch and releases its models.
+ *
+ * @behavior Groups the remaining instances, draws all groups, then marks each locked model in use and unlocks it.
+ * @note The counts are not reset here; Geometry_BeginModelBatch MUST precede the next batch.
+ */
 void Geometry_FlushModelBatch(void) {
     s32 resourceHandle;
     s32 i;
@@ -2055,6 +2124,18 @@ void Geometry_FlushModelBatch(void) {
     }
 }
 
+/**
+ * Draws every part of a model with each part's own material.
+ *
+ * @behavior Returns when fewer than 3000 display commands remain. Marks the resource in use, sets the matrix and
+ *    vertex segment, lights from the first part and calls the list of each part whose material accepts.
+ * @param resource Model resource handle.
+ * @param matrix Model matrix, or matrix array when segment is set.
+ * @param segment Non-zero binds matrix to segment 1 instead of loading it.
+ * @param lights Lighting block, may be null.
+ * @param textures Segment 2 base, or null for the model's section 0.
+ * @param pass Texture frame selector for Geometry_SetupMaterial.
+ */
 void Geometry_DrawModelResource(void **resource, void *matrix, s32 segment, void *lights, void *textures, s32 pass) {
     void *header;
     void *base;
@@ -2093,6 +2174,19 @@ void Geometry_DrawModelResource(void **resource, void *matrix, s32 segment, void
     }
 }
 
+/**
+ * Queues one instance of a loaded model for the batched draw.
+ *
+ * @behavior When the model or pass changes or 32 instances are queued, groups the queue and locks the new resource
+ *    into the batch. Appends the instance with its matrix, lights and vertex base.
+ * @param a Model resource handle.
+ * @param b Model matrix or matrix array; MUST stay valid until the batch is flushed.
+ * @param c Non-zero when b is bound to segment 1.
+ * @param d Lighting block, may be null.
+ * @param e Segment 2 base, or null for the model's section 0.
+ * @param f Texture frame selector stored for the batch.
+ * @note With 256 resources already locked in the batch the instance is dropped.
+ */
 void Geometry_QueueModelInstance(void **a, void *b, s32 c, void *d, void *e, s32 f) {
     s32 instanceCount;
     void *vertexBase;
@@ -2133,6 +2227,19 @@ block_7:
     }
 }
 
+/**
+ * Draws only the parts of a model that carry all the 0x38 group bits.
+ *
+ * @behavior Returns when fewer than 3000 display commands remain. Marks the resource in use, sets the matrix and
+ *    vertex segment, lights from the first part and calls the list of each matching part whose material accepts.
+ * @param resource Model resource handle.
+ * @param drawView Not read.
+ * @param matrix Address of the model matrix or matrix array.
+ * @param segment Non-zero binds matrix to segment 1 instead of loading it.
+ * @param lights Address of the lighting block, or 0.
+ * @param textures Segment 2 base, or null for the model's section 0.
+ * @param pass Texture frame selector for Geometry_SetupMaterial.
+ */
 void Geometry_DrawBlendParts(void **resource, s32 drawView, s32 matrix, s32 segment, s32 lights, void *textures, s32 pass) {
     void *header;
     void *base;
@@ -2171,14 +2278,49 @@ void Geometry_DrawBlendParts(void **resource, s32 drawView, s32 matrix, s32 segm
     }
 }
 
+/**
+ * Queues a model by index with the direct request flag set.
+ *
+ * @behavior Calls Geometry_QueueModelById with direct 1.
+ * @param model Key of the model type.
+ * @param matrix Model matrix; MUST stay valid until the batch is flushed.
+ * @param lights Lighting block.
+ * @param textures Variant number.
+ * @param pass Texture frame selector.
+ */
 void Geometry_QueueDirectModel(s32 model, void *matrix, void *lights, s32 textures, s32 pass) {
     Geometry_QueueModelById(model, matrix, lights, textures, pass, 1);
 }
 
+/**
+ * Queues a model by index without the direct request flag.
+ *
+ * @behavior Calls Geometry_QueueModelById with direct 0.
+ * @param modelIndex Key of the model type.
+ * @param matrix Model matrix; MUST stay valid until the batch is flushed.
+ * @param lights Lighting block.
+ * @param textures Variant number.
+ * @param pass Texture frame selector.
+ */
 void Geometry_QueueDeferredModel(s32 modelIndex, void *matrix, void *lights, s32 textures, s32 pass) {
     Geometry_QueueModelById(modelIndex, matrix, lights, textures, pass, 0);
 }
 
+/**
+ * Draws every part of a model with one caller-supplied material.
+ *
+ * @behavior Returns when fewer than 3000 display commands remain or the material is rejected. Sets the matrix, an
+ *    optional render preset and the vertex segment, marks the resource in use, lights from the first part and calls
+ *    every part's list.
+ * @param shared Material applied to all parts.
+ * @param mode Render preset for Geometry_SetModePreset, or -1 to keep the material's.
+ * @param resource Model resource handle.
+ * @param matrix Address of the model matrix or matrix array.
+ * @param segment Non-zero binds matrix to segment 1 instead of loading it.
+ * @param lights Address of the lighting block, or 0.
+ * @param textures Segment 2 base, or null for the model's section 0.
+ * @param pass Texture frame selector for Geometry_SetupMaterial.
+ */
 void Geometry_DrawWithMaterialOverride(void *shared, s32 mode, void **resource, s32 matrix, s32 segment, s32 lights, void *textures, s32 pass) {
     void *header;
     void *base;
@@ -2223,6 +2365,13 @@ void Geometry_DrawWithMaterialOverride(void *shared, s32 mode, void **resource, 
     }
 }
 
+/**
+ * Loads every texture a model's materials use and leaves them unlocked.
+ *
+ * @behavior For each material with a texture, requests variation -1 synchronously, which waits for the load, then
+ *    unlocks that request.
+ * @param modelResource Loaded model resource handle.
+ */
 void Geometry_UnlockMaterialResources(void **modelResource) {
     void *packSectionResult;
     s32 count;
@@ -2245,6 +2394,12 @@ void Geometry_UnlockMaterialResources(void **modelResource) {
     }
 }
 
+/**
+ * Marks the textures of a model's materials as recently used.
+ *
+ * @behavior Calls Cache_TouchResourceByKey for each material that has a texture.
+ * @param resource Loaded model resource handle.
+ */
 void Geometry_RefreshMaterialResources(void **resource) {
     void *packSectionResult;
     s32 count;
@@ -2262,6 +2417,17 @@ void Geometry_RefreshMaterialResources(void **resource) {
     }
 }
 
+/**
+ * Loads and locks the textures of a model and lists their handles.
+ *
+ * @behavior Requests the variation of every textured material synchronously and writes each non-null handle to the
+ *    output array.
+ * @param modelResource Loaded model resource handle.
+ * @param variation Texture variation passed to the request.
+ * @param resourcesOut Output array; MUST have room for one entry per material.
+ * @return One past the last handle written.
+ * @invariant The caller MUST unlock every handle written.
+ */
 s32 *Geometry_CollectMaterialResources(void **modelResource, s32 variation, s32 *resourcesOut) {
     void *packSectionResult;
     s32 count;
@@ -2287,18 +2453,36 @@ s32 *Geometry_CollectMaterialResources(void **modelResource, s32 variation, s32 
     return out;
 }
 
+/**
+ * Switches the monochrome view effect used while drawing.
+ *
+ * @behavior Writes g_geometryViewEffect.
+ * @param viewEffect Non-zero enables the effect.
+ */
 void Geometry_SetViewEffect(int viewEffect) {
     g_geometryViewEffect = viewEffect;
 }
 
-/** Return the global word at g_geometryViewEffect. */
-
+/**
+ * Reports whether the monochrome view effect is on.
+ *
+ * @behavior Reads g_geometryViewEffect without changing it.
+ * @return The stored value, 0 when off.
+ */
 int Geometry_GetViewEffect(void) {
     return g_geometryViewEffect;
 }
 
-/** Store four bytes in the global color-like value. */
-
+/**
+ * Sets the color that replaces the primitive color of untextured materials.
+ *
+ * @behavior Writes the override enable flag and three channel globals.
+ * @param first Non-zero enables the override.
+ * @param second Red.
+ * @param third Blue.
+ * @param fourth Green.
+ * @note The last two arguments are ordered blue then green.
+ */
 void Geometry_SetPrimitiveColorOverride(unsigned char first, unsigned char second,
                    unsigned char third, unsigned char fourth) {
     g_primitiveColorOverrideEnabled = first;
@@ -2307,11 +2491,23 @@ void Geometry_SetPrimitiveColorOverride(unsigned char first, unsigned char secon
     g_primitiveColorOverrideBlue = third;
 }
 
+/**
+ * Sets the alpha that replaces the primitive alpha of untextured materials.
+ *
+ * @behavior Writes the override enable flag and alpha globals, truncated to bytes.
+ * @param enabled Non-zero enables the override.
+ * @param alpha Alpha, 0 to 255.
+ */
 void Geometry_SetPrimitiveAlphaOverride(int enabled, int alpha) {
     g_primitiveAlphaOverrideEnabled = (unsigned char)enabled;
     g_primitiveAlphaOverride = (unsigned char)alpha;
 }
 
+/**
+ * Switches the frame's display list to the primary graphics microcode.
+ *
+ * @behavior Appends a full sync, a microcode load and calls to the two camera view setup lists.
+ */
 void Geometry_LoadRenderMicrocode(void) {
     Gfx *cmd;
 
@@ -2324,6 +2520,11 @@ void Geometry_LoadRenderMicrocode(void) {
     gSPDisplayList(cmd, (uintptr_t) g_cameraViewDisplayListSecondary);
 }
 
+/**
+ * Switches the frame's display list to the alternate graphics microcode.
+ *
+ * @behavior Appends a full sync, a load of the alternate microcode and calls to the two camera view setup lists.
+ */
 void Geometry_SwitchRenderMicrocode(void) {
     Gfx *cmd;
 
@@ -2336,13 +2537,22 @@ void Geometry_SwitchRenderMicrocode(void) {
     gSPDisplayList(cmd, (uintptr_t) g_cameraViewDisplayListSecondary);
 }
 
-/** Initialize the two-word state to minus one and zero. */
+/**
+ * Returns a two-word display list state to its empty value.
+ *
+ * @behavior Writes -1 to the first word and 0 to the second.
+ * @param state Two consecutive words to initialize.
+ */
 void Geometry_ResetDisplayListState(int *state) {
     state[0] = -1;
     state[1] = 0;
 }
 
-/** Clear four related global state words. */
+/**
+ * Empties the opaque and translucent material group lists and trees.
+ *
+ * @behavior Sets the four head and root pointers to null; group storage counts are not changed.
+ */
 void Geometry_ClearMaterialGroups(void) {
     g_opaqueMaterialGroupList = 0;
     g_opaqueMaterialGroupTree = 0;
@@ -2350,6 +2560,14 @@ void Geometry_ClearMaterialGroups(void) {
     g_translucentMaterialGroupTree = 0;
 }
 
+/**
+ * Searches a material tree for a key and reports where a missing key belongs.
+ *
+ * @behavior Walks the binary tree by key without changing it.
+ * @param root Address of the tree root pointer.
+ * @param materialKey Key to find.
+ * @return The node with the key, the node a new key would hang from, or null for an empty tree.
+ */
 void *Geometry_FindMaterialNodeOrParent(MaterialTreeNode **root, u32 materialKey)
 {
   u32 nodeKey;
@@ -2396,7 +2614,16 @@ void *Geometry_FindMaterialNodeOrParent(MaterialTreeNode **root, u32 materialKey
   return node;
 }
 
-/** Insert a node adjacent to the supplied node in an intrusive ordered tree. */
+/**
+ * Links a new node into a keyed binary tree and its key-ordered list.
+ *
+ * @behavior With a parent, attaches node as its left or right child by key and splices it into the list beside the
+ *    parent, moving the list head when it precedes it. With no parent, node becomes both tree root and list head.
+ * @param root Address of the ordered list head.
+ * @param emptyRoot Address of the tree root; written only for an empty tree.
+ * @param node Node to insert; its key MUST be set and unused in the tree.
+ * @param current Parent found by Geometry_FindMaterialNodeOrParent, or null for an empty tree.
+ */
 void Geometry_InsertMaterialNode(TreeNode **root, TreeNode **emptyRoot, TreeNode *node, TreeNode *current) {
     if (current != 0) {
         if (node->key < current->key) {

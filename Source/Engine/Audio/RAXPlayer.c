@@ -12,16 +12,16 @@
 
 /* AUDIO.CPP */
 
-/* Runs a music player's state machine on its channel: a start request loads the song's header and sequence from the song bank, records its tempo scale and volume, sets the sequence, clears the player queue, starts the sequence through Audio_InitDecodeStream, then sets the channel's sample rate from the sequence rate over 22050, its tempo, priority, channel volume, master volume and plays it; a playing song that has ended is stopped and returns to idle or to the start state when it loops, and a stop request stops the sequencer. The state is unsigned with an empty case 0, and the rate and tempo factors are literals so the resident rodata keeps its order. */
-
 /**
- * Runs one frame of the dialog player.
+ * Advances the dialog player's state machine by one frame, starting the requested song or waiting for the current
+ * one to stop.
  *
- * @behavior Under the context lock it handles the player state. State 1 starts the song, opening the compressed
- *    stream at 22050 Hz and setting the pitch, volume, pan, priority and effect mix of the sound before it
- *    plays, and moves to state 3. State 2 waits for the sound to stop, clears the decode frames and returns to
- *    state 1 when a restart is pending or to idle otherwise.
- * @param player Dialog player.
+ * @behavior Under the bank's context lock: state 1 resets the dialog decode stream record, loads the song's header
+ *    and sequence, opens the compressed stream at 22050 Hz (its result becomes the default sample's decay time), sets
+ *    pitch, volume, pan, priority and effect mix, plays the sound, clears the pending group and enters state 3. State
+ *    2 waits for the sound to stop, clears the remaining decode frames and enters state 1 when a group is pending,
+ *    else state 0. States 0 and 3 change nothing.
+ * @param player Dialog player initialized by Audio_InitializeDialogPlayer.
  */
 void Audio_UpdateDialogPlayer(DialogPlaybackPlayer *player) {
 
@@ -77,13 +77,17 @@ void Audio_UpdateDialogPlayer(DialogPlaybackPlayer *player) {
 
 /* RAXPLAYER.CPP */
 
-/* Starts a random song from a group on a music player: picks one of the group's songs with equal weight, returning -1 when the group has none, records the group and song and takes the next request id, repeats the pick for the queued group, sets the volume to 0x40 and the speed from the given scale, then either stops the current song so it restarts (while starting or playing) or requests a start, and returns the request id. The picker and restart are inline helpers; the pick for the queued group is repeated with its result discarded, as in the cartridge. */
-
 /**
- * Picks one entry of a sorted group at random with equal weight.
- * @param bank Bank that holds the sorted group table.
- * @param group Group to pick from.
- * @return Index of the picked entry, or -1 when the group has none.
+ * Picks one entry of a group at random with near-equal weight.
+ *
+ * @behavior Looks up the group's index range in the bank's sorted group table. A range of one entry is returned
+ *    without drawing; a wider one draws Graphu64_NextRandom, advancing the primary random seed, and walks the range
+ *    in steps of 100.
+ * @param bank Bank that holds the sorted group table and its count.
+ * @param group Group key to look up.
+ * @return Index of the picked entry, or -1 when the group has no entry.
+ * @bug The first walk tests roll <= total, so the first entry wins one draw in (100 * entries) more than its share
+ *    and the last one draw fewer.
  */
 static inline s32 pick(BankAudioStartDialogGroup *bank, s32 group) {
     s32 first;
@@ -114,8 +118,10 @@ static inline s32 pick(BankAudioStartDialogGroup *bank, s32 group) {
 }
 
 /**
- * Stops a playing dialog so that it can start again.
- * @param player Dialog player to stop. One that is already stopping or idle is left alone.
+ * Stops a dialog that is starting or playing so the update can start the pending one.
+ *
+ * @behavior Unless the state is 0 or 2, sets state 2 and stops the player's sound.
+ * @param player Dialog player to stop.
  */
 static inline void restart(DialogGroupPlayer *player) {
 
@@ -129,19 +135,19 @@ static inline void restart(DialogGroupPlayer *player) {
     }
 }
 
-/* Starts a dialog group on the player: picks its song, scales the playback speed, then restarts the
- * player when it is playing or queued, or begins it. Returns the new request number, or -1 when the group has no song. */
 /**
- * Starts a dialog group.
+ * Requests a random song of a dialog group on the dialog player.
  *
- * @behavior Returns -1 when no song is picked for the group. Otherwise under the lock it stores the group and
- *    song, takes a new request number, sets the speed from the scale and the volume to 64, and restarts the
- *    player when it was playing or waiting. Otherwise it sets the waiting state.
+ * @behavior Picks a song of the group and returns -1, changing nothing, when there is none. Otherwise under the
+ *    context lock it stores the group and song, takes the next request number, picks once more and discards the
+ *    result (advancing the random seed), sets the speed field to scale times the dialog timing constant and the
+ *    volume field to 64, then stops a player in state 1 or 3 for restart or else sets state 1.
  * @param player Dialog player.
- * @param group Dialog group.
- * @param scale Speed scale.
- * @param pan Pan value.
- * @return The request number, or -1.
+ * @param group Dialog group key; only the low 16 bits are used for the lookup.
+ * @param scale Volume scale; multiplied by the dialog timing constant into the speed field, which the update uses
+ *    for the sound volume.
+ * @param pan Not read; the volume field, which the update passes as the pan, is always set to 64.
+ * @return The new request number, or -1 when the group has no song.
  */
 s32 Audio_StartDialogGroup(DialogGroupPlayer *player, s32 group, f32 scale, int pan) {
     s32 song;
@@ -168,15 +174,13 @@ s32 Audio_StartDialogGroup(DialogGroupPlayer *player, s32 group, f32 scale, int 
     return request;
 }
 
-/* Initialises a dialog player for a resource: no request or group, idle, full volume, with a sound allocated
- * from the resource's sound player using the default dialog sample. */
 /**
- * Initializes the dialog player.
+ * Prepares an idle dialog player and reserves its sound on the sound player.
  *
- * @behavior Stores the resource, sets the request and group to -1, the state to 0, the speed to 0 and the
- *    volume to 64, and allocates the default dialog sample on the sound player.
- * @param record Dialog player record.
- * @param resource Audio context resource.
+ * @behavior Stores the resource, sets request and group to -1, state and speed to 0 and volume to 64, and
+ *    allocates a sound for g_dialogDefaultSample on the resource's sound player. The song field is not written.
+ * @param record Dialog player record to initialize.
+ * @param resource Address of the audio context that owns the sound player.
  */
 void Audio_InitializeDialogPlayer(struct DialogPlayerState *record, s32 resource) {
     record->resource = resource;
@@ -189,10 +193,10 @@ void Audio_InitializeDialogPlayer(struct DialogPlayerState *record, s32 resource
 }
 
 /**
- * Stops the dialog under the audio lock.
+ * Stops the dialog player's sound under the audio context lock.
  *
- * @behavior Takes the lock. When the player is not stopped or idle it sets the stopped state and stops the
- *    sound. It releases the lock.
+ * @behavior Takes the lock; unless the state is 0 or 2 it sets state 2 and stops the sound; releases the lock. A
+ *    pending group is kept, so the update MAY start it again once the sound has stopped.
  * @param dialogPlayer Dialog player.
  */
 void Audio_StopDialogPlayer(void *dialogPlayer) {
@@ -213,14 +217,17 @@ void Audio_StopDialogPlayer(void *dialogPlayer) {
 }
 
 /**
- * Picks one variant of a sequence by random choice.
+ * Picks a random entry of a sequence group while trying not to repeat a given one.
  *
- * @behavior Finds the range of entries for the id in the sorted table and returns -1 when there is none. It
- *    picks a random entry in the range, avoiding the one to avoid by moving to a neighbour.
- * @param dialogPlayer Pointer to the table holder.
- * @param id Sequence id.
- * @param avoid Variant to avoid.
- * @return The chosen entry, or -1.
+ * @behavior Looks up the id's index range in the context's sorted sequence table. A single entry is returned as
+ *    is. A wider range draws Graphu64_NextRandom, advancing the primary random seed; when the drawn entry equals a
+ *    non-zero avoid it moves to the next entry, or to the previous one from the last.
+ * @param dialogPlayer Pointer to a field that holds the audio context with the sequence table.
+ * @param id Sequence group key.
+ * @param avoid Entry index to avoid; 0 disables the check.
+ * @return The chosen entry index, or -1 when the id has no entry.
+ * @bug The draw test total >= draw favours the first entry by one draw and disfavours the last. A one-entry group
+ *    returns that entry even when it equals avoid.
  */
 s32 Audio_ChooseSequenceVariant(void **dialogPlayer, s16 id, s16 avoid) {
     s32 first;
@@ -262,11 +269,14 @@ s32 Audio_ChooseSequenceVariant(void **dialogPlayer, s16 id, s16 avoid) {
 }
 
 /**
- * Loads the tempo and volume of a dialog song.
+ * Loads the volume scale and effect mix of a dialog song into the player.
  *
- * @behavior Reads the song record, converts its tempo into a tempo scale and stores the song volume.
- * @param dialogPlayer Dialog player.
- * @param songIndex Song index.
+ * @behavior Reads the song header from the bank's sequence pack and stores its tempo field times
+ *    g_dialogTempoScale in tempoScale and its volume field in volume. The sequence section is also looked up and the
+ *    result discarded.
+ * @param dialogPlayer Dialog player with the extended playback fields.
+ * @param songIndex Song index; its header is pack section songIndex * 2 and its sequence section songIndex * 2 +
+ *    1.
  */
 void Audio_LoadDialogMetadata(void *dialogPlayer, s32 songIndex) {
     DialogPlaybackPlayer *player = dialogPlayer;
@@ -286,10 +296,11 @@ void Audio_LoadDialogMetadata(void *dialogPlayer, s32 songIndex) {
 }
 
 /**
- * Stops the dialog without taking the lock.
+ * Stops the dialog player's sound for a caller that already holds the audio context lock.
  *
- * @behavior When the player is not stopped or idle it sets the stopped state and stops the sound.
+ * @behavior Unless the state is 0 or 2 it sets state 2 and stops the sound.
  * @param dialogPlayer Dialog player.
+ * @invariant The caller MUST hold the context lock or otherwise exclude the audio thread.
  */
 void Audio_StopDialogPlayerUnlocked(void *dialogPlayer) {
 

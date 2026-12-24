@@ -18,15 +18,15 @@ None.
 void CCollision_IntegrateGravityAndDrag(ActorMotion *motion);
 ```
 
-Applies gravity and air drag to a moving object for one frame.
+Advances a moving object's end point and velocity by one frame of gravity and air drag.
 
 Behavior:
 
-- Does nothing unless the orientation is active and the frame time is not zero. It limits the drag by the frame time, builds the acceleration from the gravity and drag, moves the end position by the half step motion and adds the acceleration to the velocity.
+- Does nothing unless orientationActive is set and the scaled frame time is non-zero. Drag is the surface AirFriction scaled and capped by a maximum over the frame time; gravity applies only when candidateIndex is non-zero. The end point moves by the velocity plus half a step of acceleration, then the velocity (orientation) gains the acceleration.
 
 Parameters:
 
-- `motion`: Moving object.
+- `motion`: Moving object; surface MUST be valid.
 
 ### CCollision_TraceActorMotion
 
@@ -34,17 +34,17 @@ Parameters:
 s32 CCollision_TraceActorMotion(ActorMotion *object);
 ```
 
-Traces an actor's motion through the collision world.
+Sweeps an object from its start to its end point and records the nearest contact.
 
 Behavior:
 
-- Resets the contact state and computes the velocity and its length from the start and end points. By the surface flags it traces the world collision elements, the ceiling triangle and the other collision shapes and records the nearest hit. Returns whether a collision was found.
+- Resets the contact state and computes velocity, distance, a retreat-length direction and the sweep bounds. The surface flags select the tests: 0x200000 interactive actors, and for a non-zero distance 0x10000 entity contacts, 0x4000 world elements and 0x80000 the ceiling triangle. Returns at once for a zero distance when actorFlags is 0.
 
 Parameters:
 
-- `object`: Moving object.
+- `object`: Moving object with start, end and surface set.
 
-Returns: Nonzero when a collision was found.
+Returns: Non-zero when a contact was recorded in collisionState, otherwise 0.
 
 ### CCollision_ApplyMotionResponse
 
@@ -52,17 +52,19 @@ Returns: Nonzero when a collision was found.
 s32 CCollision_ApplyMotionResponse(void *actorStorage);
 ```
 
-Applies the response of a collision to a moving object.
+Resolves the recorded contact into the next position and velocity of a moving object.
 
 Behavior:
 
-- Does nothing without a collision. Otherwise it normalizes the contact normal, moves the position to the end point, backs off the surface by a small step and resolves the response by the surface settings, which slide, bounce or stop the object with the surface friction and bounce energy.
+- Without a contact does nothing. Otherwise normalizes the normal and retreats the contact point along the sweep, steps up low ledges when grounded in contact state 3, counts down the horizontal or vertical bounce ticks (zeroing that velocity when spent), then by mode stops, slides, bounces, blends or passes through, updating position and projectedOrientation. Pass-through may toggle flags 0x1000 or 0x4000.
 
 Parameters:
 
-- `actorStorage`: Moving object.
+- `actorStorage`: ActorMotion that CCollision_TraceActorMotion filled.
 
-Returns: Nonzero when the motion ended.
+Returns: 1 when the caller should trace again from the new position (a step up or a continuing response), 0 when there was no contact or the object stopped.
+
+Note: Mode 6 becomes 2 (slide) when grounded and 3 (bounce) otherwise; a weak slow bounce becomes 1 (stop) or 2.
 
 ### CCollision_IntersectSegmentBox
 
@@ -70,17 +72,19 @@ Returns: Nonzero when the motion ended.
 s32 CCollision_IntersectSegmentBox(Ray *ray, Box *box, f32 *out);
 ```
 
-Intersects a ray segment with a box.
+Original bug: Negative parameters are not rejected, so a face behind the start can be reported as a hit.
+
+Finds where a ray segment meets an axis-aligned box.
 
 Behavior:
 
-- Returns 1 with a distance of 0 when the start is inside the box. Otherwise it finds the entry parameter on each axis and returns the first one that lies on the box.
+- A start inside the box gives parameter 0. Otherwise each axis on which start and end differ yields the parameter of the face it approaches, and the first one below ray->nearest whose point lies within the other two extents is returned.
 
 Parameters:
 
-- `ray`: Ray with start and end.
+- `ray`: Ray with start, end, dir (end minus start) and the current nearest parameter.
 - `box`: Box to test.
-- `out`: Receives the hit parameter.
+- `out`: Receives the parameter of the hit; unwritten on a miss.
 
 Returns: 1 when hit, otherwise 0.
 
@@ -90,17 +94,19 @@ Returns: 1 when hit, otherwise 0.
 s32 CCollision_IntersectSegmentRectangle(Ray *ray, CQuatern *rect, f32 *t);
 ```
 
-Intersects a ray segment with a rectangle in the horizontal plane.
+Original bug: Negative parameters are not rejected, so an edge behind the start can be reported as a hit.
+
+Finds where a ray segment meets a rectangle in the horizontal x-z plane.
 
 Behavior:
 
-- Returns 1 with a parameter of 0 when the start is inside the rectangle. Otherwise it finds the parameter at the rectangle edges and returns the hit that lies on the rectangle.
+- A start inside the rectangle gives parameter 0. Otherwise it tries the x edge facing the start and then the z edge, returning the first parameter below ray->nearest whose point lies within the other extent.
 
 Parameters:
 
-- `ray`: Ray with start and end.
-- `rect`: Rectangle given as x min, z min, x max and z max.
-- `t`: Receives the hit parameter.
+- `ray`: Ray with start, end, dir and the current nearest parameter.
+- `rect`: Rectangle packed as min x, min z, max x, max z.
+- `t`: Receives the parameter of the hit; unwritten on a miss.
 
 Returns: 1 when hit, otherwise 0.
 
@@ -110,14 +116,18 @@ Returns: 1 when hit, otherwise 0.
 static inline s32 accepts(CapsuleSweep *ray, Polygon *poly);
 ```
 
-Decides whether a swept sphere may keep a polygon hit: hits behind the start pass only for solid kinds within the slack, and only a hit nearer than the best one counts.
+Decides whether a swept-sphere polygon hit may replace the nearest one.
+
+Behavior:
+
+- A hit at or behind the start passes only if the polygon is not kind 7 or type 5 or 6 and lies within the slack; every hit MUST also be nearer than the current one. Changes nothing.
 
 Parameters:
 
-- `ray`: Sweep with its slack and nearest hit.
-- `poly`: Polygon hit to test.
+- `ray`: Sweep with its slack factor and nearest hit.
+- `poly`: Candidate hit with its parameter.
 
-Returns: 1 when the hit is kept, otherwise 0.
+Returns: 1 when the hit is acceptable, otherwise 0.
 
 ### CCollision_TestOffsetPolygon
 
@@ -125,19 +135,19 @@ Returns: 1 when the hit is kept, otherwise 0.
 s32 CCollision_TestOffsetPolygon(CapsuleSweep *ray, CVector3 *offset, f32 radius, Polygon *poly, s32 keep);
 ```
 
-Tests a swept ray against a polygon moved by an offset.
+Tests a swept sphere against the face of a polygon.
 
 Behavior:
 
-- Shifts the ray by the offset and the polygon normal scaled by the radius, tests the segment against the polygon and stores the hit point. With keep set it records the polygon as the nearest hit.
+- With an offset, shifts the segment by the offset minus the normal times radius; with none the segment is unshifted. It intersects the segment with the front of the plane, applies the acceptance rules and requires the point to be near the polygon within radius, then writes the hit on the unshifted ray to poly and, with keep, copies poly into the nearest hit.
 
 Parameters:
 
 - `ray`: Sweep with start, end and nearest hit.
-- `offset`: Optional offset.
-- `radius`: Radius of the sweep.
-- `poly`: Polygon to test.
-- `keep`: Nonzero to record the hit.
+- `offset`: Additional shift, or null.
+- `radius`: Sphere radius.
+- `poly`: Polygon to test; its t and hit fields are written.
+- `keep`: Non-zero to record the hit as the nearest.
 
 Returns: 1 when hit, otherwise 0.
 
@@ -147,14 +157,18 @@ Returns: 1 when hit, otherwise 0.
 static inline s32 accepts_ccollision_testraycylinder(RayCCollisionTestRayCylinder *ray, PolygonCCollisionTestRayCylinder *poly);
 ```
 
-Decides whether a cylinder test may keep a hit: hits behind the start pass only for solid kinds within the slack, and only a hit nearer than the best one counts.
+Decides whether a cylinder hit may replace the nearest one.
+
+Behavior:
+
+- A hit at or behind the start passes only if the polygon is not kind 7 or type 5 or 6 and lies within the slack; every hit MUST also be nearer than the current one. Changes nothing.
 
 Parameters:
 
-- `ray`: Ray with its slack and nearest hit.
-- `poly`: Hit to test.
+- `ray`: Ray with its slack factor and nearest hit.
+- `poly`: Candidate hit with its parameter.
 
-Returns: 1 when the hit is kept, otherwise 0.
+Returns: 1 when the hit is acceptable, otherwise 0.
 
 ### CCollision_TestRayCylinder
 
@@ -166,18 +180,18 @@ Tests a ray against a vertical cylinder.
 
 Behavior:
 
-- Returns 0 when the cylinder is behind the ray. It finds where the ray passes the axis within the radius and between the top and bottom, optionally clipped, and records the hit polygon with a horizontal normal when it is the nearest.
+- Rejects a center behind the ray, a ray with no horizontal direction and a pass outside the radius. It writes the entry parameter and hit point into poly, applies the acceptance rules and, with clip, rejects hits above top or below bottom. With keep it records a horizontal, unnormalized normal away from the axis and copies poly into the nearest hit.
 
 Parameters:
 
 - `ray`: Ray to test.
-- `center`: Cylinder center.
+- `center`: Point on the cylinder axis; only x and z are read.
 - `radius`: Cylinder radius.
-- `top`: Top height.
-- `bottom`: Bottom height.
-- `clip`: Nonzero to clip the hit.
-- `poly`: Polygon that receives the hit.
-- `keep`: Nonzero to record the hit as the nearest.
+- `top`: Upper height, used when clip is set.
+- `bottom`: Lower height, used when clip is set.
+- `clip`: Non-zero to limit hits to the top and bottom.
+- `poly`: Contact record that receives the hit; written even on some misses.
+- `keep`: Non-zero to record the hit as the nearest.
 
 Returns: 1 when hit, otherwise 0.
 
@@ -187,15 +201,17 @@ Returns: 1 when hit, otherwise 0.
 void CCollision_StoreContactResult(Input *contactInput);
 ```
 
-Stores a contact input into the current actor's result.
+Pointer hazard: Types 7, 8 and 9 read the contacted instance without a null check.
+
+Publishes the contact of a finished trace into the current collision result.
 
 Behavior:
 
-- Copies the contact details selected by the contact type into the current actor's result fields, then stores the contact vectors, the type and the contact value.
+- By contact type, types 1-4, 7 and 8 record the contacted instance, its value and point (type 8 also a block and value), type 5 records the secondary instance value and type 9 the third instance slot; type 6 and others record none. It then always stores the contact vectors, type and contact value through g_collisionCurrentActor.
 
 Parameters:
 
-- `contactInput`: Contact input.
+- `contactInput`: Trace state holding the contact.
 
 ### CCollision_SetSweepRange
 
@@ -203,19 +219,21 @@ Parameters:
 void CCollision_SetSweepRange(struct Range *range, f32 low, s32 count, f32 high, f32 extra);
 ```
 
-Sets a sweep range.
+Pointer hazard: The declaration callers see types the third argument as f32 while this definition takes s32; only the raw bits make the stored radius correct.
+
+Sets the sweep extents of a moving object from an actor's dimensions.
 
 Behavior:
 
-- Stores the count, low, high and extra values and a limit of the larger of low and high plus a margin.
+- Stores low, count, high and extra in consecutive extent fields and, as the last extent, the larger of low and high plus g_collisionCylinderRangeMargin.
 
 Parameters:
 
-- `range`: Range to fill.
-- `low`: Low value.
-- `count`: Count.
-- `high`: High value.
-- `extra`: Extra value.
+- `range`: ActorMotion viewed as a sweep range.
+- `low`: Actor reach.
+- `count`: Raw word stored in the radius field; callers pass the actor radius as a float.
+- `high`: Actor height.
+- `extra`: Base offset, stored as the bottom extent.
 
 ### CCollision_SetUniformSweepExtent
 
@@ -223,16 +241,16 @@ Parameters:
 void CCollision_SetUniformSweepExtent(void *actorMotion, float extent);
 ```
 
-Sets all sweep extents of a moving object to one value.
+Gives a moving object the same sweep extent in every direction.
 
 Behavior:
 
-- Sets the bottom to 0 and the first and last extents, radius and height to the extent.
+- Sets bottom to 0 and the reach, radius, height and last extents to extent.
 
 Parameters:
 
 - `actorMotion`: Moving object.
-- `extent`: Extent value.
+- `extent`: Extent in world units.
 
 ### accepts_ccollision_testsegmentpolygon
 
@@ -240,14 +258,18 @@ Parameters:
 static inline s32 accepts_ccollision_testsegmentpolygon(CapsuleSweep *ray, PolygonCCollisionTestSegmentPolygon *poly);
 ```
 
-Decides whether a segment test may keep a polygon hit: hits behind the start pass only for solid kinds within the slack, and only a hit nearer than the best one counts.
+Decides whether a segment polygon hit may replace the nearest one.
+
+Behavior:
+
+- A hit at or behind the start passes only if the polygon is not kind 7 or type 5 or 6 and lies within the slack; every hit MUST also be nearer than the current one. Changes nothing.
 
 Parameters:
 
-- `ray`: Sweep with its slack and nearest hit.
-- `poly`: Polygon hit to test.
+- `ray`: Sweep with its slack factor and nearest hit.
+- `poly`: Candidate hit with its parameter.
 
-Returns: 1 when the hit is kept, otherwise 0.
+Returns: 1 when the hit is acceptable, otherwise 0.
 
 ### CCollision_ProjectSegmentOntoSurface
 
@@ -255,16 +277,16 @@ Returns: 1 when the hit is kept, otherwise 0.
 void CCollision_ProjectSegmentOntoSurface(CollisionSegmentSurface *segment, struct Query *query);
 ```
 
-Projects a segment onto a surface.
+Makes a motion segment follow a ground surface and applies ground friction to its velocity.
 
 Behavior:
 
-- Samples the surface height at both ends of the segment and computes the rise between them. It then scales the node vector by a fade of one minus the limit, or by zero when the limit is above one.
+- Samples the surface height at the start and end, raises the end height by an offset, then shortens the horizontal step so the new slope length matches the flat length and sets the end height on that line. Scales the velocity by 1 - GroundFriction (0 when friction exceeds 1). A zero length only sets the end height and skips friction.
 
 Parameters:
 
-- `segment`: Segment with its end points.
-- `query`: Surface query.
+- `segment`: ActorMotion viewed as a segment; its end point and velocity are modified.
+- `query`: Surface hit with the ground point and normal.
 
 ### CCollision_ResetContactNormal
 
@@ -272,15 +294,15 @@ Parameters:
 void CCollision_ResetContactNormal(void *contactInput);
 ```
 
-Thin wrapper around CCollision_ClearContactNormal.
+Forgets the stored contact normal of a trace state.
 
 Behavior:
 
-- Calls CCollision_ClearContactNormal.
+- Forwards to CCollision_ClearContactNormal.
 
 Parameters:
 
-- `contactInput`: Contact input.
+- `contactInput`: Trace state.
 
 ### CCollision_ClearContactNormal
 
@@ -288,15 +310,15 @@ Parameters:
 void CCollision_ClearContactNormal(void *contactStorage);
 ```
 
-Clears the contact normal.
+Zeroes the stored contact normal of a trace state.
 
 Behavior:
 
-- Sets the three components to 0.
+- Sets the three contactNormal components to 0.
 
 Parameters:
 
-- `contactStorage`: Contact input.
+- `contactStorage`: Trace state.
 
 ### CCollision_HasMatchingNormal
 
@@ -304,18 +326,18 @@ Parameters:
 s32 CCollision_HasMatchingNormal(struct Input *input, PolygonCCollisionTestSegmentPolygon *polygon);
 ```
 
-Tests whether the contact normal equals a polygon normal.
+Tests whether a polygon faces exactly the same way as the stored contact.
 
 Behavior:
 
-- Compares the three components exactly.
+- Compares the three normal components for exact equality. Changes nothing.
 
 Parameters:
 
-- `input`: Contact input.
-- `polygon`: Polygon.
+- `input`: Trace state with the stored contact normal.
+- `polygon`: Polygon to compare.
 
-Returns: 1 when equal, otherwise 0.
+Returns: 1 when all components are equal, otherwise 0.
 
 ### CCollision_CopyPolygonNormal
 
@@ -323,15 +345,15 @@ Returns: 1 when equal, otherwise 0.
 void CCollision_CopyPolygonNormal(void *contactStorage, void *polygonStorage);
 ```
 
-Copy the polygon's normal into the contact's contact vector.
+Remembers a polygon's normal as the contact normal.
 
 Behavior:
 
-- Copies the normal vector.
+- Copies the normal into the trace state's contactNormal.
 
 Parameters:
 
-- `contactStorage`: Contact record.
+- `contactStorage`: Trace state.
 - `polygonStorage`: Polygon record.
 
 ### CCollision_TestSegmentPolygon
@@ -340,17 +362,17 @@ Parameters:
 s32 CCollision_TestSegmentPolygon(CapsuleSweep *ray, PolygonCCollisionTestSegmentPolygon *poly, s32 keep);
 ```
 
-Tests a segment against a polygon.
+Tests a segment against the front face of a polygon.
 
 Behavior:
 
-- Finds where the segment crosses the front plane, checks the accept test and the point in polygon test and stores the hit point. With keep set it records the polygon as the nearest hit.
+- Intersects the segment with the plane, applies the acceptance rules, interpolates the hit point into poly and requires it to lie inside the polygon. With keep, copies poly into the nearest hit.
 
 Parameters:
 
 - `ray`: Sweep with start, end and nearest hit.
-- `poly`: Polygon to test.
-- `keep`: Nonzero to record the hit.
+- `poly`: Polygon to test; its t and hit fields are written.
+- `keep`: Non-zero to record the hit.
 
 Returns: 1 when hit, otherwise 0.
 
@@ -360,14 +382,18 @@ Returns: 1 when hit, otherwise 0.
 static inline s32 accepts_ccollision_testsegmentdisk(CapsuleSweep *ray, PolygonCCollisionTestSegmentPolygon *poly);
 ```
 
-Decides whether a disk test may keep a hit: hits behind the start pass only for solid kinds within the slack, and only a hit nearer than the best one counts.
+Decides whether a disk hit may replace the nearest one.
+
+Behavior:
+
+- A hit at or behind the start passes only if the polygon is not kind 7 or type 5 or 6 and lies within the slack; every hit MUST also be nearer than the current one. Changes nothing.
 
 Parameters:
 
-- `ray`: Sweep with its slack and nearest hit.
-- `poly`: Hit to test.
+- `ray`: Sweep with its slack factor and nearest hit.
+- `poly`: Candidate hit with its parameter.
 
-Returns: 1 when the hit is kept, otherwise 0.
+Returns: 1 when the hit is acceptable, otherwise 0.
 
 ### CCollision_TestSegmentDisk
 
@@ -375,19 +401,19 @@ Returns: 1 when the hit is kept, otherwise 0.
 s32 CCollision_TestSegmentDisk(CapsuleSweep *ray, PolygonCCollisionTestSegmentPolygon *poly, CVector3 *point, f32 radius, s32 keep);
 ```
 
-Tests a segment against a disk.
+Tests a segment against a horizontal disk lying on a plane.
 
 Behavior:
 
-- Finds where the segment crosses the front plane, checks the accept test and the point in disk test and stores the hit point. With keep set it records the polygon as the nearest hit.
+- Intersects the segment with the front of poly's plane, applies the acceptance rules and requires the hit to be within radius of point in x and z. With keep, copies poly into the nearest hit.
 
 Parameters:
 
 - `ray`: Sweep with start, end and nearest hit.
-- `poly`: Polygon that holds the plane.
+- `poly`: Polygon record that holds the plane; its t and hit fields are written.
 - `point`: Disk center.
 - `radius`: Disk radius.
-- `keep`: Nonzero to record the hit.
+- `keep`: Non-zero to record the hit.
 
 Returns: 1 when hit, otherwise 0.
 
@@ -397,15 +423,15 @@ Returns: 1 when hit, otherwise 0.
 void CCollision_ClearResultFlags(void *collisionWork);
 ```
 
-Clears the result values of the current actor.
+Empties the contact fields of the current collision result.
 
 Behavior:
 
-- Sets the contact value, the type and the instance value of the current actor to 0.
+- Zeroes instance0, instance88, contactFlags9C, contactFlagsB0, instanceValueC4, typeFC and contactValue through g_collisionCurrentActor.
 
 Parameters:
 
-- `collisionWork`: Unused.
+- `collisionWork`: Not read.
 
 ### CCollision_UpdateSurfaceResponseFlags
 
@@ -413,16 +439,16 @@ Parameters:
 void CCollision_UpdateSurfaceResponseFlags(ActorMotion *motion, MotionContactResult *contact);
 ```
 
-Updates the surface response flags of a moving object.
+Records which special surface class a contact hit.
 
 Behavior:
 
-- Clears the flags 0xE00 and sets 0x200, 0x400 or 0x800 by contact flag 0x20000000, 0x40000000 or the sign bit.
+- Clears motion flags 0xE00, then sets 0x200 for contact flag 0x20000000, else 0x400 for 0x40000000, else 0x800 when the sign bit is set.
 
 Parameters:
 
 - `motion`: Moving object.
-- `contact`: Contact result.
+- `contact`: Contact result whose flags are read.
 
 ### CCollision_UpdateMaterialFlags
 
@@ -430,16 +456,16 @@ Parameters:
 void CCollision_UpdateMaterialFlags(ActorMotion *motion, MotionContactResult *contact);
 ```
 
-Updates the material flags of a moving object.
+Updates a moving object's material state from a contact material.
 
 Behavior:
 
-- Clears flag 0x2000 when 0x1000 is set and clears the material bits 0x38000. When flags 0x7000 are set it sets 0x10000 or 0x8000 by the contact material.
+- Clears flag 0x2000 when 0x1000 is set and always clears 0x38000. When any of flags 0x7000 is set, material 8 sets 0x10000 and material 7 sets 0x8000.
 
 Parameters:
 
 - `motion`: Moving object.
-- `contact`: Contact result.
+- `contact`: Contact record whose material is read.
 
 ### CCollision_UpdateModelSurfaceFlags
 
@@ -447,16 +473,16 @@ Parameters:
 void CCollision_UpdateModelSurfaceFlags(void *motionStorage, u16 *surfaceKey);
 ```
 
-Updates the material flags of a moving object from a model surface.
+Updates a moving object's material state from a model surface.
 
 Behavior:
 
-- Clears flag 0x2000 when 0x1000 is set and the material bits, and sets 0x10000 when the surface record has the material flag 0x80.
+- Clears flag 0x2000 when 0x1000 is set and clears 0x38000. When any of flags 0x7000 is set and the model record exists, collision flag 0x400000 sets 0x8000, otherwise material flag 0x80 sets 0x10000.
 
 Parameters:
 
-- `motionStorage`: Moving object.
-- `surfaceKey`: Surface key.
+- `motionStorage`: Collision move frame holding the motion flags.
+- `surfaceKey`: Model index pointer passed to Scene_GetModelRecordByIndexPointer.
 
 ### CCollision_IsNearerContact
 
@@ -464,18 +490,18 @@ Parameters:
 s32 CCollision_IsNearerContact(BoxContactRay *ray, BoxContactPolygon *polygon);
 ```
 
-Tests whether a polygon contact is nearer than the stored one.
+Tests whether a box contact would beat the nearest one.
 
 Behavior:
 
-- Rejects contacts behind the ray when they are of kind 7, of type 5 or 6 or beyond the slack. Otherwise it returns whether the polygon's distance is below the nearest one.
+- A contact at or behind the start is rejected when it is kind 7, type 5 or 6 or beyond the slack. Otherwise compares its parameter with the nearest. Changes nothing.
 
 Parameters:
 
-- `ray`: Ray with the nearest hit.
-- `polygon`: Candidate polygon.
+- `ray`: Ray with its slack factor and nearest hit.
+- `polygon`: Candidate contact.
 
-Returns: 1 when nearer, otherwise 0.
+Returns: 1 when it is nearer than the nearest hit, otherwise 0.
 
 ### CCollision_Initialize
 
@@ -483,11 +509,11 @@ Returns: 1 when nearer, otherwise 0.
 void CCollision_Initialize(void);
 ```
 
-Initializes the collision system.
+Sets up the collision system for use.
 
 Behavior:
 
-- Points the current actor at the global actor instance and applies the setup table.
+- Points g_collisionCurrentActor at g_currentActorInstance and applies g_collisionSetupTableResource.
 
 ### CCollision_ResetResult
 
@@ -495,11 +521,11 @@ Behavior:
 void CCollision_ResetResult(void);
 ```
 
-Reset the selected fields of the current global record.
+Clears the current collision result before a new use.
 
 Behavior:
 
-- Clears the reserved words and sets the collision counter to -1.
+- Zeroes its reserved words and sets the collision counter to -1, through g_collisionCurrentActor.
 
 ### CCollision_ApplySetupTable
 
@@ -507,15 +533,15 @@ Behavior:
 void CCollision_ApplySetupTable(CCollisionSetup_t *setupTable);
 ```
 
-Applies the collision setup table.
+Loads the per-kind collision behaviour settings from a setup table.
 
 Behavior:
 
-- For each setup entry up to the zero terminator it resets the result with a counter of -1 and copies the entry's bounce, friction and other surface values into its collision info.
+- For each row until one with a null info pointer, resets the current collision result (counter -1) and copies flags, the three behaviours, gravity, bounce energy and the ground, air and water friction into the row's collision info.
 
 Parameters:
 
-- `setupTable`: Setup table.
+- `setupTable`: Rows terminated by a null m_pCollInfo. g_collisionCurrentActor MUST be set.
 
 ---
 

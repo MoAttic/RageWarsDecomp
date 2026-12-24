@@ -24,21 +24,23 @@ No docblock yet.
 Acmd *Audio_LoadDecodedSamples(ALLoadFilter48_2 *filter, s16 *outp, s32 byteCount, s32 sampleOffset, Acmd *p);
 ```
 
-Loads decoded samples into the audio buffer for the RSP.
+Adds the audio commands that load the next decoded samples of the compressed stream into DMEM.
 
 Behavior:
 
-- Clears the buffer when the table has no base. Otherwise it serves the request in chunks. When the current 256 sample block is used up it decodes the next one through Audio_NextDecodedSampleBlock, and it clears the buffer for the rest when the stream ends. Each chunk is loaded into the buffer with an aligned DMA load command.
+- Without a table base it only clears the destination. Otherwise it copies the request in chunks, decoding a new 256-sample block through Audio_NextDecodedSampleBlock when the current one is used up (writing it back from the data cache), advancing g_audioTransformInputStream and filter->sample, and emitting aligned load and move commands. When the stream ends the destination is cleared.
 
 Parameters:
 
-- `filter`: Load filter with the table and stream position.
-- `outp`: Output buffer address.
-- `byteCount`: Number of bytes to load.
-- `sampleOffset`: Starting sample offset.
-- `p`: Command list cursor.
+- `filter`: Load filter whose table and count of unconsumed block samples are used.
+- `outp`: Points to the DMEM destination address.
+- `byteCount`: Number of 16-bit samples wanted, despite the name.
+- `sampleOffset`: Not read.
+- `p`: Next free audio command.
 
-Returns: The command list cursor after the new commands.
+Returns: The position after the commands added.
+
+Note: On the clear paths the length is computed from the full or remaining request.
 
 ### Audio_SignExtend
 
@@ -46,13 +48,17 @@ Returns: The command list cursor after the new commands.
 static inline void Audio_SignExtend(u16 *value, u16 width, s16 signExtend);
 ```
 
-Extends the sign of a packed value over its upper bits.
+Widens a signed packed value to 16 bits.
+
+Behavior:
+
+- When signExtend is non-zero and the value's sign bit for that width is set, ORs in the upper bits; otherwise leaves it unchanged.
 
 Parameters:
 
-- `value`: Value to extend in place.
-- `width`: Width of the packed value in bits.
-- `signExtend`: Nonzero when the value is signed.
+- `value`: Value updated in place.
+- `width`: Width of the value in bits, 1 to 16.
+- `signExtend`: Non-zero when the value is signed.
 
 ### Audio_ReadPackedSamples
 
@@ -60,21 +66,23 @@ Parameters:
 u16 Audio_ReadPackedSamples(u16 *out, u16 width, u16 count, s16 signExtend, DecodeState *stream);
 ```
 
-Reads packed bit fields of a given width from a decode stream.
+Pointer hazard: The stream end is not checked.
+
+Reads a run of fixed-width values from the packed 16-bit word stream.
 
 Behavior:
 
-- Refills the 16-bit bit buffer from the stream cursor when empty. For each of the count values it takes the width in bits, joining two words when needed, and sign extends it when asked.
+- Loads a word into gPackedWord when no bits are buffered, then extracts count values, continuing into the next word where one straddles a boundary and sign extending on request. Advances stream->cursor and gPackedBitsLeft.
 
 Parameters:
 
-- `out`: Output values.
-- `width`: Bits per value.
+- `out`: Receives count values.
+- `width`: Bits per value, up to 16.
 - `count`: Number of values.
-- `signExtend`: Nonzero to sign extend the values.
-- `stream`: Decode stream.
+- `signExtend`: Non-zero to sign extend each value.
+- `stream`: Decode state that supplies the words.
 
-Returns: The number of values read.
+Returns: Always 1, so callers' failure checks never fire.
 
 ### Audio_CopyPhrase
 
@@ -82,12 +90,16 @@ Returns: The number of values read.
 static inline s16 Audio_CopyPhrase(DecodePhrase *phrase, u16 *out);
 ```
 
-Copies the samples of a dictionary phrase to the output.
+Expands a dictionary phrase into the output.
+
+Behavior:
+
+- Copies the value of each of the phrase's samples in order.
 
 Parameters:
 
 - `phrase`: Phrase to copy.
-- `out`: Output samples.
+- `out`: Output samples; MUST have room for the whole phrase.
 
 Returns: Number of samples copied.
 
@@ -97,21 +109,23 @@ Returns: Number of samples copied.
 s32 Audio_DecodeHuffmanSamples(DecodeBlock *blocks, u16 *samples, s16 sampleCount, s16 *blocksDone, DecodeState *stream);
 ```
 
-Decodes Huffman coded samples into a sample array.
+Pointer hazard: A phrase is copied without checking sampleCount, so it can write past the requested count.
+
+Decodes prefix-coded values from the stream into a sample array.
 
 Behavior:
 
-- Walks the decode tree bit by bit through the bit buffer, refilling 16 bits at a time, and writes a sample per leaf until the requested count is reached. A bad code returns -1.
+- Walks each block's tree bit by bit through the global bit buffer. A leaf yields a literal, an escaped raw value, a dictionary phrase, or an end code that zero fills the rest. Moves to the next block's table once a block's sample range is filled.
 
 Parameters:
 
-- `blocks`: Decode tree blocks.
-- `samples`: Output samples.
-- `sampleCount`: Number of samples wanted.
-- `blocksDone`: Receives the number of blocks used.
-- `stream`: Decode stream.
+- `blocks`: Array of blocks, each with a sample range and decode table.
+- `samples`: Receives the values.
+- `sampleCount`: Number of values wanted.
+- `blocksDone`: Receives the number of blocks completed.
+- `stream`: Decode state that supplies the words.
 
-Returns: The number of samples decoded, or -1 on a bad code.
+Returns: The number of values produced, sampleCount after an end code, or -1 if the bit reader reports failure.
 
 ### Audio_DecodeFrame
 
@@ -119,17 +133,17 @@ Returns: The number of samples decoded, or -1 on a bad code.
 s16 Audio_DecodeFrame(DecodeState *stream);
 ```
 
-Decodes one transform frame of 256 samples.
+Decodes one frame of 16 band scales and 256 quantized coefficients.
 
 Behavior:
 
-- Reads the frame header with 16 six-bit scale values on the first call and advances the block offset. It then decodes 256 Huffman samples after the header. Returns 1 for a complete frame and -1 otherwise.
+- The first frame of a stream reads 16 six-bit scales, adds 96 to the first block's offset and skips to the block of kind 0. Later frames decode 16 scale deltas and add them to g_audioDecodeScaleTable. Both then decode 256 coefficients into the frame at offset 0xA0.
 
 Parameters:
 
-- `stream`: Decode stream.
+- `stream`: Decode state whose frame buffer receives the data.
 
-Returns: 1 on success, otherwise -1.
+Returns: 1 on success, -1 when a decode step yields too few values.
 
 ### Audio_InitTransformTables
 
@@ -137,11 +151,13 @@ Returns: 1 on success, otherwise -1.
 void Audio_InitTransformTables(void);
 ```
 
-Builds the cosine and sine tables of the audio transform.
+Builds the rotation tables used before and after the inverse transform and clears the overlap history.
 
 Behavior:
 
-- Fills the 128 entry sine, cosine and zero tables from an angle stepped through the coefficient range. It then fills the sum and difference tables of the cosine and sine of a second angle scale.
+- For 128 steps stores the cosine of the stepped angle in g_audioTransformSines, its sine in g_audioTransformCosines and 0 in g_audioTransformZeros. For a second angle stores cosine plus sine in g_audioTransformSums and sine minus cosine in g_audioTransformDifferences.
+
+Note: The array names Sines and Cosines are swapped relative to what they hold.
 
 ### Audio_InitFftTables
 
@@ -149,17 +165,17 @@ Behavior:
 FftTables *Audio_InitFftTables(s32 n);
 ```
 
-Builds the tables of a complex FFT of a given size.
+Builds the twiddle and bit-reversal tables for a complex FFT.
 
 Behavior:
 
-- Fills the global table record with the sine and cosine tables for half the size and the bit reversal order of the indexes. It stores the size in the record and returns it.
+- Fills g_audioTransformBandTables: cosines of the first n / 2 angles in sines, negated sines in cosines, the bit-reversed index order and the size.
 
 Parameters:
 
-- `n`: FFT size.
+- `n`: Number of complex points; a power of two that fits the table record.
 
-Returns: The tables.
+Returns: The address of g_audioTransformBandTables.
 
 ### Audio_DequantizeTransformCoefficients
 
@@ -167,18 +183,18 @@ Returns: The tables.
 s32 Audio_DequantizeTransformCoefficients(f32 *out, s16 *in);
 ```
 
-Expands the quantized transform coefficients of a frame.
+Converts the quantized coefficients of a frame to floats.
 
 Behavior:
 
-- Walks the bands by their end indexes and scales each coefficient by its band step into floats. Bands above the leading upper band are zeroed.
+- For each of 16 bands divides the band's coefficients by the step chosen by its scale index and multiplies by g_audioTransformOutputGain. Then zeroes outputs from g_audioTransformLeadingUpperBand to 255.
 
 Parameters:
 
-- `out`: Float coefficients.
-- `in`: Quantized frame.
+- `out`: Receives 256 coefficients.
+- `in`: Decoded frame: 16 scale indexes first, coefficients at offset 0xA0.
 
-Returns: A status value.
+Returns: Always 1.
 
 ### Audio_ComplexFft
 
@@ -186,20 +202,20 @@ Returns: A status value.
 void Audio_ComplexFft(f32 *data, s32 count, s32 sign, f32 *cosines, f32 *sines, s32 *reverse);
 ```
 
-Runs an in-place complex FFT.
+Transforms complex data in place with a radix-2 FFT.
 
 Behavior:
 
-- Swaps the data into bit reversed order first. Then it runs the butterfly stages from the widest group, using the cosine and sine tables, for the given direction sign.
+- Puts the points in bit-reversed order, then runs butterfly stages from pairs up to the full length with twiddles taken from the two tables.
 
 Parameters:
 
-- `data`: Interleaved real and imaginary data.
-- `count`: Number of complex points.
-- `sign`: Transform direction.
-- `cosines`: Cosine table.
-- `sines`: Sine table.
-- `reverse`: Bit reversal order.
+- `data`: count interleaved real and imaginary pairs.
+- `count`: Number of complex points, a power of two.
+- `sign`: Multiplier of the imaginary twiddle part; -1 or 1 selects the direction.
+- `cosines`: Real twiddle parts, count / 2 entries.
+- `sines`: Imaginary twiddle parts, count / 2 entries.
+- `reverse`: Bit-reversed index of each point.
 
 ### interleaveMirrored
 
@@ -207,11 +223,15 @@ Parameters:
 static inline void interleaveMirrored(f32 *dst, f32 *src);
 ```
 
-Interleaves the front of a block with its mirrored back: even outputs read forward and odd outputs read backward.
+Interleaves even-indexed values with the odd-indexed values taken from the far end.
+
+Behavior:
+
+- For 128 pairs writes src[2i] and src[255 - 2i] to dst.
 
 Parameters:
 
-- `dst`: Receives 256 values.
+- `dst`: Receives 256 values; MUST NOT overlap src.
 - `src`: Holds 256 values.
 
 ### rotatePairs
@@ -220,13 +240,17 @@ Parameters:
 static inline void rotatePairs(f32 *data, f32 *a, f32 *b);
 ```
 
-Rotates 128 complex pairs in place, each by its own cosine and sine.
+Rotates 128 complex pairs in place, each by its own factor.
+
+Behavior:
+
+- Replaces each pair with its complex product with a[i] + i b[i].
 
 Parameters:
 
-- `data`: Pairs of real and imaginary parts.
-- `a`: Cosine factors.
-- `b`: Sine factors.
+- `data`: 128 pairs of real and imaginary parts.
+- `a`: 128 real factors.
+- `b`: 128 imaginary factors.
 
 ### transformFft
 
@@ -236,10 +260,14 @@ static inline void transformFft(f32 *data, FftTables *tables, s32 sign);
 
 Runs the complex transform with a table set.
 
+Behavior:
+
+- Calls Audio_ComplexFft with the record's size and tables.
+
 Parameters:
 
 - `data`: Complex samples, transformed in place.
-- `tables`: Size, sine, cosine and order tables.
+- `tables`: Size, twiddle and order tables.
 - `sign`: Direction of the transform.
 
 ### roundToSample
@@ -248,7 +276,11 @@ Parameters:
 static inline s16 roundToSample(f32 value);
 ```
 
-Rounds a float to the nearest sample and clamps it to the signed 16 bit range.
+Rounds a float to the nearest sample within the signed 16-bit range.
+
+Behavior:
+
+- Rounds half away from zero and clamps to -32768 to 32767.
 
 Parameters:
 
@@ -262,16 +294,16 @@ Returns: The sample.
 void Audio_DecodeTransformBlock(s16 *out, s16 *input);
 ```
 
-Decodes one transform block into 256 output samples.
+Turns one decoded frame into 256 PCM samples by inverse transform and overlap with the previous frame.
 
 Behavior:
 
-- Builds the transform and FFT tables on first use. It dequantizes the block coefficients, interleaves and rotates them, runs the FFT and writes the scaled and rounded 16-bit output while updating the overlap history.
+- On the first call of a stream builds the transform and FFT tables. Dequantizes, interleaves, pre-rotates, runs a 128-point FFT and post-rotates, then combines the result with the history in g_audioTransformZeros, writes the rounded output and saves the new history.
 
 Parameters:
 
-- `out`: Output samples.
-- `input`: Frame data.
+- `out`: Receives 256 samples.
+- `input`: Decode state; the frame starts 12 half words in.
 
 ### Audio_DecodeFrameOk
 
@@ -279,17 +311,17 @@ Parameters:
 u32 Audio_DecodeFrameOk(void *stream);
 ```
 
-Tests whether a frame decoded successfully.
+Decodes a frame and reports success as a boolean.
 
 Behavior:
 
-- Decodes a frame and returns 1 when the result is not negative.
+- Calls Audio_DecodeFrame, with all its stream state effects.
 
 Parameters:
 
-- `stream`: Decode stream.
+- `stream`: Decode state.
 
-Returns: 1 on success, otherwise 0.
+Returns: 1 when the decode result is not negative, otherwise 0.
 
 ### Audio_InitBitReverseOrder
 
@@ -297,16 +329,16 @@ Returns: 1 on success, otherwise 0.
 void Audio_InitBitReverseOrder(s32 *permutation, s32 elementCount);
 ```
 
-Builds a bit reversal permutation.
+Builds the bit-reversed index order for an FFT.
 
 Behavior:
 
-- Fills the permutation with the bit reversed order of the element indexes using the usual counter and carry loop.
+- Writes the indices 0 to elementCount - 1 and swaps them into bit-reversed order.
 
 Parameters:
 
-- `permutation`: Output permutation.
-- `elementCount`: Number of elements.
+- `permutation`: Receives elementCount words.
+- `elementCount`: Number of elements, a power of two.
 
 ### Audio_ReorderTransformSamples
 
@@ -314,16 +346,16 @@ Parameters:
 void Audio_ReorderTransformSamples(float *output, float *input);
 ```
 
-Interleave the first and mirrored halves of 128 float pairs.
+Out-of-line form of the sample interleave of the transform.
 
 Behavior:
 
-- For 128 pairs copies each even input sample and the mirrored sample from the other end.
+- For 128 pairs writes input[2i] and input[255 - 2i] to output.
 
 Parameters:
 
-- `output`: Output samples.
-- `input`: Input samples.
+- `output`: Receives 256 values; MUST NOT overlap input.
+- `input`: Holds 256 values.
 
 ### Audio_RotateComplexSamples
 
@@ -331,17 +363,17 @@ Parameters:
 void Audio_RotateComplexSamples(float *samples, float *rotationReal, float *rotationImaginary);
 ```
 
-Complex-multiply 128 (re,im) pairs in-place by per-element (a,b) factors.
+Out-of-line form of the per-element complex rotation of the transform.
 
 Behavior:
 
-- Multiplies each complex sample by the matching complex rotation.
+- Multiplies each of 128 complex pairs in place by its factor.
 
 Parameters:
 
-- `samples`: Interleaved real and imaginary samples.
-- `rotationReal`: Real parts of the rotations.
-- `rotationImaginary`: Imaginary parts of the rotations.
+- `samples`: Interleaved real and imaginary parts.
+- `rotationReal`: Real parts of the 128 factors.
+- `rotationImaginary`: Imaginary parts of the 128 factors.
 
 ### Audio_TransformFft
 
@@ -349,15 +381,15 @@ Parameters:
 void Audio_TransformFft(f32 *data, FftTables *tables, s32 sign);
 ```
 
-Runs the FFT with a table record.
+Out-of-line form of the table-driven FFT call.
 
 Behavior:
 
-- Calls Audio_ComplexFft with the table's size, cosines, sines and order.
+- Calls Audio_ComplexFft with the record's size and tables.
 
 Parameters:
 
-- `data`: Interleaved complex data.
+- `data`: Interleaved complex data, transformed in place.
 - `tables`: FFT tables.
 - `sign`: Transform direction.
 
@@ -367,15 +399,15 @@ Parameters:
 s16 Audio_QuantizeSampleS16(f32 sample);
 ```
 
-Rounds a float sample to a clamped 16-bit value.
+Out-of-line form of the float to 16-bit sample rounding, using the unit's constants.
 
 Behavior:
 
-- Adds a rounding bias with the sign of the sample, clamps to the sample maximum or minimum and truncates.
+- Adds or subtracts a rounding bias by the sign, clamps to the sample limits and truncates.
 
 Parameters:
 
-- `sample`: Float sample.
+- `sample`: Value to convert.
 
 Returns: The 16-bit sample.
 
@@ -385,19 +417,19 @@ Returns: The 16-bit sample.
 u32 Audio_InitDecodeStream(s32 *source, u32 divisor, s32 *first);
 ```
 
-Initialize the global decoder state and return its scaled period.
+Starts decoding a compressed stream and reports its sample rate and duration.
 
 Behavior:
 
-- Stores the source and reads the three header words and the frame count. It resets the frame header, transform table and bit reader state, returns the first header word in first and the frame count scaled to a duration.
+- Points g_audioSampleDecodeState at the source and reads its header words (rate, frame count, a third word), then resets the frame header, transform table and bit reader state.
 
 Parameters:
 
-- `source`: Compressed stream.
-- `divisor`: Rate divisor for the duration.
-- `first`: Receives the first header word.
+- `source`: Compressed stream; MUST stay valid while it is decoded.
+- `divisor`: Playback sample rate in Hz used for the duration; MUST NOT be zero.
+- `first`: Receives the header's first word, the stream sample rate.
 
-Returns: The stream duration.
+Returns: Duration in microseconds: frames * 256000000 / divisor.
 
 ### Audio_NextDecodedSampleBlock
 
@@ -405,13 +437,15 @@ Returns: The stream duration.
 void *Audio_NextDecodedSampleBlock(void);
 ```
 
-Decodes the next block of the stream.
+Decodes the next frame of the current stream into an output slot.
 
 Behavior:
 
-- Returns null when no frames remain. Otherwise it decodes a frame and its transform block into the next of six rotating output slots, lowers the frame count and returns the slot.
+- With frames remaining, decodes a frame, advances the slot counter modulo 6, transforms into that 512-byte slot and lowers the frame count.
 
-Returns: The slot with the decoded samples, or null.
+Returns: The slot holding 256 samples, or null when no frames remain.
+
+Note: A decode failure is ignored. A slot is reused after six further blocks.
 
 ### Audio_GetDecodeFramesRemaining
 
@@ -419,11 +453,11 @@ Returns: The slot with the decoded samples, or null.
 unsigned int Audio_GetDecodeFramesRemaining(void);
 ```
 
-Return the global state word.
+Reports how many frames of the current stream remain to be decoded.
 
 Behavior:
 
-- Reads the frame count of the decode state.
+- Reads the count in g_audioSampleDecodeState.
 
 Returns: The frames remaining.
 
@@ -433,11 +467,11 @@ Returns: The frames remaining.
 void Audio_ClearDecodeFramesRemaining(void);
 ```
 
-Reset the count of audio sample blocks still to decode to zero.
+Ends the current stream so no further frames are decoded.
 
 Behavior:
 
-- Sets the frame count of the decode state to zero.
+- Sets the count in g_audioSampleDecodeState to 0.
 
 ---
 

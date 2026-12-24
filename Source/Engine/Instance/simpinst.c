@@ -15,15 +15,17 @@
 
 
 /**
- * Initializes a simple static instance from its record.
+ * Builds a runtime simple instance from its placement record.
  *
- * @behavior Sets the state, id, view bits, position raised by 10.24, angle from the stored rotation, a scale of
- *    0.35 and a bounding box from the record's max radius. It copies the placement id, takes the lighting of
- *    the first player model and clears the cached list.
- * @param inst Instance to fill.
- * @param rec Placement record.
- * @param owner Owner reference.
- * @param segments Segment table.
+ * @behavior Sets state 3, the object type id, view bits, position (raised by 10.24), yaw from rotY, scale 0.35,
+ *    height 0, bounds of maxRadius around the record position, the model key, an empty model resource, the definition
+ *    (the default effect definition when variation is 0xFFFF), the room (null when region is 0xFFFF), flags with bit
+ *    2 added, cleared scale time and frame delta, the placement id, the lighting of player model 0 and no cached
+ *    list.
+ * @param inst Instance to fill. Its type, material and matrices are not written here.
+ * @param rec Placement record. position, maxRadius, rotY (127 units = pi radians) and the indices are read.
+ * @param owner Model directory key of the record's object type, stored in animationKey.
+ * @param segments Base of the 0x20-byte room records; region indexes it without a range check.
  */
 void Simple_InitSimpleInstance(ObjB *inst, CROMSimpleInstance *rec, s32 owner, char *segments) {
     CVector3 v;
@@ -66,15 +68,16 @@ void Simple_InitSimpleInstance(ObjB *inst, CROMSimpleInstance *rec, s32 owner, c
     inst->cached = 0;
 }
 
-/* Draws a static object through its cached display list, building the cache on first use: emits a branch placeholder, loads the object's model, builds its rotation (the shared g_staticObjectSharedAngle angle for type 8), scale and position raised by its height offset into the current matrix slot, draws the model with its material through Geometry_DrawModelResource and Simpinst_SpawnModelEffect unless the type is 12, ends the list, patches the placeholder to skip past it and calls the cached list. The display list writes match only as block-scoped initialisers taking g_displayListCursor_SimpleDrawcachedmodel++. */
-
 /**
- * Draws a simple instance through its cached display list.
+ * Draws a simple instance, recording its display list on the first draw and replaying it afterwards.
  *
- * @behavior Resets the material keys and the texture cache. It calls the cached list when there is one.
- *    Otherwise it requests the model variant, records the draw into a new cached list, spawns the view effect
- *    and ends the list.
- * @param obj Simple instance.
+ * @behavior Resets the material keys and texture cache state. With a cached list it appends a call to it.
+ *    Otherwise it requests the model (returning if it is not available), records inline a skipped display list that
+ *    draws the model unless the definition kind is 12 and spawns its view effect, calls that list and unlocks the
+ *    model. Writes the instance matrix for the current lighting buffer and may shorten obj->position to length 20000.
+ * @param obj Instance to draw; type selects the model variant.
+ * @hazard cached points into the current frame's display list, so it MUST be cleared with
+ *    Simpinst_ClearCachedResource before the buffer is reused.
  */
 void Simple_DrawCachedModel(ObjB *obj) {
     MatrixF matrix;
@@ -116,19 +119,14 @@ void Simple_DrawCachedModel(ObjB *obj) {
 /* SIMPINST_DRAWGROUNDSHADOW.CPP */
 
 
-/* Places an actor's ground shadow: the shadow size is the smaller of half the vertical offset from
- * InstHdr_GetActorShadowRadius and that minus a tenth of the actor's height above its ground height, vanishing
- * when negative; a transform is built from the actor's orientation, scaled flat by the shadow size,
- * positioned at the ground under the actor, stored as the actor's per-frame matrix and submitted through
- * Geometry_DrawIntensityMask. */
-
 /**
- * Spawns the view effect of a simple instance's model.
+ * Attaches the view-effect particle to a simple instance whose model asks for it.
  *
- * @behavior When the view effect is on and the model flags 0x8000, it spawns effect group 148 at the instance
- *    and sizes it from the actor's radius and height.
- * @param actor Simple instance.
- * @param resource Model resource.
+ * @behavior When the view effect is on and the model's first material record has flag 0x8000, spawns effect group
+ *    148 from the actor particle system for the instance, raised by part of its height, and sizes the spawned
+ *    particle from the actor's radius and height.
+ * @param actor Simple instance; its position and effectPosition are read.
+ * @param resource Loaded model resource; section 2 is inspected.
  */
 void Simpinst_SpawnModelEffect(ObjB *actor, void **resource) {
     CVector3 position;
@@ -158,11 +156,12 @@ void Simpinst_SpawnModelEffect(ObjB *actor, void **resource) {
 }
 
 /**
- * Draws the shadow of an actor on the ground.
+ * Draws the round ground shadow of an actor.
  *
- * @behavior Sizes the shadow from the actor's shadow radius and its height above the ground, never below zero,
- *    orients it to the ground and draws an intensity mask with alpha 150.
- * @param actor Actor that casts the shadow.
+ * @behavior Takes the smaller of half the shadow radius and that value minus a tenth of the height above groundY,
+ *    clamped to 0, as size. Builds a ground-aligned matrix at ground level into the actor's matrix slot of the
+ *    current lighting buffer and draws the intensity mask with alpha 150.
+ * @param actor Actor that casts the shadow, with position, groundY and matrix storage.
  */
 void Simpinst_DrawGroundShadow(void *actor) {
     f32 matrix[16];
@@ -191,11 +190,12 @@ void Simpinst_DrawGroundShadow(void *actor) {
 }
 
 /**
- * Refreshes the cache usage of a simple instance's model.
+ * Keeps the current model of a simple instance loaded and its materials marked in use.
  *
- * @behavior When the model variant changed it locates the new variant in the model list. It then touches the
- *    model resource so it stays cached.
- * @param staticObject Simple instance.
+ * @behavior When type differs from loadedType it locates that variant in the model list and records resource, size
+ *    and loadedType. It then requests the model from the cache and, when available, calls
+ *    Geometry_RefreshMaterialResources on it and unlocks it.
+ * @param staticObject Instance to refresh.
  */
 void Simpinst_RefreshModelResourceUsage(ObjB *staticObject) {
     void *variantDirectory;
@@ -240,12 +240,13 @@ void Simpinst_RefreshModelResourceUsage(ObjB *staticObject) {
 struct ObjB;
 
 /**
- * Registers the model variant resources of a simple instance.
+ * Keeps a simple instance's model and lit geometry resident for drawing.
  *
- * @behavior When the model variant changed it locates the new variant. It then unlocks the material resources
- *    and requests the paired lit resource, which it unlocks with the model.
- * @param object Simple instance.
- * @param camera Unused.
+ * @behavior When type differs from loadedType it locates that variant and records resource, size and loadedType.
+ *    When the model is available it unlocks its material resources, requests the paired lit geometry resource (built
+ *    by Simpinst_BuildLitGeometryResource, held in block), and unlocks both.
+ * @param object Instance to register.
+ * @param camera Not read.
  */
 void Simpinst_RegisterModelVariantResources(struct ObjB *object, s32 camera) {
     void *memory = object;
@@ -290,9 +291,9 @@ void Simpinst_RegisterModelVariantResources(struct ObjB *object, s32 camera) {
 /* BARREL_SPAWNACTOREFFECT_DATA.CPP */
 
 /**
- * Clear the cached resource of a static object.
+ * Forgets the display list recorded for a simple instance.
  *
- * @behavior Sets the cached list pointer to null.
+ * @behavior Sets cached to null so the next draw records it again.
  * @param staticObject Simple instance.
  */
 void Simpinst_ClearCachedResource(void *staticObject) {
@@ -300,22 +301,23 @@ void Simpinst_ClearCachedResource(void *staticObject) {
 }
 
 /**
- * Returns the ground rotation of an actor.
+ * Returns the rotation that lays an actor's frame on the ground.
  *
- * @behavior Returns Insthdr_BuildActorGroundRotation of the actor.
- * @param actor Actor.
- * @return The rotation.
+ * @behavior Forwards to Insthdr_BuildActorGroundRotation; changes nothing itself.
+ * @param actor Actor to orient.
+ * @return The ground-aligned rotation quaternion.
  */
 CQuatern Simpinst_BuildGroundRotation(void *actor) {
     return Insthdr_BuildActorGroundRotation(actor);
 }
 
 /**
- * Updates the model variant and scale of a simple instance.
+ * Advances a simple instance by one frame.
  *
- * @behavior Selects the model variant and copies the material. Unless simple objects are paused it advances the
- *    animation frame delta for kind 12 definitions, the scale transition otherwise, and updates the view bits
- *    from the room.
+ * @behavior Selects the model variant into type and copies the definition's material. Unless simple objects are
+ *    paused, a kind 12 definition gets frameDelta = frame time * speed, any other with flag 0x10 grows its scale
+ *    (clearing the flag when done), and scene takes the room's view bits, or g_defaultCameraSurfaceType without a
+ *    room.
  * @param staticObject Simple instance.
  */
 void Simpinst_UpdateModelAndScale(void *staticObject) {
@@ -353,10 +355,10 @@ void Simpinst_UpdateModelAndScale(void *staticObject) {
 }
 
 /**
- * Advances the scale transition of a simple instance.
+ * Grows a simple instance toward its final scale.
  *
- * @behavior While flag 0x10 is set it advances the scale time and sets the scale from it until the threshold,
- *    then sets the final scale and clears the flag.
+ * @behavior While flag 0x10 is set, adds scaled frame time to scaleTime and sets scale proportionally; once the
+ *    threshold is reached it sets the final scale and clears the flag. Otherwise changes nothing.
  * @param staticObject Simple instance.
  */
 void Simpinst_UpdateScaleTransition(ObjB *staticObject) {
@@ -380,9 +382,9 @@ void Simpinst_UpdateScaleTransition(ObjB *staticObject) {
 }
 
 /**
- * Stores g_frameElapsedTime times the float of the object in the float.
+ * Computes how far a simple instance's animation advances this frame.
  *
- * @behavior Sets the frame delta to the frame time times the definition's speed.
+ * @behavior Sets frameDelta to g_frameElapsedTime times the definition's speed.
  * @param staticObject Simple instance.
  */
 void Simpinst_UpdateAnimationFrameDelta(ObjB *staticObject) {
@@ -391,11 +393,11 @@ void Simpinst_UpdateAnimationFrameDelta(ObjB *staticObject) {
 }
 
 /**
- * Builds the transform matrix of a simple instance.
+ * Builds the world matrix of a simple instance for the current lighting buffer.
  *
- * @behavior Builds a yaw matrix from the angle, or from the world time for definition 8, scales and translates
- *    it by the position and height with the position length limited, swaps the up and forward axes and stores
- *    the fixed point matrix.
+ * @behavior Rotates by yaw (the world elapsed time for definition kind 8, else angle), scales uniformly,
+ *    translates to the position raised by height, swaps the up and forward axes and stores the fixed-point matrix in
+ *    matrices[g_lightingBufferIndex]. First shortens obj position to length 20000 if longer.
  * @param staticObject Simple instance.
  */
 void Simpinst_BuildObjectTransform(void *staticObject) {
@@ -420,13 +422,13 @@ void Simpinst_BuildObjectTransform(void *staticObject) {
 }
 
 /**
- * Requests the model of a simple instance variant.
+ * Obtains the model resource of a chosen variant of a simple instance.
  *
- * @behavior When the variant changed it locates it in the model list and stores its resource. It then requests
- *    the resource from the cache and returns it, or null.
+ * @behavior When the variant differs from loadedType it locates it (variant modulo the list count) in the
+ *    instance's model list and records resource, size and loadedType. It then requests the resource from the cache.
  * @param staticObject Simple instance.
- * @param modelVariant Variant index.
- * @return The model resource, or null.
+ * @param modelVariant Variant index; non-negative.
+ * @return The locked model resource, which the caller MUST unlock, or 0 when it is not available.
  */
 void **Simpinst_RequestModelVariant(void *staticObject, s32 modelVariant) {
     void *modelIndexResource;
@@ -460,12 +462,13 @@ void **Simpinst_RequestModelVariant(void *staticObject, s32 modelVariant) {
 }
 
 /**
- * Selects the model variant of a simple instance.
+ * Chooses which model variant a simple instance shows.
  *
- * @behavior Returns 0 for definition 12 and otherwise the definition's variant, replaced for model ids 1705 and
- *    1706 by 1 or by 2 when the game setting 0x1000 is on.
+ * @behavior Reads the definition's variant and, for object type ids 1705 and 1706, overrides it from the game
+ *    setting flags. Changes nothing.
  * @param staticObject Simple instance.
- * @return The variant.
+ * @return 0 for definition kind 12; for ids 1705 and 1706, 2 when flag 0x1000 is set, else 1 when flag 0x800 is
+ *    set; otherwise the definition's variant.
  */
 s32 Simpinst_SelectModelVariant(ObjB *staticObject) {
     void *obj;
@@ -494,11 +497,12 @@ s32 Simpinst_SelectModelVariant(ObjB *staticObject) {
 }
 
 /**
- * Builds the lit geometry of a simple instance.
+ * Cache builder callback that lights a simple instance's model geometry.
  *
- * @behavior Builds the lit model from the source geometry and replaces the first resource of the pair with it.
- * @param wanted Simple instance.
- * @param resourcePair Resource pair to update.
+ * @behavior Runs Lighting_BuildLitModel on the pair's source geometry with the instance's block data, bounds and
+ *    current matrix, and replaces the pair's first resource with the result.
+ * @param wanted Simple instance passed to the paired request.
+ * @param resourcePair Resource pair whose first entry is read and replaced.
  */
 void Simpinst_BuildLitGeometryResource(void *wanted, s32 **resourcePair) {
     s32 sourceGeometryResource;

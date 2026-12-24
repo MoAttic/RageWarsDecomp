@@ -5,13 +5,17 @@
 /* GDYNLIGHT.CPP */
 
 /**
- * Adds the pull of every active dynamic light near a point.
+ * Adds the direction and weight of the active dynamic lights near a point to a light estimate.
  *
- * @behavior For each enabled light whose Manhattan distance to position is below its falloff radius, it adds the unit direction to the light, scaled by the remaining falloff share, into left, and subtracts that weight from the remaining intensity.
- * @param lightPool Light pool holding the active list.
- * @param position Point lit.
- * @param left Accumulated light direction, added to.
- * @param remainingIntensity Intensity left to share, reduced by each light weight.
+ * @behavior Walks the active list of lightPool. For each enabled light whose Manhattan distance to position is
+ *    below its falloff radius, it takes weight = (g_dynamicLightFalloffUnit - distance / falloff) *
+ *    g_dynamicLightDirectionScale, adds the unit direction toward the light times weight into left and subtracts
+ *    weight from remainingIntensity.
+ * @param lightPool Dynamic light pool whose active list is walked. Not modified.
+ * @param position World position that receives the light.
+ * @param left Accumulated light direction. MUST be initialized by the caller; contributions are added to it.
+ * @param remainingIntensity Intensity left to share. MUST be initialized by the caller; each weight is subtracted
+ *    and the result is not clamped, so it MAY go negative.
  */
 void Gdynlight_AccumulateLightDirections(struct CGameDynamicLight_t *lightPool, CVector3 position,
                    CVector3 *left, f32 *remainingIntensity) {
@@ -67,24 +71,30 @@ void Gdynlight_AccumulateLightDirections(struct CGameDynamicLight_t *lightPool, 
 }
 
 /**
- * Takes a dynamic light for a light record of the world.
+ * Allocates a dynamic light configured by one of the world's light records.
  *
- * @behavior Looks up the world record at index and takes a light for it through Gdynlight_AllocateLightNode.
- * @param intrusiveList Light pool storage.
- * @param index Index of the light record in the world.
- * @return The light, or 0 when the free list is empty.
+ * @behavior Looks up light record index in g_world through Scene_GetStridedWorldRecord and passes it to
+ *    Gdynlight_AllocateLightNode, which moves a light from the free list to the active list of the pool.
+ * @param intrusiveList Address of the light pool.
+ * @param index Index of the light record in the world. MUST be valid; it is not range checked.
+ * @return The light, still disabled, or 0 when no free light is left.
  */
 void *Gdynlight_AllocateWorldLight(s32 intrusiveList, s32 index) {
     return Gdynlight_AllocateLightNode(intrusiveList, Scene_GetStridedWorldRecord(&g_world, index));
 }
 
 /**
- * Takes a dynamic light from the free list of a pool.
+ * Takes a free dynamic light of a pool and binds a light record to it.
  *
- * @behavior Moves the first free light to the front of the active list, binds the light record to it and leaves it disabled.
+ * @behavior Moves the head of the free list (the second list of the pool) to the front of the active list, stores
+ *    radiusDescriptor as its ROM light record and clears its enabled flag. Changes nothing when the free list is
+ *    empty.
  * @param listStorage Light pool: the active list followed by the free list.
- * @param radiusDescriptor Light record that gives the falloff radius.
+ * @param radiusDescriptor Light record that gives the falloff radius. The light keeps the pointer, so it MUST
+ *    outlive the light.
  * @return The light, or 0 when no free light is left.
+ * @invariant The returned light is disabled; the caller MUST set its position and enabled flag before it takes
+ *    effect.
  */
 void *Gdynlight_AllocateLightNode(void *listStorage, void *radiusDescriptor) {
     IntrusiveList *intrusiveList = listStorage;
@@ -101,11 +111,14 @@ void *Gdynlight_AllocateLightNode(void *listStorage, void *radiusDescriptor) {
 }
 
 /**
- * Returns a dynamic light to the free list.
+ * Returns an active dynamic light to the free list of its pool.
  *
- * @behavior Disables the light, takes it off the active list and puts it at the front of the free list.
+ * @behavior Clears the light's enabled flag, unlinks it from the active list and links it at the front of the free
+ *    list.
  * @param a Light pool: the active list followed by the free list.
- * @param b Light to release.
+ * @param b Light to release. MUST be on the active list of the pool.
+ * @hazard The list membership is not checked; releasing a light twice or releasing a null pointer corrupts the
+ *    lists or faults.
  */
 void Gdynlight_ReleaseLight(void *a, CDLight *b) {
     b->m_bEnabled = 0;
@@ -114,23 +127,23 @@ void Gdynlight_ReleaseLight(void *a, CDLight *b) {
 }
 
 /**
- * Starts a walk over a list of lights.
+ * Starts a walk over a list of dynamic lights.
  *
- * @behavior Returns the head of the list.
- * @param intrusiveList Light list.
- * @return The first light as an integer address, or 0 for an empty list.
+ * @behavior Reads the head of the list. Changes nothing.
+ * @param intrusiveList Light list, or a light pool, whose first member is its active list.
+ * @return The address of the first light as an integer, or 0 for an empty list.
  */
 int Gdynlight_GetFirstLight(IntrusiveList *intrusiveList) {
     return (int)intrusiveList->head;
 }
 
 /**
- * Steps a walk over a list of lights.
+ * Advances a walk over a list of dynamic lights.
  *
- * @behavior Returns the light that follows the given one.
- * @param lightPool Light pool, not read.
- * @param rangeNode Current light.
- * @return The next light as an integer address, or 0 at the end.
+ * @behavior Reads the next link of the current light. Changes nothing.
+ * @param lightPool Not read.
+ * @param rangeNode Current light; MUST NOT be null.
+ * @return The address of the following light as an integer, or 0 at the end of the list.
  */
 int Gdynlight_GetNextLight(void *lightPool, struct RangeNode *rangeNode) {
     CDLight *node = rangeNode;
