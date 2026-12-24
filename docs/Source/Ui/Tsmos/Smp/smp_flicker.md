@@ -68,7 +68,7 @@ Behavior:
 ### SmpFlicker_CreateFlickerWidget
 
 ```c
-MenuResourceWidget *SmpFlicker_CreateFlickerWidget(s32 widgetResourceId, s32 ownerValue);
+FlickerUpdateState *SmpFlicker_CreateFlickerWidget(s32 widgetResourceId, s32 ownerValue);
 ```
 
 Pointer hazard: The lookup and the allocation are not checked for null.

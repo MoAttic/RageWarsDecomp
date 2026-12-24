@@ -14,11 +14,11 @@ Source: `Include/Common/animation.h`
 struct FlickerUpdateState
 ```
 
-No docblock yet.
+A flicker controller widget of kind 2914.
 
 Behavior:
 
-- Update state of a flicker widget. Holds up to five value and hold count entries, the current entry index, timer, restore value and armed flag.
+- Makes the alpha of its target widget flicker around a resting value with up to five timed entries.
 
 ### struct MenuFadeWidget
 
@@ -26,11 +26,11 @@ Behavior:
 struct MenuFadeWidget
 ```
 
-No docblock yet.
+A fade controller widget of kind 2912, also the view of the frame and colour widgets it works on.
 
 Behavior:
 
-- Menu widget that fades its colours. Holds kinds, flags, progress values, four colours with copies, frame and item links, scale, phase and step values.
+- The controller zooms its frame widget open and closed and keeps a copy of the item's colours.
 
 ### struct Animation
 
@@ -38,23 +38,11 @@ Behavior:
 struct Animation
 ```
 
-No docblock yet.
+A frame animation controller widget of kind 2911.
 
 Behavior:
 
-- Menu animation record. Holds kinds, flags, the widget, the frame array pointer and the frame count.
-
-### struct MenuResourceWidget
-
-```c
-struct MenuResourceWidget
-```
-
-No docblock yet.
-
-Behavior:
-
-- Menu widget that references a resource. Holds its size shorts, the resource pointer and an owner value readable as an int or as four bytes.
+- Shows a -1 terminated list of frame handles on a target widget, one frame at a time.
 
 ## Functions
 

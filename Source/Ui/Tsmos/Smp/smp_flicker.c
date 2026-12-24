@@ -232,22 +232,21 @@ void SmpFlicker_RegisterFlickerClass(void) {
  * @return The new flicker controller.
  * @hazard The lookup and the allocation are not checked for null.
  */
-MenuResourceWidget *SmpFlicker_CreateFlickerWidget(s32 widgetResourceId, s32 ownerValue)
+FlickerUpdateState *SmpFlicker_CreateFlickerWidget(s32 widgetResourceId, s32 ownerValue)
 {
   ResourceSmpFlickerCreateFlickerWidget *resourceWidget;
-  MenuResourceWidget *flickerWidget;
+  FlickerUpdateState *flickerWidget;
   int kind;
   resourceWidget = Node_FindWidgetByResourceId(Node_GetScreenData(GetMenuScreenOwner()), widgetResourceId & 65535);
   Node_GetScreenData(GetMenuScreenOwner());
   flickerWidget = Cache_AllocateMemory(136);
   XPlus_FillBytes(flickerWidget, 0, 136);
-  flickerWidget->b = (kind = 2914);
-  flickerWidget->resource = resourceWidget;
-  flickerWidget->owner.value = ownerValue;
-  flickerWidget->c = 8;
-  flickerWidget->a = kind;
-  /* The low byte of the big-endian owner word is its last byte. */
-  flickerWidget->resource->value = flickerWidget->owner.bytes[3];
+  flickerWidget->kind = (kind = 2914);
+  flickerWidget->target = resourceWidget;
+  flickerWidget->restoreValue = ownerValue;
+  flickerWidget->flags = 8;
+  flickerWidget->id = kind;
+  flickerWidget->target->value = (u8)flickerWidget->restoreValue;
   SmpFlicker_InitFlicker(flickerWidget, -1);
   SmpFlicker_EnableFlicker(flickerWidget);
   Node_InsertWidgetBefore(resourceWidget, flickerWidget);

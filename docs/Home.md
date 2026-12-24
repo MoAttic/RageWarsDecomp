@@ -77,7 +77,7 @@
   - [albank_s](Include/Common/albank_s.md): 1 type, 0 functions
   - [alparam_s](Include/Common/alparam_s.md): 7 types, 0 functions
   - [alsequenceplayer](Include/Common/alsequenceplayer.md): 0 types, 1 function
-  - [animation](Include/Common/animation.md): 4 types, 0 functions
+  - [animation](Include/Common/animation.md): 3 types, 0 functions
   - [animation_pool](Include/Common/animation_pool.md): 5 types, 0 functions
   - [animationtriggerdefinition](Include/Common/animationtriggerdefinition.md): 32 types, 0 functions
   - [approachlocation](Include/Common/approachlocation.md): 0 types, 1 function

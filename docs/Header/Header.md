@@ -389,10 +389,9 @@ Page: [alsequenceplayer](../Include/Common/alsequenceplayer.md)
 
 Page: [animation](../Include/Common/animation.md)
 
-- [animation struct FlickerUpdateState](../Include/Common/animation.md#struct-flickerupdatestate): No docblock yet.
-- [animation struct MenuFadeWidget](../Include/Common/animation.md#struct-menufadewidget): No docblock yet.
-- [animation struct Animation](../Include/Common/animation.md#struct-animation): No docblock yet.
-- [animation struct MenuResourceWidget](../Include/Common/animation.md#struct-menuresourcewidget): No docblock yet.
+- [animation struct FlickerUpdateState](../Include/Common/animation.md#struct-flickerupdatestate): A flicker controller widget of kind 2914.
+- [animation struct MenuFadeWidget](../Include/Common/animation.md#struct-menufadewidget): A fade controller widget of kind 2912, also the view of the frame and colour widgets it works on.
+- [animation struct Animation](../Include/Common/animation.md#struct-animation): A frame animation controller widget of kind 2911.
 
 ## Include/Common/animation_pool.h
 
