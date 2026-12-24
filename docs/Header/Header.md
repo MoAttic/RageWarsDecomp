@@ -261,7 +261,6 @@ Page: [voice_and_spatial_source_views](../Include/Audio/voice_and_spatial_source
 - [voice_and_spatial_source_views struct SoundEnvelope](../Include/Audio/voice_and_spatial_source_views.md#struct-soundenvelope): Envelope of a sound.
 - [voice_and_spatial_source_views struct ViewChannelUpdateVoicePlayback](../Include/Audio/voice_and_spatial_source_views.md#struct-viewchannelupdatevoiceplayback): Channel fields the voice playback update reads.
 - [voice_and_spatial_source_views struct Emitter](../Include/Audio/voice_and_spatial_source_views.md#struct-emitter): Sound emitter fields.
-- [voice_and_spatial_source_views struct SoundSpatialSource](../Include/Audio/voice_and_spatial_source_views.md#struct-soundspatialsource): Position and attenuation curve of a spatial sound source.
 - [voice_and_spatial_source_views struct ViewChannelUpdateVoicePitch](../Include/Audio/voice_and_spatial_source_views.md#struct-viewchannelupdatevoicepitch): Channel fields the voice pitch update reads.
 - [voice_and_spatial_source_views struct VoiceChannelUpdateVoicePan](../Include/Audio/voice_and_spatial_source_views.md#struct-voicechannelupdatevoicepan): Channel fields the voice pan update reads.
 
@@ -504,9 +503,9 @@ Page: [argb_color](../Include/Common/argb_color.md)
 
 Page: [audio_context](../Include/Common/audio_context.md)
 
-- [audio_context struct AudioMetadataRecord](../Include/Common/audio_context.md#struct-audiometadatarecord): No docblock yet.
-- [audio_context struct VoiceQueueNode](../Include/Common/audio_context.md#struct-voicequeuenode): No docblock yet.
-- [audio_context struct GameAudioContext](../Include/Common/audio_context.md#struct-gameaudiocontext): No docblock yet.
+- [audio_context struct AudioMetadataRecord](../Include/Common/audio_context.md#struct-audiometadatarecord): Metadata record of the sound bank.
+- [audio_context struct VoiceQueueNode](../Include/Common/audio_context.md#struct-voicequeuenode): Voice waiting in the context queue.
+- [audio_context struct GameAudioContext](../Include/Common/audio_context.md#struct-gameaudiocontext): Global audio context of the game.
 
 ## Include/Common/audio_effect_chain.h
 
@@ -596,11 +595,14 @@ Page: [camera_shake](../Include/Common/camera_shake.md)
 
 Page: [cartridgereadworker](../Include/Common/cartridgereadworker.md)
 
-- [cartridgereadworker struct Voice](../Include/Common/cartridgereadworker.md#struct-voice): No docblock yet.
-- [cartridgereadworker struct VoicePool](../Include/Common/cartridgereadworker.md#struct-voicepool): No docblock yet.
-- [cartridgereadworker struct CartridgeReadWorker](../Include/Common/cartridgereadworker.md#struct-cartridgereadworker): No docblock yet.
-- [cartridgereadworker struct Window](../Include/Common/cartridgereadworker.md#struct-window): No docblock yet.
-- [cartridgereadworker struct CacheEntry](../Include/Common/cartridgereadworker.md#struct-cacheentry): No docblock yet.
+- [cartridgereadworker struct VoicePitchSweep](../Include/Common/cartridgereadworker.md#struct-voicepitchsweep): Pitch ramp of a voice.
+- [cartridgereadworker struct VoiceGainSweep](../Include/Common/cartridgereadworker.md#struct-voicegainsweep): Volume ramp of a voice.
+- [cartridgereadworker struct VoicePanSweep](../Include/Common/cartridgereadworker.md#struct-voicepansweep): Pan ramp of a voice.
+- [cartridgereadworker struct Voice](../Include/Common/cartridgereadworker.md#struct-voice): One sound voice, playing or queued.
+- [cartridgereadworker struct VoicePool](../Include/Common/cartridgereadworker.md#struct-voicepool): Voice pool of an audio context.
+- [cartridgereadworker struct CartridgeReadWorker](../Include/Common/cartridgereadworker.md#struct-cartridgereadworker): Cartridge read worker.
+- [cartridgereadworker struct Window](../Include/Common/cartridgereadworker.md#struct-window): Audio sample DMA window.
+- [cartridgereadworker struct CacheEntry](../Include/Common/cartridgereadworker.md#struct-cacheentry): Cached copy of an audio block.
 
 ## Include/Common/ccollisioninfo2_t.h
 
@@ -975,25 +977,20 @@ Page: [listheader](../Include/Common/listheader.md)
 
 Page: [listnode](../Include/Common/listnode.md)
 
-- [listnode struct ListNode](../Include/Common/listnode.md#struct-listnode): No docblock yet.
-- [listnode struct AudioPendingFlagsNode](../Include/Common/listnode.md#struct-audiopendingflagsnode): No docblock yet.
-- [listnode struct AudioPrioritizedSoundNode](../Include/Common/listnode.md#struct-audioprioritizedsoundnode): No docblock yet.
+- [listnode struct ListNode](../Include/Common/listnode.md#struct-listnode): Queued voice seen by the owner key recycle.
+- [listnode struct VoiceMixState](../Include/Common/listnode.md#struct-voicemixstate): Front of a voice record through its delay, held by the flag recycle.
+- [listnode struct AudioPendingFlagsNode](../Include/Common/listnode.md#struct-audiopendingflagsnode): Pending sound list node seen by the flag recycle.
+- [listnode struct AudioPrioritizedSoundNode](../Include/Common/listnode.md#struct-audioprioritizedsoundnode): List node of a sound waiting by priority.
 - [listnode struct AudioPendingSoundLinks](../Include/Common/listnode.md#struct-audiopendingsoundlinks): No docblock yet.
-- [listnode struct AudioDispatchBusySlot](../Include/Common/listnode.md#struct-audiodispatchbusyslot): No docblock yet.
-- [listnode struct AudioScene](../Include/Common/listnode.md#struct-audioscene): No docblock yet.
-- [listnode struct NodeAudioWorldRecyclePendingSoundsExceptKey](../Include/Common/listnode.md#struct-nodeaudioworldrecyclependingsoundsexceptkey): No docblock yet.
-- [listnode struct AudioPendingSoundListOwner](../Include/Common/listnode.md#struct-audiopendingsoundlistowner): No docblock yet.
-- [listnode struct Glyphs](../Include/Common/listnode.md#struct-glyphs): No docblock yet.
-- [listnode struct Font](../Include/Common/listnode.md#struct-font): No docblock yet.
-- [listnode struct SoundContext](../Include/Common/listnode.md#struct-soundcontext): No docblock yet.
-- [listnode struct SlotAudioIsSoundInstanceLimitReached](../Include/Common/listnode.md#struct-slotaudioissoundinstancelimitreached): No docblock yet.
+- [listnode struct NodeAudioWorldRecyclePendingSoundsExceptKey](../Include/Common/listnode.md#struct-nodeaudioworldrecyclependingsoundsexceptkey): Pending sound list node seen by the sound id recycles.
+- [listnode struct AudioPendingSoundListOwner](../Include/Common/listnode.md#struct-audiopendingsoundlistowner): Owner of the pending sound lists.
 - [listnode struct NodeAudioWorldRecyclePendingSoundsByIdentifier](../Include/Common/listnode.md#struct-nodeaudioworldrecyclependingsoundsbyidentifier): No docblock yet.
-- [listnode struct AudioInstanceLimitOwner](../Include/Common/listnode.md#struct-audioinstancelimitowner): No docblock yet.
-- [listnode struct EntryAudioWorldDispatchPendingSounds](../Include/Common/listnode.md#struct-entryaudioworlddispatchpendingsounds): No docblock yet.
-- [listnode struct AudioQueuedSoundNode](../Include/Common/listnode.md#struct-audioqueuedsoundnode): No docblock yet.
+- [listnode struct AudioInstanceLimitOwner](../Include/Common/listnode.md#struct-audioinstancelimitowner): Audio context seen by the sound instance limit test.
+- [listnode struct EntryAudioWorldDispatchPendingSounds](../Include/Common/listnode.md#struct-entryaudioworlddispatchpendingsounds): Pending sound entry waiting for dispatch.
+- [listnode struct AudioQueuedSoundNode](../Include/Common/listnode.md#struct-audioqueuedsoundnode): Queued sound voice node.
 - [listnode struct LinkAudioWorldQueuePrioritizedSound](../Include/Common/listnode.md#struct-linkaudioworldqueueprioritizedsound): No docblock yet.
 - [listnode struct ListHead](../Include/Common/listnode.md#struct-listhead): No docblock yet.
-- [listnode struct Cache](../Include/Common/listnode.md#struct-cache): No docblock yet.
+- [listnode struct Cache](../Include/Common/listnode.md#struct-cache): Sound dispatch cache.
 
 ## Include/Common/lldivresult.h
 
@@ -2380,7 +2377,6 @@ Page: [channel](../Source/Engine/Audio/channel.md)
 Page: [channel_layouts](../Include/Engine/Audio/channel_layouts.md)
 
 - [channel_layouts struct SoundBankState](../Include/Engine/Audio/channel_layouts.md#struct-soundbankstate): Sound bank state of the sound engine.
-- [channel_layouts struct SoundEngine](../Include/Engine/Audio/channel_layouts.md#struct-soundengine): Sound engine record.
 - [channel_layouts struct SoundVoiceParameters](../Include/Engine/Audio/channel_layouts.md#struct-soundvoiceparameters): Playback parameters of a sound voice.
 - [channel_layouts struct SoundVoice](../Include/Engine/Audio/channel_layouts.md#struct-soundvoice): One sound voice.
 - [channel_layouts struct VoiceEnvelopeBlock](../Include/Engine/Audio/channel_layouts.md#struct-voiceenvelopeblock): Envelope block of a voice.

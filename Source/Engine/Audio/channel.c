@@ -680,7 +680,7 @@ void Channel_UpdateVoicePlayback(ViewChannelUpdateVoicePlayback *view) {
 
     view->context->listenerCamera = Gsky_FindNearestCamera(&g_frontendScreenStatus, &view->position);
     playing = alSndpGetState(selectChannel_channel_startnotevoice(view->context, view->slot));
-    if (view->time <= g_voicePlaybackTimeThreshold || ((view->flags & 4) && view->finished == 0)) {
+    if (view->attenuation <= g_voicePlaybackTimeThreshold || ((view->flags & 4) && view->finished == 0)) {
         view->done = 1;
     }
     if (view->followTrack != 0 && view->context->track != view->trackId) {
@@ -775,7 +775,7 @@ s16 Channel_SelectVoiceSlot(VoicePool *record, s32 variant, s32 count, s16 prior
     }
     if (ids->slots[selected] == -1) {
         waiting = ((VoiceQueueNode *)&context->pendingSounds.free)->next;
-        if (waiting != (VoiceQueueNode *)&context->pendingSounds.free && waiting->priority > priority) {
+        if (waiting != (VoiceQueueNode *)&context->pendingSounds.free && waiting->voice.priority > priority) {
             return -1;
         }
         return selected;
@@ -788,7 +788,7 @@ s16 Channel_SelectVoiceSlot(VoicePool *record, s32 variant, s32 count, s16 prior
 }
 
 typedef struct SoundPlayer {
-    SoundEngine *engine;
+    GameAudioContext *engine;
     SoundVoice voices[1];
 } SoundPlayer;
 
@@ -807,7 +807,7 @@ typedef struct SoundPlayer {
  * @note The caller MUST finish setup with Audio_InitializeVoiceParameters.
  */
 SoundVoice *Channel_StartNoteVoice(SoundPlayer *player, SoundDescriptor *note, s32 variant, s32 userData) {
-    SoundEngine *engine;
+    GameAudioContext *engine;
     SoundVoice *voice;
     s16 *slots;
     s16 index;
@@ -826,8 +826,8 @@ SoundVoice *Channel_StartNoteVoice(SoundPlayer *player, SoundDescriptor *note, s
     count = SoundInfo_GetGroup(note);
     priority = (s8)SoundInfo_GetPriority(note);
     engine = player->engine;
-    slots = engine->state.slots;
-    if (player->engine->state.bank->instArray[0]->soundCount < count) {
+    slots = ((SoundBankState *)&engine->font)->slots;
+    if (player->engine->font->instArray[0]->soundCount < count) {
         return 0;
     }
     Sound_AcquireContextLock((s32 *)engine);
@@ -846,11 +846,11 @@ SoundVoice *Channel_StartNoteVoice(SoundPlayer *player, SoundDescriptor *note, s
     voice = &player->voices[index];
     if (index == 16) {
         voice->userData = userData;
-        voice->serial = player->engine->serial++;
+        voice->serial = player->engine->soundCounter++;
         voice->slot = 99;
     } else {
-        player->engine->state.current = index;
-        state = &player->engine->state;
+        ((SoundBankState *)&player->engine->font)->current = index;
+        state = (SoundBankState *)&player->engine->font;
         pool = state->pool;
         slot = alSndpAllocate(pool, (s32)state->bank->instArray[0]->soundArray[count]);
         slots[index] = slot;
@@ -858,7 +858,7 @@ SoundVoice *Channel_StartNoteVoice(SoundPlayer *player, SoundDescriptor *note, s
             voice->serial = -1;
             voice->slot = -1;
             voice->parameters.priority = 0;
-            player->engine->state.current = -1;
+            ((SoundBankState *)&player->engine->font)->current = -1;
             fail:
             Sound_ReleaseContextLock((s32 *)player->engine);
             return 0;
@@ -866,46 +866,46 @@ SoundVoice *Channel_StartNoteVoice(SoundPlayer *player, SoundDescriptor *note, s
         pitch = (f32)priority * 1.27f;
         state->allocated++;
         voice->userData = userData;
-        voice->serial = player->engine->serial++;
+        voice->serial = player->engine->soundCounter++;
         voice->slot = slots[index];
-        voice->noteLength = note->sample;
+        voice->delayFrames = note->sample;
         pitchByte = (u32)pitch;
         alSndpSetPriority(pool, slots[index], pitchByte & 0xFF);
     }
-    voice->f_A8 = player->engine->priorityTable;
-    voice->f_C0 = player->engine->f2BAC;
-    voice->flagBC = 0;
+    voice->soundId = player->engine->selectedSound;
+    voice->fixed = player->engine->voiceMixValue;
+    voice->followTrack = 0;
     for (i = 0; i < 4; i++) {
-        if (voice->f_A8 == g_noteVoicePrimaryKeyTable[i]) {
-            voice->flagBC = 1;
+        if (voice->soundId == g_noteVoicePrimaryKeyTable[i]) {
+            voice->followTrack = 1;
             break;
         }
     }
-    voice->flagC4 = 1;
+    voice->attenuate = 1;
     for (i = 0; i < 6; i++) {
-        if (voice->f_A8 == g_noteVoiceSecondaryKeyTable[i]) {
-            voice->flagC4 = 0;
+        if (voice->soundId == g_noteVoiceSecondaryKeyTable[i]) {
+            voice->attenuate = 0;
             break;
         }
     }
-    voice->f_B4 = player->engine->f2B90;
-    voice->zeroAC = 0;
-    voice->f_B8 = player->engine->f2BBC;
+    voice->ownerKey = player->engine->selectedOwner;
+    voice->releasePending = 0;
+    voice->volumeAlpha = player->engine->alpha;
     parameters = &voice->parameters;
     parameters->priority = priority;
-    parameters->reachCopy = 32000;
-    parameters->reach = 32000;
-    parameters->zero24 = 0;
+    parameters->right = 32000;
+    parameters->left = 32000;
+    parameters->pitchWord = 0;
     notePitch = note->pitch;
     parameters->pan = 64;
-    parameters->note = count;
+    parameters->channel = count;
     parameters->variant = variant;
-    parameters->pitchOffset = notePitch;
-    voice->parameters.effect = player->engine->effect;
-    parameters->gain = 1.0f;
-    parameters->mode = SoundInfo_GetPan(note);
-    voice->noteWord = (s16)SoundInfo_GetFlags(note);
-    parameters->zero50 = 0;
+    parameters->fxMix = notePitch;
+    voice->parameters.startFrame = player->engine->frame;
+    parameters->pitchFactor = 1.0f;
+    parameters->curve = SoundInfo_GetPan(note);
+    voice->flags = (s16)SoundInfo_GetFlags(note);
+    parameters->trackedPosition = 0;
     Sound_ReleaseContextLock((s32 *)player->engine);
     return voice;
 }
@@ -980,7 +980,7 @@ void Audio_InitializeVoiceRecord(void *voiceRecord, int owner, int slotIndex) {
     slot->context = (GameAudioContext *)owner;
     slot->soundHandleIndex = slotIndex;
     slot->priority = 0;
-    slot->resetWord = 0;
+    slot->delayFrames = 0;
     slot->clearedAfterDistanceMode = 0;
     slot->clearedBeforeEnvelope = 0;
     slot->flags = 0;
@@ -1042,7 +1042,7 @@ void Audio_InitializeVoicePool(s32 *voicePool, s32 ownerAddress) {
         rec->channel = (s16)negone;
         rec->priority = 0;
         rec->clearedBeforePosition = negone;
-        rec->resetWord = 0;
+        rec->delayFrames = 0;
         rec->attenuation = initialScale;
         rec->clearedAfterDistanceMode = 0;
         rec->clearedBeforeEnvelope = 0;
@@ -1238,7 +1238,7 @@ void Audio_InitializeVoiceParameters(void *voiceRecord, void *desc, s32 extra) {
 
     Channel_InitializeVoicePitchMotion(voiceRecord, desc, extra);
     Channel_InitializeVoiceMix(voiceRecord, desc, extra);
-    ((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->priority = 64;
+    ((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->pan = 64;
     index = ((struct Shared_Body *)(desc))->kind;
     if (index != -1) {
         record = Audio_GetMetadataSectionFiveEntry(((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->context, index);
@@ -1249,7 +1249,7 @@ void Audio_InitializeVoiceParameters(void *voiceRecord, void *desc, s32 extra) {
             ((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->envelope.frames;
         ((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->value =
             RW_BITS_TO_FLOAT(((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->envelope.initial);
-        ((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->priority =
+        ((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->pan =
             (s16)(s32)RW_BITS_TO_FLOAT(((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->envelope.initial);
         ((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->sweeping = 1;
         return;
@@ -1267,7 +1267,7 @@ void Audio_InitializeVoiceParameters(void *voiceRecord, void *desc, s32 extra) {
         value = Channel_ComputeListenerRelativePan(&((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->position,
             ((struct ViewChannelUpdateVoicePlayback *)voiceRecord)->context->listenerCamera);
         store_value:
-        ((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->priority = value;
+        ((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->pan = value;
     }
 }
 
@@ -1539,7 +1539,7 @@ f32 Audio_RandomizeScaledByteRange(u8 minimum, u8 maximum) {
  */
 f32 Audio_ComputeSpatialAttenuationCurve(char *source, char *listener)
 {
-    SoundSpatialSource *sound = (SoundSpatialSource *)source;
+    AudioVolumeMix *sound = (AudioVolumeMix *)source;
     GameplayCamera *camera = (GameplayCamera *)listener;
     CVector3 *a = &sound->position;
     CVector3 *b = &camera->position;
@@ -1753,13 +1753,13 @@ void Audio_InitVoiceVolume(VoicePanEnvelopeState *voiceRecord, SoundPanEnvelopeD
     if (voiceRecord->trackId < 256) {
         if (voiceRecord->fixedPan == 0 &&
             Audio_GetSpatialPanMode(voiceRecord->context) != 0) {
-            value = voiceRecord->context->randomPan;
+            value = (s8)voiceRecord->context->randomPan;
             goto store_value;
         }
     } else if (voiceRecord->fixedPan == 0 &&
         Audio_GetSpatialPanMode(voiceRecord->context) != 0) {
         value = Channel_ComputeListenerRelativePan(&voiceRecord->position,
-            voiceRecord->context->listenerCameraAddress);
+            voiceRecord->context->listenerCamera);
         store_value:
         voiceRecord->pan = value;
     }

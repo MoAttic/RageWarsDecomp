@@ -3,43 +3,93 @@
 #include "types.h"
 #include "Common/vector.h"
 /**
- * @behavior Holds one playing sound voice with its sound handle and keys, stereo levels, attenuation, priority, position, envelope and release flags.
+ * Pitch ramp of a voice.
+ *
+ * @behavior Holds the packed start pitch, ramp pitch and target pitch, the step count and start delay, and the current
+ *    ramp value with its step per frame.
+ * @invariant The three u16 pitches are the high halves of floats; readers MUST expand them before use.
+ */
+typedef struct VoicePitchSweep {
+    u16 heading; /* starting pitch in cents */
+    u16 pitch; /* pitch the ramp starts from */
+    u16 target; /* pitch the ramp ends at */
+    s16 steps; /* frames of the ramp */
+    s16 delay; /* frames before the ramp starts */
+    f32 value; /* current ramp pitch */
+    f32 step; /* change per frame */
+} VoicePitchSweep;
+/**
+ * Volume ramp of a voice.
+ *
+ * @behavior Holds the packed start, ramp and target levels, the frame counts and the current level with its step.
+ * @invariant The three u16 levels are the high halves of floats; readers MUST expand them before use.
+ */
+typedef struct VoiceGainSweep {
+    u16 levels[3]; /* start, ramp start and target levels */
+    s16 frames; /* frames of the ramp */
+    u32 delayWord; /* start delay in the high half */
+    f32 value; /* current level */
+    f32 step; /* change per frame */
+} VoiceGainSweep;
+/**
+ * Pan ramp of a voice.
+ *
+ * @behavior Holds the sweeping flag, the packed levels of the pan envelope, the frame counts and the current pan with
+ *    its step.
+ */
+typedef struct VoicePanSweep {
+    s32 active; /* nonzero while the pan sweeps */
+    u16 levels[3]; /* key, start and end pans */
+    s16 frames; /* frames of the sweep */
+    s16 delay; /* frames before the sweep starts */
+    f32 value; /* current pan */
+    f32 step; /* change per frame */
+} VoicePanSweep;
+/**
+ * One sound voice, playing or queued.
+ *
+ * @behavior Holds the sound handle slot and keys, the volume mix, position, attenuation curve, the pitch, volume and
+ *    pan ramps, the state flags, the owning context and the volume scale.
  */
 struct Voice {
-    s32 soundHandleIndex;
-    s32 sound;
-    s32 primaryKey;
-    s32 secondaryKey;
-    s32 key;
-    s32 resetWord;
+    s32 soundHandleIndex; /* slot of the context handle table, -1 without one */
+    s32 sound; /* play id shared by the records of one sound */
+    s32 primaryKey; /* -1 marks a free record */
+    s32 secondaryKey; /* serial of the voice */
+    s32 key; /* frame the voice was started in */
+    s32 delayFrames; /* frames left before a queued sound starts */
     s32 left; /* +0x18 */
     s32 right; /* +0x1C */
-    u8 padBeforeAttenuation[0xC];
+    s16 fxMix; /* effect send before the context offset */
+    u16 unusedAfterFxMix;
+    f32 pitch; /* playback pitch ratio */
+    s16 pan; /* 0 left, 64 center, 127 right */
+    u16 unusedAfterPan;
     f32 attenuation; /* probe 20261019T020116365530Z */
     f32 baseAttenuation;
     f32 reservedFloat34;
     s16 priority;
-    s16 channel;
-    s32 unusedAfterChannel;
+    s16 channel; /* exclusive key of the sound group */
+    s16 variant;
+    u16 unusedAfterVariant;
     s32 clearedBeforePosition;
     CVector3 position; /* +0x44; probe 20261019T012703451174Z */
-    s32 flag;
-    s8 distanceMode;
-    u8 padAfterDistanceMode[3];
+    s32 flag; /* address of a followed position, 0 for none */
+    s8 distanceMode; /* attenuation curve, 0 to 2 */
     s32 clearedAfterDistanceMode;
     s32 clearedBeforeEnvelope;
-    u8 padBeforeEnvelope[0x14];
+    VoicePitchSweep pitchSweep; /* +0x60 */
     u16 envelope[3];
     s16 envelopeFrames; /* +0x7A; probe 20261019T012704137584Z */
     u32 envelopeExtra;
     f32 envelopeValue, envelopeStep;
-    u8 padBeforePending[0x18];
-    s32 pending;
+    VoicePanSweep panSweep; /* +0x88 */
+    s32 pending; /* frames left before the voice starts */
     s32 flags;
     s32 soundId;
     s32 releasePending;
     struct GameAudioContext *context; /* +0xB0; probe 20261019T012703451174Z */
-    s32 reservedWordB4;
+    s32 reservedWordB4; /* owner key of the sound */
     f32 reservedFloat;
     s32 reservedWordBC, fixedPosition, musicGainScalingEnabled;
     f32 volumeScale;
@@ -47,11 +97,13 @@ struct Voice {
 typedef struct Voice Voice;
 struct GameAudioContext;
 /**
- * @behavior Pool of seventeen voices that starts with the audio context which owns them.
+ * Voice pool of an audio context.
+ *
+ * @behavior Starts with the context that owns it, followed by 16 playing voices and one spare record.
  */
 struct VoicePool {
-    struct GameAudioContext *context;
-    Voice voices[17];
+    struct GameAudioContext *context; /* owning context */
+    Voice voices[17]; /* 16 slots and the spare spatial record */
 };
 typedef struct VoicePool VoicePool;
 #include "Pr/ultratypes.h"
@@ -100,19 +152,22 @@ struct Chunk;
 
 struct CartridgeReadWorker;
 /**
- * @behavior Holds the cartridge read thread with its request and completion message queues, its stack and the available and pending request lists.
+ * Cartridge read worker.
+ *
+ * @behavior Holds the cartridge read thread with its request and completion message queues, its stack and the
+ *    available and pending request lists.
  */
 struct CartridgeReadWorker {
-    u8 reserved[0x230];
-    OSMesgQueue requestQueueStorage; /* +0x230 */
-    OSMesg requestMessages[512]; /* +0x248 */
-    OSMesgQueue completionQueueStorage; /* +0xA48 */
-    OSMesg completionMessage; /* +0xA60 */
+    OSThread thread; /* worker thread */
+    OSMesgQueue requestQueueStorage; /* +0x230, incoming read requests */
+    OSMesg requestMessages[512]; /* +0x248, storage of the request queue */
+    OSMesgQueue completionQueueStorage; /* +0xA48, PI transfer completions */
+    OSMesg completionMessage; /* +0xA60, storage of the completion queue */
     u32 unusedBeforeStack;
     u8 stack[0x400]; /* osCreateThread stack top is &stack[sizeof(stack)] */
-    u8 requests[0x5068 - 0xE68];
-    IntrusiveList available; /* 0x5068 */
-    IntrusiveList pending; /* 0x507C */
+    u8 requests[0x5068 - 0xE68]; /* 528 read request slots of 32 bytes */
+    IntrusiveList available; /* 0x5068, free request slots */
+    IntrusiveList pending; /* 0x507C, request slots in flight */
 };
 
 
@@ -153,14 +208,16 @@ struct SoundVoiceGroupRecord;
 
 struct Window;
 /**
- * @behavior Describes one audio sample DMA window as a linked list node with a ROM base address, the frame it was used and its buffer.
+ * Audio sample DMA window.
+ *
+ * @behavior Describes one window as a linked list node with a ROM base address, the frame it was used and its buffer.
  */
 struct Window {
-    struct Window *next;
-    struct Window *prev;
-    u32 base;
-    u32 frame;
-    s32 buffer;
+    struct Window *next; /* next window of the list */
+    struct Window *prev; /* previous window of the list */
+    u32 base; /* ROM address of the buffered range */
+    u32 frame; /* audio frame of the last use */
+    s32 buffer; /* address of the 0x300 byte buffer */
 };
 
 struct GameAudioContext;
@@ -187,15 +244,17 @@ struct AudioDmaState;
 
 struct CacheEntry;
 /**
- * @behavior Holds one audio cache entry as a linked list node with a lookup key, a state, a size and 128 bytes of cached data.
+ * Cached copy of an audio block.
+ *
+ * @behavior Holds one entry as a linked list node with a lookup key, a countdown, a size and 128 bytes of cached data.
  */
 struct CacheEntry {
-    struct CacheEntry *next;
-    void *key;
-    u16 state;
-    u16 size;
-    s32 padC;
-    char data[128];
+    struct CacheEntry *next; /* next entry of the list */
+    void *key; /* address of the source block */
+    u16 state; /* frames the entry stays in use, 0 when idle */
+    u16 size; /* bytes copied */
+    s32 unusedBeforeData;
+    char data[128]; /* copy of the block */
 };
 
 

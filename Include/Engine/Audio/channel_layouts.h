@@ -1,136 +1,156 @@
 #ifndef ENGINE_AUDIO_CHANNEL_LAYOUTS_H
 #define ENGINE_AUDIO_CHANNEL_LAYOUTS_H
 #include "types.h"
+#include "Common/cartridgereadworker.h"
 
 /**
  * Sound bank state of the sound engine.
  *
- * @behavior Holds the sound bank, the 88-byte voice pool, the 16 slot numbers, the allocated count and the current slot.
+ * @behavior Holds the sound bank, the 88 byte sound player, the 16 slot handles, the allocated count and the current
+ *    slot. It starts at the font field of the audio context.
  */
 typedef struct SoundBankState {
-    ALBank *bank;
-    char pad4[4];
-    char pool[88];
-    s16 slots[16];
-    u16 allocated;
-    char pad82[4];
-    s16 current;
+    ALBank *bank; /* first bank of the bank file */
+    ALBankFile *resource; /* bank file */
+    char pool[88]; /* sound player storage */
+    s16 slots[16]; /* sound handle of each slot, -1 when free */
+    u16 allocated; /* sounds allocated since start */
+    u16 unusedAfterAllocated[2];
+    s16 current; /* slot being started, -1 idle */
 } SoundBankState;
-/**
- * Sound engine record.
- *
- * @behavior Holds the sound bank state, the effect and serial counters, the priority table, and the listener and gain fields the voices read.
- */
-typedef struct SoundEngine {
-    char pad0[0x7C];
-    SoundBankState state;
-    s32 effect;
-    s32 serial;
-    char pad10C[0x2B8C - 0x10C];
-    s16 priorityTable;
-    char pad2B8E[2];
-    s32 f2B90;
-    s8 randomPan; /* 0x2B94 */
-    char pad2B95[0x2B98 - 0x2B95];
-    s32 listenerCameraAddress; /* 0x2B98 */
-    char pad2B9C[0x2BAC - 0x2B9C];
-    s32 f2BAC;
-    char pad2BB0[0x2BBC - 0x2BB0];
-    f32 f2BBC;
-} SoundEngine;
 /**
  * Playback parameters of a sound voice.
  *
- * @behavior Holds the effect, the reach and its copy, the pitch offset, the pan, the gain, the priority, the note and its variant, and the mode byte.
+ * @behavior Holds the start frame, levels, FX mix, pan, pitch factor, priority, channel, variant, followed position
+ *    and attenuation curve of a new voice.
  */
 typedef struct SoundVoiceParameters {
-    s32 effect;
-    char pad4[4];
-    s32 reach;
-    s32 reachCopy;
-    s16 pitchOffset;
-    char pad12[2];
-    s32 zero24;
-    s16 pan;
-    char pad1A[0xA];
-    f32 gain;
+    s32 startFrame; /* context frame of the start */
+    s32 delayFrames;
+    s32 left; /* left level */
+    s32 right; /* right level */
+    s16 fxMix; /* effect send */
+    s32 pitchWord; /* cleared before the pitch motion sets it */
+    s16 pan; /* 64 is center */
+    u16 unusedAfterPan;
+    f32 attenuation;
+    f32 baseAttenuation;
+    f32 pitchFactor; /* starts at 1 */
     s16 priority;
-    s16 note;
-    s16 variant;
-    char pad2E[0x12];
-    s32 zero50;
-    u8 mode;
+    s16 channel; /* sound group */
+    s16 variant; /* sound variant */
+    u16 unusedAfterVariant;
+    s32 ownerSerial;
+    CVector3 position; /* sound position */
+    s32 trackedPosition; /* followed position, 0 for none */
+    u8 curve; /* attenuation curve */
 } SoundVoiceParameters;
 /**
  * One sound voice.
  *
- * @behavior Holds the user data, the slot and serial number of the voice, its playback parameters, the note length and the voice state words.
+ * @behavior Holds the user data, the slot and serial number of the voice, its playback parameters, the start delay and
+ *    the voice state words.
  */
 typedef struct SoundVoice {
-    char pad0[4];
-    s32 userData;
-    s32 slot;
-    s32 serial;
-    SoundVoiceParameters parameters;
-    char pad58[0x48];
-    s32 noteLength;
-    s32 noteWord;
-    s32 f_A8;
-    s32 zeroAC;
-    char padB0[4];
-    s32 f_B4;
-    f32 f_B8;
-    s32 flagBC;
-    s32 f_C0;
-    s32 flagC4;
-    char padC8[4];
+    s32 soundHandleIndex; /* slot of the context handle table */
+    s32 userData; /* play id */
+    s32 slot; /* sound handle, 99 for the spare record */
+    s32 serial; /* serial of the voice */
+    SoundVoiceParameters parameters; /* 0x10 */
+    s32 pitchRateOne;
+    s32 pitchRateTwo;
+    VoicePitchSweep pitchSweep; /* 0x60 */
+    VoiceGainSweep gainSweep; /* 0x74 */
+    VoicePanSweep panSweep; /* 0x88 */
+    s32 delayFrames; /* 0xA0, frames before the voice starts */
+    s32 flags; /* 0xA4, sound flags */
+    s32 soundId; /* 0xA8 */
+    s32 releasePending; /* 0xAC */
+    struct GameAudioContext *context; /* 0xB0 */
+    s32 ownerKey; /* 0xB4 */
+    f32 volumeAlpha; /* 0xB8 */
+    s32 followTrack; /* 0xBC, nonzero stops the voice when the track changes */
+    s32 fixed; /* 0xC0, nonzero keeps pan and volume */
+    s32 attenuate; /* 0xC4, nonzero applies music volume ducking */
+    f32 volumeScale; /* 0xC8 */
 } SoundVoice;
 /**
  * Envelope block of a voice.
  *
- * @behavior Holds the key, the start and end values and the duration of the envelope.
+ * @behavior Holds the key, the start and end values, the duration and the delay of the envelope.
  */
 typedef struct {
-    u16 key;
-    u16 start;
-    u16 end;
-    s16 duration;
-    u16 reserved[2];
+    u16 key; /* packed first level */
+    u16 start; /* packed level the sweep starts from */
+    u16 end; /* packed level the sweep ends at */
+    s16 duration; /* frames of the sweep */
+    s16 delay; /* frames before the sweep starts */
+    u16 unusedAfterDelay;
 } VoiceEnvelopeBlock;
 typedef struct VoicePanEnvelopeState VoicePanEnvelopeState;
 typedef struct SoundPanEnvelopeDescriptor SoundPanEnvelopeDescriptor;
 /**
  * Pan envelope state of a voice.
  *
- * @behavior Holds the current pan, the position, the sweeping flag, the pan envelope with its value and step, the track id, the pan context and the fixed pan.
+ * @behavior Holds the current pan, the position, the sweeping flag, the pan envelope with its value and step, the
+ *    sound id, the audio context and the fixed pan. It covers a whole Voice record.
  */
 struct VoicePanEnvelopeState {
-    char pad0[0x28];
-    s16 pan;
-    char pad28[0x44 - 0x28 - sizeof(s16)];
-    char position;
-    char pad44[0x88 - 0x44 - sizeof(char)];
-    s32 sweeping;
-    char pad88[0x8C - 0x88 - sizeof(s32)];
-    VoiceEnvelopeBlock envelope;
-    char pad8C[0x98 - 0x8C - sizeof(VoiceEnvelopeBlock)];
-    f32 envelopeValue;
-    char pad98[0x9C - 0x98 - sizeof(f32)];
-    f32 envelopeStep;
-    char pad9C[0xA8 - 0x9C - sizeof(f32)];
-    s32 trackId;
-    char padA8[0xB0 - 0xA8 - sizeof(s32)];
-    SoundEngine *context;
-    char padB0[0xC0 - 0xB0 - sizeof(void*)];
-    s32 fixedPan;
+    s32 soundHandleIndex; /* slot of the context handle table */
+    s32 sound; /* play id */
+    s32 primaryKey; /* -1 marks a free record */
+    s32 secondaryKey; /* serial of the voice */
+    s32 startFrame;
+    s32 delayFrames;
+    s32 left;
+    s32 right;
+    s16 fxMix;
+    u16 unusedAfterFxMix;
+    f32 pitchRatio;
+    s16 pan; /* 0x28, 64 is center */
+    u16 unusedAfterPan;
+    f32 attenuation;
+    f32 baseAttenuation;
+    f32 pitchFactor;
+    s16 priority;
+    s16 channel;
+    s16 variant;
+    u16 unusedAfterVariant;
+    s32 ownerSerial;
+    CVector3 position; /* 0x44 */
+    s32 trackedPosition;
+    s8 curve;
+    s32 pitchRateOne;
+    s32 pitchRateTwo;
+    VoicePitchSweep pitchSweep;
+    VoiceGainSweep gainSweep;
+    s32 sweeping; /* 0x88 */
+    VoiceEnvelopeBlock envelope; /* 0x8C */
+    f32 envelopeValue; /* 0x98 */
+    f32 envelopeStep; /* 0x9C */
+    s32 pending;
+    s32 flags;
+    s32 trackId; /* 0xA8, sound id */
+    s32 releasePending;
+    struct GameAudioContext *context; /* 0xB0 */
+    s32 ownerKey;
+    f32 volumeAlpha;
+    s32 followTrack;
+    s32 fixedPan; /* 0xC0 */
 };
 /**
  * Descriptor of a sound that names its pan envelope.
  *
- * @behavior Holds the index of the pan envelope at offset 0xC.
+ * @behavior Holds the leading fields of the sound descriptor through the pan envelope index.
  */
 struct SoundPanEnvelopeDescriptor {
-    char pad0[0xC];
-    s16 panEnvelopeIndex;
+    s16 group; /* sound description group */
+    s16 sample;
+    s8 priority;
+    s8 mode;
+    u16 flags;
+    s16 volumePresetIndex;
+    s16 pitchPresetIndex;
+    s16 panEnvelopeIndex; /* 0x0C, -1 for none */
 };
 #endif

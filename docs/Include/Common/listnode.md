@@ -14,11 +14,23 @@ Source: `Include/Common/listnode.h`
 struct ListNode
 ```
 
-No docblock yet.
+Queued voice seen by the owner key recycle.
 
 Behavior:
 
-- Doubly linked list node with prev and next links and a trailing value word at offset 0xBC.
+- Holds the previous and next links of the pending sound lists and the voice record of the sound.
+
+### struct VoiceMixState
+
+```c
+struct VoiceMixState
+```
+
+Front of a voice record through its delay, held by the flag recycle.
+
+Behavior:
+
+- Holds the sound handle slot, keys, levels, mix, pan, attenuation, priority, position and attenuation curve in the order of Voice up to its ramps.
 
 ### struct AudioPendingFlagsNode
 
@@ -26,11 +38,11 @@ Behavior:
 struct AudioPendingFlagsNode
 ```
 
-No docblock yet.
+Pending sound list node seen by the flag recycle.
 
 Behavior:
 
-- Pending sound list node with prev and next links and the flag word of the pending sound.
+- Holds the list links and the front of the queued voice record through its flag word.
 
 ### struct AudioPrioritizedSoundNode
 
@@ -38,11 +50,11 @@ Behavior:
 struct AudioPrioritizedSoundNode
 ```
 
-No docblock yet.
+List node of a sound waiting by priority.
 
 Behavior:
 
-- List node of a sound waiting by priority, holding a copied sound descriptor start, timer, priority, owner and world position.
+- Holds the list links and a copy of the 204 byte voice record with its delay, priority, handle and world position.
 
 ### struct AudioPendingSoundLinks
 
@@ -56,41 +68,17 @@ Behavior:
 
 - Link pair holding the prev and next pointers of the prioritized pending sound list.
 
-### struct AudioDispatchBusySlot
-
-```c
-struct AudioDispatchBusySlot
-```
-
-No docblock yet.
-
-Behavior:
-
-- Sound dispatch slot of 0xD0 bytes that exposes a busy flag marking whether the slot is in use.
-
-### struct AudioScene
-
-```c
-struct AudioScene
-```
-
-No docblock yet.
-
-Behavior:
-
-- Audio scene state holding the dispatch busy slots and the current and previous selection values with the active and pending selections.
-
 ### struct NodeAudioWorldRecyclePendingSoundsExceptKey
 
 ```c
 struct NodeAudioWorldRecyclePendingSoundsExceptKey
 ```
 
-No docblock yet.
+Pending sound list node seen by the sound id recycles.
 
 Behavior:
 
-- Pending sound list node with prev and next links and the key that decides whether the sound is recycled.
+- Holds the list links and the queued voice record whose sound id decides whether it is recycled.
 
 ### struct AudioPendingSoundListOwner
 
@@ -98,59 +86,11 @@ Behavior:
 struct AudioPendingSoundListOwner
 ```
 
-No docblock yet.
+Owner of the pending sound lists.
 
 Behavior:
 
-- Owner of the pending sound lists, holding the active list links and the links of the other list.
-
-### struct Glyphs
-
-```c
-struct Glyphs
-```
-
-No docblock yet.
-
-Behavior:
-
-- Glyph set header that precedes the array of glyph bitmap handles.
-
-### struct Font
-
-```c
-struct Font
-```
-
-No docblock yet.
-
-Behavior:
-
-- Font record that holds a pointer to its glyph set.
-
-### struct SoundContext
-
-```c
-struct SoundContext
-```
-
-No docblock yet.
-
-Behavior:
-
-- Sound and text context holding the font, texture block, sixteen slots, frame and sequence counters and the sound cell array.
-
-### struct SlotAudioIsSoundInstanceLimitReached
-
-```c
-struct SlotAudioIsSoundInstanceLimitReached
-```
-
-No docblock yet.
-
-Behavior:
-
-- Sound instance slot of 0xCC bytes that starts with the sound identifier counted against the instance limit.
+- Holds the owner word, the links of the active list, its sentinel voice and the links of the other list.
 
 ### struct NodeAudioWorldRecyclePendingSoundsByIdentifier
 
@@ -170,11 +110,11 @@ Behavior:
 struct AudioInstanceLimitOwner
 ```
 
-No docblock yet.
+Audio context seen by the sound instance limit test.
 
 Behavior:
 
-- Owner record holding an owner id and the 17 sound instance slots used to enforce the per sound instance limit.
+- Holds the context whose selected slot and voice sound ids enforce the per sound instance limit.
 
 ### struct EntryAudioWorldDispatchPendingSounds
 
@@ -182,11 +122,11 @@ Behavior:
 struct EntryAudioWorldDispatchPendingSounds
 ```
 
-No docblock yet.
+Pending sound entry waiting for dispatch.
 
 Behavior:
 
-- Pending sound entry waiting for dispatch, holding prev and next links, frame, delay, glyph, font, style and sequence values.
+- Holds the list links and the queued voice record that dispatch copies into a voice slot once its delay ends.
 
 ### struct AudioQueuedSoundNode
 
@@ -194,11 +134,11 @@ Behavior:
 struct AudioQueuedSoundNode
 ```
 
-No docblock yet.
+Queued sound voice node.
 
 Behavior:
 
-- Queued sound voice node holding channel, volume, sample, gains, pitch, priority, group, position, pan, flags and mix values.
+- Holds the list links and the voice record of a sound queued by priority.
 
 ### struct LinkAudioWorldQueuePrioritizedSound
 
@@ -230,11 +170,11 @@ Behavior:
 struct Cache
 ```
 
-No docblock yet.
+Sound dispatch cache.
 
 Behavior:
 
-- Sound dispatch cache pointing to its sound context and holding the list heads of pending and done entries.
+- Points to its audio context and holds the list heads of pending and done entries with the sentinel voice between them.
 
 ## Functions
 
@@ -244,6 +184,6 @@ None.
 
 ## Related
 
-- Uses: [channel_set](channel_set.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [small_records](small_records.md), [Include/Frontend/frontend](../Frontend/frontend.md), [types](../types.md)
+- Uses: [audio_context](audio_context.md), [channel_set](channel_set.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [small_records](small_records.md), [Include/Frontend/frontend](../Frontend/frontend.md), [types](../types.md)
 - Used By: [list_and_channel_views](../Audio/list_and_channel_views.md), [audioworld](../../Source/Engine/Audio/audioworld.md)
 - Related Blobs: none

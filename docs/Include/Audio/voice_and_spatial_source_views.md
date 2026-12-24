@@ -30,7 +30,7 @@ Channel fields the voice playback update reads.
 
 Behavior:
 
-- The update reads the slot, handle, frame, finished flag, priority, time, position and distance mode of the voice through this layout.
+- The update reads the slot, handle, frame, finished level, pan, attenuation, position and distance mode of the voice through this layout, which covers a whole Voice record.
 
 ### struct Emitter
 
@@ -42,19 +42,7 @@ Sound emitter fields.
 
 Behavior:
 
-- Spatial sound reads the emitter's level, position, distance, last distance, id, scene and reset flag through this layout.
-
-### struct SoundSpatialSource
-
-```c
-struct SoundSpatialSource
-```
-
-Position and attenuation curve of a spatial sound source.
-
-Behavior:
-
-- Spatial sound reads the source position and attenuation curve from this layout.
+- Spatial sound reads the emitter's level, position, distance, last distance, id, scene and reset flag through this layout, which covers a whole Voice record.
 
 ### struct ViewChannelUpdateVoicePitch
 

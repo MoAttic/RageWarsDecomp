@@ -14,11 +14,11 @@ Source: `Include/Common/audio_context.h`
 struct AudioMetadataRecord
 ```
 
-No docblock yet.
+Metadata record of the sound bank.
 
 Behavior:
 
-- One 12 byte entry of a metadata section of the sound bank.
+- One 12 byte entry of a metadata section; its layout depends on the section that holds it.
 
 ### struct VoiceQueueNode
 
@@ -26,11 +26,11 @@ Behavior:
 struct VoiceQueueNode
 ```
 
-No docblock yet.
+Voice waiting in the context queue.
 
 Behavior:
 
-- Voice waiting in the context queue. Holds previous and next links and the priority, and the queue head is a sentinel node inside the context.
+- Holds the previous and next links of a priority ordered list and the voice record that waits. The list head is a sentinel node inside the context.
 
 ### struct GameAudioContext
 
@@ -38,11 +38,15 @@ Behavior:
 struct GameAudioContext
 ```
 
-No docblock yet.
+Global audio context of the game.
 
 Behavior:
 
-- Global audio context of the game. Holds the sound bank, player and voice pool, selected sound state, sequence and instrument data, metadata sections and mix settings.
+- Holds the sound bank, player and voice pool, selected sound state, sequence and instrument data, metadata sections and mix settings.
+
+Invariants:
+
+- The voice pool starts at 0x1DB8 and the spare record is voice 16.
 
 ## Functions
 
@@ -53,5 +57,5 @@ None.
 ## Related
 
 - Uses: [albank_s](albank_s.md), [cartridgereadworker](cartridgereadworker.md), [channel_set](channel_set.md), [sound_player_parameter_events](sound_player_parameter_events.md), [types](../types.md), [mutex](../../Source/Engine/Cache/mutex.md)
-- Used By: [externs](../Audio/externs.md), [voice_and_spatial_source_views](../Audio/voice_and_spatial_source_views.md), [runtime_declarations](runtime_declarations.md), [RAXPlayer](../../Source/Engine/Audio/RAXPlayer.md)
+- Used By: [externs](../Audio/externs.md), [voice_and_spatial_source_views](../Audio/voice_and_spatial_source_views.md), [listnode](listnode.md), [runtime_declarations](runtime_declarations.md), [RAXPlayer](../../Source/Engine/Audio/RAXPlayer.md)
 - Related Blobs: none
