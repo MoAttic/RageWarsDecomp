@@ -14,11 +14,11 @@ Source: `Include/Common/pakqueuestate.h`
 struct PakQueueState
 ```
 
-No docblock yet.
+Status byte and message queue of controller pak operations.
 
 Behavior:
 
-- Holds the status byte and the message queue for controller pak operations.
+- Control code locks the pak through the queue.
 
 ## Functions
 

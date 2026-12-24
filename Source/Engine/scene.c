@@ -218,7 +218,7 @@ first_pass_done:
     if (Playerai_BeginRoundEnd(&g_playerViewRenderContext)) {
         SoundElement_SetMusicPlaybackEnabled(52);
         {
-        s32 swModeValue = ((GlobalMode *)&g_playerViewRenderContext)->mode;
+        s32 swModeValue = g_playerViewRenderContext.game.controllerMode;
         if ((unsigned int)swModeValue > 4) {
             goto sw_mode_default;
         }

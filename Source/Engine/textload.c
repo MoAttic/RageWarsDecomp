@@ -522,7 +522,7 @@ void TextLoad_ApplyArtsendTextureOverride(s32 resource, s32 **texture) {
             enabled = (u32)g_textureVariationBypassEnabled > 0U;
         }
         if (enabled != 0) {
-            choose = (g_artsendTextureViewerOverridesOff.reservedWord % 10) < 3;
+            choose = (g_artsendTextureViewerOverridesOff.frameCount % 10) < 3;
         } else {
             choose = 1;
         }
@@ -559,7 +559,7 @@ void TextLoad_ApplyArtsendPaletteOverride(s32 resource, s32 **palette) {
             paletteOverrideEnabled = (u32)g_textureVariationBypassEnabled > 0U;
         }
         if (paletteOverrideEnabled != 0) {
-            paletteOverrideSelected = (g_artsendTextureViewerOverridesOff.reservedWord % 10) < 3;
+            paletteOverrideSelected = (g_artsendTextureViewerOverridesOff.frameCount % 10) < 3;
         } else {
             paletteOverrideSelected = 1;
         }
@@ -650,7 +650,7 @@ void TextLoad_InitializeArtsendPreviewState(void) {
     object->selectionIndex = 0;
     object->selectionValue = 0;
     object->active = 1;
-    object->reservedWord = 0;
+    object->pad = 0;
     object->titleWasShown = 0;
     object->resource = 0;
     object->textureOverride = 0;

@@ -80,10 +80,12 @@ struct ParticleKindEntrySets;
 /**
  * Effect action arguments.
  *
- * @behavior Holds the pair either as two words or as two signed halfword controls followed by a word. Effect arguments use the same two-word ABI.
+ * @behavior Holds the pair as two words or as two signed halfword controls followed by a word; effect arguments use the same two word ABI.
  */
 typedef union ParticleActionPair {
+    /** Two word view. @behavior Calls MUST pass it by value. */
     struct IntPair words;
+    /** Halfword view. @behavior Readers MUST take upper before lower. */
     struct { s16 upper, lower; s32 last; } control;
 } ParticleActionPair;
 
@@ -214,12 +216,19 @@ extern void Particle_DispatchParticleContactEvents(struct Shared_Particle *parti
 void Particle_SpawnInterpolatedTrail(struct Shared_Particle *actor);
 
 /**
- * Per-surface action table of an emitter model.
+ * Per surface action table of an emitter model.
  *
  * @behavior Holds, for each of 14 surface kinds, the action parameters and the animation, effect and sound numbers.
  */
 typedef struct EmitterActionTable {
-    struct IntPair params[14]; u16 animation[14], effect[14], sound[14];
+    /** Action parameters per surface. @behavior MUST be indexed by surface kind. */
+    struct IntPair params[14];
+    /** Animation number per surface. @behavior MUST be indexed by surface kind. */
+    u16 animation[14];
+    /** Effect number per surface. @behavior MUST be indexed by surface kind. */
+    u16 effect[14];
+    /** Sound number per surface. @behavior MUST be indexed by surface kind. */
+    u16 sound[14];
 } EmitterActionTable;
 
 /* The position of the last particle contact: g_currentActorInstance.vec8 under its own linker symbol. */

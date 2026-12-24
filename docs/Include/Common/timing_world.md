@@ -14,11 +14,11 @@ Source: `Include/Common/timing_world.h`
 struct TimingWorld
 ```
 
-No docblock yet.
+Frontend timing world with the screen message viewport, elapsed time, mode transitions and fade.
 
 Behavior:
 
-- Frontend timing world holding the screen message viewport, elapsed time, mode transitions, fade state and menu node count.
+- The frame timing code advances it once per frame.
 
 ### struct FrameCallback
 
@@ -26,11 +26,11 @@ Behavior:
 struct FrameCallback
 ```
 
-No docblock yet.
+Frame callback table.
 
 Behavior:
 
-- Frame callback table holding a draw callback followed by the remaining two state dispatch slots.
+- Holds a draw callback followed by the two other state dispatch slots.
 
 ## Functions
 

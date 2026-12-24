@@ -7,11 +7,15 @@ struct ControllerProfile;
 #include "types.h"
 
 /**
- * @behavior Holds the status byte and the message queue for controller pak operations.
+ * Status byte and message queue of controller pak operations.
+ *
+ * @behavior Control code locks the pak through the queue.
  */
 typedef struct PakQueueState {
+    /** Frontend pak state. @behavior Control code MUST switch on it. */
     s8 status;
     char padBeforeQueue[7];
+    /** Controller pak message queue. @behavior Holders MUST receive before a pak call and send after it. */
     OSMesgQueue queue;
 } PakQueueState;
 

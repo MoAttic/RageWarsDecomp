@@ -14,11 +14,11 @@ Source: `Include/Engine/ghot.h`, `Source/Engine/ghot.c`
 struct AttachmentEffectFields
 ```
 
-Eight-byte attachment effect payload.
+Eight byte attachment effect payload.
 
 Behavior:
 
-- Holds the particle life base and range, the chance, a modifier byte, and the count base and range. The event dispatcher writes halfwords at 0 and 2 and bytes at 4 through 7, then passes the two words by value. It is the bounded call payload, distinct from the larger persistent effect parameters.
+- The event dispatcher writes the halfwords and bytes, then passes the two words by value.
 
 ### struct AttachmentEffectArgs
 
@@ -30,7 +30,7 @@ Attachment effect payload as it is passed to a call.
 
 Behavior:
 
-- Holds the same payload as the field view and as the two O32 words it is transported in. The union gives it the measured four-byte alignment without compiler attributes.
+- Gives the field view and the two O32 words the same storage with four byte alignment.
 
 ### struct AttachmentEffectBinding
 
@@ -42,7 +42,7 @@ Binding of an attachment effect to a bone.
 
 Behavior:
 
-- Holds the effect mask that selects the effect and the index of the bone it attaches to.
+- Views the mask and bone of a model attachment entry.
 
 ### struct ModelAttachmentEffect
 
@@ -54,7 +54,19 @@ Attachment effect entry of a model.
 
 Behavior:
 
-- Holds the effect mask and the bone the effect is attached to.
+- Gives the local position, the effect mask and the bone of one attachment.
+
+### struct AttachmentNode
+
+```c
+struct AttachmentNode
+```
+
+Skeleton node of a model, named after the original CROMNode record.
+
+Behavior:
+
+- Holds the fields the attachment dispatch reaches; records are spaced by the table stride.
 
 ### struct AttachmentTable
 
@@ -62,11 +74,11 @@ Behavior:
 struct AttachmentTable
 ```
 
-Table of attachment nodes of a model.
+Node section of a model.
 
 Behavior:
 
-- Holds the byte stride of one node and the first byte of the node data, where each node's first byte is its node kind.
+- Ghot_DispatchAttachmentEffects finds the node of a bone by the stride.
 
 ## Functions
 
@@ -97,6 +109,6 @@ Note: Mask 64 emits particle group 138 for definition kind 1 at animation marker
 
 ## Related
 
-- Uses: [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [sharedplayer](../../Include/Common/sharedplayer.md), [vector4f](../../Include/Common/vector4f.md), [engine_data_source](../../Include/System/engine_data_source.md), [types](../../Include/types.md)
+- Uses: [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [sharedplayer](../../Include/Common/sharedplayer.md), [vector](../../Include/Common/vector.md), [vector4f](../../Include/Common/vector4f.md), [engine_data_source](../../Include/System/engine_data_source.md), [types](../../Include/types.md)
 - Used By: [gobjinst](Instance/gobjinst.md)
 - Related Blobs: none

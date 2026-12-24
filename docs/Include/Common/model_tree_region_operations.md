@@ -14,11 +14,11 @@ Source: `Include/Common/model_tree_region_operations.h`
 struct RegionVertexReference
 ```
 
-No docblock yet.
+Region vertex reference read as a plain pointer or as a model tree node pointer.
 
 Behavior:
 
-- Reference to a region vertex that is read either as a plain pointer or as a pointer to a model tree node.
+- Lets the region code use one word for both views.
 
 ### struct ModelTreeNode
 

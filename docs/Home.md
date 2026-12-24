@@ -385,7 +385,7 @@
 - Resmgr
   - [resmgr_string_memory](Include/Resmgr/resmgr_string_memory.md): 1 type, 0 functions
 - Scene
-  - [scene_updateanddrawworld](Include/Scene/scene_updateanddrawworld.md): 7 types, 0 functions
+  - [scene_updateanddrawworld](Include/Scene/scene_updateanddrawworld.md): 6 types, 0 functions
   - [sceneprimaryactors](Include/Scene/sceneprimaryactors.md): 1 type, 0 functions
   - [simple_instance_record](Include/Scene/simple_instance_record.md): 1 type, 0 functions
 - Sched
@@ -503,7 +503,7 @@
   - [events](Source/Engine/events.md): 14 types, 64 functions
   - [gdynlight](Source/Engine/gdynlight.md): 0 types, 6 functions
   - [geometry](Source/Engine/geometry.md): 2 types, 49 functions
-  - [ghot](Source/Engine/ghot.md): 5 types, 1 function
+  - [ghot](Source/Engine/ghot.md): 6 types, 1 function
   - [graphics_math](Source/Engine/graphics_math.md): 1 type, 109 functions
   - [gregion](Source/Engine/gregion.md): 1 type, 31 functions
   - [lighting](Source/Engine/lighting.md): 11 types, 11 functions

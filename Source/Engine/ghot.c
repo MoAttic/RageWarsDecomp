@@ -41,7 +41,7 @@ void Ghot_DispatchAttachmentEffects(ModelAttachmentEffect *effectAttachments, s3
             effectBinding = (void *)&effectAttachments->effectMask;
             if (effectBinding->effectMask & actor->renderFlags) {
                 attachmentNodeIndex = effectBinding->boneIndex;
-                node = attachmentNodes->bytes + attachmentNodeIndex * attachmentNodes->stride;
+                node = &attachmentNodes->nodes[0].materialType + attachmentNodeIndex * attachmentNodes->stride;
                 attachmentEffectFlags = (*node == 5) * 2;
                 Graphu64_TransformPoint(&attachmentMatrices[attachmentNodeIndex], effectAttachments, &pos);
                 Graphu64_ScaleVector(&pos, &pos, 0.000015258789f);

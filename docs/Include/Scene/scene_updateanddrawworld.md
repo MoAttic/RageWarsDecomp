@@ -38,23 +38,11 @@ Behavior:
 struct Entity
 ```
 
-A placed prop instance (0xE8 bytes), stored inline in a scene cell resource's section 0.
+A 20 byte load time trigger record, laid out like Trigger with its last byte in use.
 
 Behavior:
 
-- The world update reads the flag and index of a placed prop instance through this layout.
-
-### struct GlobalMode
-
-```c
-struct GlobalMode
-```
-
-Global mode byte.
-
-Behavior:
-
-- The world update reads the global mode through this layout.
+- Scene_DispatchEnabledEntityTrigger reads its level bit index and global flag number.
 
 ### struct GridAxisSection
 
@@ -62,11 +50,11 @@ Behavior:
 struct GridAxisSection
 ```
 
-Separate pack sections retain their actual element types; no payload overlay.
+One axis of the floor grid.
 
 Behavior:
 
-- The world update reads the stride, count and coordinates of one grid axis from this section.
+- Separate pack sections keep their own element types, so the world update reads each axis through this layout.
 
 ### struct WorldSectorExtentTable
 

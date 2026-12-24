@@ -4,7 +4,16 @@
 /**
  * @behavior Axis aligned 2D rectangle that stores minimum and maximum X and Z bounds.
  */
-typedef struct Bounds2D37 { f32 minX,minZ,maxX,maxZ; } Bounds2D37;
+typedef struct Bounds2D37 {
+    /** Smallest x. @behavior MUST NOT exceed maxX. */
+    f32 minX;
+    /** Smallest z. @behavior MUST NOT exceed maxZ. */
+    f32 minZ;
+    /** Largest x. @behavior MUST NOT be below minX. */
+    f32 maxX;
+    /** Largest z. @behavior MUST NOT be below minZ. */
+    f32 maxZ;
+} Bounds2D37;
 #include "types.h"
 #include "Common/vector4f.h"
 #include "Pr/rcp.h"
@@ -129,6 +138,11 @@ extern void Visdata_DecodeRegionGrid(struct ResourceBitGrid *, s32, s32, struct 
 /**
  * @behavior Pair of float values that holds a first and a second streamed scene coordinate, such as the camera volume maximum Y and Z.
  */
-typedef struct SceneStreamPair { f32 first, second; } SceneStreamPair;
+typedef struct SceneStreamPair {
+    /** First streamed value. @behavior For the camera volume it MUST be the maximum Y. */
+    f32 first;
+    /** Second streamed value. @behavior For the camera volume it MUST be the maximum Z. */
+    f32 second;
+} SceneStreamPair;
 extern struct SceneStreamPair g_cameraVolumeMaxYzPair;
 #endif

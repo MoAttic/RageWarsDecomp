@@ -1086,7 +1086,7 @@ Page: [model_preview_transform](../Include/Common/model_preview_transform.md)
 
 Page: [model_tree_region_operations](../Include/Common/model_tree_region_operations.md)
 
-- [model_tree_region_operations struct RegionVertexReference](../Include/Common/model_tree_region_operations.md#struct-regionvertexreference): No docblock yet.
+- [model_tree_region_operations struct RegionVertexReference](../Include/Common/model_tree_region_operations.md#struct-regionvertexreference): Region vertex reference read as a plain pointer or as a model tree node pointer.
 - [model_tree_region_operations struct ModelTreeNode](../Include/Common/model_tree_region_operations.md#struct-modeltreenode): Node of a model tree with a model id, flags, three corners and three neighbour branches.
 
 ## Include/Common/motion_step.h
@@ -1327,7 +1327,7 @@ Page: [pak_save_text](../Include/Common/pak_save_text.md)
 
 Page: [pakqueuestate](../Include/Common/pakqueuestate.md)
 
-- [pakqueuestate struct PakQueueState](../Include/Common/pakqueuestate.md#struct-pakqueuestate): No docblock yet.
+- [pakqueuestate struct PakQueueState](../Include/Common/pakqueuestate.md#struct-pakqueuestate): Status byte and message queue of controller pak operations.
 
 ## Include/Common/particle_lighting.h
 
@@ -1862,8 +1862,8 @@ Page: [texture_request](../Include/Common/texture_request.md)
 
 Page: [timing_world](../Include/Common/timing_world.md)
 
-- [timing_world struct TimingWorld](../Include/Common/timing_world.md#struct-timingworld): No docblock yet.
-- [timing_world struct FrameCallback](../Include/Common/timing_world.md#struct-framecallback): No docblock yet.
+- [timing_world struct TimingWorld](../Include/Common/timing_world.md#struct-timingworld): Frontend timing world with the screen message viewport, elapsed time, mode transitions and fade.
+- [timing_world struct FrameCallback](../Include/Common/timing_world.md#struct-framecallback): Frame callback table.
 
 ## Include/Common/track_spline.h
 
@@ -2501,11 +2501,12 @@ Page: [geometry_layouts](../Include/Engine/geometry_layouts.md)
 
 Page: [ghot](../Source/Engine/ghot.md)
 
-- [ghot struct AttachmentEffectFields](../Source/Engine/ghot.md#struct-attachmenteffectfields): Eight-byte attachment effect payload.
+- [ghot struct AttachmentEffectFields](../Source/Engine/ghot.md#struct-attachmenteffectfields): Eight byte attachment effect payload.
 - [ghot struct AttachmentEffectArgs](../Source/Engine/ghot.md#struct-attachmenteffectargs): Attachment effect payload as it is passed to a call.
 - [ghot struct AttachmentEffectBinding](../Source/Engine/ghot.md#struct-attachmenteffectbinding): Binding of an attachment effect to a bone.
 - [ghot struct ModelAttachmentEffect](../Source/Engine/ghot.md#struct-modelattachmenteffect): Attachment effect entry of a model.
-- [ghot struct AttachmentTable](../Source/Engine/ghot.md#struct-attachmenttable): Table of attachment nodes of a model.
+- [ghot struct AttachmentNode](../Source/Engine/ghot.md#struct-attachmentnode): Skeleton node of a model, named after the original CROMNode record.
+- [ghot struct AttachmentTable](../Source/Engine/ghot.md#struct-attachmenttable): Node section of a model.
 
 ## Include/Engine/graphics_math.h
 
@@ -2553,7 +2554,7 @@ Page: [particle](../Source/Engine/particle.md)
 
 - [particle struct ParticleActionPair](../Source/Engine/particle.md#struct-particleactionpair): Effect action arguments.
 - [particle particleCameraScale](../Source/Engine/particle.md#particlecamerascale): Returns the size scale of a particle seen through a camera. A descriptor with flag 4 scales with distance, ramping between PARTICLE_DEPTH_RAMP_START and PARTICLE_DEPTH_RAMP_END (others use 1), then the result is corrected for the camera's vertical field of view against the 47.5 degree default.
-- [particle struct EmitterActionTable](../Source/Engine/particle.md#struct-emitteractiontable): Per-surface action table of an emitter model.
+- [particle struct EmitterActionTable](../Source/Engine/particle.md#struct-emitteractiontable): Per surface action table of an emitter model.
 
 ## Include/Engine/rumble.h
 
@@ -3313,11 +3314,11 @@ Page: [rangenode](../Include/Render/rangenode.md)
 
 Page: [resident_texture_menu_views](../Include/Render/resident_texture_menu_views.md)
 
-- [resident_texture_menu_views struct ResidentSlot](../Include/Render/resident_texture_menu_views.md#struct-residentslot): Slot of the resident texture menu.
-- [resident_texture_menu_views struct ResidentEntry](../Include/Render/resident_texture_menu_views.md#struct-residententry): Entry of the resident texture menu.
-- [resident_texture_menu_views struct SelectionTextLoadApplyArtsendTextureOverride](../Include/Render/resident_texture_menu_views.md#struct-selectiontextloadapplyartsendtextureoverride): Texture override of the selection text load.
+- [resident_texture_menu_views struct ResidentSlot](../Include/Render/resident_texture_menu_views.md#struct-residentslot): Resident texture menu state from its override switch on.
+- [resident_texture_menu_views struct ResidentEntry](../Include/Render/resident_texture_menu_views.md#struct-residententry): Resident texture menu state from its loaded resource on.
+- [resident_texture_menu_views struct SelectionTextLoadApplyArtsendTextureOverride](../Include/Render/resident_texture_menu_views.md#struct-selectiontextloadapplyartsendtextureoverride): Resident texture menu state from its resource word to its texture storage.
 - [resident_texture_menu_views struct FrontendInputSelector](../Include/Render/resident_texture_menu_views.md#struct-frontendinputselector): Frontend action mapping selected by g_artsendActionMappingSelection.
-- [resident_texture_menu_views struct ArtsendTextureMenuState](../Include/Render/resident_texture_menu_views.md#struct-artsendtexturemenustate): The us-rev1 resident texture menu state (g_artsendTextureViewer, 0x21BC bytes): TextLoad_ResetArtsendTextureState clears it, Tengine_LoadSelectedTexture loads the selected entry and Tengine_UpdateArtsendTexturePreview steps the selection.
+- [resident_texture_menu_views struct ArtsendTextureMenuState](../Include/Render/resident_texture_menu_views.md#struct-artsendtexturemenustate): The us-rev1 resident texture menu state, 0x21BC bytes.
 - [resident_texture_menu_views struct ArtsendTextureSelection](../Include/Render/resident_texture_menu_views.md#struct-artsendtextureselection): Selection of the texture viewer.
 
 ## Include/Render/sequence_prompt_state_views.h
@@ -3350,9 +3351,8 @@ Page: [scene_updateanddrawworld](../Include/Scene/scene_updateanddrawworld.md)
 
 - [scene_updateanddrawworld struct FloorGrid](../Include/Scene/scene_updateanddrawworld.md#struct-floorgrid): Grid of floor cells.
 - [scene_updateanddrawworld struct FloorPolygonTable](../Include/Scene/scene_updateanddrawworld.md#struct-floorpolygontable): Counted polygon records in model resource section 2.
-- [scene_updateanddrawworld struct Entity](../Include/Scene/scene_updateanddrawworld.md#struct-entity): A placed prop instance (0xE8 bytes), stored inline in a scene cell resource's section 0.
-- [scene_updateanddrawworld struct GlobalMode](../Include/Scene/scene_updateanddrawworld.md#struct-globalmode): Global mode byte.
-- [scene_updateanddrawworld struct GridAxisSection](../Include/Scene/scene_updateanddrawworld.md#struct-gridaxissection): Separate pack sections retain their actual element types; no payload overlay.
+- [scene_updateanddrawworld struct Entity](../Include/Scene/scene_updateanddrawworld.md#struct-entity): A 20 byte load time trigger record, laid out like Trigger with its last byte in use.
+- [scene_updateanddrawworld struct GridAxisSection](../Include/Scene/scene_updateanddrawworld.md#struct-gridaxissection): One axis of the floor grid.
 - [scene_updateanddrawworld struct WorldSectorExtentTable](../Include/Scene/scene_updateanddrawworld.md#struct-worldsectorextenttable): Table of world sector extents.
 - [scene_updateanddrawworld struct ScenePropSection](../Include/Scene/scene_updateanddrawworld.md#struct-scenepropsection): Section of scene props.
 

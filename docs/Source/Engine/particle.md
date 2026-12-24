@@ -18,7 +18,7 @@ Effect action arguments.
 
 Behavior:
 
-- Holds the pair either as two words or as two signed halfword controls followed by a word. Effect arguments use the same two-word ABI.
+- Holds the pair as two words or as two signed halfword controls followed by a word; effect arguments use the same two word ABI.
 
 ### struct EmitterActionTable
 
@@ -26,7 +26,7 @@ Behavior:
 struct EmitterActionTable
 ```
 
-Per-surface action table of an emitter model.
+Per surface action table of an emitter model.
 
 Behavior:
 

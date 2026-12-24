@@ -40,10 +40,14 @@ extern float g_lightVolumeUnitIntensity;
 
 union RegionVertexReference;
 /**
- * @behavior Reference to a region vertex that is read either as a plain pointer or as a pointer to a model tree node.
+ * Region vertex reference read as a plain pointer or as a model tree node pointer.
+ *
+ * @behavior Lets the region code use one word for both views.
  */
 union RegionVertexReference {
+    /** Plain pointer view. @behavior MUST name the same address. */
     void * pointer;
+    /** Model tree node view. @behavior Readers MUST treat its first halfword as the model id. */
     u16 * modelTreeNode;
 };
 
