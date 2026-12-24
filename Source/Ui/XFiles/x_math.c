@@ -7,11 +7,12 @@
 #include "Rsp/random_direction_and_affine_math.h"
 
 /**
- * Scales a double by 2 to the shift, like ldexp, by adding the shift to its exponent, saturating on overflow and flushing to zero or building a denormal on underflow.
- * @param value value to scale.
- * @param shift power of two to scale by.
- * @return the scaled value.
- * @behavior Multiplies a double by a power of two. Huge results become infinity and tiny ones fade to zero.
+ * Scales a double by two to the power of a shift, like ldexp, by editing its exponent field.
+ * @behavior A normal result only has its exponent replaced. A result past the largest exponent gives infinity, a result more than 53 steps below the smallest normal exponent gives a zero with the input's sign, and other underflows build a denormal through a recursive call. Zero and NaN are returned unchanged. Denormal inputs are first rescaled by 2 to the 53.
+ * @param value number to scale.
+ * @param shift power of two to apply; MAY be negative.
+ * @return value times 2 to the shift, saturated or flushed as described above.
+ * @bug Overflow, and an infinite input with a shift of 0 or more, always return positive infinity, so a negative sign is lost.
  */
 double ScaleDoubleExponent(double value, int shift) {
     DoubleBits *bits = (DoubleBits *)&value;
@@ -64,10 +65,11 @@ overflow:
 }
 
 /**
- * Splits a double into a mantissa in 0.5 to 1 and a power of two, like frexp.
- * @param value value to split.
- * @param exponent receives the power of two, or 0 for a zero value.
- * @return the mantissa.
+ * Splits a double into a mantissa of magnitude 0.5 up to 1 and a power of two, like frexp.
+ * @behavior Writes the power of two through exponent. No other side effects.
+ * @param value finite number to split. Denormals, infinities and NaN are not handled.
+ * @param exponent receives the power of two, or 0 when value is zero.
+ * @return the mantissa with the sign of value, or 0.0 when value is zero.
  */
 static inline f64 Frexp(f64 value, s32 *exponent) {
     DoubleBits bits;
@@ -83,10 +85,11 @@ static inline f64 Frexp(f64 value, s32 *exponent) {
 }
 
 /**
- * Computes the natural logarithm of a double with a rational approximation after splitting it with frexp.
- * @param value value whose logarithm is taken.
- * @return the logarithm, or negative infinity for zero or negative values.
- * @behavior Gives the natural logarithm of a double.
+ * Computes the natural logarithm of a double from its frexp parts and a rational approximation.
+ * @behavior No side effects. The mantissa is re-centred around the square root of one half before the approximation, and the coefficients carry single precision.
+ * @param value number whose logarithm is taken.
+ * @return the natural logarithm, or negative infinity when value is zero or negative.
+ * @note A positive infinity input gives a finite result of about 709.8.
  */
 f64 NaturalLogDouble(f64 value) {
     s32 exponent;
@@ -121,12 +124,11 @@ f64 NaturalLogDouble(f64 value) {
     return (exponent * -2.1219444170128557e-4 + x) + exponent * 0.693359375;
 }
 
-/* Raises x to the power y: 1 for a zero exponent, 0 or infinity for a zero base, exp(y log x) through NaturalLogDouble (log) and an inline exponential scaled by ScaleDoubleExponent_XmathEvaluateexponentialdouble (ldexp) for a positive base, and for a negative base the same magnitude signed by the parity of an integer exponent, or negated when the exponent's reciprocal is odd, otherwise negative infinity. */
-
 /**
- * Computes e to the power x by range reduction and a rational approximation, returning 1 for tiny values.
- * @param x exponent.
- * @return e to the x.
+ * Computes e to the power x by reducing by a multiple of ln 2 and applying a rational approximation.
+ * @behavior No side effects. Calls ScaleDoubleExponent to apply the power of two.
+ * @param x exponent. x divided by ln 2 MUST fit in a signed 32-bit integer.
+ * @return e to the x, or 1.0 when the magnitude of x is below about 2.7e-20.
  */
 static inline f64 exp_inline(f64 x) {
     f64 t;
@@ -152,11 +154,12 @@ static inline f64 exp_inline(f64 x) {
 }
 
 /**
- * Raises x to the power y through the logarithm and exponential, handling zero bases and negative bases with integer or reciprocal-integer exponents.
+ * Raises x to the power y through NaturalLogDouble and an inline exponential.
+ * @behavior No side effects. A negative x with a y that does not convert exactly to an integer takes a reciprocal-exponent test that decides between a negated power and negative infinity.
  * @param x base.
- * @param y exponent.
- * @return x to the y.
- * @behavior Gives the first number raised to the power of the second, handling zero and negative bases.
+ * @param y exponent. For a negative x, y and 1/y MUST fit in a signed 32-bit integer.
+ * @return 1.0 when y is zero; for a zero x, positive infinity when y is negative and 0.0 otherwise; for a positive x, x to the y; for a negative x and integer y, the power of its magnitude, negated when y is odd; for any other y, negated magnitude power or negative infinity.
+ * @bug The reciprocal test checks y minus k times y, not 1/y minus k (k is 1/y truncated). Odd roots of negative numbers such as y equal to 1/3 therefore return negative infinity, while a non-integer y between 0.5 and 1 returns the negated power.
  */
 f64 XMath_PowerDouble(f64 x, f64 y) {
     s32 k;
@@ -190,9 +193,10 @@ f64 XMath_PowerDouble(f64 x, f64 y) {
 }
 
 /**
- * Rounds toward negative infinity with the add and subtract of 2 to the 52 trick.
- * @param value value to round.
- * @return the rounded value.
+ * Rounds a double toward negative infinity by adding and subtracting 2 to the 52.
+ * @behavior No side effects. Negative values are handled as the negated XMath_CeilDouble of the magnitude.
+ * @param value number to round.
+ * @return the largest whole number not above value; values of 2 to the 52 or more are returned unchanged.
  */
 static inline f64 floor_inline(f64 value) {
     f64 temp;
@@ -218,9 +222,10 @@ static inline f64 floor_inline(f64 value) {
 }
 
 /**
- * Rounds toward positive infinity with the add and subtract of 2 to the 52 trick.
- * @param value value to round.
- * @return the rounded value.
+ * Rounds a double toward positive infinity by adding and subtracting 2 to the 52.
+ * @behavior No side effects. Negative values are handled as the negated floor_inline of the magnitude.
+ * @param value number to round.
+ * @return the smallest whole number not below value; values of 2 to the 52 or more are returned unchanged.
  */
 static inline f64 ceil_inline(f64 value) {
     f64 temp;
@@ -246,11 +251,11 @@ static inline f64 ceil_inline(f64 value) {
 }
 
 /**
- * Gives the remainder of x divided by y with the sign of x.
+ * Gives the remainder of x divided by y, with the sign of x, like fmod.
+ * @behavior No side effects. The quotient is truncated toward zero with floor or ceiling and that multiple of y is subtracted from x.
  * @param x dividend.
- * @param y divisor.
- * @return the remainder.
- * @behavior Gives what is left of x after removing whole multiples of y, with the sign of x.
+ * @param y divisor. SHOULD NOT be zero.
+ * @return x minus the truncated quotient times y.
  */
 double FloatModulo(double x, double y) {
     f64 quotient = x / y;
@@ -262,12 +267,11 @@ double FloatModulo(double x, double y) {
     return x - floor_inline(quotient) * y;
 }
 
-/* Converts an array of three angles into another angle triple via sine/cosine products, clamping and atan2-style calls, and writes it back. Adapted from XMath_ConvertYxzToZyxAngles, with the clamped product, branch products, fallback call, and result order changed. */
-
 /**
- * Converts three Euler angles from ZYX order to YXZ order in place, handling the singular case.
- * @param angles three angles that are replaced.
- * @behavior Rewrites a set of three rotation angles from ZYX order to the equivalent angles in YXZ order.
+ * Re-expresses the rotation Rz*Ry*Rx of three Euler angles as YXZ order (Ry*Rx*Rz), in place.
+ * @behavior Overwrites all three angles. The X angle comes from a clamped arc sine; when its cosine magnitude is 1e-4 or less, the Y angle is set to 0 and the Z angle takes the whole remaining turn.
+ * @param angles the X, Y and Z angles in radians; replaced by the YXZ-order X, Y and Z angles.
+ * @bug In the singular case the Z angle has the wrong sign when the X angle is minus a quarter turn.
  */
 void XMath_ConvertZyxToYxzAngles(f32 *angles) {
     f32 sinFirstAngle;
@@ -311,12 +315,11 @@ void XMath_ConvertZyxToYxzAngles(f32 *angles) {
     angles[2] = out2;
 }
 
-/* Converts a vector of three angles into another angle triple via sine/cosine products, clamping and atan2-style calls, and writes it back. Adapted from XMath_ConvertYzxToZyxAngles, with the clamped product, the branch products, and the stored order of the second and third results changed. */
-
 /**
- * Converts three Euler angles from ZYX order to YZX order in place, handling the singular case.
- * @param angles three angles that are replaced.
- * @behavior Rewrites a set of three rotation angles from ZYX order to the equivalent angles in YZX order.
+ * Re-expresses the rotation Rz*Ry*Rx of three Euler angles as YZX order (Ry*Rz*Rx), in place.
+ * @behavior Overwrites all three angles. The Z angle comes from a clamped arc sine; when its cosine magnitude is 1e-4 or less, the Y angle is set to 0 and the X angle takes the whole remaining turn.
+ * @param angles the X, Y and Z angles in radians; replaced by the YZX-order X, Y and Z angles.
+ * @bug In the singular case the X angle is wrong when the Z angle is minus a quarter turn: the result is half a turn minus the correct angle.
  */
 void XMath_ConvertZyxToYzxAngles(CVector3 *angles) {
     f32 sinFirstAngle;
@@ -367,9 +370,10 @@ void XMath_ConvertZyxToYzxAngles(CVector3 *angles) {
 }
 
 /**
- * Converts three Euler angles from YZX order to ZYX order in place, handling the singular case.
- * @param angles three angles that are replaced.
- * @behavior Rewrites a set of three rotation angles from YZX order to the equivalent angles in ZYX order.
+ * Re-expresses the rotation Ry*Rz*Rx of three Euler angles as ZYX order (Rz*Ry*Rx), in place.
+ * @behavior Overwrites all three angles. The Y angle comes from a clamped arc sine; when its cosine magnitude is 1e-4 or less, the Z angle is set to 0 and the X angle takes the whole remaining turn.
+ * @param angles the X, Y and Z angles in radians in YZX order; replaced by the ZYX-order angles.
+ * @bug In the singular case the X angle is returned with the opposite sign.
  */
 void XMath_ConvertYzxToZyxAngles(CVector3 *angles) {
     f32 sinFirstAngle;
@@ -419,9 +423,9 @@ void XMath_ConvertYzxToZyxAngles(CVector3 *angles) {
 }
 
 /**
- * Converts three Euler angles from YXZ order to ZYX order in place, handling the singular case.
- * @param angles three angles that are replaced.
- * @behavior Rewrites a set of three rotation angles from YXZ order to the equivalent angles in ZYX order.
+ * Re-expresses the rotation Ry*Rx*Rz of three Euler angles as ZYX order (Rz*Ry*Rx), in place.
+ * @behavior Overwrites all three angles. The Y angle comes from a clamped arc sine; when its cosine magnitude is 1e-4 or less, the Z angle is set to 0 and the X angle takes the whole remaining turn.
+ * @param angles the X, Y and Z angles in radians in YXZ order; replaced by the ZYX-order angles.
  */
 void XMath_ConvertYxzToZyxAngles(f32 *angles) {
     f32 sinFirstAngle;
@@ -466,10 +470,12 @@ void XMath_ConvertYxzToZyxAngles(f32 *angles) {
 }
 
 /**
- * Computes the sine of an angle in radians by reducing it to a quadrant and evaluating a polynomial.
- * @param angle angle in radians.
- * @return the sine.
- * @behavior Gives the sine of an angle in radians.
+ * Computes the sine of an angle by folding it into a half turn and evaluating a ninth-degree polynomial.
+ * @behavior No side effects. The angle is brought into range by repeated addition or subtraction of a full turn, so run time grows with its magnitude.
+ * @param angle angle in radians. MUST be finite and SHOULD be small.
+ * @return the sine of angle.
+ * @note For magnitudes above 8 pi, FloatModulo is called and its result is discarded; the loops still reduce the original angle.
+ * @hazard An infinite angle, or one with a magnitude above 2 to the 27, never terminates because subtracting a turn no longer changes the value.
  */
 f32 XMath_EvaluateSine(f32 angle) {
     f32 angleSquared;
@@ -518,15 +524,12 @@ f32 XMath_EvaluateSine(f32 angle) {
     return result;
 }
 
-/* Computes the sine and cosine of an angle by reducing it into one turn, folding it into a quadrant, and evaluating one odd polynomial for each output.
-   Adapted from XMath_EvaluateSine with the fmod result kept and copied back into the angle, a shared zero local for the wrap loops, the quadrant fold producing a sine and a cosine argument, and both polynomials computed before the two pointer stores changed. */
-
 /**
- * Computes the sine and cosine of an angle in radians by reducing it to a quadrant and evaluating two polynomials.
+ * Computes the sine and cosine of one angle by folding it into the first quadrant and evaluating two polynomials.
+ * @behavior Writes both results through the pointers. Magnitudes above 8 pi are first reduced with FloatModulo, then the angle is brought into one turn.
  * @param angle angle in radians.
  * @param sinOut receives the sine.
  * @param cosOut receives the cosine.
- * @behavior Gives the sine and cosine of one angle in radians in a single call.
  */
 void XMath_EvaluateSineCosine(f32 angle, f32 *sinOut, f32 *cosOut) {
     f32 r;
@@ -590,12 +593,11 @@ void XMath_EvaluateSineCosine(f32 angle, f32 *sinOut, f32 *cosOut) {
     *cosOut = pc;
 }
 
-/* Returns the hyperbolic tangent of a double: 1 beyond 25.3, 1 - 2/(exp(2|x|) + 1) above atanh(0.5) with exp computed inline by a rational approximation scaled by ScaleDoubleExponent_XmathEvaluateexponentialdouble (ldexp), and the odd rational series x + x^3 P(x^2)/Q(x^2) for small arguments, with the sign of x restored. */
-
 /**
- * Computes e to the power x for the hyperbolic tangent, returning 1 for tiny values.
- * @param x exponent.
- * @return e to the x.
+ * Computes e to the power x for the hyperbolic tangent; a second copy of exp_inline.
+ * @behavior No side effects. Calls ScaleDoubleExponent to apply the power of two.
+ * @param x exponent. x divided by ln 2 MUST fit in a signed 32-bit integer.
+ * @return e to the x, or 1.0 when the magnitude of x is below about 2.7e-20.
  */
 static inline f64 exp_inline_tanh(f64 x) {
     f64 t;
@@ -621,10 +623,10 @@ static inline f64 exp_inline_tanh(f64 x) {
 }
 
 /**
- * Computes the hyperbolic tangent, saturating at 1 for large values and using a rational approximation for small ones.
+ * Computes the hyperbolic tangent with an exponential form for large inputs and a rational series for small ones.
+ * @behavior No side effects. The magnitude is evaluated and the sign of x restored.
  * @param x input value.
- * @return the hyperbolic tangent.
- * @behavior Gives the hyperbolic tangent of a number, which levels off at 1 and minus 1.
+ * @return tanh of x; exactly 1 or -1 when the magnitude is above 25.3, and x itself when the magnitude is below 2.3e-10.
  */
 f64 XMath_EvaluateHyperbolicTangent(f64 x) {
     f64 z;
@@ -654,14 +656,12 @@ f64 XMath_EvaluateHyperbolicTangent(f64 x) {
     return result;
 }
 
-/* Returns the angle of the vector (x, y) in radians, atan2(y, x): both components within 1e-6 of zero are snapped to zero, the axes return exact multiples of pi/2, and otherwise the arctangent of |y/x| comes from the (t - 1)/(t + 1) series around pi/4, negated for a negative ratio and offset by the quadrant's term from k_xmathAtanQuadrantOffsets. */
-
 /**
- * Computes the angle of the point x and y in radians by quadrant, with a polynomial for the ratio and exact values on the axes.
+ * Computes the direction angle of the point (x, y) in radians, like atan2(y, x).
+ * @behavior No side effects. Components with a magnitude below 1e-6 are treated as zero, axis points give exact multiples of a quarter turn, and other points use a polynomial plus the quadrant offset from k_xmathAtanQuadrantOffsets.
  * @param y vertical component.
  * @param x horizontal component.
- * @return the angle, or 0 when both are zero.
- * @behavior Gives the direction angle of the point x and y in radians, correct in all four quadrants.
+ * @return the angle from -pi to pi; 0 when both components are zero and pi on the negative x axis.
  */
 f32 XMath_EvaluateArcTangentTwo(f32 y, f32 x) {
     s32 quadrant;
@@ -723,9 +723,10 @@ f32 XMath_EvaluateArcTangentTwo(f32 y, f32 x) {
 }
 
 /**
- * Square root that returns 0 for zero or negative input.
- * @param value value to take the root of.
- * @return the square root.
+ * Takes a square root that gives 0 for zero or negative input.
+ * @behavior No side effects.
+ * @param value number to take the root of.
+ * @return the square root of value, or 0.0 when value is not positive.
  */
 static inline f32 safeSqrt(f32 value) {
     if (value <= 0.0f) {
@@ -734,17 +735,19 @@ static inline f32 safeSqrt(f32 value) {
     return Gu_Sqrtf(value);
 }
 /**
- * Length of a 3-vector.
- * @param v three floats.
+ * Computes the length of a three-float vector.
+ * @behavior No side effects.
+ * @param v vector of three floats.
  * @return the length.
  */
 static inline f32 vectorLength(f32 *v) {
     return safeSqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
 }
 /**
- * Arc sine by polynomial: clamps to -1 and 1, computes pi over 2 minus the root times the polynomial of the magnitude and restores the sign.
- * @param x input value.
- * @return the angle in radians.
+ * Computes the arc sine with a polynomial in the magnitude and a square root.
+ * @behavior No side effects. The input is clamped to -1 and 1.
+ * @param x sine value.
+ * @return the angle in radians, from minus to plus a quarter turn.
  */
 static inline f32 arcSin(f32 x) {
     s32 negative;
@@ -769,19 +772,20 @@ static inline f32 arcSin(f32 x) {
     return result;
 }
 /**
- * Arc cosine as pi over 2 minus the arc sine.
- * @param x input value.
- * @return the angle in radians.
+ * Computes the arc cosine as a quarter turn minus arcSin.
+ * @behavior No side effects. The input is clamped to -1 and 1.
+ * @param x cosine value.
+ * @return the angle in radians, from 0 to pi.
  */
 static inline f32 arcCos(f32 x) {
     return 1.5707964f - arcSin(x);
 }
 /**
- * Gives the angle between two 3-vectors, 0 when either has zero length.
+ * Gives the unsigned angle between two three-float vectors.
+ * @behavior No side effects. The normalized dot product is clamped to -1 and 1 before the arc cosine.
  * @param a first vector.
  * @param b second vector.
- * @return the angle in radians.
- * @behavior Gives the angle in radians between two direction vectors, and zero when either has no length.
+ * @return the angle in radians from 0 to pi, or 0 when the product of the two lengths is zero.
  */
 f32 VectorAngle(f32 *a, f32 *b) {
     f32 lengthA = vectorLength(a);
@@ -800,20 +804,18 @@ f32 VectorAngle(f32 *a, f32 *b) {
     return arcCos(value);
 }
 
-/* Clips a polygon of n vertices against the plane a*x + b*y + c*z + d >= 0 (Sutherland-Hodgman): walks each edge from the previous vertex, copies inside vertices to the output, and where an edge crosses the plane emits the intersection point (the edge midpoint when the edge is nearly parallel to the plane), storing the output count and returning whether any intersection was emitted. */
-
 /**
- * Clips a polygon against the plane a x + b y + c z + d = 0 and keeps the points on its positive side, adding the edge crossings.
- * @param out receives the clipped points.
- * @param outCount receives the number of points written.
- * @param in polygon points.
- * @param n number of input points.
+ * Clips a polygon to the side of the plane a*x + b*y + c*z + d >= 0.
+ * @behavior Walks the edges, writing each inside vertex and each plane crossing to out in order, and stores the number written through outCount. An edge nearly parallel to the plane (dot with the normal within 0.001 of zero) is cut at its midpoint.
+ * @param out receives the clipped polygon. MUST NOT overlap in and MUST have room for n plus half of n points.
+ * @param outCount receives the number of points written; 0 when n is 0.
+ * @param in polygon vertices in order.
+ * @param n number of vertices. MUST NOT be negative.
  * @param a plane normal x.
  * @param b plane normal y.
  * @param c plane normal z.
  * @param d plane offset.
- * @return 1 when any edge crossed the plane, otherwise 0.
- * @behavior Trims a polygon to the half space in front of a plane and returns the corner points that remain.
+ * @return 1 when at least one edge crossed the plane, otherwise 0. A polygon wholly inside or wholly outside returns 0.
  */
 s32 XMath_ClipPolygonToPlane(CVector3 *out, s32 *outCount, CVector3 *in, s32 n, f32 a, f32 b, f32 c, f32 d) {
     CVector3 delta;
@@ -880,10 +882,10 @@ s32 XMath_ClipPolygonToPlane(CVector3 *out, s32 *outCount, CVector3 *in, s32 n, 
 
 
 /**
- * Builds a rotation matrix from three Euler angles, with shortcuts when only one angle is nonzero.
- * @param matrix receives the 4 by 4 matrix.
- * @param angles three angles in radians.
- * @behavior Fills a matrix with the rotation described by three angles.
+ * Builds the rotation matrix Rz*Ry*Rx (X applied first) from three Euler angles.
+ * @behavior Overwrites the whole matrix, with zero translation. When at most one angle is nonzero it clears the matrix with XPlus_FillBytes and sets only the cells needed.
+ * @param matrix receives the column-major 4 by 4 matrix.
+ * @param angles the X, Y and Z angles in radians.
  */
 void MatrixFromAngles(MatrixF *matrix, f32 *angles) {
     u16 mask = 0;
@@ -940,15 +942,11 @@ void MatrixFromAngles(MatrixF *matrix, f32 *angles) {
     }
 }
 
-/* The values XMath_BuildYxzRotationMatrix loads by address:
- * The float constant 1.0 (k_xmathRotationMatrixHomogeneousUnit)
- */
-
 /**
- * Builds a rotation matrix from three Euler angles in YXZ order.
- * @param outputMatrix receives the matrix.
- * @param angles three angles in radians.
- * @behavior Fills a matrix with the rotation of three angles applied in YXZ order.
+ * Builds the rotation matrix Ry*Rx*Rz (Z applied first) from three Euler angles.
+ * @behavior Overwrites all sixteen cells, with zero translation and a corner of 1.0.
+ * @param outputMatrix receives the column-major matrix.
+ * @param angles the X, Y and Z angles in radians.
  */
 void XMath_BuildYxzRotationMatrix(RotationMatrixWords *outputMatrix, CVector3 *angles) {
     f32 sinX;
@@ -1006,10 +1004,11 @@ void XMath_BuildYxzRotationMatrix(RotationMatrixWords *outputMatrix, CVector3 *a
 }
 
 /**
- * Extracts three Euler angles in YXZ order from a rotation matrix, handling the singular case.
- * @param inputMatrix rotation matrix.
- * @param outputAngles receives the three angles.
- * @behavior Recovers the three YXZ order angles that a rotation matrix represents.
+ * Recovers the YXZ-order Euler angles of a rotation matrix.
+ * @behavior Writes the three angles. The X angle is the arc sine of the clamped, negated m21 cell; Y and Z come from two-argument arc tangents. The singular branch sets Y to 0.
+ * @param inputMatrix column-major rotation matrix.
+ * @param outputAngles receives the X, Y and Z angles in radians.
+ * @bug The singular test accepts a cosine above or below the same +1e-4 tolerance instead of using a negative lower bound. The singular branch is therefore taken only when the cosine equals the tolerance, and near a quarter-turn X angle Y and Z come from near-zero cells.
  */
 void XMath_ExtractYxzAngles(RotationMatrixWords *inputMatrix, CVector3 *outputAngles) {
     f32 clamped;
@@ -1067,13 +1066,11 @@ void XMath_ExtractYxzAngles(RotationMatrixWords *inputMatrix, CVector3 *outputAn
     outputAngles->y = polynomial;
     outputAngles->z = out2;
 }
-/* Computes an arcsine-style angle from a clamped matrix element by polynomial approximation, then derives the other two Euler angles with atan2-style calls and writes the triple. Adapted from XMath_ExtractYxzAngles, with the source element, the zero test, the branch operands, and the stored order changed. */
-
 /**
- * Extracts three Euler angles in ZYX order from a rotation matrix, handling the singular case.
- * @param inputMatrix rotation matrix.
- * @param outputAngles receives the three angles.
- * @behavior Recovers the three ZYX order angles that a rotation matrix represents.
+ * Recovers the ZYX-order Euler angles of a rotation matrix.
+ * @behavior Writes the three angles. The Y angle is the arc sine of the clamped, negated m02 cell. When the computed cosine of Y is exactly 0, Z is set to 0 and X takes the whole remaining turn.
+ * @param inputMatrix column-major rotation matrix.
+ * @param outputAngles receives the X, Y and Z angles in radians.
  */
 void XMath_ExtractZyxAngles(RotationMatrixWords *inputMatrix, CVector3 *outputAngles) {
     f32 clamped;
@@ -1133,11 +1130,12 @@ void XMath_ExtractZyxAngles(RotationMatrixWords *inputMatrix, CVector3 *outputAn
 }
 
 /**
- * Multiplies two 4 by 4 matrices, copying an operand first when it aliases the output.
- * @param matrix output matrix address.
- * @param leftMatrix left operand address.
- * @param rightMatrix right operand address.
- * @behavior Stores the product of two 4 by 4 matrices in the output, which may be one of the inputs.
+ * Multiplies two column-major 4 by 4 matrices as left times right.
+ * @behavior Writes the product to the output. An operand that is the output matrix is copied to the stack first.
+ * @param matrix address of the output matrix.
+ * @param leftMatrix address of the left operand.
+ * @param rightMatrix address of the right operand.
+ * @hazard Only exact aliasing is detected; a partly overlapping operand gives a wrong product.
  */
 void XMath_MultiplyMatrices(s32 matrix, s32 leftMatrix, s32 rightMatrix) {
     Matrix temporary;
@@ -1185,12 +1183,11 @@ void XMath_MultiplyMatrices(s32 matrix, s32 leftMatrix, s32 rightMatrix) {
     }
 }
 
-/* Re-orthonormalises the rotation rows of a matrix: normalises the first and second rows (a zero length is left to divide by zero), rebuilds the third row as their cross product and the second as the cross product of the third and first, and writes the three rows back. */
-
 /**
- * Square root that returns 0 for zero or negative input.
- * @param x value to take the root of.
- * @return the square root.
+ * Takes a square root that gives 0 for zero or negative input, for the normalize helpers.
+ * @behavior No side effects.
+ * @param x number to take the root of.
+ * @return the square root of x, or 0.0 when x is not positive.
  */
 static inline f32 safe_sqrt_invert(f32 x) {
     if (x <= 0.0f) {
@@ -1200,8 +1197,9 @@ static inline f32 safe_sqrt_invert(f32 x) {
 }
 
 /**
- * Scales a vector by the x unit constant divided by its length.
- * @param v vector that is scaled in place.
+ * Scales a vector to unit length, using the unit constant of the first basis axis.
+ * @behavior Overwrites the vector. Reads k_xmathNormalizeXUnit.
+ * @param v vector to normalize. MUST NOT be zero length, which divides by zero.
  */
 static inline void normalize_x(CVector3 *v) {
     f32 scale;
@@ -1213,8 +1211,9 @@ static inline void normalize_x(CVector3 *v) {
 }
 
 /**
- * Scales a vector by the y unit constant divided by its length.
- * @param v vector that is scaled in place.
+ * Scales a vector to unit length, using the unit constant of the second basis axis.
+ * @behavior Overwrites the vector. Reads k_xmathNormalizeYUnit.
+ * @param v vector to normalize. MUST NOT be zero length, which divides by zero.
  */
 static inline void normalize_y(CVector3 *v) {
     f32 scale;
@@ -1226,10 +1225,11 @@ static inline void normalize_y(CVector3 *v) {
 }
 
 /**
- * Cross product of two vectors.
+ * Computes the cross product a times b.
+ * @behavior No side effects.
  * @param a left vector.
  * @param b right vector.
- * @return the product.
+ * @return the cross product by value.
  */
 static inline CVector3 cross(CVector3 *a, CVector3 *b) {
     CVector3 r;
@@ -1241,9 +1241,10 @@ static inline CVector3 cross(CVector3 *a, CVector3 *b) {
 }
 
 /**
- * Normalizes the first two basis vectors of a matrix and rebuilds the third and second as cross products.
- * @param m basis vectors that are replaced.
- * @behavior Cleans up the rotation part of a matrix so its axes are unit length and perpendicular again.
+ * Rebuilds the three basis vectors of a matrix so they are mutually perpendicular.
+ * @behavior Normalizes the first and second vectors, sets the third to first cross second, then the second to third cross first. Writes all three back; the fourth word of each is untouched.
+ * @param m the first three matrix columns, each read as the normal of one plane record. The first two MUST NOT be zero length.
+ * @note Only the first vector is guaranteed unit length. The second and third have the length of the sine of the angle between the two input vectors.
  */
 void XMath_OrthogonalizeMatrixBasis(struct PlaneEquation *m) {
     CVector3 x;
@@ -1276,11 +1277,12 @@ void XMath_OrthogonalizeMatrixBasis(struct PlaneEquation *m) {
 }
 
 /**
- * Inverts the affine part of a 4 by 4 matrix, using a copy when the output aliases the input.
- * @param out receives the inverse.
+ * Inverts a column-major affine matrix from its 3 by 3 part and translation.
+ * @behavior On success writes all sixteen cells with a bottom row of 0, 0, 0, 1. The input's bottom row is not used. An input equal to out is copied first.
+ * @param out receives the inverse; untouched on failure.
  * @param input matrix to invert.
- * @return 0 on success, or 1 when the determinant is below the tolerance.
- * @behavior Stores the inverse of a rotation, scale and translation matrix in the output, which may be the input.
+ * @return 0 on success, or 1 when the magnitude of the 3 by 3 determinant is below 1e-4.
+ * @hazard Only exact aliasing of out and input is handled.
  */
 s32 XMath_InvertAffineMatrix(f32 *out, f32 *input)
 {
@@ -1356,11 +1358,11 @@ s32 XMath_InvertAffineMatrix(f32 *out, f32 *input)
 }
 
 /**
- * Inverts a 4 by 4 matrix with partial pivoting, leaving the destination untouched until elimination succeeds.
- * @param output receives the inverse.
+ * Inverts a general 4 by 4 matrix by Gauss-Jordan elimination with partial pivoting.
+ * @behavior Works on a stack copy and writes output only after elimination succeeds, so output MAY be the input.
+ * @param output receives the inverse; untouched on failure.
  * @param input matrix to invert.
- * @return 0 on success, or 1 for a singular matrix.
- * @behavior Stores the inverse of any 4 by 4 matrix in the output. A matrix that cannot be inverted leaves the output as it was.
+ * @return 0 on success, or 1 when a pivot is exactly zero.
  */
 s32 InvertMatrix(struct MatrixF *output, struct MatrixF *input)
 {
@@ -1431,12 +1433,11 @@ s32 InvertMatrix(struct MatrixF *output, struct MatrixF *input)
     return 0;
 }
 
-/* Rounds a double up to the next integer by the 2^52 add-and-subtract trick, handling negative values through an inlined round-down that recurses back into this function. Adapted from XMath_FloorDouble with the rounding direction reversed, the negative case routed through an inline copy of the round-down and the constants changed. */
-
 /**
- * Rounds toward negative infinity by the 2 to the 52 trick, using the ceiling for negative values.
- * @param value value to round.
- * @return the rounded value.
+ * Rounds a double toward negative infinity; the inline floor used by XMath_CeilDouble.
+ * @behavior No side effects. Negative values are handled as the negated XMath_CeilDouble of the magnitude.
+ * @param value number to round.
+ * @return the largest whole number not above value; values of 2 to the 52 or more are returned unchanged.
  */
 static inline f64 round_down(f64 value) {
     f64 temp;
@@ -1461,12 +1462,6 @@ static inline f64 round_down(f64 value) {
     return integral;
 }
 
-/* Returns e raised to a double: 1 for arguments of negligible magnitude, and otherwise splits the argument into k ln 2 plus a remainder r, evaluates the rational approximation 1/2 + p(r)/(q(r) - p(r)) and scales it by two to the power k + 1 through ScaleDoubleExponent_XmathEvaluateexponentialdouble. */
-
-/* Returns the arcsine of a value clamped to [-1, 1] using the polynomial approximation pi/2 - sqrt(1 - x) * p(x) on its magnitude and restoring the sign afterwards. */
-
-/* Returns the arccosine of a value clamped to [-1, 1] as pi/2 minus the arcsine, which is computed by the polynomial approximation pi/2 - sqrt(1 - x) * p(x) on the magnitude with the sign restored. Adapted from XMath_EvaluateArcSine with the constants moved to k_xmathArcCosineUpperClamp through k_xmathArcCosineHalfPi and the final subtraction from pi/2 added. */
-
 #if defined(VERSION_US_REV1)
 const unsigned int k_xmathSplitdoubleexponentCoefficientWords[9] = {
     0x3F800000, 0xBF800000, 0xBC3F5FAF, 0x3CFD10F8, 0x3D4D8392, 0x3DB63A9E, 0x3E5BBFCA, 0x3FC90FDA,
@@ -1479,24 +1474,24 @@ const unsigned int k_xmathSplitdoubleexponentDataZero[2] = {
 };
 #endif
 /**
- * Performs the pair of adjacent no-op hooks.
- * @behavior Does nothing. The math startup hook exists so callers can invoke it without effect.
+ * Startup hook of the math module, which needs no setup.
+ * @behavior Does nothing.
  */
 void XMath_InitializeMath(void) {
 }
 
 /**
- * Math shutdown hook that does nothing.
- * @behavior Does nothing. The math shutdown hook exists so callers can invoke it without effect.
+ * Shutdown hook of the math module, which needs no teardown.
+ * @behavior Does nothing.
  */
 void XMath_ShutdownMath(void) {
 }
 
 /**
  * Squares a float.
- * @param value value to square.
- * @return the square.
- * @behavior Gives a number multiplied by itself.
+ * @behavior No side effects.
+ * @param value number to square.
+ * @return value times value.
  */
 f32 XMath_SquareFloat(f32 value) {
     return value * value;
@@ -1504,8 +1499,9 @@ f32 XMath_SquareFloat(f32 value) {
 
 /**
  * Takes the square root of a positive value and discards it.
- * @param value value to take the root of.
- * @behavior Computes a square root and throws the result away, so it has no visible effect.
+ * @behavior Calls Gu_Sqrtf when value is not zero or negative. Writes nothing and returns nothing.
+ * @param value number to take the root of.
+ * @note The C signature is void, so callers MUST NOT rely on a result.
  */
 void XMath_EvaluatePositiveSquareRoot(f32 value) {
     if (!(value <= 0.0f)) {
@@ -1514,10 +1510,10 @@ void XMath_EvaluatePositiveSquareRoot(f32 value) {
 }
 
 /**
- * Divides a unit constant by the square root of a value, using a zero root for non positive values.
- * @param value value to take the root of.
- * @return the quotient.
- * @behavior Gives one divided by the square root of a number, and zero for a number that is not positive.
+ * Computes one divided by the square root of a value.
+ * @behavior No side effects.
+ * @param value number to take the root of. SHOULD be positive.
+ * @return 1.0 over the square root; a value that is zero or negative divides by a zero root and gives positive infinity.
  */
 f32 XMath_EvaluateReciprocalSquareRoot(f32 value) {
     f32 squareRoot;
@@ -1531,11 +1527,12 @@ f32 XMath_EvaluateReciprocalSquareRoot(f32 value) {
 }
 
 /**
- * Gives the remainder of a value by a divisor, adding the divisor when the remainder is below it.
+ * Takes the remainder of value by divisor and adds the divisor when the remainder is less than it.
+ * @behavior No side effects. Calls FloatModulo.
  * @param value dividend.
- * @param divisor divisor.
- * @return the adjusted remainder.
- * @behavior Gives the remainder of a division, shifted up by the divisor when it would come out negative.
+ * @param divisor divisor. SHOULD NOT be zero.
+ * @return the remainder, plus divisor when the remainder is below divisor.
+ * @bug The test compares with the divisor instead of zero. A positive divisor is always added, giving a result above 0 and below twice the divisor; a negative divisor is never added.
  */
 f32 XMath_OffsetFloatRemainder(f32 value, f32 divisor) {
     f32 result;
@@ -1548,9 +1545,9 @@ f32 XMath_OffsetFloatRemainder(f32 value, f32 divisor) {
 
 /**
  * Rounds a double toward negative infinity.
- * @param value value to round.
- * @return the rounded value.
- * @behavior Rounds a number down to the nearest whole number.
+ * @behavior No side effects. Negative values are handled as the negated XMath_CeilDouble of the magnitude.
+ * @param value number to round.
+ * @return the largest whole number not above value; values of 2 to the 52 or more are returned unchanged.
  */
 f64 XMath_FloorDouble(f64 value) {
     f64 temp;
@@ -1577,9 +1574,9 @@ f64 XMath_FloorDouble(f64 value) {
 
 /**
  * Rounds a double toward positive infinity.
- * @param value value to round.
- * @return the rounded value.
- * @behavior Rounds a number up to the nearest whole number.
+ * @behavior No side effects. Negative values are handled as the negated floor of the magnitude.
+ * @param value number to round.
+ * @return the smallest whole number not below value; values of 2 to the 52 or more are returned unchanged.
  */
 f64 XMath_CeilDouble(f64 value) {
     f64 temp;
@@ -1605,11 +1602,11 @@ f64 XMath_CeilDouble(f64 value) {
 }
 
 /**
- * Splits a double into its integer part, rounded toward negative infinity, and fractional part, like modf.
- * @param value value to split.
- * @param whole receives the integer part.
- * @return the fractional part.
- * @behavior Returns the fractional part of a number and stores the whole part through the pointer.
+ * Splits a double into its floor and the fraction above it.
+ * @behavior Stores the whole part through whole. Unlike C modf, the whole part rounds toward negative infinity.
+ * @param value number to split.
+ * @param whole receives the largest whole number not above value.
+ * @return value minus the whole part, from 0 up to 1 (a tiny negative value can round to 1).
  */
 f64 XMath_SplitDoubleFraction(f64 value, f64 *whole) {
     f64 temp;
@@ -1639,9 +1636,9 @@ f64 XMath_SplitDoubleFraction(f64 value, f64 *whole) {
 
 /**
  * Gives the absolute value of a float.
- * @param value input value.
- * @return the magnitude.
- * @behavior Gives the size of a number without its sign.
+ * @behavior No side effects.
+ * @param value input number.
+ * @return value when it is zero or more, otherwise its negation.
  */
 f32 XMath_AbsoluteFloat(f32 value) {
     if (value >= 0.0f) {
@@ -1652,9 +1649,10 @@ f32 XMath_AbsoluteFloat(f32 value) {
 
 /**
  * Gives the absolute value of an integer.
- * @param value input value.
- * @return the magnitude.
- * @behavior Gives the size of a whole number without its sign.
+ * @behavior No side effects.
+ * @param value input number.
+ * @return the magnitude of value.
+ * @note The most negative 32-bit integer is returned unchanged.
  */
 s32 XMath_AbsoluteInteger(s32 value) {
     if (value < 0) {
@@ -1668,20 +1666,20 @@ s32 XMath_AbsoluteInteger(s32 value) {
 }
 
 /**
- * Returns the base 10 logarithm of a double, the natural logarithm times one over ln 10.
- * @param value value whose logarithm is taken.
- * @return the logarithm.
- * @behavior Gives the base 10 logarithm of a number.
+ * Computes the base 10 logarithm as the natural logarithm times one over ln 10.
+ * @behavior No side effects. Calls NaturalLogDouble.
+ * @param value number whose logarithm is taken.
+ * @return the logarithm, or negative infinity when value is zero or negative.
  */
 f64 Log10Double(f64 value) {
     return NaturalLogDouble(value) * k_xmathNaturalLogToDecimalScale;
 }
 
 /**
- * Computes e to the power x by range reduction and a rational approximation.
- * @param x exponent.
- * @return e to the x.
- * @behavior Gives e raised to the power of a number.
+ * Computes e to the power x by reducing by a multiple of ln 2 and applying a rational approximation.
+ * @behavior No side effects. Reads the k_xmathExponential constants and calls ScaleDoubleExponent.
+ * @param x exponent. x divided by ln 2 MUST fit in a signed 32-bit integer.
+ * @return e to the x, or 1.0 when the magnitude of x is below about 2.7e-20.
  */
 f64 XMath_EvaluateExponentialDouble(f64 x) {
     f64 r;
@@ -1710,11 +1708,11 @@ f64 XMath_EvaluateExponentialDouble(f64 x) {
 }
 
 /**
- * Splits a double into a mantissa in 0.5 to 1 and a power of two, giving exponent 0 for the special zero value.
- * @param value value to split.
- * @param exponent receives the power of two.
- * @return the mantissa.
- * @behavior Splits a number into a fraction between one half and one and a power of two, which is returned through the pointer.
+ * Splits a double into a mantissa of magnitude 0.5 up to 1 and a power of two, like frexp.
+ * @behavior Writes the power of two through exponent.
+ * @param value finite number to split. Denormals, infinities and NaN are not handled.
+ * @param exponent receives the power of two, or 0 when value equals k_xmathExponentSpecialValue (zero).
+ * @return the mantissa with the sign of value, or zero for a zero input.
  */
 f64 XMath_SplitDoubleExponent(f64 value, s32 *exponent) {
     DoubleBits u;
@@ -1739,19 +1737,20 @@ normal:
 }
 
 /**
- * Evaluates the cosine by taking the sine of the angle shifted by a quarter turn.
+ * Computes the cosine as the sine of the angle plus a quarter turn.
+ * @behavior Calls XMath_EvaluateSine and has no other side effects.
  * @param angle angle in radians.
- * @behavior Works out the cosine of an angle in radians.
+ * @note Declared void, but the cosine is left in the float return register and the Euler conversion functions read it through a function pointer cast.
  */
 void XMath_EvaluateCosine(f32 angle) {
     ((s32 (*)(f32))XMath_EvaluateSine)(angle + k_xmathCosinePhaseOffset);
 }
 
 /**
- * Computes the tangent as the sine over the shifted sine.
- * @param angle angle in radians.
+ * Computes the tangent as the sine of the angle over the sine of the angle plus a quarter turn.
+ * @behavior No side effects. Calls XMath_EvaluateSine twice.
+ * @param angle angle in radians. SHOULD NOT be at an odd multiple of a quarter turn, where the divisor approaches zero.
  * @return the tangent.
- * @behavior Gives the tangent of an angle in radians.
  */
 f32 XMath_EvaluateTangent(f32 angle) {
     f32 r1 = XMath_EvaluateSine(angle);
@@ -1760,10 +1759,10 @@ f32 XMath_EvaluateTangent(f32 angle) {
 }
 
 /**
- * Computes the arc tangent by reducing the magnitude and evaluating a polynomial, restoring the sign.
- * @param value input value.
- * @return the angle in radians.
- * @behavior Gives the angle in radians whose tangent is the given number.
+ * Computes the arc tangent with a polynomial in (m - 1)/(m + 1), where m is the magnitude.
+ * @behavior No side effects. The sign of the input is restored on the result.
+ * @param value tangent value.
+ * @return the angle in radians, between minus and plus a quarter turn.
  */
 f32 XMath_EvaluateArcTangent(f32 value) {
     f32 reducedValueSquared;
@@ -1785,10 +1784,10 @@ f32 XMath_EvaluateArcTangent(f32 value) {
 }
 
 /**
- * Computes the arc sine by clamping to -1 and 1 and evaluating a polynomial of the magnitude with its square root, restoring the sign.
- * @param x input value.
- * @return the angle in radians.
- * @behavior Gives the angle in radians whose sine is the given number, which is clamped to minus 1 and 1 first.
+ * Computes the arc sine with a polynomial in the magnitude and a square root.
+ * @behavior No side effects. The input is clamped to -1 and 1.
+ * @param x sine value.
+ * @return the angle in radians, from minus to plus a quarter turn.
  */
 f32 XMath_EvaluateArcSine(f32 x) {
     s32 negative;
@@ -1825,10 +1824,10 @@ f32 XMath_EvaluateArcSine(f32 x) {
 }
 
 /**
- * Computes the arc cosine as pi over 2 minus the polynomial arc sine of the clamped value.
- * @param x input value.
- * @return the angle in radians.
- * @behavior Gives the angle in radians whose cosine is the given number, which is clamped to minus 1 and 1 first.
+ * Computes the arc cosine as a quarter turn minus the polynomial arc sine.
+ * @behavior No side effects. The input is clamped to -1 and 1.
+ * @param x cosine value.
+ * @return the angle in radians, from 0 to pi.
  */
 f32 XMath_EvaluateArcCosine(f32 x) {
     s32 negative;
@@ -1865,9 +1864,11 @@ f32 XMath_EvaluateArcCosine(f32 x) {
 }
 
 /**
- * Wraps an angle into the positive range of one turn, using the modulo for large values.
+ * Wraps an angle into one positive turn; the first stage of XMath_WrapAngleCentered.
+ * @behavior No side effects. Magnitudes above 8 pi go through FloatModulo; others are stepped by a full turn until in range.
  * @param angle angle in radians.
- * @return the wrapped angle.
+ * @return the angle from 0 to 2 pi, except as noted below.
+ * @bug An angle below -8 pi returns the FloatModulo result unadjusted, from -2 pi to 0.
  */
 inline static f32 wrap_centered(f32 angle)
 {
@@ -1911,10 +1912,11 @@ inline static f32 wrap_centered(f32 angle)
 }
 
 /**
- * Wraps an angle into the positive range of one turn, using the modulo for large values.
+ * Wraps an angle into one positive turn.
+ * @behavior No side effects. Magnitudes above 8 pi go through FloatModulo; others are stepped by a full turn until in range.
  * @param angle angle in radians.
- * @return the wrapped angle.
- * @behavior Brings an angle into the range from zero up to one full turn.
+ * @return the angle from 0 to 2 pi, except as noted below.
+ * @bug An angle below -8 pi returns the FloatModulo result unadjusted, from -2 pi to 0.
  */
 f32 XMath_WrapAnglePositive(f32 angle)
 {
@@ -1959,10 +1961,11 @@ f32 XMath_WrapAnglePositive(f32 angle)
 }
 
 /**
- * Wraps an angle to the centered range around zero by shifting, wrapping and shifting back.
+ * Wraps an angle to within half a turn of zero by adding pi, wrapping and subtracting pi.
+ * @behavior No side effects.
  * @param x angle in radians.
- * @return the wrapped angle.
- * @behavior Brings an angle into the range of half a turn either side of zero.
+ * @return the angle from -pi to pi, except as noted below.
+ * @bug When x plus pi is below -8 pi the result lies from -3 pi to -pi.
  */
 f32 XMath_WrapAngleCentered(f32 x)
 {
@@ -1978,8 +1981,6 @@ f32 XMath_WrapAngleCentered(f32 x)
   return wrappedAngle - k_xmathCenteredAngleOffset;
 }
 
-/* Normalizes an offset angle, using double remainder for large magnitudes and repeated single-precision adjustments otherwise. */
-
 
 
 
@@ -1987,9 +1988,11 @@ f32 XMath_WrapAngleCentered(f32 x)
 
 
 /**
- * Wraps an angle into the positive range of one turn, using the modulo for large values.
+ * Wraps an angle into one positive turn; the first stage of centered.
+ * @behavior No side effects. Magnitudes above 8 pi go through FloatModulo; others are stepped by a full turn until in range.
  * @param angle angle in radians.
- * @return the wrapped angle.
+ * @return the angle from 0 to 2 pi, except as noted below.
+ * @bug An angle below -8 pi returns the FloatModulo result unadjusted, from -2 pi to 0.
  */
 inline static f32 wrap(f32 angle)
 {
@@ -2035,9 +2038,11 @@ inline static f32 wrap(f32 angle)
 
 
 /**
- * Wraps an angle to the centered range around zero by shifting, wrapping and shifting back.
+ * Wraps an angle to within half a turn of zero; the body of XMath_SubtractAnglesCentered.
+ * @behavior No side effects. Adds pi, calls wrap and subtracts pi.
  * @param x angle in radians.
- * @return the wrapped angle.
+ * @return the angle from -pi to pi, except as noted below.
+ * @bug When x plus pi is below -8 pi the result lies from -3 pi to -pi.
  */
 static inline f32 centered(f32 x)
 {
@@ -2056,9 +2061,10 @@ static inline f32 centered(f32 x)
 
 
 /**
- * Square root that returns 0 for zero or negative input.
- * @param x value to take the root of.
- * @return the square root.
+ * Takes a square root that gives 0 for zero or negative input, for Vector3Normalize.
+ * @behavior No side effects.
+ * @param x number to take the root of.
+ * @return the square root of x, or 0.0 when x is not positive.
  */
 static inline f32 safe_sqrt(f32 x) {
     if (x <= 0.0f) {
@@ -2068,30 +2074,31 @@ static inline f32 safe_sqrt(f32 x) {
 }
 
 /**
- * Gives the difference of two angles wrapped to the centered range.
+ * Gives the shortest signed turn from angle b to angle a.
+ * @behavior No side effects.
  * @param a first angle in radians.
- * @param b second angle in radians.
- * @return the wrapped difference.
- * @behavior Gives the shortest signed turn from the second angle to the first.
+ * @param b angle in radians subtracted from a.
+ * @return a minus b wrapped from -pi to pi, except as noted below.
+ * @bug When a minus b plus pi is below -8 pi the result lies from -3 pi to -pi.
  */
 f32 XMath_SubtractAnglesCentered(f32 a, f32 b) { return centered(a - b); }
 
 /**
- * Clears a three-component floating-point vector.
+ * Clears a three-float vector.
+ * @behavior Writes 0 to all three components.
  * @param vector vector to clear.
- * @behavior Sets all three components of a vector to zero.
  */
 void Vector3Zero(float *vector) {
     vector[0] = vector[1] = vector[2] = 0.0f;
 }
 
 /**
- * Stores three floats in a vector.
- * @param destination vector that receives the values.
+ * Stores three components in a vector.
+ * @behavior Overwrites the three components.
+ * @param destination three-float vector that receives the values.
  * @param xValue x component.
  * @param yValue y component.
  * @param zValue z component.
- * @behavior Gives a vector the three component values passed in.
  */
 void Vector3Set(void *destination, float xValue, float yValue, float zValue) {
     CVector3 *vector = destination;
@@ -2101,12 +2108,12 @@ void Vector3Set(void *destination, float xValue, float yValue, float zValue) {
 }
 
 /**
- * Splits a three-float vector into three destinations.
- * @param source vector to split.
+ * Copies the three components of a vector into separate floats.
+ * @behavior Writes x, then y, then z through the pointers.
+ * @param source vector to read.
  * @param xOut receives x.
  * @param yOut receives y.
  * @param zOut receives z.
- * @behavior Copies the three components of a vector into three separate variables.
  */
 void Vector3Unpack(float *source, float *xOut, float *yOut, float *zOut) {
     *xOut = source[0];
@@ -2116,20 +2123,20 @@ void Vector3Unpack(float *source, float *xOut, float *yOut, float *zOut) {
 
 /**
  * Copies a vector.
+ * @behavior Overwrites the destination with the source.
  * @param destination vector that receives the copy.
  * @param source vector to copy.
- * @behavior Makes one vector equal to another.
  */
 void Vector3Copy(Triple *destination, Triple *source) {
     *destination = *source;
 }
 
 /**
- * Stores the component-wise sum of the left and right vectors in the destination.
+ * Adds two vectors component by component.
+ * @behavior Writes the sum to destination, which MAY be either input.
  * @param destination vector that receives the sum.
  * @param leftVector left vector.
  * @param rightVector right vector.
- * @behavior Stores the sum of two vectors in the destination.
  */
 void Vector3Add(void *destination, void *leftVector, void *rightVector) {
     CVector3 *destinationVector = destination;
@@ -2141,11 +2148,11 @@ void Vector3Add(void *destination, void *leftVector, void *rightVector) {
 }
 
 /**
- * Stores the component-wise difference of the left and right vectors in the destination.
+ * Subtracts the right vector from the left one.
+ * @behavior Writes the difference to destination, which MAY be either input.
  * @param destination vector that receives the difference.
- * @param leftVector left vector.
- * @param rightVector right vector.
- * @behavior Stores the first vector minus the second in the destination.
+ * @param leftVector vector subtracted from.
+ * @param rightVector vector subtracted.
  */
 void Vector3Subtract(void *destination, void *leftVector, void *rightVector) {
     CVector3 *destinationVector = destination;
@@ -2157,11 +2164,11 @@ void Vector3Subtract(void *destination, void *leftVector, void *rightVector) {
 }
 
 /**
- * Scales a vector by a scalar and stores it in the destination.
+ * Multiplies a vector by a scalar.
+ * @behavior Writes the product to destination, which MAY be the source.
  * @param destination vector that receives the result.
  * @param source vector to scale.
- * @param scaleFactor scalar factor.
- * @behavior Stores a vector multiplied by a number in the destination.
+ * @param scaleFactor multiplier.
  */
 void Vector3Scale(void *destination, void *source, f32 scaleFactor) {
     CVector3 *sourceVector = source;
@@ -2172,10 +2179,10 @@ void Vector3Scale(void *destination, void *source, f32 scaleFactor) {
 }
 
 /**
- * Stores the negated source vector in the destination.
+ * Negates a vector.
+ * @behavior Writes the opposite vector to destination, which MAY be the source.
  * @param destination vector that receives the result.
  * @param source vector to negate.
- * @behavior Stores a vector pointing the opposite way in the destination.
  */
 void Vector3Negate(void *destination, void *source) {
     CVector3 *destinationVector = destination;
@@ -2186,10 +2193,11 @@ void Vector3Negate(void *destination, void *source) {
 }
 
 /**
- * Computes the length of the difference of two vectors and discards it.
- * @param a first vector.
- * @param b second vector.
- * @behavior Computes the distance between two points and throws the result away, so it has no visible effect.
+ * Computes the distance between two points and discards it.
+ * @behavior Calls Gu_Sqrtf when the squared distance is above zero. Writes nothing and returns nothing.
+ * @param a first point as three floats.
+ * @param b second point as three floats.
+ * @note The C signature is void, so callers MUST NOT rely on a result.
  */
 void Vector3Distance(f32 *a, f32 *b) {
     f32 dx = a[0] - b[0];
@@ -2205,22 +2213,22 @@ void Vector3Distance(f32 *a, f32 *b) {
 }
 
 /**
- * Gives the dot product of two vectors.
+ * Computes the dot product of two three-float vectors.
+ * @behavior No side effects.
  * @param a first vector.
  * @param b second vector.
  * @return the dot product.
- * @behavior Gives the dot product of two vectors.
  */
 f32 Vector3Dot(f32 *a, f32 *b) {
     return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 
 /**
- * Cross product of two vectors, written through a local temp to allow aliasing with out.
+ * Computes the cross product lhs times rhs.
+ * @behavior Builds the result on the stack and then writes it to out, which MAY be either input.
  * @param out receives the product.
  * @param lhs left vector.
  * @param rhs right vector.
- * @behavior Stores the cross product of two vectors in the output, which may be one of the inputs.
  */
 void Vector3Cross(CVector3 *out, CVector3 *lhs, CVector3 *rhs) {
     CVector3 result;
@@ -2233,8 +2241,9 @@ void Vector3Cross(CVector3 *out, CVector3 *lhs, CVector3 *rhs) {
 
 /**
  * Computes the length of a vector and discards it.
+ * @behavior Calls Gu_Sqrtf when the squared length is above zero. Writes nothing and returns nothing.
  * @param vector vector to measure.
- * @behavior Computes the length of a vector and throws the result away, so it has no visible effect.
+ * @note The C signature is void, so callers MUST NOT rely on a result.
  */
 void XMath_EvaluateVectorLength(CVector3 *vector)
 {
@@ -2248,9 +2257,9 @@ void XMath_EvaluateVectorLength(CVector3 *vector)
 }
 
 /**
- * Scales a vector to the normalize unit constant in place using its length.
- * @param vector vector to normalize.
- * @behavior Rescales a vector in place so it has the standard unit length and the same direction.
+ * Scales a vector to unit length in place.
+ * @behavior Overwrites all three components. Reads k_xmathVectorNormalizeUnit.
+ * @param vector vector of three floats. MUST NOT be zero length, which divides by zero and yields NaN components.
  */
 void Vector3Normalize(f32 *vector) {
     f32 mag;
@@ -2265,10 +2274,10 @@ void Vector3Normalize(f32 *vector) {
 
 /**
  * Rotates a vector about the x axis.
+ * @behavior Writes the rotated vector to destination, which MAY be the source.
  * @param destination receives the rotated vector.
  * @param source vector to rotate.
  * @param angle angle in radians.
- * @behavior Stores a vector turned about the horizontal side axis by an angle in the destination.
  */
 void Vector3RotatePitch(CVector3 *destination, CVector3 *source, f32 angle) {
     CVector3 rotated;
@@ -2284,10 +2293,10 @@ void Vector3RotatePitch(CVector3 *destination, CVector3 *source, f32 angle) {
 
 /**
  * Rotates a vector about the y axis.
+ * @behavior Writes the rotated vector to destination, which MAY be the source.
  * @param destination receives the rotated vector.
  * @param source vector to rotate.
  * @param angle angle in radians.
- * @behavior Stores a vector turned about the vertical axis by an angle in the destination.
  */
 void Vector3RotateYaw(CVector3 *destination, CVector3 *source, f32 angle) {
     CVector3 rotated;
@@ -2303,10 +2312,10 @@ void Vector3RotateYaw(CVector3 *destination, CVector3 *source, f32 angle) {
 
 /**
  * Rotates a vector about the z axis.
+ * @behavior Writes the rotated vector to destination, which MAY be the source.
  * @param destination receives the rotated vector.
  * @param source vector to rotate.
  * @param angle angle in radians.
- * @behavior Stores a vector turned about the forward axis by an angle in the destination.
  */
 void Vector3RotateRoll(CVector3 *destination, CVector3 *source, f32 angle) {
     CVector3 rotated;
@@ -2321,11 +2330,11 @@ void Vector3RotateRoll(CVector3 *destination, CVector3 *source, f32 angle) {
 }
 
 /**
- * Gives the yaw and pitch of a direction vector.
- * @param vector direction vector.
- * @param pitchOut receives the pitch, negated.
- * @param yawOut receives the yaw.
- * @behavior Reports the pitch and yaw that point along a direction vector.
+ * Gives the pitch and yaw of a direction vector, with upward directions giving negative pitch.
+ * @behavior Writes the yaw, atan2(x, z), and then the pitch, minus atan2(y, horizontal length).
+ * @param vector direction as three floats.
+ * @param pitchOut receives the pitch in radians.
+ * @param yawOut receives the yaw in radians. MUST NOT alias the y component of vector.
  */
 void Vector3Angles(f32 *vector, f32 *pitchOut, f32 *yawOut) {
     f32 magnitude_squared;
@@ -2349,11 +2358,11 @@ void Vector3Angles(f32 *vector, f32 *pitchOut, f32 *yawOut) {
 }
 
 /**
- * Gives the pitch and negated yaw of a direction vector.
- * @param vector direction vector.
- * @param pitchOut receives the pitch.
- * @param yawOut receives the negated yaw.
- * @behavior Reports the pitch and the opposite yaw for a direction vector, for use when looking back along it.
+ * Gives the pitch and yaw of a direction vector with both signs opposite to Vector3Angles.
+ * @behavior Writes the yaw as minus atan2(x, z) and the pitch as atan2(y, horizontal length).
+ * @param vector direction as three floats.
+ * @param pitchOut receives the pitch in radians.
+ * @param yawOut receives the negated yaw in radians. MUST NOT alias the y component of vector.
  */
 void Vector3AnglesInverse(f32 *vector, f32 *pitchOut, f32 *yawOut) {
     f32 magnitude_squared;
@@ -2377,12 +2386,11 @@ void Vector3AnglesInverse(f32 *vector, f32 *pitchOut, f32 *yawOut) {
     *yawOut = -*yawOut;
 }
 
-/* Projects n vectors onto the screen plane: each one with depth above 0.01 becomes (ox + sx * x / z, oy + sy * y / z, z), and any other becomes zero. */
-
 
 
 /**
- * Projects points by dividing x and y by depth, with an offset and scale, giving zeros for points not in front.
+ * Projects points by dividing x and y by depth and applying a scale and offset.
+ * @behavior Writes n points. A point with z above 0.01 keeps its z; any other point becomes all zeros. out MAY equal in.
  * @param out receives the projected points.
  * @param in points to project.
  * @param n number of points.
@@ -2390,7 +2398,6 @@ void Vector3AnglesInverse(f32 *vector, f32 *pitchOut, f32 *yawOut) {
  * @param sx x scale.
  * @param oy y offset.
  * @param sy y scale.
- * @behavior Maps 3D points to 2D screen positions with perspective, and gives zeros for points behind the viewer.
  */
 void Vector3ProjectArray(CVector3 *out, CVector3 *in, s32 n, f32 ox, f32 sx, f32 oy, f32 sy) {
     s32 i;
@@ -2409,15 +2416,15 @@ void Vector3ProjectArray(CVector3 *out, CVector3 *in, s32 n, f32 ox, f32 sx, f32
 }
 
 /**
- * Finds where a line segment meets a plane, using a fixed fraction when the line is parallel.
+ * Intersects the line through two points with the plane normal dot p plus offset equals 0.
+ * @behavior Writes the point start plus t times (end minus start). t is not clamped to the segment; it is 0.5 when the normal dot the line direction is within 0.001 of zero.
  * @param intersectionOut receives the intersection point.
- * @param lineStart start of the segment.
- * @param lineEnd end of the segment.
+ * @param lineStart first point of the line.
+ * @param lineEnd second point of the line.
  * @param normalX plane normal x.
  * @param normalY plane normal y.
  * @param normalZ plane normal z.
  * @param planeOffset plane offset.
- * @behavior Finds the point where a line segment crosses a plane and stores it in the output.
  */
 void Vector3IntersectPlane(CVector3 *intersectionOut, CVector3 *lineStart, CVector3 *lineEnd, f32 normalX, f32 normalY, f32 normalZ, f32 planeOffset) {
     CVector3 delta;
@@ -2439,18 +2446,19 @@ void Vector3IntersectPlane(CVector3 *intersectionOut, CVector3 *lineStart, CVect
 }
 
 /**
- * Copies a whole 4 by 4 matrix from source to destination.
+ * Copies a 4 by 4 matrix.
+ * @behavior Overwrites the destination matrix with the source.
  * @param destination matrix that receives the copy.
  * @param source matrix to copy.
- * @behavior Makes one 4 by 4 matrix equal to another.
  */
 void XMath_CopyMatrix(void *destination, void *source) {
     *(Matrix *)destination = *(Matrix *)source;
 }
 
 /**
- * Stores 16 values into a 4 by 4 matrix, by row and column.
- * @param matrix matrix record that receives the values.
+ * Fills the matrix of a matrix record from sixteen values given row by row.
+ * @behavior Writes all sixteen cells in column-major storage. The record header is untouched. In the parameter names the first digit is the row and the second the column.
+ * @param matrix record whose matrix receives the values.
  * @param element00 row 0 column 0.
  * @param element01 row 0 column 1.
  * @param element02 row 0 column 2.
@@ -2467,7 +2475,6 @@ void XMath_CopyMatrix(void *destination, void *source) {
  * @param element31 row 3 column 1.
  * @param element32 row 3 column 2.
  * @param element33 row 3 column 3.
- * @behavior Fills every cell of a 4 by 4 matrix from sixteen values given row by row.
  */
 void XMath_SetMatrixElements(MatrixRecord *matrix, float element00, float element01, float element02,
                     float element03, float element10, float element11, float element12,
@@ -2492,9 +2499,9 @@ void XMath_SetMatrixElements(MatrixRecord *matrix, float element00, float elemen
 }
 
 /**
- * Zeroes the 64 bytes of a matrix.
+ * Zeroes a 4 by 4 matrix.
+ * @behavior Fills 64 bytes with zero through XPlus_FillBytes.
  * @param destination matrix address.
- * @behavior Sets every cell of a 4 by 4 matrix to zero.
  */
 void XMath_ClearMatrix(s32 destination) {
     XPlus_FillBytes(destination, 0, 64);
@@ -2502,8 +2509,8 @@ void XMath_ClearMatrix(s32 destination) {
 
 /**
  * Sets a matrix to the identity.
+ * @behavior Clears 64 bytes through XPlus_FillBytes and writes 1.0 to the diagonal.
  * @param matrixAddress matrix address.
- * @behavior Turns a matrix into the identity, which leaves points unchanged when applied.
  */
 void XMath_SetIdentityMatrix(s32 matrixAddress) {
     Matrix *matrix = (Matrix *)matrixAddress;
@@ -2514,8 +2521,8 @@ void XMath_SetIdentityMatrix(s32 matrixAddress) {
 
 /**
  * Transposes a 4 by 4 matrix in place.
- * @param matrix matrix to transpose.
- * @behavior Swaps the rows and columns of a 4 by 4 matrix in place.
+ * @behavior Swaps each pair of cells across the diagonal.
+ * @param matrix sixteen floats to transpose.
  */
 void XMath_TransposeMatrix(f32 *matrix) {
     s32 i;
@@ -2537,10 +2544,10 @@ void XMath_TransposeMatrix(f32 *matrix) {
 }
 
 /**
- * Stores three floats on the diagonal of a matrix.
+ * Writes three scale factors onto the diagonal of a matrix.
+ * @behavior Overwrites the first three diagonal cells only; other cells are kept.
  * @param matrix matrix to change.
- * @param scale scale vector.
- * @behavior Puts a separate scale for each axis on the diagonal of a matrix.
+ * @param scale x, y and z factors.
  */
 void XMath_SetMatrixScaleDiagonal(Matrix *matrix, CVector3 *scale) {
     matrix->m[0] = scale->x;
@@ -2549,10 +2556,10 @@ void XMath_SetMatrixScaleDiagonal(Matrix *matrix, CVector3 *scale) {
 }
 
 /**
- * Scales the x, y and z rows of a matrix and its translation by the components of a vector.
+ * Scales the x, y and z rows of a column-major matrix, translation included, by separate factors.
+ * @behavior Multiplies twelve cells in place, which applies the scale after the matrix's transform. The bottom row is kept.
  * @param matrix matrix to scale.
- * @param scale scale vector.
- * @behavior Stretches a matrix by a separate factor for each axis, including its translation.
+ * @param scale three-float vector of x, y and z factors.
  */
 void XMath_ScaleMatrixRows(void *matrix, void *scale) {
     Matrix *m = (Matrix *)matrix;
@@ -2573,10 +2580,10 @@ void XMath_ScaleMatrixRows(void *matrix, void *scale) {
 }
 
 /**
- * Stores one value on the three diagonal entries of a matrix.
+ * Writes one scale factor onto the three diagonal cells of a matrix.
+ * @behavior Overwrites the first three diagonal cells only; other cells are kept.
  * @param matrix matrix to change.
- * @param value value to store.
- * @behavior Puts the same scale on all three axes of a matrix diagonal.
+ * @param value scale factor.
  */
 void XMath_SetUniformMatrixScaleDiagonal(Matrix *matrix, float value) {
     matrix->m[0] = value;
@@ -2585,10 +2592,10 @@ void XMath_SetUniformMatrixScaleDiagonal(Matrix *matrix, float value) {
 }
 
 /**
- * Scales the rotation rows and the translation of a matrix by one factor.
+ * Scales the x, y and z rows of a matrix, translation included, by one factor.
+ * @behavior Multiplies twelve cells in place. The bottom row is kept.
  * @param matrix matrix to scale.
  * @param scale scale factor.
- * @behavior Stretches a matrix by one factor on every axis, including its translation.
  */
 void XMath_ScaleMatrixUniformly(void *matrix, f32 scale) {
     Matrix *o = (Matrix *)matrix;
@@ -2608,9 +2615,9 @@ void XMath_ScaleMatrixUniformly(void *matrix, f32 scale) {
 }
 
 /**
- * Sets the 3 by 3 rotation part of a matrix to the identity.
- * @param matrix matrix to change.
- * @behavior Removes any rotation from a matrix while keeping its translation.
+ * Sets the 3 by 3 part of a matrix to the identity, dropping rotation and scale.
+ * @behavior Overwrites nine cells; the translation and the fourth word of each column are kept.
+ * @param matrix matrix viewed as its first three four-float columns.
  */
 void XMath_ResetMatrixRotation(Matrix3x4 *matrix) {
     s32 col;
@@ -2632,10 +2639,10 @@ void XMath_ResetMatrixRotation(Matrix3x4 *matrix) {
 }
 
 /**
- * Multiplies a matrix by the rotation of three Euler angles.
- * @param matrix matrix address that is updated.
- * @param angles three angles in radians.
- * @behavior Applies the rotation of three angles to a matrix so it takes effect before the matrix's earlier transforms.
+ * Premultiplies a matrix by the rotation of three Euler angles.
+ * @behavior Builds Rz*Ry*Rx with MatrixFromAngles and replaces the matrix with rotation times matrix, so the rotation applies after the existing transform, translation included.
+ * @param matrix address of the matrix to update.
+ * @param angles the X, Y and Z angles in radians.
  */
 void XMath_PremultiplyEulerRotation(s32 matrix, f32 *angles) {
     f32 buf[16];
@@ -2644,10 +2651,10 @@ void XMath_PremultiplyEulerRotation(s32 matrix, f32 *angles) {
 }
 
 /**
- * Multiplies a matrix by a rotation about the x axis, doing nothing for a zero angle.
- * @param destinationMatrix matrix address that is updated.
+ * Premultiplies a matrix by a rotation about the x axis.
+ * @behavior Replaces the matrix with rotation times matrix, so the rotation applies after the existing transform. A zero angle changes nothing.
+ * @param destinationMatrix address of the matrix to update.
  * @param angle angle in radians.
- * @behavior Adds a rotation about the side axis to a matrix. A zero angle changes nothing.
  */
 void XMath_PremultiplyPitchRotation(s32 destinationMatrix, f32 angle) {
     Matrix matrix;
@@ -2676,10 +2683,10 @@ void XMath_PremultiplyPitchRotation(s32 destinationMatrix, f32 angle) {
 }
 
 /**
- * Multiplies a matrix by a rotation about the y axis, doing nothing for a zero angle.
- * @param matrixAddress matrix address that is updated.
+ * Premultiplies a matrix by a rotation about the y axis.
+ * @behavior Replaces the matrix with rotation times matrix, so the rotation applies after the existing transform. A zero angle changes nothing.
+ * @param matrixAddress address of the matrix to update.
  * @param radians angle in radians.
- * @behavior Adds a rotation about the vertical axis to a matrix. A zero angle changes nothing.
  */
 void XMath_PremultiplyYawRotation(s32 matrixAddress, f32 radians) {
     Matrix matrix;
@@ -2710,10 +2717,10 @@ void XMath_PremultiplyYawRotation(s32 matrixAddress, f32 radians) {
 }
 
 /**
- * Multiplies a matrix by a rotation about the z axis, doing nothing for a zero angle.
- * @param matrixAddress matrix address that is updated.
+ * Premultiplies a matrix by a rotation about the z axis.
+ * @behavior Replaces the matrix with rotation times matrix, so the rotation applies after the existing transform. A zero angle changes nothing.
+ * @param matrixAddress address of the matrix to update.
  * @param radians angle in radians.
- * @behavior Adds a rotation about the forward axis to a matrix. A zero angle changes nothing.
  */
 void XMath_PremultiplyRollRotation(s32 matrixAddress, f32 radians) {
     Matrix matrix;
@@ -2744,9 +2751,9 @@ void XMath_PremultiplyRollRotation(s32 matrixAddress, f32 radians) {
 }
 
 /**
- * Clears the translation row of the matrix.
+ * Zeroes the translation of a matrix.
+ * @behavior Writes 0 to cells 12 to 14.
  * @param matrix matrix to change.
- * @behavior Moves a matrix back to the origin without touching its rotation or scale.
  */
 void XMath_ClearMatrixTranslation(Matrix *matrix) {
     matrix->m[12] = 0;
@@ -2755,10 +2762,10 @@ void XMath_ClearMatrixTranslation(Matrix *matrix) {
 }
 
 /**
- * Copies a three-float vector into the translation row of the matrix.
+ * Sets the translation of a matrix.
+ * @behavior Overwrites cells 12 to 14.
  * @param matrix matrix to change.
- * @param translation vector to copy.
- * @behavior Puts a matrix at the given position without touching its rotation or scale.
+ * @param translation three floats to store.
  */
 void XMath_SetMatrixTranslation(Matrix *matrix, float *translation) {
     matrix->m[12] = translation[0];
@@ -2767,10 +2774,10 @@ void XMath_SetMatrixTranslation(Matrix *matrix, float *translation) {
 }
 
 /**
- * Copies the translation row of the matrix into the output vector.
+ * Reads the translation of a matrix.
+ * @behavior Copies cells 12 to 14 into output.
  * @param object matrix address.
- * @param output receives the translation.
- * @behavior Reports the position a matrix places things at.
+ * @param output receives three floats.
  */
 void XMath_GetMatrixTranslation(char *object, float *output) {
     output[0] = ((Matrix *)(object))->m[12];
@@ -2779,10 +2786,10 @@ void XMath_GetMatrixTranslation(char *object, float *output) {
 }
 
 /**
- * Adds a vector to the translation row of a matrix.
+ * Adds a vector to the translation of a matrix.
+ * @behavior Updates cells 12 to 14 in place.
  * @param matrix matrix to change.
- * @param translation vector to add.
- * @behavior Shifts the position a matrix places things at by a vector.
+ * @param translation three-float vector to add.
  */
 void XMath_AddMatrixTranslation(Matrix *matrix, void *translation) {
     CVector3 *offset = translation;
@@ -2792,12 +2799,12 @@ void XMath_AddMatrixTranslation(Matrix *matrix, void *translation) {
 }
 
 /**
- * Combines three vectors into the first three matrix columns, one vector per matrix row of the 3 by 3 part.
- * @param matrix matrix to change.
- * @param rowX first vector.
- * @param rowY second vector.
- * @param rowZ third vector.
- * @behavior Sets the rotation part of a matrix from three vectors, one for each axis.
+ * Sets the rows of the 3 by 3 part of a column-major matrix.
+ * @behavior Overwrites nine cells; translation and bottom row are kept.
+ * @param matrix sixteen floats to change.
+ * @param rowX first row.
+ * @param rowY second row.
+ * @param rowZ third row.
  */
 void XMath_SetMatrixRows(float *matrix, float *rowX, float *rowY, float *rowZ) {
     matrix[0] = rowX[0];
@@ -2812,12 +2819,12 @@ void XMath_SetMatrixRows(float *matrix, float *rowX, float *rowY, float *rowZ) {
 }
 
 /**
- * Splits the 3 by 3 part of a matrix into three vectors by column.
+ * Reads the rows of the 3 by 3 part of a column-major matrix.
+ * @behavior Writes three floats to each output.
  * @param inputMatrix matrix to read.
- * @param rowX receives the first vector.
- * @param rowY receives the second vector.
- * @param rowZ receives the third vector.
- * @behavior Reads the rotation part of a matrix back as three vectors, one for each axis.
+ * @param rowX receives the first row.
+ * @param rowY receives the second row.
+ * @param rowZ receives the third row.
  */
 void XMath_GetMatrixRows(float *inputMatrix, float *rowX, float *rowY, float *rowZ) {
     rowX[0] = inputMatrix[0];
@@ -2832,12 +2839,12 @@ void XMath_GetMatrixRows(float *inputMatrix, float *rowX, float *rowY, float *ro
 }
 
 /**
- * Writes three vectors into the first three matrix rows.
- * @param matrix matrix to change.
- * @param columnX first vector.
- * @param columnY second vector.
- * @param columnZ third vector.
- * @behavior Sets the first three rows of a matrix from three vectors.
+ * Sets the columns of the 3 by 3 part of a column-major matrix.
+ * @behavior Overwrites nine cells; translation and bottom row are kept.
+ * @param matrix sixteen floats to change.
+ * @param columnX first column.
+ * @param columnY second column.
+ * @param columnZ third column.
  */
 void XMath_SetMatrixColumns(float *matrix, float *columnX, float *columnY, float *columnZ) {
     matrix[0] = columnX[0];
@@ -2852,12 +2859,12 @@ void XMath_SetMatrixColumns(float *matrix, float *columnX, float *columnY, float
 }
 
 /**
- * Splits the first three matrix rows into three vectors.
+ * Reads the columns of the 3 by 3 part of a column-major matrix.
+ * @behavior Writes three floats to each output.
  * @param inputMatrix matrix to read.
- * @param columnX receives the first vector.
- * @param columnY receives the second vector.
- * @param columnZ receives the third vector.
- * @behavior Reads the first three rows of a matrix back as three vectors.
+ * @param columnX receives the first column.
+ * @param columnY receives the second column.
+ * @param columnZ receives the third column.
  */
 void XMath_GetMatrixColumns(float *inputMatrix, float *columnX, float *columnY, float *columnZ) {
     columnX[0] = inputMatrix[0];
@@ -2872,32 +2879,32 @@ void XMath_GetMatrixColumns(float *inputMatrix, float *columnX, float *columnY, 
 }
 
 /**
- * Multiplies the destination matrix by a left matrix and stores the result in the destination.
- * @param destinationMatrix matrix that is updated.
- * @param leftMatrix left operand.
- * @behavior Replaces the destination matrix with the product of a left matrix and the destination.
+ * Replaces a matrix with leftMatrix times itself.
+ * @behavior Writes the product to the destination through XMath_MultiplyMatrices.
+ * @param destinationMatrix address of the matrix to update.
+ * @param leftMatrix address of the left operand.
  */
 void XMath_PremultiplyMatrix(int destinationMatrix, int leftMatrix) {
     XMath_MultiplyMatrices(destinationMatrix, leftMatrix, destinationMatrix);
 }
 
 /**
- * Multiplies the destination matrix by a right matrix and stores the result in the destination.
- * @param destinationMatrix matrix that is updated.
- * @param rightMatrix right operand.
- * @behavior Replaces the destination matrix with the product of the destination and a right matrix.
+ * Replaces a matrix with itself times rightMatrix.
+ * @behavior Writes the product to the destination through XMath_MultiplyMatrices.
+ * @param destinationMatrix address of the matrix to update.
+ * @param rightMatrix address of the right operand.
  */
 void XMath_PostmultiplyMatrix(s32 destinationMatrix, s32 rightMatrix) {
     XMath_MultiplyMatrices(destinationMatrix, destinationMatrix, rightMatrix);
 }
 
 /**
- * Transforms an array of points by a matrix, rotating and adding the translation.
- * @param matrix transform matrix.
+ * Transforms an array of points by the 3 by 3 part of a matrix and adds its translation.
+ * @behavior Writes pointCount points; nothing when the count is zero or negative. The output MAY be the input array.
+ * @param matrix column-major transform matrix.
  * @param outputPoints receives the transformed points.
  * @param inputPoints points to transform.
  * @param pointCount number of points.
- * @behavior Moves a list of points through a matrix, rotating them and then applying its translation.
  */
 void XMath_TransformPointArray(void *matrix, void *outputPoints, void *inputPoints, s32 pointCount) {
     Matrix *m = (Matrix *)matrix;
@@ -2922,11 +2929,11 @@ void XMath_TransformPointArray(void *matrix, void *outputPoints, void *inputPoin
 }
 
 /**
- * Builds a rotation matrix about an axis by an angle.
- * @param matrixF receives the matrix.
- * @param axis rotation axis.
+ * Builds the right-handed rotation matrix about an axis.
+ * @behavior Overwrites all sixteen cells, with zero translation.
+ * @param matrixF receives the column-major matrix.
+ * @param axis rotation axis. MUST be unit length; it is not normalized here.
  * @param radians angle in radians.
- * @behavior Fills a matrix with the rotation by an angle around an arbitrary axis.
  */
 void XMath_BuildAxisAngleMatrix(struct MatrixF *matrixF, CVector3 *axis, f32 radians) {
     f32 sine;
@@ -2984,12 +2991,12 @@ void XMath_BuildAxisAngleMatrix(struct MatrixF *matrixF, CVector3 *axis, f32 rad
 }
 
 /**
- * Builds a matrix from Euler angles, then scales its rotation rows and adds a translation.
- * @param matrix receives the matrix.
- * @param scale scale vector.
- * @param angles three angles in radians.
- * @param translation translation vector.
- * @behavior Fills a matrix that scales, then rotates, then moves a point, from a scale vector, three angles and a position.
+ * Builds a matrix that scales, then rotates, then translates a point.
+ * @behavior Builds the rotation with MatrixFromAngles, scales its first three columns by x, y and z, and adds the translation.
+ * @param matrix receives the column-major matrix.
+ * @param scale x, y and z scale factors.
+ * @param angles the X, Y and Z angles in radians.
+ * @param translation position to add.
  */
 void XMath_BuildScaleRotationTranslationMatrix(void *matrix, CVector3 *scale, void *angles, CVector3 *translation) {
     Matrix *m = matrix;
