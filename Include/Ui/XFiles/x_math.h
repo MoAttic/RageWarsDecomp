@@ -15,22 +15,22 @@ struct Triple;
  * @behavior Holds the sixteen cells of a rotation matrix that the YXZ and ZYX angle builders and extractors read and write.
  */
 struct RotationMatrixWords {
-    f32 m00;
-    f32 m01;
-    f32 m02;
-    f32 m03;
-    f32 m10;
-    f32 m11;
-    f32 m12;
-    f32 m13;
-    f32 m20;
-    f32 m21;
-    f32 m22;
-    f32 m23;
-    f32 m30;
-    f32 m31;
-    f32 m32;
-    f32 m33;
+    f32 m00; /* float 0 of the matrix */
+    f32 m01; /* float 1 of the matrix */
+    f32 m02; /* float 2 of the matrix */
+    f32 m03; /* float 3 of the matrix */
+    f32 m10; /* float 4 of the matrix */
+    f32 m11; /* float 5 of the matrix */
+    f32 m12; /* float 6 of the matrix */
+    f32 m13; /* float 7 of the matrix */
+    f32 m20; /* float 8 of the matrix */
+    f32 m21; /* float 9 of the matrix */
+    f32 m22; /* float 10 of the matrix */
+    f32 m23; /* float 11 of the matrix */
+    f32 m30; /* float 12 of the matrix */
+    f32 m31; /* float 13 of the matrix */
+    f32 m32; /* float 14 of the matrix */
+    f32 m33; /* float 15 of the matrix */
 };
 
 extern void XMath_BuildYxzRotationMatrix(struct RotationMatrixWords *matrixOut, CVector3 *angles);
@@ -74,15 +74,15 @@ extern f32 XMath_WrapAnglePositive(f32 angle);
  * @behavior Wraps a matrix with its header words so the element setter can fill the matrix cells directly.
  */
 typedef struct MatrixRecord {
-    u32 header[4];
-    Matrix matrix;
+    u32 header[4]; /* four words the element setter skips over */
+    Matrix matrix; /* the matrix the element setter fills */
 } MatrixRecord;
 /**
  * The first three rows of a matrix.
  * @behavior Exposes the rotation and translation rows of a matrix so the reset rotation routine can overwrite them.
  */
 struct Matrix3x4 {
-    f32 m[3][4];
+    f32 m[3][4]; /* the first twelve floats of the matrix, in three groups of four */
 };
 typedef struct Matrix3x4 Matrix3x4;
 

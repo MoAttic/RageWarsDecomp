@@ -425,7 +425,7 @@ s32 PAKInterface_OnUp(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s3
  */
 void PAKInterface_InitPlayerMode(s32 anUser) {
     PAKUserWidget *pObject;
-    PAKListTextItem *pTextObject;
+    PAKUserWidget *pTextObject;
     PAKUserWidget *pTemp;
     char *pTextString;
     s32 nSlot;
@@ -601,8 +601,8 @@ void PAKInterface_InitPlayerMode(s32 anUser) {
         i = 0;
         for (;;) {
             pObject->m_Alpha = 255;
-            PAK_ASSERT(3856, pObject->m_pItem->m_WidgetType == 4, s_pakAssertListObjectType);
-            pTextObject = (PAKListTextItem *)pObject->m_pItem;
+            PAK_ASSERT(3856, pObject->m_pItem->m_Type == 4, s_pakAssertListObjectType);
+            pTextObject = pObject->m_pItem;
             pTextObject->m_pText = (char *)&PAK_PLAYER(anUser).m_Name[i];
             i++;
             pTemp = pObject;
@@ -759,7 +759,7 @@ void PAKInterface_UpdateGroups(s32 anTicks) {
     s32 i;
     s32 nSlot;
     PAKUserWidget *pObject;
-    PAKListTextItem *pItem;
+    PAKUserWidget *pItem;
     for (i = 0; i < 4; i++) {
         switch (g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_State) {
         case 0:
@@ -768,8 +768,8 @@ void PAKInterface_UpdateGroups(s32 anTicks) {
         case 12:
             pObject = SMMU_GetActiveControl(g_pakInterfaceScreen->m_pUserList, i);
             PAK_ASSERT(4200, pObject != 0, s_pakAssertListObject);
-            PAK_ASSERT(4202, pObject->m_pItem->m_WidgetType == 4, s_pakAssertListObjectType);
-            pItem = (PAKListTextItem *)pObject->m_pItem;
+            PAK_ASSERT(4202, pObject->m_pItem->m_Type == 4, s_pakAssertListObjectType);
+            pItem = pObject->m_pItem;
             PAK_ASSERT(4206, *(const u8 *)pItem->m_pText != 0, s_pakAssertTextString);
             pObject->m_Alpha = (u8)(cosf((f32)i + (f32)g_pakInterfaceScreen->m_UserBusy[i] / 300.0f) * 100.0f + 150.0f);
             switch (g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_NameRepeatDirection) {
@@ -981,7 +981,7 @@ void PAKInterface_InitNameManagement(s32 anUser) {
     s32 i;
     PAKUserWidget *pObject;
     PAKUserWidget *pVisible;
-    PAKListItem *pItem;
+    PAKUserWidget *pItem;
     PAKUserWidget *pTemp;
     PAK_ASSERT(4508, anUser >= 0 && anUser < 4, s_pakAssertUserRange);
     g_pakInterfaceScreen->m_PAKInterfacePlayer[anUser].m_QuickRecord = 0;
@@ -1000,7 +1000,7 @@ void PAKInterface_InitNameManagement(s32 anUser) {
         pObject = SM_DLFindObjectByID(g_pakInterfaceScreen->m_PAKInterfacePlayer[anUser].m_pSlotObject[i], 687);
         PAK_ASSERT(4536, pObject != 0, s_pakAssertListObject);
         SM_DLSetDisabled(g_pakInterfaceScreen->m_PAKInterfacePlayer[anUser].m_pSlotObject[i], 0);
-        pItem = (PAKListItem *)SM_DLFindObjectByID(g_pakInterfaceScreen->m_PAKInterfacePlayer[anUser].m_pSlotObject[i], 688);
+        pItem = (PAKUserWidget *)SM_DLFindObjectByID(g_pakInterfaceScreen->m_PAKInterfacePlayer[anUser].m_pSlotObject[i], 688);
         PAK_ASSERT(4542, pItem != 0, s_pakAssertListObject);
         if (g_pakInterfaceScreen->m_PAKInterfacePlayer[anUser].m_MiddleRecords[i].m_User != -1) {
             pItem->m_pPlayer = &g_pakInterfaceScreen->m_PAKInterfacePlayer[anUser].m_MiddleRecords[i];
@@ -1018,7 +1018,7 @@ void PAKInterface_InitNameManagement(s32 anUser) {
                 }
             }
         } else {
-            ((PAKListTextItem *)pItem)->m_pText = pText_PAK_Empty[g_engineApp.m_Language];
+            pItem->m_pText = pText_PAK_Empty[g_engineApp.m_Language];
             SM_DLSetVisible(pObject, 0);
         }
         i++;
@@ -1180,7 +1180,7 @@ void PAKInterface_RefreshMiddleNamesForPlayerName(s32 anUser) {
     s32 i;
     s32 nStringId;
     PAKUserWidget *pObject;
-    PAKListItem *pItem;
+    PAKUserWidget *pItem;
     for (i = 0; i < 4; i++) {
         switch (i) {
             case 0:
@@ -1199,7 +1199,7 @@ void PAKInterface_RefreshMiddleNamesForPlayerName(s32 anUser) {
         pObject = SM_DLFindObjectByID(g_pakInterfaceScreen->m_pDisplayList, nStringId);
         PAK_ASSERT(4859, pObject != 0, s_pakAssertListObject);
         SM_DLSetDisabled(pObject, 0);
-        PAK_ASSERT(4873, pObject->m_pItem->m_WidgetType == 4, s_pakAssertListObjectType);
+        PAK_ASSERT(4873, pObject->m_pItem->m_Type == 4, s_pakAssertListObjectType);
         pItem = pObject->m_pItem;
         PAK_ASSERT(4875, pItem != 0, s_pakAssertListItem);
         if (anUser != -1 && pObject == SMMU_GetActiveControl(g_pakInterfaceScreen->m_pUserList, anUser)) {
@@ -1225,7 +1225,7 @@ void PAKInterface_RefreshMiddleNamesForCopy(s32 anUser) {
     s32 i;
     s32 nStringId;
     PAKUserWidget *pObject;
-    PAKListItem *pItem;
+    PAKUserWidget *pItem;
     for (i = 0; i < 4; i++) {
         switch (i) {
             case 0:
@@ -1247,7 +1247,7 @@ void PAKInterface_RefreshMiddleNamesForCopy(s32 anUser) {
             SM_DLSetDisabled(pObject, 0);
         } else {
             SM_DLSetDisabled(pObject, 1);
-            PAK_ASSERT(4940, pObject->m_pItem->m_WidgetType == 4, s_pakAssertListObjectType);
+            PAK_ASSERT(4940, pObject->m_pItem->m_Type == 4, s_pakAssertListObjectType);
             pItem = pObject->m_pItem;
             PAK_ASSERT(4942, pItem != 0, s_pakAssertListItem);
             if (anUser != -1 && pObject == SMMU_GetActiveControl(g_pakInterfaceScreen->m_pUserList, anUser)) {
@@ -1283,7 +1283,7 @@ void PAKInterface_InitPakManagement(s32 anUser) {
     s32 bJapName;
     s32 nPages;
     s32 nBlocks;
-    PAKLabel *pLabel;
+    PAKUserWidget *pLabel;
     PAK_ASSERT(4965, anUser >= 0 && anUser < 4, s_pakAssertUserRange);
     bFound = 0;
     i = 0;
@@ -1361,7 +1361,7 @@ void PAKInterface_InitPakManagement(s32 anUser) {
 void PAKInterface_ScrollManagementList(s32 anUser, s32 anDirection) {
     s32 i;
     s32 nCursor;
-    PAKLabel *pLabel;
+    PAKUserWidget *pLabel;
     PAK_ASSERT(5075, anUser >= 0 && anUser < 4, s_pakAssertUserRange);
     if (anDirection == 1) {
         if (g_pakInterfaceScreen->m_PAKInterfacePlayer[anUser].m_ListCursor < 15) {
@@ -1969,7 +1969,7 @@ void PAKInterface_InitUpdateInfo(s32 anUser) {
     s32 i;
     s32 nCount;
     s32 nStringId;
-    PAKListItem *pItem;
+    PAKUserWidget *pItem;
     PAK_ASSERT(5841, anUser >= 0 && anUser < 4, s_pakAssertUserRange);
     nCount = 0;
     for (i = 0; i < 4; i++) {
@@ -2215,7 +2215,7 @@ s32 PAKInterface_OnCreate(s32 screenHandle, s32 unusedEventId, s32 playerEntryId
         }
         memset(g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_PagesFreeText, 0, 10);
         memset(g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_BlocksText, 0, 10);
-        memset(g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_SpareText, 0, 10);
+        memset(g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_ClearedText, 0, 10);
         g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_ListCursor = 0;
         g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_QuickRecord = 0;
         for (j = 0; j < 4; j++) {
@@ -2405,7 +2405,7 @@ s32 PAKInterface_OnAccept(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId
     s32 nCount;
     s32 nCursor;
     PAKNameWidget *pWidget;
-    PAKLabel *pLabel;
+    PAKUserWidget *pLabel;
     s32 nRoom;
     PAKAcceptValue nTemp;
     void *pCopyTarget;

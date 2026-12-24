@@ -8,8 +8,6 @@ struct EngineApp;
 struct PAKDialogHandler;
 struct PAKGlobalPlayer;
 struct PAKInterfaceScreen;
-struct PAKLabel;
-struct PAKListItem;
 struct PAKUserWidget;
 struct Pulse;
 struct Screen;
@@ -49,16 +47,14 @@ typedef struct PAKGlobalPlayer {
         };
     };
 } PAKGlobalPlayer;
-/* A widget of the screen's user list: the display-list node with the item it draws, its alpha, its x and width, and the previous and next widget. */
-struct PAKListItem;
 /**
- * A widget of one user's list.
- * @behavior Links a display node to the list item it draws, so panels can change its alpha and neighbours.
+ * A display list widget of the pak screen: a panel, a label or a list row.
+ * @behavior Links a display node to its first child, so panels can change its alpha, text, player and neighbours.
  */
 typedef struct PAKUserWidget {
     struct PAKUserWidget *m_pParent; /* 0x00: enclosing widget */
     struct PAKUserWidget *m_pSibling; /* 0x04: next widget of the same parent */
-    struct PAKListItem *m_pItem; /* 0x08: first child, the item drawn */
+    struct PAKUserWidget *m_pItem; /* 0x08: first child, the row drawn */
     s16 m_Id; /* 0x0C: resource id */
     u16 m_Type; /* 0x0E: widget class */
     u8 m_Alpha; /* 0x10: opacity, 0 to 255 */
@@ -74,8 +70,14 @@ typedef struct PAKUserWidget {
     s32 m_Scaled; /* 0x28: non-zero applies the scale */
     struct PAKUserWidget *m_pPrev; /* 0x2C: widget focused on the previous direction */
     struct PAKUserWidget *m_pNext; /* 0x30: widget focused on the next direction */
-    void *m_pThirdLink; /* 0x34: third navigation link */
-    char *m_pText; /* 0x38: fourth link, the text of a label */
+    union {
+        void *m_pThirdLink; /* 0x34: third navigation link */
+        s32 m_StringId; /* 0x34: string table id of a text row */
+    };
+    union {
+        char *m_pText; /* 0x38: fourth link, the text of a label or text row */
+        struct PAKGlobalPlayer *m_pPlayer; /* 0x38: fourth link, the player a list row stands for */
+    };
 } PAKUserWidget;
 /* One row of the Controller Pak management list: the line shown, the note name and the pages it takes. */
 #define PAK_NOTE_ROWS 16
@@ -97,7 +99,7 @@ typedef struct PAKNoteRow {
 typedef struct PAKNameWidget {
     struct PAKNameWidget *m_pParent; /* 0x00: enclosing widget */
     struct PAKNameWidget *m_pSibling; /* 0x04: next widget of the same parent */
-    struct PAKLabel *m_pLabel; /* 0x08: first child, the label with the typed character */
+    struct PAKUserWidget *m_pLabel; /* 0x08: first child, the label with the typed character */
     s16 m_Id; /* 0x0C: resource id */
     u16 m_Type; /* 0x0E: widget class */
     u8 m_Alpha; /* 0x10: opacity, 0 to 255 */
@@ -114,17 +116,6 @@ typedef struct PAKNameWidget {
     void *m_pLinks[3]; /* 0x2C: navigation links */
     struct PAKNameWidget *m_pNext; /* 0x38: next character widget */
 } PAKNameWidget;
-/* A list row widget; only its alpha byte and its text pointer are used. */
-/**
- * A list row label.
- * @behavior Exposes the alpha and text of a row so the pak screen can pulse it and set its words.
- */
-typedef struct PAKLabel {
-    u8 m_BeforeAlpha[16]; /* widget head: links, id and class */
-    u8 m_Alpha; /* opacity, 0 to 255 */
-    u8 m_BeforeText[56 - 17]; /* flags, geometry and navigation links */
-    char *m_pText; /* text shown */
-} PAKLabel;
 /**
  * The pak screen state of one user.
  * @behavior Tracks which panel state a user is in, along with that user's widgets, selection and pak marker, and drives what the panel shows.
@@ -138,12 +129,12 @@ typedef struct PAKInterfacePlayer {
     s32 m_Panel; /* ticks left after a panel change, -1 when idle */
     PAKGlobalPlayer m_MiddleRecords[PAK_USERS]; /* players stored on this user's pak */
     PAKNoteRow m_Notes[PAK_NOTE_ROWS]; /* note list of the pak management view */
-    char m_SpareText[2754 - 1624 - PAK_NOTE_ROWS * 70]; /* text buffer that is only cleared */
+    char m_ClearedText[2754 - 1624 - PAK_NOTE_ROWS * 70]; /* text buffer that the screen setup clears and nothing else touches */
     char m_BlocksText[10]; /* blocks needed, as text */
     char m_PagesFreeText[12]; /* free pages, as text */
     s32 m_ListCursor; /* selected note row, 0 to 15 */
     s32 m_ListTop; /* first note row shown, 0 to 13 */
-    struct PAKLabel *m_ListRows[3]; /* the three visible note labels */
+    struct PAKUserWidget *m_ListRows[3]; /* the three visible note labels */
     s32 m_QuickRecord; /* middle record picked for joining */
     s32 m_RecordState[PAK_USERS]; /* 0 already joined, 1 selectable, 2 empty */
     struct PAKUserWidget *m_pSlotObject[PAK_USERS]; /* widget of each middle record */
@@ -235,11 +226,11 @@ extern u8 g_pakUpdateInfo[PAK_USERS][PAK_UPDATE_INFO_SIZE];
  */
 typedef struct PAKUpdateInfo {
     u8 m_Active; /* non-zero while the entry is in use */
-    u8 m_BeforePending[PAK_UPDATE_PENDING - 1]; /* bytes the update code does not test */
+    u8 pad01[PAK_UPDATE_PENDING - 1]; /* 0x01: not read by the update code */
     u8 m_Pending; /* non-zero while an update is waiting */
-    u8 m_BeforeStartPressed[PAK_UPDATE_START_PRESSED - PAK_UPDATE_PENDING - 1]; /* bytes the update code does not test */
+    u8 pad1A[PAK_UPDATE_START_PRESSED - PAK_UPDATE_PENDING - 1]; /* 0x1A: not read by the update code */
     u8 m_StartPressed; /* non-zero after Start was pressed */
-    u8 m_AfterStartPressed[PAK_UPDATE_INFO_SIZE - PAK_UPDATE_START_PRESSED - 1]; /* bytes the update code does not test */
+    u8 pad79[PAK_UPDATE_INFO_SIZE - PAK_UPDATE_START_PRESSED - 1]; /* 0x79: not read by the update code */
 } PAKUpdateInfo;
 extern char s_pakInterfaceSourceFile[];
 extern s32 AssertFailed(char *file, s32 line, char *expr);
@@ -287,17 +278,6 @@ struct WidgetLayout;
 /* The screen manager's widget of one user, from the screen's user list. */
 extern struct WidgetLayout *PAKInterface_GetUserObject(void *apUserList, s32 anUser);
 extern void PAKInterface_SetControlOwner(void *apUserList, s32 anUser, s32 anFlag);
-/* A list widget row: the widget's own 14 words, then the global player the row stands for. */
-/**
- * A list widget row that stands for a player.
- * @behavior Joins the row widget to the global player it shows, so selecting the row selects that player.
- */
-typedef struct PAKListItem {
-    u8 m_WidgetHead[14]; /* widget links and id */
-    u16 m_WidgetType; /* widget class, asserted before the row is used */
-    u8 m_WidgetTail[40]; /* flags, geometry and navigation links */
-    struct PAKGlobalPlayer *m_pPlayer; /* player the row stands for */
-} PAKListItem;
 /* The engine application record; only the bytes the pak screens read are named: the frontend mode and the language the text tables are indexed with. */
 #define ENGINE_APP_FRONTEND_MODE_OFFSET 157725
 #define ENGINE_APP_LANGUAGE_OFFSET 159121
@@ -336,7 +316,7 @@ extern s32 PAK_ReadNote(s32 anUser, s32 anNote, void *apData, s32 anSize);
 extern s32 PAKInterface_CheckForRoomOnPak(s32 anUser, s32 *apResult);
 extern void PAKInterface_PrepareSaveBlockForSave(s32 anUser);
 extern void PAKInterface_PrepareDataAfterLoad(s32 anUser);
-extern struct PAKListItem *PAKInterface_AddListItem(void *apList, u16 anStringId);
+extern struct PAKUserWidget *PAKInterface_AddListItem(void *apList, u16 anStringId);
 
 
 extern char s_pakAssertNextMode[];
@@ -348,16 +328,6 @@ extern s32 PAKInterface_FindEmptyPlayerDataSlot(s32 anUser);
 extern s32 PAKInterface_IsPlayerDataListEmpty(s32 anUser);
 extern s32 PAKInterface_ValidatePAKAgainstGlobal(s32 anUser);
 extern s32 RandomSwapWord(void);
-/* The same row when it carries a text string instead of a player. */
-/**
- * A list widget row that carries text.
- * @behavior Joins the row widget to a text string, which the management list shows in place of a player.
- */
-typedef struct PAKListTextItem {
-    u8 m_WidgetHead[52]; /* widget head and first navigation links */
-    s32 m_StringId; /* string table id of the text */
-    char *m_pText; /* text shown */
-} PAKListTextItem;
 extern void SM_DLSetDisabled(struct PAKUserWidget *apObject, s32 anDisabled);
 extern void SM_DLSetVisible(struct PAKUserWidget *apObject, s32 anVisible);
 extern s32 SM_DLIsDisabled(struct PAKUserWidget *apObject);

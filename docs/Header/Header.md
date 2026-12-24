@@ -666,7 +666,6 @@ Page: [effect_slot_pool](../Include/Common/effect_slot_pool.md)
 
 Page: [effectcontribution](../Include/Common/effectcontribution.md)
 
-- [effectcontribution struct EffectContribution](../Include/Common/effectcontribution.md#struct-effectcontribution): No docblock yet.
 - [effectcontribution struct Shade](../Include/Common/effectcontribution.md#struct-shade): No docblock yet.
 - [effectcontribution struct Blend](../Include/Common/effectcontribution.md#struct-blend): No docblock yet.
 - [effectcontribution struct CROMSwoosh_t](../Include/Common/effectcontribution.md#struct-cromswoosh_t): No docblock yet.
@@ -3501,20 +3500,17 @@ Page: [pakinterfacescreen](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md)
 
 - [pakinterfacescreen struct PAKNameChar](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-paknamechar): One character slot of a player name.
 - [pakinterfacescreen struct PAKGlobalPlayer](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-pakglobalplayer): A global player record: a saved profile, with the fields the pak screen uses under its own names.
-- [pakinterfacescreen struct PAKUserWidget](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-pakuserwidget): A widget of one user's list.
+- [pakinterfacescreen struct PAKUserWidget](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-pakuserwidget): A display list widget of the pak screen: a panel, a label or a list row.
 - [pakinterfacescreen struct PAKNoteRow](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-paknoterow): One row of the Controller Pak note list.
 - [pakinterfacescreen struct PAKNameWidget](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-paknamewidget): A name entry character widget.
-- [pakinterfacescreen struct PAKLabel](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-paklabel): A list row label.
 - [pakinterfacescreen struct PAKInterfacePlayer](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-pakinterfaceplayer): The pak screen state of one user.
 - [pakinterfacescreen struct PAKSlotState](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-pakslotstate): One player slot of the pak screen.
 - [pakinterfacescreen struct PAKSaveBlock](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-paksaveblock): The save block written to a Controller Pak.
 - [pakinterfacescreen struct PAKStepWord](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-pakstepword): A word that is also readable as a halfword.
 - [pakinterfacescreen struct PAKInterfaceScreen](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-pakinterfacescreen): The whole pak interface screen.
 - [pakinterfacescreen struct PAKUpdateInfo](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-pakupdateinfo): The update flags of a list entry.
-- [pakinterfacescreen struct PAKListItem](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-paklistitem): A list widget row that stands for a player.
 - [pakinterfacescreen struct PAKPlayerSetup](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-pakplayersetup): The setup bytes of a player being created.
 - [pakinterfacescreen struct EngineApp](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-engineapp): Engine application globals the pak screen reads.
-- [pakinterfacescreen struct PAKListTextItem](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-paklisttextitem): A list widget row that carries text.
 - [pakinterfacescreen struct PAKDialogHandler](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-pakdialoghandler): One row of the pak dialog handler table.
 
 ## Include/Ui/Tsmos/Screens/scenariosetupscreen.h

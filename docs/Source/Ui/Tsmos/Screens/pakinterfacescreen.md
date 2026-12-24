@@ -38,11 +38,11 @@ Behavior:
 struct PAKUserWidget
 ```
 
-A widget of one user's list.
+A display list widget of the pak screen: a panel, a label or a list row.
 
 Behavior:
 
-- Links a display node to the list item it draws, so panels can change its alpha and neighbours.
+- Links a display node to its first child, so panels can change its alpha, text, player and neighbours.
 
 ### struct PAKNoteRow
 
@@ -67,18 +67,6 @@ A name entry character widget.
 Behavior:
 
 - Chains the labels that show a typed name, so name entry can change one letter at a time.
-
-### struct PAKLabel
-
-```c
-struct PAKLabel
-```
-
-A list row label.
-
-Behavior:
-
-- Exposes the alpha and text of a row so the pak screen can pulse it and set its words.
 
 ### struct PAKInterfacePlayer
 
@@ -152,18 +140,6 @@ Behavior:
 
 - Exposes the active, pending and start pressed flags that the pak update code tests for each entry.
 
-### struct PAKListItem
-
-```c
-struct PAKListItem
-```
-
-A list widget row that stands for a player.
-
-Behavior:
-
-- Joins the row widget to the global player it shows, so selecting the row selects that player.
-
 ### struct PAKPlayerSetup
 
 ```c
@@ -187,18 +163,6 @@ Engine application globals the pak screen reads.
 Behavior:
 
 - Gives access to the frontend mode, player setup and language fields that decide how the pak screen behaves.
-
-### struct PAKListTextItem
-
-```c
-struct PAKListTextItem
-```
-
-A list widget row that carries text.
-
-Behavior:
-
-- Joins the row widget to a text string, which the management list shows in place of a player.
 
 ### struct PAKDialogHandler
 

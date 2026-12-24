@@ -105,7 +105,7 @@
   - [ctx](Include/Common/ctx.md): 2 types, 0 functions
   - [display](Include/Common/display.md): 2 types, 0 functions
   - [effect_slot_pool](Include/Common/effect_slot_pool.md): 2 types, 0 functions
-  - [effectcontribution](Include/Common/effectcontribution.md): 4 types, 0 functions
+  - [effectcontribution](Include/Common/effectcontribution.md): 3 types, 0 functions
   - [format](Include/Common/format.md): 2 types, 0 functions
   - [frag_tag_scores](Include/Common/frag_tag_scores.md): 28 types, 0 functions
   - [frontend_video_mode](Include/Common/frontend_video_mode.md): 4 types, 0 functions
@@ -696,7 +696,7 @@
     - [tsmos_updatefrontend](Source/Ui/Tsmos/tsmos_updatefrontend.md): 0 types, 2 functions
     - Screens
       - [match_reason](Source/Ui/Tsmos/Screens/match_reason.md): 0 types, 12 functions
-      - [pakinterfacescreen](Source/Ui/Tsmos/Screens/pakinterfacescreen.md): 53 types, 54 functions
+      - [pakinterfacescreen](Source/Ui/Tsmos/Screens/pakinterfacescreen.md): 50 types, 54 functions
       - [scenariosetupscreen](Source/Ui/Tsmos/Screens/scenariosetupscreen.md): 2 types, 48 functions
     - Smp
       - [linked](Source/Ui/Tsmos/Smp/linked.md): 0 types, 9 functions
