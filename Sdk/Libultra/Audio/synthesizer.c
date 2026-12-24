@@ -1,6 +1,5 @@
 #include "Common/music_track_volume.h"
 #include "../../Include/Libultra/Audio/synthesizer.h"
-#include "../../Include/LibgultraInferred/__NEXTSAMPLETIME.H"
 #include "../../Include/Libultra.h"
 #include "../../Include/Libultra/Audio/auxbus.h"
 #include "../../Include/Libultra/Audio/drvrnew.h"

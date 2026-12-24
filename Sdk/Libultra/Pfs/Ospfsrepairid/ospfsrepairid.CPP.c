@@ -1,5 +1,4 @@
-#include "../../../Include/Pfs/__OSCHECKID.H"
-#include "../../../Include/Pfs/PFS_SELECTACTIVEBANK.H"
+#include "../../../Include/OSCONTREQUESFORMATSHORT.H"
 #include "../../../Include/Libultra/Pfs/PFS.H"
 #include "../../../Include/Libultra.h"
 

@@ -1,4 +1,7 @@
-#include "../../Include/BUF16B.H"
+#include "types.h"
+#include "Common/runtime_declarations.h"
+#include "Common/resident_event_handler.h"
+#include "Common/audio_initialize.h"
 
 /** Copy the requested number of bytes. */
 void alCopy(void *source, void *destination, s32 count) {

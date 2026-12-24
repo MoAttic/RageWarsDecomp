@@ -3,56 +3,34 @@
 #include "types.h"
 #include "Common/runtime_declarations.h"
 #include "Common/small_records.h"
-struct AudioStartVoiceUpdate;
-typedef struct AudioStartVoiceUpdate AudioStartVoiceUpdate;
 
-struct AudioVolumeControlUpdate;
-typedef struct AudioVolumeControlUpdate AudioVolumeControlUpdate;
-
-typedef void ( *SharedRecV3)(void *, signed int, void *);
-
-
-struct ALStartParamAlt;
 struct ALParam_s;
-struct ALStartParamAlt {
-    struct ALParam_s *next;
-    s32 delta;
-    s16 type;
-    s16 unity;
-    f32 pitch;
-    s16 volume;
-    u8 pan;
-    u8 fxMix;
-    s32 samples;
-    void *wave;
-};
-
-struct ALStartParamAlt;
 typedef struct ALStartParamAlt ALStartParamAlt;
 
-
-
-struct AudioStartVoiceUpdate;
-struct AudioStartVoiceUpdate {
-    s32 next;
+/**
+ * Control update for AL_FILTER_START_VOICE_ALT, which starts a voice with its full mix settings.
+ * @behavior The envelope mixer MUST apply it delta samples after the frame start.
+ */
+struct ALStartParamAlt {
+    /** Next update in the voice control list. @behavior MUST be null when posted. */
+    struct ALParam_s *next;
+    /** Sample time of the update. @behavior MUST include the voice offset. */
     s32 delta;
+    /** Update kind. @behavior MUST be AL_FILTER_START_VOICE_ALT. */
     s16 type;
-    u16 unity;
-    s32 wave;
-};
-
-typedef void ( *SharedRecV10)(void *, signed int, void *);
-
-struct AudioVolumeControlUpdate;
-struct AudioVolumeControlUpdate {
-    s32 next;
-    char pad0[0x4 - 0x0 - sizeof(s32)];
-    s32 delta;
-    char pad4[0x8 - 0x4 - sizeof(s32)];
-    s16 type;
-    char pad8[0xC - 0x8 - sizeof(s16)];
-    s32 volume;
-    char padC[0x10 - 0xC - sizeof(s32)];
+    /** Unity pitch flag. @behavior A nonzero value MUST bypass resampling. */
+    s16 unity;
+    /** Pitch ratio. @behavior MUST be passed to the resampler as raw float bits. */
+    f32 pitch;
+    /** Target volume. @behavior The mixer MUST square it before use. */
+    s16 volume;
+    /** Stereo position. @behavior MUST index the equal power table. */
+    u8 pan;
+    /** Effect send. @behavior MUST index the equal power table. */
+    u8 fxMix;
+    /** Volume ramp length in samples. @behavior Zero MUST apply the volume at once. */
     s32 samples;
+    /** Wave table to play. @behavior MUST be handed to the decoder. */
+    void *wave;
 };
 #endif

@@ -1,33 +1,45 @@
-#include "../Include/BUF16B.H"
+#include "types.h"
+#include "Common/runtime_declarations.h"
+#include "Common/resident_event_handler.h"
+#include "Common/audio_initialize.h"
 
 /* cspsetseq.CPP */
-struct SeqpSetSeqEvent {
-    s16 count;
-    s16 _pad2;
-    ALCSeq *sequence;
-    s32 _pad8;
-    s32 _padC;
-};
-
+/**
+ * Posts an event that attaches a compact sequence to the player.
+ * @behavior Queues AL_SEQP_SEQ_EVT with no delay.
+ * @param player the compact sequence player
+ * @param sequence the sequence to play
+ */
 void alCSPSetSeq(ALCSPlayer *player, ALCSeq *sequence) {
-    struct SeqpSetSeqEvent setSeqEvent;
+    ALEvent setSeqEvent;
 
-    setSeqEvent.sequence = sequence;
-    setSeqEvent.count = 0xD;
+    setSeqEvent.msg.spseq.seq = sequence;
+    setSeqEvent.type = AL_SEQP_SEQ_EVT;
     alEvtqPostEvent(&player->evtq, &setSeqEvent, 0);
 }
 
+/**
+ * Posts an event that changes the player volume.
+ * @behavior Queues AL_SEQP_VOL_EVT with no delay.
+ * @param player the compact sequence player
+ * @param volume the new sequence volume
+ */
 void alCSPSetVol(ALCSPlayer *player, s16 volume) {
-    Buf16b volumeEvent;
+    ALEvent volumeEvent;
 
-    volumeEvent.value = volume;
-    volumeEvent.count = 0xA;
+    volumeEvent.msg.spvol.vol = volume;
+    volumeEvent.type = AL_SEQP_VOL_EVT;
     alEvtqPostEvent(&player->evtq, &volumeEvent, 0);
 }
 
+/**
+ * Posts an event that stops the player.
+ * @behavior Queues AL_SEQP_STOPPING_EVT with no delay.
+ * @param player the compact sequence player
+ */
 void alCSPStop(ALCSPlayer *player) {
-    s16 stopEvent[8];
+    ALEvent stopEvent;
 
-    stopEvent[0] = 0x11;
-    alEvtqPostEvent(&player->evtq, stopEvent, 0);
+    stopEvent.type = AL_SEQP_STOPPING_EVT;
+    alEvtqPostEvent(&player->evtq, &stopEvent, 0);
 }

@@ -1,6 +1,6 @@
 #include "Common/response.h"
 #include "../Include/libgultra.h"
-#include "../Include/LibgultraInferred/LIBULTRA_WRITEDEBUGLINKBYTE.H"
+#include "../Include/PERIPHERAL_PORT_BYTE_VIEWS.H"
 
 #if defined(VERSION_US_REV1)
 s32 Libultra_SendDebugLinkString(u8 *text) {

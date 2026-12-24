@@ -1,7 +1,14 @@
-#include "../../Include/Libgultra/ALSYNSTARTVOICE.H"
+#include "../../Include/VOICE_START_AND_PARAMETER_UPDATE_VIEWS.H"
 #include "../../Include/Libultra/Audio/synthesizer.h"
 
 /* alSynStartVoice_Alsynstartvoice.c */
+/**
+ * Queues the start of a wave table on the physical voice bound to a virtual voice.
+ * @behavior Does nothing when the voice is unbound or no update record is free.
+ * @param synth the synthesis driver
+ * @param voice the virtual voice to start
+ * @param waveTable the wave table to play
+ */
 void alSynStartVoice(ALSynth *synth, ALVoice *voice, ALWaveTable *waveTable) {
     s32 updateSampleTime;
     void *controlUpdate;
@@ -12,11 +19,11 @@ void alSynStartVoice(ALSynth *synth, ALVoice *voice, ALWaveTable *waveTable) {
         controlUpdate = __allocParam();
         if (controlUpdate != 0) {
             updateSampleTime = (((struct ALSynth4C *)(synth))->paramSamples) + (((struct PVoice_s *) ((ALVoice *) voice)->pvoice)->offset);
-            ((AudioStartVoiceUpdate *)(controlUpdate))->type = AL_FILTER_START_VOICE;
-            ((AudioStartVoiceUpdate *)(controlUpdate))->wave = waveTable;
-            ((AudioStartVoiceUpdate *)(controlUpdate))->next = 0;
-            ((AudioStartVoiceUpdate *)(controlUpdate))->delta = updateSampleTime;
-            ((AudioStartVoiceUpdate *)(controlUpdate))->unity = ((ALVoice *)(voice))->unityPitch;
+            ((ALStartParam *)(controlUpdate))->type = AL_FILTER_START_VOICE;
+            ((ALStartParam *)(controlUpdate))->wave = waveTable;
+            ((ALStartParam *)(controlUpdate))->next = 0;
+            ((ALStartParam *)(controlUpdate))->delta = updateSampleTime;
+            ((ALStartParam *)(controlUpdate))->unity = ((ALVoice *)(voice))->unityPitch;
             voiceFilter = ((ALVoice *) voice)->pvoice->channelKnob;
             fn = ((ALFilter_s14 *)(voiceFilter))->setParam;
             fn(voiceFilter, AL_FILTER_ADD_UPDATE, controlUpdate);

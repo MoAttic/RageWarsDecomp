@@ -8,6 +8,5 @@
 #include "Common/packed.h"
 #include "Common/vector4f.h"
 #include "Common/level_input.h"
-extern s16 Ovlgame_InitializeControllerSession(void);
 extern s32 Ovlgame_ResetControllerProfile(ControllerProfile *, s32);
 #endif

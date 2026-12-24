@@ -1,6 +1,6 @@
 #include "Common/alfxparam.h"
 #include "Common/packed_callback_symbols.h"
-#include "../../Include/Libultra/Io/pirawread.H"
+#include "Common/osthread_s.h"
 #include "../../Include/Libultra.h"
 #include "Engine/Virtual/virtual_region_and_pager_operations.h"
 #include "Ui/XFiles/x_plus.h"

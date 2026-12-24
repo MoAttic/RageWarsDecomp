@@ -1,6 +1,5 @@
 #include "Common/alfxparam.h"
 #include "Audio/acmd.h"
-#include "../../../Include/Libultra/Audio/reverb.H"
 #include "Common/alauxbus_s.h"
 #include "Common/alsequenceplayer.h"
 #include "../../../Include/Libultra.h"
@@ -106,10 +105,17 @@ Acmd *alResamplePull(ALResampler_s *filter, s16 *outp, s32 outCnt, s32 sampleOff
     return ptr;
 }
 
-/** Apply a control message to this node and forward handled messages. */
+/**
+ * Applies a control message to a resampler and forwards the rest to its source filter.
+ * @behavior AL_FILTER_SET_SOURCE MUST replace the source; reset and start MUST reach the source too.
+ * @param resampler the resampler filter
+ * @param parameterId an AL_FILTER message
+ * @param parameterValue message argument
+ * @return always 0
+ */
 s32 alResampleParam(void *resampler, s32 parameterId, s32 parameterValue) {
     ALResampler_s *node = resampler;
-    void *target;
+    ALFilter_s14_2 *target;
     void (*callback)(void *, s32, s32);
 
     {
@@ -132,24 +138,24 @@ s32 alResampleParam(void *resampler, s32 parameterId, s32 parameterValue) {
     }
     do {
     sw_message_1:
-        *(s32 *)resampler = parameterValue;
+        ((ALFilter_s14_2 *)resampler)->source = (ALFilter_s14_2 *)parameterValue;
         break;
     sw_message_4:
         node->delta = 0;
         node->first = 1;
         node->motion = 0;
         node->upitch = 0;
-        target = *(void **)resampler;
+        target = ((ALFilter_s14_2 *)resampler)->source;
         if (target != 0) {
-            callback = ((struct CallbackStateC *) ((char *) target))->callback;
+            callback = (void (*)(void *, s32, s32))target->setParam;
             callback(target, 4, 0);
         }
         break;
     sw_message_9:
         node->motion = 1;
-        target = *(void **)resampler;
+        target = ((ALFilter_s14_2 *)resampler)->source;
         if (target != 0) {
-            callback = ((struct CallbackStateC *) ((char *) target))->callback;
+            callback = (void (*)(void *, s32, s32))target->setParam;
             callback(target, 9, 0);
         }
         break;
@@ -160,9 +166,9 @@ s32 alResampleParam(void *resampler, s32 parameterId, s32 parameterValue) {
         node->upitch = 1;
         break;
     sw_message_default:
-        target = *(void **)resampler;
+        target = ((ALFilter_s14_2 *)resampler)->source;
         if (target != 0) {
-            callback = ((struct CallbackStateC *) ((char *) target))->callback;
+            callback = (void (*)(void *, s32, s32))target->setParam;
             callback(target, parameterId, parameterValue);
         }
         break;

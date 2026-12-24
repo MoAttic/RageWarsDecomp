@@ -1,5 +1,6 @@
 #include "Common/player_pool_and_inode_cache_views.h"
-#include "../../../Include/Pfs/PFS_SELECTACTIVEBANK.H"
+#include "../../../Include/OSCONTREQUESFORMATSHORT.H"
+#include "../../../Include/Libultra/Pfs/PFS.H"
 #include "../../../Include/Libultra.h"
 
 /* PFS.CPP */

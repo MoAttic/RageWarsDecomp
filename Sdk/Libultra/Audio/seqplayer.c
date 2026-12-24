@@ -1,4 +1,7 @@
-#include "Libgultra/__INITCHANSTATE.H"
+#include "types.h"
+#include "Common/runtime_declarations.h"
+#include "Common/resident_event_handler.h"
+#include "Common/audio_initialize.h"
 #include "Libultra.h"
 #include "Common/alsequenceplayer.h"
 #include "Libultra/Audio/synthesizer.h"
@@ -12,6 +15,8 @@ extern ALMicroTime alEvtqNextEvent(ALEventQueue *, ALEvent *);
 
     /* alEvtqNextEvent */
 extern void alEvtqFlushType(ALEventQueue *, s16);
+
+extern char Seqplayer_ProcessSequenceEvents_Address;
 
 extern char addrLow_Device_EnableTriggerActor[];
 

@@ -1,6 +1,6 @@
 #include "Pfs/INODE.H"
-#include "../../Include/Pfs/PFS_READWRITEINODE.H"
-#include "../../Include/Pfs/__OSCHECKID.H"
+#include "../../Include/OSCONTREQUESFORMATSHORT.H"
+#include "../../Include/Libultra/Pfs/PFS.H"
 
 /* osPfsFreeBlocks, drafted from ultralib src/io/pfsfreeblocks.c (2.0I branch): count the unused pages
    in every bank's inode table and report them as bytes. */

@@ -1,9 +1,7 @@
 #include "Common/controller_motor_state.h"
 #include "Common/player_pool_and_inode_cache_views.h"
-#include "../../../Include/Pfs/PFS_READWRITEINODE.H"
-#include "../../../Include/Pfs/__OSCHECKID.H"
-#include "../../../Include/Pfs/PFS_SELECTACTIVEBANK.H"
-#include "../../../Include/Libultra/Pfs/PFS_COUNTPAGEREFERENCES.H"
+#include "../../../Include/OSCONTREQUESFORMATSHORT.H"
+#include "Pfs/INODE.H"
 #include "../../../Include/Libultra/Pfs/PFS.H"
 #include "../../../Include/Libultra.h"
 

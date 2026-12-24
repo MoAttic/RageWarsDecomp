@@ -1,5 +1,4 @@
 #include "Audio/acmd.h"
-#include "../../Include/Libultra/Audio/EFFECT_FILTER_STATE.H"
 #include "../../Include/libgultra.h"
 #include "Libultra/Audio/synthesizer.h"
 
@@ -66,9 +65,17 @@ const char g_audioReverbText[15] = "audio/reverb.c";
 
  /* 1/CONVERT */
 
-s32 alFxParamHdl(EffectFilterState *filter, s32 paramID, void *param)
+/**
+ * Sets one parameter of one delay section of an effect.
+ * @behavior paramID MUST encode the section as (paramID - 2) / 8 and the field as (paramID - 2) % 8.
+ * @param filter the effect to change
+ * @param paramID encoded section and field
+ * @param param pointer to the new value
+ * @return always 0
+ */
+s32 alFxParamHdl(ALFx *filter, s32 paramID, void *param)
 {
-    EffectFilterState *f = filter;
+    ALFx *f = filter;
     s32 p = (paramID - 2) % 8;
     s32 s = (paramID - 2) / 8;
     s32 val = *(s32 *)param;

@@ -1,8 +1,9 @@
-#include "../../Include/Libgultra/_DIVS32BYF32.H"
+#include "Common/sound_player_parameter_events.h"
 #include "../../Include/EXTERNS.H"
 #include "../../Include/Libultra.h"
 
 /* sndplayer.c */
+s32 _DivS32ByF32(s32 val, f32 div);
 extern int _sndpVoiceHandler_Address(void *soundPlayer);
 #if defined(VERSION_US_REV1)
 #define SNDP_MIN_PITCH g_soundPlayerMinPitch

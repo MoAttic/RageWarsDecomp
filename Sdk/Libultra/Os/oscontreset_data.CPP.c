@@ -4,6 +4,11 @@
 /* oscontreset_data.CPP */
 /* Clears the controller PIF RAM block, sets its status word to execute, and packs one request-status command with the given command byte per controller followed by the end marker (libultra __osPackRequestData). Adapted from __osPackReadData with the request format and command argument changed, the clearing loop counting up and the status word written through a local pointer to the PIF RAM block. */
 
+/**
+ * Fills the controller PIF block with one status command per channel.
+ * @behavior MUST set the control word to run and end the list with 0xFE.
+ * @param cmd joybus command to send
+ */
 void __osPackRequestData(u8 cmd) {
     u8 *ptr;
     __OSContRequesFormat requestformat;
@@ -17,14 +22,14 @@ void __osPackRequestData(u8 cmd) {
     pifram = &g_controllerQueryPifBuffer;
     pifram->pifstatus = 1;
     ptr = (u8 *)pifram->ramarray;
-    requestformat.dummy = 0xFF;
+    requestformat.leadingNop = 0xFF;
     requestformat.txsize = 1;
     requestformat.rxsize = 3;
     requestformat.cmd = cmd;
     requestformat.typeh = 0xFF;
     requestformat.typel = 0xFF;
     requestformat.status = 0xFF;
-    requestformat.dummy1 = 0xFF;
+    requestformat.trailingNop = 0xFF;
 
     count = g_controllerChannelCount;
     for (i = 0; i < *count; i++) {

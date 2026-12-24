@@ -1,5 +1,5 @@
 #include "../Include/LIBC.H"
-#include "../Include/LibgultraInferred/LIBULTRA_WRITEDEBUGLINKBYTE.H"
+#include "../Include/PERIPHERAL_PORT_BYTE_VIEWS.H"
 #include "Common/response.h"
 #include "../Include/libgultra.h"
 #include "../Include/Libultra/libultra_writedebuglinkblock.H"

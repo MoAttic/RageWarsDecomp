@@ -1,4 +1,7 @@
-#include "../../Include/BUF16B.H"
+#include "types.h"
+#include "Common/runtime_declarations.h"
+#include "Common/resident_event_handler.h"
+#include "Common/audio_initialize.h"
 
 void    *alHeapDBAlloc(u8 *a, s32 b, ALHeap *c, s32 d, s32 e) {
     ALHeap *heap = c;

@@ -1,7 +1,6 @@
-#include "../Include/LibgultraInferred/LIBULTRA_WRITEDEBUGLINKBYTE.H"
+#include "../Include/PERIPHERAL_PORT_BYTE_VIEWS.H"
 #include "../Include/libgultra.h"
 #include "../Include/LibgultraInferred/libultra_exchangedebuglinkwords.H"
-#include "../Include/Libultra/debuglink.H"
 #include "../Include/Libultra/libultra_receivedebuglinkimage.H"
 #include "../Include/Libultra/libultra_writedebuglinkblock.H"
 

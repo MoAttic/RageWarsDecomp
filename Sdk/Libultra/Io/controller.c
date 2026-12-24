@@ -84,6 +84,11 @@ s32 osContInit_pfs(OSMesgQueue *queue, u8 *pattern) {
 /* Decodes the controller status replies in g_controllerStatusPifBuffer for each of g_controllerChannelCount channels, recording the error bits from each reply's receive size and, for a channel without error, its type and status, and stores the mask of answering channels through cmd. Adapted from __osContGetInitData_pfs. */
 
 
+/**
+ * Fills the controller PIF block with one status command per channel.
+ * @behavior MUST set the control word to run and end the list with 0xFE.
+ * @param cmd joybus command to send
+ */
 void __osPfsRequestData(u8 cmd) {
     u8 *ptr;
     __OSContRequesFormat requestformat;
@@ -93,14 +98,14 @@ void __osPfsRequestData(u8 cmd) {
     g_controllerLastCommand = cmd;
     ptr = (u8 *)&g_controllerStatusPifBuffer;
     g_controllerStatusPifBuffer.pifstatus = 1;
-    requestformat.dummy = 0xFF;
+    requestformat.leadingNop = 0xFF;
     requestformat.txsize = 1;
     requestformat.rxsize = 3;
     requestformat.cmd = cmd;
     requestformat.typeh = 0xFF;
     requestformat.typel = 0xFF;
     requestformat.status = 0xFF;
-    requestformat.dummy1 = 0xFF;
+    requestformat.trailingNop = 0xFF;
 
     count = g_controllerChannelCount;
     for (i = 0; i < *count; i++) {

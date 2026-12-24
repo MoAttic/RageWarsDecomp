@@ -29,6 +29,14 @@ struct PVoice_s {
     s32 offset;
 };
 
+/**
+ * Finds the player whose next event is due first.
+ * @behavior The driver MUST have at least one player.
+ * @param drvr the synthesis driver
+ * @param client receives the due player
+ * @return samples until that player is due
+ */
+extern s32 __nextSampleTime(ALSynth4C *drvr, ALPlayer_s14 **client);
 extern void*__allocParam(void);
 extern void __freeParam(void*parameterStorage);
 extern void _freePVoice(s32 synthesizer, s32 listLink);

@@ -1,7 +1,5 @@
 #include <Libultra/Pfs/PFS.H>
-#include "../../Include/Pfs/PFS_READWRITEINODE.H"
-#include "../../Include/Pfs/__OSCHECKID.H"
-#include "../../Include/Pfs/PFS_SELECTACTIVEBANK.H"
+#include "../../Include/OSCONTREQUESFORMATSHORT.H"
 #include "../../Include/Libultra.h"
 
 /* osPfsFileState, drafted from ultralib src/io/pfsfilestate.c (2.0I branch): read a controller pak

@@ -1,4 +1,7 @@
-#include "../../Include/BUF16B.H"
+#include "types.h"
+#include "Common/runtime_declarations.h"
+#include "Common/resident_event_handler.h"
+#include "Common/audio_initialize.h"
 
 /* ROM-grounded data: src/g_audio_CentsToPitchRatioConstantWords_Event.c */
 const float g_audio_CentsToPitchRatioConstantWords[2] = {

@@ -3,7 +3,8 @@
 #include "Common/navigation_graph.h"
 #include "Common/particle_lighting.h"
 #include "Common/packed_callback_symbols.h"
-#include "../../Include/Libultra/Io/pirawread.H"
+#include "Common/osthread_s.h"
+#include "../../Include/Libultra.h"
 #include <Pr/os_internal_reg.h>
 #include "Ui/XFiles/x_plus.h"
 

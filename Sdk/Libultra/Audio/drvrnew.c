@@ -1,5 +1,6 @@
 #include "Common/alauxbus_s.h"
-#include "../../Include/LibgultraInferred/ALFILTERNEW.H"
+#include "types.h"
+#include "../../Include/Libultra/Audio/drvrnew.h"
 
 /* alFxNew, drafted from ultralib src/audio/drvrnew.c: initialise the effect filter, pick the
    parameter table for the configured effect type, allocate the delay line and its sections, and

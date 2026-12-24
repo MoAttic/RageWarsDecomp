@@ -3,7 +3,7 @@
 #include "Common/navigation_graph.h"
 #include "Common/particle_lighting.h"
 #include "Common/packed_callback_symbols.h"
-#include "../../../Include/Audio/__OSVISWAPCONTEXT.H"
+#include "../../../Include/Audio/vi.H"
 #include "Ui/XFiles/x_plus.h"
 #include "../../../Include/Libultra/Audio/vi.h"
 

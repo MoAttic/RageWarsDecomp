@@ -1,5 +1,7 @@
 #include "Common/controller_motor_state.h"
-#include "../../Include/Os/__OSPACKRAMREADDATA.H"
+#include "types.h"
+#include "Common/runtime_declarations.h"
+#include "Common/contreadformat.h"
 #include "../../Include/os_pif.h"
 #include "../../Include/Libultra.h"
 

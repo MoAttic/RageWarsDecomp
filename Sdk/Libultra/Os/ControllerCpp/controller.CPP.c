@@ -1,7 +1,8 @@
-#include "../../../Include/Os/controller.H"
+#include "types.h"
+#include "Common/runtime_declarations.h"
+#include "Common/contreadformat.h"
+#include "Common/controller_motor_state.h"
 #include "../../../Include/os_pif.h"
-#include "../../../Include/Os/__OSPACKRESETDATA.H"
-#include "../../../Include/Os/siaccess.H"
 #include "../../../Include/Libultra/Os/oscontreset_data.CPP.h"
 
 /* controller.CPP */
