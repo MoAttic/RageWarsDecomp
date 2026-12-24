@@ -1,3 +1,4 @@
+#include "Ai/player_layouts.h"
 #include "Ai/Player/player_updatefragtagselection_data_player_updatefragtagselection_data.h"
 #include "Common/game_session.h"
 #include "Common/gameplay_camera.h"
@@ -738,9 +739,9 @@ void Player_UpdateBodyMovementAndActions(Player *player)
   f32 actorBaseOffset;
   struct Shared_Model *model;
   CVector3 *pos;
-  struct Shared_Surface *material;
-  struct Shared_Surface *before;
-  struct Shared_Surface *after;
+  struct RegionSet *material;
+  struct RegionSet *before;
+  struct RegionSet *after;
   struct Shared_Model *oldModel;
   struct Shared_Model *newModel;
   struct Shared_Pickup *entry;
@@ -764,10 +765,10 @@ void Player_UpdateBodyMovementAndActions(Player *player)
   s32 held;
   f32 goal;
   f32 change;
-  struct Shared_CharInfo *slotInfo;
+  WeaponInfo *slotInfo;
   struct Shared_Effect *effect;
   f32 lo;
-  struct Shared_Surface *under;
+  struct RegionSet *under;
   s32 slot;
   struct Shared_Game *game;
   CGameStatus *net;
@@ -838,9 +839,9 @@ void Player_UpdateBodyMovementAndActions(Player *player)
             && ((*(Shared_Input *)&player->tuning).held & 0x20))))
             && ((*(Shared_Input *)&player->tuning).pressed & 0x200))
     {
-      slotInfo = g_weaponInfoByType[player->weapon];
-      next770 = slotInfo->viewsC.viewC_0.next_s;
-      next770u = slotInfo->viewsC.viewC_1.next_u;
+      slotInfo = (WeaponInfo *)g_weaponInfoByType[player->weapon];
+      next770 = slotInfo->alternate;
+      next770u = (u16)slotInfo->alternate;
       if (next770 != (-1))
       {
         if (player->weaponSlots[next770].owned != 0)
@@ -864,12 +865,12 @@ void Player_UpdateBodyMovementAndActions(Player *player)
     Actor_ApplySupportingPlatformMotion(actor, &actor->actorParts[0].behaviorFlags);
   }
   net = &g_gameSettings.counters;
-  if (((net->m_bFragTagOn != 0) && (net->m_FragTagFlipTimer == 0)) && (player->profile5D8->remote == 1))
+  if (((net->m_bFragTagOn != 0) && (net->m_FragTagFlipTimer == 0)) && (player->profile->bonus == 1))
   {
     linkFlags |= 0x2000;
     soundFlags |= 0x400000;
   }
-  if ((g_gameSettings.counters.m_bCTFOn != 0) && (player->profile5D8->remote == 1))
+  if ((g_gameSettings.counters.m_bCTFOn != 0) && (player->profile->bonus == 1))
   {
     linkFlags |= 0x2000;
   }
@@ -956,9 +957,9 @@ void Player_UpdateBodyMovementAndActions(Player *player)
         player->kickYaw = 0.0f;
       }
       target = 0.0f;
-      if (((((struct Shared_CharInfo *)g_weaponInfoByType[player->selectedAction])->ammo <= 0)
+      if (((((WeaponInfo *)g_weaponInfoByType[player->selectedAction])->capacity <= 0)
               || (player->chargeEnabled == 0)) || ((g_gameSettings.counters.m_bFragTagOn != 0)
-              && (player->profile5D8->remote != 0)))
+              && (player->profile->bonus != 0)))
       {
         effect = &player->effect;
         player->chargeEnabled = 0;
@@ -1006,10 +1007,10 @@ void Player_UpdateBodyMovementAndActions(Player *player)
         {
           if (player->health > 0)
           {
-            Barrel_FillDamagePacket(scratch.views0.view0_0.damage, 0, material->sound << 8, 25.599998f, 128, 0);
+            Barrel_FillDamagePacket(scratch.views0.view0_0.damage, 0, material->deathHitPoints << 8, 25.599998f, 128, 0);
             Playerai_ApplyDamagePacket(player, &player->actorParts[0].behaviorFlags, scratch.views0.view0_0.damage);
   }
-          player->effectCountdown = material->timer;
+          player->effectCountdown = material->deathTimeDelay;
         }
         player->reservedWord12EC = 0;
       }
@@ -1144,7 +1145,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
       Link_DispatchObjectLinks(newModel, linkFlags | 1, actor);
       if ((after != 0) && (after->flags & 0x80000))
       {
-        player->effectCountdown = after->timer;
+        player->effectCountdown = after->deathTimeDelay;
       }
     }
     Scene_UpdateMovementTriggers(&g_world, actor, &prev, &actor->pos);
@@ -1179,16 +1180,16 @@ void Player_UpdateBodyMovementAndActions(Player *player)
     {
       if (after->flags & 0x4000000)
       {
-        if (after->item != player->model)
+        if (after->saveCheckpointId != player->model)
         {
-          player->model = after->item;
+          player->model = after->saveCheckpointId;
         }
       }
       if (after->flags & 0x8000000)
       {
-        player->model = after->item;
-        player->reservedWord5F0 = after->item;
-        g_world.selectionValues[3] = after->item;
+        player->model = after->saveCheckpointId;
+        player->reservedWord5F0 = after->saveCheckpointId;
+        g_world.selectionValues[3] = after->saveCheckpointId;
       }
     }
     world = &g_world;
@@ -1197,11 +1198,11 @@ void Player_UpdateBodyMovementAndActions(Player *player)
       entry = (Shared_Pickup *)world->objects[i];
       if (entry != 0)
       {
-        if ((!(entry->def->flags & 4)) && ((def = entry->def) != 0))
+        if ((!(((struct Shared_PickupDef *)entry->actor.definition)->flags & 4)) && ((def = (struct Shared_PickupDef *)entry->actor.definition) != 0))
         {
-          diff.x = player->pos.x - entry->pos.x;
-          diff.y = player->pos.y - entry->pos.y;
-          diff.z = player->pos.z - entry->pos.z;
+          diff.x = player->pos.x - entry->actor.position0.x;
+          diff.y = player->pos.y - entry->actor.position0.y;
+          diff.z = player->pos.z - entry->actor.position0.z;
           if (((f32) ((s32) Gu_Sqrtf(((diff.x * diff.x) + (diff.y * diff.y)) + (diff.z * diff.z)))) < def->radius)
           {
             if (Scene_FindPlacedObjectsByKey(&g_world, -1, def->item, &found, 1) != 0)
@@ -1269,14 +1270,14 @@ void Player_UpdateBodyMovementAndActions(Player *player)
     sound = 102;
     if (g_frontendScreenStatus.settings.local != 0)
     {
-      if ((g_gameSettings.counters.m_bFragTagOn != 0) && (player->profile5D8->remote != 0))
+      if ((g_gameSettings.counters.m_bFragTagOn != 0) && (player->profile->bonus != 0))
       {
         sound = g_fragTagModelId;
       }
       else
       {
         sound = g_characterModelIds[(*(struct Shared_Body * *)&player->definition)->kind];
-        player->playerId = player->profile5D8->team;
+        player->playerId = player->profile->variant;
       }
     }
     ((void (*)(void *, void *, s32, s32))Scene_ChangeInstanceModel)(&g_world, player, sound, player->animation);
@@ -1326,7 +1327,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
   (*(Shared_Emitter *)&player->weaponModel).yaw = player->heading;
   (*(Shared_Emitter *)&player->weaponModel).rotation = (*(Shared_Quad *)&player->orientation);
   player->requestedPosition = player->pos;
-  if ((g_gameSettings.flags & 8) || ((g_gameSettings.counters.enabled != 0) && (player->profile5D8->counts != 0)))
+  if ((g_gameSettings.flags & 8) || ((g_gameSettings.counters.enabled != 0) && (player->profile->enabled != 0)))
   {
     player->ammo[0] = Player_GetAmmoCapacity(player, 0, 0);
     player->ammo[1] = Player_GetAmmoCapacity(player, 1, 0);
@@ -1340,10 +1341,10 @@ void Player_UpdateBodyMovementAndActions(Player *player)
     }
 
   }
-  if (player->hud5DC != 0)
+  if (player->camera != 0)
   {
-    player->hud5DC->score = player->pickupEffectToggle;
-    player->hud5DC->bonus = player->pendingBonus;
+    player->camera->monochrome = player->pickupEffectToggle;
+    player->camera->effectArgument = player->pendingBonus;
   }
   if (player->pendingBonus != 0)
   {
@@ -1399,7 +1400,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
     }
     player->glow = left;
   }
-  (*(Shared_Input *)&player->tuning).shadow->pos = player->pos;
+  ((LevelActor *)(*(Shared_Input *)&player->tuning).shadow)->position0 = player->pos;
   if ((player->computer != 0) && (g_gameSettings.counters.transitionActive == 0))
   {
     offset = 23;
@@ -1413,8 +1414,8 @@ void Player_UpdateBodyMovementAndActions(Player *player)
     }
   }
   ((void (*)(void *, void *, s32, s32))Scene_ChangeInstanceModel)(&g_world, &(*(Shared_Emitter *)&player->weaponModel),
-      ((struct Shared_CharInfo *)g_weaponInfoByType[player->selectedAction])->sound + offset,
-      (*(struct Shared_Voice * *)&player->weaponAnimationTable)->bank);
+      ((WeaponInfo *)g_weaponInfoByType[player->selectedAction])->model + offset,
+      player->weaponAnimationTable->defaultAnimation);
   if (!(player->weaponFlags & 0x400))
   {
     player->secondEffectId = player->animation;
@@ -1999,7 +2000,7 @@ typedef struct ViewTuning {
 void Player_UpdateViewAngles(Player *player, Player *body, ViewTuning *tuning) {
     f32 sens, decay, damp, yawSens, yawValue, yawRate, pitchSens, pitchValue, pitchRate, input, value, yawDelta;
     AiProfile *profile;
-    struct Shared_Surface *surface;
+    struct RegionSet *surface;
     if (player->locked != 0 || 0.0f < player->cooldown) return;
     decay = player->chargeBlend * 0.99f;
     profile = player->profile;
@@ -2018,7 +2019,7 @@ void Player_UpdateViewAngles(Player *player, Player *body, ViewTuning *tuning) {
         if (profile->controlMode == 1) pitchRate = 0.5f;
     } else if (profile->pitchMode == 0) pitchRate = 0.8f;
     surface = InstHdr_FindActorModelEntry(body);
-    if (surface == 0 || (surface->surfaceWord & 0x6000) != 0x2000) {
+    if (surface == 0 || (((RegionDamageWord *)&surface->deathHitPoints)->word & 0x6000) != 0x2000) {
         if (tuning->yawScale != 0.0f) {
             yawDelta = player->steer;
             yawDelta *= 80.0f;

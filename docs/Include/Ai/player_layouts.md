@@ -41,5 +41,5 @@ None.
 ## Related
 
 - Uses: [vector](../Common/vector.md), [types](../types.md)
-- Used By: [Source/Ai/player](../../Source/Ai/player.md)
+- Used By: [Source/Ai/player](../../Source/Ai/player.md), [player_updateplayercamera](../../Source/Ai/player_updateplayercamera.md), [gsky](../../Source/Camera/gsky.md), [polycol](../../Source/Engine/Unicol/polycol.md)
 - Related Blobs: none

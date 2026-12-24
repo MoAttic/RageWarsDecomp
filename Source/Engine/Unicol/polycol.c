@@ -1,3 +1,4 @@
+#include "Ai/player_layouts.h"
 #include "Engine/Unicol/plane.h"
 #include "Engine/Unicol/Polycol/polycol_tracegeometry.h"
 #include "Collide/ccollision_intersectsegmentbox.h"
@@ -471,9 +472,9 @@ void CPolyCollision_TraceCeilingTriangle(ActorB0 *actor) {
                         query.input = 0;
                         query.index = -1;
                         query.flags = 0;
-                        if ((((Shared_Surface *)resource)->flags & 0x400000) != 0) {
+                        if ((((struct RegionSet *)resource)->flags & 0x400000) != 0) {
                             query.category = 7;
-                        } else if ((((Shared_Surface *)resource)->flags52 & 0x80) != 0) {
+                        } else if ((((struct RegionSet *)resource)->flags2 & 0x80) != 0) {
                             query.category = 8;
                         } else {
                             query.category = 1;

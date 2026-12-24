@@ -719,16 +719,12 @@ Page: [gameplay_camera](../Include/Common/gameplay_camera.md)
 
 Page: [gameplay_movement](../Include/Common/gameplay_movement.md)
 
-- [gameplay_movement struct Shared_Model](../Include/Common/gameplay_movement.md#struct-shared_model): No docblock yet.
-- [gameplay_movement struct Shared_StateInfo](../Include/Common/gameplay_movement.md#struct-shared_stateinfo): No docblock yet.
-- [gameplay_movement struct Shared_Surface](../Include/Common/gameplay_movement.md#struct-shared_surface): No docblock yet.
-- [gameplay_movement struct Shared_PickupDef](../Include/Common/gameplay_movement.md#struct-shared_pickupdef): No docblock yet.
-- [gameplay_movement struct Shared_Pickup](../Include/Common/gameplay_movement.md#struct-shared_pickup): No docblock yet.
-- [gameplay_movement struct Shared_CharInfo](../Include/Common/gameplay_movement.md#struct-shared_charinfo): No docblock yet.
-- [gameplay_movement struct Shared_Profile](../Include/Common/gameplay_movement.md#struct-shared_profile): No docblock yet.
-- [gameplay_movement struct Shared_Hud](../Include/Common/gameplay_movement.md#struct-shared_hud): No docblock yet.
-- [gameplay_movement struct Shared_Shadow](../Include/Common/gameplay_movement.md#struct-shared_shadow): No docblock yet.
-- [gameplay_movement struct Shared_Voice](../Include/Common/gameplay_movement.md#struct-shared_voice): No docblock yet.
+- [gameplay_movement struct Shared_Model](../Include/Common/gameplay_movement.md#struct-shared_model): The head of a level region as body movement reads it.
+- [gameplay_movement struct Shared_StateInfo](../Include/Common/gameplay_movement.md#struct-shared_stateinfo): One movement state of a player: its handlers, flag word and animation.
+- [gameplay_movement struct RegionDamageWord](../Include/Common/gameplay_movement.md#struct-regiondamageword): The death damage and second flag set of a level region, as one word.
+- [gameplay_movement struct Shared_PickupDef](../Include/Common/gameplay_movement.md#struct-shared_pickupdef): Definition of a placed warp entrance: the intelligence record head and its warp settings.
+- [gameplay_movement struct Shared_Pickup](../Include/Common/gameplay_movement.md#struct-shared_pickup): A placed warp entrance actor.
+- [gameplay_movement struct Shared_Profile](../Include/Common/gameplay_movement.md#struct-shared_profile): A player profile as the profile menu reads its quantity.
 - [gameplay_movement strideSound](../Include/Common/gameplay_movement.md#stridesound): Reads the sound value of a word table entry: the low half of the encoded word, sign extended.
 
 ## Include/Common/gameplay_reactions.h

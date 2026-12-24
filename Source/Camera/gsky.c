@@ -1,3 +1,4 @@
+#include "Ai/player_layouts.h"
 #include "Common/viewflags.h"
 #include "Engine/gregion.h"
 #include "Camera/fade_and_color_blend_views.h"
@@ -965,7 +966,7 @@ s32 Gsky_UpdateShakeRecord(s32 waveRecord) {
 void Gsky_GetFloorSurfaceShake(void *gameplayCamera, CVector3 *out) {
     GameplayCamera *o = gameplayCamera;
     f32 value;
-    Shared_Surface *entry;
+    struct RegionSet *entry;
     f32 targetX;
     f32 targetY;
     f32 scale;

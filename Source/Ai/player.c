@@ -1614,7 +1614,7 @@ void Playerai_DrawAimHud(Player *player, void *view) {
     if (player->controllerMode == 0) {
         return;
     }
-    if (player->profile5D8->remote == 1 && g_gameSettings.counters.m_bFragTagOn != 0) {
+    if (player->profile->bonus == 1 && g_gameSettings.counters.m_bFragTagOn != 0) {
         return;
     }
     if (player->pose == 39) {
@@ -2578,7 +2578,7 @@ block_25:
             player->stick *= g_playerClimbSpeedDamping;
             player->lateralSpeed *= g_playerClimbSpeedDamping;
             game = &g_gameSettings;
-            if ((game->local != 0) && ((player->profile5D8->remote != 1) || (game->fragTagEnabled == 0))) {
+            if ((game->local != 0) && ((player->profile->bonus != 1) || (game->fragTagEnabled == 0))) {
                 surfaceFlagsOrActorKind = player->movementFlags;
                 if (surfaceFlagsOrActorKind & 0x200) {
                     SoundElement_PlaySoundAtPosition(g_playerClimbStepSound, body->pos, 0, -1);
@@ -6906,7 +6906,7 @@ void Playerai_RecoverOutOfBoundsActor(Player *player, LevelActor *actor) {
     void *actorModelEntryResult;
 
     actorModelEntryResult = InstHdr_FindActorModelEntry(actor);
-    if ((actorModelEntryResult != 0) && (((Shared_Surface *)actorModelEntryResult)->flags & 0x4000)) {
+    if ((actorModelEntryResult != 0) && (((struct RegionSet *)actorModelEntryResult)->flags & 0x4000)) {
         actor->position1.y = 0;
     } else if (actor->position0.y < (g_sceneMinimumActorHeight - g_playerOutOfBoundsAndMarkerHeightConstants)) {
         Player_PlacePlayerAtSpawnPoint(player, player->model, 0, 0);

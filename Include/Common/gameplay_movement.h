@@ -2,15 +2,19 @@
 #define COMMON_GAMEPLAY_MOVEMENT_H
 #include "types.h"
 #include "Common/sharedplayer.h"
+#include "Common/level_actor.h"
 /* Shared records retained from origin/legacy include/shared and Player_UpdateBodyMovementAndActions_GameplayMovement.c. */
 
 typedef struct Shared_Model Shared_Model;
 /**
- * @behavior Minimal model record exposing the flag half word that body movement reads.
+ * The head of a level region as body movement reads it.
+ * @behavior The flags MUST select how movement treats the region.
  */
 struct Shared_Model {
-    u16 reservedWord; /* +0x0: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    u16 flags; /* +0x2: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
+    /** Region set of the region. @behavior MUST select the region attributes. */
+    u16 kind;
+    /** Region flag bits. @behavior Movement MUST test them for the standing region. */
+    u16 flags;
 };
 
 
@@ -22,133 +26,98 @@ struct Shared_Model {
 
 typedef struct Shared_StateInfo Shared_StateInfo;
 /**
- * @behavior Movement state descriptor holding the update callback and the pointer to the flag word of that state.
+ * One movement state of a player: its handlers, flag word and animation.
+ * @behavior Entering a state MUST run its enter handler and then load its sequence flags and animation.
  */
 struct Shared_StateInfo {
-    s32 reservedWord; /* +0x0: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    void (*update)(void *, void *); /* +0x4: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    s32 * flags; /* +0x8: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    s32 pad0C[3]; /* +0xC: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
+    /** Entry handler. @behavior MUST run when the state is entered, unless null. */
+    void (*enter)(void *, void *);
+    /** Frame handler. @behavior MUST run each frame in the state, unless null. */
+    void (*update)(void *, void *);
+    /** Flag word of the state. @behavior Movement MAY change its bits. */
+    s32 *flags;
+    /** Sequence flags of the state. @behavior MUST be loaded when the state is entered. */
+    s32 sequenceFlags;
+    /** Animation of the state. @behavior Zero MUST keep the current animation. */
+    s32 animation;
+    /** Sixth word of a table entry, not decoded. @behavior MUST keep the entry 24 bytes long. */
+    s32 pad14;
 };
 
 
-typedef struct Shared_Surface Shared_Surface;
 /**
- * @behavior Partial view of a surface the player stands on, exposing its timer, flags, item, sound and secondary flags.
+ * The death damage and second flag set of a level region, as one word.
+ * @behavior The word test MUST see the second flag set in its low half.
  */
-struct Shared_Surface {
-    char pad0[0x28];
-    f32 timer; /* +0x28: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    char pad2C[0x18];
-    s32 flags; /* +0x44: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    char pad48[0x4];
-    u16 item; /* +0x4C: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    u16 pad4E; /* +0x4E: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    union {
-        struct {
-            u16 sound; /* +0x50: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-            u16 flags52; /* 0x52 */
-        };
-        u32 surfaceWord; /* 0x50: the whole word the player camera tests for ground that stops the view turning */
-    };
-};
+typedef union RegionDamageWord {
+    /** The whole word. @behavior View turning MUST test it in one load. */
+    u32 word;
+    /** The two region fields. @behavior MUST follow the region attribute order. */
+    struct {
+        /** Damage the region deals. @behavior MUST match the region attributes. */
+        u16 deathHitPoints;
+        /** Second flag set. @behavior MUST match the region attributes. */
+        u16 flags2;
+    } fields;
+} RegionDamageWord;
 
 
 typedef struct Shared_PickupDef Shared_PickupDef;
 /**
- * @behavior Pickup definition holding the flags, pickup radius and item identifier shared by all pickups of one kind.
+ * Definition of a placed warp entrance: the intelligence record head and its warp settings.
+ * @behavior A player within the collision radius MUST be moved to the destination.
  */
 struct Shared_PickupDef {
-    s32 pad0; /* +0x0: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    s32 flags; /* +0x4: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    char pad8[0x10];
-    f32 radius; /* +0x18: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    s32 pad1C; /* +0x1C: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    s32 item; /* +0x20: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
+    /** Intelligence type. @behavior MUST select the settings layout. */
+    s32 kind;
+    /** Intelligence flags. @behavior Bit 2 MUST disable the entrance. */
+    s32 flags;
+    /** Squared level of detail distance. @behavior MUST match the intelligence record. */
+    f32 lodDistanceSquared;
+    /** Definition id. @behavior MUST match the intelligence record. */
+    s16 id;
+    /** Model. @behavior MUST match the intelligence record. */
+    u8 model;
+    /** Second model. @behavior MUST match the intelligence record. */
+    u8 secondModel;
+    /** Shadow model. @behavior MUST match the intelligence record. */
+    u8 shadowModel;
+    /** Second shadow model. @behavior MUST match the intelligence record. */
+    u8 secondShadowModel;
+    /** Texture. @behavior MUST match the intelligence record. */
+    u8 texture;
+    /** Warp flags. @behavior MUST match the warp entrance record. */
+    s32 warpFlags;
+    /** Collision radius. @behavior A player closer than this MUST warp. */
+    f32 radius;
+    /** Collision height. @behavior MUST match the warp entrance record. */
+    f32 height;
+    /** Destination id. @behavior MUST name the placement the player is moved to. */
+    s32 item;
 };
 
 
 typedef struct Shared_Pickup Shared_Pickup;
 /**
- * @behavior Placed pickup instance holding its world position and a pointer to its pickup definition.
+ * A placed warp entrance actor.
+ * @behavior Its definition MUST be read as a warp entrance definition.
  */
 struct Shared_Pickup {
-    char pad0[0x8];
-    CVector3 pos; /* +0x8: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    s32 pad14; /* +0x14: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    struct Shared_PickupDef * def; /* +0x18: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
+    /** The level actor. @behavior Its position MUST be compared with the player. */
+    LevelActor actor;
 };
-
-
-typedef struct Shared_CharInfo Shared_CharInfo;
-/**
- * @behavior Character table entry holding the sound identifier, ammo count and the signed or unsigned next index.
- */
-struct Shared_CharInfo {
-    s32 pad0; /* +0x0: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    u16 sound; /* +0x4: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    s16 pad6; /* +0x6: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    s16 ammo; /* +0x8: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    s16 padA; /* +0xA: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    union {
-        struct {
-            s16 next_s; /* +0xC: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-        } viewC_0;
-        struct {
-            u16 next_u; /* +0xC: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-        } viewC_1;
-    } viewsC;
-    char padE[0x2];
-};
-
-
 
 
 typedef struct Shared_Profile Shared_Profile;
 /**
- * @behavior Partial view of a player profile, exposing team, controller flag, quantity, remote flag and counts.
+ * A player profile as the profile menu reads its quantity.
+ * @behavior The menu MUST show the profile quantity.
  */
 struct Shared_Profile {
-    char pad0[0x81];
-    u8 team; /* +0x81: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    u8 controllerFlag; /* 0x82 */
-    u8 quantity; /* 0x83: menu player quantity */
-    char pad84[0xB];
-    u8 remote; /* +0x8F: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    char pad90[0x4];
-    u8 counts; /* +0x94: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-};
-
-
-typedef struct Shared_Hud Shared_Hud;
-/**
- * @behavior Partial view of a player HUD record, exposing the score and bonus values.
- */
-struct Shared_Hud {
-    char pad0[0x120];
-    s32 score; /* +0x120: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    u16 pad124; /* +0x124: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    u16 bonus; /* +0x126: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-};
-
-
-typedef struct Shared_Shadow Shared_Shadow;
-/**
- * @behavior Partial view of a shadow record that exposes its world position.
- */
-struct Shared_Shadow {
-    char pad0[0x8];
-    CVector3 pos; /* +0x8: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-};
-
-
-typedef struct Shared_Voice Shared_Voice;
-/**
- * @behavior Partial view of a voice record that exposes the sound bank index.
- */
-struct Shared_Voice {
-    char pad0[0x10];
-    s32 bank; /* +0x10: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
+    /** Profile bytes read through the full profile record. @behavior MUST precede the quantity. */
+    u8 pad0[0x83];
+    /** Selected quantity. @behavior MUST select the menu label. */
+    u8 quantity;
 };
 
 

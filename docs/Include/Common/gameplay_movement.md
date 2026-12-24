@@ -14,11 +14,11 @@ Source: `Include/Common/gameplay_movement.h`
 struct Shared_Model
 ```
 
-No docblock yet.
+The head of a level region as body movement reads it.
 
 Behavior:
 
-- Minimal model record exposing the flag half word that body movement reads.
+- The flags MUST select how movement treats the region.
 
 ### struct Shared_StateInfo
 
@@ -26,23 +26,23 @@ Behavior:
 struct Shared_StateInfo
 ```
 
-No docblock yet.
+One movement state of a player: its handlers, flag word and animation.
 
 Behavior:
 
-- Movement state descriptor holding the update callback and the pointer to the flag word of that state.
+- Entering a state MUST run its enter handler and then load its sequence flags and animation.
 
-### struct Shared_Surface
+### struct RegionDamageWord
 
 ```c
-struct Shared_Surface
+struct RegionDamageWord
 ```
 
-No docblock yet.
+The death damage and second flag set of a level region, as one word.
 
 Behavior:
 
-- Partial view of a surface the player stands on, exposing its timer, flags, item, sound and secondary flags.
+- The word test MUST see the second flag set in its low half.
 
 ### struct Shared_PickupDef
 
@@ -50,11 +50,11 @@ Behavior:
 struct Shared_PickupDef
 ```
 
-No docblock yet.
+Definition of a placed warp entrance: the intelligence record head and its warp settings.
 
 Behavior:
 
-- Pickup definition holding the flags, pickup radius and item identifier shared by all pickups of one kind.
+- A player within the collision radius MUST be moved to the destination.
 
 ### struct Shared_Pickup
 
@@ -62,23 +62,11 @@ Behavior:
 struct Shared_Pickup
 ```
 
-No docblock yet.
+A placed warp entrance actor.
 
 Behavior:
 
-- Placed pickup instance holding its world position and a pointer to its pickup definition.
-
-### struct Shared_CharInfo
-
-```c
-struct Shared_CharInfo
-```
-
-No docblock yet.
-
-Behavior:
-
-- Character table entry holding the sound identifier, ammo count and the signed or unsigned next index.
+- Its definition MUST be read as a warp entrance definition.
 
 ### struct Shared_Profile
 
@@ -86,47 +74,11 @@ Behavior:
 struct Shared_Profile
 ```
 
-No docblock yet.
+A player profile as the profile menu reads its quantity.
 
 Behavior:
 
-- Partial view of a player profile, exposing team, controller flag, quantity, remote flag and counts.
-
-### struct Shared_Hud
-
-```c
-struct Shared_Hud
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a player HUD record, exposing the score and bonus values.
-
-### struct Shared_Shadow
-
-```c
-struct Shared_Shadow
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a shadow record that exposes its world position.
-
-### struct Shared_Voice
-
-```c
-struct Shared_Voice
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a voice record that exposes the sound bank index.
+- The menu MUST show the profile quantity.
 
 ## Functions
 
@@ -148,6 +100,6 @@ Returns: The sound value of the entry.
 
 ## Related
 
-- Uses: [level_placement](level_placement.md), [shared_scratch](shared_scratch.md), [sharedplayer](sharedplayer.md), [types](../types.md)
+- Uses: [level_actor](level_actor.md), [level_placement](level_placement.md), [shared_scratch](shared_scratch.md), [sharedplayer](sharedplayer.md), [types](../types.md)
 - Used By: [polycol_tracegeometry](../Engine/Unicol/Polycol/polycol_tracegeometry.md)
 - Related Blobs: none
