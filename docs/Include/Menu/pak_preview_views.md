@@ -14,11 +14,11 @@ Source: `Include/Menu/pak_preview_views.h`
 struct PakPreview
 ```
 
-The pak preview block g_controllerPakSnapshotPayload: a position, a packed value and the colour depth.
+The start of a saved snapshot as the pak menu previews it: time, player and world values.
 
 Behavior:
 
-- Holds the preview image data a pak snapshot saves, its position, packed value, handle and colour depth.
+- The pak menu MUST read preview text from the loaded snapshot without changing it.
 
 ## Functions
 

@@ -14,11 +14,11 @@ Source: `Include/Common/menu_options_and_results.h`
 struct OptionsCommitContext
 ```
 
-No docblock yet.
+Widgets and state of the options screen.
 
 Behavior:
 
-- Widgets and state read when the options menu commits, including the gamma slider and the blood mode, two player screen and resolution lists.
+- Committing MUST copy each widget selection into the game settings.
 
 ### struct CompactOptionsCommitContext
 
@@ -26,11 +26,11 @@ Behavior:
 struct CompactOptionsCommitContext
 ```
 
-No docblock yet.
+Widgets of the compact options screen.
 
 Behavior:
 
-- Compact set of widgets read when options commit, with the gamma slider, blood mode list, resolution list and a flag word.
+- Committing MUST copy each widget selection into the game settings.
 
 ### enum MatchEnd
 
@@ -38,7 +38,11 @@ Behavior:
 enum MatchEnd
 ```
 
-No docblock yet.
+Reason a match ended.
+
+Behavior:
+
+- The results screens MUST report the reason that ended the match.
 
 ## Functions
 

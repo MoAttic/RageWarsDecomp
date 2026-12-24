@@ -14,11 +14,11 @@ Source: `Include/Common/stagepreset.h`
 struct StagePreset
 ```
 
-No docblock yet.
+Stage entry of the match being set up: recorded flag, seven opponents, score, limit, time and laps.
 
 Behavior:
 
-- Stage entry of the match being set up, holding recorded flag, seven opponent records, score, limit, time and laps. One record serves frontend, results and in-game readers.
+- One record MUST serve the frontend, results and in game readers.
 
 ### struct LevelChallenge
 
@@ -26,11 +26,11 @@ Behavior:
 struct LevelChallenge
 ```
 
-No docblock yet.
+Head of a level challenge record: title, opponent character and starting weapons.
 
 Behavior:
 
-- Head of a level's challenge record, holding its title index, the opponent's character key and the starting weapon item ids.
+- Challenge setup MUST equip the listed weapons.
 
 ## Functions
 

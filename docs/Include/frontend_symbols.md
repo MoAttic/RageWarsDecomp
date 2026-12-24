@@ -14,11 +14,11 @@ Source: `Include/frontend_symbols.h`
 struct CollisionInfoSlot
 ```
 
-One 32-byte collision slot: the 28-byte collision response followed by 4 bytes the setup table never reads.
+A 32 byte slot holding one collision response.
 
 Behavior:
 
-- The setup table keeps each collision response in a 32 byte slot, and the last four bytes are never read.
+- Sweeps MUST write only the response.
 
 ## Functions
 

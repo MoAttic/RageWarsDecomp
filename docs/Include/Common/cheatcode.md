@@ -14,11 +14,11 @@ Source: `Include/Common/cheatcode.h`
 struct CheatCode
 ```
 
-No docblock yet.
+One cheat code with its label, flags and sound.
 
 Behavior:
 
-- Describes one cheat code with a pointer to its code sequence, its flags and the sound played when it is entered.
+- An entered code MUST apply the flags and play the sound.
 
 ### struct MenuPointerEntry
 
@@ -26,11 +26,11 @@ Behavior:
 struct MenuPointerEntry
 ```
 
-No docblock yet.
+A cheat record seen from its label: the records are offset by one word.
 
 Behavior:
 
-- Holds one menu table entry made of a pointer followed by three padding words.
+- Label lookups MUST step by the record size.
 
 ### struct EncodedTextEntry
 
@@ -38,11 +38,11 @@ Behavior:
 struct EncodedTextEntry
 ```
 
-No docblock yet.
+State of the encoded text entry editor, followed by its text table.
 
 Behavior:
 
-- Holds the header of an encoded text entry editor with a value, a blink timer and a count, followed by the text table.
+- The editor MUST keep the count within the buffer.
 
 ## Functions
 

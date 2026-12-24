@@ -9,29 +9,15 @@ extern char g_pakNoteDeleteSucceededDialogResource[];
 
 extern char *g_pakRankScoreTitles[12];
 
-
 struct PakPromptContext;
-
 
 extern s32 g_pakProfileLoadActive;
 
-
-struct Messages;
-/**
- * @behavior Overlays a message block to expose the text buffer that begins at offset 0x554.
- */
-struct Messages {
-    char pad0[0x554];
-    char text[1];
-};
-typedef struct Messages Messages;
 extern s32 g_pakMenuPromptAccepted;
 
 extern s32 g_pakSaveMenuActiveDe;
 
-
 extern s32 g_pakRequestLatched;
-
 
 struct PakPromptContext;
 
@@ -47,19 +33,11 @@ struct PakPromptContext;
 
 struct PakPromptContext;
 
-
-
-
-
-
-
 extern s32 g_pakProfileLoadMode_de;
 
 struct PakNoteBrowserContext;
 
-
 extern int g_pakAlternatePromptEnabled;
-
 
 extern s32 g_pakUsable;
 
@@ -69,23 +47,15 @@ extern int g_controllerPakOverwriteNoteIndex;
 
 extern char g_pakNoteDeleteFailedDialogResource[];
 
-
-
 extern s32 g_introSelectedItem;
 
 extern s32 g_pakNoteTitleSelector;
-
-
-
 
 struct PakNoteTextEntry;
 
 extern char *g_pakProfileGameNameFixed;
 
-
 extern s32 g_pakProbeRequested;
-
-
 
 struct PlayerSavedProfileOwner;
 

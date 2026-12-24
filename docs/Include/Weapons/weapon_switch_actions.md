@@ -14,11 +14,11 @@ Source: `Include/Weapons/weapon_switch_actions.h`
 struct SourceWeaponApplyScaledSideYaw
 ```
 
-Source field of the side yaw.
+The yaw source of a weapon event, seen up to its speed.
 
 Behavior:
 
-- The side yaw reads the source speed through this layout.
+- The side yaw MUST be scaled from this speed.
 
 ### struct Event
 
@@ -26,11 +26,11 @@ Behavior:
 struct Event
 ```
 
-Side yaw event.
+A side yaw event of a weapon.
 
 Behavior:
 
-- The side yaw reads the event's side and its source through this layout.
+- The yaw MUST apply only when the side suits the weapon class.
 
 ## Functions
 

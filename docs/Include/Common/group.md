@@ -14,11 +14,11 @@ Source: `Include/Common/group.h`
 struct GameState
 ```
 
-No docblock yet.
+The busy and paused flags of the game state block.
 
 Behavior:
 
-- Partial view of the game state exposing the busy flag at its start and the paused flag.
+- The cinema MUST NOT advance while either flag is set.
 
 ## Functions
 

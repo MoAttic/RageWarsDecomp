@@ -186,7 +186,6 @@
   - [player_action_and_pose_views](Include/Common/player_action_and_pose_views.md): 4 types, 0 functions
   - [player_item_inventory](Include/Common/player_item_inventory.md): 1 type, 0 functions
   - [player_join_requests](Include/Common/player_join_requests.md): 4 types, 0 functions
-  - [player_message_menu](Include/Common/player_message_menu.md): 1 type, 0 functions
   - [player_pool_and_inode_cache_views](Include/Common/player_pool_and_inode_cache_views.md): 3 types, 0 functions
   - [player_score_table](Include/Common/player_score_table.md): 4 types, 0 functions
   - [probe](Include/Common/probe.md): 7 types, 0 functions
@@ -243,7 +242,6 @@
   - [virtual_pager](Include/Common/virtual_pager.md): 8 types, 0 functions
   - [weapon_marker_and_profile_views](Include/Common/weapon_marker_and_profile_views.md): 5 types, 0 functions
   - [weapon_unlock_presets](Include/Common/weapon_unlock_presets.md): 2 types, 0 functions
-  - [widget_texture_retention](Include/Common/widget_texture_retention.md): 1 type, 0 functions
   - [widget_tree](Include/Common/widget_tree.md): 11 types, 0 functions
   - [world](Include/Common/world.md): 9 types, 0 functions
   - [worldsortentry](Include/Common/worldsortentry.md): 5 types, 0 functions

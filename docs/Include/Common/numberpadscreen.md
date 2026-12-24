@@ -14,11 +14,11 @@ Source: `Include/Common/numberpadscreen.h`
 struct Meter
 ```
 
-No docblock yet.
+A menu fade meter and the widget that draws it.
 
 Behavior:
 
-- Holds a menu meter with its amount, done and falling state and the flicker widget that draws the bar.
+- Each step MUST move the amount toward its end.
 
 ### struct NumberPadScreen
 
@@ -26,11 +26,11 @@ Behavior:
 struct NumberPadScreen
 ```
 
-No docblock yet.
+The extra options screen with its option lists and number pad.
 
 Behavior:
 
-- Holds the number pad dialog with its window, list, four buttons, keypad widget, entry length, mode, value and cursor.
+- The screen MUST apply a code only once all digits are entered.
 
 ## Functions
 

@@ -14,11 +14,11 @@ Source: `Include/Texture/archive_image_records.h`
 struct ImageHeader
 ```
 
-Header of an image.
+Header of an archived image with its pixel data behind it.
 
 Behavior:
 
-- Texture code reads the shifts, scale, size, format and data of the image through this layout.
+- Sprite setup MUST size a sprite from this header.
 
 ## Functions
 

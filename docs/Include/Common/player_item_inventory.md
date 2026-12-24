@@ -14,11 +14,11 @@ Source: `Include/Common/player_item_inventory.h`
 struct Flagged
 ```
 
-No docblock yet.
+The third entry of a built menu, counted from its first entry.
 
 Behavior:
 
-- Overlays an object record to expose the 32 bit flag word at offset 0x58.
+- Availability updates MUST set or clear the enabled bit of that entry.
 
 ## Functions
 
@@ -28,6 +28,6 @@ None.
 
 ## Related
 
-- Uses: [aiprofile](aiprofile.md), [player_menu_records](../Frontend/player_menu_records.md), [types](../types.md)
+- Uses: [aiprofile](aiprofile.md), [player_menu_records](../Frontend/player_menu_records.md), [built_menu](../Menu/built_menu.md), [types](../types.md)
 - Used By: [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md), [initial](../../Source/Multi/initial.md)
 - Related Blobs: none

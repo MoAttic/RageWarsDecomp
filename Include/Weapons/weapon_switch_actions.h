@@ -19,22 +19,27 @@ extern float g_weaponFireInitialValue;
 
 struct SourceWeaponApplyScaledSideYaw;
 /**
- * Source field of the side yaw.
- * @behavior The side yaw reads the source speed through this layout.
+ * The yaw source of a weapon event, seen up to its speed.
+ * @behavior The side yaw MUST be scaled from this speed.
  */
 struct SourceWeaponApplyScaledSideYaw {
+    /** Actor members before the speed. @behavior Readers MUST NOT use this member. */
     char pad[0x294];
+    /** Yaw speed. @behavior MAY be negative. */
     float speed;
 };
 struct Event;
 struct SourceWeaponApplyScaledSideYaw;
 /**
- * Side yaw event.
- * @behavior The side yaw reads the event's side and its source through this layout.
+ * A side yaw event of a weapon.
+ * @behavior The yaw MUST apply only when the side suits the weapon class.
  */
 struct Event {
-    int reservedWord;
+    /** Leading word the yaw handlers skip. @behavior The handlers MUST NOT read it. */
+    int unusedHead;
+    /** Side of the event. @behavior MUST select the yaw direction. */
     int side;
+    /** Source of the speed. @behavior MUST NOT be null. */
     struct SourceWeaponApplyScaledSideYaw *source;
 };
 
@@ -44,29 +49,21 @@ extern float g_weaponSpinPositiveOutputScale;
 
 extern float g_weaponSpinPositiveFeedbackScale;
 
-
-
 extern float g_chargedAlternateScreenMessageDuration;
 
 extern float g_weaponTriggerStunThreshold;
 
 extern void Weaponai_ApplyWeaponSwitch(void *part, void *body);
 
-
-
 struct Event;
 typedef struct Event Event;
-
 
 extern s32 Weapon_IsSpecialSwitchGroup(s32 weaponId);
 
 struct Player;
 struct WeaponFireState;
 
-
 extern float g_spinWeaponChargeRateScale;
-
-
 
 extern float g_weaponPermissionNoticeDuration;
 
@@ -83,7 +80,6 @@ extern void Weapon_DrawWeaponLookupModel(void *actor, struct Dest *weaponState, 
 extern float g_chargedAlternatePlayerViewMessageDuration;
 
 extern void Weaponai_InitializeSwitchAndRequestIdle(void *actor, void *weaponFireState);
-
 
 extern void Playerai_StartPrimaryAttachedSound(struct Player *actor, s32 soundId);
 extern float g_playerSwimConstants;

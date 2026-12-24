@@ -14,11 +14,11 @@ Source: `Include/Pickup/pickup_definitions.h`
 struct PickupIds
 ```
 
-Identity of a power-up or weapon pickup: the item id, its sound, the weapon slot it feeds and the argument it carries.
+Identity of a power up or weapon pickup.
 
 Behavior:
 
-- A power up or weapon pickup is identified by its item id, sound, weapon slot and argument.
+- Collection MUST use the item id to select the record.
 
 ### struct PickupShortIds
 
@@ -30,7 +30,7 @@ Identity of a health or special pickup.
 
 Behavior:
 
-- A health or special pickup is identified by its item id and sound.
+- Collection MUST use the item id to select the record.
 
 ### struct PickupPowerupDefinition
 
@@ -38,11 +38,11 @@ Behavior:
 struct PickupPowerupDefinition
 ```
 
-The `label` of each record is the address of its screen text; `handler` words are the addresses of the functions that apply the pickup (called as handler(actor, record)).
+A power up pickup: screen text, identity, flags and handler.
 
 Behavior:
 
-- A power up pickup gives its screen text, identity, flags and the handler that applies it.
+- Collecting it MUST run the handler.
 
 ### struct PickupWeaponDefinition
 
@@ -50,11 +50,11 @@ Behavior:
 struct PickupWeaponDefinition
 ```
 
-One weapon pickup definition.
+A weapon pickup: screen text, identity and handler.
 
 Behavior:
 
-- A weapon pickup gives its screen text, identity and the handler that applies it.
+- Collecting it MUST run the handler.
 
 ### struct PickupHealthDefinition
 
@@ -62,11 +62,11 @@ Behavior:
 struct PickupHealthDefinition
 ```
 
-One health pickup definition.
+A health pickup: screen text, identity, values and handler.
 
 Behavior:
 
-- A health pickup gives its screen text, identity, values and the handler that applies it.
+- Collecting it MUST run the handler.
 
 ### struct PickupSpecialDefinition
 
@@ -74,11 +74,11 @@ Behavior:
 struct PickupSpecialDefinition
 ```
 
-One special pickup definition.
+A special pickup: screen text, identity and handler.
 
 Behavior:
 
-- A special pickup gives its screen text, identity and the handler that applies it.
+- Collecting it MUST run the handler.
 
 ## Functions
 

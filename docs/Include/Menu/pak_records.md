@@ -14,11 +14,11 @@ Source: `Include/Menu/pak_records.h`
 struct EntryPakCreateMenuFromParameters
 ```
 
-One 0x24 byte menu entry that leads with its type.
+One 0x24 byte menu item of a pak dialog, in menu item layout.
 
 Behavior:
 
-- Gives pak menu creation the type of each entry in a dialog.
+- Menu creation MUST build one entry from each item.
 
 ## Functions
 

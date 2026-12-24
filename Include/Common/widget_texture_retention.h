@@ -6,23 +6,17 @@ extern void Node_InitializeResourceState(void);
 
 extern s16 Node_GetResourceLanguageCount(void);
 
-
 extern void Node_ReleaseUnretainedTextureEntries(void);
 
 extern void Node_ClearResourceInitializationFlag(void);
-
 
 extern short Node_GetFontVerticalOffset(int index);
 
 extern int Node_ReturnOne(void);
 
-
-
 extern int Node_ReturnConstantOne(void);
 
 extern void Node_AcquireAllResourceTextures(void);
-
-
 
 extern short Node_GetFontLineHeight(int index);
 
@@ -39,18 +33,9 @@ extern signed char Node_GetFontCharacterPhysicalWidth(int entry, int index);
 
 extern short g_frontendResourceLanguageCount;
 
-
 extern short Node_GetFontLetterSpacing(int index);
 
 struct ManagerFrontendReleaseAllChunkImages;
-/**
- * @behavior Partial view of the frontend image manager exposing its chunk image count and its mode word at offset 0x34.
- */
-struct ManagerFrontendReleaseAllChunkImages {
-    short count;
-    char pad2[0x32];
-    int mode;
-};
 
 extern signed char Node_GetFontCharacterHeight(int entry, int index);
 

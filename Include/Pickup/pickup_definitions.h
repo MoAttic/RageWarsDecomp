@@ -9,67 +9,92 @@ struct PickupPowerupDefinition;
 struct PickupSpecialDefinition;
 struct PickupWeaponDefinition;
 /**
- * Identity of a power-up or weapon pickup: the item id, its sound, the weapon slot it feeds and the argument it carries.
- * @behavior A power up or weapon pickup is identified by its item id, sound, weapon slot and argument.
+ * Identity of a power up or weapon pickup.
+ * @behavior Collection MUST use the item id to select the record.
  */
 typedef struct PickupIds {
+    /** Item id. @behavior MUST identify the pickup. */
     s16 id;
+    /** Pickup sound. @behavior MUST be played on collection. */
     s16 sound;
+    /** Extra callback or effect id. @behavior MAY be zero. */
     s16 callback;
-    s16 reserved;
+    /** Halfword no code reads. @behavior Handlers MUST NOT depend on it. */
+    s16 unusedAfterCallback;
+    /** Weapon slot fed. @behavior MUST name a weapon slot. */
     s16 slot;
+    /** Argument of the handler. @behavior MAY be read by the handler. */
     s16 argument;
 } PickupIds;
 
 /**
  * Identity of a health or special pickup.
- * @behavior A health or special pickup is identified by its item id and sound.
+ * @behavior Collection MUST use the item id to select the record.
  */
 typedef struct PickupShortIds {
+    /** Item id. @behavior MUST identify the pickup. */
     s16 id;
+    /** Pickup sound. @behavior MUST be played on collection. */
     s16 sound;
-    s16 reserved[2];
+    /** Extra callback or effect id. @behavior MAY be zero. */
+    s16 callback;
+    /** Halfword no code reads. @behavior Readers MUST NOT depend on it. */
+    s16 unusedAfterCallback;
 } PickupShortIds;
 
 /**
- * The `label` of each record is the address of its screen text; `handler` words are the addresses of the functions that apply the pickup (called as handler(actor, record)).
- * @behavior A power up pickup gives its screen text, identity, flags and the handler that applies it.
+ * A power up pickup: screen text, identity, flags and handler.
+ * @behavior Collecting it MUST run the handler.
  */
 typedef struct PickupPowerupDefinition {
+    /** Address of the screen text. @behavior MUST be shown on collection. */
     u32 label;
+    /** Item identity. @behavior MUST be unique among power ups. */
     PickupIds ids;
+    /** Powerup bits. @behavior The handler MUST apply them. */
     u32 flags;
+    /** Address of the apply function. @behavior MUST be called with the actor and record. */
     u32 handler;
 } PickupPowerupDefinition;
 
 /**
- * One weapon pickup definition.
- * @behavior A weapon pickup gives its screen text, identity and the handler that applies it.
+ * A weapon pickup: screen text, identity and handler.
+ * @behavior Collecting it MUST run the handler.
  */
 typedef struct PickupWeaponDefinition {
+    /** Address of the screen text. @behavior MUST be shown on collection. */
     u32 label;
+    /** Item identity. @behavior MUST be unique among weapons. */
     PickupIds ids;
+    /** Address of the apply function. @behavior MUST be called with the actor and record. */
     u32 handler;
 } PickupWeaponDefinition;
 
 /**
- * One health pickup definition.
- * @behavior A health pickup gives its screen text, identity, values and the handler that applies it.
+ * A health pickup: screen text, identity, values and handler.
+ * @behavior Collecting it MUST run the handler.
  */
 typedef struct PickupHealthDefinition {
+    /** Address of the screen text. @behavior MUST be shown on collection. */
     u32 label;
+    /** Item identity. @behavior MUST be unique among health items. */
     PickupShortIds ids;
+    /** Health amount and limit. @behavior The handler MUST NOT exceed the limit. */
     u32 values[2];
+    /** Address of the apply function. @behavior MUST be called with the actor and record. */
     u32 handler;
 } PickupHealthDefinition;
 
 /**
- * One special pickup definition.
- * @behavior A special pickup gives its screen text, identity and the handler that applies it.
+ * A special pickup: screen text, identity and handler.
+ * @behavior Collecting it MUST run the handler.
  */
 typedef struct PickupSpecialDefinition {
+    /** Address of the screen text. @behavior MUST be shown on collection. */
     u32 label;
+    /** Item identity. @behavior MUST be unique among special items. */
     PickupShortIds ids;
+    /** Address of the apply function. @behavior MUST be called with the actor and record. */
     u32 handler;
 } PickupSpecialDefinition;
 

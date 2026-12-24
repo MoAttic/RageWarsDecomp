@@ -10,12 +10,14 @@
 #include "Common/ccollisioninfo2_t.h"
 struct CollisionInfoSlot;
 /**
- * One 32-byte collision slot: the 28-byte collision response followed by 4 bytes the setup table never reads.
- * @behavior The setup table keeps each collision response in a 32 byte slot, and the last four bytes are never read.
+ * A 32 byte slot holding one collision response.
+ * @behavior Sweeps MUST write only the response.
  */
 typedef struct CollisionInfoSlot {
+    /** Collision response. @behavior MUST be filled by a sweep. */
     CCollisionInfo2_t info;
-    u8 reserved[4];
+    /** Bytes no code reads. @behavior Readers MUST NOT depend on them. */
+    u8 unusedAfterInfo[4];
 } CollisionInfoSlot;
 extern struct CollisionInfoSlot g_particleCollisionProbeResult[17];
 #if (defined(VERSION_US))

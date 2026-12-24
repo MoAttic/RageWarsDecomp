@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](player_item_inventory.md) | [Up](../../Home.md) | [Next](player_message_menu.md)
+[Prev](player_item_inventory.md) | [Up](../../Home.md) | [Next](player_pool_and_inode_cache_views.md)
 
 # player_join_requests
 

@@ -14,11 +14,11 @@ Source: `Include/Common/note_state.h`
 struct SceneFrameItemReference
 ```
 
-No docblock yet.
+A 32 byte scene frame item reference.
 
 Behavior:
 
-- Holds a 32 byte scene frame item reference as raw bytes.
+- Queues MUST move it as a whole.
 
 ### struct NoteState
 
@@ -26,11 +26,11 @@ Behavior:
 struct NoteState
 ```
 
-No docblock yet.
+Controller Pak directory fields of one note.
 
 Behavior:
 
-- Holds the Controller Pak directory fields of one note: file size, game code, company code, extension name and game name.
+- A note with a zero size MUST be treated as empty.
 
 ## Functions
 

@@ -18,7 +18,7 @@ A 112 byte block of words.
 
 Behavior:
 
-- Collision code copies the block as 28 words.
+- Snapshot code MUST copy it as a whole.
 
 ### struct CollisionSegmentLimit
 
@@ -26,11 +26,11 @@ Behavior:
 struct CollisionSegmentLimit
 ```
 
-Limit value of a collision segment.
+Limit record of a collision segment.
 
 Behavior:
 
-- Collision code reads the limit value through this layout.
+- The projection MUST fade the segment by one minus the limit.
 
 ## Functions
 

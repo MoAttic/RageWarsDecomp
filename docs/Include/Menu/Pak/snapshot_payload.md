@@ -14,11 +14,11 @@ Source: `Include/Menu/Pak/snapshot_payload.h`
 struct PakSnapshotHeader
 ```
 
-A snapshot payload starts with its total length (the last word of that length is the stored checksum), followed by the number of note bytes it saved.
+A snapshot payload starts with its total length, the last word of which is the checksum, then the number of note bytes saved.
 
 Behavior:
 
-- Tells a reader how long a snapshot payload is and how many note bytes it holds.
+- A reader MUST verify both before using the payload.
 
 ### struct PreviewTextValue
 
@@ -26,11 +26,11 @@ Behavior:
 struct PreviewTextValue
 ```
 
-The text value of a pak preview: a halfword shown as a number.
+A saved snapshot up to its respawn health, printed beside a preview.
 
 Behavior:
 
-- Gives the pak menu the number it prints beside a preview.
+- The pak menu MUST show the value as a number.
 
 ### struct ControllerPakPayload
 
@@ -38,11 +38,11 @@ Behavior:
 struct ControllerPakPayload
 ```
 
-The block the Controller Pak menus currently work on. Each reader sees it as one record kind: the raw bytes read from a note, its header, the saved game snapshot, or a preview shown in the menu.
+The block the Controller Pak menus work on, read as bytes, header, snapshot or preview.
 
 Behavior:
 
-- Lets every pak menu step read the same block as raw bytes, a header, a saved snapshot or a preview.
+- Readers MUST choose the view that matches what was loaded.
 
 ## Functions
 

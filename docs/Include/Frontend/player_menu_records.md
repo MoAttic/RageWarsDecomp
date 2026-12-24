@@ -14,11 +14,11 @@ Source: `Include/Frontend/player_menu_records.h`
 struct MenuFrontendUpdatePlayModeMenu
 ```
 
-Partial view of the play mode menu whose list widget pointer sits at offset 0x44.
+Fade widget that a menu screen keeps as its parent menu, in fade widget layout.
 
 Behavior:
 
-- Gives the play mode update access to the list widget it highlights.
+- Screens MUST align their list to the height of the listed widget.
 
 ### struct ControllerInitStatusBytes
 
@@ -26,11 +26,11 @@ Behavior:
 struct ControllerInitStatusBytes
 ```
 
-Four bytes of controller initialization status holding an id, a team and a slot.
+Initialization status of one controller: id, team and slot.
 
 Behavior:
 
-- Reports which id, team and slot a controller took when the player menus initialized it.
+- Controller startup MUST fill all members of a reported controller.
 
 ### struct FrontendKeySlotEntry
 
@@ -38,11 +38,11 @@ Behavior:
 struct FrontendKeySlotEntry
 ```
 
-One 0x70 byte key unlock entry that leads with its key value.
+One 0x70 byte character row seen from its unlock key.
 
 Behavior:
 
-- Lets the unlock screen read the key id of each entry in the key table.
+- Unlock lookups MUST compare the key and MUST step by the row size.
 
 ### struct PlayerRecord
 
@@ -50,11 +50,11 @@ Behavior:
 struct PlayerRecord
 ```
 
-One saved player profile of 400 bytes.
+A 400 byte stride over the saved player profiles.
 
 Behavior:
 
-- Holds a player profile as one block that the profile menus copy to and from the controller pak.
+- Indexing MUST step by one whole profile.
 
 ### struct RecordCMenuProfileUpdateProfileModeLabel
 
@@ -62,11 +62,11 @@ Behavior:
 struct RecordCMenuProfileUpdateProfileModeLabel
 ```
 
-Partial view of a profile record whose mode byte sits at offset 0x7B.
+Head of a player profile up to its control mode.
 
 Behavior:
 
-- Lets the profile menu read the mode that decides which label it shows.
+- The profile menu MUST choose its label from the mode.
 
 ### struct OwnerCMenuProfileUpdateProfileModeLabel
 
@@ -74,11 +74,11 @@ Behavior:
 struct OwnerCMenuProfileUpdateProfileModeLabel
 ```
 
-Partial view of the profile menu whose profile record pointer sits at offset 0x5D8.
+Head of a player record up to its profile pointer.
 
 Behavior:
 
-- Gives the label update access to the profile record the menu currently shows.
+- The profile menu MUST read the profile through this player.
 
 ## Functions
 
@@ -88,6 +88,6 @@ None.
 
 ## Related
 
-- Uses: [types](../types.md)
+- Uses: [level_actor](../Common/level_actor.md), [vector](../Common/vector.md), [types](../types.md)
 - Used By: [player_item_inventory](../Common/player_item_inventory.md), [runtime_declarations](../Common/runtime_declarations.md), [frontend_address_symbols](frontend_address_symbols.md)
 - Related Blobs: none

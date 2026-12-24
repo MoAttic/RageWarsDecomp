@@ -180,6 +180,6 @@ Returns: Pointer to the loaded profile.
 
 ## Related
 
-- Uses: [pak_menu](../Common/pak_menu.md), [pak_profile_load](../Common/pak_profile_load.md), [player_message_menu](../Common/player_message_menu.md), [shared_optionsscreen](../Common/shared_optionsscreen.md)
+- Uses: [pak_menu](../Common/pak_menu.md), [pak_profile_load](../Common/pak_profile_load.md), [shared_optionsscreen](../Common/shared_optionsscreen.md)
 - Used By: [Source/Ai/Devices/movingai](../../Source/Ai/Devices/movingai.md), [cbarrel](../../Source/Ai/cbarrel.md), [Source/Ai/player](../../Source/Ai/player.md), [weaponai](../../Source/Ai/weaponai.md), [Source/Frontend/match](../../Source/Frontend/match.md), [profile](../../Source/Menu/Pak/profile.md), [prompt](../../Source/Menu/Pak/prompt.md), [snapshot](../../Source/Menu/Pak/snapshot.md), [timer](../../Source/Menu/Pak/timer.md), [items](../../Source/Menu/items.md), [Source/Menu/pak](../../Source/Menu/pak.md), [Source/Ovlgame/player](../../Source/Ovlgame/player.md), [pakinterfacescreen](../../Source/Ui/Tsmos/Screens/pakinterfacescreen.md)
 - Related Blobs: none
