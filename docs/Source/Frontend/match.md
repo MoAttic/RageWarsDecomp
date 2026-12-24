@@ -18,13 +18,13 @@ None.
 s32 Match_ClearGermanLoadingHints(void);
 ```
 
-Wraps the two German loading hint buttons.
+Turns the German match menu's two choice widgets into buttons.
 
 Behavior:
 
-- Wraps the two German loading hint buttons so they follow the menu layout.
+- Wraps widgets 469 and 470 of the current menu screen in button widgets, allocating one for each.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Match_HandleMatchMessage
 
@@ -32,13 +32,15 @@ Returns: always zero.
 s32 Match_HandleMatchMessage(void);
 ```
 
-Handles the focused match menu element: to start a match it resets the actor pools, player pool and level resources and sends a menu choice result by controller mode, or it returns the previous owner code, then returns to the previous screen.
+Applies the focused German match menu choice and leaves the menu.
 
 Behavior:
 
-- Acts on the focused match menu element. Starting a match clears the previous game state and reports the choice for the controller mode. Any other element returns to the previous screen.
+- Marks the event handled. The first element, when the screen below is owner 22, resets the actor and player pools, reloads level resources, activates the resource cache if idle, sets stage 8 and replies 20, 10, 15, 10 or 3 for controller modes 0, 1, 2, 3-4 or other; under any other owner it replies 3. The second replies 11 under owner 11, else -1. Both then return to the previous screen.
 
-Returns: always zero.
+Returns: always 0.
+
+Note: Any other focused element does nothing further.
 
 ### Frontend_HandleMatchMenuMessage
 
@@ -46,13 +48,15 @@ Returns: always zero.
 s32 Frontend_HandleMatchMenuMessage(void);
 ```
 
-Handles the focused match menu element: to start a match it resets the actor pools, player pool and level resources and sends a menu choice result by controller mode, or it returns the previous owner code, then returns to the previous screen.
+Applies the focused match menu choice and leaves the menu.
 
 Behavior:
 
-- Acts on the focused match menu element. Starting a match clears the previous game state and reports the choice for the controller mode. Any other element returns to the previous screen.
+- Marks the event handled. The first element, when the screen below is owner 22, resets the actor and player pools, reloads level resources, activates the resource cache if idle, sets stage 8 and replies 20, 10, 15, 10 or 3 for controller modes 0, 1, 2, 3-4 or other; under any other owner it replies 3. The second replies 11 under owner 11, else -1. Both then return to the previous screen.
 
-Returns: always zero.
+Returns: always 0.
+
+Note: Any other focused element does nothing further.
 
 ### Frontend_CloseMatchMenu
 
@@ -60,13 +64,13 @@ Returns: always zero.
 s32 Frontend_CloseMatchMenu(void);
 ```
 
-Sends menu choice result 11 when the previous screen owner is 11, otherwise -1, and returns to the previous screen.
+Cancels the match menu and returns to the screen below.
 
 Behavior:
 
-- Closes the match menu and returns to the screen that opened it, reporting a cancel result to that screen.
+- Marks the event handled, replies 11 when the previous screen owner is 11 and -1 otherwise, then returns to the previous screen.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Match_DispatchEuxMatchMenuEvent
 
@@ -74,21 +78,21 @@ Returns: always zero.
 s32 Match_DispatchEuxMatchMenuEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra);
 ```
 
-Calls the handler of the first match menu row whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+Routes a match menu event to its handler from the match menu table.
 
 Behavior:
 
-- Routes a match menu event to the first row that handles it for this widget. Rows that name the wildcard kind accept any widget.
+- Calls the first row whose event matches and whose actor kind is the widget's resource id or the 30000 wildcard; the handler's side effects apply. A null handler ends the table.
 
 Parameters:
 
-- `eventObject`: widget the event targets.
+- `eventObject`: widget the event targets; MUST NOT be null when a row matches the event.
 - `eventId`: event identifier to match.
-- `eventPayload`: first event argument passed to the handler.
-- `eventValue`: second event argument passed to the handler.
-- `eventExtra`: third event argument passed to the handler.
+- `eventPayload`: first event argument, passed through.
+- `eventValue`: second event argument, passed through.
+- `eventExtra`: third event argument, passed through.
 
-Returns: the handler's result, or zero when none matches.
+Returns: the handler's result, or 0 when no row matches.
 
 ### Frontend_DispatchMatchMenuEvent
 
@@ -96,21 +100,21 @@ Returns: the handler's result, or zero when none matches.
 s32 Frontend_DispatchMatchMenuEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra);
 ```
 
-Calls the handler of the first match menu row whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+Routes a match menu event to its handler from the match menu table.
 
 Behavior:
 
-- Routes a match menu event to the first row that handles it for this widget. Rows that name the wildcard kind accept any widget.
+- Calls the first row whose event matches and whose actor kind is the widget's resource id or the 30000 wildcard; the handler's side effects apply. A null handler ends the table.
 
 Parameters:
 
-- `eventObject`: widget the event targets.
+- `eventObject`: widget the event targets; MUST NOT be null when a row matches the event.
 - `eventId`: event identifier to match.
-- `eventPayload`: first event argument passed to the handler.
-- `eventValue`: second event argument passed to the handler.
-- `eventExtra`: third event argument passed to the handler.
+- `eventPayload`: first event argument, passed through.
+- `eventValue`: second event argument, passed through.
+- `eventExtra`: third event argument, passed through.
 
-Returns: the handler's result, or zero when none matches.
+Returns: the handler's result, or 0 when no row matches.
 
 ### Menu_DispatchGermanMatchMenuEvent
 
@@ -118,21 +122,21 @@ Returns: the handler's result, or zero when none matches.
 s32 Menu_DispatchGermanMatchMenuEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra);
 ```
 
-Calls the handler of the first German match menu row whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+Routes a match menu event to its handler from the German match menu table.
 
 Behavior:
 
-- Routes a match menu event to the first row of the German table that handles it for this widget. Rows that name the wildcard kind accept any widget.
+- Calls the first row whose event matches and whose actor kind is the widget's resource id or the 30000 wildcard; the handler's side effects apply. A null handler ends the table.
 
 Parameters:
 
-- `eventObject`: widget the event targets.
+- `eventObject`: widget the event targets; MUST NOT be null when a row matches the event.
 - `eventId`: event identifier to match.
-- `eventPayload`: first event argument passed to the handler.
-- `eventValue`: second event argument passed to the handler.
-- `eventExtra`: third event argument passed to the handler.
+- `eventPayload`: first event argument, passed through.
+- `eventValue`: second event argument, passed through.
+- `eventExtra`: third event argument, passed through.
 
-Returns: the handler's result, or zero when none matches.
+Returns: the handler's result, or 0 when no row matches.
 
 ### Match_DispatchEuMatchMenuEvent
 
@@ -140,21 +144,21 @@ Returns: the handler's result, or zero when none matches.
 s32 Match_DispatchEuMatchMenuEvent(MenuWidget *pThis, s32 event, s32 eventPayload, s32 eventValue, s32 eventExtra);
 ```
 
-Calls the handler of the first match menu row whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+Routes a match menu event to its handler from the match menu table.
 
 Behavior:
 
-- Routes a match menu event to the first row that handles it for this widget. Rows that name the wildcard kind accept any widget.
+- Calls the first row whose event matches and whose actor kind is the widget's resource id or the 30000 wildcard; the handler's side effects apply. A null handler ends the table.
 
 Parameters:
 
-- `pThis`: widget the event targets.
+- `pThis`: widget the event targets; MUST NOT be null when a row matches the event.
 - `event`: event identifier to match.
-- `eventPayload`: first event argument passed to the handler.
-- `eventValue`: second event argument passed to the handler.
-- `eventExtra`: third event argument passed to the handler.
+- `eventPayload`: first event argument, passed through.
+- `eventValue`: second event argument, passed through.
+- `eventExtra`: third event argument, passed through.
 
-Returns: the handler's result, or zero when none matches.
+Returns: the handler's result, or 0 when no row matches.
 
 ---
 

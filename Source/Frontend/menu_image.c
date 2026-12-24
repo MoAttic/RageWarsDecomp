@@ -9,8 +9,9 @@
 
 /* unit MENU_IMAGE.CPP */
 /**
- * Clears the owned weapon flags of the four players and, for each enabled player, marks the weapons their character model carries and loads their selections.
- * @behavior Gives each enabled player the weapons their character carries and presets their equipment columns. Weapons of disabled players are cleared.
+ * Rebuilds each player's owned weapons from the chosen character.
+ * @behavior Clears all 22 weapon flags of the four players. For each enabled player, marks the weapons listed in the character model's eight slots (ids 1219 and up) and presets the equipment columns from them.
+ * @hazard Slot ids are not bounded above; one of 1241 or more writes past the weapon flags.
  */
 void Frontend_ResetEquipmentFromCharacter(void) {
     Shared_PlayerSettingsRecord *record;
@@ -38,9 +39,9 @@ void Frontend_ResetEquipmentFromCharacter(void) {
 }
 
 /**
- * Counts the equipment panels that are in state 1.
- * @return the number of active panels.
- * @behavior Returns how many equipment panels are currently open for editing.
+ * Counts the equipment panels still open for editing.
+ * @behavior Reads the four panels of the equipment screen, which MUST be allocated.
+ * @return 0 to 4 panels in state 1.
  */
 s32 Frontend_CountActiveEquipmentPanels(void) {
     s32 count = 0;
@@ -55,10 +56,10 @@ s32 Frontend_CountActiveEquipmentPanels(void) {
 }
 
 /**
- * Moves a player's cursor to a column: shows its widgets, highlights its label, stores the selection and redraws the column's choice.
- * @param player index of the player whose cursor moves.
- * @param column column to select, 5 skips the primary widget.
- * @behavior Moves the player's cursor to the given equipment column, highlights it and shows its current choice.
+ * Puts a player's equipment cursor on a column.
+ * @behavior Shows the column's primary widget (column 5 has none), sets flag 0x40 and alpha 150 on its secondary widget, stores the column and redraws its choice.
+ * @param player player index, 0 to 3.
+ * @param column column to select, 0 to 5.
  */
 void Frontend_SelectEquipmentColumn(s32 player, s32 column) {
     struct ResourceSmpFlickerCreateFlickerWidget *item;
@@ -75,9 +76,9 @@ void Frontend_SelectEquipmentColumn(s32 player, s32 column) {
 }
 
 /**
- * Frees the equipment screen, reactivates the controller state and sets the menu model flag to 2.
- * @return always zero.
- * @behavior Closes the equipment screen, releases its memory and returns control to the menu.
+ * Releases the equipment screen and hands input back.
+ * @behavior Frees the screen block, nulls the global pointer, activates controller handling and clears the menu model flag (by passing mode 2).
+ * @return always 0.
  */
 s32 Frontend_FreeEquipmentScreen(void) {
     Cache_FreeMemory(g_equipmentAndResultsScreen);
@@ -88,13 +89,13 @@ s32 Frontend_FreeEquipmentScreen(void) {
 }
 
 /**
- * For an active panel on event type 3 with value 0, reloads the player's owned selections, redraws all six columns and plays a sound.
+ * Puts an open panel back to the weapons its player already owns.
+ * @behavior On event kind 3 with value 0 for an open panel, marks the event handled, reloads the owned selections, redraws all six columns and then the selected one, and plays sound 3708.
  * @param first unused.
  * @param second unused.
- * @param event event word, low 16 bits the player index and high 16 bits the event kind.
- * @param held event value, only 0 acts.
- * @return always zero.
- * @behavior Puts an open panel back to the weapons its player owns, redraws every column and plays a sound.
+ * @param event event word; low 16 bits are the player index, high 16 bits the event kind.
+ * @param held event value; only 0 acts.
+ * @return always 0.
  */
 s32 Frontend_RestoreEquipmentSelections(void *first, void *second, u32 event, s32 held) {
     s32 index;
@@ -122,13 +123,13 @@ s32 Frontend_RestoreEquipmentSelections(void *first, void *second, u32 event, s3
 }
 
 /**
- * When the event value is 1 and the panel has a mode and is active, plays a sound and moves its column cursor back.
+ * Moves an open panel to the previous column.
+ * @behavior Marks the event handled. When the value is 1 and the panel is open with a nonzero mode, plays sound 3707 and steps the cursor back.
  * @param first unused.
  * @param second unused.
- * @param slot player index.
- * @param active event value, only 1 acts.
- * @return always zero.
- * @behavior Moves an active panel's cursor to the previous column with a sound. Inactive panels ignore the press.
+ * @param slot player index; only the low 16 bits are used.
+ * @param active event value; only 1 acts.
+ * @return always 0.
  */
 s32 Frontend_SelectPreviousEquipmentColumn(void *first, void *second, s32 slot, s32 active) {
     u16 index;
@@ -146,13 +147,13 @@ s32 Frontend_SelectPreviousEquipmentColumn(void *first, void *second, s32 slot, 
 }
 
 /**
- * When the event value is 1 and the panel has a mode and is active, plays a sound and moves its column cursor forward.
+ * Moves an open panel to the next column.
+ * @behavior Marks the event handled. When the value is 1 and the panel is open with a nonzero mode, plays sound 3707 and steps the cursor forward.
  * @param first unused.
  * @param second unused.
- * @param slot player index.
- * @param active event value, only 1 acts.
- * @return always zero.
- * @behavior Moves an active panel's cursor to the next column with a sound. Inactive panels ignore the press.
+ * @param slot player index; only the low 16 bits are used.
+ * @param active event value; only 1 acts.
+ * @return always 0.
  */
 s32 Frontend_SelectNextEquipmentColumn(void *first, void *second, s32 slot, s32 active) {
     u16 index;
@@ -170,13 +171,13 @@ s32 Frontend_SelectNextEquipmentColumn(void *first, void *second, s32 slot, s32 
 }
 
 /**
- * When the event value is 1 and the panel is active in mode 2, plays a sound and steps its choice back.
+ * Steps the selected column to its previous item.
+ * @behavior Marks the event handled. When the value is 1 and the panel is open in mode 2, plays sound 3707 and cycles the choice by -1.
  * @param first unused.
  * @param second unused.
- * @param slot player index.
- * @param active event value, only 1 acts.
- * @return always zero.
- * @behavior Steps the highlighted column back to its previous item with a sound. It only acts on an active panel in loadout mode.
+ * @param slot player index; only the low 16 bits are used.
+ * @param active event value; only 1 acts.
+ * @return always 0.
  */
 s32 Frontend_SelectPreviousEquipmentChoice(void *first, void *second, s32 slot, s32 active) {
     u16 index;
@@ -194,13 +195,13 @@ s32 Frontend_SelectPreviousEquipmentChoice(void *first, void *second, s32 slot, 
 }
 
 /**
- * When the event value is 1 and the panel is active in mode 2, plays a sound and steps its choice forward.
+ * Steps the selected column to its next item.
+ * @behavior Marks the event handled. When the value is 1 and the panel is open in mode 2, plays sound 3707 and cycles the choice by 1.
  * @param first unused.
  * @param second unused.
- * @param slot player index.
- * @param active event value, only 1 acts.
- * @return always zero.
- * @behavior Steps the highlighted column to its next item with a sound. It only acts on an active panel in loadout mode.
+ * @param slot player index; only the low 16 bits are used.
+ * @param active event value; only 1 acts.
+ * @return always 0.
  */
 s32 Frontend_SelectNextEquipmentChoice(void *first, void *second, s32 slot, s32 active) {
     u16 index;
@@ -218,12 +219,12 @@ s32 Frontend_SelectNextEquipmentChoice(void *first, void *second, s32 slot, s32 
 }
 
 /**
- * Cancels a player's equipment step: from the active state it schedules the screen exit, from the confirmed state it reopens the player's panel.
+ * Backs out one step of a player's equipment selection.
+ * @behavior Marks the event handled. An open panel sets the screen to leave (state 5, timer 4, next screen 7). A confirmed panel is unconfirmed, restarts its preview update and reopens.
  * @param a unused.
  * @param b unused.
- * @param player event word whose low 16 bits give the player index.
- * @return always zero.
- * @behavior Backs out of a player's equipment step. An open panel starts leaving the screen and a confirmed panel opens again for editing.
+ * @param player event word; the low 16 bits are the player index.
+ * @return always 0.
  */
 int Frontend_CancelEquipmentSelection(int a,int b,unsigned int player) {
  MarkMenuEventHandled();player &= 0xFFFF;
@@ -235,14 +236,14 @@ int Frontend_CancelEquipmentSelection(int a,int b,unsigned int player) {
 }
 
 /**
- * Calls the equipment handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
- * @param eventTarget widget the event targets.
+ * Routes an equipment screen event to its handler from the equipment table.
+ * @behavior Calls the first handler whose row matches the event and has the widget's resource id or the 30000 wildcard; the handler's side effects apply. A null handler ends the table.
+ * @param eventTarget widget the event targets; MUST NOT be null when a row matches the event.
  * @param eventId event identifier to match.
- * @param eventCode first event argument passed to the handler.
- * @param eventValue second event argument passed to the handler.
- * @param repeatCount third event argument passed to the handler.
- * @return the handler's result, or zero when none matches.
- * @behavior Routes an equipment screen event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+ * @param eventCode first event argument, passed through.
+ * @param eventValue second event argument, passed through.
+ * @param repeatCount third event argument, passed through.
+ * @return the handler's result, or 0 when no row matches or the table is empty.
  */
 s32 Frontend_DispatchEquipmentEvent(void *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount) {
     EquipmentEventHandler *entry;
@@ -275,9 +276,10 @@ s32 Frontend_DispatchEquipmentEvent(void *eventTarget, s32 eventId, s32 eventCod
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Common/weapon_marker_and_profile_views.h"
 /**
- * Draws a menu's title sprite at its animation frame with the menu's tint, scaled for the current video mode, while the menu image state is 1.
- * @param menu menu image state to draw.
- * @behavior Draws the menu's title sprite at the current animation frame, tinted and scaled for the video mode. Nothing is drawn unless the menu image is showing.
+ * Draws a menu's sprite at its current animation frame while it is animating.
+ * @behavior When `state` is 1, sets up text rendering and geometry preset 21, sets the tint as environment colour and draws the sprite at the position held in g_fallbackScreenMessageEmitter, scaled for the video mode. Otherwise draws nothing.
+ * @param menu menu image state; MUST NOT be null.
+ * @note The 9 by 4 sprite scale is widened for video modes 1 and 2.
  */
 void Frontend_DrawMenuImage(MenuImageState *menu) {
     s32 frame;

@@ -18,13 +18,13 @@ None.
 s32 Menu_PositionSelectionMenuModel(void);
 ```
 
-Sets the scale, position, rotation and speed of the selection menu model preview and plays a sound.
+Poses the selection menu's preview model and plays its sound.
 
 Behavior:
 
-- Places and spins the selection menu preview model at its fixed pose and plays the menu sound.
+- Sets the menu model flag to 1; gives the preview scale 0.14, position (17, -10, -50), zero rotation and rotation speed (0, 5, 0); then plays flat sound 3704.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Menu_DrawMenuBlockModel
 
@@ -32,19 +32,21 @@ Returns: always zero.
 s32 Menu_DrawMenuBlockModel(void *window, void *item, s32 event);
 ```
 
-On draw event 1 in phase 3, draws the screen's model once in fill mode at alpha 210 with a full screen scissor, then restores the fill state.
+Draws the selection menu's preview model on the draw event once the menu reaches phase 3.
 
 Behavior:
 
-- Draws the screen's model behind the menu on the draw event, semi transparent and clipped to the full screen. Other events draw nothing.
+- On event 1 in menu phase 3, turns model fill off, sets the fill colour to opaque white and appends a full screen scissor to the display list. If the preview holds a model, draws it with fill on at alpha 210, then turns fill off and restores alpha 255.
 
 Parameters:
 
-- `window`: unused window.
-- `item`: unused item.
-- `event`: draw event, only 1 acts.
+- `window`: unused.
+- `item`: unused.
+- `event`: event number; only 1 draws.
 
-Returns: always zero.
+Returns: always 0.
+
+Note: The full screen scissor is set even when there is no model, and is not restored.
 
 ### Menu_HandleNextProfileEvent
 
@@ -52,20 +54,20 @@ Returns: always zero.
 s32 Menu_HandleNextProfileEvent(void *first, void *second, u32 event, s32 value);
 ```
 
-On event 3 with value 0, advances the active slot, shows its unlocked entries, refreshes the statistics and focus label and clears the focus.
+Switches the selection menu to the next profile slot and redraws the profile's data.
 
 Behavior:
 
-- Switches the menu to the next profile slot when the next control is pressed, then refreshes the unlocked entries, statistics and label.
+- When the event kind is 3 and the value is 0, marks the event handled, advances the active slot, shows its unlocked entries at alpha 110, refreshes the statistics and focus label and clears the focus. Otherwise does nothing.
 
 Parameters:
 
 - `first`: unused.
 - `second`: unused.
-- `event`: event word whose high 16 bits give the event kind.
-- `value`: event value, only 0 acts.
+- `event`: event word; the high 16 bits are the event kind.
+- `value`: event value; only 0 acts.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Menu_BeginSelectionMenuExit
 
@@ -73,13 +75,13 @@ Returns: always zero.
 s32 Menu_BeginSelectionMenuExit(void);
 ```
 
-Marks the event handled and puts the selection menu into its exit phase.
+Starts the selection menu's exit.
 
 Behavior:
 
-- Consumes the event and starts the selection menu's exit.
+- Marks the event handled, sets the menu phase to 5 and the transition timer to 4.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Menu_ConsumeSelectionMenuEvent
 
@@ -87,13 +89,13 @@ Returns: always zero.
 s32 Menu_ConsumeSelectionMenuEvent(void);
 ```
 
-Marks the menu event as handled.
+Swallows a selection menu event.
 
 Behavior:
 
-- Swallows the event so no other handler sees it.
+- Marks the menu event handled and changes nothing else.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Menu_DispatchSelectionMenuEvent
 
@@ -101,21 +103,21 @@ Returns: always zero.
 s32 Menu_DispatchSelectionMenuEvent(void *actor, s32 event, s32 eventValue, s32 eventData, s32 eventContext);
 ```
 
-Calls the selection menu handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+Routes a selection menu event to its handler from the selection menu handler table.
 
 Behavior:
 
-- Routes a selection menu event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+- Calls the first handler whose row matches the event and has the widget's resource id or the 30000 wildcard; the handler's side effects apply. A row with a null handler ends the table.
 
 Parameters:
 
-- `actor`: widget the event targets.
+- `actor`: widget the event targets; its `resource` is compared. MUST NOT be null when a row matches the event.
 - `event`: event identifier to match.
-- `eventValue`: first event argument passed to the handler.
-- `eventData`: second event argument passed to the handler.
-- `eventContext`: third event argument passed to the handler.
+- `eventValue`: first event argument, passed through.
+- `eventData`: second event argument, passed through.
+- `eventContext`: third event argument, passed through.
 
-Returns: the handler's result, or zero when none matches.
+Returns: the handler's result, or 0 when no row matches or the table is empty.
 
 ---
 

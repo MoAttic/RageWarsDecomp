@@ -28,19 +28,19 @@ Behavior:
 void Frontend_InitMenuImage(s32 *record, s32 first, s32 second, s32 third, s32 fourth);
 ```
 
-Clears the step, frame and state of a menu image and stores its resource and three colour values.
+Resets a menu image to idle with its sprite resource and tint.
 
 Behavior:
 
-- Resets a menu image to idle and stores the sprite resource and the three tint values it will use.
+- Zeroes `step`, `frame` and `state`, then stores the sprite resource and the three tint components.
 
 Parameters:
 
-- `record`: menu image record.
-- `first`: resource value.
-- `second`: first colour value.
-- `third`: second colour value.
-- `fourth`: third colour value.
+- `record`: menu image state to initialise; MUST NOT be null.
+- `first`: sprite resource id to draw.
+- `second`: red tint, 0 to 255; only the low byte is drawn.
+- `third`: green tint, 0 to 255; only the low byte is drawn.
+- `fourth`: blue tint, 0 to 255; only the low byte is drawn.
 
 ### Frontend_StartMenuImageTransition
 
@@ -48,15 +48,15 @@ Parameters:
 void Frontend_StartMenuImageTransition(s32 *record);
 ```
 
-Starts a menu image transition: step 1, frame 0, state 1, and plays a sound.
+Starts the menu image animation.
 
 Behavior:
 
-- Begins the menu image animation from its first frame and plays a sound.
+- Sets `step` to 1, `frame` to 0 and `state` to 1 (running), and plays flat sound 3715.
 
 Parameters:
 
-- `record`: menu image record.
+- `record`: menu image state; MUST NOT be null.
 
 ### Frontend_AdvanceMenuImageTransition
 
@@ -64,15 +64,17 @@ Parameters:
 void Frontend_AdvanceMenuImageTransition(s32 *record);
 ```
 
-Advances the transition frame by the step and, at frame 13, clears frame and step and sets state 2.
+Advances the menu image animation by one step and finishes it at frame 13.
 
 Behavior:
 
-- Steps the menu image animation by one frame. At the last frame the animation stops and the image reports itself complete.
+- Adds `step` to `frame`. When `frame` reaches 13 or more, zeroes `frame` and `step` and sets `state` to 2 (complete).
 
 Parameters:
 
-- `record`: menu image record.
+- `record`: menu image state; MUST NOT be null.
+
+Note: An idle or finished image has `step` 0, so the call leaves it unchanged.
 
 ### Frontend_GetMenuImageFrame
 
@@ -80,17 +82,17 @@ Parameters:
 s32 Frontend_GetMenuImageFrame(s32 *record);
 ```
 
-Reads the transition frame of a menu image.
+Reads the current animation frame of a menu image.
 
 Behavior:
 
-- Returns the current animation frame of the menu image.
+- Returns `frame` without changing the image.
 
 Parameters:
 
-- `record`: menu image record.
+- `record`: menu image state; MUST NOT be null.
 
-Returns: the frame field.
+Returns: the frame, 0 to 12 while running and 0 when idle or complete.
 
 ### Frontend_IsMenuImageTransitionComplete
 
@@ -98,17 +100,17 @@ Returns: the frame field.
 s32 Frontend_IsMenuImageTransitionComplete(s32 *record);
 ```
 
-Tests whether the menu image has reached the transition complete state.
+Tells whether the menu image animation has finished.
 
 Behavior:
 
-- Returns nonzero once the menu image animation has finished.
+- Compares `state` with 2 without changing the image.
 
 Parameters:
 
-- `record`: menu image record.
+- `record`: menu image state; MUST NOT be null.
 
-Returns: nonzero when the state is 2.
+Returns: 1 when complete, otherwise 0.
 
 ### Frontend_SetMenuImageResource
 
@@ -116,16 +118,16 @@ Returns: nonzero when the state is 2.
 void Frontend_SetMenuImageResource(s32 *record, s32 value);
 ```
 
-Stores the resource value of a menu image.
+Chooses the sprite a menu image draws.
 
 Behavior:
 
-- Chooses which sprite resource the menu image draws.
+- Stores the value in `resource`.
 
 Parameters:
 
-- `record`: menu image record.
-- `value`: resource value.
+- `record`: menu image state; MUST NOT be null.
+- `value`: sprite resource id.
 
 ### Frontend_SetMenuImageColor
 
@@ -133,18 +135,18 @@ Parameters:
 void Frontend_SetMenuImageColor(s32 *record, s32 first, s32 second, s32 third);
 ```
 
-Stores the three colour values of a menu image.
+Sets the tint a menu image is drawn with.
 
 Behavior:
 
-- Sets the three tint values the menu image is drawn with.
+- Stores the three components in `color`.
 
 Parameters:
 
-- `record`: menu image record.
-- `first`: first colour value.
-- `second`: second colour value.
-- `third`: third colour value.
+- `record`: menu image state; MUST NOT be null.
+- `first`: red, 0 to 255; only the low byte is drawn.
+- `second`: green, 0 to 255; only the low byte is drawn.
+- `third`: blue, 0 to 255; only the low byte is drawn.
 
 ### Frontend_GetMenuImageState
 
@@ -152,17 +154,17 @@ Parameters:
 s32 Frontend_GetMenuImageState(s32 *record);
 ```
 
-Reads the state of a menu image.
+Reads whether a menu image is idle, running or complete.
 
 Behavior:
 
-- Returns whether the menu image is idle, animating or complete.
+- Returns `state` without changing the image.
 
 Parameters:
 
-- `record`: menu image record.
+- `record`: menu image state; MUST NOT be null.
 
-Returns: the state field.
+Returns: 0 idle, 1 animating, 2 complete.
 
 ---
 

@@ -6,8 +6,9 @@
 
 /* unit FOCUS.CPP */
 /**
- * Views the shared profile statistics screen block as a focus label screen.
- * @return the screen block pointer retyped for the focus label fields.
+ * Views the profile statistics screen block as a focus label screen.
+ * @behavior Returns the global screen pointer retyped; no side effects.
+ * @return the block, or null when the screen is not allocated.
  */
 static __inline__ MenuFrontendRefreshUnlockedFocusLabel *Focus_GetStatisticsScreen(void) {
     void *block = g_profileStatisticsScreen;
@@ -15,8 +16,9 @@ static __inline__ MenuFrontendRefreshUnlockedFocusLabel *Focus_GetStatisticsScre
 }
 
 /**
- * Gives the record area inside the profile statistics screen block.
- * @return address of the screen's record member.
+ * Gives the preview model record of the profile statistics screen.
+ * @behavior Computes the address of the block's `record` member; no side effects.
+ * @return the record address. The screen MUST be allocated.
  */
 static __inline__ void *Focus_GetStatisticsRecord(void) { return &g_profileStatisticsScreen->record; }
 
@@ -36,8 +38,9 @@ enum { PROFILE_RESOURCE_498 = 498, PROFILE_RESOURCE_499 = 499, PROFILE_RESOURCE_
 #endif
 
 /**
- * Sets the preview model caption for the focused node when the current player has unlocked its entry, otherwise clears it.
- * @behavior Shows the caption of the focused entry when the current player has unlocked it. A locked entry shows no caption.
+ * Shows the preview model of the focused achievement entry when the profile has unlocked it.
+ * @behavior Clears the preview model when nothing is focused or the entry is locked. For an unlocked entry sets its model and render value and, if the resource cache is idle, sets it active. A focus outside the 50 entries changes nothing.
+ * @note Entries 0-35 use model 3700 with the entry index as render value; entries 36-49 use models 3701-3714 with 0.
  */
 void Focus_UpdateFocusCaption(void) {
     s32 index;
@@ -81,8 +84,9 @@ void Focus_UpdateFocusCaption(void) {
 }
 
 /**
- * Fills the player record screen for the selected profile with its name, rank text, kill, win, death, achievement and count values and makes each item visible.
- * @behavior Shows the selected profile's name, rank and match statistics on the player record screen.
+ * Fills the statistics screen with the selected profile's record.
+ * @behavior Makes visible and sets the text of the name, rank title, kills, wins, deaths, earned achievement count and profile `count` widgets, formatting numbers into the screen block's buffers.
+ * @note Widget resource ids differ on DE and EU-X.
  */
 void Focus_RefreshProfileStatistics(void) {
     SlotSelectionWidget *item;
@@ -118,8 +122,9 @@ void Focus_RefreshProfileStatistics(void) {
 }
 
 /**
- * Sets the focus label text to the focused entry's text when its unlock bit is set, otherwise to the default text; European builds pick the entry text by current language.
- * @behavior Labels the focused entry with its own text once unlocked, and with the default text while it is locked.
+ * Labels the focused achievement entry, hiding the text of locked ones.
+ * @behavior Sets the label to the entry's text when its unlock bit is set, otherwise to the default text; with nothing focused, sets the default text. A focus outside the 50 entries changes nothing.
+ * @note EU and EU-X use the text of the current language.
  */
 void Focus_RefreshUnlockedFocusLabel(void) {
     s32 i;
@@ -144,9 +149,10 @@ void Focus_RefreshUnlockedFocusLabel(void) {
 }
 
 /**
- * Shows the node of each of the 50 unlock entries the active slot has unlocked, giving it the requested alpha, and hides the rest.
- * @param style alpha value stored on each visible node.
- * @behavior Makes visible only the entries the active slot has unlocked, drawn with the requested alpha. Every other entry is hidden.
+ * Shows only the achievement entries the active slot has unlocked.
+ * @behavior For all 50 entries, makes an unlocked entry's widget visible with the given alpha and hides a locked one.
+ * @param style alpha, 0 to 255, for the visible widgets.
+ * @hazard The active slot MUST NOT be -1, and every entry's widget MUST exist under the screen root.
  */
 void Focus_ShowUnlockedEntries(s32 style) {
     MenuWidget *node;
@@ -163,9 +169,10 @@ void Focus_ShowUnlockedEntries(s32 style) {
 }
 
 /**
- * Advances a slot cursor over four entries, wrapping to 0, until it reaches one whose flag byte is not negative, or sets it to -1 after six steps.
- * @param cursor slot cursor that is stepped in place.
- * @behavior Moves the slot cursor forward to the next usable slot, wrapping around. The cursor becomes -1 when no slot qualifies.
+ * Advances a profile slot cursor to the next slot that holds a profile.
+ * @behavior Increments the cursor, wrapping 4 to 0, until its profile slot index is not negative.
+ * @param cursor slot, -1 to 3, updated in place; MUST NOT be null.
+ * @note The cursor becomes -1 on the sixth step when none of the five before it found a profile.
  */
 void Focus_AdvanceActiveSlot(int *cursor) {
     int steps;
@@ -185,9 +192,9 @@ void Focus_AdvanceActiveSlot(int *cursor) {
 }
 
 /**
- * Releases the profile statistics screen block and clears the pointer to it.
- * @return always zero.
- * @behavior Releases the profile statistics screen memory. The screen pointer is cleared so it cannot be used again.
+ * Releases the profile statistics screen.
+ * @behavior Frees the screen block and nulls the global pointer to it.
+ * @return always 0.
  */
 s32 Focus_FreeMenuBlock(void) {
     Cache_FreeMemory(g_profileStatisticsScreen);

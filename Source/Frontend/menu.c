@@ -8,9 +8,9 @@
 /* Enables mode 1 through Tsmos_SetMenuModelFlag, places the menu model at (17, -10, -50) with uniform scale 0.14, zero rotation and a (0, 5, 0) offset, then issues request 0xE78 through SoundElement_PlayFlatSound; returns zero. */
 
 /**
- * Sets the scale, position, rotation and speed of the selection menu model preview and plays a sound.
- * @return always zero.
- * @behavior Places and spins the selection menu preview model at its fixed pose and plays the menu sound.
+ * Poses the selection menu's preview model and plays its sound.
+ * @behavior Sets the menu model flag to 1; gives the preview scale 0.14, position (17, -10, -50), zero rotation and rotation speed (0, 5, 0); then plays flat sound 3704.
+ * @return always 0.
  */
 s32 Menu_PositionSelectionMenuModel(void) {
     SetupModelVector scale;
@@ -42,12 +42,13 @@ s32 Menu_PositionSelectionMenuModel(void) {
 #include "Preview/preview.h"
 #include "menu.h"
 /**
- * On draw event 1 in phase 3, draws the screen's model once in fill mode at alpha 210 with a full screen scissor, then restores the fill state.
- * @param window unused window.
- * @param item unused item.
- * @param event draw event, only 1 acts.
- * @return always zero.
- * @behavior Draws the screen's model behind the menu on the draw event, semi transparent and clipped to the full screen. Other events draw nothing.
+ * Draws the selection menu's preview model on the draw event once the menu reaches phase 3.
+ * @behavior On event 1 in menu phase 3, turns model fill off, sets the fill colour to opaque white and appends a full screen scissor to the display list. If the preview holds a model, draws it with fill on at alpha 210, then turns fill off and restores alpha 255.
+ * @param window unused.
+ * @param item unused.
+ * @param event event number; only 1 draws.
+ * @return always 0.
+ * @note The full screen scissor is set even when there is no model, and is not restored.
  */
 s32 Menu_DrawMenuBlockModel(void *window, void *item, s32 event) {
     if (event == 1 && g_profileStatisticsScreen->menuPhase == 3) {
@@ -69,13 +70,13 @@ s32 Menu_DrawMenuBlockModel(void *window, void *item, s32 event) {
 }
 
 /**
- * On event 3 with value 0, advances the active slot, shows its unlocked entries, refreshes the statistics and focus label and clears the focus.
+ * Switches the selection menu to the next profile slot and redraws the profile's data.
+ * @behavior When the event kind is 3 and the value is 0, marks the event handled, advances the active slot, shows its unlocked entries at alpha 110, refreshes the statistics and focus label and clears the focus. Otherwise does nothing.
  * @param first unused.
  * @param second unused.
- * @param event event word whose high 16 bits give the event kind.
- * @param value event value, only 0 acts.
- * @return always zero.
- * @behavior Switches the menu to the next profile slot when the next control is pressed, then refreshes the unlocked entries, statistics and label.
+ * @param event event word; the high 16 bits are the event kind.
+ * @param value event value; only 0 acts.
+ * @return always 0.
  */
 s32 Menu_HandleNextProfileEvent(void *first, void *second, u32 event, s32 value) {
     if ((event >> 16) == 3 && value == 0) {
@@ -90,9 +91,9 @@ s32 Menu_HandleNextProfileEvent(void *first, void *second, u32 event, s32 value)
 }
 
 /**
- * Marks the event handled and puts the selection menu into its exit phase.
- * @return always zero.
- * @behavior Consumes the event and starts the selection menu's exit.
+ * Starts the selection menu's exit.
+ * @behavior Marks the event handled, sets the menu phase to 5 and the transition timer to 4.
+ * @return always 0.
  */
 s32 Menu_BeginSelectionMenuExit(void) {
     MarkMenuEventHandled();
@@ -102,9 +103,9 @@ s32 Menu_BeginSelectionMenuExit(void) {
 }
 
 /**
- * Marks the menu event as handled.
- * @return always zero.
- * @behavior Swallows the event so no other handler sees it.
+ * Swallows a selection menu event.
+ * @behavior Marks the menu event handled and changes nothing else.
+ * @return always 0.
  */
 s32 Menu_ConsumeSelectionMenuEvent(void) {
     MarkMenuEventHandled();
@@ -112,14 +113,14 @@ s32 Menu_ConsumeSelectionMenuEvent(void) {
 }
 
 /**
- * Calls the selection menu handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
- * @param actor widget the event targets.
+ * Routes a selection menu event to its handler from the selection menu handler table.
+ * @behavior Calls the first handler whose row matches the event and has the widget's resource id or the 30000 wildcard; the handler's side effects apply. A row with a null handler ends the table.
+ * @param actor widget the event targets; its `resource` is compared. MUST NOT be null when a row matches the event.
  * @param event event identifier to match.
- * @param eventValue first event argument passed to the handler.
- * @param eventData second event argument passed to the handler.
- * @param eventContext third event argument passed to the handler.
- * @return the handler's result, or zero when none matches.
- * @behavior Routes a selection menu event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+ * @param eventValue first event argument, passed through.
+ * @param eventData second event argument, passed through.
+ * @param eventContext third event argument, passed through.
+ * @return the handler's result, or 0 when no row matches or the table is empty.
  */
 s32 Menu_DispatchSelectionMenuEvent(void *actor, s32 event, s32 eventValue, s32 eventData, s32 eventContext) {
     char *entry;
