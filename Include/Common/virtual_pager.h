@@ -140,7 +140,7 @@ struct PagerCounters {
     /** Address of the last fault inside a region. */
     u32 lastAddress;
     /** Word that no code reads or writes after the initial clear. */
-    u32 unusedCounter;
+    u32 pad0C;
     /** Largest page mapping age at the last statistic pass. */
     u32 oldestAge;
     /** Smallest page mapping age at the last statistic pass. */
