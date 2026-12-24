@@ -232,20 +232,20 @@ Behavior:
 s32 PAKInterface_MoveNameCursorBackward(s32 element, s32 eventId, s32 playerEntryId, s32 selectionPressed);
 ```
 
-Cancels the pickup of the player in playerEntryId when that player's panel is in state 12 and selectionPressed is 1: sets the panel phase to 2, clears its timer, moves its name cursor back by one, writes 'A' into the name slot under the cursor when that slot is empty, makes the player's slot widget opaque and plays sound effect 3700. Panels in state 13 and above are left alone.
+Cursor-back handler for name entry: moves one player's name cursor back one character.
 
 Behavior:
 
-- Steps a player's name cursor back one letter on a cancel press and plays the cancel sound. Panels past the name entry state ignore it.
+- Acts only when the panel is in state 12 (name entry) and selectionPressed is 1. Sets namePhase to 2 (no auto-repeat) and nameTimer to 0, decrements nameCursor if it is above 0, writes 'A' into the character under the cursor when it is 0, sets the alpha of the player's focused widget to 0xFF and plays sound 3700. It does not mark the event handled.
 
 Parameters:
 
-- `element`: widget that sent the event.
-- `eventId`: event identifier.
-- `playerEntryId`: player whose panel is changed.
-- `selectionPressed`: 1 when the selection control was pressed.
+- `element`: Not read.
+- `eventId`: Not read.
+- `playerEntryId`: Player index (0 to 3) in the low 16 bits; the high bits are ignored.
+- `selectionPressed`: The cursor moves only when this is 1.
 
-Returns: always zero.
+Returns: Always 0.
 
 ### PAKInterface_HandleNextPanelSelection
 
@@ -253,21 +253,21 @@ Returns: always zero.
 s32 PAKInterface_HandleNextPanelSelection(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s32 selectionPressed, s32 fifth);
 ```
 
-Handles Controller Pak menu confirmations for the active channel, clearing its status on a confirmed state-12 prompt and returning focus to an enabled widget in the list states.
+Forward-step handler of the panels: moves the focus to the next entry, steps the name character down or moves down the note list, depending on the panel state.
 
 Behavior:
 
-- Accepts a confirm on the active player's pak panel and either clears the pending prompt or sends focus back to a usable widget.
+- State 12: a fifth value below the control repeat limit stops auto-repeat (nameTimer 0, namePhase 2); on a press it steps the character back, starts downward repeat (namePhase 0) and plays sound 3713. State 4: on a press it moves the note cursor forward, resets the animation clock and plays sound 3700. State 13 with sub 6: on a press it focuses the next widget without flag 0x100 and plays sound 3700. States 22 and 27: on a press it focuses the next such widget and relabels the rows; the event is marked handled even without a press. Every press that acts marks the event handled.
 
 Parameters:
 
-- `unusedWidget`: widget that sent the event, not read.
-- `unusedEventId`: event identifier, not read.
-- `playerEntryId`: player whose panel is changed.
-- `selectionPressed`: 1 when the selection control was pressed.
-- `fifth`: fifth event argument, not read.
+- `unusedWidget`: Not read.
+- `unusedEventId`: Not read.
+- `playerEntryId`: Player index (0 to 3) in the low 16 bits.
+- `selectionPressed`: 1 when the control was pressed.
+- `fifth`: Signed control value; only its magnitude is compared with Smos_GetControlRepeatLimit, and only in state 12.
 
-Returns: the handler result.
+Returns: Always 0.
 
 ### PAKInterface_HandlePakMenuConfirm
 
@@ -275,21 +275,21 @@ Returns: the handler result.
 s32 PAKInterface_HandlePakMenuConfirm(s32 element, s32 eventId, s32 packedPlayerEvent, s32 pressState, s32 fifth);
 ```
 
-Handles Controller Pak menu confirmations and returns focus to an enabled widget for the active channel.
+Backward-step handler of the panels: moves the focus to the previous entry, steps the name character up or moves up the note list, depending on the panel state.
 
 Behavior:
 
-- Applies a confirm to the pak menu of the channel in use and leaves focus on a widget the player can still select.
+- State 12: a fifth value below the control repeat limit stops auto-repeat; on a press it sets namePhase to 1 (upward repeat), steps the character forward and plays sound 3713. State 4: on a press it moves the note cursor back, resets the animation clock and plays sound 3700. State 13 with sub 6: on a press it focuses the previous widget without flag 0x100 and plays sound 3700. States 22 and 27: on a press it focuses the previous such widget and relabels the rows; the event is marked handled even without a press.
 
 Parameters:
 
-- `element`: widget that sent the event.
-- `eventId`: event identifier.
-- `packedPlayerEvent`: player and event packed together.
-- `pressState`: press state of the control.
-- `fifth`: fifth event argument.
+- `element`: Not read.
+- `eventId`: Not read.
+- `packedPlayerEvent`: Player index (0 to 3) in the low 16 bits.
+- `pressState`: 1 when the control was pressed.
+- `fifth`: Signed control value; only its magnitude is compared with Smos_GetControlRepeatLimit, and only in state 12.
 
-Returns: the handler result.
+Returns: Always 0.
 
 ### PAKInterface_HandlePlayerPanelBack
 
@@ -297,19 +297,19 @@ Returns: the handler result.
 s32 PAKInterface_HandlePlayerPanelBack(void *element, void *eventId, u16 player);
 ```
 
-Handles a cancel event for the player the low half of the third argument names. In phase 7 it returns to screen 3. Otherwise it acts by the state of the player's panel: in state 0 it leaves for screen 0x1B unless a panel is pending, in state 0xC it blanks the character at the name cursor, and in states 0x16 and 0x1B it closes the keyboard, returns the player to state 0xD and redraws the panel.
+Cancel handler of the screen: leaves the screen or backs one player's panel out of its current step.
 
 Behavior:
 
-- Backs the player out of the current pak panel step, leaving the screen from the first step and closing the keyboard from the later ones.
+- Marks the event handled. In screen phase 7 it starts the exit to screen 3. Otherwise by panel state: 0 starts the exit to screen 27 only when no panel has a nonzero state; 12 writes a space into the character under the name cursor; 22 and 27 clear the row highlight labels, return the panel to state 13 and redraw it. Other states do nothing more.
 
 Parameters:
 
-- `element`: widget that sent the event.
-- `eventId`: event identifier.
-- `player`: player whose panel is cancelled.
+- `element`: Not read.
+- `eventId`: Not read.
+- `player`: Player index, 0 to 3; it is not range checked.
 
-Returns: always zero.
+Returns: Always 0.
 
 ### PAKInterface_ActivatePlayerPanelAction
 
@@ -317,19 +317,23 @@ Returns: always zero.
 s32 PAKInterface_ActivatePlayerPanelAction(s32 element, s32 eventId, s32 playerEntryId);
 ```
 
-Steps a player's menu state machine on the event reported for the focused slot. Each state accepts its events, moves to the next state, which depends on the game mode where it matters, updates the player's name records and redraws the player's panel.
+Pointer hazard: In state 12 the typed name is read by following the name widgets while they carry flag 0x10; the copy into the 8 byte profile name is bounded only by that list.
+
+Confirm handler of the screen: acts on the widget focused in one player's panel and moves that panel to its next state.
 
 Behavior:
 
-- Applies a confirm press to one player's pak panel, advancing that player through name entry, profile choice and transfer steps.
+- Marks the event handled, reads the focused widget id (ids differ per version) and switches on the panel state: name entry and confirmation, note deletion, profile creation, deletion, copy and selection, controller assignment and Controller Pak repair. Depending on the choice it saves or deletes Controller Pak notes, repairs a pak, resets or loads local profiles, copies profile records between panels, changes profile links, redraws panels, or starts the exit to screen 3 or 9.
 
 Parameters:
 
-- `element`: widget that sent the event.
-- `eventId`: event identifier.
-- `playerEntryId`: player whose panel is stepped.
+- `element`: Not read.
+- `eventId`: Not read.
+- `playerEntryId`: Player index (0 to 3) in the low 16 bits.
 
-Returns: always zero.
+Returns: Always 0.
+
+Note: In state 26 the retry choice reconfigures panel 0 but redraws the panel of the confirming player.
 
 ---
 

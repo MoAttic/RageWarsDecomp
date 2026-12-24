@@ -32,16 +32,16 @@
 #include "Common/frontend_clock_state.h"
 
 /**
- * Cancels the pickup of the player in playerEntryId when that player's panel is in state 12 and selectionPressed is 1:
- * sets the panel phase to 2, clears its timer, moves its name cursor back by one, writes 'A' into the name slot under
- * the cursor when that slot is empty, makes the player's slot widget opaque and plays sound effect 3700.
- * Panels in state 13 and above are left alone.
- * @param element widget that sent the event.
- * @param eventId event identifier.
- * @param playerEntryId player whose panel is changed.
- * @param selectionPressed 1 when the selection control was pressed.
- * @return always zero.
- * @behavior Steps a player's name cursor back one letter on a cancel press and plays the cancel sound. Panels past the name entry state ignore it.
+ * Cursor-back handler for name entry: moves one player's name cursor back one character.
+ * @behavior Acts only when the panel is in state 12 (name entry) and selectionPressed is 1. Sets namePhase to 2 (no
+ *     auto-repeat) and nameTimer to 0, decrements nameCursor if it is above 0, writes 'A' into the character under
+ *     the cursor when it is 0, sets the alpha of the player's focused widget to 0xFF and plays sound 3700. It does
+ *     not mark the event handled.
+ * @param element Not read.
+ * @param eventId Not read.
+ * @param playerEntryId Player index (0 to 3) in the low 16 bits; the high bits are ignored.
+ * @param selectionPressed The cursor moves only when this is 1.
+ * @return Always 0.
  */
 s32 PAKInterface_MoveNameCursorBackward(s32 element, s32 eventId, s32 playerEntryId, s32 selectionPressed) {
     struct ResourceSmpFlickerCreateFlickerWidget *sound;
@@ -84,14 +84,21 @@ s32 PAKInterface_MoveNameCursorBackward(s32 element, s32 eventId, s32 playerEntr
 }
 
 /**
- * Handles Controller Pak menu confirmations for the active channel, clearing its status on a confirmed state-12 prompt and returning focus to an enabled widget in the list states.
- * @param unusedWidget widget that sent the event, not read.
- * @param unusedEventId event identifier, not read.
- * @param playerEntryId player whose panel is changed.
- * @param selectionPressed 1 when the selection control was pressed.
- * @param fifth fifth event argument, not read.
- * @return the handler result.
- * @behavior Accepts a confirm on the active player's pak panel and either clears the pending prompt or sends focus back to a usable widget.
+ * Forward-step handler of the panels: moves the focus to the next entry, steps the name character down or moves down
+ * the note list, depending on the panel state.
+ * @behavior State 12: a fifth value below the control repeat limit stops auto-repeat (nameTimer 0, namePhase 2); on
+ *     a press it steps the character back, starts downward repeat (namePhase 0) and plays sound 3713. State 4: on a
+ *     press it moves the note cursor forward, resets the animation clock and plays sound 3700. State 13 with sub 6:
+ *     on a press it focuses the next widget without flag 0x100 and plays sound 3700. States 22 and 27: on a press it
+ *     focuses the next such widget and relabels the rows; the event is marked handled even without a press. Every
+ *     press that acts marks the event handled.
+ * @param unusedWidget Not read.
+ * @param unusedEventId Not read.
+ * @param playerEntryId Player index (0 to 3) in the low 16 bits.
+ * @param selectionPressed 1 when the control was pressed.
+ * @param fifth Signed control value; only its magnitude is compared with Smos_GetControlRepeatLimit, and only in
+ *     state 12.
+ * @return Always 0.
  */
 s32 PAKInterface_HandleNextPanelSelection(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s32 selectionPressed, s32 fifth) {
     s32 repeatMagnitude;
@@ -172,14 +179,20 @@ block_24:
 }
 
 /**
- * Handles Controller Pak menu confirmations and returns focus to an enabled widget for the active channel.
- * @param element widget that sent the event.
- * @param eventId event identifier.
- * @param packedPlayerEvent player and event packed together.
- * @param pressState press state of the control.
- * @param fifth fifth event argument.
- * @return the handler result.
- * @behavior Applies a confirm to the pak menu of the channel in use and leaves focus on a widget the player can still select.
+ * Backward-step handler of the panels: moves the focus to the previous entry, steps the name character up or moves
+ * up the note list, depending on the panel state.
+ * @behavior State 12: a fifth value below the control repeat limit stops auto-repeat; on a press it sets namePhase
+ *     to 1 (upward repeat), steps the character forward and plays sound 3713. State 4: on a press it moves the note
+ *     cursor back, resets the animation clock and plays sound 3700. State 13 with sub 6: on a press it focuses the
+ *     previous widget without flag 0x100 and plays sound 3700. States 22 and 27: on a press it focuses the previous
+ *     such widget and relabels the rows; the event is marked handled even without a press.
+ * @param element Not read.
+ * @param eventId Not read.
+ * @param packedPlayerEvent Player index (0 to 3) in the low 16 bits.
+ * @param pressState 1 when the control was pressed.
+ * @param fifth Signed control value; only its magnitude is compared with Smos_GetControlRepeatLimit, and only in
+ *     state 12.
+ * @return Always 0.
  */
 s32 PAKInterface_HandlePakMenuConfirm(s32 element, s32 eventId, s32 packedPlayerEvent, s32 pressState, s32 fifth) {
     MenuWidget *node;
@@ -248,15 +261,15 @@ s32 PAKInterface_HandlePakMenuConfirm(s32 element, s32 eventId, s32 packedPlayer
 }
 
 /**
- * Handles a cancel event for the player the low half of the third argument names. In phase 7 it returns to screen 3.
- * Otherwise it acts by the state of the player's panel: in state 0 it leaves for screen 0x1B unless a panel is pending,
- * in state 0xC it blanks the character at the name cursor, and in states 0x16 and 0x1B it closes the keyboard,
- * returns the player to state 0xD and redraws the panel.
- * @param element widget that sent the event.
- * @param eventId event identifier.
- * @param player player whose panel is cancelled.
- * @return always zero.
- * @behavior Backs the player out of the current pak panel step, leaving the screen from the first step and closing the keyboard from the later ones.
+ * Cancel handler of the screen: leaves the screen or backs one player's panel out of its current step.
+ * @behavior Marks the event handled. In screen phase 7 it starts the exit to screen 3. Otherwise by panel state: 0
+ *     starts the exit to screen 27 only when no panel has a nonzero state; 12 writes a space into the character
+ *     under the name cursor; 22 and 27 clear the row highlight labels, return the panel to state 13 and redraw it.
+ *     Other states do nothing more.
+ * @param element Not read.
+ * @param eventId Not read.
+ * @param player Player index, 0 to 3; it is not range checked.
+ * @return Always 0.
  */
 s32 PAKInterface_HandlePlayerPanelBack(void *element, void *eventId, u16 player) {
     MarkMenuEventHandled();
@@ -295,14 +308,20 @@ s32 PAKInterface_HandlePlayerPanelBack(void *element, void *eventId, u16 player)
 }
 
 /**
- * Steps a player's menu state machine on the event reported for the focused slot. Each state accepts its events,
- * moves to the next state, which depends on the game mode where it matters, updates the player's name records and
- * redraws the player's panel.
- * @param element widget that sent the event.
- * @param eventId event identifier.
- * @param playerEntryId player whose panel is stepped.
- * @return always zero.
- * @behavior Applies a confirm press to one player's pak panel, advancing that player through name entry, profile choice and transfer steps.
+ * Confirm handler of the screen: acts on the widget focused in one player's panel and moves that panel to its next
+ * state.
+ * @behavior Marks the event handled, reads the focused widget id (ids differ per version) and switches on the panel
+ *     state: name entry and confirmation, note deletion, profile creation, deletion, copy and selection, controller
+ *     assignment and Controller Pak repair. Depending on the choice it saves or deletes Controller Pak notes,
+ *     repairs a pak, resets or loads local profiles, copies profile records between panels, changes profile links,
+ *     redraws panels, or starts the exit to screen 3 or 9.
+ * @param element Not read.
+ * @param eventId Not read.
+ * @param playerEntryId Player index (0 to 3) in the low 16 bits.
+ * @return Always 0.
+ * @note In state 26 the retry choice reconfigures panel 0 but redraws the panel of the confirming player.
+ * @hazard In state 12 the typed name is read by following the name widgets while they carry flag 0x10; the copy into
+ *     the 8 byte profile name is bounded only by that list.
  */
 s32 PAKInterface_ActivatePlayerPanelAction(s32 element, s32 eventId, s32 playerEntryId) {
     s32 answer;
@@ -1285,7 +1304,6 @@ s32 PAKInterface_ActivatePlayerPanelAction(s32 element, s32 eventId, s32 playerE
     return 0;
 }
 
-/* Updates the selected player's setup panel and its linked controls. */
 #include "Frontend/widget_findwidgetatpoint.h"
 /* menu_setup_versions.h declares this scalar only cart-guarded; the slot-error scalar is real in every cart */
 int Control_IsControllerConnected(int);
@@ -1302,9 +1320,17 @@ void PAKInterface_BeginScreenExit(s32);
 void Frontend_StartMenuImageTransition(s32 *record);
 
 /**
- * Shows the panel that fits a player's setup state.
- * @param playerIndex player whose panel is refreshed.
- * @behavior Hides the previous panel, shows the one for the player's state with its labels and slots, and dims it.
+ * Shows the panel widget that matches a player's panel state and fills in its labels.
+ * @behavior Hides the previous panel and focused widget and shows the setup label. State 0 builds the idle prompt
+ *     with the phase's text in place of the mode token. State 4 loads the note list, 12 resets the typed name to
+ *     "A", and 13, 22, 27 and 6 fill their rows. States 14 and 17 lock the player's focus and, once no panel is
+ *     pending, start the leaving transition (phase 5) or screen exit 29 (phase 6, also adjusting the dialog
+ *     controller port) or 27. Finally sets the panel widget's alpha to 150.
+ * @param playerIndex Player index, 0 to 3.
+ * @note States without a case of their own keep the previous panel widget, which was just hidden, and only set its
+ *     alpha.
+ * @hazard State 22 scans the four links for a nonzero state without a bound; at least one link MUST have one.
+ * @hazard State 0 copies the expanded prompt into the 20 byte nameText buffer with no length check.
  */
 void PAKInterface_RefreshPlayerPanel(s32 playerIndex) {
 
@@ -1759,9 +1785,14 @@ block_84:
     ((MenuWidget *)g_pakProfileScreenState->players[playerIndex].menuWidget)->alpha = 150;
 }
 
-/* Animates the four pak player panels: an idle panel pulses its labels, a panel in name entry bobs its slot value and
-   steps the name character after six frames of the spin phase, and a panel browsing notes bobs the selected note
-   label; every player's animation clock (selected[player] of the screen state) then advances by phaseStep. */
+/**
+ * Advances the per-frame animation of all four player panels.
+ * @behavior State 0 pulses the idle labels. State 12 pulses the focused character and, while namePhase is 0 or 1,
+ *     counts nameTimer up and steps the character down or up on every update once the count reaches 6. State 4
+ *     pulses the selected note label. Then adds phaseStep to every player's animation clock (selected[player]),
+ *     whatever its state.
+ * @param phaseStep Amount added to each clock; the caller passes the value of its update event.
+ */
 void PAKInterface_UpdatePlayerPanelAnimations(s32 phaseStep) {
     ResourceSmpFlickerCreateFlickerWidget *animatedLabel;
     f32 bobValue;
@@ -1803,8 +1834,18 @@ void PAKInterface_UpdatePlayerPanelAnimations(s32 phaseStep) {
     }
 }
 
-/* Updates a player menu state from controller status, available saves, and the current menu phase. */
-
+/**
+ * Chooses a player's next panel state from the Controller Pak status, the game's saved note and the screen phase,
+ * then redraws the panel.
+ * @behavior Pak status -4, -3 or -1 gives state 3; other nonzero statuses give state 1. With a good pak, phase 6
+ *     takes the queued next state. Otherwise the game's note is searched: if it loads, the next state is taken and
+ *     may be overridden (24 when records are full, 15 or 25 when empty, 21 when owned ids differ). If there is no
+ *     note, phases 0, 1 and 7 draw a new random profile id (1 to 9999999) and give state 15; 5 gives 21, 4 the next
+ *     state, 2 and 3 give 25.
+ * @param player Player index and controller port, 0 to 3.
+ * @note When the note exists but cannot be read, the panel is left in state 2 and the note is deleted by
+ *     PAKInterface_ReadRecordsNote.
+ */
 void PAKInterface_ResolvePlayerPakState(s32 player)
 {
   s32 random;
@@ -1926,7 +1967,6 @@ void PAKInterface_ResolvePlayerPakState(s32 player)
   PAKInterface_RefreshPlayerPanel(player);
 }
 
-/* Builds a player's controller pak note list: each of the sixteen notes gets its name (a default when unnamed), its size and a numbered label with the extension when it has one, or empty entries once the pak cannot be read; then the free and used page counts are formatted into their menu items, and on any read failure the slot is marked failed instead of opening the note menu. */
 #if defined(VERSION_DE)
 enum { PAK_RESOURCE_2D7 = 750, PAK_RESOURCE_2D8 = 749, PAK_RESOURCE_2DB = 746, PAK_RESOURCE_2DC = 745, PAK_RESOURCE_2DD = 747 };
 #elif defined(VERSION_EU)
@@ -1943,6 +1983,14 @@ enum { PAK_RESOURCE_2D7 = 727, PAK_RESOURCE_2D8 = 728, PAK_RESOURCE_2DB = 731, P
 static const char controller_pak_note_label_format[] = "%d.%s.%s";
 #endif
 
+/**
+ * Fills a player's list of the 16 Controller Pak notes and the page counts, then selects the first note.
+ * @behavior Writes name, size and numbered label of each note into the panel; a name containing '~' is replaced by
+ *     the default note name and an empty slot gets the empty text and size 0. Formats the free pages and the pages
+ *     the game's note needs into two menu items, stores the three row label widgets and scrolls to note 0. If any
+ *     read fails, sets the panel to state 1 and redraws it instead.
+ * @param player Player index and controller port, 0 to 3; its panel widget MUST be the note list panel.
+ */
 void PAKInterface_LoadNoteList(s32 player)
 {
     char name[24];
@@ -2096,8 +2144,13 @@ const PakPanelPulseConstants g_pakIdlePanelPulseConstants = {
     0.0033333334140479565f, 100.0f, 150.0f, 2147483648.0f,
 };
 
-/* Enters the selected menu state and resolves the default destination from the game mode. */
-
+/**
+ * Starts closing the screen and records which screen to switch to afterwards.
+ * @behavior Deactivates the controller state and sets ready to 5, timer to 4 and focus to focusEntry. A focusEntry
+ *     of -2 is replaced according to the game's controller mode: modes 0, 2 and 3 give 7, mode 1 gives 9, mode 4
+ *     gives 10; any other mode leaves -2.
+ * @param focusEntry Screen index later passed to SmXlate_SwitchScreen, or -2 to choose by controller mode.
+ */
 void PAKInterface_BeginScreenExit(s32 focusEntry) {
     s32 unusedExitResult;
 
@@ -2116,16 +2169,21 @@ void PAKInterface_BeginScreenExit(s32 focusEntry) {
     }
 }
 
-/* Does nothing. Nothing in the cartridge image calls it or stores its address as a word. */
+/**
+ * Empty function.
+ * @behavior Does nothing.
+ * @note No C code calls it or takes its address.
+ */
 void PAKInterface_ReturnWithoutAction(void) {
 }
 
 #if defined(VERSION_EU)
 /**
- * Picks the label of an option row.
- * @param row option row whose text is set.
- * @return the row result.
- * @behavior Points the row at its enabled text when the option the row names is on, else at its disabled text.
+ * Points an option row at the enabled or disabled text that matches its option flag.
+ * @behavior Row values 2 to 8 use flags 0 to 6 and value 9 uses flag 8 of g_pakScreenOptionRowEnabledFlags, with
+ *     text rows 0 to 7 of g_europeanMenuToggleRowTexts. Any other value is treated as 2. Writes row->text.
+ * @param row Option row; value selects the option and text is overwritten.
+ * @return Always 0.
  */
 s32 Items_SelectOptionRowLabel(TextBoundsText *row) {
     switch (row->value) {
@@ -2221,7 +2279,13 @@ typedef union BoundStorage {
     u32 *asU32;
 } BoundStorage;
 
-/* Reads the number a menu item is bound to, converting its stored scalar type to float. */
+/**
+ * Reads the number a menu item is bound to, as a float.
+ * @behavior Calls the binding's storage accessor and reads the result as the binding's type: 0 float, 3 s8, 4 s16,
+ *     1, 2 and 5 s32, 6 u8, 7 u16, 8 u32.
+ * @param item Menu entry with a binding; the accessor MUST return storage of the declared type.
+ * @return The stored value converted to float, or 0.0 for any other type.
+ */
 f32 Bound_ReadBoundValue(MenuBuildEntry *item) {
  Binding *v = item->binding;
  void *p = v->storage();
@@ -2237,7 +2301,13 @@ f32 Bound_ReadBoundValue(MenuBuildEntry *item) {
  }
 }
 
-/* Writes a numeric menu value through its bound storage callback using the selected scalar type. */
+/**
+ * Stores a number into the storage a menu item is bound to.
+ * @behavior Calls the binding's storage accessor and writes value converted to the binding's type (same type codes
+ *     as Bound_ReadBoundValue). Any other type writes nothing.
+ * @param item Menu entry with a binding; the accessor MUST return storage of the declared type.
+ * @param value Value to store; integer types receive the converted value without range clamping.
+ */
 void Bound_WriteBoundValue(MenuBuildEntry *item,float value) {
  float *storage;
  struct Binding *binding;
@@ -2256,15 +2326,29 @@ void Bound_WriteBoundValue(MenuBuildEntry *item,float value) {
  }
 }
 #endif
-/* Calls Gobjinst_DrawMaskedModelWithLighting with its three arguments and the table g_defaultParticleLighting as the fourth. */
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
+/**
+ * Draws a masked actor model lit by the default particle lighting.
+ * @behavior Calls Gobjinst_DrawMaskedModelWithLighting with the three arguments and g_defaultParticleLighting.
+ * @param first Actor to draw; its lighting and mask are written by the callee.
+ * @param second Shadow context passed on.
+ * @param third Render settings passed on.
+ */
 void Bound_DrawActorWithMenuLighting(void *first, void *second, void *third) {
     Gobjinst_DrawMaskedModelWithLighting(first, second, third, &g_defaultParticleLighting);
 }
 #endif
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
+/**
+ * Draws an actor model with a red fill for the menu.
+ * @behavior Copies the default lighting into the object's current lighting buffer, enables the model fill (mode 3)
+ *     with red 255 and half of g_menuTintAlpha as alpha, draws the model and disables the fill again.
+ * @param object Actor to draw; its current lighting entry is overwritten.
+ * @param context Draw context passed on.
+ * @param lookup Draw settings passed on.
+ */
 void Bound_DrawActorWithRedMenuEffect(ObjectItemsDrawActorWithRedMenuEffect *object, void *context, void *lookup) {
  g_menuModelFillEnabled=3;
  object->view[g_lightingBufferIndex]=g_defaultParticleLighting;
@@ -2319,6 +2403,15 @@ EventHandlerRecord g_alternatePlayerSettingsEventHandlerRecords[9] = {
 
 #if defined(VERSION_DE) || defined(VERSION_US)
 #if defined(VERSION_US)
+/**
+ * Points a weapon toggle row at the enabled or disabled text that matches its setting.
+ * @behavior Row values 2 to 8 use menuToggles 0 to 6 (charge dart rifle, firestorm, assault rifle, plasma rifle,
+ *     cerebral bore, grenade launcher, scorpion launcher) and 9 uses menuToggles 8 (torpedo launcher). Any other
+ *     value is treated as 2. Writes textRow->text.
+ * @param textRow Option row; value selects the toggle and text is overwritten.
+ * @return Always 0.
+ * @note Compiled only for VERSION_US.
+ */
 s32 Items_SelectToggleRowTextGerman(TextBoundsText *textRow) {
     s32 toggleRow;
 
@@ -4197,8 +4290,17 @@ EventHandlerRecord g_menuNodePairEventHandlers[4] = {
 
 #endif
 
-/* Marks a player's record as ready for the next round: clears its pending counters, and on mode 1 advances its tier, gives the newly reached tier its default entry and flags the acquired handle for the notice sent to 0xE74. */
-
+/**
+ * Cursor-forward handler for name entry: moves one player's name cursor on one character.
+ * @behavior Acts only on a panel in state 12. Always sets nameTimer to 0 and namePhase to 2 (no auto-repeat). When
+ *     mode is 1 it also advances nameCursor up to 6, writes 'A' into an empty character there, sets the focused
+ *     widget's alpha to 0xFF and plays sound 3700. It does not mark the event handled.
+ * @param unusedA Not read.
+ * @param unusedB Not read.
+ * @param index Player index (0 to 3) in the low 16 bits.
+ * @param mode 1 when the control was pressed.
+ * @return Always 0.
+ */
 s32 PAKInterface_MoveNameCursorForward(s32 unusedA, s32 unusedB, s32 index, s32 mode)
 {
   s32 slot = index & 0xFFFF;
@@ -4228,7 +4330,6 @@ s32 PAKInterface_MoveNameCursorForward(s32 unusedA, s32 unusedB, s32 index, s32 
  do { return 0; } while (0);
 }
 
-/* Initializes four player-menu slots and selects the first available child node. */
 
 #if defined(VERSION_DE)
 enum { PAK_SLOT_RESOURCE_688 = 716, PAK_SLOT_RESOURCE_689 = 713, PAK_SLOT_RESOURCE_690 = 714, PAK_SLOT_RESOURCE_691 = 715, PAK_SLOT_RESOURCE_692 = 712, PAK_SLOT_RESOURCE_694 = 718 };
@@ -4242,6 +4343,14 @@ enum { PAK_SLOT_RESOURCE_688 = 764, PAK_SLOT_RESOURCE_689 = 761, PAK_SLOT_RESOUR
 enum { PAK_SLOT_RESOURCE_688 = 688, PAK_SLOT_RESOURCE_689 = 689, PAK_SLOT_RESOURCE_690 = 690, PAK_SLOT_RESOURCE_691 = 691, PAK_SLOT_RESOURCE_692 = 692, PAK_SLOT_RESOURCE_694 = 694 };
 
 #endif
+/**
+ * Fills the four profile rows of a player's profile list panel and places the focus.
+ * @behavior Resets chosen to 0, stores the four row widgets and marks each row empty (used 2), full alpha and flag
+ *     0x100 clear. An occupied record shows its name (used 1), an empty one shows the empty text and hides the row
+ *     mark. In screen phase 1 a record already held by a local profile is marked taken (used 0, flag 0x100, mark
+ *     shown). Then moves the focus forward past widgets with flag 0x100.
+ * @param player Player index, 0 to 3; menuWidget MUST be the profile list panel.
+ */
 void PAKInterface_BuildProfileSlotList(s32 player) {
  s32 i;
  MenuWidget *label,*value;
@@ -4281,13 +4390,13 @@ void PAKInterface_BuildProfileSlotList(s32 player) {
  SmpOverlay_ShowSlotNode(g_pakProfileScreenState->root,player,label);
 }
 
-/* Relabels the four slot rows of the block g_pakProfileScreenState points to: for each row item (0x28B, 0x28D,
-   0x28F, then 0x291) of the block's window it calls Widget_SetWidgetFlag100_MenuRefreshextraoptionlocks(0) and points the text of the item's label
-   at player p's chosen slot (the chosen index of p's panel, slots of 400 bytes) when p is not -1 and SmpOverlay_GetSlotValue
-   reports this row as p's focus in the list, otherwise at the row's record in g_localPlayerProfiles
-   when its owner is not negative, or at nothing. */
-/* The first row item's id: eu-x numbers its items 9 higher and de 1 higher, as each cartridge's
-   own bytes show; us, us-rev1 and eu share 0x28B. */
+/**
+ * Relabels the four controller rows of the screen with the profile name each would hold.
+ * @behavior For each row it clears flag 0x100 and sets the label text: the row focused by player shows that player's
+ *     chosen profile record; otherwise the local profile of that index, or nothing when that profile has a negative
+ *     player.
+ * @param player Player whose focus and chosen record are previewed, or -1 for none.
+ */
 void PAKInterface_RelabelSlotRows(s32 player) {
     struct ItemFrontendRelabelSlotRows *item;
     struct MenuWidget *label;
@@ -4345,7 +4454,12 @@ void PAKInterface_RelabelSlotRows(s32 player) {
     }
 }
 
-/* Updates the four player control rows, their visibility, and the selected player label. */
+/**
+ * Enables the rows of connected controllers and labels the focused one.
+ * @behavior For each of the four rows sets flag 0x100 when its controller is not connected and clears it otherwise.
+ *     The row focused by player shows that player's chosen profile name; all other labels are cleared.
+ * @param player Player whose focus is previewed, or -1 for none.
+ */
 void PAKInterface_UpdatePlayerControlRows(s32 player) {
     struct Shared_Item *item;
     struct MenuWidget *label;
@@ -4425,12 +4539,15 @@ enum { PAK_LIST_FIELD = 752 };
 enum { PAK_LIST_FIELD = 726 };
 #endif
 
-/* Moves the note list cursor of a player: direction 1 steps the cursor forward while it is below 15 and scrolls the list so
-   the cursor stays within the three visible rows (the scroll position is at most 13); any other direction steps the
-   cursor and the scroll position back while they are positive. Then sets the three row labels to alpha 0xFF with the note
-   names starting at the scroll position, and points item PAK_LIST_FIELD of the player's window at the code of the note
-   under the cursor. */
-
+/**
+ * Moves a player's note cursor one step and scrolls the three visible rows to follow it.
+ * @behavior Direction 1 increments the cursor while below 15, keeping the scroll position at most 13; any other
+ *     value decrements it while above 0. Then sets the three row labels to alpha 0xFF with the labels of the visible
+ *     notes and shows the size text of the note under the cursor in the panel.
+ * @param player Player index, 0 to 3; its note list and row widgets MUST be loaded.
+ * @param direction 1 for forward, any other value for back.
+ * @invariant 0 <= scroll <= 13.
+ */
 void PAKInterface_ScrollNoteList(s32 player, s32 direction) {
     s32 i;
     s32 cursor;
@@ -4465,8 +4582,11 @@ void PAKInterface_ScrollNoteList(s32 player, s32 direction) {
 
 #include "Common/pak_save_text.h"
 
-/* The save view of the menu block: the four staged player records, then the profile and
- * checksum stored behind them, written to the pak as one note. */
+/**
+ * Returns the screen state block, as used by the record save code.
+ * @behavior Returns g_pakProfileScreenState; no side effects.
+ * @return The current screen state pointer.
+ */
 static __inline__ PakMenuController *pakRecordSave(void) {
     return g_pakProfileScreenState;
 }
@@ -4476,9 +4596,16 @@ static __inline__ PakMenuController *pakRecordSave(void) {
 #else
 #define RECORDS_NOTE_CODE RW_PAK_GAME_CODE
 #endif
-/* Replace or create the selected port's four-profile Controller Pak note: delete the old note if
- * there is one, else check that a free note and enough pages exist; then stage the port's records,
- * profile and CRC and save them. On failure the port's panel goes back to state 2. */
+/**
+ * Writes a player's four profile records to their Controller Pak as one note, replacing any earlier one.
+ * @behavior Deletes the existing note, or else checks for a free note and enough pages. Then copies the records and
+ *     profile id into the save packet, adds a CRC (seed 7) and saves 1608 bytes under a free extension. On any
+ *     failure sets the panel to state 2 (back 2) and redraws it.
+ * @param channel Player index and controller port, 0 to 3.
+ * @return 1 when the note was saved, otherwise 0.
+ * @bug The existing note is deleted before the new one is written, so a later failure leaves the pak without the
+ *     records.
+ */
 s32 PAKInterface_SavePlayerRecords(s32 channel)
 {
     char extension[8];
@@ -4529,12 +4656,16 @@ s32 PAKInterface_SavePlayerRecords(s32 channel)
     return success;
 }
 
-/* Receives player p's save packet through Note_ReadNoteData into the note buffer of the
-   records g_pakProfileScreenState points to and, when Note_Crc32 checksums the save area to the
-   checksum stored after it, copies the save area into the player's panel records and the trailing word into the panel's
-   profile word, returning 1; otherwise it reports the failure through
-   Note_DeleteNote, marks both the panel's state and back state as 2 and returns 0. */
-
+/**
+ * Loads a player's records from a Controller Pak note after checking its CRC.
+ * @behavior Reads 1608 bytes into the save packet. If the CRC of the first 1600 bytes (seed 7) matches, copies the
+ *     records and profile id into the panel. Otherwise deletes the note and sets the panel to state 2 (back 2).
+ * @param player Player index and controller port, 0 to 3.
+ * @param channel Index of the note on that pak.
+ * @return 1 when the records were loaded, otherwise 0.
+ * @bug A failed read deletes the note in the same way as a CRC mismatch does, so a read error destroys the saved
+ *     records.
+ */
 s32 PAKInterface_ReadRecordsNote(s32 player, s32 channel) {
     PakSavePacket *packet;
     s32 received;
@@ -4559,9 +4690,12 @@ s32 PAKInterface_ReadRecordsNote(s32 player, s32 channel) {
     return received;
 }
 
-/* Returns the first of the four players in g_pakProfileScreenState whose player state is 14, provided every player
-   is idle (0), finished (17) or in state 14; otherwise, or when none is in state 14, returns -1. */
-
+/**
+ * Finds a player waiting in state 14 once no player is busy in another state.
+ * @behavior Reads the four panel states; no side effects.
+ * @return The first index in state 14 when every panel is in state 0, 14 or 17; otherwise, or when none is in state
+ *     14, -1.
+ */
 int PAKInterface_FindReadyTransferPlayer(void) {
     int i;
     int state;
@@ -4580,12 +4714,13 @@ int PAKInterface_FindReadyTransferPlayer(void) {
     return -1;
 }
 
-/* Reorders the four 400-byte player records g_localPlayerProfiles by the players' choices: copies all four to
-   the buffer at 0x2E28 of the block g_pakProfileScreenState points to and resets each through Player_InitializeProfile,
-   copies back the record each player chose (index at 0xB28 of its 2920-byte record at 0x58) into
-   that player's place, and then places every unchosen buffered record whose owner byte 0xD is not
-   negative into the first place whose owner byte is still negative, all through XPlus_CopyBytes. */
-
+/**
+ * Rearranges the four local profiles according to each panel's port choice.
+ * @behavior Backs up the local profiles into the save packet, reinitializes them, copies backup entry
+ *     players[i].port into profile i for each panel with a nonnegative port, then puts each unused backup entry that
+ *     has a nonnegative player into the first profile whose player is negative.
+ * @note Overwrites the records in the save packet. No C code calls it.
+ */
 void PAKInterface_ReassignLocalProfiles(void) {
     s32 used[4];
     s32 size;
@@ -4619,13 +4754,15 @@ void PAKInterface_ReassignLocalProfiles(void) {
     }
 }
 
-/* Places player p's chosen record into a free place: when the flag word for the chosen slot (chosen index of the player's panel, flags per slot) is 1, it takes the first of
-   the four 12-byte places at 0x2DF8 of the block g_pakProfileScreenState points to whose id is -1, records it in
-   the entry PAKInterface_FindEmptyPlayerLink returns (id 0, value the place, word 8 set to 1), copies the chosen
-   400-byte slot from 0x18 of the player's record into that place of g_localPlayerProfiles through
-   XPlus_CopyBytes, marks p as its owner at 0xD, clears the player's word at 0x4 and relabels through
-   PAKInterface_RelabelSlotRows(-1), returning 1; otherwise it returns 0. */
-
+/**
+ * Copies a player's chosen profile record into a local profile and records a link to it.
+ * @behavior When the chosen row is selectable (used 1) and a link is free, stores a link with player 0, copies the
+ *     400 byte record into the local profile of the link's index, sets that profile's player to the argument, clears
+ *     sub and clears the row highlight labels.
+ * @param player Player index, 0 to 3.
+ * @return 1 when the record was joined, otherwise 0.
+ * @note The link always records panel 0, whatever player is passed. No C code calls it.
+ */
 s32 PAKInterface_JoinChosenProfile(s32 player) {
     struct RecordPAKInterfaceReassignLocalProfiles *record;
     s32 chosen;
@@ -4664,10 +4801,13 @@ s32 PAKInterface_JoinChosenProfile(s32 player) {
     return result;
 }
 
-/* Copies the profiles a player owns into the player's pak slots: for each of the four local player profiles that is not
-   disabled and is owned by the player, when the matching match setup status entry is active and not a bot, copies the
-   whole 400-byte profile through XPlus_CopyBytes into the player's pak slot that the profile's slot index names. */
-
+/**
+ * Copies the local profiles a player owns in the current match back into the player's panel records.
+ * @behavior For each local profile that is not fresh, belongs to player and whose match status is active and not a
+ *     bot, copies its 400 bytes into the panel record named by the profile's owner index. Nothing is written to the
+ *     pak.
+ * @param player Player index, 0 to 3.
+ */
 void PAKInterface_CopyActiveProfilesToPakSlots(s32 player) {
     struct MatchSetupGlobals *globals;
     s32 i;
@@ -4684,11 +4824,12 @@ void PAKInterface_CopyActiveProfilesToPakSlots(s32 player) {
     }
 }
 
-/* Labels player p's roster rows: for each of the four 400-byte records of g_localPlayerProfiles whose
-   hidden flag is clear and whose owner is p, when the matching status record of g_gameSettings is marked in use
-   and not locked, points the text of the next row item (0x2BA, 0x2E5, 0x2E6, then 0x2E7) of the menu window of
-   p's panel in g_pakProfileScreenState at that record. Adapted from PAKInterface_CopyActiveProfilesToPakSlots with the copy
-   replaced by the row label. */
+/**
+ * Lists on a player's panel the names of the local profiles the player owns in the current match.
+ * @behavior For each local profile that passes the test of PAKInterface_CopyActiveProfilesToPakSlots, points the
+ *     next of four row widgets of the panel at that profile. Rows left over are not changed.
+ * @param player Player index, 0 to 3; menuWidget MUST contain the four rows.
+ */
 void PAKInterface_LabelActiveProfileRows(s32 player) {
     struct MatchSetupGlobals *globals;
     s32 row;
@@ -4743,8 +4884,13 @@ void PAKInterface_LabelActiveProfileRows(s32 player) {
     }
 }
 
-/* Marks the initiating player's panel as transferring (state 17) and clears its host, then sets the linked player's panel
-   to state 2 with its next state 13 and refreshes both the linked player's panel and the control rows. */
+/**
+ * Parks the hosting player and sends the player of link 0 back through a pak check to choose a profile.
+ * @behavior Unlocks the linked player's focus, sets player to state 17 and host 0, sets the linked panel to state 2
+ *     with back 2, next 13 and sub 3, redraws the linked panel and clears the controller row labels. The panel of
+ *     player is not redrawn.
+ * @param player Player index of the host, 0 to 3; link 0 MUST name a valid player.
+ */
 void PAKInterface_BeginLinkedProfileTransfer(s32 player) {
     s32 linkedPlayer = g_pakProfileScreenState->links[0].player;
 
@@ -4759,7 +4905,12 @@ void PAKInterface_BeginLinkedProfileTransfer(s32 player) {
     PAKInterface_UpdatePlayerControlRows(-1);
 }
 
-/* Advances the selected name character, wrapping past Z to a space. */
+/**
+ * Steps the name character under the cursor forward, wrapping from 'Z' to a space.
+ * @behavior Resets the player's animation clock, treats an empty character as 'A', then stores the next code; values
+ *     from 91 become 32.
+ * @param player Player index, 0 to 3.
+ */
 void PAKInterface_IncrementNameCharacter(s32 player) {
     u8 value;
 
@@ -4776,7 +4927,12 @@ void PAKInterface_IncrementNameCharacter(s32 player) {
     g_pakProfileScreenState->players[player].name[g_pakProfileScreenState->players[player].nameCursor].available = value;
 }
 
-/* Steps the selected name character of an entry back by one, wrapping below the printable range to 'Z'. */
+/**
+ * Steps the name character under the cursor back, wrapping from a space to 'Z'.
+ * @behavior Resets the player's animation clock, treats an empty character as 'A', then stores the previous code;
+ *     values below 32 become 90.
+ * @param player Player index, 0 to 3.
+ */
 void PAKInterface_DecrementNameCharacter(s32 player) {
     u8 value;
 
@@ -4793,17 +4949,22 @@ void PAKInterface_DecrementNameCharacter(s32 player) {
     g_pakProfileScreenState->players[player].name[g_pakProfileScreenState->players[player].nameCursor].available = value;
 }
 
-/* Stores its argument in g_pakProfileRequestedPhase. */
-
-
+/**
+ * Selects the phase the screen uses the next time it is created.
+ * @behavior Writes g_pakProfileRequestedPhase.
+ * @param value Screen phase, 0 to 7.
+ */
 void PAKInterface_SetScreenPhase(s32 value) {
     g_pakProfileRequestedPhase = value;
 }
 
-/* Pulses the labels of player index's idle panel: takes the cosine of index plus the player's animation clock
-   (selected[index]) scaled by g_pakPanelPulsePhaseScale, maps it through the next two constants to an unsigned
-   alpha value and stores it as the alpha of the panel window's two label widgets. */
-
+/**
+ * Pulses the two prompt labels of an idle panel.
+ * @behavior Computes cos(index + clock * 0.00333) * 100 + 150, where clock is selected[index], and writes it as the
+ *     alpha of the panel's two label widgets.
+ * @param index Player index, 0 to 3; its panel tree MUST contain both labels.
+ * @hazard Reads the amplitude and the conversion threshold by indexing one float past separate symbols.
+ */
 void PAKInterface_PulseIdlePanelLabels(s32 index) {
     float pulse;
     u32 alpha;
@@ -4834,22 +4995,24 @@ converted:
 #endif
 }
 
-/* Marks entry i of the player settings records g_playerSettingsRecords and sets the back and state words
-   of entry i of the player records g_pakProfileScreenState points to to 2. */
-
+/**
+ * Enables a player's settings entry and sends the panel to the pak check state.
+ * @behavior Sets playerSettings[index].enabled to 1 and the panel's back and state to 2. The panel is not redrawn.
+ * @param index Player index, 0 to 3.
+ * @note No C code calls it.
+ */
 void PAKInterface_EnablePlayerPanel(s32 index) {
     g_gameSettings.playerSettings[index].enabled = 1;
     g_pakProfileScreenState->players[index].back = 2;
     g_pakProfileScreenState->players[index].state = 2;
 }
 
-/* Returns the index of the first of a player's four 400-byte entries in the game g_pakProfileScreenState whose
-   state byte is -1, or -1 when all are in use. */
-
-
-
-
-
+/**
+ * Finds a free profile record in a player's panel.
+ * @behavior Reads the four records; a record is free when its player is -1.
+ * @param player Player index, 0 to 3.
+ * @return The first free record index, or -1 when all four are used.
+ */
 int PAKInterface_FindEmptyProfileSlot(int player) {
     int result;
     int i;
@@ -4863,13 +5026,12 @@ int PAKInterface_FindEmptyProfileSlot(int player) {
     return result;
 }
 
-/* Returns 1 when all four of a player's 400-byte entries in the game g_pakProfileScreenState have state byte -1 at
-   0x7D, stopping with 0 at the first in use. */
-
-
-
-
-
+/**
+ * Tests whether a player's panel holds no profile record.
+ * @behavior Reads the four records; no side effects.
+ * @param player Player index, 0 to 3.
+ * @return 1 when all four records have player -1, otherwise 0.
+ */
 int PAKInterface_AreProfileSlotsEmpty(int player) {
     int result;
     int i;
@@ -4883,9 +5045,11 @@ int PAKInterface_AreProfileSlotsEmpty(int player) {
     return result;
 }
 
-/* Returns the index of the first of the four player link slots of g_pakProfileScreenState
-   points to whose first word is -1, meaning free, or -1 when none is. */
-
+/**
+ * Finds a free player link.
+ * @behavior Reads the four links; a link is free when its player is -1.
+ * @return The first free link index, or -1.
+ */
 s32 PAKInterface_FindEmptyPlayerLink(void) {
     s32 found = -1;
     s32 i;
@@ -4901,9 +5065,14 @@ s32 PAKInterface_FindEmptyPlayerLink(void) {
     return found;
 }
 
-/* Returns the index of the first of the four player link slots of g_pakProfileScreenState whose
-   id and value words match the arguments, or -1 when none does. */
-
+/**
+ * Finds the link that names a given player and record.
+ * @behavior Reads the four links; no side effects.
+ * @param id Player value to match.
+ * @param value Record index to match.
+ * @return The first matching link index, or -1.
+ * @note No C code calls it.
+ */
 int PAKInterface_FindPlayerProfileLink(int id, int value) {
     int result;
     int i;
@@ -4917,9 +5086,14 @@ int PAKInterface_FindPlayerProfileLink(int id, int value) {
     return result;
 }
 
-/* Releases the first of the four player link slots of g_pakProfileScreenState whose id and value match
-   the arguments, marking its id -1 and its state 2, and returns whether one was found. */
-
+/**
+ * Frees the first link that names a given player and record.
+ * @behavior Sets the matching link's player to -1 and state to 2.
+ * @param id Player value to match.
+ * @param value Record index to match.
+ * @return 1 when a link was freed, otherwise 0.
+ * @note No C code calls it.
+ */
 int PAKInterface_RemovePlayerProfileLink(int id, int value) {
     int found;
     int i;
@@ -4935,14 +5109,14 @@ int PAKInterface_RemovePlayerProfileLink(int id, int value) {
     return found;
 }
 
-/* Takes a free slot from PAKInterface_FindEmptyPlayerLink and fills it with two values, marking it set, as
-   Frontend_SetPlayerProfileLink does for an index; returns one, or zero when no slot is free. */
-
-
-
-
-
-
+/**
+ * Stores a player and record pair in a free link.
+ * @behavior Writes the pair and state 1 into the first free link, if there is one.
+ * @param first Player value of the link.
+ * @param second Record index of the link.
+ * @return 1 when stored, 0 when all links are in use.
+ * @note No C code calls it.
+ */
 s32 PAKInterface_AddPlayerProfileLink(s32 first, s32 second) {
     s32 result = 0;
     s32 index = PAKInterface_FindEmptyPlayerLink();
@@ -4959,9 +5133,12 @@ s32 PAKInterface_AddPlayerProfileLink(s32 first, s32 second) {
     return taken;
 }
 
-/* Returns 1 when all four player link slots of g_pakProfileScreenState hold -1 in
-   their id word, stopping at the first that does not. */
-
+/**
+ * Tests whether all four player links are free.
+ * @behavior Reads the four links; no side effects.
+ * @return 1 when every link has player -1, otherwise 0.
+ * @note No C code calls it.
+ */
 int PAKInterface_ArePlayerLinksEmpty(void) {
     int result;
     int i;
@@ -4975,8 +5152,15 @@ int PAKInterface_ArePlayerLinksEmpty(void) {
     return result;
 }
 
-/* Reads two values and reports whether the first reaches the rounded object size when the second is nonzero. */
-
+/**
+ * Tests whether a Controller Pak has room for the records note.
+ * @behavior Clears *out, queries free pages and free notes, and sets *out to 1 when there is a free note and enough
+ *     pages for 1608 bytes.
+ * @param slot Controller port, passed as a pointer-sized value and not dereferenced here.
+ * @param out Receives 1 for room, 0 otherwise; MUST be valid.
+ * @return 0 when both queries succeed, otherwise the pak status of the failing query (-2 when the channel is not
+ *     ready).
+ */
 s32 PAKInterface_CheckRecordsNoteCapacity(void *slot, s32 *out)
 {
     s32 a, b;
@@ -5003,16 +5187,22 @@ s32 PAKInterface_CheckRecordsNoteCapacity(void *slot, s32 *out)
     return ret;
 }
 
-/* Returns the size in bytes (1608) PAKInterface_CheckRecordsNoteCapacity passes on to Note_BytesToPakPages for the object it
-   creates when it has none. */
+/**
+ * Gives the size of the records note.
+ * @behavior Returns a constant; no side effects.
+ * @return 1608 bytes: four 400 byte records, the profile id and the CRC.
+ */
 s32 PAKInterface_GetRecordsNoteSize(void) {
     return 1608;
 }
 
-/* Builds the save packet of the panel of player index: copies the panel's 1600-byte save area into the packet through
-   XPlus_CopyBytes, copies the panel's saved-profile word into the packet and stores in the packet checksum what Note_Crc32
-   computes over the 1600 bytes with seed 7. */
-
+/**
+ * Builds the save packet from a player's panel records.
+ * @behavior Copies the 1600 bytes of records and the profile id into the packet and stores their CRC (records only,
+ *     seed 7).
+ * @param index Player index, 0 to 3.
+ * @note No C code calls it.
+ */
 void PAKInterface_BuildSavePacket(s32 index) {
     PakSavePacket *packet = &g_pakProfileScreenState->packet;
 
@@ -5021,17 +5211,22 @@ void PAKInterface_BuildSavePacket(s32 index) {
     g_pakProfileScreenState->packet.checksum = Note_Crc32(packet, 1600, 7);
 }
 
-/* Copies the 1600-byte save packet of g_pakProfileScreenState back into the save area of the panel of player index through
-   XPlus_CopyBytes, then copies the packet's saved-profile word into that panel. */
-
+/**
+ * Copies the save packet back into a player's panel.
+ * @behavior Overwrites the panel's four records and profile id from the packet without checking the CRC.
+ * @param index Player index, 0 to 3.
+ * @note No C code calls it.
+ */
 void PAKInterface_RestoreSavePacket(s32 index) {
     XPlus_CopyBytes(g_pakProfileScreenState->players[index].records, &g_pakProfileScreenState->packet, 1600);
     g_pakProfileScreenState->players[index].profile = g_pakProfileScreenState->packet.savedProfile;
 }
 
-/* Counts how many of the four player entries of g_pakProfileScreenState have a state that is not zero, 0xE or 0x11.
-   Adapted from PAKInterface_CountActivePlayerPanels with the extra 0xE and 0x11 exclusions changed. */
-
+/**
+ * Counts the panels that still block leaving the screen.
+ * @behavior Reads the four panel states; no side effects.
+ * @return The number of panels, 0 to 4, whose state is not 0, 14 or 17.
+ */
 s32 PAKInterface_CountPendingPlayerPanels(void) {
     s32 count = 0;
     s32 i;
@@ -5044,9 +5239,12 @@ s32 PAKInterface_CountPendingPlayerPanels(void) {
     return count;
 }
 
-/* Counts how many of the four player entries of g_pakProfileScreenState have a state that is neither zero nor 0x11.
-   Adapted from PAKInterface_CountActivePlayerPanels with the extra 0x11 exclusion changed. */
-
+/**
+ * Counts the panels that are neither idle nor waiting on another player.
+ * @behavior Reads the four panel states; no side effects.
+ * @return The number of panels, 0 to 4, whose state is not 0 or 17.
+ * @note No C code calls it.
+ */
 s32 PAKInterface_CountUnfinishedPlayerPanels(void) {
     s32 count = 0;
     s32 i;
@@ -5059,8 +5257,11 @@ s32 PAKInterface_CountUnfinishedPlayerPanels(void) {
     return count;
 }
 
-/* Counts how many of the four player panels of g_pakProfileScreenState have a non-zero state. */
-
+/**
+ * Counts the panels that have left the idle state.
+ * @behavior Reads the four panel states; no side effects.
+ * @return The number of panels, 0 to 4, with a nonzero state.
+ */
 s32 PAKInterface_CountActivePlayerPanels(void) {
     s32 count = 0;
     s32 i;
@@ -5074,8 +5275,11 @@ s32 PAKInterface_CountActivePlayerPanels(void) {
 }
 
 /**
- * Loads the linked profile of all four players.
- * @behavior Copies each linked player's chosen profile into the local profiles and marks its slot. A free link only gets its player cleared.
+ * Loads the local profiles from all four player links.
+ * @behavior For a used link i, copies the linked panel record into local profile i and sets its owner to the record
+ *     index. For a free link, only sets that profile's player to -1.
+ * @note Unlike PAKInterface_LoadLinkedPlayerProfile, a used link does not write the profile's player. No C code
+ *     calls it.
  */
 void PAKInterface_LoadAllLinkedProfiles(void) {
     s32 i = 0; s32 none = -1;
@@ -5090,9 +5294,10 @@ void PAKInterface_LoadAllLinkedProfiles(void) {
 }
 
 /**
- * Loads the linked profile of one player.
- * @param linkIndex link whose profile is loaded.
- * @behavior Copies the linked player's chosen profile into the local profile and marks its slot, then always stores the linked player.
+ * Loads one local profile from its player link.
+ * @behavior For a used link, copies the linked panel record into the local profile and sets its owner to the record
+ *     index. In all cases sets the profile's player to the link's player, which is -1 for a free link.
+ * @param linkIndex Link and local profile index, 0 to 3.
  */
 void PAKInterface_LoadLinkedPlayerProfile(s32 linkIndex) {
     struct Profile *record;
@@ -5110,7 +5315,11 @@ void PAKInterface_LoadLinkedPlayerProfile(s32 linkIndex) {
 }
 
 #if !(defined(VERSION_US_REV1))
-/* Toggles bit 0 of the game settings flags (through their scalar view) and returns 0. */
+/**
+ * Toggles bit 0 of the game settings option flags.
+ * @behavior Flips g_gameSettingsOptionFlags bit 0.
+ * @return Always 0.
+ */
 s32 Pak_ToggleTextChoice(void) {
     g_gameSettingsOptionFlags ^= 1;
     return 0;
@@ -5119,6 +5328,15 @@ s32 Pak_ToggleTextChoice(void) {
 
 #if defined(VERSION_EU)
 #include "Resmgr/stream.h"
+/**
+ * Creates the European profile reset screen and clears the match and profile state.
+ * @behavior Allocates g_profileResetScreen, resets the actor and player pools, loads the level resources, sets the
+ *     cache activity state if clear, requests screen mode 0 and deactivates the controller state. Disables the 8
+ *     player settings entries, sets laps and players to 10, reinitializes the 4 local profiles and zeroes the idle
+ *     timer.
+ * @param tree Root widget of the screen; MUST contain widget 919.
+ * @return Always 0.
+ */
 s32 Frontend_CreateProfileResetScreenEuropean(MenuWidget *tree) {
     s32 i;
     Shared_Game *settings;
