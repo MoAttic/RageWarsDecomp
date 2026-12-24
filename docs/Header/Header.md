@@ -216,9 +216,7 @@ Page: [externs](../Include/Audio/externs.md)
 
 Page: [list_and_channel_views](../Include/Audio/list_and_channel_views.md)
 
-- [list_and_channel_views struct Lists](../Include/Audio/list_and_channel_views.md#struct-lists): Two pending flag lists.
 - [list_and_channel_views struct AudioVoiceListLinks](../Include/Audio/list_and_channel_views.md#struct-audiovoicelistlinks): Previous and next links of a voice list.
-- [list_and_channel_views struct AudioSoundCell](../Include/Audio/list_and_channel_views.md#struct-audiosoundcell): One sound cell of the audio scene.
 - [list_and_channel_views struct LinkPair](../Include/Audio/list_and_channel_views.md#struct-linkpair): A pair of link pointers.
 - [list_and_channel_views struct Bytes12](../Include/Audio/list_and_channel_views.md#struct-bytes12): A block of twelve raw bytes.
 
@@ -227,8 +225,8 @@ Page: [list_and_channel_views](../Include/Audio/list_and_channel_views.md)
 Page: [song_player_views](../Include/Audio/song_player_views.md)
 
 - [song_player_views struct SongHeader](../Include/Audio/song_player_views.md#struct-songheader): Tempo and volume of a song.
-- [song_player_views struct DialogGroupPlayer](../Include/Audio/song_player_views.md#struct-dialoggroupplayer): Player state of a dialog group.
-- [song_player_views struct DialogPlaybackPlayer](../Include/Audio/song_player_views.md#struct-dialogplaybackplayer): Player state of a dialog playback.
+- [song_player_views struct DialogGroupPlayer](../Include/Audio/song_player_views.md#struct-dialoggroupplayer): Dialog player as group requests and stops use it.
+- [song_player_views struct DialogPlaybackPlayer](../Include/Audio/song_player_views.md#struct-dialogplaybackplayer): Dialog player as the playback update uses it.
 
 ## Include/Audio/synth_player_and_voice_records.h
 
@@ -2310,11 +2308,11 @@ Page: [audio](../Include/Engine/Audio/audio.md)
 
 Page: [channel](../Source/Engine/Audio/channel.md)
 
-- [channel struct AudioVolumeMix](../Source/Engine/Audio/channel.md#struct-audiovolumemix): Volume mix record of one sound voice.
+- [channel struct AudioVolumeMix](../Source/Engine/Audio/channel.md#struct-audiovolumemix): Volume mix of one sound voice, from the start frame to the pitch ramp.
 - [channel struct AudioVolumeControl](../Source/Engine/Audio/channel.md#struct-audiovolumecontrol): Volume envelope of one sound voice.
 - [channel struct AudioVolumeVoice](../Source/Engine/Audio/channel.md#struct-audiovolumevoice): Sound voice as the volume update reads it.
 - [channel struct Channel](../Source/Engine/Audio/channel.md#struct-channel): One camera shake channel.
-- [channel struct Wave](../Source/Engine/Audio/channel.md#struct-wave): Shake wave descriptor.
+- [channel struct Wave](../Source/Engine/Audio/channel.md#struct-wave): Shake wave descriptor, with the layout of one shake axis.
 
 ## Include/Engine/Audio/channel_layouts.h
 

@@ -223,7 +223,7 @@ void Channel_InitializeVoiceMix(Voice *voice, SoundDescriptor *control, s32 voic
         dz = sourcePosition->z - listenerPosition->z;
         distanceSquared = dx * dx + dy * dy + dz * dz;
         attenuation = g_spatialSoundRangeSquared <= distanceSquared ? 0.0f : g_voiceInitialAttenuationUnit - distanceSquared / g_spatialSoundRangeSquared;
-        switch (mix->curve) {
+        switch (mix->distanceMode) {
         case 2:
             mix->attenuation = attenuation;
             break;
@@ -284,7 +284,7 @@ static inline void apply_volume(AudioVolumeVoice *voice, f32 level) {
     outputContext = voice->context;
     outputSound = outputContext->list;
     volume = (s32)level;
-    alSndpSetSound(outputSound, outputContext->handles[voice->slotIndex]);
+    alSndpSetSound(outputSound, outputContext->handles[voice->soundHandleIndex]);
     alSndpSetVol(outputSound, (s16)(s32)((f32)volume * voice->volumeScale));
 }
 
@@ -316,7 +316,7 @@ void Channel_UpdateVoiceVolume(AudioVolumeVoice *voice) {
     squared = radius < 3072.0f ? 3072.0f : radius;
     squared *= radius < 3072.0f ? 3072.0f : radius;
     g_spatialSoundRangeSquared = squared;
-    switch (voice->mix.curve) {
+    switch (voice->mix.distanceMode) {
     case 0:
         break;
     case 2:
@@ -350,7 +350,7 @@ void Channel_UpdateVoiceVolume(AudioVolumeVoice *voice) {
         } else {
             falloff = 1.0f - distance / g_spatialSoundRangeSquared;
         }
-        switch (mix->curve) {
+        switch (mix->distanceMode) {
         case 2:
             level = falloff;
             break;
@@ -397,10 +397,10 @@ void Channel_UpdateVoiceVolume(AudioVolumeVoice *voice) {
 
                         stopContext = voice->context;
                         voice->releasePending = 1;
-                        voice->mix.tracked = 0;
+                        voice->mix.flag = 0;
                         stoppedSound = stopContext->list;
-                        if (voice->mix.frame != stopContext->frame) {
-                            alSndpSetSound(stoppedSound, stopContext->handles[voice->slotIndex]);
+                        if (voice->mix.key != stopContext->frame) {
+                            alSndpSetSound(stoppedSound, stopContext->handles[voice->soundHandleIndex]);
                             if (alSndpGetState(stoppedSound)) {
                                 alSndpStop(stoppedSound);
                             }
@@ -1570,7 +1570,7 @@ f32 Audio_ComputeSpatialAttenuationCurve(char *source, char *listener)
     } else {
         t = g_spatialAttenuationUnitScale - d / g_spatialSoundRangeSquared;
     }
-    switch (sound->curve) {
+    switch (sound->distanceMode) {
     case 2:
         return t;
     case 0:

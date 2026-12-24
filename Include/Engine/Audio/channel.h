@@ -7,29 +7,36 @@ struct Channel;
 #include "Common/gameplay_camera.h"
 #include "Common/sharedplayer.h"
 #include "Common/aiprofile.h"
+#include "Common/cartridgereadworker.h"
 #include "types.h"
 #include "Common/sharedplayer.h"
 
 /**
- * Volume mix record of one sound voice.
+ * Volume mix of one sound voice, from the start frame to the pitch ramp.
  *
- * @behavior Holds the frame, the left and right levels, the distance attenuation, the base attenuation, the
- *    priority and channel, the sound position and tracked position pointer, and the attenuation curve id.
+ * @behavior The part of a voice record that volume setup and update address as one block.
  */
 typedef struct AudioVolumeMix {
-    s32 frame, unusedAfterFrame;
-    s32 left, right;
-    s16 volume, unusedAfterVolume;
-    f32 pitch;
-    u8 unusedBeforePan, pan;
-    s16 unusedAfterPan;
-    f32 attenuation, baseAttenuation, spareAfterBaseAttenuation;
-    s16 priority, channel;
-    u8 padBeforePosition[8];
-    CVector3 position;
-    void *tracked;
-    s8 curve;
-    u8 padAfterCurve[0x1F];
+    s32 key; /* frame the voice was started in */
+    s32 delayFrames; /* frames left before a queued sound starts */
+    s32 left; /* left volume level */
+    s32 right; /* right volume level */
+    s16 fxMix; /* effect send before the context offset */
+    f32 pitch; /* playback pitch ratio */
+    s16 pan; /* 0 left, 64 center, 127 right */
+    f32 attenuation; /* distance attenuation of the current frame */
+    f32 baseAttenuation; /* attenuation at start */
+    f32 pitchFactor; /* pitch ratio factor of the pitch motion */
+    s16 priority; /* voice priority, higher survives stealing */
+    s16 channel; /* exclusive key of the sound group */
+    s16 variant; /* sound variant */
+    s32 clearedBeforePosition; /* handle of a queued voice, -1 otherwise */
+    CVector3 position; /* world position of the sound */
+    s32 flag; /* address of a followed position, 0 for none */
+    s8 distanceMode; /* attenuation curve, 0 to 2 */
+    s32 clearedAfterDistanceMode; /* first pitch motion rate, cleared on reset */
+    s32 clearedBeforeEnvelope; /* second pitch motion rate, cleared on reset */
+    VoicePitchSweep pitchSweep; /* pitch ramp */
 } AudioVolumeMix;
 
 struct GameAudioContext;
@@ -39,35 +46,38 @@ struct GameAudioContext;
  * @behavior Holds the three envelope levels, the frames of the ramp and the delay before it starts.
  */
 typedef struct AudioVolumeControl {
-    u16 levels[3];
-    s16 frames;
-    s16 delay;
-    u16 reservedA;
+    u16 levels[3]; /* start, ramp start and target levels */
+    s16 frames; /* frames of the ramp */
+    s16 delay; /* frames before the ramp starts */
 } AudioVolumeControl;
 
 /**
  * Sound voice as the volume update reads it.
  *
- * @behavior Holds the voice keys, the volume mix, the volume envelope, the pan envelope, the playback state, the
+ * @behavior Holds the voice keys, the volume mix, the volume envelope, the pan ramp, the playback state, the
  *    audio context and the volume scale.
  */
 typedef struct AudioVolumeVoice {
-    s32 slotIndex, sound, primaryKey, secondaryKey;
-    AudioVolumeMix mix;
-    AudioVolumeControl control;
-    f32 envelopeValue, envelopeStep;
-    s32 panSweeping;
-    u16 panLevels[3];
-    s16 panFrames;
-    s16 panDelay;
-    u16 reservedB;
-    f32 panValue, panStep;
-    s32 pending, flags, soundId, releasePending;
-    struct GameAudioContext *context;
-    s32 reservedWordA;
-    f32 reservedFloat;
-    s32 reservedWordB, fixedPosition, musicGainScalingEnabled;
-    f32 volumeScale;
+    s32 soundHandleIndex; /* slot of the context handle table, -1 without one */
+    s32 sound; /* play id shared by the records of one sound */
+    s32 primaryKey; /* -1 marks a free record */
+    s32 secondaryKey; /* serial of the voice */
+    AudioVolumeMix mix; /* volume mix */
+    AudioVolumeControl control; /* volume envelope */
+    f32 envelopeValue; /* current volume ramp level */
+    f32 envelopeStep; /* change of the level per frame */
+    VoicePanSweep panSweep; /* pan ramp */
+    s32 pending; /* frames left before the voice starts */
+    s32 flags; /* state and sound flags */
+    s32 soundId; /* sound id */
+    s32 releasePending; /* nonzero releases the voice */
+    struct GameAudioContext *context; /* owning audio context */
+    s32 ownerKey; /* owner key of the sound */
+    f32 pitchScale; /* pitch scale given when the sound started */
+    s32 followTrack; /* nonzero stops the voice when the track changes */
+    s32 fixedPosition; /* nonzero keeps pan and volume */
+    s32 musicGainScalingEnabled; /* nonzero ducks the voice for dialog */
+    f32 volumeScale; /* per sound volume scale */
 } AudioVolumeVoice;
 
 struct ScreenMessageOwner;
@@ -97,9 +107,9 @@ struct Channel;
  * @behavior Holds a mode word, a level and three state words.
  */
 struct Channel {
-    s32 mode;
-    f32 level;
-    s32 state[3]; /* 0x08..0x10 */
+    s32 mode; /* wave mode */
+    f32 level; /* scaled shake level */
+    s32 state[3]; /* wave state words, cleared on reset */
 };
 
 struct Channel;
@@ -136,15 +146,16 @@ extern s32 Gsky_UpdateShakeRecord(s32 waveRecord);
 
 struct Wave;
 /**
- * Shake wave descriptor.
+ * Shake wave descriptor, with the layout of one shake axis.
  *
- * @behavior Holds the wave kind, then the amplitude and phase at offsets 0xC and 0x10.
+ * @behavior Holds the wave kind, the shake level and its peak, then the amplitude and the phase.
  */
 struct Wave {
-    s32 kind;
-    char pad4[0xC - 4];
-    f32 amplitude;
-    f32 phase;
+    s32 kind; /* 1 sine, 0 noise */
+    f32 value; /* shake level */
+    f32 lastShake; /* decaying peak of the level */
+    f32 amplitude; /* wave amplitude */
+    f32 phase; /* sine phase angle */
 };
 
 extern float k_floorSurfaceDistanceScale;

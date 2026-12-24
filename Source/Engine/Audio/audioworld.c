@@ -402,7 +402,7 @@ s32 Sound_UpdateSoundSlot(GameAudioContext *context, s32 id, s32 updateFlags, CV
     }
     if (!Audio_GetVoiceSoundState(&context->pool, index)) {
         alSndpSetPitch(player, mix->pitch);
-        alSndpSetFXMix(player, (mix->volume + context->effectMixOffset < 128) ? (u8)mix->volume + (u8)context->effectMixOffset : 127);
+        alSndpSetFXMix(player, (mix->fxMix + context->effectMixOffset < 128) ? (u8)mix->fxMix + (u8)context->effectMixOffset : 127);
         alSndpSetPan(player, mix->pan);
         if (context->pool.voices[index].flags & 0x200) {
             gain = context->blue;
@@ -1763,7 +1763,7 @@ void AudioWorld_DispatchPendingSounds(Cache *cache) {
     s32 slot;
     s16 *cursor;
     s32 free;
-    AudioSoundCell *cell;
+    Voice *cell;
 
     Sound_AcquireContextLock(cache->context);
     slots = cache->context->handles;
@@ -1798,13 +1798,13 @@ void AudioWorld_DispatchPendingSounds(Cache *cache) {
         if (*cursor == free) {
             break;
         }
-        cell = (AudioSoundCell *)&cache->context->pool.voices[slot];
+        cell = &cache->context->pool.voices[slot];
         Libc_CopyBytes(cell, &entry->voice, 204);
-        cell->sequence = entry->voice.clearedBeforePosition;
-        cell->texture = *cursor;
-        cell->frame = cache->context->frame;
-        cell->index = slot;
-        Sound_UpdateSoundSlot(cache->context, cell->sequence, 0, cell->data);
+        cell->secondaryKey = entry->voice.clearedBeforePosition;
+        cell->primaryKey = *cursor;
+        cell->key = cache->context->frame;
+        cell->soundHandleIndex = slot;
+        Sound_UpdateSoundSlot(cache->context, cell->secondaryKey, 0, &cell->position);
         entry->voice.clearedBeforePosition = free;
         entry->voice.priority = free;
         entry->prev->next = entry->next;

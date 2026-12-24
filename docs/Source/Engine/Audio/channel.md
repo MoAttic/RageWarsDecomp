@@ -14,11 +14,11 @@ Source: `Include/Engine/Audio/channel.h`, `Source/Engine/Audio/channel.c`
 struct AudioVolumeMix
 ```
 
-Volume mix record of one sound voice.
+Volume mix of one sound voice, from the start frame to the pitch ramp.
 
 Behavior:
 
-- Holds the frame, the left and right levels, the distance attenuation, the base attenuation, the priority and channel, the sound position and tracked position pointer, and the attenuation curve id.
+- The part of a voice record that volume setup and update address as one block.
 
 ### struct AudioVolumeControl
 
@@ -42,7 +42,7 @@ Sound voice as the volume update reads it.
 
 Behavior:
 
-- Holds the voice keys, the volume mix, the volume envelope, the pan envelope, the playback state, the audio context and the volume scale.
+- Holds the voice keys, the volume mix, the volume envelope, the pan ramp, the playback state, the audio context and the volume scale.
 
 ### struct Channel
 
@@ -62,11 +62,11 @@ Behavior:
 struct Wave
 ```
 
-Shake wave descriptor.
+Shake wave descriptor, with the layout of one shake axis.
 
 Behavior:
 
-- Holds the wave kind, then the amplitude and phase at offsets 0xC and 0x10.
+- Holds the wave kind, the shake level and its peak, then the amplitude and the phase.
 
 ### struct SoundEnvelopeControl
 
@@ -1186,6 +1186,6 @@ Behavior:
 
 ## Related
 
-- Uses: [externs](../../../Include/Audio/externs.md), [aiprofile](../../../Include/Common/aiprofile.md), [gameplay_camera](../../../Include/Common/gameplay_camera.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [channel_layouts](../../../Include/Engine/Audio/channel_layouts.md), [engine_data_source](../../../Include/System/engine_data_source.md), [types](../../../Include/types.md)
+- Uses: [externs](../../../Include/Audio/externs.md), [aiprofile](../../../Include/Common/aiprofile.md), [cartridgereadworker](../../../Include/Common/cartridgereadworker.md), [gameplay_camera](../../../Include/Common/gameplay_camera.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [channel_layouts](../../../Include/Engine/Audio/channel_layouts.md), [engine_data_source](../../../Include/System/engine_data_source.md), [types](../../../Include/types.md)
 - Used By: [game_session](../../../Include/Common/game_session.md), [cteamselect](../../Ai/cteamselect.md), [weaponai](../../Ai/weaponai.md), [gsky](../../Camera/gsky.md), [audioworld](audioworld.md)
 - Related Blobs: none

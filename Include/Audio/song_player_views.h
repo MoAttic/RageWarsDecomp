@@ -9,40 +9,37 @@ typedef struct SongHeader SongHeader;
  * @behavior A song starts at the tempo and volume this header holds.
  */
 struct SongHeader {
-    u32 tempo;
-    u16 volume;
+    u32 tempo; /* tempo in hundredths of the playback scale */
+    u16 volume; /* effect send of the song */
 };
 /**
- * Player state of a dialog group.
- * @behavior Dialog group playback reads and writes the bank, request, state, group, song, speed, volume and id through this layout.
+ * Dialog player as group requests and stops use it.
+ * @behavior Dialog group playback reads and writes the bank, request, state, group, song, speed, pan and sound id through this layout.
  */
 struct DialogGroupPlayer {
-    struct BankAudioStartDialogGroup *bank;
-    s32 request;
-    s32 state;
-    s32 group;
-    s32 song;
-    s32 speed;
-    s32 volume;
-    char pad1C[2];
-    s16 id;
+    struct BankAudioStartDialogGroup *bank; /* audio context with the dialog group table */
+    s32 request; /* serial of the newest request */
+    s32 state; /* playback state, 0 idle to 3 playing */
+    s32 group; /* requested group, -1 for none */
+    s32 song; /* picked song */
+    s32 speed; /* volume of the sound before the tempo scale */
+    s32 pan; /* pan of the sound, 64 center */
+    s32 soundId; /* allocated sound, passed to the sound player as 16 bits */
 };
 /**
- * Player state of a dialog playback.
- * @behavior Dialog playback reads and writes the bank, state, loop, song, speed, priority, id, tempo scale and volume through this layout.
+ * Dialog player as the playback update uses it.
+ * @behavior Dialog playback reads and writes the bank, state, group, song, speed, pan, sound id, tempo scale and effect mix through this layout.
  */
 struct DialogPlaybackPlayer {
-    struct GameAudioContext *bank;
-    char pad4[4];
-    u32 state;
-    s32 loop;
-    s32 song;
-    s32 speed;
-    char pad18[3];
-    u8 priority;
-    char pad1C[2];
-    s16 id;
-    f32 tempoScale;
-    f32 volume;
+    struct GameAudioContext *bank; /* owning audio context */
+    s32 request; /* serial of the newest request */
+    u32 state; /* playback state, 0 idle to 3 playing */
+    s32 group; /* pending group, -1 for none */
+    s32 song; /* song to play */
+    s32 speed; /* volume of the sound before the tempo scale */
+    s32 pan; /* pan of the sound, 64 center */
+    s32 soundId; /* allocated sound, passed to the sound player as 16 bits */
+    f32 tempoScale; /* volume factor from the song tempo */
+    f32 volume; /* effect send of the song */
 };
 #endif

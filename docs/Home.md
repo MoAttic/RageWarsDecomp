@@ -56,7 +56,7 @@
   - [collision_ray](Include/Anim/collision_ray.md): 17 types, 0 functions
 - Audio
   - [externs](Include/Audio/externs.md): 0 types, 1 function
-  - [list_and_channel_views](Include/Audio/list_and_channel_views.md): 5 types, 0 functions
+  - [list_and_channel_views](Include/Audio/list_and_channel_views.md): 3 types, 0 functions
   - [song_player_views](Include/Audio/song_player_views.md): 3 types, 0 functions
   - [synth_player_and_voice_records](Include/Audio/synth_player_and_voice_records.md): 1 type, 0 functions
   - [voice_and_spatial_source_views](Include/Audio/voice_and_spatial_source_views.md): 5 types, 0 functions

@@ -40,10 +40,10 @@ void Audio_UpdateDialogPlayer(DialogPlaybackPlayer *player) {
         Audio_GetDecodeFramesRemaining();
         break;
     case 2:
-        alSndpSetSound(channel, player->id);
+        alSndpSetSound(channel, player->soundId);
         if (alSndpGetState(channel) == 0) {
             Audio_ClearDecodeFramesRemaining();
-            if (player->loop >= 0) {
+            if (player->group >= 0) {
                 player->state = 1;
             } else {
                 player->state = 0;
@@ -62,14 +62,14 @@ void Audio_UpdateDialogPlayer(DialogPlaybackPlayer *player) {
         ((void **)&g_dialogDecodeStreamRecord->head)[-1] = sequence;
         g_dialogDefaultSample.envelope->decayTime = Audio_InitDecodeStream(sequence, 22050, &rate);
         player->state = 3;
-        alSndpSetSound(channel, player->id);
+        alSndpSetSound(channel, player->soundId);
         alSndpSetPitch(channel, rate * 4.5351473e-05f);
         alSndpSetVol(channel, (s16)(player->speed * player->tempoScale));
-        alSndpSetPan(channel, player->priority);
-        alSndpSetPriority(channel, player->id, 0x7F);
+        alSndpSetPan(channel, player->pan);
+        alSndpSetPriority(channel, player->soundId, 0x7F);
         alSndpSetFXMix(channel, (u8)(u32)player->volume);
         alSndpPlay(channel);
-        player->loop = -1;
+        player->group = -1;
         break;
     }
     Sound_ReleaseContextLock(player->bank);
@@ -130,7 +130,7 @@ static inline void restart(DialogGroupPlayer *player) {
     if (player->state != 2 && player->state != 0) {
         player->state = 2;
         channel = Audio_GetSoundPlayer(player->bank);
-        alSndpSetSound(channel, player->id);
+        alSndpSetSound(channel, player->soundId);
         alSndpStop(channel);
     }
 }
@@ -164,7 +164,7 @@ s32 Audio_StartDialogGroup(DialogGroupPlayer *player, s32 group, f32 scale, int 
     request = ++player->request;
     pick(player->bank, (s16)player->group);
     player->speed = scale * *(&g_dialogPlaybackTimingConstants + 1);
-    player->volume = 64;
+    player->pan = 64;
     if (player->state == 3 || player->state == 1) {
         restart(player);
     } else {
@@ -210,7 +210,7 @@ void Audio_StopDialogPlayer(void *dialogPlayer) {
     if (state != 2 && state != 0) {
         player->state = 2;
         soundPlayer = Audio_GetSoundPlayer(player->bank);
-        alSndpSetSound(soundPlayer, player->id);
+        alSndpSetSound(soundPlayer, player->soundId);
         alSndpStop(soundPlayer);
     }
     Sound_ReleaseContextLock((s32 *)player->bank);
@@ -312,7 +312,7 @@ void Audio_StopDialogPlayerUnlocked(void *dialogPlayer) {
     if (state != 2 && state != 0) {
         player->state = 2;
         soundPlayer = Audio_GetSoundPlayer(player->bank);
-        alSndpSetSound(soundPlayer, player->id);
+        alSndpSetSound(soundPlayer, player->soundId);
         alSndpStop(soundPlayer);
     }
 }
