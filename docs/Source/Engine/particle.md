@@ -82,15 +82,15 @@ Note: Retail dead code: the second farness assignment is never read, and the rel
 void Particle_FinishActorEffects(Shared_Particle *actor);
 ```
 
-Runs the end-of-life work of an effect particle before it is released.
+Runs the end-of-life work of an effect particle before it is recycled.
 
 Behavior:
 
-- For types 1044 and 1069 the owning player's pending ammo reward is cleared, with type 1069 first granting the reward to an active player, and the player's effect reset flag is raised. It then stops the particle's sound and stops any looping sound slots 11 and 13 that the description defines.
+- Types 1044 and 1069 clear the owning player's pending ammo reward (1069 first grants it to an active player) and raise the player's effect reset flag. A particle with a behavior of 8 puts an owner with weapon flags 0x300000 into player state 2. It then stops the particle's looping sound and, when the description has event sound 11 or 13, the sounds started with the particle as owner.
 
 Parameters:
 
-- `actor`: Particle that is finishing.
+- `actor`: Particle that is finishing. It is not unlinked.
 
 ### offset_x
 
@@ -98,7 +98,11 @@ Parameters:
 static inline f32 offset_x(Shared_Particle *actor);
 ```
 
-Reads the sideways sprite offset of a particle. A particle that draws a model has none.
+Reads the sideways sprite offset of a particle.
+
+Behavior:
+
+- Gives the x rotation field for a sprite and 0 for a model particle, which uses it as a rotation.
 
 Parameters:
 
@@ -112,7 +116,11 @@ Returns: The horizontal offset.
 static inline f32 offset_y(Shared_Particle *actor);
 ```
 
-Reads the upward sprite offset of a particle. A particle that draws a model has none.
+Reads the upward sprite offset of a particle.
+
+Behavior:
+
+- Gives the y rotation field for a sprite and 0 for a model particle, which uses it as a rotation.
 
 Parameters:
 
@@ -126,18 +134,18 @@ Returns: The vertical offset.
 void Particle_SpawnChildEffect(Shared_Particle *actor, s32 model, s32 spawnMode, s32 flags);
 ```
 
-Spawns a child effect group at the particle's position.
+Spawns a child effect group where a particle is.
 
 Behavior:
 
-- Aims along the particle velocity, or at zero when description flag 0x10 is set, and builds the facing quaternion. When the particle has an attachment offset it moves the spawn point by that offset transformed through the parent. It then spawns the effect group with the particle's owner and target and its inherited flags.
+- Faces the group along the particle velocity, or a zero vector when description flag 0x10 is set. A sprite offset, rolled and carried through the parent alignment, shifts the spawn point. The group inherits the owner, owner counter, target and flags 0x200006.
 
 Parameters:
 
 - `actor`: Particle that spawns the child.
-- `model`: Effect to spawn.
-- `spawnMode`: Spawn mode passed to the group.
-- `flags`: Extra spawn flags combined with the particle's own.
+- `model`: Effect group id to spawn.
+- `spawnMode`: Requested spawn mode passed to the group.
+- `flags`: Extra spawn flags combined with the inherited ones.
 
 ### Particle_UpdateSineMotion
 
@@ -145,11 +153,11 @@ Parameters:
 void Particle_UpdateSineMotion(Shared_Particle *particle, f32 amplitudeScale);
 ```
 
-Adds the sine wave wobble to a particle's velocity for one frame.
+Applies one frame of sine wave wobble to a particle's velocity.
 
 Behavior:
 
-- Scales the amplitude by the fade-in progress and the caller's scale. For each enabled axis it removes last frame's sine offset from the velocity, advances the wave angle by its speed and adds the new offset along the axis. The side axes are built from the travel direction.
+- The amplitude factor ramps up over the description's fade-in and is multiplied by the caller's scale. Per axis with a positive amplitude it swaps last frame's sine offset in the velocity for the new one, across the travel direction (X) or up from it (Y). Both wave angles always advance.
 
 Parameters:
 
@@ -164,6 +172,10 @@ static inline void makeImpulse(CVector3 *input,f32 scale,CVector3 *out);
 
 Scales a direction into an impulse.
 
+Behavior:
+
+- Writes input times scale to out.
+
 Parameters:
 
 - `input`: Direction.
@@ -176,7 +188,11 @@ Parameters:
 static inline void addImpulse(CVector3 *v,CVector3 *impulse);
 ```
 
-Adds an impulse to a velocity.
+Kicks a velocity by an impulse.
+
+Behavior:
+
+- Adds the impulse to the velocity in place.
 
 Parameters:
 
@@ -189,15 +205,15 @@ Parameters:
 void Particle_SteerSoundTrackingParticle(void *particle);
 ```
 
-Steers a particle toward the nearest sound or tracking point.
+Flies a humming homing particle toward its target.
 
 Behavior:
 
-- Turns the heading toward a target point by a blend rate through quaternions, and applies the description's acceleration along the new heading. The speed is clamped to the description's limit and the sine wobble is applied last.
+- A stuck particle only drops its sound. Otherwise it keeps looping sound 1840 playing and, with a target past the start delay, blends the heading toward it at constant speed, harder when close. Very close it snaps onto the target line and returns. Else it accelerates to the speed limit and wobbles.
 
 Parameters:
 
-- `particle`: Particle to steer.
+- `particle`: Particle (Shared_Particle) to steer.
 
 ### Particle_SteerHoming
 
@@ -205,15 +221,17 @@ Parameters:
 void Particle_SteerHoming(Shared_Particle *particle);
 ```
 
-Steers a homing particle toward its target.
+Flies a particle out to its target and back to the player who launched it.
 
 Behavior:
 
-- Builds the direction to the target, turns the current heading toward it by a rate that depends on distance, applies the description's acceleration along the heading and clamps the speed to the limit. It may start a looping sound for the homing state. The sine wobble is applied last.
+- Keeps looping sound 2220 playing and drops the target after a time limit. Without a target it heads for a point ahead of the owner's view and, once near it, fires its events and releases itself. The turn rate depends on age, angle and target. It then keeps speed, accelerates to the limit and wobbles.
 
 Parameters:
 
-- `particle`: Particle to steer.
+- `particle`: Particle to steer. Its owner MUST be a player actor with a controller.
+
+Note: Wall and ground behaviors are cleared once the particle is old enough, so it no longer reacts to them.
 
 ### Particle_SteerToward
 
@@ -221,11 +239,11 @@ Parameters:
 void Particle_SteerToward(Shared_Particle *particle, CVector3 *goal);
 ```
 
-Steers a particle toward a goal point.
+Turns a particle's flight toward a goal point for one frame.
 
 Behavior:
 
-- Snaps to the goal when it is within 51.2 units. Otherwise it turns the heading toward the goal by a blend rate, adds the acceleration along the new heading, clamps the speed to the description's limit and applies the sine wobble.
+- Within 51.2 units it snaps onto the goal and returns. Otherwise it blends the heading toward the goal (0.9 when near, 0.04 beyond 1024 units), keeps the speed, adds the description's acceleration up to its speed limit and applies the sine wobble.
 
 Parameters:
 
@@ -238,7 +256,11 @@ Parameters:
 static inline s32 is_group_a(Shared_Particle *actor);
 ```
 
-Tests whether a particle is of type 2, 86, 273 or 294, the first group of the collision report.
+Tells whether a particle belongs to the first damage group used when reporting hits to links.
+
+Behavior:
+
+- Matches instance types 2, 86, 273 or 294.
 
 Parameters:
 
@@ -252,7 +274,11 @@ Returns: 1 when it belongs to the group, otherwise 0.
 static inline s32 is_group_b(Shared_Particle *actor);
 ```
 
-Tests whether a particle is of type 5, 6, 7, 9, 17, 19, 26, 257 or 272, the second group of the collision report.
+Tells whether a particle belongs to the second damage group used when reporting hits to links.
+
+Behavior:
+
+- Matches instance types 5, 6, 7, 9, 17, 19, 26, 257 or 272.
 
 Parameters:
 
@@ -266,7 +292,11 @@ Returns: 1 when it belongs to the group, otherwise 0.
 static inline s32 is_group_c(Shared_Particle *actor);
 ```
 
-Tests whether a particle is of type 8, 13 or 18, the third group of the collision report.
+Tells whether a particle belongs to the third damage group used when reporting hits to links.
+
+Behavior:
+
+- Matches instance types 8, 13 or 18.
 
 Parameters:
 
@@ -280,11 +310,11 @@ Returns: 1 when it belongs to the group, otherwise 0.
 void Particle_UpdateTargetedAcceleration(Shared_Particle *particle);
 ```
 
-Applies a particle's acceleration, homing on its target when it has one.
+Accelerates a particle, homing on its target once it has one.
 
 Behavior:
 
-- After the first frame, a particle with a target steers toward the target position. Otherwise it adds the description's acceleration along its direction and clamps the speed to the limit. The sine wobble is applied last.
+- A particle with a target and an age above 1 steers to the target position. Otherwise it adds the description's acceleration along its direction, clamps the speed to the limit and applies the sine wobble.
 
 Parameters:
 
@@ -296,15 +326,17 @@ Parameters:
 void Particle_UpdateTypedMotion(Shared_Particle *particle);
 ```
 
-Moves a particle according to its motion type.
+Applies the flight behaviour that a particle's type calls for.
 
 Behavior:
 
-- Steers by the particle type, turning some types toward a target through quaternion blends and accelerating the rest along their direction. The speed is clamped to the description's limit and the sine wobble is applied unless the particle flags 0x30000 are set.
+- Type 46 is pushed off nearby players and jitters toward its target. Types 11 and 297 and types 1044 and 1069 use the two homing routines. Types 14, 95, 96, 295, 1004 and 1204 take player forces and accelerate. Others turn toward a target within their angle limit and accelerate.
 
 Parameters:
 
-- `particle`: Particle to update.
+- `particle`: Particle to update. Type 46 MUST have a target.
+
+Note: On the default path flags 0x70000 block acceleration and 0x30000 block the sine wobble.
 
 ### Particle_DispatchOwnerContactLinks
 
@@ -312,11 +344,11 @@ Parameters:
 void Particle_DispatchOwnerContactLinks(Shared_Particle *actor);
 ```
 
-Raises link events on the current actor when a particle touches it.
+Reports a particle hit to the links of the actor it touched.
 
 Behavior:
 
-- Requires the current actor to be of kind 1. For a particle owned by a player-controlled actor, the three particle groups dispatch links 8, 4 and 16. Otherwise, for kind 1 or 4 definitions, they dispatch links 128, 64 and 256.
+- Does nothing unless the current contact actor is of kind 1. For a particle owned by a player actor (flags 0x300000) the three damage groups dispatch links 8, 4 and 16; otherwise, for particle definitions of kind 1 or 4, links 128, 64 and 256.
 
 Parameters:
 
@@ -328,18 +360,18 @@ Parameters:
 static inline f32 Particle_GetPlayerTargetDistanceSquared(Shared_Particle *particle, Player *player);
 ```
 
-Squared distance from the particle to a player's position.
+Measures how far a particle is from the point of a player it can hit.
 
 Behavior:
 
-- The target is raised by half the player's height unless the particle is type 0x40F.
+- Raises the player's position by half the actor height, except for type 1039, which aims at the feet.
 
 Parameters:
 
 - `particle`: Particle that measures the distance.
 - `player`: Player that is the target.
 
-Returns: Squared distance to the target.
+Returns: Squared distance to the target point.
 
 ### Particle_Update
 
@@ -347,15 +379,19 @@ Returns: Squared distance to the target.
 void Particle_Update(Shared_Particle *particle);
 ```
 
-Advances one particle by a frame.
+Original bug: A particle released by a player contact is still tested against the remaining players and stepped.
+
+Simulates one live particle for the current frame.
 
 Behavior:
 
-- Does nothing while the particle's time is negative. It ages the particle, applies motion and growth, updates its colors and fade, moves it with collision and handles the contacts that result: material hits, actor hits and bounces. It releases the particle when its life ends and spawns trail segments for particles that leave a trail.
+- Skips negative ages. It resolves stuck particles dying or dropping off, advances animation, size and spin, tests nearby players, applies typed motion, moves with collision and handles wall, actor and ground hits, and spawns trail points. A sprite or model shrunk below zero is released.
 
 Parameters:
 
-- `particle`: Particle to update.
+- `particle`: Particle to update. Ageing and lifetime expiry are done by the caller.
+
+Note: An owner with reaction flag 0x2000 makes the particle run at quarter speed; the frame time is restored.
 
 ### Particle_HandleInitialMaterialContact
 
@@ -427,13 +463,17 @@ Parameters:
 static __inline__ void attachParticle(Shared_Particle *particle, f32 *transform, s32 action);
 ```
 
-Fixes a particle to the actor it struck by storing its position and direction in the space of the struck bone.
+Sticks a particle into the bone of the actor it struck.
+
+Behavior:
+
+- Stores the contact point and normalized contact direction in bone space (as attachment position and velocity), records the actor and bone and sets the stuck flag. Action 2 makes type 86 move against its direction.
 
 Parameters:
 
 - `particle`: Particle to attach.
-- `transform`: Transform of the bone, or null to read the actor's own matrix.
-- `action`: Surface action. Action 2 makes type 86 move against its direction.
+- `transform`: Matrix of the bone, or null to read the current actor's animation matrix.
+- `action`: Surface action of the hit.
 
 ### Particle_DispatchSurfaceContact
 
@@ -441,7 +481,11 @@ Parameters:
 static inline void Particle_DispatchSurfaceContact(Shared_Particle *actor);
 ```
 
-Runs the surface contact event of a particle: its contact effect, its child particle and its sound, each when the descriptor names one.
+Fires the surface contact events of a particle, used on the German build for type 297.
+
+Behavior:
+
+- Uses event slot 12 when the surface flag is set, else 10, and delivers the contact effect, spawns the child effect and plays the sound that the description names.
 
 Parameters:
 
@@ -453,15 +497,17 @@ Parameters:
 void Particle_HitTarget(void *particle);
 ```
 
-Handles a particle hitting an actor.
+Pointer hazard: The type 1007 path reads the victim actor even when none was recorded (null pointer).
+
+Resolves a particle striking a body or other solid instance.
 
 Behavior:
 
-- Picks the behavior mode from the wall or instance setting and works out the impact slot of the current actor. It then fires the matching contact effect, child effect and sound, attaches the particle to the hit actor when the impact asks for it, and releases the particle when the mode is 1 or the effect flags say so.
+- Finds the impact slot, lets a kind 1 victim's projectile callback react, delivers the slot's contact effect (and the slot 4 effect), child effect and sound, and sticks arrow-like types into the hit bone. Releases the particle when its behavior is 1 or the effect says so, unless it is stuck.
 
 Parameters:
 
-- `particle`: Particle that hit an actor.
+- `particle`: Particle (Shared_Particle) that hit, against the current contact actor.
 
 ### Particle_ApplyImpactResponse
 
@@ -469,15 +515,15 @@ Parameters:
 void Particle_ApplyImpactResponse(Shared_Particle *particle);
 ```
 
-Applies the response of a particle that hit the current actor.
+Resolves a particle that hit an actor without using the bone hit path.
 
 Behavior:
 
-- Looks up the impact slot of the actor and picks the surface or default event slot. It delivers the contact effect, spawns the child effect and plays the sound for that slot. Local controlled hits take a separate event path. Particles with flags 0x30000 are kept, and others with wall behavior 1 are released.
+- In local multiplayer a particle with the surface flag fires slot 12 and is released. Otherwise it may leave an impact mark, return to its owner or expire (behavior 8), stick (types 15, 86, 205, 294), and fires the slot's effect, child and sound; it is released only for wall behavior 1 while not stuck.
 
 Parameters:
 
-- `particle`: Particle that hit the actor.
+- `particle`: Particle that hit the current contact actor.
 
 ### Particle_ParentTransform
 
@@ -485,18 +531,20 @@ Parameters:
 f32 *Particle_ParentTransform(Shared_Particle *particle, GameplayCamera *camera);
 ```
 
-Returns the matrix that orients a particle for its alignment space.
+Pointer hazard: The result MAY point to a shared scratch matrix that the next call overwrites.
+
+Picks the matrix that orients a particle for its alignment space.
 
 Behavior:
 
-- Travel alignment builds a direction matrix from the particle direction. The billboard spaces return the camera's face-screen matrices and fail with null when there is no camera. Floor alignments build matrices from the polygon height or slope, and edge alignments from the triangle edge angle. Other spaces return null.
+- Travel space faces the direction, billboard spaces give the camera's matrices, floor space tilts to the slope when on the floor and otherwise lies flat, ceiling tilts to the cached slope, and edge spaces turn to the triangle edge. Other spaces need none.
 
 Parameters:
 
 - `particle`: Particle to orient.
 - `camera`: Camera used for billboards, may be null.
 
-Returns: A matrix, or null when the space needs none.
+Returns: The matrix, or null for world space or a billboard without a camera.
 
 ### Particle_Attach
 
@@ -504,17 +552,17 @@ Returns: A matrix, or null when the space needs none.
 void Particle_Attach(Shared_Particle *particle, CVector3 *outPosition, CVector3 *outDirection);
 ```
 
-Computes the particle's current position and direction, following its attached actor.
+Brings a stuck or carried particle up to date with whatever holds it.
 
 Behavior:
 
-- For a particle with the attached flag it selects the transform of the target, from the type specific bone or the owner, and transforms the stored attachment position into the world. The result is written to the particle position and to the optional outputs.
+- A stuck particle of a bone-mounted type takes position and direction from the target's bone matrix (or the target position) and has its region cleared. A carried one (flag 0x400000) is placed through the owner's transform or the owner player's view. Results are stored in the particle.
 
 Parameters:
 
 - `particle`: Particle to resolve.
 - `outPosition`: Optional output for the world position.
-- `outDirection`: Optional output for the direction.
+- `outDirection`: Optional output for the direction, the velocity unless a bone transform replaced it.
 
 ### Particle_BuildMatrix
 
@@ -522,18 +570,18 @@ Parameters:
 void Particle_BuildMatrix(Shared_Particle *particle, FixedPointMatrix *out, GameplayCamera *camera, f32 depth);
 ```
 
-Builds the fixed-point draw matrix of a particle.
+Builds the matrix a particle is drawn with this frame.
 
 Behavior:
 
-- Combines the particle's orientation from its alignment space with its spin, size and offset. It adds the wobble and quiver effects, resting-on-floor lift, and camera depth scaling. The final matrix is clamped to the fixed-point range and converted.
+- Updates an attached particle, adds the draw-only sine wobble, orients models or rolls sprites, keeps it clear of floor and ceiling, scales it by size and camera depth, adds the stuck quiver and converts to fixed point. It sets or clears the on-ground flag and samples world lighting for models.
 
 Parameters:
 
 - `particle`: Particle to build.
 - `out`: Receives the fixed-point matrix.
-- `camera`: Camera used for billboard alignment, may be null.
-- `depth`: Distance from the camera.
+- `camera`: Camera for billboards and depth scale, may be null.
+- `depth`: Distance from the camera, not negative.
 
 ### Particle_DrawGroundShadow
 
@@ -541,16 +589,16 @@ Parameters:
 void Particle_DrawGroundShadow(Shared_Particle *actor, GameplayCamera *view);
 ```
 
-Draws a shadow blob of a particle on the ground below it.
+Draws a particle's shadow on the ground beneath it.
 
 Behavior:
 
-- Reserves a matrix, finds the floor under the particle and returns early when there is none. It fades the shadow by the height and the particle's health, orients it to the slope and draws it as an intensity mask in two-cycle mode.
+- Reserves a matrix, probes downward with a copy of the instance and stops when there is no ground. The shadow follows the slope, shrinks and fades with height, fades with age for flag 1 descriptions, and is drawn as an intensity mask into the display list.
 
 Parameters:
 
 - `actor`: Particle that casts the shadow.
-- `view`: Camera used to draw.
+- `view`: Camera being drawn; not read.
 
 ### Particle_DrawModel
 
@@ -558,11 +606,11 @@ Parameters:
 void Particle_DrawModel(Shared_Particle *particle, GameplayCamera *view);
 ```
 
-Queues the model of a model particle.
+Queues a model particle for drawing.
 
 Behavior:
 
-- Reuses the particle's matrix in weapon view, or builds a fresh one from the camera depth. It requests the model resource from the cache, queues the model instance with the particle's lighting and unlocks the resource.
+- Uses the stored matrix in weapon view, else builds one in the matrix pool. On first use it looks up and remembers the model resource; then it requests it, queues the instance with the particle's lighting and unlocks it. Does nothing more while the resource is not resident.
 
 Parameters:
 
@@ -575,7 +623,11 @@ Parameters:
 static inline s32 Particle_IsSpriteOccluded(Shared_Particle *particle, GameplayCamera *view);
 ```
 
-Tests whether geometry hides a particle from a view by moving a probe from the camera to the particle.
+Tests whether geometry hides a particle from a view.
+
+Behavior:
+
+- Sweeps from the camera to the particle with collision, using the viewing player's instance (restored afterwards) or else a copy of the particle's.
 
 Parameters:
 
@@ -590,7 +642,11 @@ Returns: Nonzero when something is in the way.
 static inline s32 Particle_GetSpriteViewMode(Shared_Particle *particle);
 ```
 
-Chooses the view mode of a particle whose descriptor has flag 0x2000000.
+Chooses the color channel arrangement of a blood-style particle.
+
+Behavior:
+
+- Applies only to descriptions with flag 0x2000000.
 
 Parameters:
 
@@ -604,14 +660,18 @@ Returns: 2 when the particle has flag 2, 1 for others in sprite view mode 2, oth
 static inline s32 Particle_GetNonnegativeScaledSpriteSize(f32 value, f32 div);
 ```
 
-Divides a sprite size by a view scale and keeps it from going negative.
+Divides a fade value by a fade length, keeping it from going negative.
+
+Behavior:
+
+- Truncates the value to an integer before dividing.
 
 Parameters:
 
-- `value`: Sprite size.
-- `div`: Divisor of the view.
+- `value`: Value to divide, such as alpha times the time left.
+- `div`: Divisor.
 
-Returns: The scaled size, or 0 for a negative one.
+Returns: The quotient, or 0 for a negative value.
 
 ### Particle_DrawSprite
 
@@ -619,15 +679,15 @@ Returns: The scaled size, or 0 for a negative one.
 void Particle_DrawSprite(Shared_Particle *particle, GameplayCamera *view);
 ```
 
-Draws a particle as a camera-facing textured sprite.
+Draws a particle as a textured, faded sprite quad.
 
 Behavior:
 
-- Picks the texture frame from the animation, time and mode, and sets the combine, environment and primitive colors with the particle alpha and fade. It places the quad from the particle matrix and draws two triangles, optionally shifting the texture coordinates.
+- Skips when the display list is nearly full, the age is negative or the texture is not ready. It fades occluded particles, blends colors over the lifetime, picks the animation frame, loads matrix, texture and render mode, derives alpha from age, fades and view range and appends two triangles.
 
 Parameters:
 
-- `particle`: Particle to draw.
+- `particle`: Particle to draw; its opacity, alpha, age, frame and matrix fields may be written.
 - `view`: Camera used to draw.
 
 ### Particle_RecycleReleasedEffects
@@ -636,15 +696,15 @@ Parameters:
 void Particle_RecycleReleasedEffects(EffectSystem *recycleSystem);
 ```
 
-Moves released effects back to the free list.
+Releases every particle of a system at once.
 
 Behavior:
 
-- Walks the three effect lists. Each effect no longer flagged active is cleared, removed from its list and group list and prepended to the free list.
+- Walks the three effect lists. Each active particle not flagged 0x800 runs its end effects, gives back swooshes, light and owner count, and moves to the free list and out of the group list.
 
 Parameters:
 
-- `recycleSystem`: Effect system to clean.
+- `recycleSystem`: Effect system to empty.
 
 ### effect_spawn_random_count
 
@@ -653,6 +713,10 @@ static inline s32 effect_spawn_random_count(s32 range);
 ```
 
 Picks a random count from zero up to a limit.
+
+Behavior:
+
+- Draws from the random generator only when the limit is nonzero.
 
 Parameters:
 
@@ -666,7 +730,11 @@ Returns: The count, or 0 when the limit is zero.
 static inline Shared_Particle *effect_spawn_find_owned(IntrusiveList *list, void *ownerId, Shared_ParticleDesc *entry);
 ```
 
-Finds a live effect of an owner.
+Looks for an effect already running for an owner.
+
+Behavior:
+
+- Returns the first particle of the list with the owner id and, when given, the description.
 
 Parameters:
 
@@ -682,7 +750,11 @@ Returns: The effect, or null when there is none.
 static inline Shared_Particle *effect_spawn_allocate(EffectSystem *sys, u8 index);
 ```
 
-Takes a free particle for a priority list. When none is free it releases the last particle of the first list, up to its own, that has one.
+Takes a free particle for a priority list, stealing one when the pool is empty.
+
+Behavior:
+
+- With no free particle it releases the tail of the first non-empty list from 0 up to index. The new particle is put at the front of the list, marked active with cleared group links.
 
 Parameters:
 
@@ -697,14 +769,18 @@ Returns: The particle, or null when none could be freed.
 static inline void effect_spawn_aim(Shared_Particle *effect, EffectTarget *aimTarget, CVector3 *vel, s32 sourceType);
 ```
 
-Aims a new effect at its target and fixes it to the target's bone when the target names one.
+Spawns a particle already stuck into the bone that was just hit.
+
+Behavior:
+
+- Does nothing without a bone index. It stores the contact point in bone space, zeroes the velocity, attaches to the current actor and flags type 86 to move against its direction when the mode matches.
 
 Parameters:
 
-- `effect`: Effect to aim.
-- `aimTarget`: Target with its position, team and matrix index.
+- `effect`: Effect to attach.
+- `aimTarget`: Contact state with the position, attachment mode and matrix index.
 - `vel`: Receives the velocity.
-- `sourceType`: Type of the source that spawned the effect.
+- `sourceType`: Instance kind of the source, compared with the attachment mode.
 
 ### Particle_SpawnEffectGroup
 
@@ -712,25 +788,27 @@ Parameters:
 s32 Particle_SpawnEffectGroup(EffectSystem *sys, void *source, void *owner, s32 *refCount, s32 followTarget, s32 kind, CVector3 inheritedVelocity, CQuatern rotation, CVector3 pos, CVector3 *aim, s32 requestedMode, s32 spawnFlags);
 ```
 
-Spawns every particle of an effect group.
+Original bug: With an aim point and spawn mode -8 the velocity uses a direction that this particle never set.
+
+Spawns all particles that an effect group id defines.
 
 Behavior:
 
-- Resolves the group's description from the kind, picks the count and spawn mode, and allocates that many particles. Each new particle gets its position, velocity, rotation, size, colors, life and timing from the description with random spread, aimed at the optional aim point. It attaches ribbons, lights and sounds and registers the owner reference.
+- For each description of the group that passes its player-count, distance, blood and chance filters it allocates a random count of particles and fills timing, motion, size, color and collision settings, then links groups, ribbons, lights and sounds. Does nothing while the player list is frozen.
 
 Parameters:
 
 - `sys`: Effect system that receives the particles.
-- `source`: Particle or actor that triggers the group.
-- `owner`: Owner of the effects.
-- `refCount`: Optional owner reference counter to bump.
-- `followTarget`: Target the particles follow.
+- `source`: Instance that triggers the group; its leading byte gives the kind.
+- `owner`: Owner of the effects, or null.
+- `refCount`: Optional counter raised once per particle.
+- `followTarget`: Target actor address, or 0.
 - `kind`: Effect group id.
-- `inheritedVelocity`: Velocity added to each particle.
+- `inheritedVelocity`: Velocity added for descriptions with flag 0x20.
 - `rotation`: Facing of the group.
 - `pos`: Spawn position.
-- `aim`: Optional aim point.
-- `requestedMode`: Requested spawn mode.
+- `aim`: Optional point to aim at.
+- `requestedMode`: Requested alignment or spawn mode.
 - `spawnFlags`: Flags merged into each particle.
 
 Returns: The number of particles spawned.
@@ -741,17 +819,17 @@ Returns: The number of particles spawned.
 void Particle_MarkCrowdedActor(s32 particleContext, Shared_Particle *actor, Shared_Particle **others, s32 count);
 ```
 
-Marks an effect for removal when another body is crowding it.
+Expires a particle that has something close to it, as a proximity trigger.
 
 Behavior:
 
-- Sets the actor's life to 1 when any live kind 1 object or any other player is within 256 units of it. It also does so when another effect of type 12 or 34 is within 512 units.
+- Sets the life to 1 when an active kind 1 world object or a living player other than the owner is within 256 units, or another listed particle of type 12 or 34 is within 512 units.
 
 Parameters:
 
 - `particleContext`: Unused context word.
-- `actor`: Effect to test.
-- `others`: Other effects in the batch.
+- `actor`: Particle to test.
+- `others`: Particles gathered this frame.
 - `count`: Number of others.
 
 ### Particle_Free
@@ -760,12 +838,16 @@ Parameters:
 static __inline__ void Particle_Free(EffectSystem *world, Shared_Particle *p);
 ```
 
-Frees a particle: runs its end effects, returns its swooshes and light, drops its owner's count and moves it to the free list.
+Returns a particle to the free list without the active checks.
+
+Behavior:
+
+- Runs its end effects, returns swooshes and light, lowers its owner count, clears the active flags and moves it to the free list and out of the group list.
 
 Parameters:
 
 - `world`: Effect system.
-- `p`: Particle to free.
+- `p`: Active particle to free.
 
 ### Particle_UpdateSystem
 
@@ -773,11 +855,11 @@ Parameters:
 void Particle_UpdateSystem(EffectSystem *world);
 ```
 
-Updates every effect list of a system for one frame.
+Runs the particle system for one frame.
 
 Behavior:
 
-- Steps each list's particles, collecting the ones that collide and the ones that moved. It runs contact handling and nearby-object marking on them, applies the per-type events for effect types such as 12 and 34, and saves and restores the frame time around the pass.
+- Marks all listed particles, and stops there when paused or frozen. Live ones inside the camera volume (or type 1054) are updated, lit and aged; live ones outside are freed. Expired ones fire their events and are freed. Types 12, 34 and 87 then run proximity expiry.
 
 Parameters:
 
@@ -789,16 +871,16 @@ Parameters:
 void Particle_DrawRenderList(EffectSystem *world, GameplayCamera *view);
 ```
 
-Draws every particle in the world's group list: culls each against the view clip bounds and frustum, builds missing matrices, draws the model or sprite plus ground shadow and queues ribbon samples.
+Draws all grouped particles for one view.
 
 Behavior:
 
-- Culls each particle against the view clip bounds and frustum, builds missing matrices, draws the model or sprite plus the ground shadow, and queues ribbon samples. The render state is set before the loop and restored after it.
+- Sets the particle render state, culls uncarried sprites by clip bounds and frustum, builds missing matrices, draws the model or sprite and optional shadow, adds ribbon samples, then restores the state. Particles with a region set are not drawn.
 
 Parameters:
 
-- `world`: The effect system whose group list is drawn.
-- `view`: The gameplay camera that supplies the clip bounds and planes.
+- `world`: Effect system whose group list is drawn.
+- `view`: Camera that supplies the clip bounds and planes.
 
 ### Particle_ReleaseOwnerEmitters
 
@@ -806,11 +888,11 @@ Parameters:
 void Particle_ReleaseOwnerEmitters(EffectSystem *world, s32 owner);
 ```
 
-Releases all emitter effects of an owner with their end effects.
+Makes all of an owner's placed type 1054 particles go off.
 
 Behavior:
 
-- Walks list 1 for type 1054 effects flagged active and owned by the owner. Each clears its flag, plays the end contact effect, child effect and sound, and is released. If any were released it plays the flat sound 2330 twice.
+- For each active list 1 particle of type 1054 with this owner it fires slot 10 or 12 events and releases it unless flagged 0x800. If any matched it plays flat sound 2330 twice.
 
 Parameters:
 
@@ -894,11 +976,11 @@ Returns: 1 when found, otherwise 0.
 void Particle_HandlePlayerContact(Shared_Particle *particle, Player *player);
 ```
 
-Handles a particle reaching a player.
+Resolves a particle touching a player.
 
 Behavior:
 
-- Type 1039 plays a sound, starts a damage timer, starts event clips and sets the player's glow. Then it delivers the contact effect, child effect and sound of the surface event slot, and releases the particle and stops its sound.
+- Type 1039 also plays sound 3290, starts a damage timer and event clips and sets the player's glow. Every type then fires its slot 10 or 12 effect, child effect and sound and is released with its sound.
 
 Parameters:
 
@@ -928,17 +1010,19 @@ Parameters:
 int Particle_GetLastSpawnedEffect(struct EffectSystem *effectSystem);
 ```
 
-Return the word.
+Pointer hazard: The particle MAY already have been released and reused.
+
+Gets the particle created last by the most recent group spawn.
 
 Behavior:
 
-- Returns the system's last pointer as a word.
+- Reads the system's last-spawned field. No side effects.
 
 Parameters:
 
 - `effectSystem`: Effect system to read.
 
-Returns: The last spawned effect address.
+Returns: The particle address, or 0 when that spawn created none.
 
 ### Particle_ReleaseOwnerListOneEffects
 
@@ -1201,15 +1285,15 @@ Parameters:
 void Particle_CaptureSharedTrailState(void *particle);
 ```
 
-Copies the shared trail state into a particle.
+Freezes a particle at the current contact point.
 
 Behavior:
 
-- Sets flag 0x20000 and copies the current actor position and particle velocity into the particle.
+- Sets flag 0x20000 and copies the current contact position and contact velocity into the particle.
 
 Parameters:
 
-- `particle`: Particle to update.
+- `particle`: Particle (Shared_Particle) to update.
 
 ### Particle_AttachToCurrentTarget
 
@@ -1253,7 +1337,7 @@ Returns: The mapped slot.
 void Particle_DispatchActorContactEvents(Shared_Particle *actor);
 ```
 
-Fires the end-of-life contact events of a particle.
+Fires the events a particle has for its end or impact.
 
 Behavior:
 
@@ -1269,11 +1353,11 @@ Parameters:
 void Particle_DispatchSpatialContactEvents(Shared_Particle *particle);
 ```
 
-Fires the spatial contact events of a particle.
+Fires a particle's recurring in-flight events.
 
 Behavior:
 
-- Picks event slot 13 when the surface flag is set, otherwise 11. It delivers the slot's contact effect, spawns its child effect and plays its sound at the particle position.
+- Picks event slot 13 when the surface flag is set, otherwise 11. It delivers the slot's contact effect, spawns its child effect and plays its sound following the particle, with the particle as owner.
 
 Parameters:
 
@@ -1285,7 +1369,7 @@ Parameters:
 void Particle_DispatchParticleContactEvents(Shared_Particle *particle);
 ```
 
-Fires the particle contact events of a particle.
+Fires the closing events of a particle that has shrunk away.
 
 Behavior:
 
@@ -1319,13 +1403,13 @@ Returns: 1 when the flag is set, otherwise 0.
 int Particle_ReturnZero(void);
 ```
 
-Returns zero.
+Stub predicate that always answers no.
 
 Behavior:
 
-- Always returns 0.
+- No side effects.
 
-Returns: Zero.
+Returns: 0 always.
 
 ### Particle_CameraScale
 
@@ -1333,17 +1417,17 @@ Returns: Zero.
 f32 Particle_CameraScale(Shared_Particle *particle, f32 distFromCamera, GameplayCamera *camera);
 ```
 
-Returns the camera dependent scale of a particle.
+Gets the size factor a particle needs for the distance and field of view it is seen with.
 
 Behavior:
 
-- Forwards to the particle camera scale helper.
+- Descriptions with flag 4 scale with distance through a near to far ramp, others start at 1; the result is then corrected for the camera's field of view.
 
 Parameters:
 
 - `particle`: Particle to scale.
-- `distFromCamera`: Distance from the camera.
-- `camera`: Camera used.
+- `distFromCamera`: Distance from the camera, not negative.
+- `camera`: Camera used, MUST NOT be null.
 
 Returns: The scale.
 
@@ -1454,7 +1538,7 @@ Parameters:
 void Particle_ReleaseFirstHandle(char *obj, unsigned char count);
 ```
 
-Releases the last particle of the first non-empty list.
+Frees one particle from the lowest priority list that has any.
 
 Behavior:
 
@@ -1463,7 +1547,7 @@ Behavior:
 Parameters:
 
 - `obj`: Effect system.
-- `count`: Highest list index to scan.
+- `count`: Highest list index to scan, at most 2.
 
 ### Particle_FindOwnerEntry
 
@@ -1471,17 +1555,19 @@ Parameters:
 void *Particle_FindOwnerEntry(EffectSystem *effectSystem, s32 ownerId, Shared_ParticleDesc *effectEntry);
 ```
 
-Finds a particle of an owner in the system.
+Original bug: The body has a null-description branch, but the description is dereferenced before it.
+
+Looks for a particle of a given description already running for an owner.
 
 Behavior:
 
-- Walks the list selected by the description. With a description it returns the first particle with that owner and description. With a null description it returns the first with the owner. Returns null when none matches.
+- Walks the list the description names and returns the first particle with that owner and description. No side effects.
 
 Parameters:
 
 - `effectSystem`: Effect system to search.
 - `ownerId`: Owner address to match.
-- `effectEntry`: Description to match, or null for any.
+- `effectEntry`: Description to match, MUST NOT be null.
 
 Returns: The matching particle, or null.
 
@@ -1542,17 +1628,17 @@ Parameters:
 float Particle_GetConditionalFirstValue(Shared_Particle *effect);
 ```
 
-Return offset 0x180 only when the nested state word is zero.
+Gets the sideways draw offset of a particle.
 
 Behavior:
 
-- Returns zero for a particle whose description has a render model, otherwise the x rotation.
+- Gives 0 for a model particle, otherwise the x rotation field.
 
 Parameters:
 
 - `effect`: Particle to read.
 
-Returns: The value.
+Returns: The offset.
 
 ### Particle_GetConditionalSecondValue
 
@@ -1560,17 +1646,17 @@ Returns: The value.
 f32 Particle_GetConditionalSecondValue(Shared_Particle *effect);
 ```
 
-Returns the second rotation value of a non-model particle.
+Gets the upward draw offset of a particle.
 
 Behavior:
 
-- Returns zero for a particle whose description has a render model, otherwise the y rotation.
+- Gives 0 for a model particle, otherwise the y rotation field.
 
 Parameters:
 
 - `effect`: Particle to read.
 
-Returns: The value.
+Returns: The offset.
 
 ### Particle_IsKind2Or86Or273Or294
 
@@ -1648,11 +1734,13 @@ Parameters:
 void Particle_CheckNearbyPlayerContacts(Shared_Particle *particle);
 ```
 
-Checks whether a particle is close enough to a player to hit it.
+Original bug: A particle already released by one player contact is still offered to the remaining players.
+
+Lets every player close enough to a particle react to it.
 
 Behavior:
 
-- Uses the description's player contact radius, scaled and squared, and returns when it is not positive. For each player in range it calls Particle_HandlePlayerContact, and stops after the first hit when the particle is type 1039.
+- Does nothing without a positive contact radius. It calls Particle_HandlePlayerContact for each player within the radius times 10.24 (aimed at half height, or the feet for type 1039) and stops after the first hit for type 1039.
 
 Parameters:
 
@@ -1664,15 +1752,15 @@ Parameters:
 s32 Particle_HasClearMotionPath(struct ActorInstanceHeader *particle, GameplayCamera *messageId);
 ```
 
-Tests whether a straight move from the camera is free of collision.
+Tests whether nothing blocks the line from a camera to an object.
 
 Behavior:
 
-- Moves a probe copy of the screen message instance, or of the particle's own header, from the camera position to the particle position with collision and returns whether nothing was hit. The instance is restored afterward.
+- Sweeps with collision from the camera position to the object's position, moving the viewing player's instance (restored afterwards) or else a copy of the object's header.
 
 Parameters:
 
-- `particle`: Header whose position is the destination.
+- `particle`: Instance header whose position is the destination.
 - `messageId`: Camera that gives the start position.
 
 Returns: 1 when the path is clear, otherwise 0.
@@ -1702,14 +1790,18 @@ Parameters:
 static inline void nearby(s32 particleContext, Shared_Particle *center, Shared_Particle **objects, s32 count);
 ```
 
-Wakes every object within 256 units of a particle, except type 0x57.
+Expires every particle within 256 units of a center particle, except type 87.
+
+Behavior:
+
+- Sets the life of each such particle to 1.
 
 Parameters:
 
 - `particleContext`: Unused context word.
 - `center`: Particle at the center.
-- `objects`: Objects to test.
-- `count`: Number of objects.
+- `objects`: Particles to test.
+- `count`: Number of particles.
 
 ### Particle_UpdateNearbyObjectFlags
 

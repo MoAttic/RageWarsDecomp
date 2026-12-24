@@ -24,11 +24,11 @@ No docblock yet.
 void Rumble_ExpandMeshMaterial(MeshMaterial *dstData, CROMSection *section);
 ```
 
-Expands a stored material record into a mesh material.
+Builds a runtime mesh material from its stored ROM record.
 
 Behavior:
 
-- Copies the flags, both colors, size and mode. The render mode is doubled, with bit 0 set when flag 0x40 is on. A texture id of -1 clears the texture, any other id is located through Textload_LocateTextureResource.
+- Copies the flags, both RGBA colors, width, height and mode. The render mode is doubled, with bit 0 set when flag 0x40 is on. A texture id of -1 clears the texture pointer; any other id is resolved through Textload_LocateTextureResource, which writes it.
 
 Parameters:
 
@@ -41,11 +41,11 @@ Parameters:
 f32 Rumble_SamplePackedFloatRange(PackedFloatRange packedRange);
 ```
 
-Samples a value from a packed float range.
+Draws a random value from a range packed as two truncated floats.
 
 Behavior:
 
-- The low half is the high 16 bits of the base float and the high half is the high 16 bits of the spread float. A zero spread returns the base. Otherwise it advances the primary random seed and returns the base plus a random fraction of the spread.
+- Base and spread are the high 16 bits of two floats. A zero spread returns the base without touching the seed. Otherwise it advances the primary random seed and returns the base plus the spread times a random fraction of 0 to 1 (a 15-bit draw times the scale constant).
 
 Parameters:
 

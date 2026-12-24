@@ -141,23 +141,22 @@ const char k_pakSyncprimarybyteoptionDataTextBytes[5] = "%03d";
 
 
 #if defined(VERSION_US_REV1)
-/* Edits a byte, integer, or float option and propagates it to the active resource records. */
 /**
- * Adjusts one field of the selected model record from a menu control.
+ * Edits one field of the selected model record from a debug menu row and shows the new value.
  *
- * @behavior Returns the result of Menu_TryCreateMenu when start is pressed. Otherwise it reads the field at the
- *    byte offset of the selected model's record as a byte, an int or a float by the wrap mode, adjusts it with
- *    the step up to the maximum, and writes it back. It then prints the value divided by the display divisor
- *    into the label, and copies it into every model record when the apply to all option is on.
- * @param label Label whose text shows the value.
- * @param menu Menu state with the controller and selected object.
- * @param third Menu argument for the start press path.
- * @param wrap Field type, 0 byte, 1 int, 2 float.
+ * @behavior Start opens the next menu instead. Otherwise, for a selected model, it reads the field, steps it by
+ *    left or right input wrapping within 0 to maximum, stores it and prints it divided by displayDivisor into
+ *    the last six label characters. With apply-to-all on, it copies the value into every model record.
+ * @param label Menu row whose text shows the value.
+ * @param menu Menu state with the controller and the selected object.
+ * @param third Menu argument passed on to the start press path.
+ * @param wrap Field type: 0 byte, 1 int, 2 float.
  * @param fieldOffset Byte offset of the field in the model record.
  * @param step Adjustment step.
  * @param maximum Largest value.
  * @param displayDivisor Divisor applied to the displayed value.
- * @return Zero normally, or the menu result when start was pressed.
+ * @return 0, or the result of Menu_TryCreateMenu when start was pressed.
+ * @hazard The field is addressed by raw byte offset and is not checked against the type or record size.
  */
 s32 Pak_AdjustModelField(OptionEditState *label, OptionEditState *menu, s32 third, s32 wrap, s32 fieldOffset, s32 step, s32 maximum, f32 displayDivisor) {
     s32 modelIndex;
@@ -229,15 +228,13 @@ s32 Pak_AdjustModelField(OptionEditState *label, OptionEditState *menu, s32 thir
 }
 #endif
 
-/* Calls SoundElement_SetMusicPlaybackEnabled with -1, SoundElement_DisableMusicGainOverride, SoundElement_StopMusic and Match_ResetMatchControllerState on g_gameSession, and
-   returns one. */
 
 /**
- * Stops the music and resets the match state.
+ * Menu action that silences the music and tears the current match down to the front end.
  *
- * @behavior Sets music playback to -1, turns off the gain override, stops the music and resets the match
- *    controller state of the session.
- * @return Success value.
+ * @behavior Requests music sequence -1, lifts the music ducking, stops the music and resets the match
+ *    controllers: rumble and player controllers are freed, team modes cleared and the session retargeted.
+ * @return 1 always.
  */
 s32 Pak_StopMusicAndResetMatch(void) {
     SoundElement_SetMusicPlaybackEnabled(-1);
@@ -247,11 +244,10 @@ s32 Pak_StopMusicAndResetMatch(void) {
     return 1;
 }
 
-/* Stores 4 into the first halfword of a record. */
 /**
- * Sets a record's type to four.
+ * Menu callback that stamps the value 4 into a record's leading half word.
  *
- * @behavior Writes 4 into the first half word of the record.
+ * @behavior Writes 4 into record[0].
  * @param record Record to change.
  */
 void Pak_SetRecordTypeFour(s16 *record) {
@@ -259,12 +255,11 @@ void Pak_SetRecordTypeFour(s16 *record) {
 }
 
 #if defined(VERSION_US_REV1)
-/* Forwards its three arguments to Pak_AdjustModelField with 0, 0, 1, 0xFF and the pooled constant (1.0f). */
 /**
- * Adjusts the red debug color of the selected model.
+ * Debug menu row for the red color byte of the selected model.
  *
- * @behavior Calls Pak_AdjustModelField on byte field 0 with step 1 up to 255.
- * @param first Label.
+ * @behavior Calls Pak_AdjustModelField on the byte at offset 0 with step 1, range 0 to 255.
+ * @param first Menu row whose text shows the value.
  * @param second Menu state.
  * @param third Menu argument.
  */
@@ -272,12 +267,11 @@ void Pak_AdjustDebugRed(void *first, void *second, void *third) {
     Pak_AdjustModelField(first, second, third, 0, 0, 1, 0xFF, (1.0f));
 }
 
-/* Forwards its three arguments to Pak_AdjustModelField with 0, 1, 1, 0xFF and the pooled constant (1.0f). */
 /**
- * Adjusts the green debug color of the selected model.
+ * Debug menu row for the green color byte of the selected model.
  *
- * @behavior Calls Pak_AdjustModelField on byte field 1 with step 1 up to 255.
- * @param first Label.
+ * @behavior Calls Pak_AdjustModelField on the byte at offset 1 with step 1, range 0 to 255.
+ * @param first Menu row whose text shows the value.
  * @param second Menu state.
  * @param third Menu argument.
  */
@@ -285,12 +279,11 @@ void Pak_AdjustDebugGreen(void *first, void *second, void *third) {
     Pak_AdjustModelField(first, second, third, 0, 1, 1, 0xFF, (1.0f));
 }
 
-/* Forwards its three arguments to Pak_AdjustModelField with 0, 2, 1, 0xFF and the pooled constant (1.0f). */
 /**
- * Adjusts the blue debug color of the selected model.
+ * Debug menu row for the blue color byte of the selected model.
  *
- * @behavior Calls Pak_AdjustModelField on byte field 2 with step 1 up to 255.
- * @param first Label.
+ * @behavior Calls Pak_AdjustModelField on the byte at offset 2 with step 1, range 0 to 255.
+ * @param first Menu row whose text shows the value.
  * @param second Menu state.
  * @param third Menu argument.
  */
@@ -298,12 +291,11 @@ void Pak_AdjustDebugBlue(void *first, void *second, void *third) {
     Pak_AdjustModelField(first, second, third, 0, 2, 1, 0xFF, (1.0f));
 }
 
-/* Forwards its three arguments to Pak_AdjustModelField with 1, 8, 0xA, 0x7D0 and the pooled constant (1.0f). */
 /**
- * Adjusts the thickness of the selected model.
+ * Debug menu row for the thickness of the selected model.
  *
- * @behavior Calls Pak_AdjustModelField on the int field at offset 8 with step 10 up to 2000.
- * @param first Label.
+ * @behavior Calls Pak_AdjustModelField on the int field at offset 8 with step 10, range 0 to 2000.
+ * @param first Menu row whose text shows the value.
  * @param second Menu state.
  * @param third Menu argument.
  */
@@ -311,13 +303,12 @@ void Pak_AdjustDebugThickness(void *first, void *second, void *third) {
     Pak_AdjustModelField(first, second, third, 1, 8, 10, 2000, (1.0f));
 }
 
-/* Forwards its three arguments to Pak_AdjustModelField with 2, 0x10, 0x66, 0xA000 and the pooled constant (10.239999771118164f). */
 /**
- * Adjusts the far clip distance of the selected model.
+ * Debug menu row for the far clip distance of the selected model.
  *
- * @behavior Calls Pak_AdjustModelField on the float field at offset 16 with step 102 up to 0xA000 and a display
- *    divisor of 10.24.
- * @param first Label.
+ * @behavior Calls Pak_AdjustModelField on the float field at offset 16 with step 102, range 0 to 0xA000, shown
+ *    divided by 10.24.
+ * @param first Menu row whose text shows the value.
  * @param second Menu state.
  * @param third Menu argument.
  */
@@ -325,13 +316,11 @@ void Pak_AdjustDebugFarClip(void *first, void *second, void *third) {
     Pak_AdjustModelField(first, second, third, 2, 16, 102, 0xA000, (10.239999771118164f));
 }
 
-/* Forwards its three arguments to Pak_AdjustModelField with 2, 0x14, 1, 0xB4 and the pooled constant
-   (1.0f). */
 /**
- * Adjusts the field of view of the selected model.
+ * Debug menu row for the field of view angle of the selected model.
  *
- * @behavior Calls Pak_AdjustModelField on the float field at offset 20 with step 1 up to 180.
- * @param first Label.
+ * @behavior Calls Pak_AdjustModelField on the float field at offset 20 with step 1, range 0 to 180.
+ * @param first Menu row whose text shows the value.
  * @param second Menu state.
  * @param third Menu argument.
  */
@@ -664,15 +653,14 @@ typedef char g_pakToggleTextChoiceDataSizeCheck[(sizeof(g_pakToggleTextChoiceDat
 /* PAK_RESUMEMENUAUDIO.CPP */
 
 
-/* Passes what SoundVoicePool_GetGlobalState returns to SoundVoicePool_Resume, then calls SoundElement_DisableMusicGainOverride and SoundElement_EnablePeriodicSound,
-   and returns one. */
 struct SoundVoicePool;
 
 /**
- * Restores the menu audio state.
+ * Menu action that brings game audio back when leaving a paused menu.
  *
- * @behavior Resumes the paused voice pool, turns off the music gain override and enables periodic sounds.
- * @return Success value.
+ * @behavior Restarts the looping sounds of the paused voice pool, lifts the music ducking and re-enables the
+ *    periodic track sound.
+ * @return 1 always.
  */
 s32 Pak_ResumeMenuAudio(void) {
     SoundVoicePool_Resume(SoundVoicePool_GetGlobalState());
@@ -681,47 +669,41 @@ s32 Pak_ResumeMenuAudio(void) {
     return 1;
 }
 
-/* Returns one. Nothing in the cartridge image calls it or stores its address as a word. */
 /**
- * Menu callback that reports success.
+ * Menu action that does nothing but accept the selection.
  *
- * @behavior Returns a fixed success value.
- * @return The success value.
+ * @behavior No side effects.
+ * @return 1 always.
  */
 s32 Pak_ReturnCallbackSuccess(void) {
     return 1;
 }
 
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
-/* Calls Menu_AllocateMenu with the third argument, the second argument and the resource g_pauseInventoryMenuResource,
-   and returns one. */
 
 /**
- * Opens the first pause menu page.
+ * Menu action that opens the pause inventory menu.
  *
- * @behavior Allocates the pause inventory menu resource on the menu state.
+ * @behavior Builds the menu from its definition with the layout of the current menu and adds it to the owner.
  * @param first Unused.
- * @param second Menu state.
- * @param third Menu argument.
- * @return Success value.
+ * @param second Current menu, whose layout parameters the new menu takes.
+ * @param third Owner list that receives the new menu.
+ * @return 1 always.
  */
 s32 Pak_AllocateMenuFirst(void *first, void *second, void *third) {
     Menu_AllocateMenu(third, second, g_pauseInventoryMenuResource);
     return 1;
 }
 
-/* Calls Menu_AllocateMenu with the third argument, the second argument and the resource g_initialDialogBottomRowResource,
-   and returns one. */
 
 /**
- * Opens the second pause menu page.
+ * Menu action that opens the bottom row dialog.
  *
- * @behavior Allocates the pause options menu for the EU builds, or the bottom row dialog resource for the
- *    others.
+ * @behavior Builds the menu from its definition with the layout of the current menu and adds it to the owner.
  * @param first Unused.
- * @param second Menu state.
- * @param third Menu argument.
- * @return Success value.
+ * @param second Current menu, whose layout parameters the new menu takes.
+ * @param third Owner list that receives the new menu.
+ * @return 1 always.
  */
 s32 Pak_AllocateMenuSecond(void *first, void *second, void *third) {
 #if defined(VERSION_EU)
@@ -734,17 +716,15 @@ s32 Pak_AllocateMenuSecond(void *first, void *second, void *third) {
     return 1;
 }
 
-/* Calls Menu_AllocateMenu with the third argument, the second argument and the resource g_initialDialogTopRowResource,
-   and returns one. */
 
 /**
- * Opens the third pause menu page.
+ * Menu action that opens the top row dialog.
  *
- * @behavior Allocates the bottom row dialog resource for the EU builds, or the top row one for the others.
+ * @behavior Builds the menu from its definition with the layout of the current menu and adds it to the owner.
  * @param first Unused.
- * @param second Menu state.
- * @param third Menu argument.
- * @return Success value.
+ * @param second Current menu, whose layout parameters the new menu takes.
+ * @param third Owner list that receives the new menu.
+ * @return 1 always.
  */
 s32 Pak_AllocateMenuThird(void *first, void *second, void *third) {
 #if defined(VERSION_EU)
@@ -757,17 +737,15 @@ s32 Pak_AllocateMenuThird(void *first, void *second, void *third) {
     return 1;
 }
 
-/* Calls Menu_AllocateMenu with the third argument, the second argument and the resource g_initialDialogMiddleRowResource,
-   and returns one. */
 
 /**
- * Opens the fourth pause menu page.
+ * Menu action that opens the middle row dialog.
  *
- * @behavior Allocates the top row dialog resource for the EU builds, or the middle row one for the others.
+ * @behavior Builds the menu from its definition with the layout of the current menu and adds it to the owner.
  * @param first Unused.
- * @param second Menu state.
- * @param third Menu argument.
- * @return Success value.
+ * @param second Current menu, whose layout parameters the new menu takes.
+ * @param third Owner list that receives the new menu.
+ * @return 1 always.
  */
 s32 Pak_AllocateMenuFourth(void *first, void *second, void *third) {
 #if defined(VERSION_EU)
@@ -780,18 +758,15 @@ s32 Pak_AllocateMenuFourth(void *first, void *second, void *third) {
     return 1;
 }
 
-/* Calls Menu_AllocateMenu with the third argument, the second argument and the resource g_volumeSettingsMenuResource,
-   and returns one. */
 
 /**
- * Opens the fifth pause menu page.
+ * Menu action that opens the volume settings menu.
  *
- * @behavior Allocates the middle row dialog resource for the EU builds, or the volume settings menu for the
- *    others.
+ * @behavior Builds the menu from its definition with the layout of the current menu and adds it to the owner.
  * @param first Unused.
- * @param second Menu state.
- * @param third Menu argument.
- * @return Success value.
+ * @param second Current menu, whose layout parameters the new menu takes.
+ * @param third Owner list that receives the new menu.
+ * @return 1 always.
  */
 s32 Pak_AllocateMenuFifth(void *first, void *second, void *third) {
 #if defined(VERSION_EU)
@@ -809,12 +784,11 @@ s32 Pak_AllocateMenuFifth(void *first, void *second, void *third) {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
-/* Stops sound for a menu, restores the saved music playback state and control flag, and returns what Menu_TryCreateMenu gives for the three arguments. */
 /**
- * Leaves the music preview menu and restores the audio.
+ * Leaves the music preview menu and restores the earlier audio state.
  *
- * @behavior Stops all audio, clears the voice mix value, turns the gain override on again when the preview was
- *    active, restores the saved music setting and the menu control flag, and creates the next menu.
+ * @behavior Stops all audio, sets the voice mix value to 0, ducks the music again when the preview was active,
+ *    requests the saved music sequence, sets the menu control flag and creates the next menu.
  * @param first Menu callback argument.
  * @param second Menu state.
  * @param third Menu argument.
@@ -831,15 +805,15 @@ s32 Pak_RestoreAudioAndCloseMenu(void *first, void *second, void *third) {
     return Menu_TryCreateMenu(first, second, third);
 }
 
-/* Adjusts the third volume setting through Menu_AdjustValue in steps of 8, skipping the value 247 so it lands on 248. */
 /**
- * Adjusts the speech volume option.
+ * Menu row handler for the speech volume option.
  *
- * @behavior Adjusts the volume byte by steps of 8 over 0 to 255 through the menu control and maps the value 247
- *    to 248.
+ * @behavior Steps the saved speech volume byte by 8 with left or right input, clamped to 0 to 255, and turns
+ *    247 into 248.
  * @param first Unused.
  * @param second Menu state.
- * @return Success value.
+ * @return 0 always.
+ * @note Clamping at 255 then stepping down gives 247; the 248 fixup keeps the value on a whole step.
  */
 s32 Pak_AdjustSpeechVolume(void *first, void *second) {
     u8 *option = &g_gameSettings.volume[2];
@@ -855,14 +829,11 @@ s32 Pak_AdjustSpeechVolume(void *first, void *second) {
 #endif
 
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
-/* Stops sound for a menu: calls SoundElement_StopAudioExceptKey with -1 and SoundElement_SetVoiceMixValue with zero, calls
-   SoundElement_EnableMusicGainOverride when g_musicPreviewMenuActive is set, passes g_menuSavedAudioSelection to SoundElement_SetMusicPlaybackEnabled, calls Control_SetMenuControlFlag and
-   returns what Menu_TryCreateMenu gives for the three arguments. */
 /**
- * Leaves the music preview menu and restores the audio.
+ * Leaves the music preview menu and restores the earlier audio state.
  *
- * @behavior Stops all audio, clears the voice mix value, turns the gain override on again when the preview was
- *    active, restores the saved music setting and the menu control flag, and creates the next menu.
+ * @behavior Stops all audio, sets the voice mix value to 0, ducks the music again when the preview was active,
+ *    requests the saved music sequence, sets the menu control flag and creates the next menu.
  * @param first Menu callback argument.
  * @param second Menu state.
  * @param third Menu argument.
@@ -879,15 +850,15 @@ s32 Pak_RestoreAudioAndCloseMenu(void *first, void *second, void *third) {
     return Menu_TryCreateMenu(first, second, third);
 }
 
-/* Replaces the option byte g_soundEffectsVolumeOption_PakFormatvolumeslotone with what Menu_AdjustValue returns for the second argument, that byte, 8, 0, 0xFF and 0, turning 0xF7 into 0xF8, and returns zero. */
 /**
- * Adjusts the speech volume option.
+ * Menu row handler for the speech volume option.
  *
- * @behavior Adjusts the volume byte by steps of 8 over 0 to 255 through the menu control and maps the value 247
- *    to 248.
+ * @behavior Steps the saved speech volume byte by 8 with left or right input, clamped to 0 to 255, and turns
+ *    247 into 248.
  * @param first Unused.
  * @param second Menu state.
- * @return Success value.
+ * @return 0 always.
+ * @note Clamping at 255 then stepping down gives 247; the 248 fixup keeps the value on a whole step.
  */
 s32 Pak_AdjustSpeechVolume(void *first, void *second) {
     u8 *option = &g_gameSettings.volume[2];
@@ -910,16 +881,13 @@ s32 Pak_AdjustSpeechVolume(void *first, void *second) {
 #else
 #define VOLUME_BYTE g_gameSettings.volume[2]
 #endif
-/* Shows one of three fixed volume texts for steps zero, fifteen and minus
- * sixteen from the option byte g_soundEffectsVolumeOption_PakFormatvolumeslotone. Other steps are formatted into
- * the alternate text with the positive or negative format. */
 /**
- * Updates the label text of the speech volume option.
+ * Shows the speech volume as a step relative to the middle setting.
  *
- * @behavior Computes the step from the volume byte. Neutral, maximum and minimum steps use fixed labels. Other
- *    steps format the signed step number into the value text.
+ * @behavior The step is (volume byte - 128) / 8. Steps 0, 15 and -16 select fixed neutral, maximum and minimum
+ *    labels; others format the signed step into the last four characters of the value text.
  * @param field Label field to update.
- * @return Success value.
+ * @return 0 always.
  */
 s32 Pak_UpdateSpeechVolumeLabel(LayeredText *field) {
     s32 step = (VOLUME_BYTE - 128) / 8;
@@ -962,16 +930,14 @@ s32 Pak_UpdateSpeechVolumeLabel(LayeredText *field) {
 
 
 
-/* Adjusts the volume in steps of eight and starts a sound preview when no preview is playing. */
-
 /**
- * Adjusts the music volume option.
+ * Menu row handler for the music volume option.
  *
- * @behavior Adjusts the volume byte by steps of 8 over 0 to 255, maps 247 to 248, and turns music playback on
- *    when it was off.
+ * @behavior Steps the saved music volume byte by 8, clamped to 0 to 255, turns 247 into 248, and requests music
+ *    sequence 1 when none is requested.
  * @param entry Unused.
  * @param menu Menu state.
- * @return Success value.
+ * @return 0 always.
  */
 s32 Pak_AdjustMusicVolume(void *entry, void *menu) {
     s32 volume;
@@ -993,17 +959,13 @@ s32 Pak_AdjustMusicVolume(void *entry, void *menu) {
 #else
 #define VOLUME_BYTE g_gameSettings.volume[0]
 #endif
-/* Selects a localized volume label and formats an intermediate value.
- * DE/US-rev1 source and proofs remain preserved separately. */
-
-/* Points a field's text at one of g_volumeZeroNeutralLabelFixed, g_volumeZeroMaximumLabelFixed or g_volumeZeroMinimumLabelFixed when the option byte g_gameSettingsVolumeBytes measured from 0x80 in steps of eight is zero, fifteen or minus sixteen, and otherwise at g_volumeZeroValueLabelFixed with the step formatted into it, returning zero. */
 /**
- * Updates the label text of the music volume option.
+ * Shows the music volume as a step relative to the middle setting.
  *
- * @behavior Computes the step from the volume byte. Neutral and maximum steps use fixed labels. Other steps
- *    format the signed step number into the value text.
+ * @behavior The step is (volume byte - 128) / 8. Steps 0, 15 and -16 select fixed neutral, maximum and minimum
+ *    labels; others format the signed step into the last four characters of the value text.
  * @param field Label field to update.
- * @return Success value.
+ * @return 0 always.
  */
 s32 Pak_UpdateMusicVolumeLabel(LayeredText *field) {
     s32 step = (VOLUME_BYTE - 128) / 8;
@@ -1059,14 +1021,14 @@ s32 Pak_UpdateMusicVolumeLabel(LayeredText *field) {
 /* PAK_ADJUSTVOLUMESLOTONE.CPP */
 
 
-/* Replaces the option byte g_soundEffectsVolumeOption with what Menu_AdjustValue returns for the second argument, that byte, 8, 0, 0xFF and 0, turning 0xF7 into 0xF8, and returns zero. */
 /**
- * Adjusts the sound effects volume option.
+ * Menu row handler for the sound effects volume option.
  *
- * @behavior Adjusts the volume byte by steps of 8 over 0 to 255 and maps the value 247 to 248.
+ * @behavior Steps the saved effects volume byte by 8 with left or right input, clamped to 0 to 255, and turns
+ *    247 into 248.
  * @param first Unused.
  * @param second Menu state.
- * @return Success value.
+ * @return 0 always.
  */
 s32 Pak_AdjustSoundEffectsVolume(void *first, void *second) {
     u8 *option = &g_gameSettings.volume[1];
@@ -1085,12 +1047,12 @@ s32 Pak_AdjustSoundEffectsVolume(void *first, void *second) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
 /**
- * Formats the label text of the sound effects volume option.
+ * Shows the sound effects volume as a step relative to the middle setting.
  *
- * @behavior Computes the step from the volume byte. Neutral, maximum and minimum steps use fixed labels. Other
- *    steps format the signed step number into the value text.
+ * @behavior The step is (volume byte - 128) / 8. Steps 0, 15 and -16 select fixed neutral, maximum and minimum
+ *    labels; others format the signed step into the last four characters of the value text.
  * @param field Label field to update.
- * @return Success value.
+ * @return 0 always.
  */
 s32 Pak_FormatSoundEffectsVolume(struct Field *field) {
     s32 step = (g_gameSettings.volume[1] - 128) / 8;
@@ -1116,14 +1078,13 @@ s32 Pak_FormatSoundEffectsVolume(struct Field *field) {
 #endif
 
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
-/* Points a field's text at one of g_soundEffectsVolumeNeutralLabel, g_soundEffectsVolumeMaximumLabel or g_soundEffectsVolumeMinimumLabel when the option byte g_soundEffectsVolumeOption measured from 0x80 in steps of eight is zero, fifteen or minus sixteen, and otherwise at g_sfxVolumeText with the step formatted into it, returning zero. */
 /**
- * Formats the label text of the sound effects volume option.
+ * Shows the sound effects volume as a step relative to the middle setting.
  *
- * @behavior Computes the step from the volume byte. Neutral, maximum and minimum steps use fixed labels. Other
- *    steps format the signed step number into the value text.
+ * @behavior The step is (volume byte - 128) / 8. Steps 0, 15 and -16 select fixed neutral, maximum and minimum
+ *    labels; others format the signed step into the last four characters of the value text.
  * @param field Label field to update.
- * @return Success value.
+ * @return 0 always.
  */
 s32 Pak_FormatSoundEffectsVolume(struct Field *field) {
     s32 step = (g_gameSettings.volume[1] - 128) / 8;
@@ -1153,13 +1114,14 @@ s32 Pak_FormatSoundEffectsVolume(struct Field *field) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
 /**
- * Changes the selected music preview track from the controller.
+ * Menu row handler that steps through the music tracks and plays the one selected.
  *
- * @behavior Moves the selection back on the previous buttons and forward on the next buttons, wrapping between
- *    0 and 22 and skipping the numbers 12 to 14. It stores the selection and starts that music.
- * @param unusedEvent Unused event.
- * @param pThis Menu owner with the buttons.
- * @return Success value.
+ * @behavior Previous-direction buttons (mask 0x20202) step down and next-direction or confirm buttons (mask
+ *    0x4D101) step up through 0 to 22, wrapping and skipping 12 to 14. It stores the choice and requests that
+ *    music sequence.
+ * @param unusedEvent Unused.
+ * @param pThis Menu entry whose owner supplies the pressed buttons.
+ * @return 0 always.
  */
 s32 Pak_SelectMusicPreview(s32 unusedEvent, Shared_PakMenu *pThis) {
     s32 selection = g_menuMusicPreviewSelection;
@@ -1186,15 +1148,15 @@ s32 Pak_SelectMusicPreview(s32 unusedEvent, Shared_PakMenu *pThis) {
 #endif
 
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
-/* Cycles a menu selection from directional input while skipping reserved entries. */
 /**
- * Changes the selected music preview track from the controller.
+ * Menu row handler that steps through the music tracks and plays the one selected.
  *
- * @behavior Moves the selection back on the previous buttons and forward on the next buttons, wrapping between
- *    0 and 22 and skipping the numbers 12 to 14. It stores the selection and starts that music.
- * @param entry Unused event.
- * @param menu Menu owner with the buttons.
- * @return Success value.
+ * @behavior Previous-direction buttons (mask 0x20202) step down and next-direction or confirm buttons (mask
+ *    0x4D101) step up through 0 to 22, wrapping and skipping 12 to 14. It stores the choice and requests that
+ *    music sequence.
+ * @param entry Unused.
+ * @param menu Menu entry whose owner supplies the pressed buttons.
+ * @return 0 always.
  */
 s32 Pak_SelectMusicPreview(s32 entry, struct MenuBuildEntry *menu) {
     s32 musicSelection;
@@ -1223,11 +1185,6 @@ s32 Pak_SelectMusicPreview(s32 entry, struct MenuBuildEntry *menu) {
 
 /* PAK_OPENMUSICPREVIEWMENU.CPP */
 
-/* Shows the fixed sound value text when g_menuMusicPreviewSelection is zero. Otherwise
- * formats its current value into the alternate text (the current menu
- * language's line in the EU builds), two bytes before the line length
- * reported by the text item helper. */
-
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* The menu language byte selects the localized preview text. */
 #define VALUE_TEXT g_musicPreviewValueText_eu
@@ -1238,11 +1195,12 @@ s32 Pak_SelectMusicPreview(s32 entry, struct MenuBuildEntry *menu) {
 #endif
 
 /**
- * Formats the label of the music preview selection.
+ * Shows which music track is selected for preview.
  *
- * @behavior Selection 0 uses a fixed text. Others format the selection number into the value text.
+ * @behavior Selection 0 uses a fixed text. Others select the value text and format the number into its last two
+ *    characters.
  * @param field Label field to update.
- * @return Success value.
+ * @return 0 always.
  */
 s32 Pak_FormatMusicPreview(LayeredText *field) {
     char *text;
@@ -1264,14 +1222,15 @@ s32 Pak_FormatMusicPreview(LayeredText *field) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
 /**
- * Opens the music preview menu.
+ * Menu action that enters the music preview menu.
  *
- * @behavior Turns off periodic sounds, saves the music setting, starts the selected music, turns off the gain
- *    override, sets the voice mix value, marks the preview active and opens the preview menu.
- * @param first Menu callback argument.
- * @param second Menu state.
- * @param third Menu argument.
- * @return Success value.
+ * @behavior Turns off the periodic sound, saves the requested music sequence, requests the selected preview
+ *    one, lifts the ducking, sets the voice mix value to 1, marks the preview active, clears the menu control
+ *    flag and builds the preview menu.
+ * @param first Unused.
+ * @param second Current menu, whose layout parameters the new menu takes.
+ * @param third Owner list that receives the new menu.
+ * @return 1 always.
  */
 s32 Pak_OpenMusicPreviewMenu(void *first, void *second, void *third) {
     SoundElement_DisablePeriodicSound();
@@ -1287,20 +1246,17 @@ s32 Pak_OpenMusicPreviewMenu(void *first, void *second, void *third) {
 #endif
 
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
-/* Restarts sound: calls SoundElement_DisablePeriodicSound, records what SoundElement_GetMusicPlaybackEnabled returns in g_menuSavedAudioSelection, passes
-   g_menuMusicPreviewSelection to SoundElement_SetMusicPlaybackEnabled, calls SoundElement_DisableMusicGainOverride and SoundElement_SetVoiceMixValue with 1, sets g_musicPreviewMenuActive,
-   calls Control_ClearMenuControlFlag and then Menu_AllocateMenu with the third argument, the second and g_musicPreviewMenuResource_PakOpenmusicpreviewmenu.
-   Returns one. */
 
 /**
- * Opens the music preview menu.
+ * Menu action that enters the music preview menu.
  *
- * @behavior Turns off periodic sounds, saves the music setting, starts the selected music, turns off the gain
- *    override, sets the voice mix value, marks the preview active and opens the preview menu.
- * @param first Menu callback argument.
- * @param second Menu state.
- * @param third Menu argument.
- * @return Success value.
+ * @behavior Turns off the periodic sound, saves the requested music sequence, requests the selected preview
+ *    one, lifts the ducking, sets the voice mix value to 1, marks the preview active, clears the menu control
+ *    flag and builds the preview menu.
+ * @param first Unused.
+ * @param second Current menu, whose layout parameters the new menu takes.
+ * @param third Owner list that receives the new menu.
+ * @return 1 always.
  */
 s32 Pak_OpenMusicPreviewMenu(void *first, void *second, void *third) {
     SoundElement_DisablePeriodicSound();
@@ -1316,16 +1272,14 @@ s32 Pak_OpenMusicPreviewMenu(void *first, void *second, void *third) {
 #endif
 
 #if defined(VERSION_US_REV1)
-/* Toggles the owner of the second argument between states 1 and 2 through its
-   state word, leaving any other state alone; returns zero. */
 
 /**
- * Toggles the mode of the menu owner between 1 and 2.
+ * Debug menu row that flips the owner between actor states 1 and 2.
  *
- * @behavior Returns 0 without an owner. Otherwise it swaps the owner's mode value between 1 and 2.
+ * @behavior Does nothing without an owner. It swaps state 1 and 2 and leaves any other state alone.
  * @param entry Unused.
- * @param holder Holder of the owner.
- * @return Success value.
+ * @param holder Holder of the owning player.
+ * @return 0 always.
  */
 s32 Pak_ToggleOwnerMode(void *entry, struct Holder *holder) {
     struct Player *owner = holder->owner;
@@ -1341,17 +1295,15 @@ s32 Pak_ToggleOwnerMode(void *entry, struct Holder *holder) {
     return 0;
 }
 
-/* Points a field's text at g_ownerModePersonViewText when the owner of the second argument has its
-   state word equal to one, and at g_ownerModeOtherText otherwise; returns zero, doing nothing without an
-   owner. */
 
 /**
- * Updates the label of the owner mode option.
+ * Labels the owner view mode row with the current mode.
  *
- * @behavior Returns 0 without an owner. Mode 1 shows the person view label and other modes the other label.
+ * @behavior Does nothing without an owner. State 1 selects the person view label, any other state the other
+ *    label.
  * @param field Label field to update.
- * @param holder Holder of the owner.
- * @return Success value.
+ * @param holder Holder of the owning player.
+ * @return 0 always.
  */
 s32 Pak_UpdateOwnerModeText(struct MenuBuildEntry *field, struct Holder *holder) {
     if (holder->owner == 0) {
@@ -1365,16 +1317,14 @@ s32 Pak_UpdateOwnerModeText(struct MenuBuildEntry *field, struct Holder *holder)
     return 0;
 }
 
-/* Replaces g_playerViewRenderingEnabled with what Menu_AdjustValue returns for the second argument, g_playerViewRenderingEnabled, 1, 0, 1 and 1,
-   and returns zero. */
 
 /**
- * Adjusts the owner notification option.
+ * Menu row handler that switches the player view rendering option on or off.
  *
- * @behavior Toggles the player view rendering flag between 0 and 1 through the menu control.
+ * @behavior Steps g_playerViewRenderingEnabled between 0 and 1, wrapping.
  * @param first Unused.
  * @param second Menu state.
- * @return Success value.
+ * @return 0 always.
  */
 s32 Pak_AdjustOwnerNotificationOption(void *first, void *second) {
     g_playerViewRenderingEnabled = Menu_AdjustValue(second, g_playerViewRenderingEnabled, 1, 0, 1, 1);
@@ -1392,20 +1342,15 @@ s32 Pak_AdjustOwnerNotificationOption(void *first, void *second) {
 /* Menu item flag set while the screen mode needs the expansion pak. */
 #define MENU_ITEM_FLAG_UNAVAILABLE 0x800000
 
-/* Marks a record unavailable unless Defs_GetMemorySize reports the base RAM size for
-   it, in which case the mark is cleared; then stores what Frontend_GetScreenModePalette_Playeroption returns in the record's value field.
-   Returns zero. */
-
-
 
 
 /**
- * Updates the availability of the screen mode menu entry.
+ * Grays out the screen mode row unless the console has the base 4 MiB of memory, and labels it.
  *
- * @behavior Marks the entry unavailable with flag 0x800000 unless the console has exactly 4 MiB. It sets the
- *    entry's palette.
+ * @behavior Sets the entry's unavailable flag 0x800000 when memory is not exactly 4 MiB, otherwise clears it,
+ *    and stores the label of the current video mode in the entry.
  * @param record Menu entry.
- * @return Success value.
+ * @return 0 always.
  */
 s32 Pak_UpdateScreenModeAvailability(struct MenuBuildEntry *record) {
     if (Defs_GetMemorySize() != 0x400000) {
@@ -1417,13 +1362,12 @@ s32 Pak_UpdateScreenModeAvailability(struct MenuBuildEntry *record) {
     return 0;
 }
 
-/* Calls Frontend_StartScreenModeFade_PakUpdatescreenmodeavailability and returns zero. */
 
 /**
- * Starts the screen mode fade.
+ * Menu action that begins the screen mode change countdown.
  *
- * @behavior Calls Frontend_StartScreenModeFade.
- * @return Success value.
+ * @behavior Calls Frontend_StartScreenModeFade, which does nothing when a countdown is already running.
+ * @return 0 always.
  */
 s32 Pak_StartScreenModeFade(void) {
     Frontend_StartScreenModeFade();
@@ -1431,28 +1375,25 @@ s32 Pak_StartScreenModeFade(void) {
 }
 
 #if defined(VERSION_US_REV1)
-/* Flips g_textureVariationBypassEnabled between zero and one and returns zero. */
 
 /**
- * Toggles the texture variation bypass.
+ * Debug menu row that turns the texture variation bypass on or off.
  *
- * @behavior Flips the bypass flag.
- * @return Success value.
+ * @behavior Flips g_textureVariationBypassEnabled between 0 and 1.
+ * @return 0 always.
  */
 s32 Pak_ToggleTextureVariationBypass(void) {
     g_textureVariationBypassEnabled = g_textureVariationBypassEnabled == 0;
     return 0;
 }
 
-/* Points a field's text at g_textureVariationBypassEnabledLabels when the option g_textureVariationBypassEnabled is set and at g_textureVariationBypassDisabledLabels otherwise, and returns
-   zero: the label an option menu shows for that option. */
 
 /**
- * Updates the label of the texture variation bypass option.
+ * Labels the texture variation bypass row with its current setting.
  *
  * @behavior Selects the enabled or disabled label.
  * @param field Label field to update.
- * @return Success value.
+ * @return 0 always.
  */
 s32 Pak_UpdateTextureVariationBypassText(struct MenuBuildEntry *field) {
     if (g_textureVariationBypassEnabled != 0) {
@@ -1469,14 +1410,13 @@ s32 Pak_UpdateTextureVariationBypassText(struct MenuBuildEntry *field) {
 
 /* PAK_ENTERPLAYEROPTIONS.CPP */
 
-/* Sets a player state to 2, then in multiplayer (g_gameSettings.local) clears and otherwise sets bit 0x800000 in both of its actor's visibility masks at 0x80 and 0xA8, and refreshes the audio state through SoundVoicePool_GetGlobalState and SoundVoicePool_Pause with that mask. */
 
 /**
- * Enters the player options menu.
+ * Opens the in-game player options menu and freezes what it covers.
  *
- * @behavior Sets the state to 2, saves the controller setup, sets the actor mask bits by the local flag and
- *    pauses the voice pool.
- * @param player Player options entry.
+ * @behavior Sets the menu state to 2, saves the controller setup, clears (when g_gameSettings.local is set) or
+ *    sets bit 0x800000 in both actor masks, and pauses the looping sound pool.
+ * @param player Player options menu entry.
  */
 void Pak_EnterPlayerOptions(PlayerOptionsEntry *player) {
     s32 mask;
@@ -1495,25 +1435,23 @@ void Pak_EnterPlayerOptions(PlayerOptionsEntry *player) {
     SoundVoicePool_Pause(SoundVoicePool_GetGlobalState());
 }
 
-/* Calls Control_RestoreControllerSetup_FrontendDestroypausemenu and nothing else. */
 
 /**
- * Restores the saved controller setup.
+ * Closing hook of the player options menu that gives the controllers back their saved modes.
  *
- * @behavior Calls Control_RestoreControllerSetup.
+ * @behavior Calls Control_RestoreControllerSetup, which does nothing unless a setup was saved.
  */
 void Pak_RestoreControllerSetup(void) {
     Control_RestoreControllerSetup();
 }
 
-/* Calls Menu_DrawMenuEntries and nothing else. */
 
 /**
- * Draws the entries of a menu.
+ * Draw hook that renders a menu's rows.
  *
- * @behavior Calls Menu_DrawMenuEntries.
+ * @behavior Forwards to Menu_DrawMenuEntries.
  * @param menu Menu style.
- * @param member Menu member.
+ * @param member List member that the menu belongs to.
  */
 void Pak_RenderMenuEntryCallback(struct MenuStyle *menu, s8 *member) {
     Menu_DrawMenuEntries(menu, member);
@@ -1523,13 +1461,13 @@ void Pak_RenderMenuEntryCallback(struct MenuStyle *menu, s8 *member) {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /**
- * Opens the first volume menu page on the EU build.
+ * Menu action of the EU builds that opens the pause inventory menu list.
  *
- * @behavior Allocates the pause inventory menu list.
+ * @behavior Builds the menu from its definition with the layout of the current menu and adds it to the owner.
  * @param first Unused.
- * @param second Menu state.
- * @param third Menu argument.
- * @return Success value.
+ * @param second Current menu, whose layout parameters the new menu takes.
+ * @param third Owner list that receives the new menu.
+ * @return 1 always.
  */
 s32 Volume_AllocateMenuOne_eu(void *first, void *second, void *third) {
     Menu_AllocateMenu(third, second, g_pauseInventoryMenuList);
@@ -1537,13 +1475,13 @@ s32 Volume_AllocateMenuOne_eu(void *first, void *second, void *third) {
 }
 
 /**
- * Opens the second volume menu page on the EU build.
+ * Menu action of the EU builds that opens the pause options menu.
  *
- * @behavior Allocates the pause options menu resource.
+ * @behavior Builds the menu from its definition with the layout of the current menu and adds it to the owner.
  * @param first Unused.
- * @param second Menu state.
- * @param third Menu argument.
- * @return Success value.
+ * @param second Current menu, whose layout parameters the new menu takes.
+ * @param third Owner list that receives the new menu.
+ * @return 1 always.
  */
 s32 Volume_AllocateMenuTwo_eu(void *first, void *second, void *third) {
     Menu_AllocateMenu(third, second, g_pauseOptionsMenuResource_eu);
@@ -1551,13 +1489,13 @@ s32 Volume_AllocateMenuTwo_eu(void *first, void *second, void *third) {
 }
 
 /**
- * Opens the third volume menu page on the EU build.
+ * Menu action of the EU builds that opens the bottom row dialog.
  *
- * @behavior Allocates the bottom row dialog resource.
+ * @behavior Builds the menu from its definition with the layout of the current menu and adds it to the owner.
  * @param first Unused.
- * @param second Menu state.
- * @param third Menu argument.
- * @return Success value.
+ * @param second Current menu, whose layout parameters the new menu takes.
+ * @param third Owner list that receives the new menu.
+ * @return 1 always.
  */
 s32 Volume_AllocateMenuThree_eu(void *first, void *second, void *third) {
     Menu_AllocateMenu(third, second, g_initialDialogBottomRowResource);
@@ -1565,13 +1503,13 @@ s32 Volume_AllocateMenuThree_eu(void *first, void *second, void *third) {
 }
 
 /**
- * Opens the fourth volume menu page on the EU build.
+ * Menu action of the EU builds that opens the top row dialog.
  *
- * @behavior Allocates the top row dialog resource.
+ * @behavior Builds the menu from its definition with the layout of the current menu and adds it to the owner.
  * @param first Unused.
- * @param second Menu state.
- * @param third Menu argument.
- * @return Success value.
+ * @param second Current menu, whose layout parameters the new menu takes.
+ * @param third Owner list that receives the new menu.
+ * @return 1 always.
  */
 s32 Volume_AllocateMenuFour_eu(void *first, void *second, void *third) {
     Menu_AllocateMenu(third, second, g_initialDialogTopRowResource);
@@ -1579,13 +1517,13 @@ s32 Volume_AllocateMenuFour_eu(void *first, void *second, void *third) {
 }
 
 /**
- * Opens the fifth volume menu page on the EU build.
+ * Menu action of the EU builds that opens the middle row dialog.
  *
- * @behavior Allocates the middle row dialog resource.
+ * @behavior Builds the menu from its definition with the layout of the current menu and adds it to the owner.
  * @param first Unused.
- * @param second Menu state.
- * @param third Menu argument.
- * @return Success value.
+ * @param second Current menu, whose layout parameters the new menu takes.
+ * @param third Owner list that receives the new menu.
+ * @return 1 always.
  */
 s32 Volume_AllocateMenuFive_eu(void *first, void *second, void *third) {
     Menu_AllocateMenu(third, second, g_initialDialogMiddleRowResource);
@@ -1593,13 +1531,13 @@ s32 Volume_AllocateMenuFive_eu(void *first, void *second, void *third) {
 }
 
 /**
- * Opens the sixth volume menu page on the EU build.
+ * Menu action of the EU builds that opens the volume settings menu list.
  *
- * @behavior Allocates the volume settings menu list.
+ * @behavior Builds the menu from its definition with the layout of the current menu and adds it to the owner.
  * @param first Unused.
- * @param second Menu state.
- * @param third Menu argument.
- * @return Success value.
+ * @param second Current menu, whose layout parameters the new menu takes.
+ * @param third Owner list that receives the new menu.
+ * @return 1 always.
  */
 s32 Volume_AllocateMenuSix_eu(void *first, void *second, void *third) {
     Menu_AllocateMenu(third, second, g_volumeSettingsMenuList);
@@ -1610,23 +1548,21 @@ s32 Volume_AllocateMenuSix_eu(void *first, void *second, void *third) {
 /* OPTION.CPP */
 #if defined(VERSION_US_REV1)
 /**
- * Toggles the apply to all records option.
+ * Debug menu row that turns editing of all model records at once on or off.
  *
- * @behavior Flips the model editor apply to all flag.
- * @return Success value.
+ * @behavior Flips g_modelEditorApplyToAllRecords.
+ * @return 0 always.
  */
 s32 Pak_ToggleTextChoice(void) {
     g_modelEditorApplyToAllRecords ^= 1;
     return 0;
 }
-/* Points a field's text at g_modelEditorApplyToAllEnabledText when the option g_modelEditorApplyToAllRecords is set and at g_modelEditorApplyToAllDisabledText otherwise, and returns
-   zero: the label an option menu shows for that option. */
 /**
- * Updates the label of the apply to all option.
+ * Labels the edit-all-records row with its current setting.
  *
  * @behavior Selects the enabled or disabled label.
  * @param field Label field to update.
- * @return Success value.
+ * @return 0 always.
  */
 s32 Pak_UpdateChoiceText(struct MenuBuildEntry *field) {
     if (g_modelEditorApplyToAllRecords != 0) {
@@ -1636,16 +1572,15 @@ s32 Pak_UpdateChoiceText(struct MenuBuildEntry *field) {
     }
     return 0;
 }
-/* Keeps an option field and the remembered byte g_playerModelLighting[0].ambient[index] in step, giving a field still at -1 the remembered value and otherwise remembering the field low byte, then mirrors it into g_savedPlayerModelLighting[index] and formats it into the field text with s_menuByteOptionValueFormat three bytes before the length Menu_CountLineChars reports, returning zero. */
 
 /**
- * Syncs one ambient light byte with a menu field.
+ * Keeps one ambient light channel and its debug menu row in step.
  *
- * @behavior A field value of -1 loads the byte from the first player model lighting. Otherwise it stores the
- *    field value there. It saves the byte in the saved copy and prints the value into the label.
- * @param field Menu field.
- * @param index Byte index.
- * @return Success value.
+ * @behavior A field value of -1 loads the byte from g_playerModelLighting[0].ambient[index]; otherwise the field value is stored there. The byte is
+ *    mirrored to g_savedPlayerModelLighting[index] and the value printed into the last three label characters.
+ * @param field Menu field whose value is -1 until first loaded.
+ * @param index Color channel index.
+ * @return 0 always.
  */
 s32 Pak_SyncPrimaryByteOption(struct Field *field, s32 index) {
     char *text = *field->text;
@@ -1659,17 +1594,13 @@ s32 Pak_SyncPrimaryByteOption(struct Field *field, s32 index) {
     Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->value);
     return 0;
 }
-/* Keeps an option field and the remembered byte g_playerModelLighting[0].ambient[0] in step: a field still at -1 takes the
-   remembered value, otherwise the field's low byte is remembered; the value is mirrored into
-   g_savedPlayerModelLighting[0] and formatted into the field's text with s_menuByteOptionValueFormat, three bytes before the length
-   Menu_CountLineChars reports. Returns zero. */
 /**
- * Syncs the ambient red byte with a menu field.
+ * Keeps the ambient light red byte and its debug menu row in step.
  *
- * @behavior A field value of -1 loads the ambient red from the player model lighting. Otherwise it stores the
- *    value there. It saves the byte and prints the value into the label.
- * @param field Menu field.
- * @return Success value.
+ * @behavior A field value of -1 loads the byte from g_playerModelLighting[0].ambient[0]; otherwise the field value is stored there. The byte is
+ *    mirrored to g_savedPlayerModelLighting[0] and the value printed into the last three label characters.
+ * @param field Menu field whose value is -1 until first loaded.
+ * @return 0 always.
  */
 s32 Pak_SyncAmbientRed(struct Field *field) {
     char *text = *field->text;
@@ -1683,17 +1614,13 @@ s32 Pak_SyncAmbientRed(struct Field *field) {
     Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->value);
     return 0;
 }
-/* Keeps an option field and the remembered byte g_playerModelLighting[0].ambient[1] in step: a field still at -1 takes the
-   remembered value, otherwise the field's low byte is remembered; the value is mirrored into
-   g_savedPlayerModelLighting[1] and formatted into the field's text with s_menuByteOptionValueFormat, three bytes before the length
-   Menu_CountLineChars reports. Returns zero. */
 /**
- * Syncs the ambient green byte with a menu field.
+ * Keeps the ambient light green byte and its debug menu row in step.
  *
- * @behavior A field value of -1 loads the ambient green from the player model lighting. Otherwise it stores the
- *    value there. It saves the byte and prints the value into the label.
- * @param field Menu field.
- * @return Success value.
+ * @behavior A field value of -1 loads the byte from g_playerModelLighting[0].ambient[1]; otherwise the field value is stored there. The byte is
+ *    mirrored to g_savedPlayerModelLighting[1] and the value printed into the last three label characters.
+ * @param field Menu field whose value is -1 until first loaded.
+ * @return 0 always.
  */
 s32 Pak_SyncAmbientGreen(struct Field *field) {
     char *text = *field->text;
@@ -1707,17 +1634,13 @@ s32 Pak_SyncAmbientGreen(struct Field *field) {
     Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->value);
     return 0;
 }
-/* Keeps an option field and the remembered byte g_playerModelLighting[0].ambient[2] in step: a field still at -1 takes the
-   remembered value, otherwise the field's low byte is remembered; the value is mirrored into
-   g_savedPlayerModelLighting[2] and formatted into the field's text with s_menuByteOptionValueFormat, three bytes before the length
-   Menu_CountLineChars reports. Returns zero. */
 /**
- * Syncs the ambient blue byte with a menu field.
+ * Keeps the ambient light blue byte and its debug menu row in step.
  *
- * @behavior A field value of -1 loads the ambient blue from the player model lighting. Otherwise it stores the
- *    value there. It saves the byte and prints the value into the label.
- * @param field Menu field.
- * @return Success value.
+ * @behavior A field value of -1 loads the byte from g_playerModelLighting[0].ambient[2]; otherwise the field value is stored there. The byte is
+ *    mirrored to g_savedPlayerModelLighting[2] and the value printed into the last three label characters.
+ * @param field Menu field whose value is -1 until first loaded.
+ * @return 0 always.
  */
 s32 Pak_SyncAmbientBlue(struct Field *field) {
     char *text = *field->text;
@@ -1731,15 +1654,14 @@ s32 Pak_SyncAmbientBlue(struct Field *field) {
     Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->value);
     return 0;
 }
-/* Keeps an option field and the remembered byte g_secondaryMenuByteOptions[index] in step, giving a field still at -1 the remembered value and otherwise remembering the field low byte, then mirrors it into g_savedSecondaryMenuByteOptions[index] and formats it into the field text with s_menuByteOptionValueFormat three bytes before the length Menu_CountLineChars reports, returning zero. */
 /**
- * Syncs one directional light byte with a menu field.
+ * Keeps one directional light channel and its debug menu row in step.
  *
- * @behavior A field value of -1 loads the byte from the secondary options. Otherwise it stores the field value
- *    there. It saves the byte in the saved copy and prints the value into the label.
- * @param field Menu field.
- * @param index Byte index.
- * @return Success value.
+ * @behavior A field value of -1 loads the byte from g_secondaryMenuByteOptions[index]; otherwise the field value is stored there. The byte is
+ *    mirrored to g_savedSecondaryMenuByteOptions[index] and the value printed into the last three label characters.
+ * @param field Menu field whose value is -1 until first loaded.
+ * @param index Color channel index.
+ * @return 0 always.
  */
 s32 Pak_SyncSecondaryByteOption(struct Field *field, s32 index) {
     char *text = *field->text;
@@ -1753,17 +1675,13 @@ s32 Pak_SyncSecondaryByteOption(struct Field *field, s32 index) {
     Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->value);
     return 0;
 }
-/* Keeps an option field and the remembered byte g_secondaryMenuByteOptions[0] in step: a field still at -1 takes the
-   remembered value, otherwise the field's low byte is remembered; the value is mirrored into
-   g_savedSecondaryMenuByteOptions[0] and formatted into the field's text with s_menuByteOptionValueFormat, three bytes before the length
-   Menu_CountLineChars reports. Returns zero. */
 /**
- * Syncs the directional red byte with a menu field.
+ * Keeps the directional light red byte and its debug menu row in step.
  *
- * @behavior A field value of -1 loads the byte from the secondary options. Otherwise it stores the value there.
- *    It saves the byte and prints the value into the label.
- * @param field Menu field.
- * @return Success value.
+ * @behavior A field value of -1 loads the byte from g_secondaryMenuByteOptions[0]; otherwise the field value is stored there. The byte is
+ *    mirrored to g_savedSecondaryMenuByteOptions[0] and the value printed into the last three label characters.
+ * @param field Menu field whose value is -1 until first loaded.
+ * @return 0 always.
  */
 s32 Pak_SyncDirectionalRed(struct Field *field) {
     char *text = *field->text;
@@ -1777,17 +1695,13 @@ s32 Pak_SyncDirectionalRed(struct Field *field) {
     Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->value);
     return 0;
 }
-/* Keeps an option field and the remembered byte g_secondaryMenuByteOptions[1] in step: a field still at -1 takes the
-   remembered value, otherwise the field's low byte is remembered; the value is mirrored into
-   g_savedSecondaryMenuByteOptions[1] and formatted into the field's text with s_menuByteOptionValueFormat, three bytes before the length
-   Menu_CountLineChars reports. Returns zero. */
 /**
- * Syncs the directional green byte with a menu field.
+ * Keeps the directional light green byte and its debug menu row in step.
  *
- * @behavior A field value of -1 loads the byte from the secondary options. Otherwise it stores the value there.
- *    It saves the byte and prints the value into the label.
- * @param field Menu field.
- * @return Success value.
+ * @behavior A field value of -1 loads the byte from g_secondaryMenuByteOptions[1]; otherwise the field value is stored there. The byte is
+ *    mirrored to g_savedSecondaryMenuByteOptions[1] and the value printed into the last three label characters.
+ * @param field Menu field whose value is -1 until first loaded.
+ * @return 0 always.
  */
 s32 Pak_SyncDirectionalGreen(struct Field *field) {
     char *text = *field->text;
@@ -1801,14 +1715,13 @@ s32 Pak_SyncDirectionalGreen(struct Field *field) {
     Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->value);
     return 0;
 }
-/* Keeps an option field and the remembered byte g_secondaryMenuByteOptions[2] in step, giving a field still at -1 the remembered value and otherwise remembering the field's low byte, then mirrors it into g_savedSecondaryMenuByteOptions[2] and formats it into the field's text with s_menuByteOptionValueFormat three bytes before the length Menu_CountLineChars reports, returning zero. */
 /**
- * Syncs the directional blue byte with a menu field.
+ * Keeps the directional light blue byte and its debug menu row in step.
  *
- * @behavior A field value of -1 loads the byte from the secondary options. Otherwise it stores the value there.
- *    It saves the byte and prints the value into the label.
- * @param field Menu field.
- * @return Success value.
+ * @behavior A field value of -1 loads the byte from g_secondaryMenuByteOptions[2]; otherwise the field value is stored there. The byte is
+ *    mirrored to g_savedSecondaryMenuByteOptions[2] and the value printed into the last three label characters.
+ * @param field Menu field whose value is -1 until first loaded.
+ * @return 0 always.
  */
 s32 Pak_SyncDirectionalBlue(struct Field *field) {
     char *text = *field->text;
@@ -1827,14 +1740,12 @@ s32 Pak_SyncDirectionalBlue(struct Field *field) {
 /* PAK_ADJUSTMENUCHOICE.CPP */
 
 #if defined(VERSION_US_REV1)
-/* Points a field's text at g_ownerNotificationEnabledLabels when the option g_playerViewRenderingEnabled is set and at g_ownerNotificationDisabledLabels otherwise, and returns
-   zero: the label an option menu shows for that option. */
 /**
- * Updates the label of the owner notification option.
+ * Labels the player view rendering row with its current setting.
  *
- * @behavior Selects the enabled or disabled label by the player view rendering flag.
+ * @behavior Selects the enabled or disabled label from g_playerViewRenderingEnabled.
  * @param field Label field to update.
- * @return Success value.
+ * @return 0 always.
  */
 s32 Pak_UpdateOwnerNotificationOptionText(struct MenuBuildEntry *field) {
     if (g_playerViewRenderingEnabled != 0) {
@@ -1845,29 +1756,25 @@ s32 Pak_UpdateOwnerNotificationOptionText(struct MenuBuildEntry *field) {
     return 0;
 }
 
-/* Replaces g_menuBinaryChoice with what Menu_AdjustValue returns for the second argument, g_menuBinaryChoice, 1, 0, 1 and 1,
-   and returns zero. */
 /**
- * Adjusts the binary menu choice.
+ * Menu row handler for the on/off choice held in g_menuBinaryChoice.
  *
- * @behavior Toggles the choice between 0 and 1 through the menu control.
+ * @behavior Steps the choice between 0 and 1, wrapping.
  * @param first Unused.
  * @param second Menu state.
- * @return Success value.
+ * @return 0 always.
  */
 s32 Pak_AdjustMenuChoice(void *first, void *second) {
     g_menuBinaryChoice = Menu_AdjustValue(second, g_menuBinaryChoice, 1, 0, 1, 1);
     return 0;
 }
 
-/* Points a field's text at g_menuChoiceEnabledLabels when the option g_menuBinaryChoice is set and at g_menuChoiceDisabledLabels otherwise, and returns
-   zero: the label an option menu shows for that option. */
 /**
- * Updates the label of the binary menu choice.
+ * Labels the binary choice row with its current setting.
  *
- * @behavior Selects the enabled or disabled label.
+ * @behavior Selects the enabled or disabled label from g_menuBinaryChoice.
  * @param field Label field to update.
- * @return Success value.
+ * @return 0 always.
  */
 s32 Pak_UpdateMenuChoiceText(struct MenuBuildEntry *field) {
     if (g_menuBinaryChoice != 0) {
@@ -1878,34 +1785,30 @@ s32 Pak_UpdateMenuChoiceText(struct MenuBuildEntry *field) {
     return 0;
 }
 
-/* Calls Menu_AllocateMenu with the third argument, the second argument and the resource g_pakAdjustMenuChoiceResourceA,
-   and returns one. */
 
 /**
- * Opens the first menu of the choice pair.
+ * Menu action that opens the first submenu of the debug choice pair.
  *
- * @behavior Allocates the first adjust menu resource.
+ * @behavior Builds the menu from g_pakAdjustMenuChoiceResourceA and adds it to the owner.
  * @param first Unused.
- * @param second Menu state.
- * @param third Menu argument.
- * @return Success value.
+ * @param second Current menu, whose layout parameters the new menu takes.
+ * @param third Owner list that receives the new menu.
+ * @return 1 always.
  */
 s32 Pak_OpenMenuChoiceFirstMenu(void *first, void *second, void *third) {
     Menu_AllocateMenu(third, second, g_pakAdjustMenuChoiceResourceA);
     return 1;
 }
 
-/* Calls Menu_AllocateMenu with the third argument, the second argument and the resource g_pakAdjustMenuChoiceResourceB,
-   and returns one. */
 
 /**
- * Opens the second menu of the choice pair.
+ * Menu action that opens the second submenu of the debug choice pair.
  *
- * @behavior Allocates the second adjust menu resource.
+ * @behavior Builds the menu from g_pakAdjustMenuChoiceResourceB and adds it to the owner.
  * @param first Unused.
- * @param second Menu state.
- * @param third Menu argument.
- * @return Success value.
+ * @param second Current menu, whose layout parameters the new menu takes.
+ * @param third Owner list that receives the new menu.
+ * @return 1 always.
  */
 s32 Pak_OpenMenuChoiceSecondMenu(void *first, void *second, void *third) {
     Menu_AllocateMenu(third, second, g_pakAdjustMenuChoiceResourceB);

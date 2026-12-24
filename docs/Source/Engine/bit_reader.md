@@ -18,16 +18,16 @@ None.
 void AnimPool_InitializeBitReader(s32 *value, s32 word);
 ```
 
-Fills a two-word value with a starting word and a zero second word.
+Points a bit reader at the start of a data stream.
 
 Behavior:
 
-- Stores word in value[0] and clears value[1]. The live Barrel_FillWordPair uses the same word-array representation.
+- Stores the data address in the first word of the reader and clears the second, the bit position.
 
 Parameters:
 
-- `value`: Two-word destination.
-- `word`: Word stored in the first slot.
+- `value`: BitReader viewed as two words.
+- `word`: Address of the stream data.
 
 ### AnimPool_ReadSignedBits
 
@@ -35,16 +35,16 @@ Parameters:
 s32 AnimPool_ReadSignedBits(BitReader *reader, s32 bitCount);
 ```
 
-Reads a sign-extended bit field from a bitstream.
+Reads a two's complement bit field from a bitstream.
 
 Behavior:
 
-- Reads bitCount bits through CBitReader_ReadBits. When the top bit of the field is set it fills every higher bit of the 32-bit result with ones.
+- Reads bitCount bits through CBitReader_ReadBits, advancing the reader, and fills every bit above the field with its top bit.
 
 Parameters:
 
-- `reader`: Bitstream reader, advanced by bitCount bits.
-- `bitCount`: Width of the field in bits.
+- `reader`: Bitstream reader.
+- `bitCount`: Width of the field in bits, 1 to 32.
 
 Returns: The field as a signed 32-bit value.
 
@@ -54,16 +54,18 @@ Returns: The field as a signed 32-bit value.
 s32 CBitReader_ReadBits(BitReader *reader, s32 bitCount);
 ```
 
-Reads an unsigned bit field from a bitstream.
+Pointer hazard: No end-of-stream check.
+
+Reads an unsigned bit field from a bitstream, least significant bit first.
 
 Behavior:
 
-- Reads bitCount bits, least significant bit first, from the data at reader and advances the reader bit position by bitCount.
+- Gathers bitCount bits, taking each byte from its low bit up, and advances the reader bit position by bitCount. A count of zero or less reads nothing.
 
 Parameters:
 
 - `reader`: Bitstream reader holding the data pointer and bit position.
-- `bitCount`: Number of bits to read.
+- `bitCount`: Number of bits to read, at most 32.
 
 Returns: The bits read, first bit in bit 0.
 

@@ -18,11 +18,11 @@ None.
 void SoundElement_InitializeContext(void);
 ```
 
-Calls Sound_InitializeContext with &g_soundElementContext as its argument.
+Brings up the game's single audio context and the audio system behind it.
 
 Behavior:
 
-- Calls Sound_InitializeContext on the global context.
+- Passes the global context to Sound_InitializeContext, which sets up the lock, heap, synthesizer and sound player, loads the sound tables and marks audio as initialized.
 
 ### SoundElement_PlaySoundAtPosition
 
@@ -30,20 +30,22 @@ Behavior:
 s32 SoundElement_PlaySoundAtPosition(s16 track, CVector3 soundPosition, s32 position, s32 ownerId);
 ```
 
-Plays a sound at a position through the global context.
+Pointer hazard: A followed position address MUST stay valid while the sound plays.
+
+Plays a game sound at a world position, unless the session is blocking transitions.
 
 Behavior:
 
-- Returns -1 while the session blocks transitions, otherwise plays the sound at the position.
+- When blocked nothing plays. Otherwise it plays the sound on the global context, which takes a new play id and starts or queues the sound's voices.
 
 Parameters:
 
 - `track`: Sound id.
-- `soundPosition`: Sound position.
-- `position`: Spatial mode.
-- `ownerId`: Owner key.
+- `soundPosition`: Starting world position.
+- `position`: Address of a CVector3 the voices follow, or 0 to stay at soundPosition.
+- `ownerId`: Owner key later matched by StopAudioBySecondaryValue, or -1 for none.
 
-Returns: The play id, or -1.
+Returns: The play id, or -1 when nothing plays.
 
 ### SoundElement_PlayPositionedSoundWithScale
 
@@ -51,21 +53,23 @@ Returns: The play id, or -1.
 s32 SoundElement_PlayPositionedSoundWithScale(s32 trackId, CVector3 soundPosition, s32 spatialMode, s32 ownerId, f32 playbackScale);
 ```
 
-Plays a sound at a position with a volume scale.
+Pointer hazard: A followed position address MUST stay valid while the sound plays.
+
+Plays a game sound at a world position with its own volume scale.
 
 Behavior:
 
-- Returns -1 while the session blocks transitions, otherwise plays the sound with the scale.
+- When the session blocks transitions nothing plays. Otherwise it plays on the global context with the gain scale set to playbackScale for the call, then restored.
 
 Parameters:
 
-- `trackId`: Sound id.
-- `soundPosition`: Sound position.
-- `spatialMode`: Spatial mode.
-- `ownerId`: Owner key.
-- `playbackScale`: Volume scale.
+- `trackId`: Sound id, truncated to 16 bits.
+- `soundPosition`: Starting world position.
+- `spatialMode`: Address of a CVector3 the voices follow, or 0.
+- `ownerId`: Owner key, or -1 for none.
+- `playbackScale`: Volume scale of this sound.
 
-Returns: The play id, or -1.
+Returns: The play id, or -1 when nothing plays.
 
 ### SoundElement_PlayFlatSound
 
@@ -73,17 +77,17 @@ Returns: The play id, or -1.
 s32 SoundElement_PlayFlatSound(s32 track);
 ```
 
-Plays a sound without position at the origin.
+Plays a sound at the origin, following nothing and with no owner, as used for interface cues.
 
 Behavior:
 
-- Returns -1 while the session blocks transitions. Otherwise it sets the voice mix value to 1, plays the sound at the zero vector and restores the previous mix value.
+- When the session blocks transitions nothing plays. Otherwise it sets the voice mix value to 1 for the call, plays the sound at the zero vector and restores the previous value.
 
 Parameters:
 
-- `track`: Sound id.
+- `track`: Sound id, truncated to 16 bits.
 
-Returns: The play id, or -1.
+Returns: The play id, or -1 when nothing plays.
 
 ### SoundElement_PlayInstrumentAtPosition
 
@@ -91,19 +95,21 @@ Returns: The play id, or -1.
 s32 SoundElement_PlayInstrumentAtPosition(s32 index, CVector3 position, s32 voiceParameter);
 ```
 
-Plays an instrument sound at a position.
+Pointer hazard: A followed position address MUST stay valid while the sound plays.
+
+Plays an entry of the instrument table at a world position.
 
 Behavior:
 
-- Returns -1 while the session blocks transitions, otherwise plays the instrument.
+- When the session blocks transitions nothing plays. Otherwise it plays the instrument's voices on the global context.
 
 Parameters:
 
 - `index`: Instrument index.
-- `position`: Sound position.
-- `voiceParameter`: Spatial mode for the voices.
+- `position`: Starting world position.
+- `voiceParameter`: Address of a CVector3 the voices follow, or 0.
 
-Returns: The play id, or -1.
+Returns: The play id, or -1 when blocked, out of range or the entry has no voices.
 
 ### SoundElement_PlayFlatInstrument
 
@@ -111,17 +117,17 @@ Returns: The play id, or -1.
 int SoundElement_PlayFlatInstrument(int index);
 ```
 
-Plays an instrument at the origin.
+Plays an instrument table entry at the origin, following nothing.
 
 Behavior:
 
-- Returns -1 while the session blocks transitions. Otherwise it sets the voice mix value to 1, plays the instrument at the zero vector and restores the previous mix value.
+- When the session blocks transitions nothing plays. Otherwise it sets the voice mix value to 1 for the call, plays the instrument at the zero vector and restores the previous value.
 
 Parameters:
 
 - `index`: Instrument index.
 
-Returns: The play id, or -1.
+Returns: The play id, or -1 when blocked, out of range or the entry has no voices.
 
 ### SoundElement_CountOwnerVoices
 
@@ -129,17 +135,17 @@ Returns: The play id, or -1.
 s32 SoundElement_CountOwnerVoices(s32 owner);
 ```
 
-Counts the voices of an owner.
+Counts the voices still carrying a play id, so a caller can tell when a sound has ended.
 
 Behavior:
 
-- Counts the voices that belong to the owner in the global context.
+- Under the context lock it counts matching voice slots of the global context.
 
 Parameters:
 
-- `owner`: Owner key.
+- `owner`: Play id returned when the sound was started.
 
-Returns: The number of voices.
+Returns: The number of matching voices.
 
 ### SoundElement_PlayDialogGroup
 
@@ -147,11 +153,11 @@ Returns: The number of voices.
 void SoundElement_PlayDialogGroup(s32 callback);
 ```
 
-Plays a dialog group.
+Requests a spoken line from a dialog group, unless the session is blocking transitions.
 
 Behavior:
 
-- Does nothing while the session blocks transitions, otherwise starts the group.
+- Asks the global context's dialog player for a random song of the group at the dialog volume, capped at 1.
 
 Parameters:
 
@@ -163,11 +169,11 @@ Parameters:
 void SoundElement_StopDialog(void);
 ```
 
-Stops the dialog.
+Silences the dialog line that is playing.
 
 Behavior:
 
-- Stops the dialog player of the global context.
+- Stops the dialog player's sound on the global context under its lock. A pending group is kept and MAY start again.
 
 ### SoundElement_StopSoundsByIdentifier
 
@@ -175,15 +181,15 @@ Behavior:
 void SoundElement_StopSoundsByIdentifier(s32 soundId);
 ```
 
-Stops the sounds of an identifier.
+Stops one started sound by its play id.
 
 Behavior:
 
-- Stops every voice and pending sound with the id in the global context.
+- Recycles pending sounds and stops the voices of the global context that carry the id. An id of -1 does nothing.
 
 Parameters:
 
-- `soundId`: Sound identifier.
+- `soundId`: Play id returned when the sound was started.
 
 ### SoundElement_StopAudioByKey
 
@@ -191,15 +197,15 @@ Parameters:
 void SoundElement_StopAudioByKey(s32 matchingKey);
 ```
 
-Stops the audio with a key.
+Stops every playing or pending instance of a sound.
 
 Behavior:
 
-- Stops the voices and pending sounds with the key.
+- Under the context lock it stops the matching voices and recycles the matching pending sounds.
 
 Parameters:
 
-- `matchingKey`: Key to match.
+- `matchingKey`: Sound id to stop.
 
 ### SoundElement_StopAudioBySecondaryValue
 
@@ -207,15 +213,15 @@ Parameters:
 void SoundElement_StopAudioBySecondaryValue(s32 matchingValue);
 ```
 
-Stops the audio with a secondary key.
+Stops the sounds started for an owner, for use before the owner goes away.
 
 Behavior:
 
-- Stops the voices with the secondary key.
+- Under the context lock it stops the matching voices and recycles the matching pending sounds.
 
 Parameters:
 
-- `matchingValue`: Secondary key to match.
+- `matchingValue`: Owner key given when the sounds were started.
 
 ### SoundElement_StopAudioByMask
 
@@ -223,11 +229,11 @@ Parameters:
 void SoundElement_StopAudioByMask(s32 matchingFlags);
 ```
 
-Stops the audio that matches flags.
+Stops the sounds of whole categories selected by their voice flags.
 
 Behavior:
 
-- Stops the voices whose flags intersect the mask.
+- Under the context lock it stops voices whose flags intersect the mask and recycles the matching pending sounds.
 
 Parameters:
 
@@ -239,15 +245,15 @@ Parameters:
 void SoundElement_StopAudioExceptKey(s32 retainedKey);
 ```
 
-Stops all audio except a key.
+Silences all effects and dialog, optionally sparing one sound.
 
 Behavior:
 
-- Stops every voice without the key and the dialog.
+- Under the context lock it stops every voice and pending sound whose sound id differs from the key, then the dialog player.
 
 Parameters:
 
-- `retainedKey`: Key to keep.
+- `retainedKey`: Sound id to keep, or -1 to stop everything.
 
 ### SoundElement_UpdateContext
 
@@ -255,11 +261,11 @@ Parameters:
 void SoundElement_UpdateContext(void);
 ```
 
-Runs the per-frame update of the global audio context.
+Runs the per-frame upkeep of the game's audio.
 
 Behavior:
 
-- Calls Sound_UpdateAudioContext.
+- Calls Sound_UpdateAudioContext on the global context: volume settings, voices, pending sounds, dialog, music and the periodic track sound, and advances its frame counter.
 
 ### SoundElement_SetTrackAndPeriodicPlayback
 
@@ -267,11 +273,11 @@ Behavior:
 void SoundElement_SetTrackAndPeriodicPlayback(int trackId);
 ```
 
-Sets the repeating track sound.
+Chooses the ambient track sound that repeats at the listener, or turns it off.
 
 Behavior:
 
-- Stores the track id and enables periodic sound when it is not zero, or disables periodic sound when it is zero.
+- Stores the sound id in the global context and enables periodic playback when it is nonzero, otherwise disables it.
 
 Parameters:
 
@@ -283,15 +289,15 @@ Parameters:
 void SoundElement_SetVoiceMixValue(s32 mixValue);
 ```
 
-Sets the voice mix value.
+Sets the mix value that newly queued sounds take from the global context.
 
 Behavior:
 
-- Stores the value in the global context.
+- Stores the value in the context; sounds queued afterwards copy it.
 
 Parameters:
 
-- `mixValue`: Mix value.
+- `mixValue`: Mix value; the game passes 0 or 1.
 
 ### SoundElement_GetMusicPlaybackEnabled
 
@@ -299,13 +305,13 @@ Parameters:
 int SoundElement_GetMusicPlaybackEnabled(void);
 ```
 
-Returns whether music playback is enabled.
+Gets the music sequence the game has asked for, which doubles as its music on/off state.
 
 Behavior:
 
-- Returns the global music playback flag.
+- Returns the global requested sequence word of the audio context's music state. No side effects.
 
-Returns: Nonzero when music is enabled.
+Returns: The sequence number, 0 after a fade-out, or -1 after music was stopped.
 
 ### SoundElement_SetMusicPlaybackEnabled
 
@@ -313,15 +319,15 @@ Returns: Nonzero when music is enabled.
 void SoundElement_SetMusicPlaybackEnabled(s32 a);
 ```
 
-Enables or disables music playback.
+Requests a music sequence, or fades the music out.
 
 Behavior:
 
-- Does nothing while the session blocks transitions or the value is unchanged. It stores the value and fades the music out when it is turned off.
+- Does nothing while the session blocks transitions or the value is unchanged. Otherwise it stores the requested sequence, which the sequencer picks up on a later frame, and for 0 starts a fade-out.
 
 Parameters:
 
-- `a`: Nonzero to enable.
+- `a`: Music sequence number; 0 for none.
 
 ### SoundElement_FadeOutMusic
 
@@ -329,11 +335,11 @@ Parameters:
 void SoundElement_FadeOutMusic(void);
 ```
 
-Fades out the music.
+Lets the current music die away.
 
 Behavior:
 
-- Fades out the music of the global context.
+- Starts the fade-out of the global context's music, which also clears the requested sequence.
 
 ### SoundElement_StopMusic
 
@@ -341,11 +347,11 @@ Behavior:
 void SoundElement_StopMusic(void);
 ```
 
-Stops the music.
+Cuts the music off at once.
 
 Behavior:
 
-- Stops the music of the global context.
+- Stops the sequence player of the global context's music and sets the requested sequence to -1.
 
 ### SoundElement_EnableMusicGainOverride
 
@@ -353,11 +359,11 @@ Behavior:
 void SoundElement_EnableMusicGainOverride(void);
 ```
 
-Turns on the music gain override.
+Ducks the music to silence without stopping it.
 
 Behavior:
 
-- Enables the override on the global context.
+- Turns on the gain override of the global context's music with a target gain of 0.
 
 ### SoundElement_DisableMusicGainOverride
 
@@ -365,11 +371,11 @@ Behavior:
 void SoundElement_DisableMusicGainOverride(void);
 ```
 
-Turns off the music gain override.
+Lifts the music ducking.
 
 Behavior:
 
-- Disables the override on the global context.
+- Clears the gain override of the global context's music and restores the default target gain.
 
 ### SoundElement_DisablePeriodicSound
 
@@ -377,11 +383,11 @@ Behavior:
 void SoundElement_DisablePeriodicSound(void);
 ```
 
-Disables the periodic sound.
+Stops the track sound from repeating.
 
 Behavior:
 
-- Sets the periodic sound flag of the global context to 0.
+- Clears the periodic (spatial audio) enable of the global context.
 
 ### SoundElement_EnablePeriodicSound
 
@@ -389,11 +395,11 @@ Behavior:
 void SoundElement_EnablePeriodicSound(void);
 ```
 
-Enables the periodic sound.
+Lets the track sound repeat.
 
 Behavior:
 
-- Sets the periodic sound flag of the global context to 1.
+- Sets the periodic (spatial audio) enable of the global context.
 
 ### SoundElement_SetListenerCamera
 
@@ -401,15 +407,17 @@ Behavior:
 void SoundElement_SetListenerCamera(s32 listenerCameraAddress);
 ```
 
-Sets the listener camera.
+Pointer hazard: The context keeps the address; the camera MUST outlive its use.
+
+Sets the camera that positional sound is heard from.
 
 Behavior:
 
-- Stores the camera in the global context.
+- Stores the camera address in the global context. Starting and updating voices overwrite it with the camera nearest the sound.
 
 Parameters:
 
-- `listenerCameraAddress`: Camera address.
+- `listenerCameraAddress`: Address of a gameplay camera.
 
 ### SoundElement_SetMusicGainScalingEnabled
 
@@ -417,11 +425,11 @@ Parameters:
 void SoundElement_SetMusicGainScalingEnabled(s32 enabled);
 ```
 
-Enables or disables music gain scaling.
+Turns the halving of effect volume, meant for dialog, on or off.
 
 Behavior:
 
-- Stores the flag in the global context.
+- Stores the flag in the global context; while set, voices that allow gain scaling play at half volume.
 
 Parameters:
 
@@ -433,15 +441,15 @@ Parameters:
 void SoundElement_SetClampedAudioLevel(f32 level);
 ```
 
-Sets the clamped audio level.
+Sets the extra effect (reverb) mix applied to voices.
 
 Behavior:
 
-- Stores the level in the global context after clamping it to the maximum.
+- Clamps the level between 0 and the maximum and stores it, scaled to mixer units, as the global context's effect mix offset.
 
 Parameters:
 
-- `level`: Level value.
+- `level`: Effect mix level.
 
 ### SoundElement_ClearVoiceFlags
 
@@ -449,11 +457,11 @@ Parameters:
 void SoundElement_ClearVoiceFlags(void);
 ```
 
-Clears the voice flags.
+Detaches every voice from the position it follows.
 
 Behavior:
 
-- Clears the flag word of every voice of the global context.
+- Clears the tracked position address of all 17 voice slots of the global context; sounds play on where they are.
 
 ### SoundElement_AcquireContextLock
 
@@ -461,11 +469,11 @@ Behavior:
 void SoundElement_AcquireContextLock(void);
 ```
 
-Takes the audio context lock.
+Holds off other users of the audio context.
 
 Behavior:
 
-- Takes the lock of the global context.
+- Takes the global context's counted lock, blocking while another user holds it. Each call MUST be paired with SoundElement_ReleaseContextLock.
 
 ### SoundElement_ReleaseContextLock
 
@@ -473,11 +481,11 @@ Behavior:
 void SoundElement_ReleaseContextLock(void);
 ```
 
-Releases the audio context lock.
+Gives the audio context back after SoundElement_AcquireContextLock.
 
 Behavior:
 
-- Releases the lock of the global context.
+- Lowers the lock count of the global context and wakes the next waiter, if any.
 
 ### SoundElement_HasActiveOrPendingSound
 
@@ -485,17 +493,17 @@ Behavior:
 s32 SoundElement_HasActiveOrPendingSound(s32 wantedKey);
 ```
 
-Tests whether a sound with a key is playing or pending.
+Tells whether a sound is already playing or waiting, to avoid stacking it.
 
 Behavior:
 
-- Asks the global context whether a voice or pending sound has the key.
+- Under the context lock it searches the global context's voices and pending sounds.
 
 Parameters:
 
-- `wantedKey`: Key to find.
+- `wantedKey`: Sound id to find.
 
-Returns: Nonzero when found.
+Returns: 1 when found, otherwise 0.
 
 ---
 

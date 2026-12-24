@@ -4,11 +4,11 @@
 /* ANIMPOOL_READSIGNEDBITS.CPP */
 
 /**
- * Fills a two-word value with a starting word and a zero second word.
+ * Points a bit reader at the start of a data stream.
  *
- * @behavior Stores word in value[0] and clears value[1]. The live Barrel_FillWordPair uses the same word-array representation.
- * @param value Two-word destination.
- * @param word Word stored in the first slot.
+ * @behavior Stores the data address in the first word of the reader and clears the second, the bit position.
+ * @param value BitReader viewed as two words.
+ * @param word Address of the stream data.
  */
 void AnimPool_InitializeBitReader(s32 *value, s32 word) {
     value[0] = word;
@@ -18,11 +18,12 @@ void AnimPool_InitializeBitReader(s32 *value, s32 word) {
 s32 CBitReader_ReadBits(BitReader *reader, s32 bitCount);
 
 /**
- * Reads a sign-extended bit field from a bitstream.
+ * Reads a two's complement bit field from a bitstream.
  *
- * @behavior Reads bitCount bits through CBitReader_ReadBits. When the top bit of the field is set it fills every higher bit of the 32-bit result with ones.
- * @param reader Bitstream reader, advanced by bitCount bits.
- * @param bitCount Width of the field in bits.
+ * @behavior Reads bitCount bits through CBitReader_ReadBits, advancing the reader, and fills every bit above the
+ *    field with its top bit.
+ * @param reader Bitstream reader.
+ * @param bitCount Width of the field in bits, 1 to 32.
  * @return The field as a signed 32-bit value.
  */
 s32 AnimPool_ReadSignedBits(BitReader *reader, s32 bitCount) {
@@ -45,12 +46,14 @@ s32 AnimPool_ReadSignedBits(BitReader *reader, s32 bitCount) {
 }
 
 /**
- * Reads an unsigned bit field from a bitstream.
+ * Reads an unsigned bit field from a bitstream, least significant bit first.
  *
- * @behavior Reads bitCount bits, least significant bit first, from the data at reader and advances the reader bit position by bitCount.
+ * @behavior Gathers bitCount bits, taking each byte from its low bit up, and advances the reader bit position by
+ *    bitCount. A count of zero or less reads nothing.
  * @param reader Bitstream reader holding the data pointer and bit position.
- * @param bitCount Number of bits to read.
+ * @param bitCount Number of bits to read, at most 32.
  * @return The bits read, first bit in bit 0.
+ * @hazard No end-of-stream check.
  */
 s32 CBitReader_ReadBits(BitReader *reader, s32 bitCount) {
     s32 bitPos;

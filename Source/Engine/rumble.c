@@ -10,10 +10,12 @@
 /* RUMBLE.CPP */
 
 /**
- * Measures the distance from a point to a rumble effect.
+ * Measures the straight-line distance from a point to a rumble effect.
+ *
+ * @behavior Returns the Euclidean length of the offset from the node position. No side effects.
  * @param node Rumble effect with a position.
- * @param from Point to measure from.
- * @return The distance.
+ * @param from Point to measure from, in world units.
+ * @return The distance in world units.
  */
 static inline f32 distanceToNode(RumbleSpatialEffectNode *node, CVector3 from) {
     f32 x = from.x - node->position.x;
@@ -22,12 +24,14 @@ static inline f32 distanceToNode(RumbleSpatialEffectNode *node, CVector3 from) {
     return Gu_Sqrtf(x * x + y * y + z * z);
 }
 /**
- * Sums the rumble strength of a pool at a position.
+ * Totals the rumble strength a pool produces at a world position.
  *
- * @behavior With interrupts disabled, it adds the base level and, for every active node, a linear distance falloff scaled by the node's strength and its two curves. The level is 0 during a transition or a cinema sequence, and the result is clamped to 0 through 1.
+ * @behavior With interrupts disabled it starts from the pool's base level and adds, per active node, a linear
+ *    distance falloff (full at the centre or for a zero radius) times the node strength and both curve samples.
+ *    During a transition or an in-window cinema sequence the total is 0 instead.
  * @param pool Rumble effect pool.
  * @param position Position to measure.
- * @return Rumble strength from 0 to 1.
+ * @return Rumble strength clamped to 0 through 1.
  */
 f32 Rumble_GetSpatialEffectLevel(RumbleNodePool *pool, CVector3 position) {
     f32 value = pool->baseLevel;
@@ -64,13 +68,16 @@ f32 Rumble_GetSpatialEffectLevel(RumbleNodePool *pool, CVector3 position) {
 
 
 /**
- * Fills a rumble effect node and starts its amplitude and lifetime curves.
+ * Fills a rumble effect node and starts its amplitude and lifetime curve players.
+ *
+ * @behavior Stores the clip, position, radius, strength and owner slot, writes the node address into the owner
+ *    slot when one is given, and initializes both curve players from the records the clip names.
  * @param node Node to fill.
- * @param key Clip that names both curves.
+ * @param key Clip whose mode and frames fields index the amplitude and lifetime curve records.
  * @param position World position.
- * @param radius Reach of the effect.
- * @param strength Strength of the effect.
- * @param owner Receives the node address, or null.
+ * @param radius Reach of the effect in world units.
+ * @param strength Strength multiplier of the effect.
+ * @param owner Slot that receives the node address, or null.
  */
 static inline void init(RumbleEffectNode *node, Clip *key, CVector3 position, f32 radius, f32 strength, RumbleEffectNode **owner) {
     node->key = key;
@@ -86,24 +93,26 @@ static inline void init(RumbleEffectNode *node, Clip *key, CVector3 position, f3
 }
 
 /**
- * Returns the list of active nodes of a rumble pool.
+ * Gets the list that holds the running effects of a rumble pool.
+ *
+ * @behavior Returns the address of the pool's active list. No side effects.
  * @param pool Rumble node pool.
  * @return The active node list of the pool.
- * @behavior The active nodes of a pool are reached through this list.
  */
 static inline IntrusiveList *active_list(RumbleNodePool *pool) {
     return &pool->active;
 }
 
 /**
- * Initialises a rumble effect node.
+ * Sets up a rumble effect node with its placement, strength and curves.
  *
- * @behavior Stores the clip, position, radius, strength and owner slot, writes the node into the owner slot when one is given, and binds the amplitude and lifetime curves to the records the clip names.
+ * @behavior Stores the clip, position, radius, strength and owner slot, writes the node into the owner slot when
+ *    one is given, and initializes the amplitude and lifetime curve players from the records the clip names.
  * @param effectNode Rumble effect node.
- * @param effectClip Clip that names the amplitude and lifetime curves.
- * @param effectPosition Effect position.
- * @param valueStart Effect radius.
- * @param valueEnd Effect strength.
+ * @param effectClip Clip whose mode and frames fields index the amplitude and lifetime curve records.
+ * @param effectPosition Effect world position.
+ * @param valueStart Effect radius in world units.
+ * @param valueEnd Effect strength multiplier.
  * @param ownerSlot Slot that receives the node, or 0.
  */
 void Rumble_InitEffectNode(RumbleEffectNode *effectNode, Clip *effectClip, CVector3 effectPosition,
@@ -124,9 +133,10 @@ void Rumble_InitEffectNode(RumbleEffectNode *effectNode, Clip *effectClip, CVect
 }
 
 /**
- * Clears the owner slot that points at a rumble effect node.
+ * Nulls the external reference that tracks a rumble effect node.
  *
- * @behavior Writes 0 to the slot the node's owner field points at, when the field is set.
+ * @behavior Writes 0 to the slot named by the node's owner field, when the field is set. The field itself is
+ *    left unchanged.
  * @param object Rumble effect node.
  */
 void Rumble_ClearEffectOwnerSlot(char *object) {
@@ -138,11 +148,11 @@ void Rumble_ClearEffectOwnerSlot(char *object) {
 }
 
 /**
- * Sets the owner slot of a rumble effect node.
+ * Changes which external slot is cleared when a rumble effect node ends.
  *
- * @behavior Stores the slot address in the node's owner field.
- * @param effectNode Rumble effect node.
- * @param ownerSlotAddress Address of the owner slot.
+ * @behavior Stores the slot address in the node's owner field. It does not write the slot itself.
+ * @param effectNode Rumble effect node, MUST NOT be null.
+ * @param ownerSlotAddress Address of the owner slot, or 0 to detach.
  */
 void Rumble_SetEffectOwnerSlot(RumbleEffectNode *effectNode, int ownerSlotAddress) {
     RumbleEffectNode *record = effectNode;
@@ -150,9 +160,9 @@ void Rumble_SetEffectOwnerSlot(RumbleEffectNode *effectNode, int ownerSlotAddres
 }
 
 /**
- * Tells whether a rumble effect node has finished.
+ * Steps a rumble effect one frame and reports whether it has finished.
  *
- * @behavior Advances the amplitude curve and, when it has not ended, the lifetime curve.
+ * @behavior Advances the amplitude curve player and, only when it has not ended, the lifetime curve player.
  * @param effectNode Rumble effect node.
  * @return 1 when either curve reports done, otherwise 0.
  */
@@ -169,9 +179,10 @@ s32 Rumble_TestEffectHandleCompletion(RumbleEffectNode *effectNode) {
 }
 
 /**
- * Measures the strength of one rumble node at a position.
+ * Measures the strength one rumble node produces at a position.
  *
- * @behavior The strength is full at the node's centre and falls off linearly to 0 at the node's radius, scaled by the node's strength and by the current samples of its amplitude and lifetime curves.
+ * @behavior Strength is full at the node centre or for a zero radius and falls linearly to 0 at the radius,
+ *    scaled by the node strength and the current amplitude and lifetime curve samples. It is not clamped.
  * @param effectNode Rumble effect node.
  * @param positionXBits Bits of the x position as a float.
  * @param positionYBits Bits of the y position as a float.
@@ -205,11 +216,12 @@ f32 Rumble_EvaluateSpatialEffectNode(RumbleEffectNode *effectNode, u32 positionX
 }
 
 /**
- * Builds a rumble effect pool from node storage.
+ * Builds a rumble effect pool over caller-provided node storage.
  *
- * @behavior With interrupts disabled, it prepares the free and active lists, puts every node on the free list and sets the pool's base level to 0.
+ * @behavior With interrupts disabled, it initializes the free and active lists, appends every node to the free
+ *    list and sets the pool's base level to 0.
  * @param effectPool Rumble effect pool.
- * @param nodeStorage First node of the storage.
+ * @param nodeStorage Array of at least nodeCount RumbleEffectNode records that outlives the pool.
  * @param nodeCount Number of nodes.
  */
 void Rumble_InitPoolNodes(RumbleNodePool *effectPool, void *nodeStorage, s32 nodeCount) {
@@ -235,14 +247,16 @@ void Rumble_InitPoolNodes(RumbleNodePool *effectPool, void *nodeStorage, s32 nod
 }
 
 /**
- * Starts a rumble effect from the pool's free list.
+ * Starts a rumble effect using a node from the pool's free list.
  *
- * @behavior With interrupts disabled, it takes the first free node, moves it to the active list and initialises it with the clip key, position, two values and owner slot, and binds its two curves to the records the clip names.
+ * @behavior With interrupts disabled, it moves the first free node to the active list, fills it with the clip,
+ *    position, radius, strength and owner slot, writes the node into the slot and starts its two curves. Does
+ *    nothing when no node is free; the owner slot is then left untouched.
  * @param pool Rumble effect pool.
  * @param key Clip that names the amplitude and lifetime curves.
- * @param position Effect position.
- * @param radius Effect radius.
- * @param strength Effect strength.
+ * @param position Effect world position.
+ * @param radius Effect radius in world units.
+ * @param strength Effect strength multiplier.
  * @param owner Slot that receives the node, or 0.
  * @return The node, or 0 when none is free.
  */
@@ -263,10 +277,11 @@ RumbleEffectNode *Rumble_AllocatePoolNode(RumbleNodePool *pool, Clip *key, CVect
 }
 
 /**
- * Retires the effect nodes whose curves have ended.
+ * Advances every running rumble effect one frame and retires the finished ones.
  *
- * @behavior With interrupts disabled, it advances the amplitude and lifetime curves of each active node. A node with a curve that reports done clears its owner slot, leaves the active list and goes back to the free list.
- * @param pool Rumble effect pool.
+ * @behavior With interrupts disabled, it advances each active node's amplitude curve and, if that has not ended,
+ *    its lifetime curve. A finished node has its owner slot cleared and moves from the active to the free list.
+ * @param pool Rumble effect pool (RumbleNodePool).
  */
 void Rumble_RecycleFinishedEffectNodes(void *pool) {
 
@@ -297,10 +312,12 @@ void Rumble_RecycleFinishedEffectNodes(void *pool) {
 }
 
 /**
- * Returns every active effect node of a pool to its free list.
+ * Cancels every running rumble effect of a pool.
  *
- * @behavior With interrupts disabled, it moves each node of the active list to the free list and resets the pool's base level to 0. The nodes' owner slots are not cleared.
+ * @behavior With interrupts disabled, it moves each active node to the free list and resets the pool's base
+ *    level to 0.
  * @param effectPool Rumble effect pool.
+ * @hazard Owner slots are not cleared, so they keep pointing at nodes that are free for reuse.
  */
 void Rumble_FreeAllPoolNodes(RumbleNodePool *effectPool) {
 

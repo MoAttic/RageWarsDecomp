@@ -11,10 +11,12 @@
 
 /* GASTATE.CPP */
 
-/* Switches an animation track to its pending clip when asked and the clip differs: keeps a copy of the track, loads the pending clip's resource and, when it is ready, reads its frame count and length, hands the old state to the previous track slot, restarts the track on the new clip and reports the switch; otherwise, or when not switching, it reloads the current clip and reports no switch. */
-
 /**
- * Requests a clip's animation resource and reads its frame count and length into the track once it is resident.
+ * Requests a clip's animation resource and fills the track from it once it is resident.
+ *
+ * @behavior An id of -1 clears the resource pointer. Otherwise it locates the clip, requests it from the cache
+ *    with the animation callback and stores the handle. When retained, it sets the track's frame count, current
+ *    clip id and length from the resource sections.
  * @param anim Track that receives the resource.
  * @param table Pack table that holds the clip.
  * @param key Key of the clip set in the table.
@@ -44,9 +46,11 @@ static inline s32 load(Anim *anim, s32 table, s32 key, s32 id) {
 
 
 /**
- * Converts an unsigned word to a double, adding the bias when its top bit is set.
+ * Converts an unsigned word to a double through a signed conversion.
+ *
+ * @behavior Converts the word as signed and adds the pointed-to correction when its top bit is set.
  * @param value Word to convert.
- * @param bias Address of the 2 to the 32 bias.
+ * @param bias Address of the 2 to the 32 correction, read only for values with the top bit set.
  * @return The unsigned value as a double.
  */
 static __inline__ f64 unsignedDouble(u32 value,const f64 *bias) {
@@ -56,10 +60,13 @@ static __inline__ f64 unsignedDouble(u32 value,const f64 *bias) {
 }
 
 /**
- * Interpolates the root angle between two neighbouring key frames, holding the last frame at the end of the clip.
+ * Gets the root angle at a fractional frame, holding the last key at the end of the clip.
+ *
+ * @behavior Reads the angle keys of resource section 0, scales the keys at the frame and the next one (clamped
+ *    to the last frame) and interpolates between them with wrap-around.
  * @param anim Track whose resident resource holds the angle keys.
- * @param time Frame position within the clip.
- * @return The interpolated wrapped angle.
+ * @param time Frame position, from 0 to the last frame.
+ * @return The interpolated angle.
  */
 static __inline__ f32 wrapAngle(CGameAnimateState_t *anim,f32 time) {
     s16 *keys;
@@ -73,19 +80,17 @@ static __inline__ f32 wrapAngle(CGameAnimateState_t *anim,f32 time) {
 }
 
 /**
- * Switches an animation to its requested next entry. With blending enabled and a new entry requested, loads it
- * and optionally saves the old state into previous as a fading animation; otherwise reloads the current entry.
+ * Switches a track to its pending clip when allowed, otherwise refreshes the current clip.
  *
- * @behavior When blending is requested and the next clip differs from the current one, it loads the next clip.
- *    On success it optionally copies the old state into previous, restarts the channel on the new clip at time
- *    zero and reports the switch. If the load fails or no switch is wanted it reloads the current clip and
- *    reports no switch.
- * @param anim Animation channel to update.
- * @param table Animation table to load from.
+ * @behavior With blend set and next differing from current, it marks the track active and loads next. On success
+ *    it optionally saves the outgoing state into previous, restarts the track on the new clip at time 0 and
+ *    reports 1. If the load fails or no switch is wanted it reports 0 and reloads the current clip.
+ * @param anim Animation track to update.
+ * @param table Pack table to load from.
  * @param key Key of the animation set.
- * @param blend Nonzero to allow switching to the requested entry.
+ * @param blend Nonzero to allow switching to the pending clip.
  * @param switched Optional out flag, 1 when the switch succeeded.
- * @param previous Optional out copy of the outgoing animation.
+ * @param previous Optional out copy of the outgoing track, taken only on a successful switch.
  */
 void Gastate_SwitchRequestedAnimation(Anim *anim, s32 table, s32 key, s32 blend, s32 *switched, Anim *previous) {
     s32 current;
@@ -127,18 +132,18 @@ void Gastate_SwitchRequestedAnimation(Anim *anim, s32 table, s32 key, s32 blend,
 }
 
 /**
- * Advances an animation by one frame step and returns the root motion it produced.
+ * Advances an animation by one game step and returns the root motion it produced.
  *
- * @behavior Zeroes both outputs. A forced-end flag first jumps the time to the last frame and fires the events
- *    in between. Otherwise the time advances by the frame time, the clip rate and a scale and the events in the
- *    step fire. It samples the root position and angle at the start and end of the step. When the time passes
- *    the last frame it adds the motion up to the last frame, wraps to the loop start frame, fires the events
- *    for the wrapped part and then adds the motion from the loop start. The outputs are the end minus start
- *    translation and the wrapped angle difference.
- * @param animationChannel Animation channel to advance.
- * @param translationDeltaOut Receives the root translation delta.
- * @param angleDeltaOut Receives the root angle delta.
- * @param rootMotionActor Actor whose flags and events are used.
+ * @behavior A forced-end actor flag (0x08000000) first jumps to the last frame, fires the events up to it and is
+ *    cleared. The time then advances by elapsed time, clip rate and a scale, firing events. Past the last frame
+ *    it banks the motion to the end, wraps to the loop start (0 if none), fires the wrapped events and adds the
+ *    motion from there.
+ * @param animationChannel Animation track with a resident resource; its time, active and blending are written.
+ * @param translationDeltaOut Receives the root translation delta of the step.
+ * @param angleDeltaOut Receives the wrapped root angle delta of the step.
+ * @param rootMotionActor Actor whose flags are tested and which receives the frame events.
+ * @note A wrap that would still pass the last frame pins the time to the loop start. A loop start at or past the
+ *    last frame clears blending when no clip change is pending and the clip has no events.
  */
 void Gastate_AdvanceRootMotion(CGameAnimateState_t *animationChannel, CVector3 *translationDeltaOut, f32 *angleDeltaOut, RootActor *rootMotionActor) {
     CVector3 startRootPosition;
@@ -263,15 +268,14 @@ void Gastate_AdvanceRootMotion(CGameAnimateState_t *animationChannel, CVector3 *
 typedef struct PolytrakScalarSampleMetadata AnimationFramePreparationState;
 
 /**
- * Computes the frame indices and blend weight used to sample an animation.
+ * Selects the frames and blend weight used to pose a skeleton from an animation.
  *
- * @behavior Does nothing unless the animation resource is retained. It fills the table pointers for bone
- *    indices, initial orientations and the translation and rotation frames from the resource sections. The
- *    frame position gives a blend fraction. Looped clips wrap the current and next frame back to the loop
- *    start, scaled by the frame scale. Unlooped clips wrap to zero. The frame numbers are stored multiplied by
- *    four as byte offsets.
- * @param state Animation state with the handle, frame position, frame count and loop start.
+ * @behavior Does nothing unless the resource is retained. It fills the bone pair, initial orientation and
+ *    translation and rotation frame table pointers, the blend fraction and both frame index pairs, times four.
+ *    Past the end, unlooped clips (loop start 0xFFFF) go to frame 0 and looped clips to the loop start.
+ * @param state Animation state with the resource handle, frame position, frame count and loop start.
  * @param frames Output frame selection record.
+ * @note For looped clips the rotation pair wraps at frame count minus one, the translation pair at frame count.
  */
 void Gastate_PrepareAnimationFrames(AnimationFramePreparationState *state, AnimInfo *frames) {
     f32 frameScale;
@@ -420,11 +424,11 @@ block_75:
 /* GOBJINST_BUILDACTORPOSE_DATA.CPP */
 
 /**
- * Initialize the compact record fields written by the pose builder leaf.
+ * Puts an animation track into its empty state.
  *
- * @behavior Sets the current id to -1, clears the next id, time, frame count, blending and resource, and sets
- *    the active flag.
- * @param record Animation record to reset.
+ * @behavior Sets the current clip to -1, sets active, and clears the next clip, time, frame count, blending and
+ *    resource pointer. It does not unlock a held resource.
+ * @param record Animation track (Anim) to reset.
  */
 void Gastate_ResetAnimationReference(void *record) {
     Anim *record_record = record;
@@ -438,10 +442,10 @@ void Gastate_ResetAnimationReference(void *record) {
 }
 
 /**
- * Unlocks an animation's cached resource.
+ * Gives up a track's hold on its cached animation resource.
  *
- * @behavior Unlocks the resource through the cache and clears the resource pointer.
- * @param animationState Animation record holding the resource.
+ * @behavior Unlocks the resource through the cache and clears the track's resource pointer.
+ * @param animationState Animation track holding the resource.
  */
 void Gastate_ReleaseAnimationResource(struct Anim *animationState) {
     Cache_UnlockResource(0, (struct CacheResourceNode *)animationState->resource);
@@ -449,10 +453,10 @@ void Gastate_ReleaseAnimationResource(struct Anim *animationState) {
 }
 
 /**
- * Tells whether an animation still holds a retained resource.
+ * Tells whether an animation's resource is resident and retained.
  *
- * @behavior Returns zero for a null resource, otherwise whether the cache reports it retained.
- * @param animationState Animation record to test.
+ * @behavior Returns 0 for a null handle, otherwise asks the cache.
+ * @param animationState Animation track (Anim) to test.
  * @return 1 when the resource is held, otherwise 0.
  */
 s32 Gastate_IsAnimationResourceRetained(void *animationState) {
@@ -465,10 +469,10 @@ s32 Gastate_IsAnimationResourceRetained(void *animationState) {
 }
 
 /**
- * Copies the sixth section record of an animation resource.
+ * Copies out the record stored in section 6 of an animation resource.
  *
  * @behavior Finds section 6 of the resident resource and copies the record into the output.
- * @param animationState Animation whose resource is read.
+ * @param animationState Animation whose resource is read. The resource MUST be resident.
  * @param recordOut Receives the copy.
  */
 void Gastate_CopyAnimationSectionSix(void *animationState, Six *recordOut) {
@@ -478,29 +482,31 @@ void Gastate_CopyAnimationSectionSix(void *animationState, Six *recordOut) {
 }
 
 /**
- * Returns the pose data section of an animation.
+ * Gets the clip header record of an animation resource, which holds its rate and loop start.
  *
- * @behavior Returns the first entry of section 3 of the resident resource.
+ * @behavior Returns entry 0 of section 3 of the resident resource. No state change of its own.
  * @param animationState Animation whose resource is read.
- * @return Pointer to the pose section.
+ * @return Pointer into the resource.
+ * @hazard The pointer is valid only while the resource stays resident.
  */
 char *Gastate_GetAnimationPoseSection(void *animationState) {
     return SetN64_GetPackSection(SetN64_GetPackSection(Polytrak2_GetResidentResource(animationState), 3), 0);
 }
 
 /**
- * Returns the address of the animation event entries.
+ * Gets the address of an animation's first event entry.
  *
- * @behavior Returns the start of section 4 plus eight bytes, which skips the event count header.
+ * @behavior Returns the start of resource section 4 plus eight bytes, past the event count header.
  * @param animationState Animation whose resource is read.
  * @return Address of the first event entry.
+ * @hazard The address is valid only while the resource stays resident.
  */
 s32 Gastate_GetAnimationEventEntries(void *animationState) {
     return SetN64_GetPackSection(Polytrak2_GetResidentResource(animationState), 4) + 8;
 }
 
 /**
- * Returns how many events an animation has.
+ * Gets how many frame events an animation carries.
  *
  * @behavior Reads the count word at the start of section 4 of the resident resource.
  * @param animationState Animation whose resource is read.
@@ -515,12 +521,12 @@ s32 Gastate_GetAnimationEventCount(void *animationState) {
 
 
 /**
- * Interpolates the stored root angle keys at a fractional frame.
+ * Interpolates the root angle keys at a fractional frame and discards the result.
  *
- * @behavior Reads the 16-bit angle keys from section 0, scales the keys at the frame and the next frame
- *    (clamped to the last one) and interpolates between them with wrap-around handling.
- * @param animationState Animation holding the keys and frame count.
- * @param framePosition Fractional frame position.
+ * @behavior Reads the 16-bit angle keys of section 0, scales the keys at the frame and the next one (clamped to
+ *    the last) and calls Graphu64_InterpolateWrappedValue. Nothing is stored or returned by this C body.
+ * @param animationState Animation holding the resource and frame count.
+ * @param framePosition Fractional frame position, from 0 to the last frame.
  */
 void Gastate_InterpolateFrameAngles(AnimRef *animationState, f32 framePosition) {
     s16 *base;
@@ -545,15 +551,15 @@ void Gastate_InterpolateFrameAngles(AnimRef *animationState, f32 framePosition) 
 }
 
 /**
- * Requests an animation clip from the resource cache and reads its header.
+ * Requests an animation clip from the resource cache and fills an animation reference from it.
  *
- * @behavior An id of -1 clears the data pointer and fails. Otherwise it locates the clip, requests it from the
- *    cache with the animation callback and stores the handle. When the resource is retained it copies the id,
- *    frame count and span from its sections and succeeds.
+ * @behavior An id of -1 clears the data handle and fails. Otherwise it locates the clip, requests it from the
+ *    cache with the animation callback and stores the handle. When retained it copies the id, frame count and
+ *    span from the resource sections.
  * @param animationState Animation reference to fill.
  * @param resourceTable Table that holds the pack sections.
  * @param resourceGroup Group within the table.
- * @param animationId Clip id to load.
+ * @param animationId Clip id to load, or -1.
  * @return 1 when the clip is ready, otherwise 0.
  */
 s32 Gastate_RequestAnimationResource(AnimRef *animationState, s32 resourceTable, s32 resourceGroup, s32 animationId) {
