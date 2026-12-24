@@ -32,12 +32,12 @@ Creates and starts the cartridge read worker.
 
 Behavior:
 
-- Creates the 512-slot request queue and the completion queue bound to the PI event, empties the available and pending lists, and puts all 528 request slots on the available list. It then fills the stack with the thread id as a pattern and starts the worker thread.
+- Creates the 512-entry request queue and the completion queue bound to the PI event, empties the available and pending lists and puts all 528 request slots on the available list. Fills 0x400 stack bytes with the low byte of count, then creates and starts the worker thread.
 
 Parameters:
 
-- `worker`: Read worker record.
-- `count`: Thread id.
+- `worker`: Read worker record; MUST stay valid while the thread runs.
+- `count`: Thread id, also used as the stack fill byte.
 
 ### Cartridge_ReadChunksAndWait
 
@@ -45,18 +45,20 @@ Parameters:
 void Cartridge_ReadChunksAndWait(struct CartridgeReadWorker *cartridgeReadWorker, u32 sourceAddress, s32 byteCount, void *extra);
 ```
 
+Pointer hazard: When no request slot is free it returns early, without error, with the rest of the range unread.
+
 Reads a cartridge range into memory and waits until it is done.
 
 Behavior:
 
-- Cuts the range into chunks of at most 0x2000 bytes. Each chunk is queued at the front of the worker queue and waited for on a private reply queue before the next one is queued. Stops early when no request slot is free.
+- Cuts the range into chunks of at most 0x2000 bytes. Each chunk is jammed at the front of the worker queue and awaited on a private reply queue before the next one. A zero byteCount still queues one empty chunk.
 
 Parameters:
 
 - `cartridgeReadWorker`: Read worker.
 - `sourceAddress`: Device address to read from.
 - `byteCount`: Number of bytes.
-- `extra`: Memory destination.
+- `extra`: Memory destination of at least byteCount bytes.
 
 ### Cartridge_SubmitReadChunks
 
@@ -64,19 +66,21 @@ Parameters:
 void Cartridge_SubmitReadChunks(struct CartridgeReadWorker *worker, u32 source, s32 length, void *destination, Queue *queue, s32 value, s32 direct);
 ```
 
-Queues a cartridge read for the worker, split into chunks.
+Pointer hazard: When no request slot is free the rest is dropped without error, and the reply is never sent.
+
+Queues a cartridge read for the worker without waiting for it.
 
 Behavior:
 
-- A direct read takes one request for the whole length. Otherwise the read is cut into chunks of at most 0x2000 bytes, each acquired and sent in turn, and only the last chunk carries the reply queue and value. Stops early when no request slot is free.
+- A direct read jams one request for the whole length at the front of the worker queue. Otherwise the read is cut into chunks of at most 0x2000 bytes, sent in order, and only the last chunk carries the reply queue and value. Sends block while the worker queue is full.
 
 Parameters:
 
 - `worker`: Read worker.
 - `source`: Device address to read from.
 - `length`: Number of bytes.
-- `destination`: Memory destination.
-- `queue`: Reply queue given to the last chunk.
+- `destination`: Memory destination; MUST stay valid until the read completes.
+- `queue`: Reply queue given to the last chunk, or 0 for no reply.
 - `value`: Reply message given to the last chunk.
 - `direct`: Nonzero queues one request instead of chunks.
 
@@ -96,6 +100,8 @@ Parameters:
 
 - `cartridgeReadWorker`: Address of the read worker.
 
+Note: Thread entry: callers MUST start it through Cartridge_StartReadWorker.
+
 ### Cartridge_RunReadWorker
 
 ```c
@@ -111,6 +117,8 @@ Behavior:
 Parameters:
 
 - `worker`: Read worker.
+
+Note: Thread entry: callers MUST start it through Cartridge_StartReadWorker.
 
 ### Cartridge_AcquireReadRequest
 
@@ -130,6 +138,8 @@ Parameters:
 
 Returns: The request, or 0 when every slot is in use.
 
+Note: The caller MUST send the request to the worker, which returns the slot.
+
 ### Cartridge_ReleaseReadRequest
 
 ```c
@@ -145,7 +155,7 @@ Behavior:
 Parameters:
 
 - `worker`: Address of the read worker.
-- `request`: Request to retire.
+- `request`: Request on the pending list.
 
 ---
 

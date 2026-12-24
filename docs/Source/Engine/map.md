@@ -34,6 +34,10 @@ Behavior:
 
 - Restores the remaining block count to the total and points the next block at the base plus the total times the lighting buffer index, 64 bytes per block.
 
+Invariants:
+
+- The base holds one run of total blocks per value of g_lightingBufferIndex.
+
 Parameters:
 
 - `batch`: Allocator words: base address, total blocks, remaining blocks, next block address.
@@ -53,9 +57,11 @@ Behavior:
 Parameters:
 
 - `map`: Block allocator.
-- `entryCount`: Number of blocks to reserve.
+- `entryCount`: Number of blocks to reserve; positive.
 
 Returns: Address of the first reserved block, or 0.
+
+Note: Callers MUST check for 0; blocks are released only all at once by Map_ResetFramePool.
 
 ---
 

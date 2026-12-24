@@ -7,12 +7,14 @@
 /**
  * Sorts fixed-width records in place with an iterative quicksort.
  *
- * @behavior Partitions around the middle element, pushes one side onto a 30-entry stack and continues with the other, and hands ranges of eight or fewer records to PpDecom_SelectionSortRange. Fewer than two records or a zero width return at once.
+ * @behavior Partitions around the middle element, pushes the larger side onto a 30-entry stack and continues
+ *    with the smaller, and hands ranges of eight or fewer records to PpDecom_SelectionSortRange. Fewer than two
+ *    records or a zero width return at once. The sort is not stable.
  * @param base First record.
  * @param num Number of records.
  * @param width Size of one record in bytes.
  * @param compare Orders two records, positive when the first is greater.
- * @param swap Exchanges two records.
+ * @param swap Exchanges two records; it MAY be called with the same record twice.
  */
 void PpDecom_QuickSortRecords(char *base, u32 num, u32 width, s32 (*compare)(char *, char *), void (*swap)(char *, char *)) {
     char *lo;
@@ -82,14 +84,15 @@ void PpDecom_QuickSortRecords(char *base, u32 num, u32 width, s32 (*compare)(cha
 }
 
 /**
- * Sorts a short range of fixed-stride records by selection.
+ * Sorts a short range of fixed-width records by selection.
  *
- * @behavior Repeatedly finds the greatest record in the unsorted range and swaps it to the end of that range, then shrinks the range by one record.
+ * @behavior Repeatedly finds the greatest record in the unsorted range, swaps it to the end of that range and
+ *    shrinks the range by one record. Does nothing unless firstRecord is below lastRecord.
  * @param firstRecord Address of the first record.
- * @param lastRecord Address of the last record.
- * @param width Size of one record in bytes.
+ * @param lastRecord Address of the last record, a whole number of widths after the first.
+ * @param width Size of one record in bytes; positive.
  * @param compareRecords Orders two records, positive when the first is greater.
- * @param swapRecords Exchanges two records.
+ * @param swapRecords Exchanges two records; it MAY be called with the same record twice.
  */
 void PpDecom_SelectionSortRange(u32 firstRecord, u32 lastRecord, s32 width, s32 (*compareRecords)(u32, u32), void (*swapRecords)(u32, u32)) {
     u32 candidateRecord;

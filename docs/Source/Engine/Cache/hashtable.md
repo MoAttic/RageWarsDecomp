@@ -24,15 +24,17 @@ No docblock yet.
 void HashTable_InitializeResourceTable(s32 capacity);
 ```
 
+Pointer hazard: The heap allocation is not checked.
+
 Creates the address hash table.
 
 Behavior:
 
-- Rounds the requested capacity up to a power of two, allocates twice that many 16-byte slots from the runtime heap, keeps the half size, slot count and both index masks in globals, and clears every slot, numbering each with its index.
+- Rounds the capacity up to a power of two (at least 2), allocates twice that many 16-byte slots from g_runtimeHeap, writes the slot count, bucket count and both index mask globals, and zeroes every slot, numbering each with its index.
 
 Parameters:
 
-- `capacity`: Requested number of home buckets.
+- `capacity`: Requested number of home buckets; positive.
 
 ### HashTable_SetResourceByKey
 
@@ -40,22 +42,26 @@ Parameters:
 void HashTable_SetResourceByKey(u32 key, struct ResourceLoadRequest *value);
 ```
 
+Pointer hazard: The free slot search loops forever when every odd-indexed slot is occupied.
+
 Stores a resource request under its key.
 
 Behavior:
 
-- The key hashes to a home bucket. An empty home bucket takes the entry. Otherwise the chain from that bucket is walked and either replaces the value of a matching key or appends a node taken from the next free odd-indexed bucket.
+- The key hashes to an even home bucket, which takes the entry when empty. Otherwise the chain is walked and either a matching key gets the new value, or the next free odd-indexed slot, searched with wrap-around from the chain tail, is filled and appended.
 
 Parameters:
 
 - `key`: Resource key.
-- `value`: Resource request stored under the key.
+- `value`: Resource request stored under the key; MUST NOT be 0, which marks a free slot.
 
 ### HashTable_RemoveResourceByKey
 
 ```c
 void HashTable_RemoveResourceByKey(s32 resourceKey);
 ```
+
+Pointer hazard: A pointer to the successor slot is stale afterwards, because its contents move.
 
 Removes a resource request from the address hash table.
 
@@ -83,7 +89,7 @@ Parameters:
 
 - `mask`: Value to round.
 
-Returns: The power of two.
+Returns: The smallest power of two not below the value, for values 1 to 0x40000000; 2 for 0.
 
 ### HashTable_GetMaximumResourceChainLength
 
@@ -91,11 +97,11 @@ Returns: The power of two.
 void HashTable_GetMaximumResourceChainLength(void);
 ```
 
-Measures the longest collision chain of the resource hash table.
+Measures the longest collision chain and clears the table initialized flag.
 
 Behavior:
 
-- Walks the chain of each home bucket and keeps the longest length, which the function does not return. It then clears the table initialized flag when it was set.
+- Walks the chain of each home bucket and keeps the longest length, counting the home slot itself, but neither returns nor stores it. Then clears g_resourceHashInitialized when it was set. Counts the buckets once before that in an empty loop.
 
 ---
 

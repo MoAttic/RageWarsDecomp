@@ -10,6 +10,8 @@
 
 /**
  * Computes the edge between two points.
+ *
+ * @behavior Writes a minus b to out.
  * @param out Receives the edge.
  * @param a End point.
  * @param b Start point.
@@ -20,6 +22,8 @@ static inline void edge(CVector3 *out, CVector3 *a, CVector3 *b) {
 
 /**
  * Copies a vector and normalizes the copy.
+ *
+ * @behavior Writes the copy to out and normalizes it in place; the input is not changed.
  * @param out Receives the unit vector.
  * @param in Vector to copy.
  */
@@ -31,10 +35,13 @@ static inline void normalize_copy(CVector3 *out, CVector3 *in) {
 /**
  * Gives the rotation that tilts the up axis onto a polygon's unit normal.
  *
- * @behavior The normal is recomputed from the polygon edges and cached whenever the polygon differs from the last one, and points straight up for no polygon. The result is the half-angle quaternion about up cross normal, the identity when the normal is vertical, and the half-angle sine is recorded in the turret aim sine.
+ * @behavior Uses straight up for no polygon, else the normalized edge cross product, cached per polygon. Writes
+ *    the half-angle quaternion about up cross normal, or the identity when the normal is parallel to up, straight
+ *    down included. Updates the region normal caches and, when it rotates, g_turretAimSine.
  * @param out Receives the quaternion.
  * @param polygon Polygon whose normal is used, or 0.
  * @return The out pointer.
+ * @hazard The cache is keyed on the polygon address, so moved vertices do not refresh it.
  */
 CQuatern *Region_GetPolygonUpQuat(CQuatern *out, Triangle *polygon) {
     CVector3 normal;
@@ -96,9 +103,11 @@ CQuatern *Region_GetPolygonUpQuat(CQuatern *out, Triangle *polygon) {
 /**
  * Gives the rotation that tilts the up axis onto a polygon's cached surface normal.
  *
- * @behavior Takes the cached surface normal of the polygon and builds the half-angle quaternion about up cross normal. A vertical normal gives the identity. The half-angle sine is recorded in the turret aim sine.
+ * @behavior Takes the normal from Graphu64_GetCachedSurfaceNormal, which updates its own cache, and writes the
+ *    half-angle quaternion about up cross normal, or the identity when they are parallel. When it rotates it
+ *    records the half-angle sine in g_turretAimSine.
  * @param out Receives the quaternion.
- * @param polygon Polygon whose normal is used.
+ * @param polygon Polygon whose normal is used, or 0 for the default normal.
  * @return The out pointer.
  */
 CQuatern *Region_GetCachedUpQuat(CQuatern *out, Triangle *polygon) {
@@ -141,9 +150,11 @@ CQuatern *Region_GetCachedUpQuat(CQuatern *out, Triangle *polygon) {
 /**
  * Tells whether a polygon counts as a wall.
  *
- * @behavior A null polygon is not a wall. Without flag 0x2000 the answer is the polygon's flag 8. With it, the polygon's unit normal is taken, recomputed from its edges and cached whenever the polygon differs from the last one, and the answer is whether the normal's upward component is at most the wall slope threshold.
- * @param polygon Polygon to test.
- * @return Nonzero when the polygon is a wall, otherwise 0.
+ * @behavior A null polygon is not a wall. Without flag 0x2000 the answer is polygon flag 8. With it, the unit
+ *    normal is taken, cached per polygon in the region globals, and the polygon is a wall when its upward part is
+ *    at most g_regionWallSlopeThreshold.
+ * @param polygon Polygon to test, or 0.
+ * @return Nonzero when the polygon is a wall (8 from the flag, 1 from the slope), otherwise 0.
  */
 s32 Region_TestPolygonSlopeFlag(Triangle *polygon) {
     CVector3 up;
@@ -268,8 +279,10 @@ bounds_loop:
 }
 
 /**
- * Computes the cross product of a polygon's two edges and keeps it for the last polygon seen. Without a polygon it
- * points up.
+ * Gives a polygon's edge cross product through the region cache.
+ *
+ * @behavior Recomputes g_regionCachedEdgeCross when the node differs from the cached polygon, sets it straight up
+ *    for no node, records the node and copies the vector to out.
  * @param out Receives the product.
  * @param node Polygon node, or null.
  * @return The output address.
@@ -297,6 +310,7 @@ static inline CVector3 *cross_edges(CVector3 *out, Node75 *node) {
  *
  * @behavior Reads four s32 words and stores each, multiplied by the word to float scale, back over the same storage as an f32.
  * @param wordStorage Four words, converted in place.
+ * @note The scale is 30/1024. Converting the same storage twice corrupts it.
  */
 void Region_ScaleWordsToFloats(void *wordStorage) {
     s32 *ip = (s32 *)wordStorage;
@@ -311,12 +325,15 @@ void Region_ScaleWordsToFloats(void *wordStorage) {
 /**
  * Decodes a packed region header into its runtime form.
  *
- * @behavior Copies the kind, flags and mask. For each of three channels it resolves a 16-byte-scaled offset against base and a 32-byte-scaled offset against extra, leaving the latter null when it is 0xFFFF.
+ * @behavior Copies the kind, flags and mask. For each of three slots it turns the first offset, in 16-byte units,
+ *    into a pointer from base, and the second, in 32-byte units, into a pointer from extra, or null when it is
+ *    0xFFFF.
  * @param dst Runtime region to fill.
  * @param src Packed region header.
- * @param base Base address of the first channel offsets.
+ * @param base Base of the first offsets (callers pass the vertex array).
  * @param vertexCount Number of vertices, not used.
- * @param extra Base address of the second channel offsets.
+ * @param extra Base of the second offsets (callers pass the triangle array).
+ * @hazard Offsets are not range checked.
  */
 void Region_DecodePackedRegion(CGameRegion *dst, Packed *src, char *base, int vertexCount, char *extra) {
     int i;
@@ -341,7 +358,8 @@ void Region_DecodePackedRegion(CGameRegion *dst, Packed *src, char *base, int ve
  * @param triangle Triangle to test.
  * @param x World x of the point.
  * @param z World z of the point.
- * @return 1 when the point is inside or the triangle is null, otherwise 0.
+ * @return 1 when the point is inside, on an edge or the triangle is null, otherwise 0.
+ * @note The test assumes one vertex winding; a triangle wound the other way contains nothing but its edges.
  */
 s32 Region_IsPointInTriangleXZ(Node75 *triangle, f32 x, f32 z) {
     s32 i;
@@ -371,10 +389,12 @@ s32 Region_IsPointInTriangleXZ(Node75 *triangle, f32 x, f32 z) {
 /**
  * Gives the cross product of a path node's two edges.
  *
- * @behavior Returns the cross product of the node's two edge vectors, cached for the last node seen. A null node gives a vector straight up.
+ * @behavior Returns (cur - prev) cross (next - cur), recomputed only when the node differs from the cached
+ *    polygon; a null node gives straight up. Writes g_regionCachedEdgeCross and g_regionCachedEdgePolygon.
  * @param out Receives the cross product.
  * @param node Path node, or 0.
  * @return The out pointer.
+ * @hazard The cache is keyed on the node address, so moved vertices do not refresh it.
  */
 CVector3 *Region_GetNodeEdgeCross(CVector3 *out, Node75 *node) {
     CVector3 a;
@@ -399,10 +419,12 @@ CVector3 *Region_GetNodeEdgeCross(CVector3 *out, Node75 *node) {
 /**
  * Gives the unit normal of a path node.
  *
- * @behavior Returns the normalised cross product of the node's two edges, cached for the last node seen. A null node gives a vector straight up.
+ * @behavior Returns the normalized edge cross product, cached per node in g_regionCachedUnitNormal; a null node
+ *    gives straight up. A recompute also updates the edge cross cache.
  * @param out Receives the unit normal.
  * @param node Path node, or 0.
  * @return The out pointer.
+ * @hazard The cache is keyed on the node address, so moved vertices do not refresh it.
  */
 CVector3 *Region_GetNodeNormal(CVector3 *out, Node75 *node) {
     if (node == 0) {
@@ -419,7 +441,9 @@ CVector3 *Region_GetNodeNormal(CVector3 *out, Node75 *node) {
 }
 
 /**
- * Computes the cross product of a polygon's two edges into the region's cached vector.
+ * Computes a polygon's edge cross product into the region's cached vector.
+ *
+ * @behavior Writes (cur - prev) cross (next - cur) to g_regionCachedEdgeCross; the caller records the node.
  * @param node Polygon node.
  */
 static inline void cross_node_edges(Node75 *node) {
@@ -435,7 +459,9 @@ static inline void cross_node_edges(Node75 *node) {
 /**
  * Gives the height of a path node's triangle plane at a point.
  *
- * @behavior A null node gives the missing polygon height. Otherwise it uses the cached edge cross product of the node and solves the plane for the height at (x, z), or returns the mean vertex height when the plane is vertical.
+ * @behavior A null node gives the missing polygon height, -14336. Otherwise it solves the plane from the cached
+ *    edge cross product for the height at (x, z), or returns the mean vertex height when the plane is vertical.
+ *    Updates the edge cross cache.
  * @param node Path node, or 0.
  * @param x World x.
  * @param z World z.
@@ -463,12 +489,14 @@ f32 Region_GetPolygonHeight(Node75 *node, f32 x, f32 z) {
 }
 
 /**
- * Gives the cross product of a path node's ceiling edges.
+ * Gives the downward facing cross product of a path node's ceiling edges.
  *
- * @behavior Builds the two edges of the node from the vertex ceiling heights and returns their cross product, cached for the last node seen. A null node gives a vector straight up.
- * @param out Receives the cross product.
+ * @behavior Builds the two edges from the vertex ceiling heights and returns second cross first, so the vector
+ *    faces down; a null node gives straight down. The result is cached per node in the ceiling cache globals.
+ * @param out Receives the cross product; not normalized.
  * @param node Path node, or 0.
  * @return The out pointer.
+ * @hazard The cache is keyed on the node address, so moved ceilings do not refresh it.
  */
 CVector3 *Region_GetCachedCeilingNormal(CVector3 *out, Node75 *node) {
     CVector3 a;
@@ -507,7 +535,7 @@ CVector3 *Region_GetCachedCeilingNormal(CVector3 *out, Node75 *node) {
 }
 
 /**
- * Reads blend byte 58 of a model record.
+ * Reads blend byte 58 of a model record, used by particle code as a surface kind.
  *
  * @behavior Looks the model up by index and returns its byte at offset 58.
  * @param modelId Model index.
@@ -522,7 +550,7 @@ s32 Region_GetModelBlendByte58(s32 modelId) {
 }
 
 /**
- * Reads blend byte 59 of a model record.
+ * Reads blend byte 59 of a model record, used by particle code as a surface kind.
  *
  * @behavior Looks the model up by index and returns its byte at offset 59.
  * @param modelId Model index.
@@ -569,7 +597,8 @@ f32 Region_GetTriangleEdgeAngle(Triangle *triangle, s32 edgeIndex) {
 /**
  * Sets the group flag of a model tree node.
  *
- * @behavior A node flagged 2 sets flag 4 on itself and the nodes that share its model id. Other nodes are left alone.
+ * @behavior For a node with flag 2, sets flag 4 on it and on the nodes of the same model id reached through its
+ *    branches. Other nodes are left alone.
  * @param modelTreeNode Model tree node, or 0.
  */
 void Region_SetNodeGroupFlag(struct ModelTreeNode *modelTreeNode) {
@@ -581,7 +610,8 @@ void Region_SetNodeGroupFlag(struct ModelTreeNode *modelTreeNode) {
 /**
  * Clears the group flag of a model tree node.
  *
- * @behavior A node flagged 2 clears flag 4 on itself and the nodes that share its model id. Other nodes are left alone.
+ * @behavior For a node with flag 2, clears flag 4 on it and on the nodes of the same model id reached through its
+ *    branches. Other nodes are left alone.
  * @param modelTreeNode Model tree node, or 0.
  */
 void Region_ClearNodeGroupFlag(struct ModelTreeNode *modelTreeNode) {
@@ -593,10 +623,12 @@ void Region_ClearNodeGroupFlag(struct ModelTreeNode *modelTreeNode) {
 /**
  * Sets the height of a node group's vertices.
  *
- * @behavior A null node changes nothing. Otherwise it sets the vertex heights of the nodes that share the node's model id.
+ * @behavior A null node changes nothing. Otherwise it sets the vertex heights of the connected nodes that share
+ *    the node's model id.
  * @param modelTreeNode Model tree node, or 0.
  * @param height Height to store.
- * @return The height, or the result of the vertex update.
+ * @return The height for a null node; otherwise undefined.
+ * @hazard Callers MUST NOT use the result for a node: Region_SetMatchingVertexHeights returns nothing.
  */
 f32 Region_SetNodeGroupHeight(u16 *modelTreeNode, f32 height) {
     f32 result = height;
@@ -675,11 +707,13 @@ void Region_UnmarkMatchingNodes(struct ModelTreeNode *modelTreeNode, u16 matchin
 /**
  * Sets the height of every vertex of the matching nodes of a model tree.
  *
- * @behavior A node whose model id matches and whose three vertices are not all at the height sets all three vertex heights and then recurses into each of its three branches. Nodes with another model id are left alone.
- * @param modelTreeNode Model tree node, whose first word is its model id.
+ * @behavior A node with the model id whose three vertex heights are not all at the height sets all three and
+ *    recurses into its three branches. Other nodes end the walk.
+ * @param modelTreeNode Model tree node, whose first halfword is its model id.
  * @param height Height to store.
  * @param modelId Model id to match.
- * @return No meaningful value. The function ends without a return statement.
+ * @return Nothing meaningful; the function ends without a return statement.
+ * @note A node whose vertices already sit at the height, for example through shared vertices, is not walked past.
  */
 f32 Region_SetMatchingVertexHeights(u16 *modelTreeNode, f32 height, u16 modelId) {
     u16 *node = modelTreeNode;
@@ -709,8 +743,8 @@ f32 Region_SetMatchingVertexHeights(u16 *modelTreeNode, f32 height, u16 modelId)
 /**
  * Widens three-dimensional bounds to hold more points.
  *
- * @behavior Folds each point into the six bounds floats: minimum x, y, z then maximum x, y, z.
- * @param bounds Six floats, widened in place.
+ * @behavior Folds each point into minimum x, y, z and maximum x, y, z. A count of 0 or less writes nothing.
+ * @param bounds Six floats holding valid bounds, widened in place.
  * @param pointCount Number of points.
  * @param points First point.
  */
@@ -839,6 +873,7 @@ float g_regionEpsilonPair[2] = {
  * @param bounds Four floats, widened in place.
  * @param pointCount Number of points.
  * @param points First point.
+ * @note A count of 0 or less writes nothing; the bounds MUST already be valid.
  */
 void Gregion_ExpandHorizontalBounds(f32 *bounds, s32 pointCount, CVector3 *points)
 {
@@ -895,7 +930,9 @@ unsigned char g_horizontalBoundsPaddingBytes[4] = { 0x00, 0x06, 0x00, 0x00 };
 /**
  * Rotates the hue of a color.
  *
- * @behavior A hue of 0 copies the channels unchanged. Otherwise it weights the three channels by their distance on a hue circle of 255 steps around the three primaries, mixes the channels by those weights, and rescales the mix so its largest channel keeps the brightest channel of the input.
+ * @behavior A hue of 0 copies the channels. Otherwise it weights the color and its two channel rotations by the
+ *    hue's closeness to 0, -85 and 85 (85 is a third turn), mixes them and rescales the mix to the input's
+ *    brightest channel value. A black mix copies the input. Positive hue moves green into the red output.
  * @param hue Signed hue shift.
  * @param redArg Red channel.
  * @param greenArg Green channel.
@@ -903,6 +940,7 @@ unsigned char g_horizontalBoundsPaddingBytes[4] = { 0x00, 0x06, 0x00, 0x00 };
  * @param redOut Receives the red channel.
  * @param green_out Receives the green channel.
  * @param blue_out Receives the blue channel.
+ * @note Above 85 or below -85 only one weight is nonzero, so those shifts all equal the full third turn.
  */
 void Gregion_ShiftColorHue(s8 hue, u8 redArg, u8 greenArg, u8 blueArg,
     u8 *redOut, u8 *green_out, u8 *blue_out) {
@@ -984,8 +1022,9 @@ void Gregion_ShiftColorHue(s8 hue, u8 redArg, u8 greenArg, u8 blueArg,
 /**
  * Blends a color toward the grey of its brightest channel.
  *
- * @behavior An amount of 0 copies the channels unchanged. Otherwise each output is (channel times (100 minus amount) plus the largest channel times amount) over 100.
- * @param amount Blend in percent, 0 to 100.
+ * @behavior An amount of 0 copies the channels. Otherwise each output is (channel times (100 minus amount) plus
+ *    the largest channel times amount) times 0.01, truncated.
+ * @param amount Blend in percent; MUST be 0 to 100.
  * @param r Red channel.
  * @param g Green channel.
  * @param b Blue channel.
@@ -1012,8 +1051,9 @@ void Gregion_DesaturateColor(u8 amount, u8 r, u8 g, u8 b, u8 *outR, u8 *outG, u8
 /**
  * Darkens a color by a percentage.
  *
- * @behavior A nonzero percentage scales each channel by (100 minus the percentage) over 100. A percentage of 0 copies the channels unchanged.
- * @param percent Darkening in percent, 0 to 100.
+ * @behavior A nonzero percentage scales each channel by (100 minus the percentage) times 0.01, truncated. A
+ *    percentage of 0 copies the channels.
+ * @param percent Darkening in percent; MUST be 0 to 100.
  * @param r Red channel.
  * @param g Green channel.
  * @param b Blue channel.

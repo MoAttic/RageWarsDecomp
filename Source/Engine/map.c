@@ -8,6 +8,7 @@
  *
  * @behavior Restores the remaining block count to the total and points the next block at the base plus the total times the lighting buffer index, 64 bytes per block.
  * @param batch Allocator words: base address, total blocks, remaining blocks, next block address.
+ * @invariant The base holds one run of total blocks per value of g_lightingBufferIndex.
  */
 void Map_ResetFramePool(void *batch) {
     s32 *p = (s32 *)batch;
@@ -20,8 +21,9 @@ void Map_ResetFramePool(void *batch) {
  *
  * @behavior Returns 0 when fewer than entryCount blocks remain. Otherwise it returns the address of the next block, advances the next block address by entryCount blocks and lowers the remaining count by entryCount.
  * @param map Block allocator.
- * @param entryCount Number of blocks to reserve.
+ * @param entryCount Number of blocks to reserve; positive.
  * @return Address of the first reserved block, or 0.
+ * @note Callers MUST check for 0; blocks are released only all at once by Map_ResetFramePool.
  */
 s32 Map_ReserveEntries(struct MapBlockAllocator *map, s32 entryCount) {
     s32 firstReservedEntry;

@@ -18,7 +18,11 @@ None.
 static inline SceneEffect *take_effect(struct CAnimPool *scene, s32 *ref);
 ```
 
-Takes a free scene effect, moves it to the used list and counts its owner's reference. With the visibility mode off, at most three effects are in use.
+Takes a free scene effect for a new spawn and counts its owner's reference.
+
+Behavior:
+
+- Returns null while g_world.visibilityEnabled is 0 and three or more effects are used. Otherwise moves the first free node to the front of the used list, stores ref in it and increments ref.
 
 Parameters:
 
@@ -33,7 +37,11 @@ Returns: The effect, or null when none may be used.
 static inline SceneEffect *spawn_effect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, s32 owner, CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
 ```
 
-Spawns a scene effect: resolves its model, takes a pool slot and starts its actor.
+Spawns a scene effect from explicit values for the animation object path.
+
+Behavior:
+
+- Returns null when g_screenImageResourcesEnabled is 0, count is 0 or the id cannot be resolved. A variant of -1 or 0 becomes the id's model id. Takes a pool node, initialises it as an actor and runs its type update.
 
 Parameters:
 
@@ -60,7 +68,7 @@ Spawns the effect of an animation object variant.
 
 Behavior:
 
-- Resolves the variant's effect id, loads its descriptor and first record, takes the effect count from the record, scales the color vector by the record's angle, and spawns the effect with the given owner, position, scale, direction and counted reference. Both loaded resources are unlocked afterwards.
+- Resolves the variant's effect id and requests its pack directory entry and first record. Takes the effect count from the record, scales the color vector by the record's packed float factor, and spawns the effect. Both requested resources are unlocked afterwards.
 
 Parameters:
 
@@ -70,10 +78,10 @@ Parameters:
 - `position`: Spawn position.
 - `scale`: Effect scale.
 - `direction`: Effect direction.
-- `color`: Color vector, scaled by the record's angle.
+- `color`: Color vector, scaled by the record's factor before use.
 - `ref`: Counted reference attached to the effect, or 0.
 
-Returns: The effect, or 0 when the variant or a resource is missing.
+Returns: The effect, or 0 when the variant or a resource is missing or the spawn fails.
 
 ### take_effect_animpool_spawndescribedsceneeffect
 
@@ -81,7 +89,11 @@ Returns: The effect, or 0 when the variant or a resource is missing.
 static inline SceneEffect *take_effect_animpool_spawndescribedsceneeffect(struct CAnimPool *scene, s32 *ref);
 ```
 
-Takes a free scene effect, moves it to the used list and counts its owner's reference. With the visibility mode off, at most three effects are in use.
+Takes a free scene effect for a new spawn and counts its owner's reference.
+
+Behavior:
+
+- Returns null while g_world.visibilityEnabled is 0 and three or more effects are used. Otherwise moves the first free node to the front of the used list, stores ref in it and increments ref.
 
 Parameters:
 
@@ -96,7 +108,11 @@ Returns: The effect, or null when none may be used.
 static inline SceneEffect *spawn_effect_animpool_spawndescribedsceneeffect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, s32 owner, CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
 ```
 
-Spawns a scene effect for a description: resolves its model, takes a pool slot and starts its actor.
+Spawns a scene effect for a description record.
+
+Behavior:
+
+- Returns null when g_screenImageResourcesEnabled is 0, count is 0 or the id cannot be resolved. A variant of -1 or 0 becomes the id's model id. Takes a pool node, initialises it as an actor and runs its type update.
 
 Parameters:
 
@@ -128,9 +144,9 @@ Behavior:
 Parameters:
 
 - `scene`: Animation pool.
-- `desc`: Effect description record.
+- `desc`: Effect description record; only read.
 
-Returns: The effect, or 0.
+Returns: The effect, or 0 when resources are off, the count is 0, the id is unresolved or no node is free.
 
 ### Animpool_ReleaseSceneEffect
 
@@ -138,17 +154,19 @@ Returns: The effect, or 0.
 s32 Animpool_ReleaseSceneEffect(struct SceneEffect *node);
 ```
 
+Pointer hazard: The ref pointer is not cleared; releasing a node twice corrupts both lists and the count.
+
 Retires a spawned scene effect.
 
 Behavior:
 
-- Marks the effect inactive, drops its counted reference when it has one, removes it from the spawned actor list and appends it to the scene effect spawn list.
+- Marks the effect inactive, decrements its counted reference when it has one, removes it from g_spawnedActorList (the used effects) and appends it to g_sceneEffectSpawnList (the free effects).
 
 Parameters:
 
-- `node`: Effect to retire.
+- `node`: Effect on the used list.
 
-Returns: Result of appending the effect to the spawn list.
+Returns: The new number of free effects.
 
 ### take_effect_animpool_spawnsceneeffect
 
@@ -156,7 +174,11 @@ Returns: Result of appending the effect to the spawn list.
 static inline SceneEffect *take_effect_animpool_spawnsceneeffect(struct CAnimPool *scene, s32 *ref);
 ```
 
-Takes a free scene effect, moves it to the used list and counts its owner's reference. With the visibility mode off, at most three effects are in use.
+Takes a free scene effect for a new spawn and counts its owner's reference.
+
+Behavior:
+
+- Returns null while g_world.visibilityEnabled is 0 and three or more effects are used. Otherwise moves the first free node to the front of the used list, stores ref in it and increments ref.
 
 Parameters:
 
@@ -172,6 +194,10 @@ static inline s32 overlaps(SceneEffect *effect, f32 *max);
 ```
 
 Tests whether the bounds of an effect overlap a box.
+
+Behavior:
+
+- Returns 1 only when the bounds overlap the box strictly on all three axes. Changes nothing.
 
 Parameters:
 
@@ -217,12 +243,14 @@ Culls the active scene effects against the camera volume.
 
 Behavior:
 
-- An effect whose bounds overlap the camera volume is registered in the scene lists, and drops its counted reference once it is inactive. Any other effect is reset, releases its reference and moves from the used list to the free list.
+- An effect whose bounds overlap g_cameraVolumeBounds is registered in the scene lists, and drops and clears its counted reference once it is inactive. Any other effect is marked inactive, loses actor flag 0x200, releases its reference and moves from the used list to the free list.
 
 Parameters:
 
 - `scene`: Animation pool holding the used list.
-- `world`: World that receives the registered effects.
+- `world`: Address of the world that receives the registered effects.
+
+Note: A culled effect keeps its ref pointer until the node is taken again.
 
 ### Animpool_AcquireSceneEffect
 
@@ -234,7 +262,7 @@ Takes a scene effect node from a pool without initialising it.
 
 Behavior:
 
-- Fails while visibility is off and three or more effects are in use. Otherwise it moves the first free effect to the used list and attaches the counted reference, which it increments.
+- Fails while visibility is off and three or more effects are in use. Otherwise it moves the first free effect to the front of the used list and attaches the counted reference, which it increments.
 
 Parameters:
 
@@ -243,11 +271,15 @@ Parameters:
 
 Returns: The effect, or 0 when none is available.
 
+Note: The caller MUST initialise the node's actor before the next scene effect update.
+
 ### AnimPool_ReleasePooledEffect
 
 ```c
 void AnimPool_ReleasePooledEffect(struct CAnimPool *animationPool, struct SceneEffect *effectNode);
 ```
+
+Pointer hazard: The ref pointer is not cleared; releasing a node twice corrupts both lists and the count.
 
 Returns a scene effect of an animation pool to its free list.
 
@@ -258,7 +290,7 @@ Behavior:
 Parameters:
 
 - `animationPool`: Pool that owns the effect.
-- `effectNode`: Effect to release.
+- `effectNode`: Effect on the pool's used list.
 
 ---
 

@@ -28,18 +28,20 @@ Behavior:
 void CPlatformCollision_BuildWorldBounds(char *obj, CVector3 *corners, char *floor, s32 attachment);
 ```
 
-Builds the eight world corners of a platform's collision shape.
+Pointer hazard: corners MUST hold eight CVector3 elements.
+
+Builds the eight world-space corners of a platform's collision shape, enlarged for the actor tested against it.
 
 Behavior:
 
-- Transforms the platform shape's local corners by the platform's position and rotation into the corner array. For a shape with flag 1 it sets the four bottom corners to the lower height of the floor actor.
+- Takes the extents from the shape in the platform definition: the radius for kind 1, else half the width and depth, grown by the attachment's radius, base offset and height. Turns the corners by the rest pitch, yaw and rotation and moves them to the platform position. Shape flag 1 puts corners 4 to 7 at the motion record's end height minus its height. Writes g_turretAimSine.
 
 Parameters:
 
-- `obj`: Platform.
-- `corners`: Receives the eight corners.
-- `floor`: Actor that stands on the platform.
-- `attachment`: Attachment value of the platform.
+- `obj`: Platform actor.
+- `corners`: Receives eight corners; 0 to 3 are the top face, 4 to 7 the bottom face.
+- `floor`: Motion record; read only for a shape with flag 1.
+- `attachment`: Address of the actor whose radius, height and base offset enlarge the box, or 0 for none.
 
 ### CPlatformCollision_PushActorFromBox
 
@@ -47,19 +49,19 @@ Parameters:
 void CPlatformCollision_PushActorFromBox(ActorCPlatformCollisionPushActorFromBox *actor, PlatformCollisionEntryOwner *owner, RayCornerBounds *bounds, SurfaceHit *query, CollisionProbe *input);
 ```
 
-Pushes an actor out of a box shaped platform.
+Makes a moving box platform push, crush or carry another actor.
 
 Behavior:
 
-- Tests the actor's movement against the box faces that it moves into. When the segment hits a face it sets the push flag 8 and adds the actor's movement to the rider's motion.
+- Moving up, a hit on the top face sweeps the actor onto the surface: a blocked sweep flags both, else it lifts the actor and sets carry flags. Moving down, a bottom face hit flags both. Moving sideways, a side face hit flags the platform and adds its movement to the actor's position1. Writes query and swaps g_collisionCurrentActor to a scratch record while lifting.
 
 Parameters:
 
-- `actor`: Moving actor.
-- `owner`: Platform entry owner.
-- `bounds`: Box corners.
-- `query`: Contact query.
-- `input`: Rider probe.
+- `actor`: Motion record of the moving platform.
+- `owner`: Platform actor.
+- `bounds`: Box corners from CPlatformCollision_BuildWorldBounds.
+- `query`: Surface record to fill with each face.
+- `input`: Actor being pushed.
 
 ### CPlatformCollision_PushActorFromCylinder
 
@@ -67,19 +69,19 @@ Parameters:
 void CPlatformCollision_PushActorFromCylinder(ActorCPlatformCollisionPushActorFromBox *actor, PlatformCollisionEntryOwner *owner, RayCornerBounds *bounds, SurfaceHit *query, CollisionProbe *input);
 ```
 
-Pushes an actor out of a cylinder shaped platform.
+Makes a moving cylinder platform push, crush or carry another actor.
 
 Behavior:
 
-- Computes the cylinder radius with the rider's radius and tests the actor's movement against the cylinder and the end disks. When it hits it sets the push flag 8 and adds the actor's movement to the rider's motion.
+- The radius is the shape radius plus the actor's radius. Moving up, a top disk hit lifts the actor or, when the sweep is blocked, flags both. Moving down, a bottom disk hit flags both. Moving sideways, a wall hit between the top and bottom flags the platform and adds its movement to the actor's position1. Writes query and swaps g_collisionCurrentActor to a scratch record while lifting.
 
 Parameters:
 
-- `actor`: Moving actor.
-- `owner`: Platform entry owner.
-- `bounds`: Cylinder corners.
-- `query`: Contact query.
-- `input`: Rider probe.
+- `actor`: Motion record of the moving platform.
+- `owner`: Platform actor.
+- `bounds`: Box corners; only the faces and the top and bottom heights are used.
+- `query`: Surface record to fill.
+- `input`: Actor being pushed.
 
 ### CPlatformCollision_TraceShape
 
@@ -91,12 +93,12 @@ Traces the movement of an actor against a platform's collision shape.
 
 Behavior:
 
-- Skips the supporting query and disabled shapes. It builds the platform's world bounds and, by the shape kind, tests the actor's segment against the box faces, the cylinder or a single face.
+- Does nothing when the actor's collision settings are the first supporting query or are disabled. Otherwise builds the platform bounds enlarged by the actor and tests the actor's segment, per movement direction, against the cylinder wall and end disks (shape kind 1) or the box faces (kind 2). The tests record the nearest hit in the motion record. Other kinds are ignored.
 
 Parameters:
 
-- `actor`: Moving actor.
-- `owner`: Platform entry owner.
+- `actor`: Motion record of the moving actor.
+- `owner`: Platform actor.
 
 ### CPlatformCollision_ProcessRiderMotion
 
@@ -104,16 +106,16 @@ Parameters:
 void CPlatformCollision_ProcessRiderMotion(ActorCPlatformCollisionProcessRiderMotion *actor, struct SourceBarrelUpdateActorController *input);
 ```
 
-Processes the motion of an actor that rides a platform.
+Applies a moving platform to another actor in its way.
 
 Behavior:
 
-- When the platform's flags 0x40000 are set it moves the actor's previous and current positions by the platform's movement and traces the platform's box or cylinder. It restores the saved positions.
+- Acts only when the platform's collision settings carry flag 0x40000. Temporarily replaces the motion's previous and position with the actor's position and that position minus the platform delta, builds the bounds, runs the cylinder or box push by shape kind, then restores both values.
 
 Parameters:
 
-- `actor`: Rider motion.
-- `input`: Platform controller.
+- `actor`: Motion record of the moving platform.
+- `input`: Actor that the platform may push or carry.
 
 ### CPlatformCollision_LiftActorToSurface
 
@@ -121,18 +123,18 @@ Parameters:
 void CPlatformCollision_LiftActorToSurface(ActorCPlatformCollisionPushActorFromBox *actor, void *owner, InputCPlatformCollisionLiftActorToSurface *input, SurfaceHit *query);
 ```
 
-Lifts an actor to the surface of a platform.
+Lifts an actor onto a platform surface, or reports it as blocked.
 
 Behavior:
 
-- Under a saved collision context it reads the surface height at the actor's position. It compares the platform's reach, radius and height against the surface and, when the actor stands on it, raises the actor to the surface, sets the carry flags and updates the rider's flags.
+- Sweeps the actor to the surface height at its x and z plus a clearance, under a scratch g_collisionCurrentActor. A blocked sweep saves the query, sets platform flag 8 and actor flag 0x10. Otherwise it moves the actor's y there, raises a negative floor to 0 and sets carry flags 0x20 (0x60 for a kind 1 actor with flags 0x300000) and contact state 2.
 
 Parameters:
 
-- `actor`: Platform saved query.
-- `owner`: Platform owner.
-- `input`: Lift input.
-- `query`: Surface query.
+- `actor`: Motion record of the platform.
+- `owner`: Platform stored as the actor's owner.
+- `input`: Actor to lift.
+- `query`: Surface plane to stand on.
 
 ### CPlatformCollision_MarkBlocked
 
@@ -140,16 +142,16 @@ Parameters:
 void CPlatformCollision_MarkBlocked(void *first, void *second);
 ```
 
-Set flag 8 in the first object and flag 0x10 in the second.
+Flags a platform and the actor it is blocked by.
 
 Behavior:
 
-- Sets flag 8 on the platform and flag 0x10 on the rider.
+- Sets flag 8 in the platform motion record and flag 0x10 in the actor's state flags.
 
 Parameters:
 
-- `first`: Platform.
-- `second`: Rider.
+- `first`: Motion record of the platform.
+- `second`: Actor.
 
 ### CPlatformCollision_ApplyMovement
 
@@ -157,16 +159,16 @@ Parameters:
 void CPlatformCollision_ApplyMovement(void *platformMotion, void *levelActor);
 ```
 
-Applies a platform's movement to a rider.
+Carries an actor along with a platform.
 
 Behavior:
 
-- Sets flag 8 on the platform and adds its movement to the rider's second position.
+- Sets flag 8 in the platform motion record and adds its movement to the actor's position1.
 
 Parameters:
 
-- `platformMotion`: Platform motion.
-- `levelActor`: Rider.
+- `platformMotion`: Motion record of the platform.
+- `levelActor`: Actor to move.
 
 ---
 
