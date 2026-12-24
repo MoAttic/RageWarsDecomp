@@ -1683,7 +1683,7 @@ static __inline__ void attachParticle(Shared_Particle *particle, f32 *transform,
     f32 inverse[16];
     CVector3 direction;
     LevelActor *attached;
-    ParticleAttachmentState *scene;
+    struct CCollisionResults *scene;
     attached=g_currentActorInstance.instance0;
     if (transform) Graphu64_InvertAffineMatrix(inverse, transform);
     else {
@@ -1691,8 +1691,8 @@ static __inline__ void attachParticle(Shared_Particle *particle, f32 *transform,
         Graphu64_InvertAffineMatrix(inverse, localTransform);
     }
     scene=&g_currentActorInstance;
-    Graphu64_TransformPoint(inverse, &scene->origin, &particle->attachmentPosition);
-    direction=scene->direction;
+    Graphu64_TransformPoint(inverse, (CVector3 *)&scene->vec8, &particle->attachmentPosition);
+    direction=*(CVector3 *)&scene->particleVelocity;
     Graphu64_NormalizeVec3(&direction);
     Graphu64_TransformDirection(inverse, &direction, &particle->inst.velocity);
     particle->flags|=0x10000;
@@ -2381,7 +2381,7 @@ void Particle_DrawGroundShadow(Shared_Particle *actor, GameplayCamera *view) {
     CQuatern roll;
     Shared_ParticleInstance probe;
     void *model;
-    ParticleAttachmentState *ground;
+    struct CCollisionResults *ground;
     f32 angle;
     f32 height;
     f32 alpha;
@@ -2404,17 +2404,17 @@ void Particle_DrawGroundShadow(Shared_Particle *actor, GameplayCamera *view) {
     point.z = probe.pos.z;
     Unicol_MoveActorWithCollision(&probe, point, &g_defaultProbeMotionSettings);
     ground = &g_currentActorInstance;
-    if (ground->current == 0) {
+    if (ground->instance0 == 0) {
         return;
     }
     angle = 0.78539824f;
-    tilt = Graphu64_BuildDirectionQuaternion(&ground->point);
+    tilt = Graphu64_BuildDirectionQuaternion((f32 *)&ground->vecF0);
     roll.x = g_turretAimSine = Gu_Sinf(angle);
     roll.y = 0.0f;
     roll.z = 0.0f;
     roll.w = Math_Cosf(angle);
     MultiplyQuaternions(&rotation, &roll, &tilt);
-    floor = ground->origin.y;
+    floor = ((CVector3 *)&ground->vec8)->y;
     height = actor->inst.pos.y - floor;
     alpha = ((RW_MIN(200.0f - height * 0.30517578f, 255.0f)) < (0.0f) ? (0.0f) : (RW_MIN(200.0f - height * 0.30517578f, 255.0f)));
     size = actor->size.z * 7.68f;
@@ -4628,12 +4628,12 @@ void Particle_AttachToCurrentTarget(void *particle, f32 *attachmentMatrix, s32 a
     scene = &g_particleContactState;
     Graphu64_TransformPoint(matrix_ptr, scene, &((Shared_Particle *)actor)->attachmentPosition);
     direction_ptr = &direction;
-    direction = ((ParticleAttachmentState *)((char *)scene - ((char *)&((ParticleAttachmentState *)0)->origin - (char *)0)))->direction;
+    direction = *(CVector3 *)&((struct CCollisionResults *)((char *)scene - offsetof(struct CCollisionResults, vec8)))->particleVelocity;
     Graphu64_NormalizeVec3((f32 *)direction_ptr);
     Graphu64_TransformDirection(matrix_ptr, direction_ptr, &((Shared_Particle *)actor)->inst.velocity);
     ((Shared_Particle *)actor)->target = current;
     ((Shared_Particle *)actor)->flags |= 0x10000;
-    ((Shared_Particle *)actor)->collisionNode = ((ParticleAttachmentState *)((char *)scene - ((char *)&((ParticleAttachmentState *)0)->origin - (char *)0)))->frameBytes[3];
+    ((Shared_Particle *)actor)->collisionNode = (u8)((struct CCollisionResults *)((char *)scene - offsetof(struct CCollisionResults, vec8)))->value;
     if (((Shared_Particle *)actor)->inst.type == 86 && mode == 2) {
         ((Shared_Particle *)actor)->flags |= 0x04000000;
     }

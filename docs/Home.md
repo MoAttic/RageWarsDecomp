@@ -511,7 +511,7 @@
   - [lists](Source/Engine/lists.md): 0 types, 13 functions
   - [map](Source/Engine/map.md): 1 type, 2 functions
   - [mattable](Source/Engine/mattable.md): 1 type, 2 functions
-  - [particle](Source/Engine/particle.md): 4 types, 102 functions
+  - [particle](Source/Engine/particle.md): 2 types, 102 functions
   - [ppdecom](Source/Engine/ppdecom.md): 0 types, 2 functions
   - [resource_sort](Source/Engine/resource_sort.md): 0 types, 2 functions
   - [rumble](Source/Engine/rumble.md): 2 types, 13 functions

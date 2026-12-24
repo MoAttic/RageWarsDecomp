@@ -52,7 +52,6 @@ extern unsigned char g_unreadByte;
 #include "Menu/Items/Batch/batch_symbols.h"
 
 struct MinigunTextLayout;
-struct ParticleContactState;
 struct EffectSystem;
 struct LevelActor;
 struct ParticleKindEntrySets;
@@ -77,35 +76,6 @@ struct ParticleKindEntrySets;
 #include "types.h"
 #include "Common/packed_callback_symbols.h"
 
-/**
- * Collision state of the actor a particle is attached to.
- *
- * @behavior Holds the current actor, the scene vector that starts at offset 8, the draw frame selector at offset 0x14, the mode byte, and the point, material, space and typed hit results with their positions, the surface hit kind, the direction and the hit point.
- */
-typedef struct ParticleAttachmentState {
-    struct LevelActor *current;
-    s32 unusedAfterCurrent;
-    CVector3 origin;
-    union { s32 frame; u8 frameBytes[4]; };
-    char padBeforeMode[0x66];
-    u8 mode;
-    char padAfterMode[0x88 - 0x7F];
-    s32 pointHit;
-    char padAfterPointHit[0x4];
-    CVector3 pointHitPosition;
-    s32 materialHit;
-    CVector3 materialHitPosition;
-    char reservedAC[0x4];
-    s32 surfaceHitKind;
-    s32 spaceHit;
-    CVector3 spaceHitPosition;
-    s32 typedHit;
-    CVector3 typedHitPosition;
-    char padBeforeDirection[0x4];
-    CVector3 direction;
-    char padBeforePoint[0xC];
-    CVector3 point;
-} ParticleAttachmentState;
 
 /**
  * Effect action arguments.
@@ -252,19 +222,8 @@ typedef struct EmitterActionTable {
     struct IntPair params[14]; u16 animation[14], effect[14], sound[14];
 } EmitterActionTable;
 
-/**
- * Shared scratch record of the last particle contact.
- *
- * @behavior Holds where the contact happened, a second point that is the far end of a trail, and the surface normal.
- */
-typedef struct ParticleContactState {
-    CVector3 position;
-    char pad0C[0xD0 - 0xC];
-    CVector3 secondPosition;
-    char padDC[0xE8 - 0xDC];
-    CVector3 normal;
-} ParticleContactState;
-extern struct ParticleContactState g_particleContactState;
+/* The position of the last particle contact: g_currentActorInstance.vec8 under its own linker symbol. */
+extern CVector3 g_particleContactState;
 extern const char g_simpPartModelsIndexText[23];
 extern const char s_simpPartModelText[16];
 extern float g_foreignEffectDistanceScales[3];

@@ -2551,11 +2551,9 @@ Page: [map](../Source/Engine/map.md)
 
 Page: [particle](../Source/Engine/particle.md)
 
-- [particle struct ParticleAttachmentState](../Source/Engine/particle.md#struct-particleattachmentstate): Collision state of the actor a particle is attached to.
 - [particle struct ParticleActionPair](../Source/Engine/particle.md#struct-particleactionpair): Effect action arguments.
 - [particle particleCameraScale](../Source/Engine/particle.md#particlecamerascale): Returns the size scale of a particle seen through a camera. A descriptor with flag 4 scales with distance, ramping between PARTICLE_DEPTH_RAMP_START and PARTICLE_DEPTH_RAMP_END (others use 1), then the result is corrected for the camera's vertical field of view against the 47.5 degree default.
 - [particle struct EmitterActionTable](../Source/Engine/particle.md#struct-emitteractiontable): Per-surface action table of an emitter model.
-- [particle struct ParticleContactState](../Source/Engine/particle.md#struct-particlecontactstate): Shared scratch record of the last particle contact.
 
 ## Include/Engine/rumble.h
 

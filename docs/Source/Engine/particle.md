@@ -8,18 +8,6 @@ Source: `Include/Engine/particle.h`, `Source/Engine/particle.c`
 
 ## Data
 
-### struct ParticleAttachmentState
-
-```c
-struct ParticleAttachmentState
-```
-
-Collision state of the actor a particle is attached to.
-
-Behavior:
-
-- Holds the current actor, the scene vector that starts at offset 8, the draw frame selector at offset 0x14, the mode byte, and the point, material, space and typed hit results with their positions, the surface hit kind, the direction and the hit point.
-
 ### struct ParticleActionPair
 
 ```c
@@ -43,18 +31,6 @@ Per-surface action table of an emitter model.
 Behavior:
 
 - Holds, for each of 14 surface kinds, the action parameters and the animation, effect and sound numbers.
-
-### struct ParticleContactState
-
-```c
-struct ParticleContactState
-```
-
-Shared scratch record of the last particle contact.
-
-Behavior:
-
-- Holds where the contact happened, a second point that is the far end of a trail, and the surface normal.
 
 ## Functions
 
