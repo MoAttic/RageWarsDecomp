@@ -18,15 +18,15 @@ None.
 void Nav_UpdatePatrolRoute(PatrolActor *actor);
 ```
 
-Follows the bot's patrol route: advances the route position on arrival, picks the next goal node and runs steering and the behavior handler.
+Per frame update that patrols a level route, or wanders random nodes when the level has none.
 
 Behavior:
 
-- A patrolling bot walks its route, picks the next goal node on arrival and keeps steering and acting along the way.
+- Starts on route 0 (or -2 for random). Within g_patrolGoalArrivalDistance of the goal node advances the route position, wrapping, then takes the node nearest the next route point or a random node. Follows the route, runs a handler step and steers.
 
 Parameters:
 
-- `actor`: Patrol actor whose bot state is updated.
+- `actor`: Actor whose player holds the patrol bot.
 
 ### Nav_ResetPatrolRouteSelection
 
@@ -34,15 +34,15 @@ Parameters:
 void Nav_ResetPatrolRouteSelection(RouteChaseActor *actor);
 ```
 
-Clears the bot's close attack state and resets its patrol route selection.
+Enter routine of the patrol state.
 
 Behavior:
 
-- The bot forgets its close attack and its patrol route choice, so it picks fresh ones.
+- Zeroes the handler index (0x220) and sets the patrol route (0x224) to -1, so the next update chooses a route again.
 
 Parameters:
 
-- `actor`: Route chase actor whose bot is reset.
+- `actor`: Actor whose player holds the patrol bot.
 
 ---
 

@@ -8,9 +8,9 @@
 
 #if !(defined(VERSION_DE) || defined(VERSION_EU))
 /**
- * Resets the brain's handler index, behavior state and reset flag for target following.
- * @param actor Level actor whose controller owns the brain.
- * @behavior Following a target starts from a clean behavior state.
+ * Enter routine of the target following state (builds other than DE and EU).
+ * @behavior Zeroes handlerIndex, calls Scaled_ResetBehaviorState and then clears behaviorResetFlag.
+ * @param actor Level actor view of the player whose AI controller is reset.
  */
 void Nav_InitTargetFollowing(struct LevelActor *actor) {
     AiController *brain = (AiController *)((Player *)actor->controller)->controller;
@@ -24,9 +24,9 @@ void Nav_InitTargetFollowing(struct LevelActor *actor) {
 #if defined(VERSION_DE)
 
 /**
- * Resets the brain's state and behavior and clears its reset word.
- * @param object Actor whose brain is reset.
- * @behavior Following a target starts over from a clean behavior state.
+ * DE build of the enter routine of the target following state.
+ * @behavior Zeroes the handler index (0x220), calls Scaled_ResetBehaviorState and clears behaviorResetFlag (0x2FC).
+ * @param object Player whose AI controller is reset.
  */
 void Nav_ResetTargetFollowStateDe(void *object) {
     CloseAttackActor *actor = object;
@@ -41,9 +41,10 @@ void Nav_ResetTargetFollowStateDe(void *object) {
 struct AiController;
 
 /**
- * Follows the target's route node, steering along the route and running the behavior handler, or only the handler without a target.
- * @param actorObject Actor whose controller follows its target.
- * @behavior A computer player walks the route to its target and acts as it goes, and without a target it only acts.
+ * Per frame update that follows the target through the navigation graph (all versions except EU).
+ * @behavior Without a target only runs a handler step. Else records the target's current node as the destination
+ * (fallback), follows the route, runs a handler step and steers.
+ * @param actorObject Player view whose AI controller is updated.
  */
 void Nav_UpdateTargetRouteFollow(void *actorObject)
 {
@@ -74,9 +75,9 @@ void Nav_UpdateTargetRouteFollow(void *actorObject)
 #if defined(VERSION_EU)
 
 /**
- * Resets the controller's handler index, behavior state and reset flag.
- * @param pThis Target whose controller is reset.
- * @behavior Following a target starts over from a clean behavior state.
+ * EU build of the enter routine of the target following state.
+ * @behavior Zeroes handlerIndex, calls Scaled_ResetBehaviorState and then clears behaviorResetFlag.
+ * @param pThis Player view whose AI controller is reset.
  */
 void Nav_ResetTargetFollowStateEu(AiTarget *pThis) {
     AiController *controller = pThis->player->controller;
@@ -89,9 +90,10 @@ void Nav_ResetTargetFollowStateEu(AiTarget *pThis) {
 #if defined(VERSION_EU)
 
 /**
- * Follows the target's route node, steering along the route and running the behavior handler, or only the handler without a target.
- * @param pThis Target whose controller follows its target.
- * @behavior A computer player walks the route to its target and acts as it goes, and without a target it only acts.
+ * EU build of the per frame update that follows the target through the navigation graph.
+ * @behavior Without a target only runs a handler step. Else records the target's current node as the destination
+ * (fallback), follows the route, runs a handler step and steers.
+ * @param pThis Player view whose AI controller is updated.
  */
 void Nav_UpdateTargetRouteFollowEu(AiTarget *pThis) {
     AiController *controller = pThis->player->controller;

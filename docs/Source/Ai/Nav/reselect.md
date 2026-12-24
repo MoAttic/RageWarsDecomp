@@ -18,15 +18,15 @@ None.
 void ReselectCloseAttack(void *brainAddress);
 ```
 
-Reconsiders the close attack on one in four calls by choosing a new weighted behavior.
+Now and then changes which combat style the computer player is using.
 
 Behavior:
 
-- About one call in four switches the computer player to a new close attack style.
+- With one chance in four, picks state 3, 4 or 5 from the character's weights, stores it as the combat state and switches to it with Scaled_SetBehaviourState.
 
 Parameters:
 
-- `brainAddress`: AI controller whose attack behavior may change.
+- `brainAddress`: AI controller to update.
 
 ### Reselect_ChooseWeightedAttackBehavior
 
@@ -34,17 +34,17 @@ Parameters:
 s32 Reselect_ChooseWeightedAttackBehavior(WeightSource *weights);
 ```
 
-Picks behavior 3, 4 or 5 at random by the three attack weights.
+Draws one of the three combat behavior states according to a character's weights.
 
 Behavior:
 
-- The caller gets one of three attack styles, chosen at random with odds that follow the weights.
+- Draws from 1 to the sum of the weights using Graphu64_NextRandom. Writes nothing else.
 
 Parameters:
 
-- `weights`: Weight source holding the three weights.
+- `weights`: Three weights, truncated to integers: first for state 5, second for 4, third for 3.
 
-Returns: The chosen behavior, 3 when the weights sum to zero.
+Returns: 3, 4 or 5; 3 when the weights sum to zero.
 
 ---
 

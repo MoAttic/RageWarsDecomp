@@ -11,12 +11,14 @@
 #include "Ai/ai_address_labels.h"
 
 /**
- * Seeds an actor record from its definition: clears its handles, copies the definition bytes into the source actor and sets the health scaled by the scene mask.
- * @param actor Actor record whose handles, health and levels are set.
- * @param def Actor definition, null for defaults.
- * @param position Spawn position, unused.
- * @param source Level actor that receives the render pass, team and spawn byte.
- * @behavior A new actor takes its look and values from its definition and starts without any handles.
+ * Loads an actor record's health and damage related levels from its definition.
+ * @behavior Sets handle and channel to -1, pending to 0, copies the send, first and second bytes to the source's
+ * renderPass, team and spawnSecond, takes health by definition kind 1, 4 or 7 (with sceneMask 8 and 32 adjustments
+ * for kinds 1 and 4), and stores health and maxHealth shifted left 8.
+ * @param actor Actor record to fill.
+ * @param def Actor definition; null keeps the defaults from g_actorDefaultLevelPair.
+ * @param position Unused.
+ * @param source Level actor that receives the three definition bytes.
  */
 void Actor_ApplyActorDefinition(Dest *actor, void *def, CVector3 position, LevelActor *source) {
     s32 send;
@@ -101,11 +103,14 @@ typedef struct ActorSpawnCallbacks {
 } ActorSpawnCallbacks;
 
 /**
- * Builds an actor record from its source level actor: clears it, applies the definition, installs the behaviour tables and seeds positions, scales and indices.
+ * Builds a fresh actor record for a level actor that is spawning.
+ * @behavior Zeroes the record except animation, applies the definition, installs ACTOR_TABLE_A and ACTOR_TABLE_B,
+ * seeds positions, heights, surface, scales and -1 indices, runs onSpawn, and sets count to 1 when source flag
+ * 0x8000000 is set. A definition gate bit 4 snaps positionB0.y to the surface.
  * @param source Level actor the record is built from.
- * @param actor Actor record to initialize.
- * @param callbacks Optional callbacks, its spawn hook runs after the record is built.
- * @behavior A spawned actor is built from its level entry, clean and ready with its definition and handlers.
+ * @param actor Record to initialize.
+ * @param callbacks Optional table; may be null, as may its onSpawn.
+ * @hazard source->definition is dereferenced without a null check.
  */
 void Actor_InitSpawnedActor(LevelActor *source, Dest *actor, ActorSpawnCallbacks *callbacks) {
     void *saved;
@@ -193,10 +198,12 @@ struct CollisionInfo;
 
 
 /**
- * Moves an actor with the platform it stands on by rotating its offset around the platform and applying the move with collision.
- * @param player Level actor standing on the platform.
- * @param motionContext Motion context, unused.
- * @behavior An actor standing on a moving platform is carried along with it, turning around the platform when it turns.
+ * Carries an actor along with the moving and turning object it stands on.
+ * @behavior For a supporting object of definition kind 2, adds its displacement (skipping non upward motion under
+ * motionState 0x1000), rotates the actor about it, adds to yaw, moves with collision while position1 is zeroed, and
+ * calls Triggered_PathMotionNoOp when the object's first byte is 1.
+ * @param player Level actor to carry.
+ * @param motionContext Unused.
  */
 void Actor_ApplySupportingPlatformMotion(LevelActor *player, void *motionContext) {
     CVector3 saved_velocity;
@@ -234,10 +241,13 @@ void Actor_ApplySupportingPlatformMotion(LevelActor *player, void *motionContext
 }
 
 /**
- * Advances an actor's state entry: runs the state callback on a change, picks the animation, scales the frame time and counts finished cycles.
- * @param src Source actor whose animation state is read and set.
- * @param dst Actor state record with the current entry and counters.
- * @behavior An actor's state change runs its start routine and picks the animation, and the animation speed follows the frame time.
+ * Keeps an actor's animation in step with its state entry and counts completed cycles.
+ * @behavior On a state change applies the entry's scale and flags and resolves its animation callback. Otherwise
+ * advances count and flag bit 0. Multiplies the global g_frameElapsedTime by the entry scale and requests the
+ * animation. Does nothing without an entry.
+ * @param src Animated instance to read and drive.
+ * @param dst Actor state record with the entry and counters.
+ * @note The scaled g_frameElapsedTime is not restored here.
  */
 void Actor_UpdateActorStateAnimation(Source110 *src, Dest *dst) {
     StateEntry *entry;
@@ -318,12 +328,15 @@ void Actor_UpdateActorStateAnimation(Source110 *src, Dest *dst) {
 
 
 /**
- * Switches an actor to a state by looking up its entry in the state tables and running the entry's enter callback.
- * @param actor Source actor whose flags and velocity are updated.
- * @param stateController Actor state record that stores the state and entry.
- * @param action State id to switch to.
- * @return 1 when the state is now set, otherwise 0 when no entry matches.
- * @behavior An actor enters the requested state through its tables and runs that state's start routine.
+ * Moves an actor into a new state from its state tables.
+ * @behavior Ignored in world mode 2 (mode 4 sets flag 0x100). Marks the change; for a new state resets stateTimer,
+ * finds the entry, clears animation bits, counters and looping sound, runs its enter callback and zeroes velocity
+ * for entry flag 4.
+ * @param actor Animated instance of the actor.
+ * @param stateController Actor state record.
+ * @param action State id to enter.
+ * @return 1 when the record ends in that state (or world mode is 2), 0 when no entry matches or enter changed it.
+ * @note When no entry matches, state already holds action while entry keeps the previous one.
  */
 s32 Actor_RequestActorState(void *actor, void *stateController, s32 action) {
     struct ActorStateTable *node;

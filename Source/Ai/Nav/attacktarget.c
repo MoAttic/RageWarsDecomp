@@ -6,10 +6,12 @@
 s32 Nav_EvaluateAttackTarget(AiController *brain, s32 index);
 
 /**
- * Fills the brain's candidate list with every other living enemy player, with its distance and attack acceptance.
- * @param brain AI controller whose candidate arrays are filled.
+ * Rebuilds the computer player's list of living enemies.
+ * @behavior Clears the ten candidate slots, then for each of 8 player indices adds every other player with health
+ * above 0 (and another team in team play), with its distance and Nav_EvaluateAttackTarget verdict, and sets
+ * candidateCount.
+ * @param brain AI controller whose candidate arrays are written.
  * @return Always 1.
- * @behavior A computer player lists every living enemy with its distance and whether it may be attacked.
  */
 s32 Nav_CollectEnemyTargets(AiController *brain) {
     s32 i;
@@ -46,11 +48,13 @@ s32 Nav_CollectEnemyTargets(AiController *brain) {
 
 
 /**
- * Scores one attack candidate against distance cutoffs by the angle off the heading and decides whether to accept it.
- * @param brain AI controller that owns the candidate list.
- * @param index Index of the candidate to evaluate.
- * @return 1 when the candidate is accepted, otherwise 0.
- * @behavior A candidate is accepted or rejected by its distance and how far off the heading it lies.
+ * Decides whether a candidate enemy may be attacked and weights its distance.
+ * @behavior Rejects reaction flag 0x20. Range limit depends on bearing (1536, 921.6 or 512 times attack range), and
+ * needs a route relation. A recent attacker (attackedTimer over 450) may be accepted at twice the front limit.
+ * Scales candidateDistances[index] by angle, frag tag bonus, human target and aggression.
+ * @param brain AI controller owning the candidate list.
+ * @param index Candidate slot, 0 to 9, holding a player.
+ * @return 1 when accepted, otherwise 0.
  */
 s32 Nav_EvaluateAttackTarget(AiController *brain, s32 index) {
     Player *target = brain->candidates[index]->player;

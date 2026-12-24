@@ -18,15 +18,17 @@ None.
 void Nav_RunBehaviorHandler(void *aiController);
 ```
 
-Runs the current behavior handler of the brain's state table and advances its handler index when it finishes.
+Runs one step of the handler sequence of the controller's current behavior state.
 
 Behavior:
 
-- The computer player runs the current step of its behavior and moves on to the next step when that one finishes.
+- Resets a state of 14 or more to 0, calls the handler at handlerIndex (wrapping at the null entry), advances the index when it returns nonzero, and zeroes the index if the handler changed the state.
 
 Parameters:
 
-- `aiController`: AI controller whose state selects the handler table.
+- `aiController`: AI controller to run.
+
+Note: The US build reads the sequences from k_playerNavDirectionAndHandlerTable, other builds from g_aiCharacterBehaviorTables.
 
 ### Nav_ResetWheelProbeState
 
@@ -34,15 +36,15 @@ Parameters:
 void Nav_ResetWheelProbeState(struct WheelProbeState *player);
 ```
 
-Resets the probe distance pairs, timer and level of an active wheel probe state.
+Restores the surroundings probe data of a computer player to its initial values.
 
 Behavior:
 
-- The ground probe of a computer player starts over with cleared distances and timer.
+- When the state is non-null and active, sets all 8 entries of both probe arrays to g_behaviorInitialPlayerDistance, clears timer, sets ready to 1 and level to g_behaviorInitialPlayerLevel.
 
 Parameters:
 
-- `player`: Wheel probe state, ignored when null or inactive.
+- `player`: AI controller viewed as wheel probe state; may be null.
 
 ---
 

@@ -5,11 +5,13 @@
 struct CNavData_t;
 
 /**
- * Resets the search state and goal list, adds the goal node and searches a path from the start key.
+ * Runs a fresh path search between two nodes.
+ * @behavior Calls Portal_ResetSearchState, Route_ClearGoalList, Nav_AddGoalNode for goalKey and
+ * Route_SearchPathByKey from startKey. The graph's result field is written only if the goal is reached.
  * @param graph Navigation graph to search.
- * @param startKey Key of the start node.
- * @param goalKey Key of the goal node.
- * @behavior A fresh search runs from the start node to a single goal.
+ * @param startKey Node to start from. MUST name a search node.
+ * @param goalKey Node to reach. MUST name a search node.
+ * @hazard result is not cleared first, so after a failed search it still holds the earlier value.
  */
 void Route_SearchSingleGoalPath(void *graph, s32 startKey, s32 goalKey) {
     Portal_ResetSearchState(graph);
@@ -19,10 +21,12 @@ void Route_SearchSingleGoalPath(void *graph, s32 startKey, s32 goalKey) {
 }
 
 /**
- * Finds the search node with the key in the graph's list and starts the portal path search from it.
- * @param graph Navigation graph whose search node list is read.
- * @param key Key of the node to start from.
- * @behavior A path search starts from the node with the given key.
+ * Runs the path search toward the current goal list from a node given by key.
+ * @behavior Finds the search node with that key and calls Portal_SearchPath, which updates node costs and parents
+ * and writes the reached goal to the graph's result field.
+ * @param graph Navigation graph with goals already added.
+ * @param key Start node key. MUST name a search node.
+ * @hazard A key with no search node passes null to Portal_SearchPath, which dereferences it.
  */
 void Route_SearchPathByKey(void *graph, s32 key) {
     NavigationSearchNode *node = ((CNavData *)graph)->searchNodes.head;
@@ -45,11 +49,13 @@ found:
 }
 
 /**
- * Rebuilds the found path into the output array by following the parent links back from the result node.
- * @param owner Navigation graph holding the search nodes and result key.
- * @param output Array that receives the path keys, filled with -1 first.
- * @param count Capacity of the output array.
- * @behavior The caller gets the found route as a list of nodes in walking order.
+ * Extracts the first steps of the found path from the parent links of the search nodes.
+ * @behavior Fills output with -1, then walks back from the graph's result node and leaves in output the nodes after
+ * the start node in walking order, keeping only the first count of them. A result with no parent is stored alone.
+ * @param owner Navigation graph holding the search nodes and result.
+ * @param output Array of at least count entries.
+ * @param count Capacity of output, at least 1.
+ * @hazard A result that names no search node (such as -1 after a failed search) dereferences a null pointer.
  */
 void Route_ReconstructSearchPath(char *owner, s32 *output, s32 count) {
     s32 i;
@@ -95,12 +101,13 @@ found:
 }
 
 /**
- * Reads the link table byte for the pair of nodes.
- * @param relationTable Navigation graph with the link table.
- * @param sourceNode Index of the source node.
- * @param destinationNode Index of the destination node.
- * @return The relation byte.
- * @behavior The caller learns how two nodes relate in the link table.
+ * Reads the precomputed relation between two navigation nodes.
+ * @behavior Returns the first byte of the links record at sourceNode * m_nNavNodes + destinationNode.
+ * @param relationTable Navigation graph with the node by node link table.
+ * @param sourceNode Source node index.
+ * @param destinationNode Destination node index.
+ * @return The relation byte; 0 means the pair is unrelated.
+ * @hazard Neither index is range checked.
  */
 s32 Route_GetRouteRelation(void *relationTable, s32 sourceNode, s32 destinationNode) {
     CNavData *table = relationTable;
@@ -110,9 +117,9 @@ s32 Route_GetRouteRelation(void *relationTable, s32 sourceNode, s32 destinationN
 }
 
 /**
- * Sets all 64 goal list entries of the navigation graph to -1.
+ * Empties the goal list of the path search.
+ * @behavior Sets all 64 entries of m_nGoalList to -1. The goal fields of the search nodes are not touched.
  * @param cNavData Address of the navigation graph.
- * @behavior The graph has no goals, so the next search must add its own.
  */
 void Route_ClearGoalList(s32 cNavData) {
     CNavData *graph = (CNavData *)cNavData;

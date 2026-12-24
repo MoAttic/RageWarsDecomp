@@ -18,15 +18,15 @@ None.
 void Nav_InitPursuitStrafe(CloseAttackActor *actor);
 ```
 
-Resets the brain's behavior state and rolls a random timer and strafe pattern for a pursuit.
+Enter routine of the pursuit state (DE build).
 
 Behavior:
 
-- A new pursuit starts with a random timer and strafe pattern, so each chase moves a little differently.
+- Zeroes the handler index, calls Scaled_ResetBehaviorState, then rolls timer (12 to 15) and strafe pattern (0 or 1).
 
 Parameters:
 
-- `actor`: Actor whose brain is reset.
+- `actor`: Player whose AI controller is reset.
 
 ### Nav_InitRangedCombat
 
@@ -34,15 +34,15 @@ Parameters:
 void Nav_InitRangedCombat(CloseAttackActor *actor);
 ```
 
-Resets the brain's behavior state and rolls a timer, pattern and distance for ranged combat.
+Enter routine of ranged combat (DE build).
 
 Behavior:
 
-- Ranged combat starts with a random timer, pattern and distance, so each fight plays out a little differently.
+- Zeroes the handler index, calls Scaled_ResetBehaviorState, rolls timer (12 to 15), pattern (0 or 1) and squared preferred distance (360000 to 609999), sets fireTimer to -1 and clears frames and visible.
 
 Parameters:
 
-- `actor`: Actor whose brain is reset.
+- `actor`: Player whose AI controller is reset.
 
 ### Nav_InitCloseCombat
 
@@ -50,15 +50,15 @@ Parameters:
 void Nav_InitCloseCombat(CloseAttackActor *actor);
 ```
 
-Rolls a timer, pattern and distance and resets the behavior state for close combat.
+Enter routine of close combat (DE build).
 
 Behavior:
 
-- Close combat starts with a random timer, pattern and distance, so each fight plays out a little differently.
+- Zeroes the handler index, rolls timer (2 to 5), pattern (0 or 1) and squared preferred distance (10000 to 42399), calls Scaled_ResetBehaviorState, clears frames and visible and sets fireTimer to -1.
 
 Parameters:
 
-- `actor`: Actor whose brain is reset.
+- `actor`: Player whose AI controller is reset.
 
 ### Nav_InitVisiblePursuit
 
@@ -66,15 +66,15 @@ Parameters:
 void Nav_InitVisiblePursuit(CloseAttackActor *actor);
 ```
 
-Resets the brain's behavior state and rolls a random timer and pattern for a visible pursuit.
+Enter routine of the visible target pursuit state (DE build).
 
 Behavior:
 
-- A new pursuit of a visible target starts with a random timer and pattern.
+- Zeroes the handler index, calls Scaled_ResetBehaviorState, then rolls timer (12 to 15) and strafe pattern (0 or 1).
 
 Parameters:
 
-- `actor`: Actor whose brain is reset.
+- `actor`: Player whose AI controller is reset.
 
 ---
 

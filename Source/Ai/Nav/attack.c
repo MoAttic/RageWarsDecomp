@@ -3,10 +3,11 @@
 #include "Reselect/reselect.h"
 
 /**
- * Reselects the close attack while in states 3 to 5, otherwise selects a weighted attack behavior, when the brain has a target.
+ * Rethinks the combat style of a computer player that has a target.
+ * @behavior In states 3 to 5 calls ReselectCloseAttack (changes one time in four); in other states calls
+ * Attack_SelectWeightedAttackBehavior. Does nothing without a target.
  * @param brainAddress AI controller to update.
  * @return Always 1.
- * @behavior A computer player with a target rethinks its close attack while fighting up close, and otherwise picks one.
  */
 s32 UpdateCloseAttack(void *brainAddress) {
     AiController *brain = brainAddress;
@@ -22,9 +23,10 @@ s32 UpdateCloseAttack(void *brainAddress) {
 }
 
 /**
- * Chooses a weighted attack behavior from the actor's attack definition and sets it as the brain's behavior.
- * @param brainAddress AI controller whose actor definition holds the weights.
- * @behavior A computer player picks a random attack style, favoring the styles its character weights higher.
+ * Switches the computer player into a combat state drawn from its character's weights.
+ * @behavior Calls Reselect_ChooseWeightedAttackBehavior on the definition weights, stores the result as the combat
+ * state and applies it with Scaled_SetBehaviourState.
+ * @param brainAddress AI controller to update.
  */
 void Attack_SelectWeightedAttackBehavior(void *brainAddress) {
     s32 selectedBehavior;
