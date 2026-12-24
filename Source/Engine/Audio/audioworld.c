@@ -2076,8 +2076,8 @@ void AudioWorld_RecyclePendingSoundsByTrack(AudioPendingSoundListOwner *listNode
 /**
  * Discards the pending sounds whose flags match a mask.
  *
- * @behavior Moves matching nodes from the channel set's free link list to its active link list.
- * @param set Channel set holding both lists.
+ * @behavior Moves matching nodes from the pending list (the set's free link) to the unused list (its active link).
+ * @param set Channel set of the pending sound pool.
  * @param matchingFlags Flag mask.
  */
 void AudioWorld_RecyclePendingSoundsByFlags(ChannelSet *set, s32 matchingFlags) {

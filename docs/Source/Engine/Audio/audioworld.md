@@ -1312,11 +1312,11 @@ Discards the pending sounds whose flags match a mask.
 
 Behavior:
 
-- Moves matching nodes from the channel set's free link list to its active link list.
+- Moves matching nodes from the pending list (the set's free link) to the unused list (its active link).
 
 Parameters:
 
-- `set`: Channel set holding both lists.
+- `set`: Channel set of the pending sound pool.
 - `matchingFlags`: Flag mask.
 
 ### AudioWorld_HasPendingSoundWithKey
