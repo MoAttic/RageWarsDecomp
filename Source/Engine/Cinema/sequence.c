@@ -13,9 +13,9 @@
 /* CCINEMA_RESETSEQUENCECONTEXT.CPP */
 
 /**
- * Clears the cinema sequence state.
+ * Returns the cinema sequence state to idle.
  *
- * @behavior Zeroes every field of the sequence state, sets its target, resource and request ids and two reserved slots to -1, then resets the cinema viewport and the message count.
+ * @behavior Zeroes the resource, callback, timing, fade, request and position fields of the sequence state, sets targetD8, resourceDC, requestE0 and the first two reserved elements to -1, then resets the view rectangle to the whole HUD viewport and the message count to 0. The loaded track record and the message text are not cleared.
  */
 void CCinema_ResetSequenceContext(void)
 {
@@ -79,9 +79,9 @@ void CCinema_ResetSequenceContext(void)
 #include "Menu/track_angles.h"
 
 /**
- * Starts the cinema scene of the current sequence once.
+ * Starts the scene of the current cinema sequence once.
  *
- * @behavior Does nothing when the sequence already started. When a track is pending it resets the lead player's controller motion and weapon spin and the message pools and the rumble pool. When a new target id is set it finds the nearest placed object and loads the level resources for it. It then records whether any track request is pending, marks the sequence started with no target left, and copies the stored view rectangle into the active camera.
+ * @behavior Returns when the sequence already started. For a pending track it resets the lead player's controller motion and weapon spin, gathers the cameras' screen messages and frees the rumble nodes. A new target id other than the active one loads that target's level resources. It then records the track request state, marks the sequence started, clears the target id and copies the stored view rectangle into the first gameplay camera.
  */
 void CCinema_EnterSequenceScene(void) {
     Vec3Words origin;
@@ -134,9 +134,9 @@ void CCinema_EnterSequenceScene(void) {
 }
 
 /**
- * Loads the track the sequence state has pending.
+ * Loads the track the sequence state has pending and advances it one step.
  *
- * @behavior Returns 0 when no track is pending. Otherwise it loads the track sequence and clears the pending id. An active sequence steps its time by the frame time unless it is paused, enters the scene once the start time is reached, and loops or holds at the clip end. The track item events then run.
+ * @behavior With resourceDC at -1 it does nothing. Otherwise it loads that track sequence and clears the id. An active unpaused sequence adds the scaled frame time, enters the scene past its start time and, past its clip end, wraps when looping or holds there. The track item events then run.
  * @return 1 when a pending track was processed, otherwise 0.
  */
 s32 CCinema_ProcessPendingTrack(void) {
@@ -183,7 +183,8 @@ s32 CCinema_ProcessPendingTrack(void) {
 /**
  * Advances the current cinema sequence once per new frame.
  *
- * @behavior Runs once per frame. When CCinema_ProcessPendingTrack has no track to load, an active unpaused sequence steps its time by the frame time, starts the scene past its start time, and loops or holds at its end, then the track item events run. A fading sequence loses twice the fade step and, once below -0.5, stops fading and, if active, runs its initialize and close steps and releases its resource. Otherwise an active, unpaused, non-looping sequence with the game not busy or paused fires its completion callback past its end time and, past its clip end, releases its resource and fires its close callback. An active sequence finally marks channel 10 active.
+ * @behavior Returns when this frame was already updated. With no track to load it steps an active unpaused sequence and runs the track item events. A fade that drops below -0.5 closes the sequence and releases its resource. Otherwise a non-looping sequence with the game not busy or paused fires its completion callback past the end time and, past the clip end, releases its resource and fires its close callback. An active sequence sets the resource activity state to 10.
+ * @note CCinema_ProcessPendingTrack is called again between the steps, so a track requested by a callback loads in the same frame.
  */
 void CCinema_UpdateSequence(void) {
     Shared_MenuContext *record;
@@ -285,7 +286,7 @@ void CCinema_UpdateSequence(void) {
 /**
  * Draws the queued cinema messages as centered lines of text.
  *
- * @behavior Draws nothing when no message is queued. Otherwise it scales the text to the screen size, starting at y 180 on tall screens and y 110 on short ones. The first line uses the lead scale and the following lines use the following scale, each 26 pixels apart, with a one pixel text shadow.
+ * @behavior Draws nothing when no message is queued. Otherwise it sets up text rendering, sets the HUD text shadow offset to one pixel and draws the lines from y 180 on screens taller than 222 lines and y 110 otherwise, 26 scaled pixels apart. The first line and the later lines use different text scales. It changes the HUD text scale.
  */
 void CCinema_DrawMessages(void)
 {
@@ -355,11 +356,12 @@ void CCinema_DrawMessages(void)
 /**
  * Requests a track and registers what to run when it is reached.
  *
- * @behavior Requests the track by key. When the sequence state already holds that request id, it stores the two callbacks to run later. Otherwise it runs the context callback with the sequence state and then the completion callback at once, each when given.
+ * @behavior Requests the track by key. When the sequence state then holds that key, it stores both callbacks for the track load to pick up. Otherwise it at once calls the context callback with the sequence state and then the completion callback, each when given.
  * @param requestId Track request key.
  * @param requestContextCallback Callback that takes the sequence state, or 0.
  * @param completionCallback Callback with no arguments, or 0.
- * @return Result of the track request.
+ * @return The result of Track_RequestTrackByKey: the state's target id, or 0 when cinema playback is off.
+ * @hazard A stored context callback becomes the close callback, which CCinema_UpdateSequence calls with no argument.
  */
 s32 CCinema_RequestTrackWithCallbacks(s32 requestId, ContextCallback requestContextCallback, VoidCallback completionCallback) {
     s32 result;

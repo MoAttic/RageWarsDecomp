@@ -11,38 +11,29 @@
 
 /* INSTHDR.CPP */
 
-/* Returns a player's body lean on the ground: a controlled player on an accepted floor (Region_TestPolygonSlopeFlag) that
- * is not held (flag 1) nor in states 1 or 2 computes a tilt toward the floor normal from Region_GetNodeNormal_Insthdr by
- * three eighths of its slope (at most 25 degrees), which the body tilt from Gobjinst_BuildActorDirectionTilt then replaces,
- * and leans along its heading by three quarters of the ground slope ahead from CPlane_GetSlopeAngle (at most 25),
- * blending lean and tilt halfway through Graphu64_InterpolateQuaternionWithLinearFallback; other players take Gobjinst_BuildActorDirectionTilt's tilt, and
- * objects without a floor or held players get the identity. The sine is kept in g_turretAimSine. */
 
 /**
- * Reads the held flag of a player.
- * @param obj Actor to read.
- * @return The held flag, or 0 when the actor is not a player.
+ * Reads the held flag of a player actor.
+ *
+ * @behavior Returns flag 0x1 for a kind 1 actor and 0 for any other. Writes nothing.
+ * @param obj Actor record.
+ * @return 1 when the held flag is set on a player actor, otherwise 0.
  */
 static inline s32 is_held(char *obj) {
     return (((LevelActor *)obj)->kind != 1) ? 0 : (((LevelActor *)(obj))->flags & 1);
 }
 
-/* Plays a sound effect for an actor at a position: snaps the position to the nearest registered emitter
- * in g_navigationGraph when there is one, draws a random direction and (except for sound 0xBD7) scales it to a
- * velocity of 409.6, then starts the sound through SetN64_SpawnModelEffect on g_modelEffectPool with the actor's id and
- * the given volume. */
 
 /* Callers write the lean through a pointer (the MIPS hidden result pointer); a native host cannot call a
  * struct-returning function that way, so the host entry takes the pointer and the body stays by value. */
 /**
- * Builds the rotation that tilts an actor to the ground slope.
+ * Builds the rotation that tilts an actor to the ground.
  *
- * @behavior Returns the identity when the actor has no model, is held, has motion state bits 3 set, or is a
- *    player on a sloped polygon. A player actor otherwise measures the slope along its facing, clamps it at 25
- *    and scales it, builds a lean quaternion from it and returns the halfway blend with the direction tilt.
- *    Other actors return the direction tilt.
- * @param obj Actor to build for.
- * @return The ground rotation.
+ * @behavior Identity without a ground polygon, when held, for a player with motion state bits 3, or for a controlled player (flags 0x300000) on a wall polygon. A controlled player otherwise gets the halfway blend of the direction tilt and a lean of three quarters of the slope along its yaw. Others get the direction tilt. It writes g_turretAimSine.
+ * @param obj Actor record.
+ * @return The ground rotation quaternion.
+ * @bug The slope from CPlane_GetSlopeAngle is in radians but is capped at 25.0, so the intended 25 degree limit on the lean never applies.
+ * @note A tilt toward the floor normal is computed and then overwritten by the direction tilt.
  */
 CQuatern Insthdr_BuildActorGroundRotation(char *obj) {
     CVector3 normal;
@@ -111,15 +102,14 @@ CQuatern Insthdr_BuildActorGroundRotation(char *obj) {
 }
 
 /**
- * Plays a sound from the nearest graph point to a position.
+ * Spawns a model effect for an actor at the navigation graph point nearest a position.
  *
- * @behavior Finds the nearest navigation graph point and builds a request with the position and the actor's
- *    model as owner. It derives a direction from the point, scales it to a velocity unless the sound is 3031,
- *    and spawns the model effect with the sound and volume.
- * @param actor Actor that owns the sound.
- * @param pos Position of the sound.
- * @param sound Sound id.
- * @param volume Volume of the sound.
+ * @behavior Finds the graph point nearest pos and spawns the effect there, or at pos when there is none, in g_modelEffectPool, owned by the actor's ground polygon. The velocity is a zero direction scaled by 409.6.
+ * @param actor Actor record.
+ * @param pos World position to search from.
+ * @param sound Model id of the effect to spawn.
+ * @param volume Initial lifetime of the effect in fifteenths of a second.
+ * @bug For model id 3031 the velocity is passed to the spawn without having been set.
  */
 void Insthdr_PlayActorGraphSound(void *actor, CVector3 pos, s32 sound, f32 volume) {
     CVector3 up;
@@ -148,10 +138,10 @@ void Insthdr_PlayActorGraphSound(void *actor, CVector3 pos, s32 sound, f32 volum
 }
 
 /**
- * Reset three byte-sized fields.
+ * Resets the three render index bytes of an instance.
  *
- * @behavior Sets byte 3 to -1 and bytes 1 and 2 to 0.
- * @param prop Instance bytes.
+ * @behavior Writes -1 to byte 3 and 0 to bytes 1 and 2.
+ * @param prop Instance record of at least 4 bytes.
  */
 void Insthdr_ResetInstanceRenderIndices(signed char *prop) {
     prop[3] = -1;
@@ -160,11 +150,11 @@ void Insthdr_ResetInstanceRenderIndices(signed char *prop) {
 }
 
 /**
- * Reads flag 0x20 of the actor's model.
+ * Reads definition property flag 0x20 of an actor.
  *
- * @behavior Returns the flag for an owner of kind 1 or 4 and zero for other kinds.
- * @param actorStorage Actor record.
- * @return The flag bit, or 0.
+ * @behavior Masks the flag word at definition offset 0x14 with 0x20 for a kind 1 or 4 definition. Writes nothing.
+ * @param actorStorage Actor record with a non-null definition.
+ * @return 0x20 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 s32 Insthdr_GetSharedModelFlag20(void *actorStorage)
 {
@@ -181,11 +171,11 @@ s32 Insthdr_GetSharedModelFlag20(void *actorStorage)
 }
 
 /**
- * Reads flag 0x40 of the actor's model.
+ * Reads definition property flag 0x40 of an actor.
  *
- * @behavior Returns the flag for an owner of kind 1 or 4 and zero for other kinds.
- * @param actorStorage Actor record.
- * @return The flag bit, or 0.
+ * @behavior Masks the flag word at definition offset 0x14 with 0x40 for a kind 1 or 4 definition. Writes nothing.
+ * @param actorStorage Actor record with a non-null definition.
+ * @return 0x40 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 s32 Insthdr_GetSharedModelFlag40(void *actorStorage)
 {
@@ -206,11 +196,11 @@ s32 Insthdr_GetSharedModelFlag40(void *actorStorage)
 }
 
 /**
- * Reads property flag 1 of the actor's definition.
+ * Reads definition property flag 0x1 of an actor.
  *
- * @behavior Returns bit 1 of the flag word at offset 0x14 for a kind 1 definition and 0 otherwise.
- * @param other Actor record.
- * @return The flag bit, or 0.
+ * @behavior Masks the flag word at definition offset 0x14 with 0x1 for a kind 1 definition. Writes nothing.
+ * @param other Actor record with a non-null definition.
+ * @return 0x1 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 int Insthdr_GetModelPropertyFlag1(void *other) {
     Actor_u1 *actor = other;
@@ -227,11 +217,11 @@ int Insthdr_GetModelPropertyFlag1(void *other) {
 }
 
 /**
- * Reads property flag 2 of the actor's definition.
+ * Reads definition property flag 0x2 of an actor.
  *
- * @behavior Returns bit 2 of the flag word at offset 0x14 for a kind 1 definition and 0 otherwise.
- * @param actorStorage Actor record.
- * @return The flag bit, or 0.
+ * @behavior Masks the flag word at definition offset 0x14 with 0x2 for a kind 1 definition. Writes nothing.
+ * @param actorStorage Actor record with a non-null definition.
+ * @return 0x2 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 int Insthdr_GetModelPropertyFlag2(void *actorStorage) {
     Actor_u1 *actor = actorStorage;
@@ -248,11 +238,11 @@ int Insthdr_GetModelPropertyFlag2(void *actorStorage) {
 }
 
 /**
- * Reads flag 0x80 of the actor's model.
+ * Reads definition property flag 0x80 of an actor.
  *
- * @behavior Returns the flag for an owner of kind 1 or 4 and zero for other kinds.
- * @param actorStorage Actor record.
- * @return The flag bit, or 0.
+ * @behavior Masks the flag word at definition offset 0x14 with 0x80 for a kind 1 or 4 definition. Writes nothing.
+ * @param actorStorage Actor record with a non-null definition.
+ * @return 0x80 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 s32 Insthdr_GetSharedModelFlag80(void *actorStorage)
 {
@@ -273,11 +263,11 @@ s32 Insthdr_GetSharedModelFlag80(void *actorStorage)
 }
 
 /**
- * Reads flag 0x100 of the actor's model.
+ * Reads definition property flag 0x100 of an actor.
  *
- * @behavior Returns the flag for an owner of kind 1 or 4 and zero for other kinds.
- * @param actorStorage Actor record.
- * @return The flag bit, or 0.
+ * @behavior Masks the flag word at definition offset 0x14 with 0x100 for a kind 1 or 4 definition. Writes nothing.
+ * @param actorStorage Actor record with a non-null definition.
+ * @return 0x100 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 s32 Insthdr_GetSharedModelFlag100(void *actorStorage)
 {
@@ -294,11 +284,11 @@ s32 Insthdr_GetSharedModelFlag100(void *actorStorage)
 }
 
 /**
- * Reads property flag 0x200 of the actor's definition.
+ * Reads definition property flag 0x200 of an actor.
  *
- * @behavior Returns bit 0x200 of the flag word at offset 0x14 for a kind 1 definition and 0 otherwise.
- * @param actorStorage Actor record.
- * @return The flag bit, or 0.
+ * @behavior Masks the flag word at definition offset 0x14 with 0x200 for a kind 1 definition. Writes nothing.
+ * @param actorStorage Actor record with a non-null definition.
+ * @return 0x200 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 int Insthdr_GetModelPropertyFlag200(void *actorStorage) {
     Actor_u1 *actor = actorStorage;
@@ -315,11 +305,11 @@ int Insthdr_GetModelPropertyFlag200(void *actorStorage) {
 }
 
 /**
- * Tests the territory flag of the actor's model.
+ * Reads territory flag 0x10 of an actor.
  *
- * @behavior Returns flag 0x10 for an owner of kind 1 or 4 and zero for other kinds.
- * @param actorStorage Actor record.
- * @return The flag bit, or 0.
+ * @behavior Masks the flag word at definition offset 0x14 with 0x10 for a kind 1 or 4 definition. Writes nothing.
+ * @param actorStorage Actor record with a non-null definition.
+ * @return 0x10 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 s32 Insthdr_HasActorTerritory(void *actorStorage)
 {
@@ -340,12 +330,11 @@ s32 Insthdr_HasActorTerritory(void *actorStorage)
 }
 
 /**
- * Tests whether a kind 11 definition is enabled for the current mode.
+ * Tells whether a kind 11 actor is enabled for the current game mode.
  *
- * @behavior For definitions of kind 11 it returns the definition's flag 1 in local mode and 1 otherwise. Other
- *    kinds return 0.
- * @param actorStorage Actor record.
- * @return Nonzero when enabled.
+ * @behavior For a kind 11 definition it reads g_gameSettings.local and, when set, the definition's flag 0x1. Writes nothing.
+ * @param actorStorage Actor record with a non-null definition.
+ * @return For kind 11, flag 0x1 when the local setting is on and 1 when off; 0 for other kinds.
  */
 s32 Insthdr_IsKindElevenEnabledForLocalMode(void *actorStorage) {
     void *actorDefinition;
@@ -360,11 +349,11 @@ s32 Insthdr_IsKindElevenEnabledForLocalMode(void *actorStorage) {
 }
 
 /**
- * Reads collision flag 1 of the actor's definition.
+ * Reads definition collision option 0x1 of an actor.
  *
- * @behavior Returns bit 1 of the collision flag word at offset 0x4C for a kind 1 definition and 0 otherwise.
- * @param actorStorage Actor record.
- * @return The flag bit, or 0.
+ * @behavior Masks the collision option word at definition offset 0x4C with 0x1 for a kind 1 definition. Writes nothing.
+ * @param actorStorage Actor record with a non-null definition.
+ * @return 0x1 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 int Insthdr_GetModelCollisionFlag1(void *actorStorage) {
     Actor_u1 *actor = actorStorage;
@@ -381,12 +370,11 @@ int Insthdr_GetModelCollisionFlag1(void *actorStorage) {
 }
 
 /**
- * Tests whether an actor is inactive or has collision option 2.
+ * Tells whether an actor is a kind 11, or a kind 1 that is inactive or has collision option 0x2.
  *
- * @behavior A kind 11 definition returns 1. A kind 1 definition returns 1 when the actor is inactive or has
- *    collision option 2. Other kinds return 0.
- * @param actor Actor to test.
- * @return 1 or 0.
+ * @behavior Reads the definition kind, the actor's active field and the collision options. Writes nothing.
+ * @param actor Actor with a non-null definition.
+ * @return 1 for a kind 11 definition, or a kind 1 definition with active at or below 0 or option 0x2; otherwise 0.
  */
 s32 Insthdr_IsInactiveOrCollisionOption2(LevelActor *actor) {
     void *definition = actor->definition;
@@ -410,12 +398,11 @@ s32 Insthdr_IsInactiveOrCollisionOption2(LevelActor *actor) {
 }
 
 /**
- * Tests whether an actor is inactive or has collision option 4.
+ * Tells whether a kind 1 actor is inactive or has collision option 0x4.
  *
- * @behavior For a kind 1 definition it returns 1 when the actor is inactive or the definition has collision
- *    option 4. Other kinds return 0.
- * @param actor Actor to test.
- * @return 1 or 0.
+ * @behavior Reads the definition kind, the actor's active field and the collision options. Writes nothing.
+ * @param actor Actor with a non-null definition.
+ * @return 1 for a kind 1 definition with active at or below 0 or option 0x4 set; otherwise 0.
  */
 s32 Insthdr_IsInactiveOrCollisionOption4(void *actor) {
     ModelBlend *modelBlend;
@@ -433,11 +420,11 @@ s32 Insthdr_IsInactiveOrCollisionOption4(void *actor) {
 }
 
 /**
- * Reads collision flag 8 of the actor's definition.
+ * Reads definition collision option 0x8 of an actor.
  *
- * @behavior Returns bit 8 of the collision flag word at offset 0x4C for a kind 1 definition and 0 otherwise.
- * @param actorStorage Actor record.
- * @return The flag bit, or 0.
+ * @behavior Masks the collision option word at definition offset 0x4C with 0x8 for a kind 1 definition. Writes nothing.
+ * @param actorStorage Actor record with a non-null definition.
+ * @return 0x8 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 int Insthdr_GetModelCollisionFlag8(void *actorStorage) {
     Actor_u1 *actor = actorStorage;
@@ -454,12 +441,11 @@ int Insthdr_GetModelCollisionFlag8(void *actorStorage) {
 }
 
 /**
- * Tests whether an actor is inactive or has collision option 0x800.
+ * Tells whether a kind 1 actor is inactive or has collision option 0x800.
  *
- * @behavior For a kind 1 definition it returns 1 when the actor is inactive or the definition has collision
- *    option 0x800. Other kinds return 0.
- * @param actor Actor to test.
- * @return 1 or 0.
+ * @behavior Reads the definition kind, the actor's active field and the collision options. Writes nothing.
+ * @param actor Actor with a non-null definition.
+ * @return 1 for a kind 1 definition with active at or below 0 or option 0x800 set; otherwise 0.
  */
 s32 Insthdr_IsInactiveOrCollisionOption800(LevelActor *actor) {
     ModelBlend *definition;
@@ -477,12 +463,11 @@ s32 Insthdr_IsInactiveOrCollisionOption800(LevelActor *actor) {
 }
 
 /**
- * Reads collision flag 0x1000 of the actor's definition.
+ * Reads definition collision option 0x1000 of an actor.
  *
- * @behavior Returns bit 0x1000 of the collision flag word at offset 0x4C for a kind 1 definition and 0
- *    otherwise.
- * @param actorStorage Actor record.
- * @return The flag bit, or 0.
+ * @behavior Masks the collision option word at definition offset 0x4C with 0x1000 for a kind 1 definition. Writes nothing.
+ * @param actorStorage Actor record with a non-null definition.
+ * @return 0x1000 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 s32 Insthdr_GetModelCollisionFlag1000(void *actorStorage)
 {
@@ -506,12 +491,11 @@ s32 Insthdr_GetModelCollisionFlag1000(void *actorStorage)
 }
 
 /**
- * Tests whether an actor is inactive or has collision option 0x10.
+ * Tells whether a kind 1 actor is inactive or has collision option 0x10.
  *
- * @behavior For a kind 1 definition it returns 1 when the actor is inactive or the definition has collision
- *    option 0x10. Other kinds return 0.
- * @param actor Actor to test.
- * @return 1 or 0.
+ * @behavior Reads the definition kind, the actor's active field and the collision options. Writes nothing.
+ * @param actor Actor with a non-null definition.
+ * @return 1 for a kind 1 definition with active at or below 0 or option 0x10 set; otherwise 0.
  */
 s32 Insthdr_IsInactiveOrCollisionOption10(LevelActor *actor) {
     ModelBlend *definition;
@@ -529,11 +513,11 @@ s32 Insthdr_IsInactiveOrCollisionOption10(LevelActor *actor) {
 }
 
 /**
- * Reads collision flag 0x20 of the actor's definition.
+ * Reads definition collision option 0x20 of an actor.
  *
- * @behavior Returns bit 0x20 of the collision flag word at offset 0x4C for a kind 1 definition and 0 otherwise.
- * @param actorStorage Actor record.
- * @return The flag bit, or 0.
+ * @behavior Masks the collision option word at definition offset 0x4C with 0x20 for a kind 1 definition. Writes nothing.
+ * @param actorStorage Actor record with a non-null definition.
+ * @return 0x20 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 int Insthdr_GetModelCollisionFlag20(void *actorStorage) {
     Actor_u1 *actor = actorStorage;
@@ -550,12 +534,11 @@ int Insthdr_GetModelCollisionFlag20(void *actorStorage) {
 }
 
 /**
- * Reads collision flag 0x200 of the actor's definition.
+ * Reads definition collision option 0x200 of an actor.
  *
- * @behavior Returns bit 0x200 of the collision flag word at offset 0x4C for a kind 1 definition and 0
- *    otherwise.
- * @param actorStorage Actor record.
- * @return The flag bit, or 0.
+ * @behavior Masks the collision option word at definition offset 0x4C with 0x200 for a kind 1 definition. Writes nothing.
+ * @param actorStorage Actor record with a non-null definition.
+ * @return 0x200 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 s32 Insthdr_GetModelCollisionFlag200(void *actorStorage)
 {
@@ -575,12 +558,11 @@ s32 Insthdr_GetModelCollisionFlag200(void *actorStorage)
 }
 
 /**
- * Reads collision flag 0x400 of the actor's definition.
+ * Reads definition collision option 0x400 of an actor.
  *
- * @behavior Returns bit 0x400 of the collision flag word at offset 0x4C for a kind 1 definition and 0
- *    otherwise.
- * @param actorStorage Actor record.
- * @return The flag bit, or 0.
+ * @behavior Masks the collision option word at definition offset 0x4C with 0x400 for a kind 1 definition. Writes nothing.
+ * @param actorStorage Actor record with a non-null definition.
+ * @return 0x400 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 int Insthdr_GetModelCollisionFlag400(void *actorStorage) {
     Actor_u1 *actor = actorStorage;
@@ -597,12 +579,11 @@ int Insthdr_GetModelCollisionFlag400(void *actorStorage) {
 }
 
 /**
- * Reads collision flag 0x2000 of the actor's definition.
+ * Reads definition collision option 0x2000 of an actor.
  *
- * @behavior Returns bit 0x2000 of the collision flag word at offset 0x4C for a kind 1 definition and 0
- *    otherwise.
- * @param actorStorage Actor record.
- * @return The flag bit, or 0.
+ * @behavior Masks the collision option word at definition offset 0x4C with 0x2000 for a kind 1 definition. Writes nothing.
+ * @param actorStorage Actor record with a non-null definition.
+ * @return 0x2000 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 s32 Insthdr_GetModelCollisionFlag2000(void *actorStorage)
 {
@@ -628,12 +609,11 @@ s32 Insthdr_GetModelCollisionFlag2000(void *actorStorage)
 }
 
 /**
- * Reads collision flag 0x4000 of the actor's definition.
+ * Reads definition collision option 0x4000 of an actor.
  *
- * @behavior Returns bit 0x4000 of the collision flag word at offset 0x4C for a kind 1 definition and 0
- *    otherwise.
- * @param actorStorage Actor record.
- * @return The flag bit, or 0.
+ * @behavior Masks the collision option word at definition offset 0x4C with 0x4000 for a kind 1 definition. Writes nothing.
+ * @param actorStorage Actor record with a non-null definition.
+ * @return 0x4000 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 int Insthdr_GetModelCollisionFlag4000(void *actorStorage) {
     Actor_u1 *actor = actorStorage;
@@ -652,12 +632,11 @@ int Insthdr_GetModelCollisionFlag4000(void *actorStorage) {
 /* INSTHDR_GETACTORSHADOWRADIUS.CPP */
 
 /**
- * Return the vertical offset selected by the actor's current state.
+ * Returns the shadow radius of an actor according to its definition kind.
  *
- * @behavior Selects the radius field of the definition by its kind and returns the default shadow radius for
- *    kinds that have none.
- * @param actor Actor to read.
- * @return The shadow radius.
+ * @behavior Kinds 11, 1 and 5 read a definition field. Kind 2 gives the shape height, or a constant when the shape mode is 0. Kind 8 gives its radius, or a constant when flag 0x1 is set. Writes nothing.
+ * @param actor Actor with a non-null definition.
+ * @return The radius in world units; g_defaultActorShadowRadius for other kinds.
  */
 f32 InstHdr_GetActorShadowRadius(Actor_u1 *actor) {
     Resource_u1 *state;
@@ -708,12 +687,11 @@ f32 InstHdr_GetActorShadowRadius(Actor_u1 *actor) {
 }
 
 /**
- * Returns the height of an inactive actor.
+ * Returns the definition height used for an actor by interaction and inactivity code.
  *
- * @behavior Kind 11 returns its inactive height, kinds 1 and 4 return the height at offset 0x34 and others
- *    return 0.
- * @param actor Actor to read.
- * @return The height.
+ * @behavior Kind 11 reads its kind11InactiveHeight and kinds 1 and 4 read inactiveHeight. Writes nothing.
+ * @param actor Actor with a non-null definition.
+ * @return The height in world units, or 0 for other kinds.
  */
 f32 InstHdr_GetInactiveActorHeight(Actor_u1 *actor) {
     Resource_u1 *resource = actor->resource;
@@ -731,12 +709,11 @@ f32 InstHdr_GetInactiveActorHeight(Actor_u1 *actor) {
 }
 
 /**
- * Returns the height offset of an actor's base.
+ * Returns the height offset of an actor above its base.
  *
- * @behavior Kind 1 actors return their eye height. A kind 0 definition returns its base value and others return
- *    0.
+ * @behavior Reads the eye height of a kind 1 actor, else the base offset of a kind 0 definition. Writes nothing.
  * @param actorStorage Actor record.
- * @return The offset.
+ * @return The offset in world units, or 0.
  */
 f32 InstHdr_GetActorBaseOffset(void *actorStorage) {
     Resource_u1 *nested;
@@ -754,12 +731,11 @@ typedef struct MeasureObject MeasureObject;
 #include "Engine/Instance/insthdr_layouts.h"
 
 /**
- * Returns the reach of an actor.
+ * Returns the reach of an actor according to its definition kind.
  *
- * @behavior Reads the reach value from the definition by its kind. A player kind 11 actor that is redirected
- *    measures the redirect target instead. A kind 2 actor reads a packed value from its model resource.
- * @param object Actor to read.
- * @return The reach.
+ * @behavior Kinds 11, 1, 4 and 5 read a definition field. A kind 11 controlled player actor with a redirect actor is measured as that actor instead. Otherwise a kind 2 actor expands the packed half float of its model resource. Writes nothing.
+ * @param object Actor record with a non-null definition.
+ * @return The reach in world units, or 0.
  */
 f32 InstHdr_GetActorReach(MeasureObject *object) {
     MeasureDefinition *definition;
@@ -789,11 +765,11 @@ f32 InstHdr_GetActorReach(MeasureObject *object) {
 
 
 /**
- * Return a nested float field when the nested record type is one, else zero.
+ * Returns the float at offset 0x50 of a kind 1 definition.
  *
- * @behavior Returns the value for kind 1 and 0 for other kinds.
- * @param object Actor record.
- * @return The value.
+ * @behavior Reads the definition kind and its typeOneValue field. Writes nothing.
+ * @param object Actor with a non-null definition.
+ * @return The field for kind 1, otherwise 0.
  */
 float InstHdr_GetTypeOneResourceValue50(void *object) {
     Actor_u1 *actor = object;
@@ -805,11 +781,11 @@ float InstHdr_GetTypeOneResourceValue50(void *object) {
 }
 
 /**
- * Return a nested float field when the nested record type is one, else zero.
+ * Returns the territory radius of an actor.
  *
- * @behavior Returns the radius for kind 1 and 0 for other kinds.
- * @param object Actor record.
- * @return The radius.
+ * @behavior Reads territoryRadius of a kind 1 definition. Writes nothing.
+ * @param object Actor with a non-null definition.
+ * @return The radius for kind 1, otherwise 0.
  */
 float InstHdr_GetActorTerritoryRadius(void *object) {
     Actor_u1 *actor = object;
@@ -821,13 +797,13 @@ float InstHdr_GetActorTerritoryRadius(void *object) {
 }
 
 /**
- * Projects a position onto the ground of an actor's region.
+ * Drops a position onto the plane of the actor's ground polygon.
  *
- * @behavior Copies the x and z of the position with a zero height through InstHdr_CopyActorPositionAndModel,
- *    then sets the height from the polygon at that point.
- * @param actor Actor whose region is used.
- * @param position Source position.
- * @param positionOut Receives the projected position.
+ * @behavior Writes x and z of the position to the output, then sets its y from the ground polygon at that point.
+ * @param actor Actor whose ground polygon is used.
+ * @param position Source CVector3.
+ * @param positionOut Receives the projected CVector3.
+ * @note Without a ground polygon the y is Region_GetPolygonHeight's missing-polygon value.
  */
 void InstHdr_ProjectPositionToActorGround(void *actor, void *position, void *positionOut) {
     CVector3 *source = position;
@@ -843,11 +819,11 @@ void InstHdr_ProjectPositionToActorGround(void *actor, void *position, void *pos
 }
 
 /**
- * Return the item value when the item kind is 1, else 0.
+ * Returns the actor a kind 1 actor is attached to.
  *
- * @behavior Returns the value pointer as an integer for kind 1 and 0 otherwise.
- * @param actorStorage Instance record.
- * @return The value.
+ * @behavior Reads the attached pointer of a kind 1 record. Writes nothing.
+ * @param actorStorage Actor record.
+ * @return The pointer as an integer for kind 1, otherwise 0.
  */
 int InstHdr_GetTypeOneItemValue(void *actorStorage) {
     Shared_CollisionActor *item = actorStorage;
@@ -858,11 +834,11 @@ int InstHdr_GetTypeOneItemValue(void *actorStorage) {
 }
 
 /**
- * Return the low three mode bits when the record type is one.
+ * Returns the motion state bits of a player actor.
  *
- * @behavior Returns the low three bits of the motion state for kind 1 actors and 0 otherwise.
+ * @behavior Reads the low three bits of motionState for a kind 1 actor. Writes nothing.
  * @param levelActor Actor record.
- * @return The motion state bits.
+ * @return 0 to 7; 0 for other actor kinds.
  */
 int InstHdr_GetActorMotionState(void *levelActor) {
     LevelActor *actor = levelActor;
@@ -873,12 +849,12 @@ int InstHdr_GetActorMotionState(void *levelActor) {
 }
 
 /**
- * Returns the ground height of an actor.
+ * Returns the ground height under an actor.
  *
- * @behavior Returns the ground y for kind 1 actors and the actor's own y otherwise.
- * @param actor Actor to read.
+ * @behavior Reads groundY of a kind 1 actor and the actor's own y otherwise. Writes nothing.
+ * @param actor Actor record.
  * @param unusedFlag Unused.
- * @return The height.
+ * @return The world height.
  */
 f32 InstHdr_GetActorGroundHeight(Shared_CollisionActor *actor, s32 unusedFlag)
 {
@@ -897,12 +873,12 @@ f32 InstHdr_GetActorGroundHeight(Shared_CollisionActor *actor, s32 unusedFlag)
 }
 
 /**
- * Select one of two float fields according to the leading byte.
+ * Returns the ground height used to place an actor's shadow.
  *
- * @behavior Returns the ground y for kind 1 actors and the actor's own y otherwise.
- * @param object Actor to read.
+ * @behavior Reads groundY of a kind 1 actor and the actor's own y otherwise. Writes nothing.
+ * @param object Actor record.
  * @param mode Unused.
- * @return The height.
+ * @return The world height.
  */
 float InstHdr_GetShadowGroundHeight(Shared_CollisionActor *object, s32 mode) {
     if (object->type != 1) {
@@ -912,11 +888,11 @@ float InstHdr_GetShadowGroundHeight(Shared_CollisionActor *object, s32 mode) {
 }
 
 /**
- * Returns the item value when it is enabled.
+ * Returns the actor a kind 1 actor is attached to, when its flags enable it.
  *
- * @behavior Returns the value pointer when the record has kind 1, a value and flags 1 or 2, and null otherwise.
- * @param item Instance record.
- * @return The value, or null.
+ * @behavior Reads the kind, attached pointer and flags of the record. Writes nothing.
+ * @param item Actor record.
+ * @return The attached actor for kind 1 with flag 0x1 or 0x2 set, otherwise null.
  */
 void *InstHdr_GetEnabledItemValue(Shared_CollisionActor *item) {
     if (item->type == 1 && item->attached != 0 && (item->flags & 3) != 0) {
@@ -934,11 +910,11 @@ struct ActorTargetOffsetResult {
 };
 
 /**
- * Returns the offset of an actor's aim target.
+ * Returns how far a player actor has moved from its motion state position.
  *
- * @behavior For kind 1 actors it computes the target offset and copies its vector. Others get a zero vector.
- * @param player Actor record.
- * @param vector Receives the offset vector.
+ * @behavior For a kind 1 actor it writes the actor position minus the position saved in its motion state. Others get a zero vector.
+ * @param player Actor record; byte 0 is its kind.
+ * @param vector Receives the CVector3 offset.
  */
 void InstHdr_GetActorTargetOffset(u8 *player, void *vector) {
     struct ActorTargetOffsetResult offset;
@@ -954,11 +930,12 @@ void InstHdr_GetActorTargetOffset(u8 *player, void *vector) {
 }
 
 /**
- * Returns the height of an actor's aim target.
+ * Returns how far a player actor has turned from its motion state heading.
  *
- * @behavior For kind 1 actors it computes the target offset and returns its height. Others return 0.
- * @param player Actor record.
- * @return The height.
+ * @behavior For a kind 1 actor it subtracts the value saved at offset 0x60 of the motion state from the actor heading. Writes nothing.
+ * @param player Actor record; byte 0 is its kind.
+ * @return The heading difference for kind 1, otherwise 0.
+ * @note The name says height, but the value is a yaw difference; platform motion adds it to the rider yaw.
  */
 f32 InstHdr_GetActorTargetHeight(u8 *player) {
     struct ActorTargetOffsetResult offset;
@@ -970,11 +947,11 @@ f32 InstHdr_GetActorTargetHeight(u8 *player) {
 }
 
 /**
- * Return the low three mode bits when the record type is one.
+ * Returns the low motion state bits of a player actor.
  *
- * @behavior Returns the low three bits of the motion state for kind 1 actors and 0 otherwise.
+ * @behavior Reads the low three bits of motionState for a kind 1 actor. Writes nothing.
  * @param levelActor Actor record.
- * @return The motion flag bits.
+ * @return 0 to 7; 0 for other actor kinds.
  */
 int InstHdr_GetActorMotionFlags(void *levelActor) {
     LevelActor *actor = levelActor;
@@ -984,17 +961,15 @@ int InstHdr_GetActorMotionFlags(void *levelActor) {
     return 0;
 }
 
-/* Returns the float of the entry Scene_GetModelRecordByIndexPointer finds in g_world_AchieveUpdateresultsscreen for an object's
-   key at 0x14, when the key's flag halfword at 2 has bit 0 set; zero otherwise. */
 
 /**
- * Copies a position and the actor's model.
+ * Returns a position together with the actor's ground polygon.
  *
- * @behavior Writes the position and the actor's model to the outputs. The two mode arguments are not used.
- * @param levelActor Actor whose model is copied.
+ * @behavior Writes the position and the actor's ground polygon to the outputs.
+ * @param levelActor Actor whose ground polygon is read.
  * @param t Position to copy.
  * @param positionOut Receives the position.
- * @param modelOut Receives the model.
+ * @param modelOut Receives the ground polygon pointer, or 0.
  * @param positionMode Unused.
  * @param modelMode Unused.
  */
@@ -1006,11 +981,11 @@ void InstHdr_CopyActorPositionAndModel(struct LevelActor *levelActor, CVector3 t
 }
 
 /**
- * Finds the model record of an actor.
+ * Finds the world record of the ground polygon an actor stands on.
  *
- * @behavior Returns the world's model record for the actor's model, or 0 without a model.
+ * @behavior Looks up the record indexed by the first halfword of the ground polygon in g_world. Writes nothing.
  * @param actorStorage Actor record.
- * @return The model record address, or 0.
+ * @return The record address, or 0 without a ground polygon.
  */
 int InstHdr_FindActorModelEntry(void *actorStorage) {
     int actorModel = ((LevelActor *)actorStorage)->model;
@@ -1022,12 +997,11 @@ int InstHdr_FindActorModelEntry(void *actorStorage) {
 }
 
 /**
- * Returns a scalar of the surface's model record.
+ * Returns the scalar of the world record under an actor.
  *
- * @behavior When the surface key has flag 1 it looks up the model record and returns its scalar. Otherwise it
- *    returns 0.
- * @param object Surface key view.
- * @return The scalar, or 0.
+ * @behavior When the ground polygon has flag 0x1 it looks up its world record and reads the scalar at offset 0x20. Writes nothing.
+ * @param object Actor whose surface is read.
+ * @return The scalar, or 0 without a surface, flag or record.
  */
 f32 InstHdr_GetModelRecordValue20(struct Shared_PoseActor *object) {
     struct ModelBlend *entry;
@@ -1042,22 +1016,22 @@ f32 InstHdr_GetModelRecordValue20(struct Shared_PoseActor *object) {
 }
 
 /**
- * Return zero as the actor float value for callers that need no value.
+ * Constant float stub for callers that need no value.
  *
- * @behavior Always returns 0.0.
- * @return Zero.
+ * @behavior Returns 0.0 and has no side effects.
+ * @return Always 0.0.
  */
 float InstHdr_ReturnUnusedActorFloat(void) {
     return 0.0f;
 }
 
 /**
- * Returns the distance from the actor's surface to the highest triangle vertex.
+ * Returns how far the highest vertex of the ground triangle is above the actor.
  *
- * @behavior Takes the highest height of the three vertices of the ground triangle and subtracts the actor's
- *    base surface height.
- * @param actor Actor with a ground triangle.
- * @return The offset.
+ * @behavior Takes the highest of the three vertex heights and subtracts the actor y. Writes nothing.
+ * @param actor Actor with a ground polygon.
+ * @return Highest vertex height minus actor y.
+ * @hazard A null ground polygon is dereferenced.
  */
 f32 InstHdr_GetActorTriangleTopOffset(void *actor) {
     f32 previousVertexHeight;
@@ -1078,12 +1052,12 @@ f32 InstHdr_GetActorTriangleTopOffset(void *actor) {
 }
 
 /**
- * Returns the distance from the actor's surface to the lowest triangle vertex.
+ * Returns how far the actor is above the lowest vertex of the ground triangle.
  *
- * @behavior Takes the lowest height of the three vertices of the ground triangle and subtracts it from the
- *    actor's base surface height.
- * @param actor Actor with a ground triangle.
- * @return The offset.
+ * @behavior Takes the lowest of the three vertex heights and subtracts it from the actor y. Writes nothing.
+ * @param actor Actor with a ground polygon.
+ * @return Actor y minus lowest vertex height.
+ * @hazard A null ground polygon is dereferenced.
  */
 f32 InstHdr_GetActorTriangleBottomOffset(void *actor) {
     f32 previousVertexHeight;
@@ -1104,11 +1078,11 @@ f32 InstHdr_GetActorTriangleBottomOffset(void *actor) {
 }
 
 /**
- * Tests flag 1 of a kind 1 actor.
+ * Tells whether a player actor is held.
  *
- * @behavior Returns 0 for other kinds, otherwise bit 1 of the actor flags.
+ * @behavior Reads flag 0x1 of a kind 1 actor. Writes nothing.
  * @param actorStorage Actor record.
- * @return The flag bit, or 0.
+ * @return 1 when the flag is set on a kind 1 actor, otherwise 0.
  */
 s32 InstHdr_HasTypeOneFlagOne(void *actorStorage)
 {
@@ -1128,9 +1102,9 @@ s32 InstHdr_HasTypeOneFlagOne(void *actorStorage)
 /**
  * Returns the type id of an actor.
  *
- * @behavior Kind 1 actors return their type. Others return the model id for their model index from the world.
+ * @behavior Reads the type of a kind 1 actor, else looks up the model id at the actor's model index in g_world. Writes nothing.
  * @param prop Actor record.
- * @return The type id.
+ * @return The type or model id.
  */
 int InstHdr_GetActorType(void *prop) {
     if (((LevelActor *)prop)->kind == 1) {
@@ -1140,11 +1114,11 @@ int InstHdr_GetActorType(void *prop) {
 }
 
 /**
- * Return the selected record field, or negative one for another type.
+ * Returns the motion index of a player actor.
  *
- * @behavior Returns the motion index for kind 1 actors and -1 otherwise.
+ * @behavior Reads motionIndex of a kind 1 actor. Writes nothing.
  * @param record Actor record.
- * @return The motion index, or -1.
+ * @return The motion index, or -1 for other actor kinds.
  */
 int InstHdr_GetActorMotionIndex(void *record) {
     int result = -1;
@@ -1155,43 +1129,42 @@ int InstHdr_GetActorMotionIndex(void *record) {
 }
 
 /**
- * Return zero without reading the owner passed by projectile contact handling.
+ * Constant status stub asked about a particle owner.
  *
- * @behavior Always returns 0.
+ * @behavior Returns 0 without reading the owner.
  * @param owner Unused.
- * @return Zero.
+ * @return Always 0.
  */
 int InstHdr_ReturnUnusedActorStatus(void *owner) {
     return 0;
 }
 
 /**
- * Return zero.
+ * Second constant status stub.
  *
- * @behavior Always returns 0.
- * @return Zero.
+ * @behavior Returns 0 and has no side effects.
+ * @return Always 0.
  */
 int InstHdr_ReturnUnusedActorStatusAlternate(void) {
     return 0;
 }
 
 /**
- * Return the empty (zero) result for callers that need no value.
+ * Constant query stub for callers that need no value.
  *
- * @behavior Always returns 0.
- * @return Zero.
+ * @behavior Returns 0 and has no side effects.
+ * @return Always 0.
  */
 int InstHdr_ReturnUnusedActorQuery(void) {
     return 0;
 }
 
 /**
- * Return whether this object is active for its current behavior class.
+ * Tells whether an actor casts a shadow.
  *
- * @behavior Player controlled kind 1 actors cast one. Otherwise the definition kinds 1, 2, 5, 8 and 9 do and
- *    the rest do not.
- * @param actor Actor record.
- * @return 1 or 0.
+ * @behavior A controlled player actor (kind 1 with flags 0x300000) casts one, as do definition kinds 1, 2, 5, 8 and 9. Writes nothing.
+ * @param actor Actor with a non-null definition.
+ * @return 1 when it casts a shadow, otherwise 0.
  */
 s32 InstHdr_CanActorCastShadow(void *actor) {
     if (((LevelActor *)actor)->kind == 1) {
@@ -1212,12 +1185,11 @@ s32 InstHdr_CanActorCastShadow(void *actor) {
 }
 
 /**
- * Tests whether an actor has motion hooks that are enabled.
+ * Tells whether a player actor has motion hooks to run.
  *
- * @behavior Returns 0 unless the actor is kind 1 with flag 0x2000. It returns 0 when the hooks record has flag
- *    0x10000 and 1 otherwise.
+ * @behavior Requires a kind 1 actor with flag 0x2000. A hooks record with flag 0x10000 disables them; a missing record does not. Writes nothing.
  * @param actor Actor record.
- * @return 1 or 0.
+ * @return 1 when enabled, otherwise 0.
  */
 s32 InstHdr_HasEnabledMotionHooks(void *actor) {
     if (((LevelActor *)actor)->kind != 1) {
@@ -1237,15 +1209,13 @@ s32 InstHdr_HasEnabledMotionHooks(void *actor) {
     return 1;
 }
 
-/* Reports whether an actor's current state counts as active: states 1 and 5 always do, and state 11 does for a live mirrored actor whose controller flag is set or for which Cinema_IsSequenceInWindow agrees. */
 
 /**
- * Tests whether an actor's controller is active.
+ * Tells whether an actor currently counts as active by its definition kind.
  *
- * @behavior Definition kinds 1 and 5 are always active. Kind 11 is active for a kind 1 player actor whose
- *    controller is enabled or during a cinema sequence. Other kinds are not.
- * @param actor Actor record.
- * @return 1 or 0.
+ * @behavior Kinds 1 and 5 always do. Kind 11 does for a controlled player actor whose controller is enabled or while a cinema sequence is in its time window. Writes nothing.
+ * @param actor Actor record with a non-null definition.
+ * @return 1 when active, otherwise 0.
  */
 s32 InstHdr_IsActorControllerActive(char *actor)
 {
@@ -1269,33 +1239,33 @@ s32 InstHdr_IsActorControllerActive(char *actor)
 }
 
 /**
- * Return bit two of the nested state word.
+ * Tells whether an actor's definition asks for ground rotation.
  *
- * @behavior Returns bit 2 of the definition flags.
- * @param object Actor record.
- * @return 1 or 0.
+ * @behavior Extracts bit 0x4 of the definition flags. Writes nothing.
+ * @param object Actor with a non-null definition.
+ * @return 1 when the bit is set, otherwise 0.
  */
 unsigned int InstHdr_UsesGroundRotation(char *object) {
     return (((struct NavigationTrack *)((LevelActor *)object)->definition)->flags >> 2) & 1;
 }
 
 /**
- * Report whether the object pointed to equals one.
+ * Tells whether an actor's definition is of kind 1.
  *
- * @behavior Compares the definition kind with 1.
- * @param actor Actor record.
- * @return 1 or 0.
+ * @behavior Compares the definition kind with 1. Writes nothing.
+ * @param actor Actor with a non-null definition.
+ * @return 1 for kind 1, otherwise 0.
  */
 int InstHdr_IsDefinitionKindOne(LevelActor *actor) {
     return actor->definition->kind == 1;
 }
 
 /**
- * Tests whether an actor uses the default definition handling.
+ * Tells whether an actor's definition kind gets the default handling.
  *
- * @behavior Returns 0 for definition kinds 1, 4, 9 and 11 and 1 for all others.
- * @param source Actor record.
- * @return 1 or 0.
+ * @behavior Reads the definition kind. Writes nothing.
+ * @param source Actor with a non-null definition.
+ * @return 0 for definition kinds 1, 4, 9 and 11, otherwise 1.
  */
 int InstHdr_UsesDefaultDefinitionHandling(LevelActor *source) {
     switch (source->definition->kind) {

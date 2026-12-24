@@ -45,7 +45,7 @@ Behavior:
 Parameters:
 
 - `list`: Intrusive list.
-- `node`: Node to push.
+- `node`: Node to push; it MUST NOT already be linked into the list.
 
 ### List_AppendIntrusive
 
@@ -62,7 +62,7 @@ Behavior:
 Parameters:
 
 - `list`: Intrusive list.
-- `node`: Node to append.
+- `node`: Node to append; it MUST NOT already be linked into the list.
 
 Returns: The new count.
 
@@ -81,8 +81,8 @@ Behavior:
 Parameters:
 
 - `list`: Intrusive list.
-- `anchorNode`: Address of a node in the list.
-- `insertedNode`: Address of the node to insert.
+- `anchorNode`: Address of the anchor; it MUST be a non-null node of the list.
+- `insertedNode`: Address of the node to insert; it MUST NOT already be linked into the list.
 
 ### List_InsertAfterIntrusive
 
@@ -99,8 +99,8 @@ Behavior:
 Parameters:
 
 - `list`: Intrusive list.
-- `anchorNode`: Address of a node in the list.
-- `insertedNode`: Address of the node to insert.
+- `anchorNode`: Address of the anchor; it MUST be a non-null node of the list.
+- `insertedNode`: Address of the node to insert; it MUST NOT already be linked into the list.
 
 ### List_RemoveIntrusive
 
@@ -117,7 +117,7 @@ Behavior:
 Parameters:
 
 - `list`: Intrusive list.
-- `node`: Node to remove.
+- `node`: Node to remove; it MUST be linked into the list, which is not checked. Its own links are left as they were.
 
 ### List_DropIntrusiveHead
 
@@ -125,15 +125,17 @@ Parameters:
 void List_DropIntrusiveHead(IntrusiveList *list);
 ```
 
+Pointer hazard: The new head's prev link still points at the dropped node, and dropping the only node leaves the tail pointing at it.
+
 Drops the head node of an intrusive list.
 
 Behavior:
 
-- The head's successor becomes the head and the count falls by one. The dropped node's links are left as they were.
+- The head's successor becomes the head and the count falls by one. No link inside any node is changed.
 
 Parameters:
 
-- `list`: Intrusive list.
+- `list`: Intrusive list; it MUST NOT be empty.
 
 ### List_DropIntrusiveTail
 
@@ -141,15 +143,17 @@ Parameters:
 void List_DropIntrusiveTail(IntrusiveList *list);
 ```
 
+Pointer hazard: The new tail's next link still points at the dropped node, and dropping the only node leaves the head pointing at it.
+
 Drops the tail node of an intrusive list.
 
 Behavior:
 
-- The tail's predecessor becomes the tail and the count falls by one. The dropped node's links are left as they were.
+- The tail's predecessor becomes the tail and the count falls by one. No link inside any node is changed.
 
 Parameters:
 
-- `list`: Intrusive list.
+- `list`: Intrusive list; it MUST NOT be empty.
 
 ### List_UnlinkIntrusiveNode
 
@@ -157,12 +161,16 @@ Parameters:
 static inline void List_UnlinkIntrusiveNode(IntrusiveList *owner, void *node);
 ```
 
-Detaches a node from its neighbours and from the head and tail of its list, and counts it out.
+Detaches a node from its neighbours and from the ends of its list, and counts it out.
+
+Behavior:
+
+- Joins the node's neighbours, moves the head or tail off the node when it was one of them, and lowers the count by one. The node's own links are left as they were.
 
 Parameters:
 
 - `owner`: List that holds the node.
-- `node`: Node to detach.
+- `node`: Node to detach; it MUST be linked into the list.
 
 ### List_MoveIntrusiveToHead
 

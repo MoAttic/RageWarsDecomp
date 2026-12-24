@@ -28,7 +28,7 @@ void List_InitializeIntrusive(IntrusiveList *list, s32 prevOffset, s32 nextOffse
  *
  * @behavior Links the node before the current head, or as the only node of an empty list, and raises the count by one.
  * @param list Intrusive list.
- * @param node Node to push.
+ * @param node Node to push; it MUST NOT already be linked into the list.
  */
 void List_PrependIntrusive(void *list, void *node) {
     IntrusiveList *owner = list;
@@ -51,7 +51,7 @@ void List_PrependIntrusive(void *list, void *node) {
  *
  * @behavior Links the node after the current tail, or as the only node of an empty list, and raises the count by one.
  * @param list Intrusive list.
- * @param node Node to append.
+ * @param node Node to append; it MUST NOT already be linked into the list.
  * @return The new count.
  */
 s32 List_AppendIntrusive(IntrusiveList *list, void *node) {
@@ -75,8 +75,8 @@ s32 List_AppendIntrusive(IntrusiveList *list, void *node) {
  *
  * @behavior Links the inserted node before the anchor, or at the head when the anchor has no predecessor. The count rises by one.
  * @param list Intrusive list.
- * @param anchorNode Address of a node in the list.
- * @param insertedNode Address of the node to insert.
+ * @param anchorNode Address of the anchor; it MUST be a non-null node of the list.
+ * @param insertedNode Address of the node to insert; it MUST NOT already be linked into the list.
  */
 void List_InsertBeforeIntrusive(void *list, s32 anchorNode, s32 insertedNode) {
     IntrusiveList *owner = (IntrusiveList *)list;
@@ -114,8 +114,8 @@ void List_InsertBeforeIntrusive(void *list, s32 anchorNode, s32 insertedNode) {
  *
  * @behavior Links the inserted node after the anchor, or at the tail when the anchor has no successor. The count rises by one.
  * @param list Intrusive list.
- * @param anchorNode Address of a node in the list.
- * @param insertedNode Address of the node to insert.
+ * @param anchorNode Address of the anchor; it MUST be a non-null node of the list.
+ * @param insertedNode Address of the node to insert; it MUST NOT already be linked into the list.
  */
 void List_InsertAfterIntrusive(void *list, s32 anchorNode, s32 insertedNode) {
     IntrusiveList *owner = (IntrusiveList *)list;
@@ -153,7 +153,7 @@ void List_InsertAfterIntrusive(void *list, s32 anchorNode, s32 insertedNode) {
  *
  * @behavior Joins the node's neighbours to each other, moves the head or tail off the node when it was one of them, and lowers the count by one.
  * @param list Intrusive list.
- * @param node Node to remove.
+ * @param node Node to remove; it MUST be linked into the list, which is not checked. Its own links are left as they were.
  */
 void List_RemoveIntrusive(void *list, void *node) {
     IntrusiveList *owner = list;
@@ -181,8 +181,9 @@ void List_RemoveIntrusive(void *list, void *node) {
 /**
  * Drops the head node of an intrusive list.
  *
- * @behavior The head's successor becomes the head and the count falls by one. The dropped node's links are left as they were.
- * @param list Intrusive list.
+ * @behavior The head's successor becomes the head and the count falls by one. No link inside any node is changed.
+ * @param list Intrusive list; it MUST NOT be empty.
+ * @hazard The new head's prev link still points at the dropped node, and dropping the only node leaves the tail pointing at it.
  */
 void List_DropIntrusiveHead(IntrusiveList *list) {
     list->head = LinkAt(list->head, list->nextOffset);
@@ -192,8 +193,9 @@ void List_DropIntrusiveHead(IntrusiveList *list) {
 /**
  * Drops the tail node of an intrusive list.
  *
- * @behavior The tail's predecessor becomes the tail and the count falls by one. The dropped node's links are left as they were.
- * @param list Intrusive list.
+ * @behavior The tail's predecessor becomes the tail and the count falls by one. No link inside any node is changed.
+ * @param list Intrusive list; it MUST NOT be empty.
+ * @hazard The new tail's next link still points at the dropped node, and dropping the only node leaves the head pointing at it.
  */
 void List_DropIntrusiveTail(IntrusiveList *list) {
     list->tail = LinkAt(list->tail, list->prevOffset);
@@ -201,9 +203,11 @@ void List_DropIntrusiveTail(IntrusiveList *list) {
 }
 
 /**
- * Detaches a node from its neighbours and from the head and tail of its list, and counts it out.
+ * Detaches a node from its neighbours and from the ends of its list, and counts it out.
+ *
+ * @behavior Joins the node's neighbours, moves the head or tail off the node when it was one of them, and lowers the count by one. The node's own links are left as they were.
  * @param owner List that holds the node.
- * @param node Node to detach.
+ * @param node Node to detach; it MUST be linked into the list.
  */
 static inline void List_UnlinkIntrusiveNode(IntrusiveList *owner, void *node) {
     void *previous = LinkAt(node, owner->prevOffset);

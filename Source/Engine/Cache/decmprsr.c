@@ -9,9 +9,9 @@
 /**
  * Creates and starts the resource load worker thread.
  *
- * @behavior Creates the worker's 128-slot request queue, fills its stack with the thread id as a pattern, creates the thread at the idle priority and starts it.
- * @param worker Worker record to start.
- * @param id Thread id.
+ * @behavior Creates the worker's 128-slot request queue, fills its 4096-byte stack with the low byte of the thread id, creates the thread at the idle priority and starts it.
+ * @param worker Worker record to start; it MUST stay allocated while the thread runs.
+ * @param id Thread id, also used as the stack fill pattern.
  */
 void Cache_StartResourceLoadWorker(ResourceLoadWorker *worker, s32 id) {
     osCreateMesgQueue(&worker->requests, worker->messages, 128);
@@ -24,10 +24,11 @@ void Cache_StartResourceLoadWorker(ResourceLoadWorker *worker, s32 id) {
 /**
  * Runs a resource request on the worker and waits for it.
  *
- * @behavior Gives the request a private reply queue, raises the worker to the busy priority, puts the request at the front of the worker queue, and blocks until the worker replies.
+ * @behavior Gives the request a private reply queue, sets g_resourceLoadPriorityBoost to 2, raises the worker to the busy priority, puts the request at the front of the worker queue, and blocks until the worker replies.
  * @param worker Worker that runs the request.
- * @param message Request to run.
+ * @param message Request to run; its replyQueue field is overwritten.
  * @return Always 1.
+ * @hazard The request keeps a pointer to a reply queue on this stack frame after the call returns.
  */
 s32 Cache_SubmitResourceLoadAndWait(ResourceLoadWorker *worker, ResourceLoadRequest *message) {
     OSMesgQueue completionQueue;
@@ -65,6 +66,7 @@ s32 Cache_TrySubmitResourceLoad(ResourceLoadWorker *worker, ResourceRequest *req
  * @behavior While requests remain queued it raises the worker to the busy priority, then drops it back to the idle priority.
  * @param resourceLoadWorker Worker to drain.
  * @return No meaningful value. The function ends without a return statement.
+ * @note Only the queued count is tested, so a request already taken off the queue is not waited for by this test.
  */
 s32 Cache_WaitForResourceLoads(ResourceLoadWorker *resourceLoadWorker) {
     if (resourceLoadWorker->requests.validCount != 0) {

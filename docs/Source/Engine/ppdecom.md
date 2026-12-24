@@ -18,16 +18,16 @@ None.
 void CResource_UnpackRequest(s32 argument, s32 request);
 ```
 
-Dispatch callback of a resource request.
+Dispatch callback that unpacks a loaded resource request on the load worker.
 
 Behavior:
 
-- Unpacks the loaded request, which is the second argument, without retaining the uncompressed source.
+- Passes the request handle to Ppdecom_UnpackResource without retaining an uncompressed source, which may allocate a new block and release the loaded one. The result is discarded.
 
 Parameters:
 
-- `argument`: Callback argument, unused.
-- `request`: Handle of the loaded request.
+- `argument`: Dispatch argument, unused.
+- `request`: Resource handle of the loaded request, carried as an integer.
 
 ### Ppdecom_UnpackResource
 
@@ -35,18 +35,22 @@ Parameters:
 s32 Ppdecom_UnpackResource(void **handle, s32 retainUncompressed);
 ```
 
-Unpacks or copies a loaded resource into an allocated block and installs it.
+Pointer hazard: When the allocation fails the handle is still replaced, with a null block, so the loaded payload is released and the handle MUST NOT be dereferenced.
+
+Unpacks or copies a loaded resource into a new block and installs it in its handle.
 
 Behavior:
 
-- A payload that starts with the RNC magic is decoded with method 1 or 2 into a block sized by its decoded byte count. Other payloads are copied byte for byte unless retainUncompressed is set, which leaves them in place. The new block then replaces the old one.
+- A payload that starts with the RNC magic is decoded with method 1 or 2 into a new block of its decoded byte count. Another payload is copied byte for byte into a new block, or left untouched when retainUncompressed is nonzero. Except in that last case the handle is replaced through Cache_ReplaceResourceBlock, which releases the old node.
 
 Parameters:
 
 - `handle`: Resource handle, pointing at the loaded payload.
-- `retainUncompressed`: Nonzero pins the decoded block and keeps an uncompressed payload as is.
+- `retainUncompressed`: Nonzero allocates the decoded block pinned and keeps an uncompressed payload as is.
 
 Returns: 1 on success, 0 when no block could be allocated.
+
+Note: An RNC method other than 1 or 2 decodes nothing, yet the new block is installed and 1 is returned.
 
 ---
 

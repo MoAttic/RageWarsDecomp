@@ -36,11 +36,13 @@ Parameters:
 s32 Rumble_TestActorStateBit(Shared_World *worldState, void *actorPointer);
 ```
 
-Tests the saved state bit of an actor, found by its index in the world's actor array. Actors flagged 0x80000 and pointers outside the array have no bit and return 0.
+Original bug: Gobjinst_InitializePlacedActor calls this before the actor is initialized, so the 0x80000 flag read here is whatever the storage held.
+
+Tests the saved state bit of an actor, found by its index in the world's actor array.
 
 Behavior:
 
-- Reads the actor's bit from the saved level state bytes of the world.
+- Reads the actor's bit from the saved level state bytes of the world's current level. Actors flagged 0x80000 and pointers outside the actor array have no bit and give 0. It writes nothing.
 
 Parameters:
 
@@ -48,8 +50,6 @@ Parameters:
 - `actorPointer`: Actor whose bit is tested.
 
 Returns: 1 when the actor's bit is set, otherwise 0.
-
-Note: Retail bug: Gobjinst_InitializePlacedActor calls this before the actor is initialized, so the flags read here are whatever the storage held.
 
 ---
 

@@ -76,13 +76,13 @@ Returns the total size of a pack.
 
 Behavior:
 
-- Reads the pack base and size through SetN64_GetPackBaseAndSize and returns the size.
+- Reads the pack size through SetN64_GetPackBaseAndSize. Writes nothing.
 
 Parameters:
 
-- `bitSet`: Pack directory.
+- `bitSet`: Pack directory: a count word followed by byte offsets from the pack start.
 
-Returns: The pack size in bytes.
+Returns: The offset stored after the last section, which is the size in bytes.
 
 ### SetN64_GetPackSection
 
@@ -90,16 +90,16 @@ Returns: The pack size in bytes.
 void *SetN64_GetPackSection(void *table, s32 index);
 ```
 
-Return the byte address named by an indexed word offset from the base.
+Returns the address of a pack section.
 
 Behavior:
 
-- Reads the offset in the directory entry at the index and adds it to the pack address.
+- Adds the stored offset of the section to the pack address. Writes nothing.
 
 Parameters:
 
-- `table`: Pack directory.
-- `index`: Section index.
+- `table`: Pack directory: a count word followed by byte offsets from the pack start.
+- `index`: Section index, not checked against the count.
 
 Returns: Address of the section.
 
@@ -109,17 +109,17 @@ Returns: Address of the section.
 s32 SetN64_GetSizedPackSection(s32 packAddress, s32 sectionIndex, s32 *sectionSizeOut);
 ```
 
-Returns a section of a pack and its size.
+Returns the address and size of a section of a loaded pack.
 
 Behavior:
 
-- Computes the size as the next entry offset minus the entry offset and returns the pack address plus the entry offset.
+- Takes the size as the next offset minus the section offset.
 
 Parameters:
 
-- `packAddress`: Pack address.
-- `sectionIndex`: Section index.
-- `sectionSizeOut`: Receives the section size.
+- `packAddress`: Address of the pack directory.
+- `sectionIndex`: Section index, not checked against the count.
+- `sectionSizeOut`: Receives the section size in bytes.
 
 Returns: Address of the section.
 
@@ -133,12 +133,12 @@ Returns the size of a pack section.
 
 Behavior:
 
-- Returns the next entry offset minus the entry offset of the section.
+- Subtracts the section offset from the next offset. Writes nothing.
 
 Parameters:
 
-- `table`: Pack directory.
-- `index`: Section index.
+- `table`: Pack directory: a count word followed by byte offsets from the pack start.
+- `index`: Section index, not checked against the count.
 
 Returns: The section size in bytes.
 
@@ -148,19 +148,19 @@ Returns: The section size in bytes.
 int SetN64_GetDirectoryEntry(int *directory, int bankOffset, int level);
 ```
 
-Add an indexed word from the first argument to the second argument.
+Rebases a directory entry onto another address.
 
 Behavior:
 
-- Adds the offset stored in the entry at the level to the bank offset.
+- Adds the offset of the entry to the bank offset. Writes nothing.
 
 Parameters:
 
-- `directory`: Directory.
-- `bankOffset`: Base offset.
+- `directory`: Pack directory: a count word followed by byte offsets from the pack start.
+- `bankOffset`: Address of the pack data, for example in ROM.
 - `level`: Entry index.
 
-Returns: The resolved offset.
+Returns: The bank offset plus the entry offset.
 
 ### SetN64_LocatePackSection
 
@@ -168,20 +168,20 @@ Returns: The resolved offset.
 s32 SetN64_LocatePackSection(void *directory, s32 bankOffset, s32 sectionIndex, s32 *sectionSizeOut);
 ```
 
-Locates a section of a pack in a bank and returns its size.
+Locates a section of a pack whose data lies at another address than its directory.
 
 Behavior:
 
-- Computes the size from the neighbouring entry offsets and returns the bank offset plus the entry offset.
+- Takes the size from the neighbouring offsets and rebases the section offset.
 
 Parameters:
 
-- `directory`: Pack directory.
-- `bankOffset`: Base offset.
-- `sectionIndex`: Section index.
-- `sectionSizeOut`: Receives the section size.
+- `directory`: Loaded copy of the pack directory.
+- `bankOffset`: Address of the pack data.
+- `sectionIndex`: Section index, not checked against the count.
+- `sectionSizeOut`: Receives the section size in bytes.
 
-Returns: Offset of the section.
+Returns: The bank offset plus the section offset.
 
 ### SetN64_GetPackSectionOffsetAndSize
 
@@ -193,15 +193,15 @@ Returns the offset and size of a pack section.
 
 Behavior:
 
-- Computes the size from the neighbouring entry offsets and returns the entry offset.
+- Takes the size from the neighbouring offsets.
 
 Parameters:
 
-- `directoryAddress`: Directory address.
-- `sectionIndex`: Section index.
-- `sectionSizeOut`: Receives the section size.
+- `directoryAddress`: Address of the pack directory.
+- `sectionIndex`: Section index, not checked against the count.
+- `sectionSizeOut`: Receives the section size in bytes.
 
-Returns: Offset of the section.
+Returns: Offset of the section from the pack start.
 
 ### SetN64_GetPackBaseAndSize
 
@@ -213,13 +213,13 @@ Returns the base and total size of a pack.
 
 Behavior:
 
-- Stores the directory address as the base and the offset of the last entry as the size.
+- Stores the directory address as the base and the offset after the last section as the size.
 
 Parameters:
 
-- `directory`: Pack directory.
+- `directory`: Pack directory: a count word followed by byte offsets from the pack start.
 - `packBaseOut`: Receives the base address.
-- `packSizeOut`: Receives the size.
+- `packSizeOut`: Receives the size in bytes.
 
 ### SetN64_GetRecordBlockSize
 
@@ -231,13 +231,13 @@ Returns the byte size of a record block.
 
 Behavior:
 
-- Returns the record size times the record count plus the 8 byte header.
+- Multiplies the two header words and adds the 8-byte header. Writes nothing.
 
 Parameters:
 
-- `recordHeader`: Block header with the count and size.
+- `recordHeader`: Block header of record size and record count.
 
-Returns: The block size.
+Returns: The block size in bytes.
 
 ### SetN64_GetChunkStorage
 
@@ -249,7 +249,7 @@ Returns the storage span of a chunk.
 
 Behavior:
 
-- Stores the chunk address and the entry size times the count plus 8.
+- Outputs the chunk address and entry size times entry count plus the 8-byte header.
 
 Parameters:
 
@@ -267,12 +267,12 @@ Returns the payload of a chunk and its size.
 
 Behavior:
 
-- Stores the first word times the second word as the size and returns the data after the header.
+- Outputs the product of the two header words and points past the header.
 
 Parameters:
 
 - `chunk`: Chunk header.
-- `sizeOut`: Receives the payload size.
+- `sizeOut`: Receives the payload size in bytes.
 
 Returns: Address of the payload.
 
@@ -282,16 +282,16 @@ Returns: Address of the payload.
 void SetN64_TransposeRecords(void *sourceBlock, void *destinationBlock, s32 copyBack);
 ```
 
-Transposes a block of fixed size records.
+Transposes a byte matrix of fixed size records into columns.
 
 Behavior:
 
-- Copies the 8 byte header to the destination, then writes the bytes of each column of the source rows as the rows of the destination. With copyBack set it copies the result over the source.
+- Copies the 8-byte header, then writes each column of the source in turn. With copyBack it copies header and matrix over the source.
 
 Parameters:
 
-- `sourceBlock`: Source block.
-- `destinationBlock`: Destination block.
+- `sourceBlock`: Header of row count and row width followed by the matrix.
+- `destinationBlock`: Output of the same size; it MUST NOT overlap the source.
 - `copyBack`: Nonzero to copy the result back into the source.
 
 ### SetN64_SpawnModelEffect
@@ -304,19 +304,19 @@ Spawns a short lived model effect in a pool.
 
 Behavior:
 
-- Returns without an effect when screen images are off or the model id is unknown. It recycles the oldest effect when none is free, moves a free slot to the front of the active list and resets its motion. The slot gets the model, the position raised by 10.24, the owner, the lifetime and a 81.92 bounding box. It counts the reference counter, takes the definition from the local flag, samples the world lighting at the center and returns the slot.
+- Does nothing when screen images are off or the model is unknown. Otherwise it takes a slot, recycling the tail if none is free, and fills model, position raised by 10.24, rotation, owner, lifetime, default or local-setting definition and an 81.92 half-extent box. It increments the reference counter and samples world lighting.
 
 Parameters:
 
 - `container`: Effect pool.
-- `referenceCounter`: Optional counter that tracks live effects.
+- `referenceCounter`: Live effect counter, or 0.
 - `modelId`: Model id of the effect.
-- `rotation`: Rotation of the effect.
-- `position`: Position of the effect.
-- `effectOwner`: Owner of the effect.
-- `initialLifetime`: Lifetime in seconds.
+- `rotation`: Copied into the slot rotation vector.
+- `position`: Spawn position in world units.
+- `effectOwner`: Stored as the slot owner; callers pass a ground polygon.
+- `initialLifetime`: Lifetime in fifteenths of a second; 0 or less never times out.
 
-Returns: The effect slot, or null.
+Returns: The effect slot, or null when nothing was spawned.
 
 ### SetN64_UpdateEffectPool
 
@@ -324,11 +324,11 @@ Returns: The effect slot, or null.
 void SetN64_UpdateEffectPool(EffectSlotPool *world);
 ```
 
-Updates every active effect of a pool.
+Ages and moves every active effect of a pool.
 
 Behavior:
 
-- Walks the active list, lowers each effect's lifetime by the frame time and recycles it when it ends. Other effects update their motion and bounds.
+- Subtracts the frame time from positive lifetimes. An effect that times out, or leaves g_cameraVolumeBounds without flag 0x200, returns to the free list and lowers its counter. Others update motion and bounds.
 
 Parameters:
 
@@ -344,7 +344,7 @@ Initializes an effect slot.
 
 Behavior:
 
-- Points the slot at the default effect definition and sets its active value to 3 and its state to 0.
+- Sets the default effect definition, active to 3 and state to 0.
 
 Parameters:
 
@@ -356,11 +356,11 @@ Parameters:
 void SetN64_UpdateEffectMotionAndBounds(EffectSlot *effect);
 ```
 
-Moves an effect for the frame and updates its bounds.
+Moves an effect for the frame and rebuilds its bounds.
 
 Behavior:
 
-- Picks the collision context by the definition's gate flag, counts down the motion hold time and moves the effect with collision when it is not held. It then rebuilds the bounding box from the position and the radius.
+- Counts down a positive hold time, updates model and scale, zeroes the rotation vector for a non-default definition and moves the effect with collision, using the secondary context for gate flag 4. The box is rebuilt from g_effectDefaultRadius.
 
 Parameters:
 
@@ -372,11 +372,11 @@ Parameters:
 void SetN64_RecycleGlobalEffectNode(EffectSlot *node);
 ```
 
-Unlink an active node and return it to the global free list.
+Returns an effect of the global pool to its free list.
 
 Behavior:
 
-- For an effect still in use it clears the in-use flag, lowers its reference counter, unlinks it from the active list and pushes it on the free list.
+- For a slot in use it clears the flag, lowers its counter, unlinks it from the global active list and pushes it on the global free list. Otherwise it does nothing.
 
 Parameters:
 
@@ -388,16 +388,16 @@ Parameters:
 void SetN64_DrawVisibleEffects(char *effectPool, char *view);
 ```
 
-Draws the visible effects of a pool.
+Draws the effects of a pool that the camera can see.
 
 Behavior:
 
-- Begins a model batch, draws each active effect inside the view bounds as a cached model and flushes the batch.
+- Queues each active effect that overlaps the clip bounds and frustum as a cached model in one batch. A lifetime above 0 and up to g_effectDefaultUpperBound sets the model fill alpha to fade it.
 
 Parameters:
 
 - `effectPool`: Effect pool.
-- `view`: Camera used.
+- `view`: Gameplay camera.
 
 ### SetN64_CollectVisibleEffectNodes
 
@@ -405,16 +405,16 @@ Parameters:
 void SetN64_CollectVisibleEffectNodes(EffectSlotPool *effectPool, Shared_World *results);
 ```
 
-Collects the visible effects into the world's lists.
+Adds the interactive effects in view to the world list.
 
 Behavior:
 
-- Clears each effect's cached resource and adds the ones that pass the bounds and flag checks to the interactive list, up to 512.
+- Clears every active effect cached resource. Effects with visibility bits 0x30000 equal to 0x20000, no flag 0x100, an allowed interaction and bounds overlapping g_cameraVolumeBounds are appended until the list holds 512.
 
 Parameters:
 
 - `effectPool`: Effect pool.
-- `results`: World that receives the lists.
+- `results`: World receiving the interactive entries.
 
 ### SetN64_AllocateActorFromPool
 
@@ -426,11 +426,11 @@ Takes an actor from an effect pool.
 
 Behavior:
 
-- Recycles the oldest actor when none is free, moves the first free slot to the front of the active list, sets its in-use flag, resets its motion and zeroes its lifetime.
+- Recycles the tail actor when none is free, moves the first free slot to the front of the active list, marks it in use, resets its motion and zeroes its lifetime.
 
 Parameters:
 
-- `container`: Effect pool.
+- `container`: Effect pool with at least one slot.
 
 Returns: The actor.
 
@@ -440,15 +440,15 @@ Returns: The actor.
 void SetN64_RecycleEffectNode(void *container, EffectSlot *actor);
 ```
 
-Unlink an active node and return it to the container's free list.
+Returns an effect to the free list of its pool.
 
 Behavior:
 
-- For an effect still in use it clears the in-use flag, lowers its reference counter, unlinks it from the pool's active list and pushes it on the free list.
+- For a slot in use it clears the flag, lowers its counter, unlinks it from the pool active list and pushes it on the free list. Otherwise it does nothing.
 
 Parameters:
 
-- `container`: Effect pool.
+- `container`: Effect pool that holds the effect.
 - `actor`: Effect to recycle.
 
 ### SetN64_OnWorldViewDraw
@@ -518,19 +518,19 @@ Parameters:
 void SetN64_GetRecordOutputs(Player *source, int *word, float *third, float *fourth, float *second);
 ```
 
-Copy four scalar fields from the source into output pointers.
+Reads a player motion word and position into separate outputs.
 
 Behavior:
 
-- Copies the output word and the second, third and fourth scalars to the outputs.
+- Stores the second actor motion word and the position z, x and y.
 
 Parameters:
 
-- `source`: Record to read.
-- `word`: Receives the output word.
-- `third`: Receives the third scalar.
-- `fourth`: Receives the fourth scalar.
-- `second`: Receives the second scalar.
+- `source`: Player to read.
+- `word`: Receives actorMotionWords[1].
+- `third`: Receives the position x.
+- `fourth`: Receives the position y.
+- `second`: Receives the position z.
 
 ### SetN64_EmptyFrameDirectionHookUs
 
@@ -646,15 +646,15 @@ Behavior:
 void SetN64_SetupLoadingBackdrop(GameSession *state);
 ```
 
-Draws the loading backdrop.
+Draws the loading backdrop with its spinning model.
 
 Behavior:
 
-- Turns off the fog and the model fill and looks up the backdrop model 3600. When it exists it sets up the viewport, builds a view matrix turned by the transition timer, draws the model and draws the backdrop text lines.
+- Turns off the fog effect and model fill. When model 3600 exists it sets up the view, yaws the model by the transition time, draws it and draws the backdrop text of this build.
 
 Parameters:
 
-- `state`: Session transition state.
+- `state`: Game session.
 
 ### SetN64_DrawFullscreenBackdrop
 
@@ -678,15 +678,17 @@ Parameters:
 void SetN64_DrawCreditsLines(s32 session);
 ```
 
-Draws the visible lines of the credits.
+Draws the visible lines of the scrolling credits.
 
 Behavior:
 
-- Sets up the text drawing, then draws each credit line from the current line down the screen from the scroll position with a fade alpha, until the lines pass the bottom of the viewport.
+- Sets up text drawing and walks lines from the current one, stepping down the screen until past the bottom. Alpha is 16 times y, capped at 255, so lines fade near the top. EU builds pick the language table.
 
 Parameters:
 
-- `session`: Game session.
+- `session`: Unused session word.
+
+Note: The top edge is a zero-valued local, which keeps 0.0f in one saved register as the ROM does.
 
 ### CCredits_UpdateScroll
 
@@ -698,7 +700,7 @@ Scrolls the credits by one frame.
 
 Behavior:
 
-- While the skip request is set it counts down the line timer and then leaves the credits, to the selected spawn or the front end, and records that the credits were seen. Otherwise it moves the scroll up by a step by the viewport height, advances to the next line when the scroll passes the boundary and requests the skip at the last line.
+- While a skip is pending it counts down the timer, then selects the spawn after credits or fades to mode 1 and marks the credits seen. Otherwise it raises the scroll, steps to the next line past the boundary and requests the skip at the end of the list.
 
 Parameters:
 
@@ -710,11 +712,11 @@ Parameters:
 void SetN64_InitFrameRing(RenderState *state);
 ```
 
-Initializes the frame ring and the scheduler.
+Initializes the scheduler, the frame ring and the sound context.
 
 Behavior:
 
-- Creates the scheduler message queue, starts the scheduler thread and registers the game as its client. It starts the session fade in, resets the display list cursor and the sky matrix, resets the options on a cold boot, initializes each frame of the ring and the display state, and initializes the sound context.
+- Starts the scheduler thread and registers the game client, begins the fade in, resets the sky matrix and cinema state, resets the options on a cold boot, links each frame of the ring with its colour buffer, advances the display and initializes sound.
 
 Parameters:
 
@@ -726,7 +728,11 @@ Parameters:
 static inline Shared_Game *currentGame(void);
 ```
 
-Reads the game settings record.
+Returns the game settings record.
+
+Behavior:
+
+- Returns the address of g_gameSettings and writes nothing.
 
 Returns: The game settings.
 
@@ -736,7 +742,11 @@ Returns: The game settings.
 static inline CGameStatus *gameStatus(void);
 ```
 
-Reads the round counters of the game settings.
+Returns the round counters of the game settings.
+
+Behavior:
+
+- Returns the address of the counters and writes nothing.
 
 Returns: The round counters.
 
@@ -746,15 +756,15 @@ Returns: The round counters.
 void SetN64_RunGameLoop(GameSession *session);
 ```
 
-Main game thread: brings up video and the overlays, clears the frame buffers, starts the menu and player state, then serves the scheduler's messages forever.
+Runs the main game thread: brings up video and the game, then serves the scheduler forever.
 
 Behavior:
 
-- Starts the audio heap and the video manager and halts on an unsupported TV type. It allocates the render buffers, sets the refresh rate by the TV type, resets the scheduler counters, builds the frame ring, resets the player and actor pools and loads the scene resources and the front end. It then loops forever on scheduler messages, running the game mode update, the frame timing and the display work of each frame.
+- Sets up heap and video, hangs on an unsupported TV type, allocates buffers, builds the frame ring, player pools and frontend. Then it loops on messages: 1 updates the game mode, 2 records the finished frame and times the next, 4 (pre-reset) stops controllers and fades to mode 20.
 
 Parameters:
 
-- `session`: The game session the main loop drives.
+- `session`: Game session driven by the loop.
 
 ---
 

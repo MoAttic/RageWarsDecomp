@@ -168,9 +168,9 @@
 /**
  * Returns the total size of a pack.
  *
- * @behavior Reads the pack base and size through SetN64_GetPackBaseAndSize and returns the size.
- * @param bitSet Pack directory.
- * @return The pack size in bytes.
+ * @behavior Reads the pack size through SetN64_GetPackBaseAndSize. Writes nothing.
+ * @param bitSet Pack directory: a count word followed by byte offsets from the pack start.
+ * @return The offset stored after the last section, which is the size in bytes.
  */
 s32 SetN64_GetPackSize(s32 *bitSet) {
     s32 *packBase;
@@ -180,11 +180,11 @@ s32 SetN64_GetPackSize(s32 *bitSet) {
 }
 
 /**
- * Return the byte address named by an indexed word offset from the base.
+ * Returns the address of a pack section.
  *
- * @behavior Reads the offset in the directory entry at the index and adds it to the pack address.
- * @param table Pack directory.
- * @param index Section index.
+ * @behavior Adds the stored offset of the section to the pack address. Writes nothing.
+ * @param table Pack directory: a count word followed by byte offsets from the pack start.
+ * @param index Section index, not checked against the count.
  * @return Address of the section.
  */
 void *SetN64_GetPackSection(void *table, s32 index) {
@@ -193,13 +193,12 @@ void *SetN64_GetPackSection(void *table, s32 index) {
 }
 
 /**
- * Returns a section of a pack and its size.
+ * Returns the address and size of a section of a loaded pack.
  *
- * @behavior Computes the size as the next entry offset minus the entry offset and returns the pack address plus
- *    the entry offset.
- * @param packAddress Pack address.
- * @param sectionIndex Section index.
- * @param sectionSizeOut Receives the section size.
+ * @behavior Takes the size as the next offset minus the section offset.
+ * @param packAddress Address of the pack directory.
+ * @param sectionIndex Section index, not checked against the count.
+ * @param sectionSizeOut Receives the section size in bytes.
  * @return Address of the section.
  */
 s32 SetN64_GetSizedPackSection(s32 packAddress, s32 sectionIndex, s32 *sectionSizeOut) {
@@ -213,9 +212,9 @@ s32 SetN64_GetSizedPackSection(s32 packAddress, s32 sectionIndex, s32 *sectionSi
 /**
  * Returns the size of a pack section.
  *
- * @behavior Returns the next entry offset minus the entry offset of the section.
- * @param table Pack directory.
- * @param index Section index.
+ * @behavior Subtracts the section offset from the next offset. Writes nothing.
+ * @param table Pack directory: a count word followed by byte offsets from the pack start.
+ * @param index Section index, not checked against the count.
  * @return The section size in bytes.
  */
 s32 SetN64_GetPackSectionSize(s32 *table, s32 index) {
@@ -229,13 +228,13 @@ s32 SetN64_GetPackSectionSize(s32 *table, s32 index) {
 }
 
 /**
- * Add an indexed word from the first argument to the second argument.
+ * Rebases a directory entry onto another address.
  *
- * @behavior Adds the offset stored in the entry at the level to the bank offset.
- * @param directory Directory.
- * @param bankOffset Base offset.
+ * @behavior Adds the offset of the entry to the bank offset. Writes nothing.
+ * @param directory Pack directory: a count word followed by byte offsets from the pack start.
+ * @param bankOffset Address of the pack data, for example in ROM.
  * @param level Entry index.
- * @return The resolved offset.
+ * @return The bank offset plus the entry offset.
  */
 int SetN64_GetDirectoryEntry(int *directory, int bankOffset, int level) {
     directory += level;
@@ -243,15 +242,14 @@ int SetN64_GetDirectoryEntry(int *directory, int bankOffset, int level) {
 }
 
 /**
- * Locates a section of a pack in a bank and returns its size.
+ * Locates a section of a pack whose data lies at another address than its directory.
  *
- * @behavior Computes the size from the neighbouring entry offsets and returns the bank offset plus the entry
- *    offset.
- * @param directory Pack directory.
- * @param bankOffset Base offset.
- * @param sectionIndex Section index.
- * @param sectionSizeOut Receives the section size.
- * @return Offset of the section.
+ * @behavior Takes the size from the neighbouring offsets and rebases the section offset.
+ * @param directory Loaded copy of the pack directory.
+ * @param bankOffset Address of the pack data.
+ * @param sectionIndex Section index, not checked against the count.
+ * @param sectionSizeOut Receives the section size in bytes.
+ * @return The bank offset plus the section offset.
  */
 s32 SetN64_LocatePackSection(void *directory, s32 bankOffset, s32 sectionIndex, s32 *sectionSizeOut) {
 
@@ -264,11 +262,11 @@ s32 SetN64_LocatePackSection(void *directory, s32 bankOffset, s32 sectionIndex, 
 /**
  * Returns the offset and size of a pack section.
  *
- * @behavior Computes the size from the neighbouring entry offsets and returns the entry offset.
- * @param directoryAddress Directory address.
- * @param sectionIndex Section index.
- * @param sectionSizeOut Receives the section size.
- * @return Offset of the section.
+ * @behavior Takes the size from the neighbouring offsets.
+ * @param directoryAddress Address of the pack directory.
+ * @param sectionIndex Section index, not checked against the count.
+ * @param sectionSizeOut Receives the section size in bytes.
+ * @return Offset of the section from the pack start.
  */
 s32 SetN64_GetPackSectionOffsetAndSize(s32 directoryAddress, s32 sectionIndex, s32 *sectionSizeOut) {
 
@@ -281,10 +279,10 @@ s32 SetN64_GetPackSectionOffsetAndSize(s32 directoryAddress, s32 sectionIndex, s
 /**
  * Returns the base and total size of a pack.
  *
- * @behavior Stores the directory address as the base and the offset of the last entry as the size.
- * @param directory Pack directory.
+ * @behavior Stores the directory address as the base and the offset after the last section as the size.
+ * @param directory Pack directory: a count word followed by byte offsets from the pack start.
  * @param packBaseOut Receives the base address.
- * @param packSizeOut Receives the size.
+ * @param packSizeOut Receives the size in bytes.
  */
 void SetN64_GetPackBaseAndSize(int *directory, int **packBaseOut, int *packSizeOut) {
     int *p;
@@ -296,9 +294,9 @@ void SetN64_GetPackBaseAndSize(int *directory, int **packBaseOut, int *packSizeO
 /**
  * Returns the byte size of a record block.
  *
- * @behavior Returns the record size times the record count plus the 8 byte header.
- * @param recordHeader Block header with the count and size.
- * @return The block size.
+ * @behavior Multiplies the two header words and adds the 8-byte header. Writes nothing.
+ * @param recordHeader Block header of record size and record count.
+ * @return The block size in bytes.
  */
 int SetN64_GetRecordBlockSize(int *recordHeader) {
     return recordHeader[0] * recordHeader[1] + 8;
@@ -307,7 +305,7 @@ int SetN64_GetRecordBlockSize(int *recordHeader) {
 /**
  * Returns the storage span of a chunk.
  *
- * @behavior Stores the chunk address and the entry size times the count plus 8.
+ * @behavior Outputs the chunk address and entry size times entry count plus the 8-byte header.
  * @param chunk Chunk header.
  * @param storageOut Receives the chunk address.
  * @param sizeOut Receives the byte size.
@@ -320,9 +318,9 @@ void SetN64_GetChunkStorage(struct ActorAnimationEventTable *chunk, void **stora
 /**
  * Returns the payload of a chunk and its size.
  *
- * @behavior Stores the first word times the second word as the size and returns the data after the header.
+ * @behavior Outputs the product of the two header words and points past the header.
  * @param chunk Chunk header.
- * @param sizeOut Receives the payload size.
+ * @param sizeOut Receives the payload size in bytes.
  * @return Address of the payload.
  */
 void *SetN64_GetChunkPayload(int *chunk, int *sizeOut) {
@@ -330,15 +328,13 @@ void *SetN64_GetChunkPayload(int *chunk, int *sizeOut) {
     return &((ResidentDataChunk *)(chunk))->data[0];
 }
 
-/* Transposes the byte matrix after its eight-byte dimensions header and optionally copies the result back. */
 
 /**
- * Transposes a block of fixed size records.
+ * Transposes a byte matrix of fixed size records into columns.
  *
- * @behavior Copies the 8 byte header to the destination, then writes the bytes of each column of the source
- *    rows as the rows of the destination. With copyBack set it copies the result over the source.
- * @param sourceBlock Source block.
- * @param destinationBlock Destination block.
+ * @behavior Copies the 8-byte header, then writes each column of the source in turn. With copyBack it copies header and matrix over the source.
+ * @param sourceBlock Header of row count and row width followed by the matrix.
+ * @param destinationBlock Output of the same size; it MUST NOT overlap the source.
  * @param copyBack Nonzero to copy the result back into the source.
  */
 void SetN64_TransposeRecords(void *sourceBlock, void *destinationBlock, s32 copyBack)
@@ -387,7 +383,6 @@ void SetN64_TransposeRecords(void *sourceBlock, void *destinationBlock, s32 copy
   }
 }
 
-/* Spawns a pooled object and registers its bounds and height. */
 
 
 
@@ -400,19 +395,15 @@ struct EffectSlot; void SetN64_RecycleEffectNode(void *container, struct EffectS
 /**
  * Spawns a short lived model effect in a pool.
  *
- * @behavior Returns without an effect when screen images are off or the model id is unknown. It recycles the
- *    oldest effect when none is free, moves a free slot to the front of the active list and resets its motion.
- *    The slot gets the model, the position raised by 10.24, the owner, the lifetime and a 81.92 bounding box.
- *    It counts the reference counter, takes the definition from the local flag, samples the world lighting at
- *    the center and returns the slot.
+ * @behavior Does nothing when screen images are off or the model is unknown. Otherwise it takes a slot, recycling the tail if none is free, and fills model, position raised by 10.24, rotation, owner, lifetime, default or local-setting definition and an 81.92 half-extent box. It increments the reference counter and samples world lighting.
  * @param container Effect pool.
- * @param referenceCounter Optional counter that tracks live effects.
+ * @param referenceCounter Live effect counter, or 0.
  * @param modelId Model id of the effect.
- * @param rotation Rotation of the effect.
- * @param position Position of the effect.
- * @param effectOwner Owner of the effect.
- * @param initialLifetime Lifetime in seconds.
- * @return The effect slot, or null.
+ * @param rotation Copied into the slot rotation vector.
+ * @param position Spawn position in world units.
+ * @param effectOwner Stored as the slot owner; callers pass a ground polygon.
+ * @param initialLifetime Lifetime in fifteenths of a second; 0 or less never times out.
+ * @return The effect slot, or null when nothing was spawned.
  */
 void *SetN64_SpawnModelEffect(char *container, s32 *referenceCounter, s32 modelId, CVector3 rotation, CVector3 position, s32 effectOwner, f32 initialLifetime)
 {
@@ -496,12 +487,10 @@ void *SetN64_SpawnModelEffect(char *container, s32 *referenceCounter, s32 modelI
 }
 
 
-/* Updates a world's active actors: counts each actor's lifetime down by the frame time and expires it when the lifetime runs out or when its bounds leave the world box g_cameraVolumeBounds (unless it is flagged 0x200); an expired active actor loses its active bit, decrements its owner's counter and moves from the active list to the free list, and every other actor is updated through SetN64_UpdateEffectMotionAndBounds. */
 /**
- * Updates every active effect of a pool.
+ * Ages and moves every active effect of a pool.
  *
- * @behavior Walks the active list, lowers each effect's lifetime by the frame time and recycles it when it
- *    ends. Other effects update their motion and bounds.
+ * @behavior Subtracts the frame time from positive lifetimes. An effect that times out, or leaves g_cameraVolumeBounds without flag 0x200, returns to the free list and lowers its counter. Others update motion and bounds.
  * @param world Effect pool.
  */
 void SetN64_UpdateEffectPool(EffectSlotPool *world) {
@@ -563,7 +552,7 @@ void SetN64_UpdateEffectPool(EffectSlotPool *world) {
 /**
  * Initializes an effect slot.
  *
- * @behavior Points the slot at the default effect definition and sets its active value to 3 and its state to 0.
+ * @behavior Sets the default effect definition, active to 3 and state to 0.
  * @param effectSlot Slot to initialize.
  */
 void SetN64_InitializeEffectSlot(struct EffectSlot *effectSlot) {
@@ -577,11 +566,9 @@ void SetN64_InitializeEffectSlot(struct EffectSlot *effectSlot) {
 
 
 /**
- * Moves an effect for the frame and updates its bounds.
+ * Moves an effect for the frame and rebuilds its bounds.
  *
- * @behavior Picks the collision context by the definition's gate flag, counts down the motion hold time and
- *    moves the effect with collision when it is not held. It then rebuilds the bounding box from the position
- *    and the radius.
+ * @behavior Counts down a positive hold time, updates model and scale, zeroes the rotation vector for a non-default definition and moves the effect with collision, using the secondary context for gate flag 4. The box is rebuilt from g_effectDefaultRadius.
  * @param effect Effect to update.
  */
 void SetN64_UpdateEffectMotionAndBounds(EffectSlot *effect)
@@ -627,10 +614,9 @@ void SetN64_UpdateEffectMotionAndBounds(EffectSlot *effect)
 /* 8028FD2C_12.CPP */
 
 /**
- * Unlink an active node and return it to the global free list.
+ * Returns an effect of the global pool to its free list.
  *
- * @behavior For an effect still in use it clears the in-use flag, lowers its reference counter, unlinks it from
- *    the active list and pushes it on the free list.
+ * @behavior For a slot in use it clears the flag, lowers its counter, unlinks it from the global active list and pushes it on the global free list. Otherwise it does nothing.
  * @param node Effect to recycle.
  */
 void SetN64_RecycleGlobalEffectNode(EffectSlot *node) {
@@ -661,12 +647,11 @@ void SetN64_RecycleGlobalEffectNode(EffectSlot *node) {
 }
 
 /**
- * Draws the visible effects of a pool.
+ * Draws the effects of a pool that the camera can see.
  *
- * @behavior Begins a model batch, draws each active effect inside the view bounds as a cached model and flushes
- *    the batch.
+ * @behavior Queues each active effect that overlaps the clip bounds and frustum as a cached model in one batch. A lifetime above 0 and up to g_effectDefaultUpperBound sets the model fill alpha to fade it.
  * @param effectPool Effect pool.
- * @param view Camera used.
+ * @param view Gameplay camera.
  */
 void SetN64_DrawVisibleEffects(char *effectPool, char *view) {
     EffectSlotPool *world = (void *)effectPool;
@@ -707,12 +692,11 @@ void SetN64_DrawVisibleEffects(char *effectPool, char *view) {
 }
 
 /**
- * Collects the visible effects into the world's lists.
+ * Adds the interactive effects in view to the world list.
  *
- * @behavior Clears each effect's cached resource and adds the ones that pass the bounds and flag checks to the
- *    interactive list, up to 512.
+ * @behavior Clears every active effect cached resource. Effects with visibility bits 0x30000 equal to 0x20000, no flag 0x100, an allowed interaction and bounds overlapping g_cameraVolumeBounds are appended until the list holds 512.
  * @param effectPool Effect pool.
- * @param results World that receives the lists.
+ * @param results World receiving the interactive entries.
  */
 void SetN64_CollectVisibleEffectNodes(EffectSlotPool *effectPool, Shared_World *results) {
     f32 *bounds;
@@ -759,9 +743,8 @@ void SetN64_CollectVisibleEffectNodes(EffectSlotPool *effectPool, Shared_World *
 /**
  * Takes an actor from an effect pool.
  *
- * @behavior Recycles the oldest actor when none is free, moves the first free slot to the front of the active
- *    list, sets its in-use flag, resets its motion and zeroes its lifetime.
- * @param container Effect pool.
+ * @behavior Recycles the tail actor when none is free, moves the first free slot to the front of the active list, marks it in use, resets its motion and zeroes its lifetime.
+ * @param container Effect pool with at least one slot.
  * @return The actor.
  */
 void *SetN64_AllocateActorFromPool(EffectSlotPool *container)
@@ -801,11 +784,10 @@ void *SetN64_AllocateActorFromPool(EffectSlotPool *container)
 /* SETN64_RECYCLEEFFECTNODE.CPP */
 
 /**
- * Unlink an active node and return it to the container's free list.
+ * Returns an effect to the free list of its pool.
  *
- * @behavior For an effect still in use it clears the in-use flag, lowers its reference counter, unlinks it from
- *    the pool's active list and pushes it on the free list.
- * @param container Effect pool.
+ * @behavior For a slot in use it clears the flag, lowers its counter, unlinks it from the pool active list and pushes it on the free list. Otherwise it does nothing.
+ * @param container Effect pool that holds the effect.
  * @param actor Effect to recycle.
  */
 void SetN64_RecycleEffectNode(void *container, EffectSlot *actor) {
@@ -880,14 +862,14 @@ void SetN64_SetFrameDirection(Frame *frame, CVector3 *directionStorage) {
 }
 
 /**
- * Copy four scalar fields from the source into output pointers.
+ * Reads a player motion word and position into separate outputs.
  *
- * @behavior Copies the output word and the second, third and fourth scalars to the outputs.
- * @param source Record to read.
- * @param word Receives the output word.
- * @param third Receives the third scalar.
- * @param fourth Receives the fourth scalar.
- * @param second Receives the second scalar.
+ * @behavior Stores the second actor motion word and the position z, x and y.
+ * @param source Player to read.
+ * @param word Receives actorMotionWords[1].
+ * @param third Receives the position x.
+ * @param fourth Receives the position y.
+ * @param second Receives the position z.
  */
 void SetN64_GetRecordOutputs(Player *source, int *word, float *third, float *fourth, float *second) {
     *word = source->actorMotionWords[1];
@@ -988,18 +970,13 @@ void SetN64_EmptySessionHookDeB(void) {
 /* SETN64_SETUPLOADINGBACKDROP.CPP */
 
 #if defined(VERSION_DE)
-/* Sets up the loading-screen scene: resets the camera globals, loads the 0xE10 resource, builds a
- * look-at matrix from the state's backdrop yaw field scaled by g_backdropYawRate, links it to the active view and
- * draws the backdrop through SetN64_DrawTextLines with half the video height. */
 
 
 /**
- * Draws the loading backdrop.
+ * Draws the loading backdrop with its spinning model.
  *
- * @behavior Turns off the fog and the model fill and looks up the backdrop model 3600. When it exists it sets
- *    up the viewport, builds a view matrix turned by the transition timer, draws the model and draws the
- *    backdrop text lines.
- * @param state Session transition state.
+ * @behavior Turns off the fog effect and model fill. When model 3600 exists it sets up the view, yaws the model by the transition time, draws it and draws the backdrop text of this build.
+ * @param state Game session.
  */
 void SetN64_SetupLoadingBackdrop(GameSession *state) {
     s32 handle, h2;
@@ -1029,7 +1006,6 @@ void SetN64_SetupLoadingBackdrop(GameSession *state) {
 
 /* SETN64_DRAWFULLSCREENBACKDROP.CPP */
 
-/* Clears the screen: clears the depth buffer over the whole screen through SetN64_ClearDepthRect, emits a full-screen scissor, the frame's colour image, fill cycle, combiner, no-op render mode, fill colour 0x10001 and a full-screen fill rectangle, then, when image 0x386 has a size, draws it stretched across the screen through OnScreen_DrawSpriteResource after Onscrn_SetupSpriteMode_Setn64Drawfullscreenbackdrop(255). Written with libultra-style display-list macros and the screen size read from g_hudReferenceViewportWidth and g_hudReferenceViewportHeight. */
 
 /**
  * Draws the full screen backdrop image.
@@ -1061,14 +1037,12 @@ void SetN64_DrawFullscreenBackdrop(void *session) {
 
 /* SETN64_DRAWCREDITSLINES.CPP */
 
-/* Draws the scrolling text lines from the current line index, fading each in with alpha sixteen times its distance below the top edge (capped at 255) and spacing lines ten 222ths of the screen height apart until past the bottom; the top edge is a zero-valued local, which keeps 0.0f in one saved register as the cartridge does. */
-/* Both credits modes forward the unused session word. Rendering uses global credits and viewport state. */
 /**
- * Draws the visible lines of the credits.
+ * Draws the visible lines of the scrolling credits.
  *
- * @behavior Sets up the text drawing, then draws each credit line from the current line down the screen from
- *    the scroll position with a fade alpha, until the lines pass the bottom of the viewport.
- * @param session Game session.
+ * @behavior Sets up text drawing and walks lines from the current one, stepping down the screen until past the bottom. Alpha is 16 times y, capped at 255, so lines fade near the top. EU builds pick the language table.
+ * @param session Unused session word.
+ * @note The top edge is a zero-valued local, which keeps 0.0f in one saved register as the ROM does.
  */
 void SetN64_DrawCreditsLines(s32 session) {
     s32 line;
@@ -1126,10 +1100,7 @@ void SetN64_DrawCreditsLines(s32 session) {
 /**
  * Scrolls the credits by one frame.
  *
- * @behavior While the skip request is set it counts down the line timer and then leaves the credits, to the
- *    selected spawn or the front end, and records that the credits were seen. Otherwise it moves the scroll up
- *    by a step by the viewport height, advances to the next line when the scroll passes the boundary and
- *    requests the skip at the last line.
+ * @behavior While a skip is pending it counts down the timer, then selects the spawn after credits or fades to mode 1 and marks the credits seen. Otherwise it raises the scroll, steps to the next line past the boundary and requests the skip at the end of the list.
  * @param session Game session.
  */
 void CCredits_UpdateScroll(void *session) {
@@ -1178,12 +1149,9 @@ block_6:
 /* SETN64.CPP */
 
 /**
- * Initializes the frame ring and the scheduler.
+ * Initializes the scheduler, the frame ring and the sound context.
  *
- * @behavior Creates the scheduler message queue, starts the scheduler thread and registers the game as its
- *    client. It starts the session fade in, resets the display list cursor and the sky matrix, resets the
- *    options on a cold boot, initializes each frame of the ring and the display state, and initializes the
- *    sound context.
+ * @behavior Starts the scheduler thread and registers the game client, begins the fade in, resets the sky matrix and cinema state, resets the options on a cold boot, links each frame of the ring with its colour buffer, advances the display and initializes sound.
  * @param state Render state of the session.
  */
 void SetN64_InitFrameRing(RenderState *state) {
@@ -1234,34 +1202,31 @@ void SetN64_InitFrameRing(RenderState *state) {
     SoundElement_InitializeContext();
 }
 
-/* the render buffer record */
 
 
-/* The game settings record and its round counters. */
 /**
- * Reads the game settings record.
+ * Returns the game settings record.
+ *
+ * @behavior Returns the address of g_gameSettings and writes nothing.
  * @return The game settings.
  */
 static inline Shared_Game *currentGame(void) {
     return &g_gameSettings;
 }
 /**
- * Reads the round counters of the game settings.
+ * Returns the round counters of the game settings.
+ *
+ * @behavior Returns the address of the counters and writes nothing.
  * @return The round counters.
  */
 static inline CGameStatus *gameStatus(void) {
     return &g_gameSettings.counters;
 }
 /**
- * Main game thread: brings up video and the overlays, clears the frame buffers, starts the menu and player
- * state, then serves the scheduler's messages forever.
+ * Runs the main game thread: brings up video and the game, then serves the scheduler forever.
  *
- * @behavior Starts the audio heap and the video manager and halts on an unsupported TV type. It allocates the
- *    render buffers, sets the refresh rate by the TV type, resets the scheduler counters, builds the frame
- *    ring, resets the player and actor pools and loads the scene resources and the front end. It then loops
- *    forever on scheduler messages, running the game mode update, the frame timing and the display work of each
- *    frame.
- * @param session The game session the main loop drives.
+ * @behavior Sets up heap and video, hangs on an unsupported TV type, allocates buffers, builds the frame ring, player pools and frontend. Then it loops on messages: 1 updates the game mode, 2 records the finished frame and times the next, 4 (pre-reset) stops controllers and fades to mode 20.
+ * @param session Game session driven by the loop.
  */
 void SetN64_RunGameLoop(GameSession *session) {
     u32 i;
@@ -1375,8 +1340,12 @@ void SetN64_RunGameLoop(GameSession *session) {
 
 
 
-/* Starts the frame display list in the current ring buffer: segment 0, the two setup lists, the depth image, a
- * full-screen viewport (SCREEN_WD x SCREEN_HT) in g_fullScreenViewports_Setn[g_lightingBufferIndex] and a full-screen scissor. */
+/**
+ * Starts the display list of the current frame.
+ *
+ * @behavior Points the cursor at the ring frame commands and emits segment 0, two setup lists, the depth image, a full screen viewport and scissor.
+ * @param world Unused.
+ */
 void SetN64_BeginFrameDisplayList(void *world) {
     UnitVp *viewport;
     g_displayListCursor = g_gameSession.ring.current->commands;
@@ -1400,8 +1369,13 @@ void SetN64_BeginFrameDisplayList(void *world) {
 /* rspboot text is 0xD0 bytes: it ends where the first graphics microcode text (g_graphicsMicrocodeText) starts. */
 
 
-/* Fills the frame's graphics task (and the second one when the frame is dual), hands them to the scheduler,
-   then advances the ring and gives the next frame the other pair of command buffers. */
+/**
+ * Sends the graphics tasks of a frame to the scheduler and advances the ring.
+ *
+ * @behavior Fills the frame task, and the second task of a dual frame with the alternate microcode, writes back the data cache and submits them. It bumps the frame counters, flips the buffer index and assigns the next frame its command buffers.
+ * @param display Display ring to advance.
+ * @param frame Built frame to submit.
+ */
 void SetN64_SubmitFrameTasks(Display *display, Frame *frame)
 {
     OSScTask *task;
@@ -1476,8 +1450,18 @@ void SetN64_SubmitFrameTasks(Display *display, Frame *frame)
 
 /* SETN64_CLEARDEPTHRECT.CPP */
 
-/* Clears the depth buffer over a rectangle: switches the colour image to the depth buffer g_depthImageBuffer in fill mode after setting render mode 0x14 through Geometry_SetModePreset, fills the rectangle with the far depth value (or, for interlaced output, alternate lines with the far value and the remaining lines with 0, by single lines or by line pairs as g_frontendCurrentVideoModeIndex selects), then restores the frame's colour image and one-cycle mode. Written with libultra-style display-list macros. */
 
+/**
+ * Clears a rectangle of the depth buffer by drawing into it.
+ *
+ * @behavior Targets the depth image in fill mode and fills the far value. Interlaced, it alternates far and 0 by single lines in video mode 0, else by line pairs. It restores the frame colour image and leaves 2-cycle mode.
+ * @param session Unused.
+ * @param ulx Left x in pixels.
+ * @param lrx Right x in pixels.
+ * @param uly Top y in pixels.
+ * @param lry Bottom y in pixels.
+ * @param interlaced Nonzero selects the alternating line pattern.
+ */
 void SetN64_ClearDepthRect(void *session, s32 ulx, s32 lrx, s32 uly, s32 lry, s32 interlaced) {
     s32 y;
 
@@ -1517,7 +1501,19 @@ void SetN64_ClearDepthRect(void *session, s32 ulx, s32 lrx, s32 uly, s32 lry, s3
     gDPSetCycleType(g_displayListCursor++, G_CYC_2CYCLE);
 }
 
-/* Draw a null-terminated list of scaled strings, with an optional full-screen backdrop. */
+/**
+ * Draws a list of centered text lines, optionally on a black screen.
+ *
+ * @behavior Scales y to the screen height, can clear depth and fill the screen black first, sets grey-white text with a one pixel shadow and draws each line.
+ * @param state Session, passed on to the depth clear.
+ * @param drawBackdrop Nonzero fills a black backdrop first.
+ * @param lines Null terminated string list.
+ * @param x Center x in pixels.
+ * @param y First line y on a 222-line screen.
+ * @param lineStep Line spacing, multiplied by the computed y scale.
+ * @param scaleX Horizontal text scale factor.
+ * @param scaleY Vertical text scale factor.
+ */
 void SetN64_DrawTextLines(void *state, s32 drawBackdrop, char **lines, s32 x, s32 y, s32 lineStep, f32 scaleX, f32 scaleY) {
     Frame *frame = g_gameSession.ring.current;
     s32 i;
@@ -1552,9 +1548,21 @@ void SetN64_DrawTextLines(void *state, s32 drawBackdrop, char **lines, s32 x, s3
 
 /* SETN64_BUILDANDSUBMITSESSIONFRAME.CPP */
 
-/* Builds and submits the current frame, records its timing, and advances the fade transition. */
 
+/**
+ * Tells whether a screen fade is running.
+ *
+ * @behavior Reads the mode byte and writes nothing.
+ * @param mode Fade mode byte.
+ * @return 1 when nonzero, otherwise 0.
+ */
 static __inline__ s32 hasFadeMode(u8 *mode) { return *mode != 0; }
+/**
+ * Builds, times and submits one frame, then advances the screen fade.
+ *
+ * @behavior Builds the display list through the mode draw handler and fade overlay, records its size and build time, and submits it, or posts the done message when the cache slot says not to. Fade mode 1 fades in; mode 2 fades out and then enters mode 20. It then updates the cinema sequence.
+ * @param world Session being drawn.
+ */
 void SetN64_BuildAndSubmitSessionFrame(TimingWorld *world) {
     u8 color[4];
     void (*draw)(TimingWorld *);
@@ -1693,6 +1701,12 @@ void SetN64_BuildAndSubmitSessionFrame(TimingWorld *world) {
 
 /* SETN64_UPDATEFRAMETIMING.CPP */
 
+/**
+ * Averages the recent frame retrace counts while ignoring the largest.
+ *
+ * @behavior Sums the last four counts, removes the maximum, adds 2 and divides by 3. Writes nothing.
+ * @return The rounded up mean of the three smallest counts.
+ */
 static inline u32 averageFour(void) {
  s32 sum;
  s32 maximum;
@@ -1703,6 +1717,13 @@ static inline u32 averageFour(void) {
  if((u32)maximum<g_lastFrameRetraceCount)maximum=g_lastFrameRetraceCount;
  { s32 adjusted=maximum-2; return ((u32)sum-(u32)adjusted)/3; }
 }
+/**
+ * Tells whether the paused final sequence should lead to the credits.
+ *
+ * @behavior While no team wheel node is live and sequence request 120 is in its window, the first idle frame sets the round counters flag and requests a camera refresh. With the flag set it reports the playback pause state.
+ * @param world Session; its live menu node count gates the flag.
+ * @return 1 when the flag is involved and playback is paused, otherwise 0.
+ */
 static inline s32 idlePause(TimingWorld *world) {
  if(Menu_CountLiveNodes(&g_matchEndingTeamWheelClose)==0 && Cinema_IsSequenceInWindow()!=0 && Cinema_GetSequenceRequest()==120) {
  if(g_gameSettings.counters.first==0) {
@@ -1718,7 +1739,12 @@ static inline s32 idlePause(TimingWorld *world) {
  }
  return 0;
 }
-/* Update the frame timestep, render the frame, and advance the session mode. */
+/**
+ * Sets the frame time step, renders a frame and advances the session clocks.
+ *
+ * @behavior Derives ticks from recent retrace counts (at least 2, or 4 during a sequence outside the short-screen credits) and g_frameElapsedTime in fifteenths of a second, real time during a sequence. It compacts the cache, draws, advances clocks and may start a fade to the credits.
+ * @param world Session being updated.
+ */
 void SetN64_UpdateFrameTiming(TimingWorld *world) {
     f32 scaledFrameTime;
     f32 unusedTimingFloat1;
@@ -1806,20 +1832,38 @@ block_10:
 
 /* SETN64_STARTSESSIONTHREADS.CPP */
 
+/**
+ * Starts the bootstrap thread of the game.
+ *
+ * @behavior Passes g_gameSession to SetN64_StartBootstrapThread.
+ */
 void SetN64_StartSessionThreads(void) {
     SetN64_StartBootstrapThread((s32 *)&g_gameSession);
 }
 
 /* SETN64_ADVANCEDISPLAYFRAME.CPP */
 
-/* The caller passes an unused &g_gameSession. The initializer creates the bootstrap thread with a zero entry argument. */
 
+/**
+ * Creates and starts the bootstrap thread.
+ *
+ * @behavior Zero fills its stack, creates thread 0 running SetN64_RunBootstrapThread with a zero argument and starts it.
+ * @param session Unused.
+ */
 void SetN64_StartBootstrapThread(s32 *session) {
     XPlus_FillMemory((s32)g_bootstrapThreadStack, 0, 128);
     osCreateThread((s32)g_bootstrapThread, 0, addrLow_SetN64_RunBootstrapThread, 0, (s32)&g_bootstrapThreadStack[0x80 / sizeof(u64)], g_bootstrapThreadPriority);
     osStartThread(g_bootstrapThread);
 }
 
+/**
+ * Starts the game thread and turns the caller into the idle thread.
+ *
+ * @behavior Creates and starts thread 1 running SetN64_RunGameThread, clears the session enabled flag, sets the caller priority to g_videoFrameSchedulingMode and loops forever.
+ * @param gameSession Game session.
+ * @param threadArgument Argument handed to the game thread.
+ * @note Never returns.
+ */
 void SetN64_StartGameThreadAndIdle(s32 *gameSession, s32 threadArgument) {
     XPlus_FillMemory((s32)g_gameThreadStack, 1, 0x8000);
     osCreateThread((s32)g_gameThread, 1, addrLow_SetN64_RunGameThread, threadArgument, (s32)g_schedulerThreadStack, g_gameThreadPriority);
@@ -1832,7 +1876,12 @@ void SetN64_StartGameThreadAndIdle(s32 *gameSession, s32 threadArgument) {
 loop_1:
     goto loop_1;
 }
-/* Selects the next frame in the ring and assigns its primary and secondary display lists. */
+/**
+ * Selects the next frame of the display ring.
+ *
+ * @behavior Bumps the frame counters, flips the buffer index, makes the next ring frame current and assigns its primary and secondary command buffers.
+ * @param display Display ring.
+ */
 void SetN64_AdvanceDisplayFrame(Display *display) {
  unsigned int index; Frame *frame;
  index=++g_gameFrameCounter%g_renderFrameBufferCount;
@@ -1849,6 +1898,17 @@ void SetN64_AdvanceDisplayFrame(Display *display) {
 
 
 
+/**
+ * Draws a blended rectangle of one colour.
+ *
+ * @behavior Does nothing for zero alpha. Otherwise it emits 1-cycle state, the primitive colour and a fill rectangle with negative coordinates clamped to 0.
+ * @param session Unused.
+ * @param color Four bytes of red, green, blue and alpha.
+ * @param left Left x in pixels.
+ * @param top Top y.
+ * @param right Right x.
+ * @param bottom Bottom y.
+ */
 void SetN64_DrawColorRectangle(void *session, u8 *color, s32 left, s32 top, s32 right, s32 bottom) {
     if (color[3] != 0) {
         gDPPipeSync(g_displayListCursor++);
@@ -1877,11 +1937,23 @@ void SetN64_DrawColorRectangle(void *session, u8 *color, s32 left, s32 top, s32 
     }
 }
 
-/** Thin wrapper around Control_CommitControllerInputs. */
+/**
+ * Commits the controller input of the frame.
+ *
+ * @behavior Calls Control_CommitControllerInputs.
+ * @param session Unused.
+ */
 void SetN64_CommitSessionInputs(void *session) {
     Control_CommitControllerInputs();
 }
 
+/**
+ * Picks a spawn and starts a new round with a reset clock.
+ *
+ * @behavior Falls back to 0 when no placed object has the key, zeroes the game clock and first flag, then stores the selector and begins a fade to the round mode.
+ * @param gameSession Game session.
+ * @param target Spawn key.
+ */
 void SetN64_SelectSpawnAndStartSession(GameSession *gameSession, s32 target) {
     Shared_Placed spawn;
     s32 selectionValues;
@@ -1901,6 +1973,14 @@ void SetN64_SelectSpawnAndStartSession(GameSession *gameSession, s32 target) {
     gameSession->target = SESSION_MODE_ROUND;
 }
 
+/**
+ * Rebuilds the camera and player pools of a session.
+ *
+ * @behavior Calls Pools_ResetActorPools and Player_InitializePlayerPool.
+ * @param owner Game session.
+ * @param count Number of players, 0 to only free.
+ * @param forceActive Nonzero forces the single player active.
+ */
 void SetN64_ResetSessionPlayerPools(GameSession *owner, s32 count, s32 forceActive) {
     Pools_ResetActorPools(owner->players, count);
     Player_InitializePlayerPool(owner->menu, count, forceActive);
@@ -1922,6 +2002,12 @@ void SetN64_ResetSessionPlayerPools(GameSession *owner, s32 count, s32 forceActi
 
 
 
+/**
+ * Draws the black overlay of the session fade.
+ *
+ * @behavior Maps the session timer to alpha, opaque at 0 or below and clear above the fade limit, and draws it over the screen.
+ * @param session Game session.
+ */
 void SetN64_DrawSessionFade(struct GameSession *session) {
     s8 color[4];
     f32 value;
@@ -1945,7 +2031,14 @@ void SetN64_DrawSessionFade(struct GameSession *session) {
     SetN64_DrawColorRectangle(session, color, 0, 0, SCREEN_WD, SCREEN_HT);
 }
 
-/* Compares two byte strings lexicographically, returning -1 for either null pointer. */
+/**
+ * Compares two byte strings lexicographically.
+ *
+ * @behavior Compares unsigned bytes up to the first terminator. Writes nothing.
+ * @param a NUL terminated string.
+ * @param b NUL terminated string.
+ * @return -1 when a sorts first or either pointer is null, 1 when b sorts first, 0 when equal.
+ */
 int SetN64_CompareByteStrings(u8 *a, u8 *b) {
  if (!a || !b) return -1;
  while (*a && *b) {
@@ -1958,6 +2051,15 @@ int SetN64_CompareByteStrings(u8 *a, u8 *b) {
  return 0;
 }
 
+/**
+ * Copies a NUL terminated byte string.
+ *
+ * @behavior Copies bytes including the terminator, without a length limit.
+ * @param destination Buffer large enough for the string.
+ * @param source String to copy.
+ * @return The destination.
+ * @hazard No bounds check.
+ */
 u8 *SetN64_CopyString(u8 *destination, u8 *source)
 {
   u8 *readCursor;
@@ -1981,30 +2083,55 @@ u8 *SetN64_CopyString(u8 *destination, u8 *source)
   return destination;
 }
 
+/**
+ * Tells whether the session is in the round mode (13).
+ *
+ * @behavior Reads g_gameSession.mode and writes nothing.
+ * @return 1 for mode 13, otherwise 0.
+ */
 int SetN64_IsModeThirteen(void) {
     return g_gameSession.mode == 13;
 }
 
+/**
+ * Entry of the bootstrap thread.
+ *
+ * @behavior Calls SetN64_StartGameThreadAndIdle with g_gameSession.
+ * @param threadArgument Thread argument, passed to the game thread.
+ */
 void SetN64_RunBootstrapThread(s32 threadArgument) {
     SetN64_StartGameThreadAndIdle(&g_gameSession, threadArgument);
 }
 
+/**
+ * Entry of the game thread.
+ *
+ * @behavior Formats the build version text, enables the FPU divide by zero exception and runs the game loop.
+ */
 void SetN64_RunGameThread(void) {
     Libc_FormatString(g_buildVersionTextBuffer, g_buildVersionFormat, g_buildTimestampText, g_buildVersionSuffix);
     __osSetFpcCsr(__osGetFpcCsr() | 0x400);
     SetN64_RunGameLoop(&g_gameSession);
 }
 
-/** Reset three large-offset fields and mark the record active. */
+/**
+ * Starts a fade in from black.
+ *
+ * @behavior Sets phase 1, timer 0 and the normal fade rate.
+ * @param gameSession Game session.
+ */
 void SetN64_BeginSessionFadeIn(struct GameSession *gameSession) {
     gameSession->phase = 1;
     gameSession->timer = 0;
     gameSession->fastFade = 0;
 }
 
-/* Steps the session's screen fade by the frame time g_frameElapsedTime (fastFade picks the fast rate). Phase 2 fades out: the
- * timer falls to zero, then keeps counting below it until -4 before the session switches to mode 0x14 and fades back
- * in. Phase 1 fades in, at least half the rate per frame, until the timer reaches one. */
+/**
+ * Steps the session fade by the frame time.
+ *
+ * @behavior Phase 2 lowers the timer to 0, then by 1 per call until below -4, and switches to mode 20 fading in. Phase 1 raises it to 1 and ends. The rate is 0.1, or 0.5 when fast, per time unit.
+ * @param session Game session.
+ */
 void SetN64_UpdateFadeTransition(GameSession *session) {
     f32 step;
     f32 rate;
@@ -2059,6 +2186,13 @@ void SetN64_UpdateFadeTransition(GameSession *session) {
 
 /* SETN64_UPDATEGAMEMODE.CPP */
 
+/**
+ * Enters the transition mode on the way to a target mode.
+ *
+ * @behavior Saves the previous mode, switches to mode 20 with a fade in and stores the target. With an actor snapshot active the timer starts at g_snapshotModeTransitionTimer.
+ * @param session Game session.
+ * @param targetMode Mode to enter after the transition.
+ */
 void SetN64_BeginModeTransition(GameSession *session, s32 targetMode) {
     s32 saved;
 
@@ -2073,7 +2207,13 @@ void SetN64_BeginModeTransition(GameSession *session, s32 targetMode) {
     }
 }
 
-/** Set the state byte and linked value in a large object. */
+/**
+ * Starts a fade out toward a mode.
+ *
+ * @behavior Sets phase 2 and the target mode.
+ * @param object Game session.
+ * @param value Target session mode.
+ */
 void SetN64_SetTransitionTarget(GameSession *object, int value) {
     object->phase = 2;
     object->target = value;
@@ -2081,6 +2221,12 @@ void SetN64_SetTransitionTarget(GameSession *object, int value) {
 
 typedef void (*SessionUpdateHandler)(void *);
 
+/**
+ * Runs one scheduler tick of the current session mode.
+ *
+ * @behavior Ticks the snapshot countdown, calls the mode update handler and, outside mode 20, consumes one counted frame by running the frame timing. It counts the update.
+ * @param session Game session.
+ */
 void SetN64_UpdateGameMode(GameSession *session) {
     s32 field;
     SessionUpdateHandler fn;
@@ -2102,6 +2248,16 @@ void SetN64_UpdateGameMode(GameSession *session) {
     g_sessionUpdateCount += 1;
 }
 
+/**
+ * Leaves a timed screen on a button press or a timeout.
+ *
+ * @behavior On any pressed button, when a skip target is given, it fades to it and clears the press. Past the duration it fades to the timeout target.
+ * @param session Game session.
+ * @param duration Timeout in seconds.
+ * @param eight Mode entered on timeout.
+ * @param inputTargetMode Mode entered on a press, or -1 to ignore buttons.
+ * @return 1 when a fade was started, otherwise 0.
+ */
 s32 SetN64_CheckTimedSessionTransition(GameSession *session, f32 duration, s32 eight, s32 inputTargetMode) {
     s32 *flag = (s32 *)&g_combinedControllerProfile.pressedButtons;
 
@@ -2129,6 +2285,13 @@ s32 SetN64_CheckTimedSessionTransition(GameSession *session, f32 duration, s32 e
 
 
 
+/**
+ * Sets up one player and the scene for a cinema or credits track.
+ *
+ * @behavior Rebuilds the pools for one player, requests the track, selects the complement of its target id and loads both preview buffers.
+ * @param sessionAddress Game session address.
+ * @param selectionKey Track request key.
+ */
 void SetN64_ResetPlayerItems(s32 sessionAddress, s32 selectionKey) {
     GameSession *object = (void *)sessionAddress;
     Pools_ResetActorPools(object->players, 1);
@@ -2140,8 +2303,15 @@ void SetN64_ResetPlayerItems(s32 sessionAddress, s32 selectionKey) {
 
 /* SETN64_DRAWSESSIONWITHATTRACTTIMEOUT.CPP */
 
-/* Requests a switch of the session into mode 0x14: when the pending 0x1000 flag is set outside modes 0xB and 0xC and a target is given it records that target with phase 2 and clears the flags; otherwise, once Cinema_IsSequenceIdle accepts the flags, it saves the current mode, enters mode 0x14 with the given argument at phase 1, and sets the timer when Control_IsSnapshotActive_Camera allows. */
 
+/**
+ * Handles skipping and finishing of a cinema mode.
+ *
+ * @behavior START, ignored in modes 11 and 12, fades to the skip target. Otherwise, once the cinema is idle, it enters mode 20 toward the end target.
+ * @param session Game session.
+ * @param cancelTarget Mode entered when the cinema has ended.
+ * @param target Mode entered on START, or -1 for no skip.
+ */
 void SetN64_HandleSessionTransitionInput(GameSession *session, s32 cancelTarget, s32 target) {
     s32 pending;
     s32 *flags;
@@ -2171,8 +2341,13 @@ void SetN64_HandleSessionTransitionInput(GameSession *session, s32 cancelTarget,
     }
 }
 
-/* Calls cleanup functions on a game state and optionally transitions control state when conditions change. */
 
+/**
+ * Draws a cinema session and ends the attract loop when due.
+ *
+ * @behavior With the attract timeout enabled and past its start time, the finish time returns to the intro and a held button opens the main menu, starting the frontend. It then draws the world, status bars and fade.
+ * @param session Game session.
+ */
 void SetN64_DrawSessionWithAttractTimeout(void *session) {
     GameSession *state;
     f32 value;
@@ -2221,6 +2396,12 @@ InitFrontendMenus
 }
 
 
+/**
+ * Advances the game clock by the frame time.
+ *
+ * @behavior Unless paused it adds the frame time to the fifteenths and carries at most once into seconds, minutes and hours.
+ * @param world Game session.
+ */
 void SetN64_AdvanceGameClock(GameSession *world) {
     f32 elapsedTicks;
     f32 elapsedSeconds;
@@ -2247,6 +2428,12 @@ void SetN64_AdvanceGameClock(GameSession *world) {
 }
 
 
+/**
+ * Draws a round or menu session and applies its idle timeout.
+ *
+ * @behavior While counters.transitionActive is 1 and past the start time, the finish time returns to the intro and a held button opens the main menu, restarting the frontend. It then draws the world, status bars and fade.
+ * @param session Game session.
+ */
 void SetN64_DrawSessionWithRoundTimeout(GameSession *session) {
     CGameStatus *counters = &g_gameSettings.counters;
     f32 time;
@@ -2281,17 +2468,25 @@ void SetN64_DrawSessionWithRoundTimeout(GameSession *session) {
 /* SETN64_DRAWINTROBACKDROP.CPP */
 
 
-/* Emits a set-color-image display list command for the current frame buffer, then draws image 0x388
- * scaled to fill the screen dimensions over the image's returned width and height, when both are nonzero. */
 
 
 
-/* Clears g_expansionMemoryIntroEnabled when SetN64_CheckTimedSessionTransition accepts its argument with 4.0 and two fours. */
 
-/** Perform no work for callers. */
+/**
+ * Empty hook after the opening cinema draw.
+ *
+ * @behavior Does nothing.
+ * @param session Unused.
+ */
 void SetN64_OnOpeningCinemaDrawn(s32 session) {
 }
 
+/**
+ * Initializes the frontend start mode.
+ *
+ * @behavior Resets the intro selection and pak flags, requests screen mode 0, sets the fade timer and switches to screen 29.
+ * @param gameSession Game session.
+ */
 void SetN64_InitializeFrontendScreenState(GameSession *gameSession) {
     g_introSelectedItem = -1;
     g_introSelectionState = 0;
@@ -2304,6 +2499,12 @@ void SetN64_InitializeFrontendScreenState(GameSession *gameSession) {
     SmXlate_SwitchScreen(29);
 }
 
+/**
+ * Updates the frontend start mode.
+ *
+ * @behavior Once g_pakRecheckRequested is set it fades to mode 1 and disables all controller paks.
+ * @param session Game session.
+ */
 void SetN64_ExitSessionAndDisablePaks(void *session) {
     if (g_pakRecheckRequested != 0) {
         SetN64_SetTransitionTarget(session, 1);
@@ -2311,11 +2512,22 @@ void SetN64_ExitSessionAndDisablePaks(void *session) {
     }
 }
 
-/** Thin wrapper around SetN64_DrawSessionWithRoundTimeout. */
+/**
+ * Draw handler of the frontend start mode.
+ *
+ * @behavior Calls SetN64_DrawSessionWithRoundTimeout.
+ * @param session Game session.
+ */
 void SetN64_DrawRoundTimeoutSession(GameSession *session) {
     SetN64_DrawSessionWithRoundTimeout(session);
 }
 
+/**
+ * Initializes the intro mode with an empty scene.
+ *
+ * @behavior Fades out the music, clears the round flags, sets three bytes of the menu data ahead of the counters, frees the player pools, loads level 0, gives the menu object one camera and turns off its monochrome flag and the texture effect.
+ * @param owner Game session.
+ */
 void SetN64_ResetSceneForIntro(void *owner) {
     s8 *menuDataBase;
     ScreenMessageOwner *menuObjectBase;
@@ -2337,6 +2549,12 @@ void SetN64_ResetSceneForIntro(void *owner) {
     Textload_SetTextureEffect(0);
 }
 
+/**
+ * Updates the intro mode.
+ *
+ * @behavior Times out after 12 seconds to mode 4, or mode 3 with more than 4 MiB while the expansion intro is enabled. Buttons skip only after the delay, once no exit is pending.
+ * @param session Game session.
+ */
 void SetN64_AdvanceIntroForMemorySize(GameSession *session) {
     s32 eight;
     s32 callResult;
@@ -2360,6 +2578,11 @@ void SetN64_AdvanceIntroForMemorySize(GameSession *session) {
     }
 }
 
+/**
+ * Draws the intro image across the screen.
+ *
+ * @behavior Sets the frame colour image and draws image 904 scaled to the viewport when it has a size.
+ */
 void SetN64_DrawIntroBackdrop(void) {
     s32 width;
     s32 height;
@@ -2375,20 +2598,42 @@ void SetN64_DrawIntroBackdrop(void) {
     }
 }
 
+/**
+ * Initializes the loading backdrop mode by freeing the player pools.
+ *
+ * @behavior Resets the session pools to zero players.
+ * @param owner Game session.
+ */
 void SetN64_ClearSessionPlayerPools(void *owner) {
     SetN64_ResetSessionPlayerPools(owner, 0, 0);
 }
 
+/**
+ * Updates the loading backdrop mode.
+ *
+ * @behavior After 4 seconds or a button it fades to mode 4 and disables the expansion intro.
+ * @param value Game session.
+ */
 void SetN64_AdvanceLoadingToSplashImage(struct GameSession *value) {
     if (SetN64_CheckTimedSessionTransition(value, 4.0f, 4, 4) != 0) {
         g_expansionMemoryIntroEnabled = 0;
     }
 }
 
-/** Preserve the empty hook. */
+/**
+ * Empty initialize hook of the intro text mode.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_InitializeIntroText(void) {
 }
 
+/**
+ * Updates the intro text mode.
+ *
+ * @behavior After 14 seconds or a button it fades to mode 5.
+ * @param session Game session.
+ */
 void SetN64_AdvanceIntroTextToOpeningCinema(struct GameSession *session)
 {
   s32 five;
@@ -2404,6 +2649,12 @@ void SetN64_AdvanceIntroTextToOpeningCinema(struct GameSession *session)
 #else
 #define LINES_TEXT g_introTextLines
 #endif
+/**
+ * Draws the intro text lines on a black screen.
+ *
+ * @behavior Draws the list, per language in EU builds, centered with a backdrop.
+ * @param state Game session.
+ */
 void SetN64_DrawCenteredIntroText(void *state) {
     SetN64_DrawTextLines(state, 1, LINES_TEXT, g_hudReferenceViewportWidth / 2, 5, 10, 0.75f, 1.0f);
 }
@@ -2416,24 +2667,37 @@ void SetN64_DrawCenteredIntroText(void *state) {
 
 
 
-/* Clears the map-view-active flag, emits a set-color-image display list command for the current frame
- * buffer, then draws image 0x389 scaled to fill the screen dimensions over the image's returned width
- * and height, when both are nonzero. */
 
 
 
 
+/**
+ * Initializes the splash image mode.
+ *
+ * @behavior Clears the splash texture effect state and turns off the texture effect.
+ */
 void SetN64_ResetSplashImageEffects(void) {
     g_splashImageTextureEffectState = 0;
     Textload_SetTextureEffect(0U);
 }
 
+/**
+ * Updates the splash image mode.
+ *
+ * @behavior After 12 seconds or a button it fades to the main menu (8).
+ * @param session Game session.
+ */
 void SetN64_AdvanceSplashImageToMainMenu(struct GameSession *session) {
     s32 eight;
     eight = 8;
     SetN64_CheckTimedSessionTransition(session, 12.0f, eight, eight);
 }
 
+/**
+ * Draws the splash image across the screen.
+ *
+ * @behavior Turns off the fog effect and draws image 905 scaled to the viewport when it has a size.
+ */
 void SetN64_DrawSplashImage(void) {
     s32 width;
     s32 height;
@@ -2450,41 +2714,87 @@ void SetN64_DrawSplashImage(void) {
     }
 }
 
+/**
+ * Initializes the opening cinema mode.
+ *
+ * @behavior Resets the transition viewport and sets up the scene for track 90.
+ * @param sessionAddress Game session address.
+ */
 void SetN64_StartOpeningCinema(s32 sessionAddress) {
     Scene_ResetTransitionViewport();
     ((s32 (*)(s32, s32))SetN64_ResetPlayerItems)(sessionAddress, 90);
 }
 
+/**
+ * Updates the opening cinema mode.
+ *
+ * @behavior Both START and the end of the cinema lead to mode 7.
+ * @param session Game session address.
+ */
 void SetN64_HandleOpeningCinemaInput(s32 session) {
     SetN64_HandleSessionTransitionInput(session, 7, 7);
 }
 
+/**
+ * Draws the opening cinema mode.
+ *
+ * @behavior Draws with the attract timeout, then calls the empty hook.
+ * @param session Game session address.
+ */
 void SetN64_DrawOpeningCinema(s32 session) {
     SetN64_DrawSessionWithAttractTimeout(session);
     SetN64_OnOpeningCinemaDrawn(session);
 }
 
-/** Perform no operation. */
+/**
+ * Empty initialize handler of unused session mode 6.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_InitializeUnusedModeAfterOpeningCinema(void) {
 }
 
-/** Perform no operation. */
+/**
+ * Empty update handler of unused session mode 6.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_UpdateUnusedModeAfterOpeningCinema(void) {
 }
 
-/** Perform no operation. */
+/**
+ * Empty draw handler of unused session mode 6.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_DrawUnusedModeAfterOpeningCinema(void) {
 }
 
-/** Thin wrapper calling SoundElement_SetMusicPlaybackEnabled with a fixed argument. */
+/**
+ * Initializes the title screen mode.
+ *
+ * @behavior Requests music sequence 16.
+ */
 void SetN64_StartTitleMusic(void) {
     SoundElement_SetMusicPlaybackEnabled(16);
 }
 
+/**
+ * Updates the title screen mode.
+ *
+ * @behavior A button fades to the main menu (8); after 20 seconds it fades to mode 9.
+ * @param session Game session.
+ */
 void SetN64_HandleTitleScreenInput(struct GameSession *session) {
     SetN64_CheckTimedSessionTransition(session, 20.0f, 9, 8);
 }
 
+/**
+ * Initializes the main menu mode.
+ *
+ * @behavior Frees the player pools, loads level 0, clears the idle timeout flag, switches to screen 24 and requests music 52.
+ * @param owner Game session.
+ */
 void SetN64_InitializeMainMenuScene(void *owner) {
     SetN64_ResetSessionPlayerPools(owner, 0, 0);
     Scene_LoadLevelResources(&g_world, 0, 0);
@@ -2493,10 +2803,20 @@ void SetN64_InitializeMainMenuScene(void *owner) {
     SoundElement_SetMusicPlaybackEnabled(52);
 }
 
+/**
+ * Empty update handler of the main menu mode.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_UpdateMainMenu(void) {
 }
 
-/** Thin wrapper around SetN64_DrawSessionWithRoundTimeout. */
+/**
+ * Draws the main menu mode.
+ *
+ * @behavior Calls SetN64_DrawSessionWithRoundTimeout.
+ * @param session Game session.
+ */
 void SetN64_DrawMainMenu(GameSession *session) {
     SetN64_DrawSessionWithRoundTimeout(session);
 }
@@ -2504,6 +2824,12 @@ void SetN64_DrawMainMenu(GameSession *session) {
 
                                                   /* size = 0x18 */
 
+/**
+ * Initializes the attract cinema mode.
+ *
+ * @behavior Counts the start, resets the transition viewport, sets the cinema field of view override to 0.5 and sets up track 111.
+ * @param sessionAddress Game session address.
+ */
 void SetN64_StartAttractCinema(s32 sessionAddress) {
     g_attractCinemaStartCount += 1;
     Scene_ResetTransitionViewport();
@@ -2511,14 +2837,32 @@ void SetN64_StartAttractCinema(s32 sessionAddress) {
     SetN64_ResetPlayerItems(sessionAddress, 111);
 }
 
+/**
+ * Updates the attract cinema mode.
+ *
+ * @behavior START leads to the main menu (8) and the end of the cinema to mode 7.
+ * @param session Game session address.
+ */
 void SetN64_HandleAttractCinemaInput(s32 session) {
     SetN64_HandleSessionTransitionInput(session, 7, 8);
 }
 
+/**
+ * Draws the attract cinema mode.
+ *
+ * @behavior Calls SetN64_DrawSessionWithAttractTimeout.
+ * @param session Game session.
+ */
 void SetN64_DrawAttractCinema(void *session) {
     SetN64_DrawSessionWithAttractTimeout(session);
 }
 
+/**
+ * Initializes the pre-round cinema mode.
+ *
+ * @behavior Resets the transition viewport and sets up track 111.
+ * @param sessionAddress Game session address.
+ */
 void SetN64_StartPreRoundCinema(s32 sessionAddress) {
     Scene_ResetTransitionViewport();
     ((s32 (*)(s32, s32))SetN64_ResetPlayerItems)(sessionAddress, 111);
@@ -2528,35 +2872,88 @@ void SetN64_StartPreRoundCinema(s32 sessionAddress) {
 
 
 
-/* Resets the menu viewport and selects the row identified by the owner's current index. */
+/**
+ * Updates the pre-round cinema mode.
+ *
+ * @behavior Both START, ignored in mode 11, and the end of the cinema target mode 12.
+ * @param session Game session address.
+ */
 void SetN64_HandlePreRoundCinemaInput(s32 session) {
     SetN64_HandleSessionTransitionInput(session, 12, 12);
 }
 
+/**
+ * Draws the pre-round cinema mode.
+ *
+ * @behavior Calls SetN64_DrawSessionWithAttractTimeout.
+ * @param session Game session.
+ */
 void SetN64_DrawPreRoundCinema(void *session) { SetN64_DrawSessionWithAttractTimeout(session); }
 
+/**
+ * Initializes the skippable pre-round cinema mode.
+ *
+ * @behavior Resets the transition viewport and sets up track 111.
+ * @param sessionAddress Game session address.
+ */
 void SetN64_StartSkippablePreRoundCinema(s32 sessionAddress) {
     Scene_ResetTransitionViewport();
     ((s32 (*)(s32, s32))SetN64_ResetPlayerItems)(sessionAddress, 111);
 }
 
+/**
+ * Updates the skippable pre-round cinema mode.
+ *
+ * @behavior START leads to the main menu (8) and the end of the cinema to the round (13).
+ * @param session Game session address.
+ */
 void SetN64_HandleSkippablePreRoundCinemaInput(s32 session) {
     SetN64_HandleSessionTransitionInput(session, 13, 8);
 }
 
+/**
+ * Draws the skippable pre-round cinema mode.
+ *
+ * @behavior Calls SetN64_DrawSessionWithAttractTimeout.
+ * @param session Game session.
+ */
 void SetN64_DrawSkippablePreRoundCinema(void *session) { SetN64_DrawSessionWithAttractTimeout(session); }
 
+/**
+ * Initializes the level intro cinema mode.
+ *
+ * @behavior Resets the transition viewport and sets up the track keyed by the selector plus 601.
+ * @param sessionAddress Game session address.
+ */
 void SetN64_StartLevelIntroCinema(int sessionAddress) {
     Scene_ResetTransitionViewport();
     SetN64_ResetPlayerItems(sessionAddress, ((GameSession *)sessionAddress)->selector + 601);
 }
 
+/**
+ * Updates the level intro cinema mode.
+ *
+ * @behavior Both START, ignored in mode 12, and the end of the cinema target the round (13).
+ * @param session Game session address.
+ */
 void SetN64_HandleLevelIntroCinemaInput(s32 session) {
     SetN64_HandleSessionTransitionInput(session, 13, 13);
 }
 
+/**
+ * Draws the level intro cinema mode.
+ *
+ * @behavior Calls SetN64_DrawSessionWithAttractTimeout.
+ * @param session Game session.
+ */
 void SetN64_DrawLevelIntroCinema(void *session) { SetN64_DrawSessionWithAttractTimeout(session); }
 
+/**
+ * Initializes the resume mode and drops straight into the round.
+ *
+ * @behavior Clears the first flag and loop count, commits input, sets up collision, resets three time scales to 1, selects the stored selector and switches to mode 13.
+ * @param session Game session.
+ */
 void SetN64_ResumeSelectedSession(GameSession *session) {
     void *dst;
     s32 field;
@@ -2587,7 +2984,12 @@ void SetN64_ResumeSelectedSession(GameSession *session) {
     g_initialMatchStartPending = 0;
 }
 
-/* Prepares a session for a new round: clears the round flag, resets the round state, records the round seed when Control_IsSnapshotActive_Camera allows, resets the scoreboard and player slot, restarts the arena with the session's arena setting, resets the camera timers and reloads the session's sound bank and music. */
+/**
+ * Initializes a new round.
+ *
+ * @behavior Takes the selector from an active snapshot, sets the local game counters, rebuilds pools for the arena player count, restores the snapshot actors, sets up collision, resets the time scales and loads the preview and selection.
+ * @param session Game session.
+ */
 void SetN64_StartRound(GameSession *session) {
     CGameStatus *counters;
     Shared_Game *game;
@@ -2625,32 +3027,67 @@ const float literals_SetN64_StartRound[1] = {
 
 /* SETN64_DRAWUNUSEDMODEAFTERRESUME.CPP */
 
+/**
+ * Empty update handler of the round and resume modes.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_UpdateActiveSession(void) {
 }
 #if defined(VERSION_US_REV1)
+/**
+ * Empty initialize handler of unused session mode 15.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_InitializeUnusedModeAfterResume(void) {
 }
 #endif
 #if defined(VERSION_US_REV1)
+/**
+ * Empty update handler of unused session mode 15.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_UpdateUnusedModeAfterResume(void) {
 }
 #endif
 #if defined(VERSION_US_REV1)
+/**
+ * Empty draw handler of unused session mode 15.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_DrawUnusedModeAfterResume(void) {
 }
 #endif
 
 #if !(defined(VERSION_US_REV1))
+/**
+ * Empty initialize handler of unused session mode 15.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_InitializeUnusedModeAfterResume(void) {
 }
 #endif
 
 #if !(defined(VERSION_US_REV1))
+/**
+ * Empty update handler of unused session mode 15.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_UpdateUnusedModeAfterResume(void) {
 }
 #endif
 
 #if !(defined(VERSION_US_REV1))
+/**
+ * Empty draw handler of unused session mode 15.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_DrawUnusedModeAfterResume(void) {
 }
 #endif
@@ -2672,6 +3109,13 @@ void SetN64_DrawUnusedModeAfterResume(void) {
 
 
 
+/**
+ * Picks a spawn and returns to the resumed round after the credits.
+ *
+ * @behavior Falls back to 0 when no placed object has the key, stores the selector and fades to mode 14.
+ * @param scene Game session.
+ * @param spawnIndex Spawn key.
+ */
 void SetN64_SelectSpawnAfterCredits(GameSession *scene, s32 spawnIndex) {
     Shared_Placed spawn;
     s32 selectionValues;
@@ -2685,7 +3129,12 @@ void SetN64_SelectSpawnAfterCredits(GameSession *scene, s32 spawnIndex) {
     scene->target = SESSION_MODE_RESUME_ROUND;
 }
 
-/* Initializes the game state for a new game phase with sessionAddress as the phase identifier. */
+/**
+ * Initializes the credits mode reached from the game.
+ *
+ * @behavior Resets the scroll to the bottom of the screen and the skip state, clears the return and spawn flags and sets up track 130.
+ * @param sessionAddress Game session address.
+ */
 void SetN64_InitializeCreditsRoll(s32 sessionAddress) {
     g_creditsReturnToFrontend = 0;
     g_creditsCurrentLine = 0;
@@ -2697,6 +3146,12 @@ void SetN64_InitializeCreditsRoll(s32 sessionAddress) {
     SetN64_ResetPlayerItems(sessionAddress, 130);
 }
 
+/**
+ * Updates the credits mode.
+ *
+ * @behavior With the frontend return flag it behaves as a skippable cinema to mode 1. Otherwise START arms the skip timer once.
+ * @param session Game session address.
+ */
 void SetN64_HandleCreditsRollInput(s32 session) {
     s32 *p;
 
@@ -2712,13 +3167,24 @@ void SetN64_HandleCreditsRollInput(s32 session) {
     }
 }
 
+/**
+ * Draws the credits mode.
+ *
+ * @behavior Draws the cinema session and credit lines, then scrolls.
+ * @param session Game session address.
+ */
 void SetN64_DrawCreditsRoll(s32 session) {
     SetN64_DrawSessionWithAttractTimeout((void *)session);
     SetN64_DrawCreditsLines(session);
     CCredits_UpdateScroll(session);
 }
 
-/* Initializes the game state for a new game phase with sessionAddress and updates the game state flag. */
+/**
+ * Initializes the credits mode that returns to the frontend.
+ *
+ * @behavior Clears the local game flag, resets the scroll and skip state, sets up track 130 and sets the frontend return flag.
+ * @param sessionAddress Game session address.
+ */
 void SetN64_InitializeSkippableCreditsRoll(s32 sessionAddress) {
     Shared_Game *game = &g_playerViewRenderContext.game;
 
@@ -2735,6 +3201,12 @@ void SetN64_InitializeSkippableCreditsRoll(s32 sessionAddress) {
     g_creditsSelectSpawnOnExit = 0;
 }
 
+/**
+ * Updates the skippable credits mode.
+ *
+ * @behavior With the return flag set, as after initialization, START or the end of the cinema leads to mode 1. Otherwise START arms a 15 unit skip timer.
+ * @param session Game session address.
+ */
 void SetN64_HandleSkippableCreditsRollInput(s32 session) {
     if (g_creditsReturnToFrontend != 0) {
         SetN64_HandleSessionTransitionInput(session, 1, 1);
@@ -2747,6 +3219,12 @@ void SetN64_HandleSkippableCreditsRollInput(s32 session) {
     }
 }
 
+/**
+ * Draws the skippable credits mode.
+ *
+ * @behavior Draws the cinema session and credit lines, then scrolls.
+ * @param session Game session address.
+ */
 void SetN64_DrawSkippableCreditsRoll(s32 session) {
     SetN64_DrawSessionWithAttractTimeout((void *)session);
     SetN64_DrawCreditsLines(session);
@@ -2756,7 +3234,11 @@ void SetN64_DrawSkippableCreditsRoll(s32 session) {
 
 /* SETN64_CONFIGUREVIDEOANDENTERMODEUS.CPP */
 
-/** Perform the no-op callback. */
+/**
+ * Empty initialize handler of the transition mode.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_InitializeTransitionMode(void) {
 }
 
@@ -2771,7 +3253,12 @@ typedef struct ScreenModeState {
     u8 unusedBeforeVideoModeFlag[0x26DD0 - 0x26DC0];
     s32 videoModeChangeRequested;
 } ScreenModeState;
-/* Per-frame screen step: when the video mode change flag is set it switches the video mode (label chosen by g_frontendCurrentVideoModeIndex, Y scale from a constant, mode 2); in state 2 of g_gameModeTransitionFrames with that flag clear it latches the requested mode as the active mode, clears the mode reset flag, runs the reset calls and dispatches the 12-byte table row g_screenModeHandlers for that value. */
+/**
+ * Updates the transition mode in the US build.
+ *
+ * @behavior Applies a requested video mode change. Otherwise, after two counted frames, it makes the requested mode active, ends the cinema, stops audio and rumble and runs the mode initialize handler.
+ * @param state View of the game session.
+ */
 void SetN64_ConfigureVideoAndEnterModeUs(ScreenModeState *state) {
     void (*handler)(ScreenModeState *);
     s32 mode;
@@ -2801,6 +3288,12 @@ void SetN64_ConfigureVideoAndEnterModeUs(ScreenModeState *state) {
 
 #if !(defined(VERSION_US))
 
+/**
+ * Updates the transition mode outside the US build.
+ *
+ * @behavior After two counted frames and unless blocked, it enters the target mode, ends the cinema, stops audio and rumble and runs the mode initialize handler.
+ * @param gameSession Game session.
+ */
 void SetN64_EnterPendingSessionMode(void *gameSession) {
     void (*callback)(void *gameSession);
     s32 index;
@@ -2821,50 +3314,99 @@ void SetN64_EnterPendingSessionMode(void *gameSession) {
 }
 #endif
 
+/**
+ * Empty draw handler of the transition mode.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_DrawTransitionMode(void) {
 }
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US_REV1)
+/**
+ * Empty initialize handler of unused session mode 18.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_InitializeUnusedModeAfterCredits(void) {
 }
 #endif
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US_REV1)
+/**
+ * Empty update handler of unused session mode 18.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_UpdateUnusedModeAfterCredits(void) {
 }
 #endif
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US_REV1)
+/**
+ * Empty draw handler of unused session mode 18.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_DrawUnusedModeAfterCredits(void) {
 }
 #endif
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US_REV1)
+/**
+ * Empty initialize handler of unused session mode 19.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_InitializeUnusedModeBeforeTransition(void) {
 }
 #endif
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US_REV1)
+/**
+ * Empty update handler of unused session mode 19.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_UpdateUnusedModeBeforeTransition(void) {
 }
 #endif
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US_REV1)
+/**
+ * Empty draw handler of unused session mode 19.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_DrawUnusedModeBeforeTransition(void) {
 }
 #endif
 
 #if defined(VERSION_US)
-/** Perform no operation. */
+/**
+ * Empty hook with no work to do in this build.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_EmptyVideoModeHookUs(void) {
 }
 
-/** Perform no operation. */
+/**
+ * Empty hook with no work to do in this build.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_EmptyVideoModeHookSecondUs(void) {
 }
 #endif
 
 /* SIMPPOOL.CPP */
 
-/* Opens the idle-time prompt when allowed and reports whether the pause input remains active. */
 
 
 #if defined(VERSION_DE)
 
+/**
+ * Tells whether the paused final sequence should lead to the credits (DE).
+ *
+ * @behavior While no team wheel node is live and request 120 is in its window, an unpaused clock opens the prompt once and refreshes the camera. It then reports the playback pause state when a prompt or round flag is set.
+ * @param request Game session.
+ * @return 1 when playback is paused under those conditions, otherwise 0.
+ */
 s32 Simppool_CheckSequencePromptRequest(struct GameSession *request) {
     s32 unusedInteger1;
     struct Prompt *prompt;
@@ -2894,6 +3436,11 @@ block_7:
 struct Context;
 
 #if defined(VERSION_DE)
+/**
+ * Stops all rumble and resets player controllers (DE).
+ *
+ * @behavior Frees the rumble nodes and resets the controller state of each player.
+ */
 void Simppool_ResetEffectsAndControllers(void) {
     Rumble_FreeAllPoolNodes(&g_controllerRumblePool);
     Playerai_ResetPlayerControllers(&g_playerViewRenderContext);
@@ -2903,11 +3450,14 @@ void Simppool_ResetEffectsAndControllers(void) {
 /* SETN64_SETUPLOADINGBACKDROP.CPP */
 
 #if defined(VERSION_EU)
-/* Sets up the loading-screen scene: resets the camera globals, loads the 0xE10 resource, builds a
- * look-at matrix from the state's backdrop yaw field scaled by g_backdropYawRate, links it to the active view and
- * draws the backdrop through SetN64_DrawTextLines with half the video height. */
 
 
+/**
+ * Draws the loading backdrop with its spinning model.
+ *
+ * @behavior Turns off the fog effect and model fill. When model 3600 exists it sets up the view, yaws the model by the transition time, draws it and draws the backdrop text of this build.
+ * @param state Game session.
+ */
 void SetN64_SetupLoadingBackdrop(GameSession *state) {
     s32 handle, h2;
     u8 matrix[64];
@@ -2939,6 +3489,12 @@ void SetN64_SetupLoadingBackdrop(GameSession *state) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
 
+/**
+ * Scrolls the credits by one frame in the EU builds.
+ *
+ * @behavior While a skip is pending it counts down the timer, then selects the spawn after credits or fades to mode 1 and marks the credits seen. Otherwise it raises the scroll, steps to the next line of the current language and requests the skip at the end.
+ * @param object Game session.
+ */
 void CCredits_UpdateScroll(void *object) {
     f32 time;
     f32 height;
@@ -2984,11 +3540,19 @@ advance:
 /* SETN64_EMPTYSESSIONHOOKEUX.CPP */
 
 #if defined(VERSION_EU_X)
-/** Perform no operation. */
+/**
+ * Empty hook with no work to do in this build.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_EmptySessionHookEuX(void) {
 }
 
-/** Perform no operation. */
+/**
+ * Empty hook with no work to do in this build.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_EmptySessionHookSecondEuX(void) {
 }
 #endif
@@ -2996,11 +3560,14 @@ void SetN64_EmptySessionHookSecondEuX(void) {
 /* SETN64_SETUPLOADINGBACKDROP.CPP */
 
 #if defined(VERSION_EU_X)
-/* Sets up the loading-screen scene: resets the camera globals, loads the 0xE10 resource, builds a
- * look-at matrix from the state's backdrop yaw field scaled by g_backdropYawRate, links it to the active view and
- * draws the backdrop through SetN64_DrawTextLines with half the video height. */
 
 
+/**
+ * Draws the loading backdrop with its spinning model.
+ *
+ * @behavior Turns off the fog effect and model fill. When model 3600 exists it sets up the view, yaws the model by the transition time, draws it and draws the backdrop text of this build.
+ * @param state Game session.
+ */
 void SetN64_SetupLoadingBackdrop(GameSession *state) {
     s32 handle, h2;
     u8 matrix[64];
@@ -3034,7 +3601,11 @@ void SetN64_SetupLoadingBackdrop(GameSession *state) {
 #endif
 
 #if defined(VERSION_US)
-/** Perform no operation. */
+/**
+ * Empty hook with no work to do in this build.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_EmptyBackdropHookUs(void) {
 }
 #endif
@@ -3042,11 +3613,14 @@ void SetN64_EmptyBackdropHookUs(void) {
 /* SETN64_SETUPLOADINGBACKDROP.CPP */
 
 #if defined(VERSION_US)
-/* Sets up the loading-screen scene: resets the camera globals, loads the 0xE10 resource, builds a
- * look-at matrix from the state's backdrop yaw field scaled by g_backdropYawRate, links it to the active view and
- * draws the backdrop through SetN64_DrawTextLines with half the video height. */
 
 
+/**
+ * Draws the loading backdrop with its spinning model.
+ *
+ * @behavior Turns off the fog effect and model fill. When model 3600 exists it sets up the view, yaws the model by the transition time, draws it and draws the backdrop text of this build.
+ * @param state Game session.
+ */
 void SetN64_SetupLoadingBackdrop(GameSession *state) {
     s32 handle, h2;
     u8 matrix[0x40];
@@ -3076,11 +3650,14 @@ void SetN64_SetupLoadingBackdrop(GameSession *state) {
 /* SETN64_SETUPLOADINGBACKDROP.CPP */
 
 #if defined(VERSION_US_REV1)
-/* Sets up the loading-screen scene: resets the camera globals, loads the 0xE10 resource, builds a
- * look-at matrix from the state's backdrop yaw field scaled by g_backdropYawRate, links it to the active view and
- * draws the backdrop through SetN64_DrawTextLines with half the video height. */
 
 
+/**
+ * Draws the loading backdrop with its spinning model.
+ *
+ * @behavior Turns off the fog effect and model fill. When model 3600 exists it sets up the view, yaws the model by the transition time, draws it and draws the backdrop text of this build.
+ * @param state Game session.
+ */
 void SetN64_SetupLoadingBackdrop(GameSession *state) {
     s32 handle, h2;
     u8 matrix[64];
@@ -3224,7 +3801,6 @@ s32 g_particleRenderFrameState[3] = {
 
 struct EffectSlotPool; struct Shared_World;
 
-/* Advances the fractional animation clock and updates every active object with the resulting tick flag. */
 
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US)
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X)

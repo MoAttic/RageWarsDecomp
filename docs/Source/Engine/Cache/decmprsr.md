@@ -22,12 +22,12 @@ Creates and starts the resource load worker thread.
 
 Behavior:
 
-- Creates the worker's 128-slot request queue, fills its stack with the thread id as a pattern, creates the thread at the idle priority and starts it.
+- Creates the worker's 128-slot request queue, fills its 4096-byte stack with the low byte of the thread id, creates the thread at the idle priority and starts it.
 
 Parameters:
 
-- `worker`: Worker record to start.
-- `id`: Thread id.
+- `worker`: Worker record to start; it MUST stay allocated while the thread runs.
+- `id`: Thread id, also used as the stack fill pattern.
 
 ### Cache_SubmitResourceLoadAndWait
 
@@ -35,16 +35,18 @@ Parameters:
 s32 Cache_SubmitResourceLoadAndWait(ResourceLoadWorker *worker, ResourceLoadRequest *message);
 ```
 
+Pointer hazard: The request keeps a pointer to a reply queue on this stack frame after the call returns.
+
 Runs a resource request on the worker and waits for it.
 
 Behavior:
 
-- Gives the request a private reply queue, raises the worker to the busy priority, puts the request at the front of the worker queue, and blocks until the worker replies.
+- Gives the request a private reply queue, sets g_resourceLoadPriorityBoost to 2, raises the worker to the busy priority, puts the request at the front of the worker queue, and blocks until the worker replies.
 
 Parameters:
 
 - `worker`: Worker that runs the request.
-- `message`: Request to run.
+- `message`: Request to run; its replyQueue field is overwritten.
 
 Returns: Always 1.
 
@@ -85,6 +87,8 @@ Parameters:
 - `resourceLoadWorker`: Worker to drain.
 
 Returns: No meaningful value. The function ends without a return statement.
+
+Note: Only the queued count is tested, so a request already taken off the queue is not waited for by this test.
 
 ### Cache_RunResourceLoadWorkerUs
 
