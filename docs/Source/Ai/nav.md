@@ -565,7 +565,7 @@ Routes the computer player to an object with id 1614 that is in motion mode 0.
 
 Behavior:
 
-- Resets the search, adds as goals the flag 1 nodes with id 1614 whose platform motion.mode is 0, and searches from the current node. On success writes mode and queue. With no candidate clears routeObject and sets routeState to -1.
+- Resets the search, adds as goals the flag 1 nodes with id 1614 whose platform motion.ai.mode is 0, and searches from the current node. On success writes mode and queue. With no candidate clears routeObject and sets routeState to -1.
 
 Parameters:
 

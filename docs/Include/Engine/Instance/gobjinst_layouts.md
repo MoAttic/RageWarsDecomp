@@ -32,18 +32,6 @@ Behavior:
 
 - The draw callback MUST be set before the actor is drawn.
 
-### struct InteractionModeInfo
-
-```c
-struct InteractionModeInfo
-```
-
-Interaction mode of an actor state.
-
-Behavior:
-
-- Holds the entry and update callbacks, the collision settings the actor moves with and the interaction flags of one mode. Flag 0x10000 MUST refuse the interaction of a kind 1 actor.
-
 ### struct InteractionActor
 
 ```c
@@ -64,6 +52,6 @@ None.
 
 ## Related
 
-- Uses: [actorresourceheader](../../Common/actorresourceheader.md), [level_actor](../../Common/level_actor.md), [packed](../../Common/packed.md), [sharedplayer](../../Common/sharedplayer.md), [types](../../types.md)
+- Uses: [actorresourceheader](../../Common/actorresourceheader.md), [level_actor](../../Common/level_actor.md), [packed](../../Common/packed.md), [rec](../../Common/rec.md), [sharedplayer](../../Common/sharedplayer.md), [types](../../types.md)
 - Used By: [gobjinst](../../../Source/Engine/Instance/gobjinst.md)
 - Related Blobs: none

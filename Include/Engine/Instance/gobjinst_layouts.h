@@ -3,6 +3,7 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/actorresourceheader.h"
+#include "Common/rec.h"
 #include "Common/level_actor.h"
 #include "Common/packed.h"
 
@@ -76,19 +77,6 @@ struct SceneObject {
     ActorBoneTwistState ai; /* AI state and callbacks */
 };
 typedef struct SceneObject SceneObject;
-/**
- * Interaction mode of an actor state.
- * @behavior Holds the entry and update callbacks, the collision settings the actor moves with and the
- * interaction flags of one mode. Flag 0x10000 MUST refuse the interaction of a kind 1 actor.
- */
-typedef struct InteractionModeInfo {
-    s32 id; /* mode id */
-    void *enter; /* entry callback */
-    void *update; /* update callback */
-    struct CCollisionInfo2_t *collisionInfo; /* collision settings of the mode */
-    u8 pad10[0xC]; /* bytes with no known use */
-    s32 flags; /* interaction flags */
-} InteractionModeInfo;
 /**
  * Actor tested for an interaction.
  * @behavior The definition MUST NOT be null.

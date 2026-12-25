@@ -116,7 +116,7 @@ Runs the update callback of the actor's current state.
 
 Behavior:
 
-- Calls `callbackOwner->hooks->onStep(callbackContext, callbackOwner)` when both pointers are set.
+- Calls `callbackOwner->ai.modeInfo->update(callbackContext, callbackOwner)` when both pointers are set.
 
 Parameters:
 
@@ -190,7 +190,7 @@ Removes a damageable actor once an animation cycle of its state has finished, if
 
 Behavior:
 
-- When `hitState->actionPending` (finished cycles) is nonzero and damage flag 4 is set, clears actor flags 0x2000 and 0x100.
+- When `hitState->ai.animationPlayed` (finished cycles) is nonzero and damage flag 4 is set, clears actor flags 0x2000 and 0x100.
 
 Parameters:
 

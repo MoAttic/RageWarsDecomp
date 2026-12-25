@@ -1045,7 +1045,7 @@ void Barrel_FillDamagePacket(void *packet, s32 damageSource, s32 damage, f32 rad
  * Runs one frame of an actor's controller, honoring its hit delay.
  * @behavior Stops the looping sound when sound word 3 is -1. While hitDelay is nonzero it decrements it, sets
  *    g_frameElapsedTime to 0 and returns. Otherwise, for an active source with a kind, copies position, adds the
- *    elapsed time to motion.timer, applies platform motion for flag 0x10000, runs callback and
+ *    elapsed time to motion.ai.modeTime, applies platform motion for flag 0x10000, runs callback and
  *    Actor_UpdateActorStateAnimation, and saves position and height (before these when kind is 2, else after).
  * @param src Actor being updated.
  * @param dst Its controller state record.
@@ -1060,23 +1060,23 @@ void Barrel_UpdateActorController(SourceBarrelUpdateActorController *src, DestBa
         g_frameElapsedTime = 0.0f;
         return;
     }
-    if ((((ActorMotionState *)&src->actor.behaviorFlags)->table != 0) && (src->actor.definition != 0)) {
+    if ((((ActorMotionState *)&src->actor.behaviorFlags)->ai.modeTable != 0) && (src->actor.definition != 0)) {
         if (src->actor.definition->kind == 2) {
-            dst->motion.position = src->actor.position0;
-            dst->motion.height = src->actor.yaw;
+            dst->motion.ai.positionLastFrame = src->actor.position0;
+            dst->motion.ai.height = src->actor.yaw;
         }
-        dst->motion.carried = src->actor.position0;
-        dst->motion.timer += g_frameElapsedTime;
+        dst->motion.ai.carried = src->actor.position0;
+        dst->motion.ai.modeTime += g_frameElapsedTime;
         if (src->actor.flags & 0x10000) {
             Actor_ApplySupportingPlatformMotion(src, dst);
         }
-        if (dst->motion.update != 0) {
-            ((void (*)(SourceBarrelUpdateActorController *, DestBarrelUpdateActorController *))dst->motion.update)(src, dst);
+        if (dst->motion.ai.advance != 0) {
+            ((void (*)(SourceBarrelUpdateActorController *, DestBarrelUpdateActorController *))dst->motion.ai.advance)(src, dst);
         }
         Actor_UpdateActorStateAnimation(src, dst);
         if (src->actor.definition->kind != 2) {
-            dst->motion.position = src->actor.position0;
-            dst->motion.height = src->actor.yaw;
+            dst->motion.ai.positionLastFrame = src->actor.position0;
+            dst->motion.ai.height = src->actor.yaw;
         }
     }
 }
@@ -1092,7 +1092,7 @@ void Barrel_UpdateActorController(SourceBarrelUpdateActorController *src, DestBa
  */
 void Barrel_ComputeTargetOffset(Player *player, ActorMotionState *motionState, CAIMovementInfo *result) {
     Graphu64_SubtractVectors(&result->first, &player->pos,
-                  &motionState->position);
+                  &motionState->ai.positionLastFrame);
     result->first_normalized = result->first;
     Graphu64_NormalizeVec3(&result->first_normalized.x);
     result->first_length = Gu_Sqrtf(
@@ -1109,7 +1109,7 @@ void Barrel_ComputeTargetOffset(Player *player, ActorMotionState *motionState, C
         result->flat.y * result->flat.y +
         result->flat.z * result->flat.z);
     result->height = player->heading -
-                     motionState->height;
+                     motionState->ai.height;
 }
 
 /* Picks a random entry from a table of mask and id records ending in -1: every id whose mask shares
@@ -1583,7 +1583,7 @@ s16 Barrel_ReadLoopingSequenceValue(BarrelSequenceCursor *sequence) {
  * @param damage Damage record passed through unchanged.
  */
 void Barrel_RunDamageHook(void *actor, struct ActorMotionState *callbackState, void *damage) {
-    FuncPtr fn = (FuncPtr)callbackState->event;
+    FuncPtr fn = (FuncPtr)callbackState->ai.decreaseHealth;
     if (fn != 0) {
         ((void (*)(void *, void *, void *))fn)(actor, callbackState, damage);
     }

@@ -329,7 +329,7 @@ void Nav_SteerAlongRoute(AiController *controller) {
                             riding = 0;
                             ground = (LevelActor *)InstHdr_GetEnabledItemValue(controller->player);
                             if (ground != 0) {
-                                riding = ((ActorMotionResource *)ground->definition)->kind == 2;
+                                riding = ((ActorMotionResource *)ground->definition)->head.kind == 2;
                             }
                             Graphu64_SubtractVectors(&delta, pos, &((NavigationSearchNode *)Portal_FindSearchNode(graph, controller->current))->platform->pos);
                             gap = Gu_Sqrtf(delta.x * delta.x + delta.z * delta.z);
@@ -344,7 +344,7 @@ void Nav_SteerAlongRoute(AiController *controller) {
                             riding = 0;
                             ground = (LevelActor *)InstHdr_GetEnabledItemValue(controller->player);
                             if (ground != 0) {
-                                riding = ((ActorMotionResource *)ground->definition)->kind == 2;
+                                riding = ((ActorMotionResource *)ground->definition)->head.kind == 2;
                             }
                             if (riding == 0) {
                                 controller->linkTraversalPhase = 0;

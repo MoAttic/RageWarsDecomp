@@ -307,9 +307,10 @@ Page: [actorrec](../Include/Common/actorrec.md)
 
 Page: [actorresourceheader](../Include/Common/actorresourceheader.md)
 
+- [actorresourceheader struct IntelligenceHead](../Include/Common/actorresourceheader.md#struct-intelligencehead): The leading words of an intelligence record, ahead of its type settings.
+- [actorresourceheader struct ActorBoneTwistState](../Include/Common/actorresourceheader.md#struct-actorbonetwiststate): AI state of an actor, starting at LevelActor::behaviorFlags.
 - [actorresourceheader struct ActorResourceHeader](../Include/Common/actorresourceheader.md#struct-actorresourceheader): Section zero of a model resource.
 - [actorresourceheader struct ModelBoneRecord](../Include/Common/actorresourceheader.md#struct-modelbonerecord): Node record of model section five.
-- [actorresourceheader struct ActorBoneTwistState](../Include/Common/actorresourceheader.md#struct-actorbonetwiststate): AI state of an actor, starting at LevelActor::behaviorFlags.
 - [actorresourceheader struct Scratch](../Include/Common/actorresourceheader.md#struct-scratch): Scratch area for matrix and vector math.
 - [actorresourceheader struct Camera](../Include/Common/actorresourceheader.md#struct-camera): Draw settings seen by the projected model pass.
 - [actorresourceheader struct AnimInfo](../Include/Common/actorresourceheader.md#struct-animinfo): Prepared animation sample of one model pose.
@@ -515,7 +516,6 @@ Page: [brain](../Include/Common/brain.md)
 Page: [breakable_hits](../Include/Common/breakable_hits.md)
 
 - [breakable_hits struct BreakableHitContext](../Include/Common/breakable_hits.md#struct-breakablehitcontext): The level actor as hit handling reads it, with its team ids and hit counters.
-- [breakable_hits struct IntelligenceHead](../Include/Common/breakable_hits.md#struct-intelligencehead): The leading words of an intelligence record, ahead of its type settings.
 - [breakable_hits struct BreakableDefinition](../Include/Common/breakable_hits.md#struct-breakabledefinition): Definition of an action actor: the intelligence record head and its action settings.
 
 ## Include/Common/callback.h
@@ -1336,11 +1336,10 @@ Page: [rec](../Include/Common/rec.md)
 
 - [rec struct TriggeredPathActorPositionWords](../Include/Common/rec.md#struct-triggeredpathactorpositionwords): No docblock yet.
 - [rec struct WaypointFlags](../Include/Common/rec.md#struct-waypointflags): No docblock yet.
-- [rec struct CPlatformIntelligence](../Include/Common/rec.md#struct-cplatformintelligence): No docblock yet.
-- [rec struct ActorMotionDefinition](../Include/Common/rec.md#struct-actormotiondefinition): No docblock yet.
-- [rec struct ActorMotionResource](../Include/Common/rec.md#struct-actormotionresource): No docblock yet.
-- [rec struct ActorMotionHooks](../Include/Common/rec.md#struct-actormotionhooks): No docblock yet.
-- [rec struct ActorMotionState](../Include/Common/rec.md#struct-actormotionstate): No docblock yet.
+- [rec struct InteractionModeInfo](../Include/Common/rec.md#struct-interactionmodeinfo): Entry of an AI mode.
+- [rec struct CPlatformIntelligence](../Include/Common/rec.md#struct-cplatformintelligence): Platform intelligence settings, the type settings of a platform or door definition.
+- [rec struct ActorMotionResource](../Include/Common/rec.md#struct-actormotionresource): Intelligence record of a moving device.
+- [rec struct ActorMotionState](../Include/Common/rec.md#struct-actormotionstate): AI state of a moving device: the actor AI state followed by the device words.
 
 ## Include/Common/record.h
 
@@ -2259,7 +2258,6 @@ Page: [gobjinst_layouts](../Include/Engine/Instance/gobjinst_layouts.md)
 
 - [gobjinst_layouts struct Shared_FrameProfile](../Include/Engine/Instance/gobjinst_layouts.md#struct-shared_frameprofile): Timing record of one profiled frame section.
 - [gobjinst_layouts struct SceneObject](../Include/Engine/Instance/gobjinst_layouts.md#struct-sceneobject): Actor seen by the cached display list draw.
-- [gobjinst_layouts struct InteractionModeInfo](../Include/Engine/Instance/gobjinst_layouts.md#struct-interactionmodeinfo): Interaction mode of an actor state.
 - [gobjinst_layouts struct InteractionActor](../Include/Engine/Instance/gobjinst_layouts.md#struct-interactionactor): Actor tested for an interaction.
 
 ## Include/Engine/Instance/insthdr.h

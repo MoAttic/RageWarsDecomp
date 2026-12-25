@@ -41,7 +41,7 @@ Removes a device once an animation cycle of its state has finished, if its defin
 
 Behavior:
 
-- When the state record's `actionPending` (finished cycles) is nonzero and definition flag 0x20 is set, clears actor flags 0x2000 and 0x100.
+- When the state record's `animationPlayed` (finished cycles) is nonzero and definition flag 0x20 is set, clears actor flags 0x2000 and 0x100.
 
 Parameters:
 

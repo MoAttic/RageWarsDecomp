@@ -203,7 +203,7 @@ struct CallbackHolder;
  */
 struct CallbackHolder {
     /** The hooks. @behavior The step callback MUST receive the actor and state. */
-    ActorMotionHooks hooks;
+    InteractionModeInfo hooks;
 };
 
 struct ActorLinkCallbackEvent;

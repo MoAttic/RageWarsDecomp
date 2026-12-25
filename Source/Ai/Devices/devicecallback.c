@@ -34,7 +34,7 @@ void Device_RespondToActivation(LevelActor *actor, void *responseContext) {
 
 /**
  * Removes a device once an animation cycle of its state has finished, if its definition asks for it.
- * @behavior When the state record's `actionPending` (finished cycles) is nonzero and definition flag 0x20 is set,
+ * @behavior When the state record's `animationPlayed` (finished cycles) is nonzero and definition flag 0x20 is set,
  * clears actor flags 0x2000 and 0x100.
  * @param levelActor Level actor to change.
  * @param hitState The actor's state record.
@@ -43,7 +43,7 @@ void Device_ClearCollisionFlagsOnHit(void *levelActor, void *hitState) {
     LevelActor *object = levelActor;
     BreakableDefinition *nested = (void *)object->definition;
     ActorMotionState *state = hitState;
-    if (state->actionPending != 0 &&
+    if (state->ai.animationPlayed != 0 &&
         (nested->flags & 0x20) != 0) {
         unsigned int flags = object->flags;
         flags &= ~0x2000;

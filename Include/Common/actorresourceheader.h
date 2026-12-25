@@ -1,9 +1,214 @@
 #ifndef COMMON_ACTORRESOURCEHEADER_H
 #define COMMON_ACTORRESOURCEHEADER_H
 #include "types.h"
+#include "Common/vector.h"
+
+struct Player;
+struct LevelActor;
+struct CGameRegion_t;
+struct SceneObject;
+struct DrawContext;
+struct CCollisionInfo2_t;
+struct InteractionModeInfo;
+
+/**
+ * The leading words of an intelligence record, ahead of its type settings.
+ * @behavior The type settings MUST follow at the next word boundary.
+ */
+typedef struct IntelligenceHead {
+    /** Intelligence type. @behavior MUST select the settings layout. */
+    s32 kind;
+    /** Intelligence flags. @behavior MUST match the intelligence record. */
+    s32 flags;
+    /** Squared level of detail distance. @behavior MUST match the intelligence record. */
+    f32 lodDistanceSquared;
+    /** Definition id. @behavior MUST match the intelligence record. */
+    s16 id;
+    /** Model. @behavior MUST match the intelligence record. */
+    u8 model;
+    /** Second model. @behavior MUST match the intelligence record. */
+    u8 secondModel;
+    /** Shadow model. @behavior MUST match the intelligence record. */
+    u8 shadowModel;
+    /** Second shadow model. @behavior MUST match the intelligence record. */
+    u8 secondShadowModel;
+    /** Texture. @behavior MUST match the intelligence record. */
+    u8 texture;
+} IntelligenceHead;
+
+/**
+ * AI state of an actor, starting at LevelActor::behaviorFlags.
+ * @behavior Impact twist MUST NOT start in mode 60 or while the countdown is 23 or more.
+ */
+typedef struct ActorBoneTwistState {
+    /** AI behaviour flags. @behavior Behaviour code MUST test them. */
+    s32 flags;
+    /** Current health. @behavior Damage MUST lower it. */
+    s32 health;
+    /** Health at spawn. @behavior Setup MUST set it. */
+    s32 startHealth;
+    /** AI model flags. @behavior Damage and drawing code MAY test them. */
+    u32 modelFlags;
+    /** Health left before tranquilizing. @behavior Setup MUST set it. */
+    u8 tranqHealth;
+    s8 pad11; /* alignment byte of the original layout */
+    /** Remaining twist steps. @behavior An impact MUST start it. */
+    s8 flinchCountdown;
+    /** Duration of the flinch. @behavior Setup MUST give it a default. */
+    s8 flinchTime;
+    /** Hit node followed by its three ancestors. @behavior A value of -1 MUST mean no node. */
+    s8 flinchNode[4];
+    /** Unit twist axis of the flinch. @behavior An impact MUST set it. */
+    CVector3 flinchAxis;
+    /** Head turn angle. @behavior Setup MUST clear it. */
+    f32 headTurn;
+    /** Head tilt angle. @behavior Setup MUST clear it. */
+    f32 headTilt;
+    /** AI mode table. @behavior MUST drive the running mode. */
+    void *modeTable;
+    /** Entry of the running mode. @behavior MAY be null. */
+    struct InteractionModeInfo *modeInfo;
+    /** Running AI mode. @behavior State requests MUST set it. */
+    s8 mode;
+    /** Mode of the previous frame. @behavior -1 MUST force a mode entry. */
+    s8 modeLastFrame;
+    union {
+        /** Mode before the running one. @behavior A request MUST save the running mode here. */
+        s8 modeBefore;
+        /** Team owning a flag or frag tag object. @behavior MUST alias modeBefore. */
+        s8 ownerTeam;
+    };
+    /** Running action. @behavior Platforms and doors MUST keep their motion stage here. */
+    s8 action;
+    /** Mode flags of the previous frame. @behavior MUST hold the flags replaced on a mode change. */
+    u32 modeLastFrameFlags;
+    /** Flags of the running mode. @behavior MUST come from the mode entry. */
+    u32 modeFlags;
+    /** Time in the running mode. @behavior A mode change MUST reset it. */
+    f32 modeTime;
+    /** Time in the running action. @behavior Updates MUST advance it. */
+    f32 actionTime;
+    /** Position of the previous frame. @behavior Setup MUST seed it from the spawn position. */
+    CVector3 positionLastFrame;
+    union {
+        /** Movement goal. @behavior Movement MUST steer toward it. */
+        CVector3 desiredPosition;
+        /** Position a moving platform carries the actor to. @behavior MUST alias desiredPosition. */
+        CVector3 carried;
+    };
+    union {
+        /** Heading of the previous frame. @behavior MUST be saved each frame. */
+        f32 yawLastFrame;
+        /** Height a platform keeps in the same word. @behavior MUST alias yawLastFrame. */
+        f32 height;
+    };
+    union {
+        /** Time spent moving. @behavior Turrets MUST track their progress in it. */
+        f32 moveTime;
+        /** Motion amount or delay of a device. @behavior MUST alias moveTime. */
+        f32 speed;
+    };
+    union {
+        /** Actor being followed. @behavior MAY be null. */
+        struct LevelActor *leader;
+        /** Player a device acts on. @behavior MUST alias leader. */
+        struct Player *target;
+    };
+    /** Aim offset from the target. @behavior Targeting MUST add it. */
+    CVector3 targetOffset;
+    /** Forced target. @behavior MAY be null. */
+    struct LevelActor *targetOverride;
+    /** Time left on the forced target. @behavior MUST run down to zero. */
+    f32 targetOverrideTime;
+    /** Actor in sight. @behavior MAY be null. */
+    struct LevelActor *sightTarget;
+    /** Region the path avoids. @behavior MAY be null. */
+    struct CGameRegion_t *pathAvoidRegion;
+    /** Actor the path leads to. @behavior MAY be null. */
+    struct LevelActor *pathTarget;
+    /** Heading along the path. @behavior Path following MUST set it. */
+    f32 pathYaw;
+    /** Height along the path. @behavior Path following MUST set it. */
+    f32 pathHeight;
+    union {
+        /** Route cursor words. @behavior Path following MUST keep them. */
+        s32 pathTrack[2];
+        /** Route fields a platform or door keeps in the cursor words. @behavior MUST alias pathTrack. */
+        struct {
+            /** Route mode. @behavior 1 MUST mean a shuttle between two points. */
+            s8 routeMode;
+            /** Route number. @behavior MUST index the level routes. */
+            u8 route;
+            /** First point of the route. @behavior A reset MUST head from here. */
+            u16 start;
+            /** Point the motion heads to. @behavior A reset MUST set it to start. */
+            u16 destination;
+        };
+    };
+    /** Heading at spawn. @behavior Turning limits MUST be measured from it. */
+    f32 startYaw;
+    /** Position at spawn. @behavior Platform and turret tracks MUST start from it. */
+    CVector3 startPosition;
+    /** Region at spawn. @behavior MUST match startPosition. */
+    struct CGameRegion_t *startRegion;
+    /** Centre of the leash. @behavior Leashed movement MUST stay around it. */
+    CVector3 leashPosition;
+    /** Region of the leash. @behavior MUST match leashPosition. */
+    struct CGameRegion_t *leashRegion;
+    /** Animation rate. @behavior Playback MUST scale by it. */
+    f32 animationSpeed;
+    /** Animation rate of the mode. @behavior A mode change MUST set it. */
+    f32 modeAnimationSpeed;
+    /** Running animation type. @behavior Animation requests MUST set it. */
+    s16 animationType;
+    union {
+        /** Animation variant. @behavior Damage states MUST match it against the definition animation. */
+        s8 animationIndex;
+        /** Team or animation that touched a damageable object. @behavior MUST alias animationIndex. */
+        s8 contactTeam;
+    };
+    /** Nonzero once the animation has played. @behavior Devices MUST read it as their finished cycle count. */
+    s8 animationPlayed;
+    /** Aggression level. @behavior AI choices MAY scale by it. */
+    u8 aggression;
+    /** Time left frozen. @behavior MUST run down to zero. */
+    u8 freezeTime;
+    /** Path finding attempts. @behavior Path finding MUST raise it. */
+    s8 pathFindCount;
+    /** Frames since the last pain sound. @behavior A pain sound MUST reset it. */
+    s8 framesSinceLastPainSound;
+    /** Time in a death region. @behavior MUST advance while inside one. */
+    f32 deathRegionTimer;
+    /** Time left burning. @behavior MUST run down to zero. */
+    f32 onFireTimer;
+    /** Target of the bore. @behavior The bore attack MUST set it. */
+    CVector3 boreTarget;
+    /** Surface normal hit by the bore. @behavior The bore attack MUST set it. */
+    CVector3 boreCollisionNormal;
+    /** Origin of the laser sight. @behavior Sight drawing MUST start there. */
+    CVector3 laserSightSource;
+    /** Looping sound on the actor. @behavior MAY be null. */
+    void *attachedLoopingSound;
+    /** Nonzero selects the alternate model. @behavior Drawing MUST honour it. */
+    s8 useAlternateModel;
+    /** Limb state bits. @behavior Damage MUST update them. */
+    s16 limbStatus;
+    s8 pad104; /* alignment byte of the original layout */
+    /** Per step update. @behavior MAY be null. */
+    void (*advance)(void *, void *);
+    /** Draws the actor into a display list. @behavior MAY be null. */
+    void (*draw)(struct SceneObject *, void *, struct DrawContext *);
+    /** Damage handler. @behavior MAY be null. */
+    void (*decreaseHealth)(void);
+    /** Collision handler. @behavior MAY be null. */
+    void (*collision)(void);
+    /** Particle hit handler. @behavior MAY be null. */
+    void (*hitByParticle)(void);
+    /** Rebuilds the orientation matrix. @behavior MAY be null. */
+    void (*calculateOrientation)(struct SceneObject *, void *);
+} ActorBoneTwistState;
 struct Node75;
 #include "Common/sharedplayer.h"
-#include "Common/runtime_declarations.h"
 
 /**
  * Section zero of a model resource.
@@ -35,77 +240,6 @@ struct LevelActor;
 struct CGameRegion_t;
 struct SceneObject;
 struct DrawContext;
-/**
- * AI state of an actor, starting at LevelActor::behaviorFlags.
- * @behavior Impact twist MUST NOT start in mode 60 or while the countdown is 23 or more.
- */
-typedef struct ActorBoneTwistState {
-    s32 flags; /* AI behaviour flags */
-    s32 health; /* current health */
-    s32 startHealth; /* health at spawn */
-    u32 modelFlags; /* AI model flags */
-    u8 tranqHealth; /* health left before tranquilizing */
-    s8 pad11; /* alignment byte of the original layout */
-    s8 flinchCountdown; /* remaining twist steps */
-    s8 flinchTime; /* duration of the flinch */
-    s8 flinchNode[4]; /* hit node followed by its three ancestors */
-    CVector3 flinchAxis; /* unit twist axis of the flinch */
-    f32 headTurn; /* head turn angle */
-    f32 headTilt; /* head tilt angle */
-    void *modeTable; /* AI mode table */
-    void *modeInfo; /* entry of the running mode */
-    s8 mode; /* running AI mode */
-    s8 modeLastFrame; /* mode of the previous frame */
-    s8 modeBefore; /* mode before the running one */
-    s8 action; /* running action */
-    u32 modeLastFrameFlags; /* mode flags of the previous frame */
-    u32 modeFlags; /* flags of the running mode */
-    f32 modeTime; /* time in the running mode */
-    f32 actionTime; /* time in the running action */
-    CVector3 positionLastFrame; /* position of the previous frame */
-    CVector3 desiredPosition; /* movement goal */
-    f32 yawLastFrame; /* heading of the previous frame */
-    f32 moveTime; /* time spent moving */
-    struct LevelActor *leader; /* actor being followed */
-    CVector3 targetOffset; /* aim offset from the target */
-    struct LevelActor *targetOverride; /* forced target */
-    f32 targetOverrideTime; /* time left on the forced target */
-    struct LevelActor *sightTarget; /* actor in sight */
-    struct CGameRegion_t *pathAvoidRegion; /* region the path avoids */
-    struct LevelActor *pathTarget; /* actor the path leads to */
-    f32 pathYaw; /* heading along the path */
-    f32 pathHeight; /* height along the path */
-    s32 pathTrack[2]; /* route cursor words */
-    f32 startYaw; /* heading at spawn */
-    CVector3 startPosition; /* position at spawn */
-    struct CGameRegion_t *startRegion; /* region at spawn */
-    CVector3 leashPosition; /* centre of the leash */
-    struct CGameRegion_t *leashRegion; /* region of the leash */
-    f32 animationSpeed; /* animation rate */
-    f32 modeAnimationSpeed; /* animation rate of the mode */
-    s16 animationType; /* running animation type */
-    s8 animationIndex; /* animation variant */
-    s8 animationPlayed; /* nonzero once the animation has played */
-    u8 aggression; /* aggression level */
-    u8 freezeTime; /* time left frozen */
-    s8 pathFindCount; /* path finding attempts */
-    s8 framesSinceLastPainSound; /* frames since the last pain sound */
-    f32 deathRegionTimer; /* time in a death region */
-    f32 onFireTimer; /* time left burning */
-    CVector3 boreTarget; /* target of the bore */
-    CVector3 boreCollisionNormal; /* surface normal hit by the bore */
-    CVector3 laserSightSource; /* origin of the laser sight */
-    void *attachedLoopingSound; /* looping sound on the actor */
-    s8 useAlternateModel; /* nonzero selects the alternate model */
-    s16 limbStatus; /* limb state bits */
-    s8 pad104; /* alignment byte of the original layout */
-    void (*advance)(void *, void *); /* per step update */
-    void (*draw)(struct SceneObject *, void *, struct DrawContext *); /* draws the actor into a display list */
-    void (*decreaseHealth)(void); /* damage handler */
-    void (*collision)(void); /* collision handler */
-    void (*hitByParticle)(void); /* particle hit handler */
-    void (*calculateOrientation)(struct SceneObject *, void *); /* rebuilds the orientation matrix */
-} ActorBoneTwistState;
 
 
 
@@ -250,4 +384,6 @@ typedef struct CROMEventEntry_t {
     struct IntPair params; /* event parameters */
 } CROMEventEntry;
 
+/* Last, because the headers this reaches embed the records above. */
+#include "Common/runtime_declarations.h"
 #endif

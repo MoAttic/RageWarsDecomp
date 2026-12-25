@@ -1202,11 +1202,11 @@ s32 InstHdr_HasEnabledMotionHooks(void *actor) {
     if (!(((LevelActor *)actor)->flags & 0x2000)) {
         return 0;
     }
-    actor = ((ActorMotionState *)&((LevelActor *)actor)->behaviorFlags)->hooks;
+    actor = ((ActorMotionState *)&((LevelActor *)actor)->behaviorFlags)->ai.modeInfo;
     if (actor == 0) {
         goto ret1;
     }
-    if (((ActorMotionHooks *)actor)->flags & 0x10000) {
+    if (((InteractionModeInfo *)actor)->flags & 0x10000) {
         return 0;
     }
     ret1:

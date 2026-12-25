@@ -21,10 +21,10 @@ typedef struct BreakableContactRule {
  * delayed switch to state 1 that follows a finished animation cycle.
  * @behavior Unless the definition byte at 0x1C (`damageFactor`) is -1, the test passes when the actor's animation
  * count (0xE6) is 1. It also passes when both the current and next animation equal the state's chosen animation
- * (`contactTeam`, 0xCA) and either a cycle has finished (`actionPending`, 0xCB) with no blend running (actor flag
+ * (`contactTeam`, 0xCA) and either a cycle has finished (`animationPlayed`, 0xCB) with no blend running (actor flag
  * 0x400), or the animation time has reached `damageFactor / 127` of the frame count (the blend time and blend
  * frames while blending with fewer than 3 frames). On a pass it dispatches event 6 at the actor's position and sets
- * the world state bit. If definition flag 1 is set and `actionPending` is nonzero, it raises the state delay
+ * the world state bit. If definition flag 1 is set and `animationPlayed` is nonzero, it raises the state delay
  * (`speed`) to the definition value at 0x18, restarting the timer if the delay was 0; a value of 0 cancels the delay.
  * Finally requests state 1 when the delay is nonzero and the timer has reached it.
  * @param ctx The level actor, viewed as a hit context.
@@ -42,10 +42,10 @@ void Action_UpdateBreakableHit(BreakableHitContext *ctx, ActorMotionState *hit) 
         if (ctx->forced == 1) {
             triggerResponse = 1;
         } else {
-            team = hit->contactTeam;
+            team = hit->ai.contactTeam;
             if (ctx->teamIdFirst != team || ctx->teamIdSecond != team) {
                 triggerResponse = 0;
-            } else if (hit->actionPending != 0 && !(ctx->flags & 0x400)) {
+            } else if (hit->ai.animationPlayed != 0 && !(ctx->flags & 0x400)) {
                 triggerResponse = 1;
             } else {
                 if (ctx->hitCount < 3 && (ctx->flags & 0x400)) {
@@ -61,16 +61,16 @@ void Action_UpdateBreakableHit(BreakableHitContext *ctx, ActorMotionState *hit) 
             Rumble_SetActorStateBit(&g_world, ctx, 1);
         }
     }
-    if ((rule->flags & 1) && hit->actionPending != 0) {
+    if ((rule->flags & 1) && hit->ai.animationPlayed != 0) {
         f32 timeLimit = rule->limit;
-        if (timeLimit == 0.0f || hit->speed < timeLimit) {
-            if (hit->speed == 0.0f) {
-                hit->timer = 0.0f;
+        if (timeLimit == 0.0f || hit->ai.speed < timeLimit) {
+            if (hit->ai.speed == 0.0f) {
+                hit->ai.modeTime = 0.0f;
             }
-            hit->speed = timeLimit;
+            hit->ai.speed = timeLimit;
         }
     }
-    if (hit->speed != 0.0f && hit->speed <= hit->timer) {
+    if (hit->ai.speed != 0.0f && hit->ai.speed <= hit->ai.modeTime) {
         Actor_RequestActorState(ctx, (ActorMotionState *)hit, 1);
     }
 }
@@ -88,7 +88,7 @@ void Action_UpdateBreakableHit(BreakableHitContext *ctx, ActorMotionState *hit) 
  * Raises the object's "off" event when its animation reaches the point set in its definition.
  * @behavior Returns when the definition byte at 0x1D (`damageScale`) is -1. The test passes when the actor's
  * animation count (0xE6) is 1, or when both the current and next animation equal the state's chosen animation
- * (`contactTeam`) and either a cycle has finished (`actionPending`) with no blend running (actor flag 0x400), or the
+ * (`contactTeam`) and either a cycle has finished (`animationPlayed`) with no blend running (actor flag 0x400), or the
  * animation time has reached `damageScale * k_breakableDamageScale` of the frame count (blend time against blend
  * frames while blending with fewer than 3 frames). On a pass it dispatches event 7 at the actor's position and
  * clears the world state bit.
@@ -110,10 +110,10 @@ void Action_ResolveBreakableHit(void *breakableHitContext, ActorMotionState *hit
     if (((BreakableHitContext *)(breakableHitContext))->forced == 1) {
         destroy = 1;
     } else {
-        team = hitState->contactTeam;
+        team = hitState->ai.contactTeam;
         if (((BreakableHitContext *)(breakableHitContext))->teamIdFirst != team || ((BreakableHitContext *)(breakableHitContext))->teamIdSecond != team) {
             destroy = 0;
-        } else if (hitState->actionPending != 0 && !(((BreakableHitContext *)(breakableHitContext))->flags & 0x400)) {
+        } else if (hitState->ai.animationPlayed != 0 && !(((BreakableHitContext *)(breakableHitContext))->flags & 0x400)) {
             destroy = 1;
         } else if (((BreakableHitContext *)(breakableHitContext))->hitCount < 3 && (((BreakableHitContext *)(breakableHitContext))->flags & 0x400)) {
             destroy = ((BreakableHitContext *)(breakableHitContext))->flaggedHitCount
@@ -158,14 +158,14 @@ void Action_ToggleActorState(void *actor, void *requestContext) {
 
 /**
  * Runs the update callback of the actor's current state.
- * @behavior Calls `callbackOwner->hooks->onStep(callbackContext, callbackOwner)` when both pointers are set.
+ * @behavior Calls `callbackOwner->ai.modeInfo->update(callbackContext, callbackOwner)` when both pointers are set.
  * @param callbackContext Actor passed to the callback.
  * @param callbackOwner State record whose current state entry holds the callback.
  */
 void Action_InvokeOwnerCallback(void *callbackContext, ActorMotionState *callbackOwner) {
-    ActorMotionHooks *obj = callbackOwner->hooks;
+    InteractionModeInfo *obj = callbackOwner->ai.modeInfo;
     if (obj != 0) {
-        void (*fn)(void *, void *) = obj->onStep;
+        void (*fn)(void *, void *) = obj->update;
         if (fn != 0) {
             ((void (*)(void *, ActorMotionState *))fn)(callbackContext, callbackOwner);
         }
@@ -189,7 +189,7 @@ void Action_ActivateActorAndClearMotion(void *actor, ActorMotionState *motionSta
     flag = &g_world;
     Rumble_SetActorStateBit(flag, actor, 1);
     Link_DispatchActorLinks(actor, 0x4000, actor);
-    motionState->speed = 0;
+    motionState->ai.speed = 0;
     Fx_RecycleOwnerParticles(&g_gameSession.hud.actors, (s32)actor);
     if (flag->mode != 4) {
         Events_DispatchCallback(actor, actor, 6,
@@ -310,19 +310,19 @@ void Action_NotifyActorDeactivated(LevelActor *actor) {
  */
 void Action_RaiseMotionSpeed(void *ownerActor, char *object, float value) {
     ActorMotionState *state = (void *)object;
-    if (value == 0.0f || state->speed < value) {
-        if (state->speed == 0.0f) {
-            state->timer = 0.0f;
+    if (value == 0.0f || state->ai.speed < value) {
+        if (state->ai.speed == 0.0f) {
+            state->ai.modeTime = 0.0f;
         }
-        state->speed = value;
+        state->ai.speed = value;
     }
 }
 
 /**
  * Tests whether the actor's current animation has reached a given fraction of its length.
  * @behavior Passes when `actor->forced` (the animation count at 0xE6) is 1. Otherwise both the current and next
- * animation (`teamIdFirst`, `teamIdSecond`) must equal `cell->motion.contactTeam` (the state's chosen animation), and
- * then either `cell->motion.actionPending` (finished cycles)
+ * animation (`teamIdFirst`, `teamIdSecond`) must equal `cell->motion.ai.contactTeam` (the state's chosen animation), and
+ * then either `cell->motion.ai.animationPlayed` (finished cycles)
  * is nonzero with no blend running (flag 0x400), or the scaled frame count is not above the animation time (blend
  * frames against blend time while blending with fewer than 3 frames).
  * @param actor The level actor, viewed as a hit context.
@@ -334,8 +334,8 @@ int Action_TestScaledTriggerRange(BreakableHitContext *actor, Cell *cell, float 
     if (actor->forced == 1) {
         return 1;
     }
-    if (actor->teamIdFirst == (signed char)cell->motion.contactTeam && actor->teamIdSecond == (signed char)cell->motion.contactTeam) {
-        if (cell->motion.actionPending != 0 && !(actor->flags & 0x400)) {
+    if (actor->teamIdFirst == (signed char)cell->motion.ai.contactTeam && actor->teamIdSecond == (signed char)cell->motion.ai.contactTeam) {
+        if (cell->motion.ai.animationPlayed != 0 && !(actor->flags & 0x400)) {
             return 1;
         }
         if (actor->hitCount < 3 && (actor->flags & 0x400)) {

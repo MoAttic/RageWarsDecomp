@@ -70,7 +70,7 @@
   - [actor_definition](Include/Common/actor_definition.md): 4 types, 0 functions
   - [actor_header](Include/Common/actor_header.md): 1 type, 0 functions
   - [actorrec](Include/Common/actorrec.md): 6 types, 0 functions
-  - [actorresourceheader](Include/Common/actorresourceheader.md): 9 types, 0 functions
+  - [actorresourceheader](Include/Common/actorresourceheader.md): 10 types, 0 functions
   - [ai_behaviour_types](Include/Common/ai_behaviour_types.md): 5 types, 0 functions
   - [aiprofile](Include/Common/aiprofile.md): 7 types, 0 functions
   - [alauxbus_s](Include/Common/alauxbus_s.md): 7 types, 0 functions
@@ -90,7 +90,7 @@
   - [audio_voice_allocation](Include/Common/audio_voice_allocation.md): 3 types, 0 functions
   - [box_contact](Include/Common/box_contact.md): 7 types, 0 functions
   - [brain](Include/Common/brain.md): 2 types, 0 functions
-  - [breakable_hits](Include/Common/breakable_hits.md): 3 types, 0 functions
+  - [breakable_hits](Include/Common/breakable_hits.md): 2 types, 0 functions
   - [callback](Include/Common/callback.md): 4 types, 0 functions
   - [camera_shake](Include/Common/camera_shake.md): 2 types, 0 functions
   - [cartridgereadworker](Include/Common/cartridgereadworker.md): 8 types, 0 functions
@@ -185,7 +185,7 @@
   - [player_score_table](Include/Common/player_score_table.md): 4 types, 0 functions
   - [probe](Include/Common/probe.md): 7 types, 0 functions
   - [propgeometry](Include/Common/propgeometry.md): 4 types, 0 functions
-  - [rec](Include/Common/rec.md): 7 types, 0 functions
+  - [rec](Include/Common/rec.md): 6 types, 0 functions
   - [record](Include/Common/record.md): 1 type, 0 functions
   - [rectangle_draw](Include/Common/rectangle_draw.md): 1 type, 0 functions
   - [rendercounters](Include/Common/rendercounters.md): 1 type, 0 functions
@@ -269,7 +269,7 @@
   - Cache
     - [mutex_layouts](Include/Engine/Cache/mutex_layouts.md): 1 type, 0 functions
   - Instance
-    - [gobjinst_layouts](Include/Engine/Instance/gobjinst_layouts.md): 4 types, 0 functions
+    - [gobjinst_layouts](Include/Engine/Instance/gobjinst_layouts.md): 3 types, 0 functions
     - [insthdr_layouts](Include/Engine/Instance/insthdr_layouts.md): 3 types, 0 functions
   - Unicol
     - [instcol_layouts](Include/Engine/Unicol/instcol_layouts.md): 1 type, 0 functions

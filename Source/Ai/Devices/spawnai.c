@@ -413,8 +413,8 @@ void SpawnAI_InitializeActorDispatch(void *levelActor, void *actorMotionState) {
     ActorMotionState *state = actorMotionState;
     BreakableDefinition *inner = (BreakableDefinition *)actor->definition;
 
-    state->table = &g_spawnActorDispatchTable;
-    state->update = &g_spawnCallbackRomEntry;
+    state->ai.modeTable = &g_spawnActorDispatchTable;
+    state->ai.advance = &g_spawnCallbackRomEntry;
     if ((actor->type == 1604) ||
         (inner->flags & 8)) {
         actor->flags &= ~0x2000;
@@ -425,7 +425,7 @@ void SpawnAI_InitializeActorDispatch(void *levelActor, void *actorMotionState) {
  * Arms a spawner with its first random delay and its spawn budget.
  * @behavior When definition flag 0x10 is set and `g_gameSettings.local` is 0 or `mode1E` is not 1, only clears
  * actor flag 0x100. Otherwise sets the delay to a random value between `k_spawnActionMinimumDelay` and
- * `k_spawnActionMaximumDelay`, zeroes the live count (`timer`), sets the remaining spawn count (`finiteTotal`) from
+ * `k_spawnActionMaximumDelay`, zeroes the live count (`ai.modeTime`), sets the remaining spawn count (`finiteTotal`) from
  * the definition, clears actor flag 0x2000 for type 1604 or definition flag 8, and requests state 0.
  * @param actor Spawner actor.
  * @param action The actor's state record.
@@ -438,7 +438,7 @@ void SpawnAI_InitializeActionDelay(LevelActor *actor, Action *action) {
         actor->flags &= ~0x100;
         return;
     }
-    action->motion.speed = Graphu64_RandomBetween(k_spawnActionMinimumDelay, k_spawnActionMaximumDelay);
+    action->motion.ai.speed = Graphu64_RandomBetween(k_spawnActionMinimumDelay, k_spawnActionMaximumDelay);
     action->motion.animation = 0;
     action->motion.remainingCount = info->finiteTotal;
     if (actor->type == 1604 || (info->flags & 8)) actor->flags &= ~0x2000;
@@ -449,7 +449,7 @@ void SpawnAI_InitializeActionDelay(LevelActor *actor, Action *action) {
 
 /**
  * Runs the current state's update callback only while the actor's state bit is set.
- * @behavior When the bit is set, calls `holder->hooks.onStep(actor, callbackRecord)` if both pointers are set.
+ * @behavior When the bit is set, calls `holder->hooks.update(actor, callbackRecord)` if both pointers are set.
  * @param actor Spawner actor.
  * @param callbackRecord The actor's state record; `holder` is its current state entry.
  */
@@ -459,9 +459,9 @@ void SpawnAI_InvokeActiveActorCallback(void *actor, ActorLinkCallbackEvent *call
 
     different = Rumble_TestActorStateBit(&g_world, actor) != 1;
     if (different == 0) {
-        holder = (CallbackHolder *)callbackRecord->motion.hooks;
-        if ((holder != 0) && (holder->hooks.onStep != 0)) {
-            holder->hooks.onStep(actor, callbackRecord);
+        holder = (CallbackHolder *)callbackRecord->motion.ai.modeInfo;
+        if ((holder != 0) && (holder->hooks.update != 0)) {
+            holder->hooks.update(actor, callbackRecord);
         }
     }
 }

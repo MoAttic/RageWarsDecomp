@@ -698,7 +698,7 @@ void Portal_AssignPlatformEndpoints(CNavData *graph) {
     NavigationPlatform **slot;
     NavigationPlatform *candidate, *actor, *chosen;
     ActorMotionState *motion;
-    ActorMotionDefinition *definition;
+    CPlatformIntelligence *definition;
     PlatformRoute *route;
     CVector3 *position;
     f32 distance, best;
@@ -725,11 +725,11 @@ void Portal_AssignPlatformEndpoints(CNavData *graph) {
                 actor = platforms[i];
                 motion = &actor->motion;
                 definition = &actor->resource->motion;
-                if (motion->mode == 4) {
-                    route = Scene_GetPlatformRoute(&g_world, motion->route);
+                if (motion->ai.mode == 4) {
+                    route = Scene_GetPlatformRoute(&g_world, motion->ai.route);
                     if (route != 0) {
                         for (j = 0; j < route->count; j++) {
-                            position = Scene_GetPlatformRoutePoint(&g_world, motion->route, j);
+                            position = Scene_GetPlatformRoutePoint(&g_world, motion->ai.route, j);
                             distance = Graphu64_GetPointDistance(point, position);
                             if (distance < best || best == -1.0f) {
                                 chosen = platforms[i];
@@ -739,9 +739,9 @@ void Portal_AssignPlatformEndpoints(CNavData *graph) {
                         }
                     }
                 } else {
-                    start = motion->base;
-                    end = motion->base;
-                    end.y += definition->height;
+                    start = motion->ai.startPosition;
+                    end = motion->ai.startPosition;
+                    end.y += definition->rise;
                     if (definition->radial != 0) {
                         end.x += definition->radius * Gu_Sinf(definition->heading);
                         end.z += definition->radius * Math_Cosf(definition->heading);

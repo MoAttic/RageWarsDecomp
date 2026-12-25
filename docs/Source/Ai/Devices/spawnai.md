@@ -305,7 +305,7 @@ Arms a spawner with its first random delay and its spawn budget.
 
 Behavior:
 
-- When definition flag 0x10 is set and `g_gameSettings.local` is 0 or `mode1E` is not 1, only clears actor flag 0x100. Otherwise sets the delay to a random value between `k_spawnActionMinimumDelay` and `k_spawnActionMaximumDelay`, zeroes the live count (`timer`), sets the remaining spawn count (`finiteTotal`) from the definition, clears actor flag 0x2000 for type 1604 or definition flag 8, and requests state 0.
+- When definition flag 0x10 is set and `g_gameSettings.local` is 0 or `mode1E` is not 1, only clears actor flag 0x100. Otherwise sets the delay to a random value between `k_spawnActionMinimumDelay` and `k_spawnActionMaximumDelay`, zeroes the live count (`ai.modeTime`), sets the remaining spawn count (`finiteTotal`) from the definition, clears actor flag 0x2000 for type 1604 or definition flag 8, and requests state 0.
 
 Parameters:
 
@@ -324,7 +324,7 @@ Runs the current state's update callback only while the actor's state bit is set
 
 Behavior:
 
-- When the bit is set, calls `holder->hooks.onStep(actor, callbackRecord)` if both pointers are set.
+- When the bit is set, calls `holder->hooks.update(actor, callbackRecord)` if both pointers are set.
 
 Parameters:
 

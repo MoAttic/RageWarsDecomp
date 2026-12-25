@@ -338,7 +338,7 @@ Removes a destroyed turret that was spawned as a scene effect once its pending a
 
 Behavior:
 
-- Calls Animpool_ReleaseSceneEffect when actionPending is nonzero and actor flag 0x80000 is set.
+- Calls Animpool_ReleaseSceneEffect when animationPlayed is nonzero and actor flag 0x80000 is set.
 
 Parameters:
 

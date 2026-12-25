@@ -4,232 +4,164 @@
 #include "Common/sharedplayer.h"
 #include "Common/vector4f.h"
 #include "Common/runtime_declarations.h"
-
-
-
-
-
-struct ActorMotionHooks;
-union TriggeredPathActorPositionWords;
-/**
- * @behavior Reads the same position word of a triggered path actor either as a leading byte or as a float coordinate.
- */
-union TriggeredPathActorPositionWords {
-    u8 firstByte;
-    f32 coordinate;
-};
+#include "Common/actorresourceheader.h"
 
 struct Dest;
-
 struct Trigger;
-
-
-
-
 struct Rec;
-
-
-
+struct LevelActor;
+struct PathMotionInterpolationState;
+struct PathMotionWaypoint;
+struct TriggeredMotionSoundOption;
+struct CCollisionInfo2_t;
 
 extern float k_deviceInitialCharge;
 
+/**
+ * @behavior Reads the same position word of a triggered path actor either as a leading byte or as a float coordinate.
+ */
+typedef union TriggeredPathActorPositionWords {
+    /** Leading byte of the word. @behavior MUST alias coordinate. */
+    u8 firstByte;
+    /** The word as a coordinate. @behavior MUST alias firstByte. */
+    f32 coordinate;
+} TriggeredPathActorPositionWords;
 
-struct ActorMotionState;
-struct LevelActor;
-
-struct PathMotionInterpolationState;
-
-
-struct Rec;
-
-
-
-
-
-
-union TriggeredPathActorPositionWords;
-typedef union TriggeredPathActorPositionWords TriggeredPathActorPositionWords;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-union WaypointFlags;
 /**
  * @behavior Reads the flag value of a path waypoint either as a halfword or as a full word.
  */
-union WaypointFlags {
+typedef union WaypointFlags {
+    /** Flags as a halfword. @behavior MUST alias word. */
     u16 half;
+    /** Flags as a word. @behavior MUST alias half. */
     s32 word;
-};
-
-
-struct PathMotionWaypoint;
-
-union WaypointFlags;
-typedef union WaypointFlags WaypointFlags;
-
-
-
-
-struct PathMotionWaypoint;
-
-
-
-
-
-
-struct CPlatformIntelligence;
-/**
- * @behavior Holds the settings of a moving platform with its motion modes, rise, radius, angle, yaw, bob, trigger delay and duration.
- */
-struct CPlatformIntelligence {
-    char pad0[4];
-    u16 moving;
-    char pad6[0x1E];
-    u32 flags;
-    u8 bobMode;
-    u8 linear;
-    u8 yawMode;
-    char pad2B;
-    f32 rise;
-    f32 radius;
-    f32 angle;
-    char pad38[4];
-    f32 yaw;
-    char pad40[4];
-    f32 bob;
-    char pad48[0xC];
-    f32 triggerDelay;
-    f32 displacement;
-    f32 duration;
-};
-
-
-
-struct CPlatformIntelligence;
-typedef struct CPlatformIntelligence CPlatformIntelligence;
-
-
-
-
-struct PathMotionInterpolationState;
-
-
-
-
-struct TriggeredMotionSoundOption;
+} WaypointFlags;
 
 /**
- * @behavior Defines how an actor moves, with its event masks, sound settings, size, heading, speed and open and close thresholds.
+ * Entry of an AI mode.
+ * @behavior The entry and update callbacks and the collision settings MUST describe the mode.
  */
-typedef struct ActorMotionDefinition {
-    s32 flags; /* 0x0 */
-    u16 radial; /* 0x4 */
-    u8 pad6[2];
-    u8 pad8[4];
-    s32 eventMask; /* 0xC */
+typedef struct InteractionModeInfo {
+    /** Mode id. @behavior MUST match the mode table. */
+    s32 id;
+    /** Entry callback. @behavior MAY be null. */
+    void *enter;
+    /** Update callback, run once per step. @behavior MAY be null. */
+    void (*update)(void *, void *);
+    /** Collision settings of the mode. @behavior MAY be null. */
+    struct CCollisionInfo2_t *collisionInfo;
+    u8 pad10[0xC]; /* bytes with no known use */
+    /** Interaction flags. @behavior Interaction tests MUST read them. */
+    s32 flags;
+} InteractionModeInfo;
+
+/**
+ * Platform intelligence settings, the type settings of a platform or door definition.
+ * @behavior Motion, events and sounds of a moving device MUST be read from these settings.
+ */
+typedef struct CPlatformIntelligence {
+    /** Device flags. @behavior Device setup and activation MUST test them. */
+    s32 flags; /* 0x00 */
+    /** Nonzero for circular movement. @behavior Motion MUST then add the radius and heading offset. */
+    u16 radial; /* 0x04 */
+    u8 pad6[6];
+    /** First event mask. @behavior Event spawning MUST pass it on. */
+    s32 eventMask; /* 0x0C */
+    /** Second event mask. @behavior Event spawning MUST pass it on. */
     s32 secondaryEventMask; /* 0x10 */
     u8 pad14[2];
+    /** Nonzero when the device has a sound. @behavior Activation MUST test it. */
     s16 soundEnabled; /* 0x16 */
+    /** Sound of the device. @behavior Playback MUST use it. */
     s16 soundIndex; /* 0x18 */
     u8 pad1A[0xA];
+    /** Motion behaviour flags. @behavior Platform stages MUST follow them. */
     s32 transitionFlags; /* 0x24 */
-    u8 pad28[0x4];
-    f32 height; /* 0x2C */
+    /** Bob mode. @behavior Motion MUST select the bob curve by it. */
+    u8 bobMode; /* 0x28 */
+    /** Nonzero for linear movement. @behavior Motion MUST then skip easing. */
+    u8 linear; /* 0x29 */
+    /** Yaw mode. @behavior Motion MUST select how the platform turns. */
+    u8 yawMode; /* 0x2A */
+    u8 pad2B;
+    /** Height the device rises. @behavior Motion MUST add it over the travel. */
+    f32 rise; /* 0x2C */
+    /** Radius of circular movement. @behavior Used when radial is set. */
     f32 radius; /* 0x30 */
+    /** Heading of the movement. @behavior Used when radial is set. */
     f32 heading; /* 0x34 */
+    /** Time of a transition. @behavior Opening and closing MUST take this long. */
     f32 transitionTime; /* 0x38 */
-    u8 pad3C[0x4];
+    /** Turn over the travel. @behavior Motion MUST add it to the start heading. */
+    f32 yaw; /* 0x3C */
+    /** Motion speed. @behavior Setup MUST seed the motion from it. */
     f32 speed; /* 0x40 */
-    u8 pad44[0x4];
+    /** Bob height. @behavior Bobbing MUST scale by it. */
+    f32 bob; /* 0x44 */
+    /** Progress step scale. @behavior Progress MUST advance by it. */
     f32 progressScale; /* 0x48 */
+    /** Time before opening. @behavior The state timer MUST reach it. */
     f32 openThreshold; /* 0x4C */
+    /** Time before closing. @behavior The state timer MUST reach it. */
     f32 closeThreshold; /* 0x50 */
-    u8 pad54[0x18];
-    f32 eventThreshold; /* 0x6C */
-} ActorMotionDefinition;
+    /** Delay after a trigger. @behavior Motion MUST NOT start before it. */
+    f32 triggerDelay; /* 0x54 */
+    /** Displacement of the travel. @behavior Motion MUST cover it. */
+    f32 displacement; /* 0x58 */
+    /** Duration of the travel. @behavior A moving stage MUST last this long. */
+    f32 duration; /* 0x5C */
+} CPlatformIntelligence;
+
 /**
- * @behavior Wraps an actor motion definition behind a resource kind word so the definition can be loaded as a resource.
+ * Intelligence record of a moving device.
+ * @behavior The platform settings MUST follow the common intelligence head.
  */
 typedef struct ActorMotionResource {
-    s32 kind; /* 0x0 */
-    u8 pad4[0x10];
-    ActorMotionDefinition motion; /* 0x14 */
+    /** Common intelligence head. @behavior Its kind MUST select the settings layout. */
+    IntelligenceHead head; /* 0x00 */
+    /** Platform settings. @behavior Device motion MUST read them. */
+    CPlatformIntelligence motion; /* 0x14 */
 } ActorMotionResource;
+
 /**
- * @behavior Holds the per step callback and flag word that an actor motion state uses to run custom motion code.
- */
-typedef struct ActorMotionHooks { void *reserved[2]; void (*onStep)(void *, void *); u8 padC[0x10]; s32 flags; } ActorMotionHooks;
-/**
- * @behavior Tracks the runtime motion of an actor with its mode, action, timer, position, target, route, update callbacks, yaw, pitch and progress.
+ * AI state of a moving device: the actor AI state followed by the device words.
+ * @behavior Setup MUST clear the device words before the first update.
  */
 typedef struct ActorMotionState {
-    s32 flags; /* 0x0 */
-    u8 pad4[0x28];
-    void * table; /* 0x2C */
-    struct ActorMotionHooks * hooks; /* 0x30 */
-    s8 mode; /* 0x34 */
-    s8 action; /* 0x35 */
-    s8 ownerTeam;
-    s8 state; /* 0x37 */
-    u8 pad38[0x4];
-    s32 pathOptions; /* 0x3C */
-    f32 timer; /* 0x40 */
-    f32 elapsed; /* 0x44 */
-    CVector3 position; /* 0x48 */
-    CVector3 carried; /* 0x54 */
-    f32 height; /* 0x60 */
-    f32 speed; /* 0x64 */
-    struct Player *target; /* 0x68 */
-    u8 pad6C[0x28];
-    s8 routeMode; /* 0x94 */
-    u8 route; /* 0x95 */
-    u16 start; /* 0x96 */
-    u16 destination; /* 0x98 */
-    u8 pad9A[0x2];
-    f32 baseYaw; /* 0x9C */
-    CVector3 base; /* 0xA0 */
-    u8 padAC[0x1E];
-    s8 contactTeam;
-    s8 actionPending; /* 0xCB */
-    u8 padCC[0x3C];
-    void * update; /* 0x108 */
-    void * secondaryUpdate; /* 0x10C */
-    void * event; /* 0x110 */
-    u8 pad114[8];
-    void * transform; /* 0x11C */
-    u8 pad120[0x4];
+    /** Actor AI state. @behavior Device modes, timers and handlers MUST live here. */
+    ActorBoneTwistState ai; /* 0x000 */
+    /** Special effects handler. @behavior MAY be null. */
+    void *specialEffects; /* 0x120 */
     union {
+        /** Animation word of the device. @behavior MUST alias triggerTime. */
         s32 animation;
+        /** Time the trigger has been held. @behavior Motion MUST wait for the trigger delay. */
         f32 triggerTime;
     }; /* 0x124 */
     union {
         struct {
+            /** Uses left. @behavior Zero MUST stop further use. */
             s32 remainingCount;
-            s32 reservedWord12C;
-            s32 reservedWord130;
+            /** Set once a flag or frag tag marker was taken. @behavior The pickup MUST NOT fire while it is set. */
+            s32 taken;
+            /** Word cleared by setup; only shake reads it. @behavior Setup MUST clear it. */
+            s32 clearedShakeWord;
         };
+        /** Shake offset. @behavior A shaking platform MUST add it to its position. */
         CVector3 shake;
     }; /* 0x128 */
+    /** Yaw of the motion. @behavior Setup MUST clear it. */
     f32 yaw; /* 0x134 */
+    /** Pitch of the motion. @behavior Setup MUST clear it. */
     f32 pitch; /* 0x138 */
+    /** Motion progress. @behavior Motion MUST advance it. */
     f32 progress; /* 0x13C */
-    s32 reservedWord140; /* 0x140 */
-    s32 reservedWord144; /* 0x144 */
-    s32 reservedWord148; /* 0x148 */
-    s32 reservedWord14C; /* 0x14C */
+    /** Words cleared by setup; no reader is known. @behavior Setup MUST clear them. */
+    s32 clearedWords[4]; /* 0x140 */
     u8 pad150[0x18];
-    s32 reservedWord168; /* 0x168 */
+    /** Word cleared by setup; no reader is known. @behavior Setup MUST clear it. */
+    s32 clearedWord168; /* 0x168 */
+    /** Time the device has been open. @behavior Closing MUST wait for it. */
     s32 openTimer; /* 0x16C */
 } ActorMotionState;
 #endif

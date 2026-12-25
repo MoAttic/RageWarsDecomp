@@ -28,7 +28,7 @@ Raises the object's "on" event when its animation reaches the point set in its d
 
 Behavior:
 
-- Unless the definition byte at 0x1C (`damageFactor`) is -1, the test passes when the actor's animation count (0xE6) is 1. It also passes when both the current and next animation equal the state's chosen animation (`contactTeam`, 0xCA) and either a cycle has finished (`actionPending`, 0xCB) with no blend running (actor flag 0x400), or the animation time has reached `damageFactor / 127` of the frame count (the blend time and blend frames while blending with fewer than 3 frames). On a pass it dispatches event 6 at the actor's position and sets the world state bit. If definition flag 1 is set and `actionPending` is nonzero, it raises the state delay (`speed`) to the definition value at 0x18, restarting the timer if the delay was 0; a value of 0 cancels the delay. Finally requests state 1 when the delay is nonzero and the timer has reached it.
+- Unless the definition byte at 0x1C (`damageFactor`) is -1, the test passes when the actor's animation count (0xE6) is 1. It also passes when both the current and next animation equal the state's chosen animation (`contactTeam`, 0xCA) and either a cycle has finished (`animationPlayed`, 0xCB) with no blend running (actor flag 0x400), or the animation time has reached `damageFactor / 127` of the frame count (the blend time and blend frames while blending with fewer than 3 frames). On a pass it dispatches event 6 at the actor's position and sets the world state bit. If definition flag 1 is set and `animationPlayed` is nonzero, it raises the state delay (`speed`) to the definition value at 0x18, restarting the timer if the delay was 0; a value of 0 cancels the delay. Finally requests state 1 when the delay is nonzero and the timer has reached it.
 
 Parameters:
 
@@ -47,7 +47,7 @@ Raises the object's "off" event when its animation reaches the point set in its 
 
 Behavior:
 
-- Returns when the definition byte at 0x1D (`damageScale`) is -1. The test passes when the actor's animation count (0xE6) is 1, or when both the current and next animation equal the state's chosen animation (`contactTeam`) and either a cycle has finished (`actionPending`) with no blend running (actor flag 0x400), or the animation time has reached `damageScale * k_breakableDamageScale` of the frame count (blend time against blend frames while blending with fewer than 3 frames). On a pass it dispatches event 7 at the actor's position and clears the world state bit.
+- Returns when the definition byte at 0x1D (`damageScale`) is -1. The test passes when the actor's animation count (0xE6) is 1, or when both the current and next animation equal the state's chosen animation (`contactTeam`) and either a cycle has finished (`animationPlayed`) with no blend running (actor flag 0x400), or the animation time has reached `damageScale * k_breakableDamageScale` of the frame count (blend time against blend frames while blending with fewer than 3 frames). On a pass it dispatches event 7 at the actor's position and clears the world state bit.
 
 Parameters:
 
@@ -98,7 +98,7 @@ Runs the update callback of the actor's current state.
 
 Behavior:
 
-- Calls `callbackOwner->hooks->onStep(callbackContext, callbackOwner)` when both pointers are set.
+- Calls `callbackOwner->ai.modeInfo->update(callbackContext, callbackOwner)` when both pointers are set.
 
 Parameters:
 
@@ -294,7 +294,7 @@ Tests whether the actor's current animation has reached a given fraction of its 
 
 Behavior:
 
-- Passes when `actor->forced` (the animation count at 0xE6) is 1. Otherwise both the current and next animation (`teamIdFirst`, `teamIdSecond`) must equal `cell->motion.contactTeam` (the state's chosen animation), and then either `cell->motion.actionPending` (finished cycles) is nonzero with no blend running (flag 0x400), or the scaled frame count is not above the animation time (blend frames against blend time while blending with fewer than 3 frames).
+- Passes when `actor->forced` (the animation count at 0xE6) is 1. Otherwise both the current and next animation (`teamIdFirst`, `teamIdSecond`) must equal `cell->motion.ai.contactTeam` (the state's chosen animation), and then either `cell->motion.ai.animationPlayed` (finished cycles) is nonzero with no blend running (flag 0x400), or the scaled frame count is not above the animation time (blend frames against blend time while blending with fewer than 3 frames).
 
 Parameters:
 

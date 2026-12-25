@@ -211,10 +211,10 @@ void Link_RequestGlobalTrack(s32 trackId) {
  */
 void Link_CaptureActorTransform(LevelActor *actor, ActorMotionState *transform) {
     ((actor)->flags) = (s32) (((actor)->flags) | 0x40000000);
-    ((transform)->position.x) = (f32) ((actor)->position0.x);
-    ((transform)->position.y) = (f32) ((actor)->position0.y);
-    ((transform)->position.z) = (f32) ((actor)->position0.z);
-    ((transform)->height) = (f32) ((actor)->yaw); /* the capture keeps the yaw in the word after the carried vector */
+    ((transform)->ai.positionLastFrame.x) = (f32) ((actor)->position0.x);
+    ((transform)->ai.positionLastFrame.y) = (f32) ((actor)->position0.y);
+    ((transform)->ai.positionLastFrame.z) = (f32) ((actor)->position0.z);
+    ((transform)->ai.height) = (f32) ((actor)->yaw); /* the capture keeps the yaw in the word after the carried vector */
 }
 
 /**

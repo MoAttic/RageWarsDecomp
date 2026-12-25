@@ -3,6 +3,7 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/vector4f.h"
+#include "Common/actorresourceheader.h"
 struct Trigger;
 
 
@@ -133,31 +134,6 @@ struct LevelActor;
 
 struct ActionFadeInput;
 struct Lookup;
-
-/**
- * The leading words of an intelligence record, ahead of its type settings.
- * @behavior The type settings MUST follow at the next word boundary.
- */
-typedef struct IntelligenceHead {
-    /** Intelligence type. @behavior MUST select the settings layout. */
-    s32 kind;
-    /** Intelligence flags. @behavior MUST match the intelligence record. */
-    s32 flags;
-    /** Squared level of detail distance. @behavior MUST match the intelligence record. */
-    f32 lodDistanceSquared;
-    /** Definition id. @behavior MUST match the intelligence record. */
-    s16 id;
-    /** Model. @behavior MUST match the intelligence record. */
-    u8 model;
-    /** Second model. @behavior MUST match the intelligence record. */
-    u8 secondModel;
-    /** Shadow model. @behavior MUST match the intelligence record. */
-    u8 shadowModel;
-    /** Second shadow model. @behavior MUST match the intelligence record. */
-    u8 secondShadowModel;
-    /** Texture. @behavior MUST match the intelligence record. */
-    u8 texture;
-} IntelligenceHead;
 
 /**
  * Definition of an action actor: the intelligence record head and its action settings.

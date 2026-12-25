@@ -1540,7 +1540,7 @@ s32 Nav_SelectChaseObjectGoal(void *controller) {
 
 /**
  * Routes the computer player to an object with id 1614 that is in motion mode 0.
- * @behavior Resets the search, adds as goals the flag 1 nodes with id 1614 whose platform motion.mode is 0, and
+ * @behavior Resets the search, adds as goals the flag 1 nodes with id 1614 whose platform motion.ai.mode is 0, and
  * searches from the current node. On success writes mode and queue. With no candidate clears routeObject and sets
  * routeState to -1.
  * @param controller AI controller whose route is set.
@@ -1569,7 +1569,7 @@ s32 Nav_SelectStationaryObjectGoal(AiController *controller) {
             result = Portal_GetGraphPoint(scanbase, node->key);
             if ((navigation_point_flags(result) & 1) &&
                 navigation_point_object_id(result) == type &&
-                ((NavigationPlatform *)node->object)->motion.mode == 0) {
+                ((NavigationPlatform *)node->object)->motion.ai.mode == 0) {
                 Nav_AddGoalNode(scanbase, node->key);
                 count += 1;
             }

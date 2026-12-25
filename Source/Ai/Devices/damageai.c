@@ -236,10 +236,10 @@ struct Owner;
  * @param dest The actor's state record.
  */
 void DamageAI_InitializeDispatch(LevelActor *source, void *dest) {
-    ((SpawnDispatchOwner *)dest)->motion.table = &g_damageDispatchTable;
-    ((SpawnDispatchOwner *)dest)->motion.update = &g_damageUpdateRomEntry;
-    ((SpawnDispatchOwner *)dest)->motion.secondaryUpdate = &g_deviceDrawRomEntry;
-    ((SpawnDispatchOwner *)dest)->motion.event = &g_damageHitRomEntry;
+    ((SpawnDispatchOwner *)dest)->motion.ai.modeTable = &g_damageDispatchTable;
+    ((SpawnDispatchOwner *)dest)->motion.ai.advance = &g_damageUpdateRomEntry;
+    ((SpawnDispatchOwner *)dest)->motion.ai.draw = &g_deviceDrawRomEntry;
+    ((SpawnDispatchOwner *)dest)->motion.ai.decreaseHealth = &g_damageHitRomEntry;
     ((SpawnDispatchOwner *)dest)->motion.animation = 0;
     ((SpawnDispatchOwner *)dest)->motion.remainingCount = source->renderPass;
 }
@@ -261,14 +261,14 @@ void DamageAI_RequestCurrentActorState(LevelActor *actor, void *requestContext) 
 
 /**
  * Runs the update callback of the actor's current state.
- * @behavior Calls `callbackOwner->hooks->onStep(callbackContext, callbackOwner)` when both pointers are set.
+ * @behavior Calls `callbackOwner->ai.modeInfo->update(callbackContext, callbackOwner)` when both pointers are set.
  * @param callbackContext Actor passed to the callback.
  * @param callbackOwner State record whose current state entry holds the callback.
  */
 void DamageAI_InvokeOwnerCallback(void *callbackContext, ActorMotionState *callbackOwner) {
-    void *callbackHook = callbackOwner->hooks;
+    void *callbackHook = callbackOwner->ai.modeInfo;
     if (callbackHook != 0) {
-        FuncPtr fn = ((ActorMotionHooks *)(callbackHook))->onStep;
+        FuncPtr fn = ((InteractionModeInfo *)(callbackHook))->update;
         if (fn != 0) {
             ((void (*)(void *, ActorMotionState *))fn)(callbackContext, callbackOwner);
         }
@@ -350,14 +350,14 @@ block_10:
 
 /**
  * Removes a damageable actor once an animation cycle of its state has finished, if its definition asks for it.
- * @behavior When `hitState->actionPending` (finished cycles) is nonzero and damage flag 4 is set, clears actor
+ * @behavior When `hitState->ai.animationPlayed` (finished cycles) is nonzero and damage flag 4 is set, clears actor
  * flags 0x2000 and 0x100.
  * @param breakableHitContext Level actor, viewed as a hit context.
  * @param hitState The actor's state record.
  */
 void DamageAI_ClearCollisionFlagsOnHit(BreakableHitContext *breakableHitContext, ActorMotionState *hitState) {
     char *nested = breakableHitContext->descriptor;
-    if (hitState->actionPending != 0 &&
+    if (hitState->ai.animationPlayed != 0 &&
         (((struct Descriptor *)nested)->damage.flags & 0x4) != 0) {
         unsigned int flags = breakableHitContext->flags;
         flags &= ~0x2000;

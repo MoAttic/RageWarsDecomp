@@ -507,7 +507,7 @@ void Turret_Construct(struct LevelActor *owner, struct TurretSetupState *record)
  */
 void Turret_Setup(LevelActor *actor, struct TurretSetupState *turret) {
     s32 flags;
-    ActorMotionDefinition *record;
+    CPlatformIntelligence *record;
 
     record = &((ActorMotionResource *)actor->definition)->motion;
     if (actor->type == 1036) {
@@ -516,7 +516,7 @@ void Turret_Setup(LevelActor *actor, struct TurretSetupState *turret) {
         turret->speed = 0.0f;
     }
     turret->change = 0;
-    turret->ai.moveTime = record->eventThreshold;
+    turret->ai.moveTime = ((CTurretIntelligence *)record)->m_StartOffset;
 
     if (Rumble_TestActorStateBit(&g_world, actor) == 0) {
         if (record->flags & 0x1000) {
@@ -618,14 +618,14 @@ void Turret_Code_FIRE(void *actor, void *state) {
 void Turret_Setup_DEATH(void *actor, void *state) {
     LevelActor *actorView = actor;
     ActorMotionState *stateView = state;
-    ActorMotionDefinition *motion;
+    CPlatformIntelligence *motion;
     s32 clearedFlags;
     Shared_World *world;
 
     motion = &((ActorMotionResource *)actorView->definition)->motion;
     Barrel_SpawnFlaggedEffects(actor, state, 4, motion->eventMask, motion->secondaryEventMask);
     world = &g_world;
-    stateView->event = 0;
+    stateView->ai.decreaseHealth = 0;
     Rumble_SetActorStateBit(world, actor, 1);
     Link_DispatchActorLinks(actor, 1, actor);
     clearedFlags = actorView->flags & 0xFFFEFFFF;
@@ -637,12 +637,12 @@ void Turret_Setup_DEATH(void *actor, void *state) {
 
 /**
  * Removes a destroyed turret that was spawned as a scene effect once its pending action is raised.
- * @behavior Calls Animpool_ReleaseSceneEffect when actionPending is nonzero and actor flag 0x80000 is set.
+ * @behavior Calls Animpool_ReleaseSceneEffect when animationPlayed is nonzero and actor flag 0x80000 is set.
  * @param actor Turret actor.
  * @param state Actor motion state.
  */
 void Turret_Code_DEATH(LevelActor *actor, ActorMotionState *state) {
-    if ((state->actionPending != 0) && (actor->flags & 0x80000)) {
+    if ((state->ai.animationPlayed != 0) && (actor->flags & 0x80000)) {
         Animpool_ReleaseSceneEffect(actor);
     }
 }

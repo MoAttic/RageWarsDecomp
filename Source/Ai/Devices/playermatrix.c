@@ -46,7 +46,7 @@ void Device_BuildPlayerMatrix(void *object, void *state) {
  */
 void PlayerMatrix_UpdateTriggeredMotion(Player *mover, ActorMotionState *rider) {
     ActorMotionResource *resource = mover->definition;
-    ActorMotionDefinition *body = &resource->motion;
+    CPlatformIntelligence *body = &resource->motion;
 
     if (Rumble_TestActorStateBit(&g_world, mover) == 0) {
         mover->actorParts[0].flags &= ~0x10000;
@@ -54,12 +54,12 @@ void PlayerMatrix_UpdateTriggeredMotion(Player *mover, ActorMotionState *rider) 
         return;
     }
     mover->actorParts[0].flags |= 0x10000;
-    if (rider->hooks != 0 && rider->hooks->onStep != 0) {
-        rider->hooks->onStep(mover, rider);
+    if (rider->ai.modeInfo != 0 && rider->ai.modeInfo->update != 0) {
+        rider->ai.modeInfo->update(mover, rider);
     }
     rider->progress += body->progressScale * g_frameElapsedTime;
     Triggered_UpdateTriggeredMotion(mover, rider);
-    if (rider->mode != 4) {
+    if (rider->ai.mode != 4) {
         Triggered_PositionPlatformRider((void *)mover, (void *)rider);
     }
 }
@@ -90,7 +90,7 @@ void PlayerMatrix_UpdateOpeningDelay(void *object, void *state) {
     ActorMotionState *motionState = state;
     s32 transitionFlags;
     ActorMotionResource *resource;
-    ActorMotionDefinition *motionDefinition;
+    CPlatformIntelligence *motionDefinition;
     s32 transitionAllowed;
     s32 requiredStateFlag;
 
@@ -99,7 +99,7 @@ void PlayerMatrix_UpdateOpeningDelay(void *object, void *state) {
     transitionFlags = motionDefinition->transitionFlags;
     transitionAllowed = 1;
     if (transitionFlags & 0x10) {
-        requiredStateFlag = motionState->flags & 0x10000;
+        requiredStateFlag = motionState->ai.flags & 0x10000;
         transitionAllowed = (u32)0 < (u32)requiredStateFlag;
     }
     if ((transitionFlags & 0x100) && !(player->movementFlags & 0x40)) {
@@ -109,11 +109,11 @@ void PlayerMatrix_UpdateOpeningDelay(void *object, void *state) {
         transitionAllowed = 0;
     }
     if (transitionAllowed != 0) {
-        if (motionState->timer >= motionDefinition->openThreshold) {
+        if (motionState->ai.modeTime >= motionDefinition->openThreshold) {
             Actor_RequestActorState(player, motionState, 1);
         }
     } else {
-        motionState->timer = 0.0f;
+        motionState->ai.modeTime = 0.0f;
     }
 }
 
@@ -127,7 +127,7 @@ void PlayerMatrix_UpdateOpeningDelay(void *object, void *state) {
 void PlayerMatrix_DispatchOpenLinks(void *object, u32 *stateFlags) {
     Player *player = object;
     ActorMotionResource *resource;
-    ActorMotionDefinition *motionDefinition;
+    CPlatformIntelligence *motionDefinition;
 
     resource = player->definition;
     motionDefinition = &resource->motion;
@@ -150,7 +150,7 @@ void PlayerMatrix_AdvanceOpening(void *object, void *state) {
     Player *player = object;
     ActorMotionState *motionState = state;
     ActorMotionResource *resource;
-    ActorMotionDefinition *motionDefinition;
+    CPlatformIntelligence *motionDefinition;
     s32 transitionFlags;
     s32 progressAllowed;
 
@@ -168,9 +168,9 @@ void PlayerMatrix_AdvanceOpening(void *object, void *state) {
         progressAllowed = 0;
     }
     if (progressAllowed != 0) {
-        motionState->speed = motionState->speed + (g_frameElapsedTime / motionDefinition->transitionTime);
+        motionState->ai.speed = motionState->ai.speed + (g_frameElapsedTime / motionDefinition->transitionTime);
     }
-    if (motionState->speed >= k_motionOpenCompletionSpeed) {
+    if (motionState->ai.speed >= k_motionOpenCompletionSpeed) {
         Actor_RequestActorState(player, motionState, 2);
     }
 }
@@ -200,7 +200,7 @@ void PlayerMatrix_UpdateClosingDelay(void *object, void *state) {
     ActorMotionState *motionState = state;
     s32 transitionFlags;
     ActorMotionResource *resource;
-    ActorMotionDefinition *motionDefinition;
+    CPlatformIntelligence *motionDefinition;
     s32 transitionAllowed;
     s32 requiredCloseFlag;
 
@@ -209,7 +209,7 @@ void PlayerMatrix_UpdateClosingDelay(void *object, void *state) {
     transitionFlags = motionDefinition->transitionFlags;
     transitionAllowed = 1;
     if (transitionFlags & 0x20) {
-        requiredCloseFlag = motionState->flags & 0x20000;
+        requiredCloseFlag = motionState->ai.flags & 0x20000;
         transitionAllowed = (u32)0 < (u32)requiredCloseFlag;
     }
     if ((transitionFlags & 0x200) && !(player->movementFlags & 0x40)) {
@@ -219,11 +219,11 @@ void PlayerMatrix_UpdateClosingDelay(void *object, void *state) {
         transitionAllowed = 0;
     }
     if (transitionAllowed != 0) {
-        if (motionState->timer >= motionDefinition->closeThreshold) {
+        if (motionState->ai.modeTime >= motionDefinition->closeThreshold) {
             Actor_RequestActorState(player, motionState, 3);
         }
     } else {
-        motionState->timer = 0.0f;
+        motionState->ai.modeTime = 0.0f;
     }
 }
 
@@ -237,7 +237,7 @@ void PlayerMatrix_UpdateClosingDelay(void *object, void *state) {
 void PlayerMatrix_DispatchCloseLinks(void *object, u32 *stateFlags) {
     Player *player = object;
     ActorMotionResource *resource;
-    ActorMotionDefinition *motionDefinition;
+    CPlatformIntelligence *motionDefinition;
 
     resource = player->definition;
     motionDefinition = &resource->motion;
@@ -260,7 +260,7 @@ void PlayerMatrix_AdvanceClosing(void *object, void *state) {
     Player *player = object;
     ActorMotionState *motionState = state;
     ActorMotionResource *resource;
-    ActorMotionDefinition *motionDefinition;
+    CPlatformIntelligence *motionDefinition;
     s32 transitionFlags;
     s32 progressAllowed;
 
@@ -278,9 +278,9 @@ void PlayerMatrix_AdvanceClosing(void *object, void *state) {
         progressAllowed = 0;
     }
     if (progressAllowed != 0) {
-        motionState->speed = motionState->speed - (g_frameElapsedTime / motionDefinition->transitionTime);
+        motionState->ai.speed = motionState->ai.speed - (g_frameElapsedTime / motionDefinition->transitionTime);
     }
-    if (motionState->speed <= 0.0f) {
+    if (motionState->ai.speed <= 0.0f) {
         Actor_RequestActorState(player, motionState, 0);
     }
 }
@@ -368,7 +368,7 @@ void PlayerMatrix_EnableCollisionFlags(void *object) {
  * @param motionState The actor's state record.
  */
 void PlayerMatrix_MarkOpenAndResetTimer(LevelActor *actor, ActorMotionState *motionState) {
-    motionState->flags = (s32) (motionState->flags | 0x10000);
+    motionState->ai.flags = (s32) (motionState->ai.flags | 0x10000);
     actor->flags = (s32) (actor->flags | 0x2100);
     motionState->openTimer = 0;
 }

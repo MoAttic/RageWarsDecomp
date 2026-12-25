@@ -49,7 +49,7 @@ void MovingAI_ChooseTriggerDelay(void *levelActor, void *actorMotionState) {
     resource = (void *)actor->definition;
     base = &resource->info;
     result = Graphu64_RandomBetween(base->intervalMinimum, base->intervalMaximum);
-    motion->speed = result;
+    motion->ai.speed = result;
     game = &g_gameSettings;
     if (game->local != 0) {
         count = ((Shared_MenuData *)((char *)game - offsetof(Shared_MenuData, game)))->sessionOptionResetMode;
@@ -61,7 +61,7 @@ void MovingAI_ChooseTriggerDelay(void *levelActor, void *actorMotionState) {
             if (delayPercent < 0) {
                 unsignedDelayPercent += (4294967296.0);
             }
-            motion->speed = scaled * (f32) unsignedDelayPercent;
+            motion->ai.speed = scaled * (f32) unsignedDelayPercent;
         }
     }
 }
@@ -86,16 +86,16 @@ void MovingAI_UpdateTriggerDelay(LevelActor *actor, ActorMotionState *motionStat
     triggerDefinition = &definition->info;
     if (triggerDefinition->kind == 0) {
         if (triggerDefinition->id == -1) {
-            motionState->timer = 0.0f;
+            motionState->ai.modeTime = 0.0f;
             return;
         }
         if (triggerDefinition->selector == -1) {
-            motionState->timer = 0.0f;
+            motionState->ai.modeTime = 0.0f;
             return;
         }
     }
     if (motionState->animation == triggerDefinition->maxActive) {
-        motionState->timer = 0.0f;
+        motionState->ai.modeTime = 0.0f;
         return;
     }
     flags = triggerDefinition->flags;
@@ -107,11 +107,11 @@ void MovingAI_UpdateTriggerDelay(LevelActor *actor, ActorMotionState *motionStat
     interactionGuard = flags & 2;
     if (interactionGuard != 0) {
         if (actor->flags & 0x200) {
-            motionState->timer = 0.0f;
+            motionState->ai.modeTime = 0.0f;
             return;
         }
     }
-    if (motionState->timer >= motionState->speed) {
+    if (motionState->ai.modeTime >= motionState->ai.speed) {
         Actor_RequestActorState(actor, motionState, 1);
     }
 }
@@ -297,15 +297,15 @@ s32 MovingAI_CanSpawnActorKind(s32 actorKind) {
 
 /**
  * Starts an animation of a given kind on a moving device from the beginning.
- * @behavior Sets the state record's `action` to -1, zeroes `actionPending`, stores `animation`, requests a variant
+ * @behavior Sets the state record's `ai.modeLastFrame` to -1, zeroes `animationPlayed`, stores `animation`, requests a variant
  * of that animation kind (allowed during a blend) and advances the actor's root motion once.
  * @param actor Actor to animate.
  * @param motionState The actor's state record.
  * @param animation Animation kind.
  */
 void MovingAI_RequestMotionAnimation(void *actor, ActorMotionState *motionState, s32 animation) {
-    motionState->action = -1;
-    motionState->actionPending = 0;
+    motionState->ai.modeLastFrame = -1;
+    motionState->ai.animationPlayed = 0;
     motionState->animation = animation;
     Gobjinst_RequestAnimationKind(actor, animation, 1);
     Gobjinst_AdvanceActorRootMotion(actor);
@@ -323,8 +323,8 @@ void MovingAI_InitializeMotionDispatch(LevelActor *actor, ActorMotionState *moti
     s32 flags;
     s32 flags2;
 
-    motionState->table = &g_movingMotionDispatchTable;
-    motionState->update = &g_movingCallbackRomEntry;
+    motionState->ai.modeTable = &g_movingMotionDispatchTable;
+    motionState->ai.advance = &g_movingCallbackRomEntry;
     flags = actor->flags;
     flags |= 0x01000000;
     flags |= 0x02000000;
@@ -334,7 +334,7 @@ void MovingAI_InitializeMotionDispatch(LevelActor *actor, ActorMotionState *moti
         actor->flags = flags2 | 0x10000000;
     }
     if ((actor->type == 1107) && (Cinema_GetSequenceRequest() == 111)) {
-        motionState->secondaryUpdate = &g_triggeredVariantDrawRomEntry;
+        motionState->ai.draw = &g_triggeredVariantDrawRomEntry;
     }
 }
 
@@ -360,14 +360,14 @@ void MovingAI_InitializeDeviceHealth(LevelActor *actor, Dest *deviceState) {
 
 /**
  * Runs the update callback of the actor's current state.
- * @behavior Calls `callbackOwner->hooks->onStep(callbackContext, callbackOwner)` when both pointers are set.
+ * @behavior Calls `callbackOwner->ai.modeInfo->update(callbackContext, callbackOwner)` when both pointers are set.
  * @param callbackContext Actor passed to the callback.
  * @param callbackOwner State record whose current state entry holds the callback.
  */
 void MovingAI_InvokeOwnerCallback(void *callbackContext, ActorMotionState *callbackOwner) {
-    ActorMotionHooks *obj = callbackOwner->hooks;
+    InteractionModeInfo *obj = callbackOwner->ai.modeInfo;
     if (obj != 0) {
-        void (*fn)(void *, void *) = obj->onStep;
+        void (*fn)(void *, void *) = obj->update;
         if (fn != 0) {
             ((void (*)(void *, ActorMotionState *))fn)(callbackContext, callbackOwner);
         }
@@ -552,13 +552,13 @@ void Triggered_DrawAnimatedVariants(char *actor, void *renderContext, Rec *info)
 /* Advance triggered shaking and vertical motion, invalidating animation on a state change. */
 /**
  * Runs the wait, shake, move and return stages of a triggered platform and records its vertical offset.
- * @behavior Stage (`motion->state`) 0: if segment flags 0x400000 or 0x800000 are set, accumulates `triggerTime`
+ * @behavior Stage (`motion->ai.action`) 0: if segment flags 0x400000 or 0x800000 are set, accumulates `triggerTime`
  * (with flag 0x04000000 only while `motionState` bit 0x40 holds, else after bit 0x20 first starts it) and at
  * `triggerDelay` picks stage 3 (flag 0x01000000), 1 (0x400000) or 4. Stage 3 sets random shake of up to 0.512 per
  * axis for more than 45 time units, then goes to 1 or 4. Stage 1 moves toward `-displacement` over `duration`
  * with cosine easing; at the end flag 0x02000000 clears actor flag 0x2000, otherwise it goes to stage 2 subject to
  * flags 0x08000000 and 0x10000000 and bit 0x40. Stage 2 moves back and returns to 0. Stage 4 moves and stays,
- * clearing actor flag 0x2000 if flag 0x02000000 is set. A stage change sets `motion->action` to -1.
+ * clearing actor flag 0x2000 if flag 0x02000000 is set. A stage change sets `motion->ai.modeLastFrame` to -1.
  * @param actor Platform actor with the definition segment and input bits.
  * @param motion The actor's state record; `shake` receives the offset.
  * @note The x and z shake values from stage 3 are never cleared here, so the platform keeps the last random
@@ -571,12 +571,12 @@ void Triggered_UpdateTriggeredMotion(LevelActor *actor, ActorMotionState *motion
     f32 shakeMin;
     f32 shakeMax;
 
-    oldState = motion->state;
+    oldState = motion->ai.action;
     segment = &((struct NavigationTrack *)actor->definition)->segment;
     switch (oldState) {
     case 0:
-        if (segment->flags & 0xC00000) {
-            if (segment->flags & 0x04000000) {
+        if (segment->transitionFlags & 0xC00000) {
+            if (segment->transitionFlags & 0x04000000) {
                 if (actor->motionState & 0x40) {
                     motion->triggerTime = motion->triggerTime + g_frameElapsedTime;
                 } else {
@@ -587,13 +587,13 @@ void Triggered_UpdateTriggeredMotion(LevelActor *actor, ActorMotionState *motion
                 motion->triggerTime += g_frameElapsedTime;
             }
             if (motion->triggerTime >= segment->triggerDelay) {
-                motion->elapsed = 0.0f;
-                if (segment->flags & 0x01000000) {
-                    motion->state = 3;
-                } else if (segment->flags & 0x400000) {
-                    motion->state = 1;
-                } else if (segment->flags & 0x800000) {
-                    motion->state = 4;
+                motion->ai.actionTime = 0.0f;
+                if (segment->transitionFlags & 0x01000000) {
+                    motion->ai.action = 3;
+                } else if (segment->transitionFlags & 0x400000) {
+                    motion->ai.action = 1;
+                } else if (segment->transitionFlags & 0x800000) {
+                    motion->ai.action = 4;
                 }
             }
         }
@@ -604,71 +604,71 @@ void Triggered_UpdateTriggeredMotion(LevelActor *actor, ActorMotionState *motion
         motion->shake.x = Graphu64_RandomBetween(shakeMin, shakeMax);
         motion->shake.y = Graphu64_RandomBetween(shakeMin, shakeMax);
         motion->shake.z = Graphu64_RandomBetween(shakeMin, shakeMax);
-        motion->elapsed += g_frameElapsedTime;
-        if (45.0f < motion->elapsed) {
-            motion->elapsed = 0.0f;
-            if (segment->flags & 0x400000) {
-                motion->state = 1;
-            } else if (segment->flags & 0x800000) {
-                motion->state = 4;
+        motion->ai.actionTime += g_frameElapsedTime;
+        if (45.0f < motion->ai.actionTime) {
+            motion->ai.actionTime = 0.0f;
+            if (segment->transitionFlags & 0x400000) {
+                motion->ai.action = 1;
+            } else if (segment->transitionFlags & 0x800000) {
+                motion->ai.action = 4;
             }
         }
         break;
     case 1:
-        if (motion->elapsed < segment->duration) {
-            motion->elapsed += g_frameElapsedTime;
-        } else if (segment->flags & 0x02000000) {
+        if (motion->ai.actionTime < segment->duration) {
+            motion->ai.actionTime += g_frameElapsedTime;
+        } else if (segment->transitionFlags & 0x02000000) {
             actor->flags &= ~0x2000;
         } else {
-            motion->elapsed = segment->duration;
-            if ((segment->flags & 0x08000000) && !(actor->motionState & 0x40)) {
+            motion->ai.actionTime = segment->duration;
+            if ((segment->transitionFlags & 0x08000000) && !(actor->motionState & 0x40)) {
                 release = 0;
             } else {
-                u32 flags = segment->flags;
+                u32 flags = segment->transitionFlags;
                 release = 1;
                 if (flags & 0x10000000) {
                     release = ((u32)actor->motionState & 0x40) < release;
                 }
             }
             if (release) {
-                motion->state = 2;
+                motion->ai.action = 2;
             }
         }
         if (segment->duration > 0.0f) {
-            motion->shake.y = -segment->displacement * Defs_CosineEase(motion->elapsed / segment->duration);
+            motion->shake.y = -segment->displacement * Defs_CosineEase(motion->ai.actionTime / segment->duration);
         } else {
             motion->shake.y = -segment->displacement;
         }
         break;
     case 2:
-        if (motion->elapsed > 0.0f) {
-            motion->elapsed -= g_frameElapsedTime;
+        if (motion->ai.actionTime > 0.0f) {
+            motion->ai.actionTime -= g_frameElapsedTime;
         } else {
-            motion->state = 0;
+            motion->ai.action = 0;
             motion->triggerTime = 0.0f;
         }
         if (segment->duration > 0.0f) {
-            motion->shake.y = -segment->displacement * Defs_CosineEase(motion->elapsed / segment->duration);
+            motion->shake.y = -segment->displacement * Defs_CosineEase(motion->ai.actionTime / segment->duration);
         } else {
             motion->shake.y = -segment->displacement;
         }
         break;
     case 4:
-        if (motion->elapsed < segment->duration) {
-            motion->elapsed += g_frameElapsedTime;
+        if (motion->ai.actionTime < segment->duration) {
+            motion->ai.actionTime += g_frameElapsedTime;
         }
         if (segment->duration > 0.0f) {
-            motion->shake.y = -segment->displacement * Defs_CosineEase(motion->elapsed / segment->duration);
+            motion->shake.y = -segment->displacement * Defs_CosineEase(motion->ai.actionTime / segment->duration);
         } else {
             motion->shake.y = -segment->displacement;
         }
-        if (segment->flags & 0x02000000) {
+        if (segment->transitionFlags & 0x02000000) {
             actor->flags &= ~0x2000;
         }
         break;
     }
-    if (oldState != motion->state) {
-        motion->action = -1;
+    if (oldState != motion->ai.action) {
+        motion->ai.modeLastFrame = -1;
     }
 }
 
@@ -719,10 +719,10 @@ void Triggered_UpdateTriggeredMotion(LevelActor *actor, ActorMotionState *motion
 
 /**
  * Computes a platform's position and facing for this frame from its progress along its motion segment.
- * @behavior Clamps `rider->speed` to 0..1 (cosine eased unless `linear`), builds the end point from `base` plus
- * `rise` and, if `moving`, a `radius`/`angle` circle offset, and interpolates into `rider->carried`. Adds a height
+ * @behavior Clamps `rider->ai.speed` to 0..1 (cosine eased unless `linear`), builds the end point from `base` plus
+ * `rise` and, if `radial`, a `radius`/`heading` circle offset, and interpolates into `rider->ai.carried`. Adds a height
  * bob (`bobMode` 0: one sine; 1: four detuned sines) and the shake offsets. `yawMode` 0 sets the yaw from the
- * progress; 2, and 1 unless path option 0x400 is set, spins it by `yaw / 15` per call. When `moving` is 0 it
+ * progress; 2, and 1 unless path option 0x400 is set, spins it by `yaw / 15` per call. When `radial` is 0 it
  * also sets the height of the region node group from the offset.
  * @param actor Platform actor whose yaw and region height are written.
  * @param rider The actor's state record; `carried` receives the position.
@@ -735,7 +735,7 @@ void Triggered_PositionPlatformRider(LevelActor *actor, ActorMotionState *rider)
     f32 amp;
     CVector3 *base;
     LevelActor *owner;
-    t = rider->speed;
+    t = rider->ai.speed;
     segment = (CPlatformIntelligence *)(&((struct NavigationTrack *)actor->definition)->segment);
     if (t < 0.0f) {
         t = 0.0f;
@@ -746,44 +746,44 @@ void Triggered_PositionPlatformRider(LevelActor *actor, ActorMotionState *rider)
         t = Defs_CosineEase(t);
     }
     owner = actor;
-    point = rider->base;
-    base = &rider->base;
+    point = rider->ai.startPosition;
+    base = &rider->ai.startPosition;
     point.y += segment->rise;
-    if (segment->moving != 0) {
-        point.x += segment->radius * Gu_Sinf(segment->angle);
-        point.z += segment->radius * Math_Cosf(segment->angle);
+    if (segment->radial != 0) {
+        point.x += segment->radius * Gu_Sinf(segment->heading);
+        point.z += segment->radius * Math_Cosf(segment->heading);
     }
-    Graphu64_InterpolateVector(&rider->carried, t, base, &point);
+    Graphu64_InterpolateVector(&rider->ai.carried, t, base, &point);
     switch (segment->bobMode) {
     case 0:
-        rider->carried.y += segment->bob * Gu_Sinf(rider->progress);
+        rider->ai.carried.y += segment->bob * Gu_Sinf(rider->progress);
         break;
     case 1:
         phase = rider->progress;
         amp = 0.25f;
-        rider->carried.y += segment->bob * (Gu_Sinf(phase) * amp);
-        rider->carried.y += segment->bob * (Gu_Sinf(phase * 1.1f) * amp);
-        rider->carried.y += segment->bob * (Gu_Sinf(phase * 1.2f) * amp);
-        rider->carried.y += segment->bob * (Gu_Sinf(phase * 1.3f) * amp);
+        rider->ai.carried.y += segment->bob * (Gu_Sinf(phase) * amp);
+        rider->ai.carried.y += segment->bob * (Gu_Sinf(phase * 1.1f) * amp);
+        rider->ai.carried.y += segment->bob * (Gu_Sinf(phase * 1.2f) * amp);
+        rider->ai.carried.y += segment->bob * (Gu_Sinf(phase * 1.3f) * amp);
         break;
     }
-    rider->carried.x += rider->shake.x;
-    rider->carried.y += rider->shake.y;
-    rider->carried.z += rider->shake.z;
+    rider->ai.carried.x += rider->shake.x;
+    rider->ai.carried.y += rider->shake.y;
+    rider->ai.carried.z += rider->shake.z;
     switch (segment->yawMode) {
     case 0:
-        owner->yaw = rider->baseYaw + t * ((rider->baseYaw + segment->yaw) - rider->baseYaw);
+        owner->yaw = rider->ai.startYaw + t * ((rider->ai.startYaw + segment->yaw) - rider->ai.startYaw);
         break;
     case 1:
-        if (rider->pathOptions & 0x400) {
+        if (rider->ai.modeFlags & 0x400) {
             break;
         }
     case 2:
         owner->yaw += segment->yaw * 0.06666667f;
         break;
     }
-    if (segment->moving == 0) {
-        Region_SetNodeGroupHeight(owner->model, Region_GetPolygonHeight(owner->model, owner->position0.x, owner->position0.z) + rider->carried.y - owner->position0.y);
+    if (segment->radial == 0) {
+        Region_SetNodeGroupHeight(owner->model, Region_GetPolygonHeight(owner->model, owner->position0.x, owner->position0.z) + rider->ai.carried.y - owner->position0.y);
     }
 }
 
@@ -798,8 +798,8 @@ struct Cursor;
  * current direction and angles as blend origins and returns. Otherwise blends the direction (curved when next
  * point flag 2 is set) and normalizes it. With point flag 1 the actor brakes, pauses for `pauseDuration * 15` and
  * accelerates again; without it the speed eases toward `targetSpeed`. actor `motionState` bit 8 forces speed 0. Writes
- * `motion.carried` (position plus direction, speed and frame time). Point flag 8 sets the yaw toward its heading,
- * else the actor turns toward `motion.carried`; flags 4 and 0x10 drive the two other angles.
+ * `motion.ai.carried` (position plus direction, speed and frame time). Point flag 8 sets the yaw toward its heading,
+ * else the actor turns toward `motion.ai.carried`; flags 4 and 0x10 drive the two other angles.
  * @param actor Path actor; only its yaw is written here directly or through the turn helper.
  * @param pathState Path interpolation state of the actor.
  * @hazard The route cursor's point pointers are not NULL checked.
@@ -834,7 +834,7 @@ void Triggered_AdvancePathMotion(LevelActor *actor, PathMotionInterpolationState
     PathMotionWaypoint *segmentNode;
     void *pathCursor;
     PathMotionWaypoint *targetNode;
-    pathCursor = (void *) &pathState->motion.routeMode;
+    pathCursor = (void *) &pathState->motion.ai.routeMode;
     targetNode = Playerai_GetRouteCursorPoint(pathCursor);
     initial = targetNode->pos;
     Graphu64_SubtractVectors(&vec0, &initial, &actor->position0);
@@ -933,10 +933,10 @@ void Triggered_AdvancePathMotion(LevelActor *actor, PathMotionInterpolationState
         movementSpeed = 0.0f;
     }
     pathState->movementSpeed = movementSpeed;
-    pathState->motion.carried.x = (f32) (actor->position0.x + vec1.x * movementSpeed * g_frameElapsedTime);
-    pathState->motion.carried.y = (f32) (actor->position0.y + vec1.y * movementSpeed * g_frameElapsedTime);
+    pathState->motion.ai.carried.x = (f32) (actor->position0.x + vec1.x * movementSpeed * g_frameElapsedTime);
+    pathState->motion.ai.carried.y = (f32) (actor->position0.y + vec1.y * movementSpeed * g_frameElapsedTime);
     pauseOrDirectionZ = vec1.z;
-    pathState->motion.carried.z = (f32) (actor->position0.z + pauseOrDirectionZ * movementSpeed * g_frameElapsedTime);
+    pathState->motion.ai.carried.z = (f32) (actor->position0.z + pauseOrDirectionZ * movementSpeed * g_frameElapsedTime);
     if (segmentNode->flags.half & 8) {
         if ((segmentNode->flags.word & 0x420000) == 0x420000) {
             initialHeading = pathState->initialHeading;
@@ -946,7 +946,7 @@ void Triggered_AdvancePathMotion(LevelActor *actor, PathMotionInterpolationState
             actor->yaw = (f32) (currentHeading + (segmentNode->headingDegrees * 0.017453294f - currentHeading) * 0.1f);
         }
     } else {
-        Barrel_ApplyClampedTurn(actor, (s32) pathState, 10.0f, Barrel_GetSignedAngleToPoint(actor, pathState->motion.carried));
+        Barrel_ApplyClampedTurn(actor, (s32) pathState, 10.0f, Barrel_GetSignedAngleToPoint(actor, pathState->motion.ai.carried));
     }
     if (segmentNode->flags.half & 4) {
         if ((segmentNode->flags.word & 0x220000) == 0x220000) {
@@ -981,7 +981,7 @@ void Triggered_PathMotionNoOp(u8 *platform, void *player) {
 
 /**
  * Chooses the sound of a triggered motion from its stage and mode.
- * @behavior Reads the stage `motion.state` (offset 0x37) and mode `motion.mode` (offset 0x34) of the option record.
+ * @behavior Reads the stage `motion.ai.action` (offset 0x37) and mode `motion.ai.mode` (offset 0x34) of the option record.
  * @param context Unused.
  * @param option The actor's state record viewed as sound options.
  * @return For stage 0: 21110 when the mode is 1 or 3, else 21100. Stages 1 and 2: 21140. Stage 3: 21120. Stage 4:
@@ -989,7 +989,7 @@ void Triggered_PathMotionNoOp(u8 *platform, void *player) {
  */
 s32 Triggered_SelectMotionSound(void *context, struct TriggeredMotionSoundOption *option) {
     s32 result;
-    switch (option->motion.state) {
+    switch (option->motion.ai.action) {
     case 3:
         return 21120;
     case 1:
@@ -997,7 +997,7 @@ s32 Triggered_SelectMotionSound(void *context, struct TriggeredMotionSoundOption
         return 21140;
     case 0:
         result = 21100;
-        switch (option->motion.mode) {
+        switch (option->motion.ai.mode) {
         case 0:
         case 2:
             return 21100;
@@ -1039,29 +1039,29 @@ void Triggered_InitializeMotionState(void *object, void *state)
     f32 value;
     f32 scaled;
     ActorMotionResource *motionResource;
-    ActorMotionDefinition *motionDefinition;
+    CPlatformIntelligence *motionDefinition;
 
     motionResource = actor->definition;
     motionScale = k_triggeredInitialMotionScale;
-    motionState->table = &g_triggeredMotionDispatchTable;
-    motionState->update = &g_triggeredUpdateRomEntry;
-    motionState->transform = &g_triggeredTransformRomEntry;
+    motionState->ai.modeTable = &g_triggeredMotionDispatchTable;
+    motionState->ai.advance = &g_triggeredUpdateRomEntry;
+    motionState->ai.calculateOrientation = &g_triggeredTransformRomEntry;
     motionState->yaw = 0;
     motionState->pitch = 0;
     motionDefinition = &motionResource->motion;
     value = motionDefinition->speed;
     motionState->animation = 0;
     motionState->remainingCount = 0;
-    motionState->reservedWord12C = 0;
-    motionState->reservedWord130 = 0;
-    motionState->speed = value;
+    motionState->taken = 0;
+    motionState->clearedShakeWord = 0;
+    motionState->ai.speed = value;
     scaled = motionDefinition->speed;
-    motionState->reservedWord140 = 0;
-    motionState->reservedWord144 = 0;
+    motionState->clearedWords[0] = 0;
+    motionState->clearedWords[1] = 0;
     scaled = scaled * motionScale;
-    motionState->reservedWord148 = 0;
-    motionState->reservedWord14C = 0;
-    motionState->reservedWord168 = 0;
+    motionState->clearedWords[2] = 0;
+    motionState->clearedWords[3] = 0;
+    motionState->clearedWord168 = 0;
     motionState->openTimer = 0;
     motionState->progress = scaled;
     if (motionResource->motion.flags & 4) {
@@ -1071,7 +1071,7 @@ void Triggered_InitializeMotionState(void *object, void *state)
 
 /**
  * Returns a triggered motion actor to rest.
- * @behavior Sets `state` (stage) to 0 and requests state 0. When `routeMode` is 1 it sets `destination` to `start`
+ * @behavior Sets `ai.action` (stage) to 0 and requests state 0. When `routeMode` is 1 it sets `destination` to `start`
  * and requests state 4. Clears actor flag 0x100 when the world state bit is clear.
  * @param object Actor to reset.
  * @param state The actor's state record.
@@ -1079,10 +1079,10 @@ void Triggered_InitializeMotionState(void *object, void *state)
 void Triggered_ResetMotionState(void *object, void *state) {
     Player *player = object;
     ActorMotionState *motionState = state;
-    motionState->state = 0;
+    motionState->ai.action = 0;
     Actor_RequestActorState(player, motionState, 0);
-    if (motionState->routeMode == 1) {
-        motionState->destination = motionState->start;
+    if (motionState->ai.routeMode == 1) {
+        motionState->ai.destination = motionState->ai.start;
         Actor_RequestActorState(player, motionState, 4);
     }
     if (Rumble_TestActorStateBit(&g_world, player) == 0) {

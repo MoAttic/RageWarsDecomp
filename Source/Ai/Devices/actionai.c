@@ -28,14 +28,14 @@
 
 /**
  * Runs the pickup and capture rules of the flag and frag tag action objects, then applies the pending state change.
- * @behavior Switches on `self->objectId`. 1614: if the marker carrier (profile `bonus` 1) is alive, `hit->ownerTeam`
- * differs from `hit->mode`, `m_FragTagFlipTimer` is 0 and `hit->reservedWord12C` is 0, clears the carrier's `bonus`,
- * sets `state90`, `m_FragTagMode` and `reservedWord12C` to 1 and plays sound 3597. 1619 to 1622: returns at once when
- * `ownerTeam` equals `mode`, there is no carrier or the carrier is 122.88 units away or more (distance truncated
+ * @behavior Switches on `self->objectId`. 1614: if the marker carrier (profile `bonus` 1) is alive, `hit->ai.ownerTeam`
+ * differs from `hit->ai.mode`, `m_FragTagFlipTimer` is 0 and `hit->taken` is 0, clears the carrier's `bonus`,
+ * sets `state90`, `m_FragTagMode` and `taken` to 1 and plays sound 3597. 1619 to 1622: returns at once when
+ * `ownerTeam` equals `ai.mode`, there is no carrier or the carrier is 122.88 units away or more (distance truncated
  * to an integer). Otherwise clears `bonus`, sets `state90`, increments `roundTotals` entry 4, calls
  * Playerai_UpdateTeamScore with mode 3, clears `m_CTFMode` and `m_CTFPlayerWithFlag`, plays sound 742, 740, 744, 748
  * or 746 for team 0 to 4 and posts a message to every listed player that has a camera. Then, when
- * `hit->actionPending` is nonzero: clears actor flags 0x2000 and 0x100 if definition flag 2 is set, requests state 0
+ * `hit->animationPlayed` is nonzero: clears actor flags 0x2000 and 0x100 if definition flag 2 is set, requests state 0
  * if `hit->remainingCount` is nonzero, and requests state 2 for type 1612. EU and EU X post the message in the
  * current language; other builds post entry 0.
  * @param self Actor being updated (a level actor).
@@ -57,14 +57,14 @@ void Action_UpdateBreakableProximity(u8 *self, u8 *hit) {
     case 1614:
         player = Playerai_FindTransientPlayer((u8 *)&g_playerViewRenderContext);
         if (player != 0 && ((Player *)player)->health != 0
-                && ((ActorMotionState *)hit)->ownerTeam != ((ActorMotionState *)hit)->mode) {
+                && ((ActorMotionState *)hit)->ai.ownerTeam != ((ActorMotionState *)hit)->ai.mode) {
             table = (u8 *)&((Shared_MenuData *)&g_playerViewRenderContext)->game.counters;
-            if (((CGameStatus *)table)->m_FragTagFlipTimer == 0 && ((ActorMotionState *)hit)->reservedWord12C == 0) {
+            if (((CGameStatus *)table)->m_FragTagFlipTimer == 0 && ((ActorMotionState *)hit)->taken == 0) {
                 if (((Player *)player)->profile->bonus == 1) {
                     ((Player *)player)->profile->bonus = 0;
                     ((Player *)player)->profile->state90 = 1;
                     ((CGameStatus *)table)->m_FragTagMode = 1;
-                    ((ActorMotionState *)hit)->reservedWord12C = 1;
+                    ((ActorMotionState *)hit)->taken = 1;
                     SoundElement_PlayFlatSound(3597);
                 }
             }
@@ -74,7 +74,7 @@ void Action_UpdateBreakableProximity(u8 *self, u8 *hit) {
     case 1620:
     case 1621:
     case 1622:
-        if (((ActorMotionState *)hit)->ownerTeam == ((ActorMotionState *)hit)->mode) {
+        if (((ActorMotionState *)hit)->ai.ownerTeam == ((ActorMotionState *)hit)->ai.mode) {
             return;
         }
         player = Playerai_FindTransientPlayer((u8 *)&g_playerViewRenderContext);
@@ -135,7 +135,7 @@ void Action_UpdateBreakableProximity(u8 *self, u8 *hit) {
         }
         break;
     }
-    if (((ActorMotionState *)hit)->actionPending != 0) {
+    if (((ActorMotionState *)hit)->ai.animationPlayed != 0) {
         if (*(u32 *)state & 2) {
             clearedFlags = ((Player *)self)->actorParts[0].flags & ~0x2000;
             ((Player *)self)->actorParts[0].flags = clearedFlags & ~0x100;
@@ -151,7 +151,7 @@ void Action_UpdateBreakableProximity(u8 *self, u8 *hit) {
 
 /**
  * Posts a trigger's targeted screen message and plays its dialog group for a qualifying player.
- * @behavior Requires a nonzero definition `soundEnabled`, `guard->mode` 0, `player->kind` 1 and player weapon flags
+ * @behavior Requires a nonzero definition `soundEnabled`, `guard->ai.mode` 0, `player->kind` 1 and player weapon flags
  * sharing a bit with 0x300000. With a nonzero `soundIndex`, posts that gameplay table entry's text through
  * Gsky_PostTargetedScreenMessage to the camera of the player linked at `actorParts[0].controller` (the fallback
  * emitter when it has none), targeting `object`, then plays the entry's hook as a dialog group when nonzero. EU and
@@ -164,14 +164,14 @@ void Action_UpdateBreakableProximity(u8 *self, u8 *hit) {
  * checked.
  */
 s32 Action_ShowTriggerMessage(struct NavigationPlatform *object, ActorMotionState *guard, struct Player *player) {
-    ActorMotionDefinition *record;
+    CPlatformIntelligence *record;
     Player *parent;
     void *emitter, *fallback;
     s16 index;
     s32 callback;
     record = &object->resource->motion;
     if (record->soundEnabled == 0) goto out1;
-    if (guard->mode != 0) goto out1;
+    if (guard->ai.mode != 0) goto out1;
     if (((Player *)player)->kind != 1) goto out1;
     if ((((Player *)player)->actorParts[0].flags & 0x300000) == 0) goto out1;
     index = record->soundIndex;
@@ -202,7 +202,7 @@ struct RibbonWorld;
 
 /**
  * Runs the current state's update callback, then loads the actor's team and render pass bytes from its definition.
- * @behavior Calls `hooks->onStep(ownerRecord, eventRecord)` when both are set. Then writes `ownerRecord[1]` and
+ * @behavior Calls `hooks->update(ownerRecord, eventRecord)` when both are set. Then writes `ownerRecord[1]` and
  * `ownerRecord[3]` from bytes 14 and 15 of the definition's track segment when the state record's `mode` is 0, and
  * from bytes 26 and 27 otherwise.
  * @param ownerRecord Actor; its definition pointer supplies the bytes.
@@ -213,12 +213,12 @@ void Actionai_CopyTrackBytes(char *ownerRecord, char *eventRecord) {
     Owner *owner = (void *)ownerRecord;
     ActorMotionState *event = (void *)eventRecord;
     char *base = &((struct NavigationTrack *)owner->track)->segment;
-    ActorMotionHooks *hooks = event->hooks;
+    InteractionModeInfo *hooks = event->ai.modeInfo;
 
-    if (hooks != 0 && hooks->onStep != 0) {
-        hooks->onStep(ownerRecord, eventRecord);
+    if (hooks != 0 && hooks->update != 0) {
+        hooks->update(ownerRecord, eventRecord);
     }
-    if (((ActorMotionState *)eventRecord)->mode == 0) {
+    if (((ActorMotionState *)eventRecord)->ai.mode == 0) {
         ownerRecord[1] = base[14];
         ownerRecord[3] = base[15];
     } else {
@@ -230,16 +230,16 @@ void Actionai_CopyTrackBytes(char *ownerRecord, char *eventRecord) {
 /**
  * Initializes the state record of an action object.
  * @behavior Installs `g_actionMotionDispatchTable` and `g_actionUpdateRomEntry`, zeroes `animation`,
- * `remainingCount` and `reservedWord12C`, and sets actor flag 0x10000 when definition flag 1 is set, else clears it.
+ * `remainingCount` and `taken`, and sets actor flag 0x10000 when definition flag 1 is set, else clears it.
  * @param actor Actor being initialized.
  * @param motionState The actor's state record.
  */
 void Actionai_InitBreakableMotion(LevelActor *actor, ActorMotionState *motionState) {
-    motionState->table = &g_actionMotionDispatchTable;
-    motionState->update = &g_actionUpdateRomEntry;
+    motionState->ai.modeTable = &g_actionMotionDispatchTable;
+    motionState->ai.advance = &g_actionUpdateRomEntry;
     motionState->animation = 0;
     motionState->remainingCount = 0;
-    motionState->reservedWord12C = 0;
+    motionState->taken = 0;
     if (((BreakableDefinition *)actor->definition)->flags & 1) {
         actor->flags = actor->flags | 0x10000;
         return;
@@ -300,7 +300,7 @@ s32 Actionai_UpdateTriggerFlag(LevelActor *actor) {
 /**
  * Switches an action object off and fires its off links.
  * @behavior Clears the actor's world state bit, dispatches its links with event 0x200000 and the actor as context,
- * and zeroes `reservedWord12C` of the state record.
+ * and zeroes `taken` of the state record.
  * @param actor Actor to switch off.
  * @param actorMotionState The actor's state record.
  */
@@ -308,7 +308,7 @@ void Action_ClearBreakableState(void *actor, void *actorMotionState) {
     ActorMotionState *state = actorMotionState;
     Rumble_SetActorStateBit(&g_world, actor, 0);
     Link_DispatchActorLinks(actor, 0x200000, actor);
-    state->reservedWord12C = 0;
+    state->taken = 0;
 }
 
 /**
@@ -432,15 +432,15 @@ void Actionai_DisableTrigger(Trigger *trigger) {
 
 /**
  * Draws an action object fading out as its current state ages.
- * @behavior Computes `k_actionFadeMaximum - input->motion.timer * k_actionFadeStrengthScale`, clamped below at 0, stores
+ * @behavior Computes `k_actionFadeMaximum - input->motion.ai.modeTime * k_actionFadeStrengthScale`, clamped below at 0, stores
  * it as the model fill alpha, sets `g_menuModelFillEnabled` to 1 and draws the actor through
  * Gobjinst_DrawActorModelWithViewEffects.
  * @param actor Actor to draw.
- * @param input The actor's state record; `motion.timer` (offset 0x40) drives the fade.
+ * @param input The actor's state record; `motion.ai.modeTime` (offset 0x40) drives the fade.
  * @param lookup Draw settings passed to the model draw.
  */
 void Actionai_DrawFadedActor(LevelActor *actor, struct ActionFadeInput *input, Lookup *lookup) {
-    f32 remaining = k_actionFadeMaximum - input->motion.timer * k_actionFadeStrengthScale;
+    f32 remaining = k_actionFadeMaximum - input->motion.ai.modeTime * k_actionFadeStrengthScale;
     g_menuModelFillEnabled = 1;
     if (remaining < 0.0f) {
         remaining = 0.0f;

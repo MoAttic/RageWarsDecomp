@@ -381,7 +381,7 @@ Runs one frame of an actor's controller, honoring its hit delay.
 
 Behavior:
 
-- Stops the looping sound when sound word 3 is -1. While hitDelay is nonzero it decrements it, sets g_frameElapsedTime to 0 and returns. Otherwise, for an active source with a kind, copies position, adds the elapsed time to motion.timer, applies platform motion for flag 0x10000, runs callback and Actor_UpdateActorStateAnimation, and saves position and height (before these when kind is 2, else after).
+- Stops the looping sound when sound word 3 is -1. While hitDelay is nonzero it decrements it, sets g_frameElapsedTime to 0 and returns. Otherwise, for an active source with a kind, copies position, adds the elapsed time to motion.ai.modeTime, applies platform motion for flag 0x10000, runs callback and Actor_UpdateActorStateAnimation, and saves position and height (before these when kind is 2, else after).
 
 Parameters:
 

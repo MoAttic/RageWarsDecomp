@@ -240,7 +240,7 @@ Starts an animation of a given kind on a moving device from the beginning.
 
 Behavior:
 
-- Sets the state record's `action` to -1, zeroes `actionPending`, stores `animation`, requests a variant of that animation kind (allowed during a blend) and advances the actor's root motion once.
+- Sets the state record's `ai.modeLastFrame` to -1, zeroes `animationPlayed`, stores `animation`, requests a variant of that animation kind (allowed during a blend) and advances the actor's root motion once.
 
 Parameters:
 
@@ -294,7 +294,7 @@ Runs the update callback of the actor's current state.
 
 Behavior:
 
-- Calls `callbackOwner->hooks->onStep(callbackContext, callbackOwner)` when both pointers are set.
+- Calls `callbackOwner->ai.modeInfo->update(callbackContext, callbackOwner)` when both pointers are set.
 
 Parameters:
 
@@ -501,7 +501,7 @@ Runs the wait, shake, move and return stages of a triggered platform and records
 
 Behavior:
 
-- Stage (`motion->state`) 0: if segment flags 0x400000 or 0x800000 are set, accumulates `triggerTime` (with flag 0x04000000 only while `motionState` bit 0x40 holds, else after bit 0x20 first starts it) and at `triggerDelay` picks stage 3 (flag 0x01000000), 1 (0x400000) or 4. Stage 3 sets random shake of up to 0.512 per axis for more than 45 time units, then goes to 1 or 4. Stage 1 moves toward `-displacement` over `duration` with cosine easing; at the end flag 0x02000000 clears actor flag 0x2000, otherwise it goes to stage 2 subject to flags 0x08000000 and 0x10000000 and bit 0x40. Stage 2 moves back and returns to 0. Stage 4 moves and stays, clearing actor flag 0x2000 if flag 0x02000000 is set. A stage change sets `motion->action` to -1.
+- Stage (`motion->ai.action`) 0: if segment flags 0x400000 or 0x800000 are set, accumulates `triggerTime` (with flag 0x04000000 only while `motionState` bit 0x40 holds, else after bit 0x20 first starts it) and at `triggerDelay` picks stage 3 (flag 0x01000000), 1 (0x400000) or 4. Stage 3 sets random shake of up to 0.512 per axis for more than 45 time units, then goes to 1 or 4. Stage 1 moves toward `-displacement` over `duration` with cosine easing; at the end flag 0x02000000 clears actor flag 0x2000, otherwise it goes to stage 2 subject to flags 0x08000000 and 0x10000000 and bit 0x40. Stage 2 moves back and returns to 0. Stage 4 moves and stays, clearing actor flag 0x2000 if flag 0x02000000 is set. A stage change sets `motion->ai.modeLastFrame` to -1.
 
 Parameters:
 
@@ -520,7 +520,7 @@ Computes a platform's position and facing for this frame from its progress along
 
 Behavior:
 
-- Clamps `rider->speed` to 0..1 (cosine eased unless `linear`), builds the end point from `base` plus `rise` and, if `moving`, a `radius`/`angle` circle offset, and interpolates into `rider->carried`. Adds a height bob (`bobMode` 0: one sine; 1: four detuned sines) and the shake offsets. `yawMode` 0 sets the yaw from the progress; 2, and 1 unless path option 0x400 is set, spins it by `yaw / 15` per call. When `moving` is 0 it also sets the height of the region node group from the offset.
+- Clamps `rider->ai.speed` to 0..1 (cosine eased unless `linear`), builds the end point from `base` plus `rise` and, if `radial`, a `radius`/`heading` circle offset, and interpolates into `rider->ai.carried`. Adds a height bob (`bobMode` 0: one sine; 1: four detuned sines) and the shake offsets. `yawMode` 0 sets the yaw from the progress; 2, and 1 unless path option 0x400 is set, spins it by `yaw / 15` per call. When `radial` is 0 it also sets the height of the region node group from the offset.
 
 Parameters:
 
@@ -539,7 +539,7 @@ Steers a path-following actor toward its route point, blending direction, speed 
 
 Behavior:
 
-- Within 10.24 times the target's arrival radius (at least 3), advances the route cursor, saves the current direction and angles as blend origins and returns. Otherwise blends the direction (curved when next point flag 2 is set) and normalizes it. With point flag 1 the actor brakes, pauses for `pauseDuration * 15` and accelerates again; without it the speed eases toward `targetSpeed`. actor `motionState` bit 8 forces speed 0. Writes `motion.carried` (position plus direction, speed and frame time). Point flag 8 sets the yaw toward its heading, else the actor turns toward `motion.carried`; flags 4 and 0x10 drive the two other angles.
+- Within 10.24 times the target's arrival radius (at least 3), advances the route cursor, saves the current direction and angles as blend origins and returns. Otherwise blends the direction (curved when next point flag 2 is set) and normalizes it. With point flag 1 the actor brakes, pauses for `pauseDuration * 15` and accelerates again; without it the speed eases toward `targetSpeed`. actor `motionState` bit 8 forces speed 0. Writes `motion.ai.carried` (position plus direction, speed and frame time). Point flag 8 sets the yaw toward its heading, else the actor turns toward `motion.ai.carried`; flags 4 and 0x10 drive the two other angles.
 
 Parameters:
 
@@ -575,7 +575,7 @@ Chooses the sound of a triggered motion from its stage and mode.
 
 Behavior:
 
-- Reads the stage `motion.state` (offset 0x37) and mode `motion.mode` (offset 0x34) of the option record.
+- Reads the stage `motion.ai.action` (offset 0x37) and mode `motion.ai.mode` (offset 0x34) of the option record.
 
 Parameters:
 
@@ -627,7 +627,7 @@ Returns a triggered motion actor to rest.
 
 Behavior:
 
-- Sets `state` (stage) to 0 and requests state 0. When `routeMode` is 1 it sets `destination` to `start` and requests state 4. Clears actor flag 0x100 when the world state bit is clear.
+- Sets `ai.action` (stage) to 0 and requests state 0. When `routeMode` is 1 it sets `destination` to `start` and requests state 4. Clears actor flag 0x100 when the world state bit is clear.
 
 Parameters:
 

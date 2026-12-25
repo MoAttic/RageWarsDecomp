@@ -22,7 +22,7 @@ Runs the pickup and capture rules of the flag and frag tag action objects, then 
 
 Behavior:
 
-- Switches on `self->objectId`. 1614: if the marker carrier (profile `bonus` 1) is alive, `hit->ownerTeam` differs from `hit->mode`, `m_FragTagFlipTimer` is 0 and `hit->reservedWord12C` is 0, clears the carrier's `bonus`, sets `state90`, `m_FragTagMode` and `reservedWord12C` to 1 and plays sound 3597. 1619 to 1622: returns at once when `ownerTeam` equals `mode`, there is no carrier or the carrier is 122.88 units away or more (distance truncated to an integer). Otherwise clears `bonus`, sets `state90`, increments `roundTotals` entry 4, calls Playerai_UpdateTeamScore with mode 3, clears `m_CTFMode` and `m_CTFPlayerWithFlag`, plays sound 742, 740, 744, 748 or 746 for team 0 to 4 and posts a message to every listed player that has a camera. Then, when `hit->actionPending` is nonzero: clears actor flags 0x2000 and 0x100 if definition flag 2 is set, requests state 0 if `hit->remainingCount` is nonzero, and requests state 2 for type 1612. EU and EU X post the message in the current language; other builds post entry 0.
+- Switches on `self->objectId`. 1614: if the marker carrier (profile `bonus` 1) is alive, `hit->ai.ownerTeam` differs from `hit->ai.mode`, `m_FragTagFlipTimer` is 0 and `hit->taken` is 0, clears the carrier's `bonus`, sets `state90`, `m_FragTagMode` and `taken` to 1 and plays sound 3597. 1619 to 1622: returns at once when `ownerTeam` equals `ai.mode`, there is no carrier or the carrier is 122.88 units away or more (distance truncated to an integer). Otherwise clears `bonus`, sets `state90`, increments `roundTotals` entry 4, calls Playerai_UpdateTeamScore with mode 3, clears `m_CTFMode` and `m_CTFPlayerWithFlag`, plays sound 742, 740, 744, 748 or 746 for team 0 to 4 and posts a message to every listed player that has a camera. Then, when `hit->animationPlayed` is nonzero: clears actor flags 0x2000 and 0x100 if definition flag 2 is set, requests state 0 if `hit->remainingCount` is nonzero, and requests state 2 for type 1612. EU and EU X post the message in the current language; other builds post entry 0.
 
 Parameters:
 
@@ -41,7 +41,7 @@ Posts a trigger's targeted screen message and plays its dialog group for a quali
 
 Behavior:
 
-- Requires a nonzero definition `soundEnabled`, `guard->mode` 0, `player->kind` 1 and player weapon flags sharing a bit with 0x300000. With a nonzero `soundIndex`, posts that gameplay table entry's text through Gsky_PostTargetedScreenMessage to the camera of the player linked at `actorParts[0].controller` (the fallback emitter when it has none), targeting `object`, then plays the entry's hook as a dialog group when nonzero. EU and EU X take the text for the current language and the size from their sound table; other builds use a constant size.
+- Requires a nonzero definition `soundEnabled`, `guard->ai.mode` 0, `player->kind` 1 and player weapon flags sharing a bit with 0x300000. With a nonzero `soundIndex`, posts that gameplay table entry's text through Gsky_PostTargetedScreenMessage to the camera of the player linked at `actorParts[0].controller` (the fallback emitter when it has none), targeting `object`, then plays the entry's hook as a dialog group when nonzero. EU and EU X take the text for the current language and the size from their sound table; other builds use a constant size.
 
 Parameters:
 
@@ -63,7 +63,7 @@ Runs the current state's update callback, then loads the actor's team and render
 
 Behavior:
 
-- Calls `hooks->onStep(ownerRecord, eventRecord)` when both are set. Then writes `ownerRecord[1]` and `ownerRecord[3]` from bytes 14 and 15 of the definition's track segment when the state record's `mode` is 0, and from bytes 26 and 27 otherwise.
+- Calls `hooks->update(ownerRecord, eventRecord)` when both are set. Then writes `ownerRecord[1]` and `ownerRecord[3]` from bytes 14 and 15 of the definition's track segment when the state record's `mode` is 0, and from bytes 26 and 27 otherwise.
 
 Parameters:
 
@@ -80,7 +80,7 @@ Initializes the state record of an action object.
 
 Behavior:
 
-- Installs `g_actionMotionDispatchTable` and `g_actionUpdateRomEntry`, zeroes `animation`, `remainingCount` and `reservedWord12C`, and sets actor flag 0x10000 when definition flag 1 is set, else clears it.
+- Installs `g_actionMotionDispatchTable` and `g_actionUpdateRomEntry`, zeroes `animation`, `remainingCount` and `taken`, and sets actor flag 0x10000 when definition flag 1 is set, else clears it.
 
 Parameters:
 
@@ -132,7 +132,7 @@ Switches an action object off and fires its off links.
 
 Behavior:
 
-- Clears the actor's world state bit, dispatches its links with event 0x200000 and the actor as context, and zeroes `reservedWord12C` of the state record.
+- Clears the actor's world state bit, dispatches its links with event 0x200000 and the actor as context, and zeroes `taken` of the state record.
 
 Parameters:
 
@@ -286,12 +286,12 @@ Draws an action object fading out as its current state ages.
 
 Behavior:
 
-- Computes `k_actionFadeMaximum - input->motion.timer * k_actionFadeStrengthScale`, clamped below at 0, stores it as the model fill alpha, sets `g_menuModelFillEnabled` to 1 and draws the actor through Gobjinst_DrawActorModelWithViewEffects.
+- Computes `k_actionFadeMaximum - input->motion.ai.modeTime * k_actionFadeStrengthScale`, clamped below at 0, stores it as the model fill alpha, sets `g_menuModelFillEnabled` to 1 and draws the actor through Gobjinst_DrawActorModelWithViewEffects.
 
 Parameters:
 
 - `actor`: Actor to draw.
-- `input`: The actor's state record; `motion.timer` (offset 0x40) drives the fade.
+- `input`: The actor's state record; `motion.ai.modeTime` (offset 0x40) drives the fade.
 - `lookup`: Draw settings passed to the model draw.
 
 ---
