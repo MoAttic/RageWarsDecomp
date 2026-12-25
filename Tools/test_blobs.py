@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 
 from Tools.Blobs import __main__ as command
-from Tools.Blobs import archive, audio, image, rnc, sndebug, tree
+from Tools.Blobs import archive, audio, image, records, rnc, sndebug, tree
 from Tools.Blobs.spans import BlobError, Ledger, Span, check_disjoint, credit_padding, uncovered
 
 FLAT = [4] * 16
@@ -141,6 +141,15 @@ class TreeTest(unittest.TestCase):
         self.assertEqual({s.name: s.end - s.start for s in ledger.unread}, {"r/1": 8, "r/3.slack": 1})
         self.assertEqual(total(ledger.spans + ledger.unread), len(root))
 
+    def test_a_stream_counts_with_its_alignment_zeros(self):
+        block = stream1()
+        data = block.ljust(tree.align8(len(block)), b"\0")
+        for extra in (bytes(8), b""):
+            ledger = Ledger(data + extra)
+            tree.walk(ledger, 0, len(data + extra), "r", "k")
+            self.assertEqual(total(ledger.spans), len(block) if extra else len(data))
+            self.assertEqual(total(ledger.unread), len(data + extra) - total(ledger.spans))
+
     def test_a_broken_stream_stops_the_walk(self):
         block = flip(stream1(), 20)
         with self.assertRaises(BlobError):
@@ -155,6 +164,39 @@ class TreeTest(unittest.TestCase):
     def test_no_table(self):
         for stride, count, rest in ((4, 1, b"AAAA\0\0\0\1"), (0, 3, b""), (1 << 20, 0, b"")):
             self.assertIsNone(tree.table(struct.pack(">2I", stride, count) + rest))
+
+
+class RecordTest(unittest.TestCase):
+    CASES = (
+        ("model/3/0/0", struct.pack(">6f4B2H", -1.5, 0, 2, 3, 4, 5.25, 255, 255, 1, 0, 54, 0x3F00)),
+        ("level/0/0", struct.pack(">f13B3b", 25.6, *range(13), -80, 57, -68)),
+        ("level/36/12/0", struct.pack(">4f2i", 1, 2, 3, 4, 5, 6)),
+        ("audio.cues.0/2/244/0", bytes([89, 100])),
+        ("audio.music.16", struct.pack(">iH", 60, 0x4020)),
+    )
+
+    def walk(self, name, data):
+        ledger = Ledger(data)
+        tree.walk(ledger, 0, len(data), name, "k")
+        return [(s.start, s.end) for s in ledger.spans], [(s.start, s.end) for s in ledger.unread]
+
+    def test_a_record_counts_with_its_alignment_zeros(self):
+        for name, body in self.CASES:
+            data = body.ljust(tree.align8(len(body)), b"\0")
+            with self.subTest(name):
+                self.assertEqual(self.walk(name, data), ([(0, len(data))], []))
+
+    def test_unset_bytes_after_a_record_stay_unread(self):
+        for name, body in (("audio.cues.0/2/0/0", bytes([89, 100])), ("audio.music.0", struct.pack(">iH", 60, 1))):
+            data = body + bytes([0x42]) + bytes(7 - len(body))
+            with self.subTest(name):
+                self.assertEqual(self.walk(name, data), ([(0, len(body))], [(len(body), 8)]))
+
+    def test_a_record_needs_its_name_and_its_size(self):
+        body = self.CASES[2][1]
+        self.assertIsNone(records.find("level/36/13/0", len(body)))
+        self.assertIsNone(records.find("level/36/12/0", len(body) + 8))
+        self.assertEqual(self.walk("other", body), ([], [(0, len(body))]))
 
 
 def make_control():
@@ -354,7 +396,7 @@ class ImageTest(unittest.TestCase):
         self.assertEqual(total(ledger.spans) + total(ledger.unread), len(rom) - 0x1100)
         self.assertIn(Span(0x1104, 0x1104 + len(stream1()), "stream.1104", "stream"), ledger.spans)
         reasons = {s.name: s.end - s.start for s in ledger.unread}
-        self.assertEqual(reasons.pop("audio.music.0"), 8)
+        self.assertEqual(reasons.pop("audio.music.0.unset"), 2)
         self.assertEqual(len(reasons), 1, reasons)  # the leftover gap that holds `??`
 
     def test_a_damaged_leftover_stream_earns_nothing(self):

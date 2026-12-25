@@ -321,4 +321,4 @@ def walk_audio(
         if index % 2:
             ledger.credit(start, read_sequence(rom[start:end]), name, "audio")
         else:
-            ledger.skip(start, end, name, "record without a reader")
+            tree.walk(ledger, start, end, name, "audio")

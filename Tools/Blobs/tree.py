@@ -2,7 +2,8 @@
 
 A directory is a count, `count + 1` offsets and zeros up to the next 8 bytes, where its first child starts. The last
 offset is the end of the directory. A table is a stride, a count and that many records, with zeros up to the next 8
-bytes. A leaf of any other shape is recorded as unread and earns nothing.
+bytes. A single record of a known struct is read by `records`. A leaf of any other shape is recorded as unread and earns
+nothing.
 """
 
 from __future__ import annotations
@@ -10,14 +11,11 @@ from __future__ import annotations
 import struct
 from itertools import pairwise
 
-from . import rnc
+from . import records, rnc
+from .records import align8
 from .spans import BlobError, Ledger
 
 STRIDE_LIMIT = 0x1000
-
-
-def align8(size: int) -> int:
-    return size + 7 & ~7
 
 
 def directory(data: bytes) -> list[int] | None:
@@ -70,9 +68,15 @@ def walk(ledger: Ledger, start: int, end: int, name: str, kind: str) -> None:
     data = ledger.rom[start:end]
     if data[:3] == b"RNC":
         _payload, again = rnc.read(data)
+        tail = data[len(again) :]
+        if len(tail) < 8 and not any(tail):  # the alignment of the directory child
+            again += tail
         ledger.credit(start, again, name, kind)
-        if any(data[len(again) :]):
-            ledger.skip(start + len(again), end, f"{name}.slack", "stale bytes after a stream")
+        ledger.skip(start + len(again), end, f"{name}.slack", "stale bytes after a stream")
+        return
+    layout = records.find(name, len(data))
+    if layout is not None:
+        records.credit(ledger, start, end, name, kind, layout)
         return
     offsets = directory(data)
     if offsets is not None:
