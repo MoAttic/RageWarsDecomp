@@ -181,7 +181,7 @@ Returns: `id` unchanged.
 ### spawn
 
 ```c
-static __inline__ void spawn(LevelActor *object, s32 id, CVector3 position, SpawnDispatchOwner *owner, void *world);
+static __inline__ void spawn(LevelActor *object, s32 id, CVector3 position, SpawnDispatchOwner *owner, struct Node75 *world);
 ```
 
 Spawns one model effect for a spawner and charges it against the spawner's budget.
@@ -196,12 +196,12 @@ Parameters:
 - `id`: Model id.
 - `position`: Spawn position.
 - `owner`: The spawner's state record.
-- `world`: Passed as the effect owner word.
+- `world`: Ground polygon that owns the effect.
 
 ### spawnSelected
 
 ```c
-static __inline__ void spawnSelected(LevelActor *object, SpawnDispatchOwner *owner, s32 id, void *world, CVector3 position);
+static __inline__ void spawnSelected(LevelActor *object, SpawnDispatchOwner *owner, s32 id, struct Node75 *world, CVector3 position);
 ```
 
 Spawns the pickup chosen by the weighted draw and charges it against the spawner's budget.
@@ -215,13 +215,13 @@ Parameters:
 - `object`: Spawning actor, which supplies the rotation.
 - `owner`: The spawner's state record.
 - `id`: Chosen model id.
-- `world`: Passed as the effect owner word.
+- `world`: Ground polygon that owns the effect.
 - `position`: Spawn position.
 
 ### spawnParticles
 
 ```c
-static __inline__ void spawnParticles(LevelActor *object, SpawnDispatchOwner *owner, CVector3 position, CVector3 velocity, s32 type, s32 *entry, void *world);
+static __inline__ void spawnParticles(LevelActor *object, SpawnDispatchOwner *owner, CVector3 position, CVector3 velocity, s32 type, s32 *entry, struct Node75 *world);
 ```
 
 Spawns one scene effect for a spawner and charges it against the spawner's budget.

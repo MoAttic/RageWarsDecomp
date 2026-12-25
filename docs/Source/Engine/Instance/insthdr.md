@@ -620,7 +620,7 @@ Note: Without a ground polygon the y is Region_GetPolygonHeight's missing-polygo
 ### InstHdr_GetTypeOneItemValue
 
 ```c
-int InstHdr_GetTypeOneItemValue(void *actorStorage);
+void *InstHdr_GetTypeOneItemValue(void *actorStorage);
 ```
 
 Returns the actor a kind 1 actor is attached to.
@@ -633,7 +633,7 @@ Parameters:
 
 - `actorStorage`: Actor record.
 
-Returns: The pointer as an integer for kind 1, otherwise 0.
+Returns: The attached actor for kind 1, otherwise 0.
 
 ### InstHdr_GetActorMotionState
 
@@ -767,7 +767,7 @@ Returns: 0 to 7; 0 for other actor kinds.
 ### InstHdr_CopyActorPositionAndModel
 
 ```c
-void InstHdr_CopyActorPositionAndModel(struct LevelActor *levelActor, CVector3 t, CVector3 *positionOut, s32 *modelOut, s32 positionMode, s32 modelMode);
+void InstHdr_CopyActorPositionAndModel(struct LevelActor *levelActor, CVector3 t, CVector3 *positionOut, struct Node75 **modelOut, s32 positionMode, s32 modelMode);
 ```
 
 Returns a position together with the actor's ground polygon.
@@ -788,7 +788,7 @@ Parameters:
 ### InstHdr_FindActorModelEntry
 
 ```c
-int InstHdr_FindActorModelEntry(void *actorStorage);
+struct RegionSet *InstHdr_FindActorModelEntry(void *actorStorage);
 ```
 
 Finds the world record of the ground polygon an actor stands on.

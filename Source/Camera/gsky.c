@@ -42,9 +42,9 @@
  * @behavior The camera takes its bob, lens flare and floor inputs for the frame, which drive its sway and its lens effects.
  */
 void Gsky_SetPlayerViewInputs(GameplayCamera *camera, s32 bobSuppression, f32 lensFlareInputOne, f32 lensFlareInputTwo, f32 lensFlareInputThree, f32 lensFlareInputFour, f32 floorSampleX,
-                   f32 floorSampleY, f32 floorSampleZ, f32 floorHeightOffset, Shared_Quad floorSampleData, s32 floorPolygon, f32 requestedZoomBlend,
+                   f32 floorSampleY, f32 floorSampleZ, f32 floorHeightOffset, Shared_Quad floorSampleData, struct Node75 *floorPolygon, f32 requestedZoomBlend,
                    f32 requestedZoomFov) {
-    s32 object;
+    struct Node75 *object;
     f32 value;
     f32 x;
     f32 y;
@@ -61,13 +61,13 @@ void Gsky_SetPlayerViewInputs(GameplayCamera *camera, s32 bobSuppression, f32 le
     camera->floorSampleZ = floorSampleZ;
     camera->floorHeightOffset = floorHeightOffset;
     camera->floorSampleData = floorSampleData;
-    camera->floorPoly = (void *)floorPolygon;
+    camera->floorPoly = floorPolygon;
     camera->zoomBlend = requestedZoomBlend;
     camera->zoomFov = requestedZoomFov;
     if (Cinema_IsSequenceInWindow() != 0) {
         camera->floorPoly = (void *)Scene_FindFloorPolygon(&g_world, &camera->floorSampleX);
     }
-    object = (s32)camera->floorPoly;
+    object = camera->floorPoly;
     x = camera->floorSampleX;
     y = camera->floorSampleY;
     z = camera->floorSampleZ;
@@ -1016,7 +1016,7 @@ void Gsky_DrawViewportEffectNoOp(struct GameplayCamera *camera, s32 effect) {
  * @behavior The camera knows what kind of ground it stands over, which sets the view jitter.
  */
 void Gsky_UpdateFloorSurface(void *gameplayCamera) {
-    s32 object;
+    Node75 *object;
     GameplayCamera *camera = gameplayCamera;
     f32 value;
     f32 x;
@@ -1027,7 +1027,7 @@ void Gsky_UpdateFloorSurface(void *gameplayCamera) {
     if (Cinema_IsSequenceInWindow() != 0) {
         camera->floorPoly = (Node75 *)Scene_FindFloorPolygon(&g_world, &camera->floorSampleX);
     }
-    object = (s32)camera->floorPoly;
+    object = camera->floorPoly;
     x = camera->floorSampleX;
     y = camera->floorSampleY;
     z = camera->floorSampleZ;
@@ -1036,7 +1036,7 @@ void Gsky_UpdateFloorSurface(void *gameplayCamera) {
     if (object != 0 && Cinema_IsSequenceInWindow() == 0) {
         value = ((y + w) - Region_GetPolygonHeight(object, x, z)) * k_floorSurfaceDistanceScale;
         if (value < k_floorSurfaceUpperDistance && k_floorSurfaceLowerDistance < value) {
-            Node75 *surface = (Node75 *)object;
+            Node75 *surface = object;
             camera->floorSurface = surface->surfaceType;
         }
     }

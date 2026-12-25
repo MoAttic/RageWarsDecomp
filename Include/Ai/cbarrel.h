@@ -3,6 +3,7 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/route_chase_records.h"
+struct Node75;
 /**
  * The tracker of an actor that aims at targets, laid over the actor motion state.
  * @behavior Aiming updates MUST keep their lock, anchor and home state here between frames.
@@ -74,7 +75,7 @@ typedef struct Tracker {
     /** Position to return to. @behavior The home goal MUST aim at it. */
     CVector3 homePos; /* 0xB0 */
     /** Room of the home position. @behavior Visibility tests MUST use it. */
-    s32 homeRoom; /* 0xBC */
+    struct Node75 *homeRoom; /* 0xBC */
     u8 padBeforeContactTeam[0xa];
     /** Team of the last contact. @behavior Aiming MUST NOT change it. */
     s8 contactTeam;

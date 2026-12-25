@@ -628,7 +628,7 @@ void Player_UpdatePlayerCamera(PlayerWeaponsUpdatePlayerCamera *playerView, Body
                           body->pos.x + player->sideOffset, body->pos.y, body->pos.z + player->forwardOffset,
                           ((player->baseHeight + player->cameraOffset - player->crouchDepth - player->eyeOffset) < (40.96f) ? (40.96f)
                               : (player->baseHeight + player->cameraOffset - player->crouchDepth - player->eyeOffset)),
-                              *(Shared_Quad *)&body->orientation, (s32)body->model14, player->chargeBlend,
+                              *(Shared_Quad *)&body->orientation, body->model14, player->chargeBlend,
                           3.0f);
         } else if (player->actorState == 2) {
             if (player->inputFlags & 0x200) {
@@ -643,7 +643,7 @@ void Player_UpdatePlayerCamera(PlayerWeaponsUpdatePlayerCamera *playerView, Body
             angle = body->heading + g_playerDebugThrowHeadingOffset;
             x = body->pos.x + g_playerDebugThrowDistance * Gu_Sinf(angle);
             Gsky_SetPlayerViewInputs(view, 1, angle, 0.0f, 0.0f, 0.0f, x, body->pos.y + 81.92f,
-                          body->pos.z + g_playerDebugThrowDistance * Math_Cosf(angle), 0.0f, *(Shared_Quad *)&body->orientation, (s32)body->model14,
+                          body->pos.z + g_playerDebugThrowDistance * Math_Cosf(angle), 0.0f, *(Shared_Quad *)&body->orientation, body->model14,
                           0.0f, 3.0f);
         }
         Camera_UpdateViewProjectionAndEffects(view);
@@ -738,13 +738,13 @@ void Player_UpdateBodyMovementAndActions(Player *player)
   f32 actorRadius;
   f32 actorHeight;
   f32 actorBaseOffset;
-  struct Shared_Model *model;
+  struct Node75 *model;
   CVector3 *pos;
   struct RegionSet *material;
   struct RegionSet *before;
   struct RegionSet *after;
-  struct Shared_Model *oldModel;
-  struct Shared_Model *newModel;
+  struct Node75 *oldModel;
+  struct Node75 *newModel;
   struct Shared_Pickup *entry;
   struct Shared_PickupDef *def;
   s32 *stateFlags;
@@ -1121,7 +1121,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
       }
     }
     Player_UpdatePlayerEffectLights(player, actor);
-    oldModel = actor->model14;
+    oldModel = actor->actorParts[0].region;
     prev = actor->pos;
     before = InstHdr_FindActorModelEntry(actor);
     if (player->respawnHealth != 0)
@@ -1138,7 +1138,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
     {
       hit = 0;
     }
-    newModel = actor->model14;
+    newModel = actor->actorParts[0].region;
     after = InstHdr_FindActorModelEntry(actor);
     if (before != after)
     {
@@ -1158,7 +1158,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
       }
       if (g_collisionProbePrimaryActor != 0)
       {
-        Link_DispatchObjectLinks(g_collisionProbePrimaryActor, linkFlags | 4, actor);
+        Link_DispatchObjectLinks((struct Node75 *)g_collisionProbePrimaryActor, linkFlags | 4, actor);
       }
       Player_TryThrowSelectedActor(player, actor, stateFlags);
       Player_ReturnZeroStub(player, actor, stateFlags);
@@ -1323,7 +1323,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
     Gobjinst_UpdateActorGroundRotation(actor);
   }
   player->actorParts[1].position0 = player->pos;
-  player->actorParts[1].modelIds = (u16 *)player->model14;
+  player->actorParts[1].region = player->actorParts[0].region;
   player->actorParts[1].floorHeight = player->emitterFloat;
   player->actorParts[1].yaw = player->heading;
   player->actorParts[1].rotation = player->orientation;

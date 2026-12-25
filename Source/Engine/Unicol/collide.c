@@ -669,7 +669,7 @@ void CCollision_StoreContactResult(Input *contactInput) {
         sw_type_1:
         g_collisionCurrentActor->instance0 = contactInput->motion.specialCandidate;
         if (contactInput->motion.specialCandidate != 0) {
-            g_collisionCurrentActor->instanceValue4 = contactInput->motion.specialCandidate->model;
+            g_collisionCurrentActor->instanceValue4 = contactInput->motion.specialCandidate->region;
         } else {
             g_collisionCurrentActor->instanceValue4 = 0;
         }
@@ -678,7 +678,7 @@ void CCollision_StoreContactResult(Input *contactInput) {
         break;
         sw_type_2:
         if (contactInput->motion.specialCandidate != 0) {
-            g_collisionCurrentActor->instanceValueC4 = contactInput->motion.specialCandidate->model;
+            g_collisionCurrentActor->instanceValueC4 = contactInput->motion.specialCandidate->region;
         } else {
             g_collisionCurrentActor->instanceValueC4 = 0;
         }
@@ -687,20 +687,20 @@ void CCollision_StoreContactResult(Input *contactInput) {
         break;
         sw_type_3:
         g_collisionCurrentActor->instance0 = contactInput->motion.specialCandidate;
-        g_collisionCurrentActor->instanceValue4 = contactInput->motion.specialCandidate->model;
+        g_collisionCurrentActor->instanceValue4 = contactInput->motion.specialCandidate->region;
         g_collisionCurrentActor->vec8 = contactInput->motion.interpolated;
         g_collisionCurrentActor->value = -1;
         break;
         sw_type_4:
         g_collisionCurrentActor->instance0 = contactInput->motion.specialCandidate;
-        g_collisionCurrentActor->instanceValue4 = contactInput->motion.specialCandidate->model;
+        g_collisionCurrentActor->instanceValue4 = contactInput->motion.specialCandidate->region;
         g_collisionCurrentActor->vec8 = contactInput->motion.interpolated;
         g_collisionCurrentActor->value = contactInput->motion.contactIndex;
         g_collisionCurrentActor->block18 = contactInput->motion.contactPart;
         break;
         sw_type_5:
         g_collisionCurrentActor->instance88 = contactInput->motion.specialCandidate;
-        g_collisionCurrentActor->instanceValue8C = contactInput->motion.specialCandidate->model;
+        g_collisionCurrentActor->instanceValue8C = contactInput->motion.specialCandidate->region;
         g_collisionCurrentActor->vec90 = contactInput->motion.interpolated;
         break;
         sw_type_6:
@@ -993,7 +993,7 @@ s32 CCollision_TestSegmentDisk(CapsuleSweep *ray, PolygonCCollisionTestSegmentPo
  */
 void CCollision_ClearResultFlags(void *collisionWork)
 {
-  g_collisionCurrentActor->contactValue = (g_collisionCurrentActor->typeFC = (g_collisionCurrentActor->instanceValueC4 = (g_collisionCurrentActor->contactFlagsB0 = (g_collisionCurrentActor->contactFlags9C = (s32)(g_collisionCurrentActor->instance88 = (g_collisionCurrentActor->instance0 = 0))))));
+  g_collisionCurrentActor->contactValue = (g_collisionCurrentActor->typeFC = (s32)(g_collisionCurrentActor->instanceValueC4 = (struct Node75 *)(g_collisionCurrentActor->contactFlagsB0 =(g_collisionCurrentActor->contactFlags9C = (s32)(g_collisionCurrentActor->instance88 = (g_collisionCurrentActor->instance0 = 0))))));
 }
 
 /**

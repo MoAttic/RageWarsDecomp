@@ -234,7 +234,7 @@ extern void Events_StartEnabledCameraEmitter(s32 sourceActor, s32 targetActor, s
 extern void Events_StartDisabledCameraEmitter(s32 sourceActor, s32 targetActor, s32 eventKind, Triple t, Vec4s v);
 extern void Events_PostGameplayMessage(void *owner, struct LevelActor *actor, s32 event, Triple position, ResourceManagerState params);
 extern void Events_SpawnAttachedEffect(struct LevelActor *source, void *hostObject, s32 eventKind, Spawn spawn);
-extern s32 Events_SpawnPositionedEffect(s32 sourceActor, struct LevelActor *targetActor, s32 eventKind, Triple eventPosition, Extra effectParams);
+extern void *Events_SpawnPositionedEffect(struct LevelActor *sourceActor,struct LevelActor *targetActor, s32 eventKind, Triple eventPosition, Extra effectParams);
 extern void Events_PlayClipEvent(s32 unusedSource, struct BoxContactActor *targetActor, s32 unusedEventKind, CVector3 soundPosition, struct Clip clipParams);
 extern void Events_RunActorNodeOperation(s32 actor, s32 unusedTarget, s32 unusedKind, CVector3 position);
 extern void Events_FireWithinHeightRange(struct LevelActor *sourceActor, s32 target, s32 kind, struct TripleEventsFireWithinHeightRange eventPosition, struct IntPair params);

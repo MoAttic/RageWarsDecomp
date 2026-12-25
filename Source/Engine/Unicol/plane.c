@@ -14,7 +14,7 @@
  * @param outputPoint Receives the position.
  * @return Always 1.
  */
-s32 CCollision_CopyProbePosition(struct LevelActor *unusedActor, CVector3 t, s32 room, s32 unusedRadius, CVector3 *outputPoint) {
+s32 CCollision_CopyProbePosition(struct LevelActor *unusedActor, CVector3 t, struct Node75 *room, s32 unusedRadius,CVector3 *outputPoint) {
     char frameScratch[0xB60];
     *outputPoint = t;
     return 1;
@@ -32,7 +32,7 @@ s32 CCollision_CopyProbePosition(struct LevelActor *unusedActor, CVector3 t, s32
  * @param outputStorage Receives the position (CVector3).
  * @return The flags field of the model.
  */
-s32 CCollision_CopyPositionAndGetModelFlags(void *modelStorage, s32 unusedFlags, CVector3 t, s32 unusedRoom, s32 unusedRadius, void *outputStorage) {
+s32 CCollision_CopyPositionAndGetModelFlags(void *modelStorage, s32 unusedFlags, CVector3 t, struct Node75 *unusedRoom, s32 unusedRadius,void *outputStorage) {
     ActorDefinitionHeader *model = modelStorage;
     CVector3 *output = outputStorage;
     Triple unused1;

@@ -213,7 +213,7 @@ static inline void applyShieldReaction(DamageActor *target, Player *player, CVec
     CVector3 effectPosition;
     CVector3 zero;
     CQuatern rotation;
-    s32 hit[2];
+    struct Node75 *hit[2];
     if (player->camera) {
         player = target->player;
         localImpulse.x = -impulse.x;
@@ -718,13 +718,13 @@ void Events_ForwardCallback(void *sourceActor, void *targetActor, s32 eventKind,
  */
 void Events_UpdateNodeAtPosition(void *actor, CVector3 input, s32 enableNodeFlag) {
     CVector3 output;
-    s32 value;
+    struct Node75 *region;
 
-    InstHdr_CopyActorPositionAndModel(actor, input, &output, &value, 0, 0);
+    InstHdr_CopyActorPositionAndModel(actor, input, &output, &region, 0, 0);
     if (enableNodeFlag != 0) {
-        Region_SetNodeGroupFlag((void *)value);
+        Region_SetNodeGroupFlag((void *)region);
     } else {
-        Region_ClearNodeGroupFlag((void *)value);
+        Region_ClearNodeGroupFlag((void *)region);
     }
 }
 
@@ -1025,7 +1025,7 @@ void Events_SpawnRiderImpactEffect(Player *target, LevelActor *actor, Triple pos
     Triple point;
     Triple zero;
     CQuatern rotation;
-    s32 roomIndex;
+    struct Node75 *region;
 
     if (target->camera == 0) {
         return;
@@ -1039,7 +1039,7 @@ void Events_SpawnRiderImpactEffect(Player *target, LevelActor *actor, Triple pos
     v.y -= player->camera->position.y;
     v.z -= player->camera->position.z;
     rotation = Graphu64_BuildDirectionQuaternion(&v);
-    InstHdr_CopyActorPositionAndModel(actor, *(CVector3 *)&position, &point, &roomIndex, 0, 1);
+    InstHdr_CopyActorPositionAndModel(actor, *(CVector3 *)&position, &point, &region, 0, 1);
     point = position;
     ((CVector3 *)&point)->y += k_playerEventClipHeightAndAngle;
     zero.x = 0;
@@ -1581,7 +1581,7 @@ void Events_SpawnAttachedEffect(LevelActor *source, void *hostObject, s32 eventK
         velocity.y = 0;
         velocity.z = 0;
     }
-    storage = Animpool_SpawnAnimationObject(&g_sceneEffectPool, spawn.kind, source->model, spawn.position, 0.0f, velocity, scale, 0);
+    storage = Animpool_SpawnAnimationObject(&g_sceneEffectPool, spawn.kind, source->region, spawn.position, 0.0f, velocity, scale, 0);
     effect = storage;
     if (effect == 0) {
         return;
@@ -1613,9 +1613,9 @@ void Events_SpawnAttachedEffect(LevelActor *source, void *hostObject, s32 eventK
  * @param eventKind Not read.
  * @param eventPosition Not read.
  * @param effectParams Model id of the effect; its scale is unused.
- * @return The effect slot as an integer, or 0.
+ * @return The effect slot, or null.
  */
-s32 Events_SpawnPositionedEffect(s32 sourceActor, LevelActor *targetActor, s32 eventKind, Triple eventPosition, Extra effectParams) {
+void *Events_SpawnPositionedEffect(LevelActor *sourceActor,LevelActor *targetActor, s32 eventKind, Triple eventPosition, Extra effectParams) {
     CVector3 scale;
     Triple zero;
 

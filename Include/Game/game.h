@@ -11,7 +11,8 @@ struct Shared_PlayerSettingsRecord;
 void Items_CopyDefaultLocalizedPlayerName(struct Shared_PlayerSettingsRecord *record);
 void Items_SetDefaultPlayerName(u8 *record);
 
-extern s32 CCollision_CopyPositionAndGetModelFlags(void *modelStorage, s32 unusedProbeContext, CVector3 t, s32 unusedModelState, s32 unusedProbeFlags, void *outputStorage);
+struct Node75;
+extern s32 CCollision_CopyPositionAndGetModelFlags(void *modelStorage, s32 unusedProbeContext, CVector3 t, struct Node75 *unusedRegion,s32 unusedProbeFlags, void *outputStorage);
 
 s32 Frontend_CloseOptionsPage(void);
 

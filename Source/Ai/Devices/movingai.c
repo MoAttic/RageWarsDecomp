@@ -198,7 +198,7 @@ void MovingAI_DisableTriggerActor(Trigger *trigger) {
  * success it zeroes the new effect's state, decrements `owner->remainingCount` and spawns effect group 285 on it.
  * @param actor Spawning actor.
  * @param owner The spawner's state record.
- * @param params Spawn position (`v`) and effect owner word (`w`).
+ * @param params Spawn position (`v`) and effect owner (`owner`).
  * @param kind Model id to spawn.
  */
 void MovingAI_SpawnConfiguredModelEffect(LevelActor *actor, ActorMotionState *owner, Params params, s32 kind) {
@@ -218,7 +218,7 @@ void MovingAI_SpawnConfiguredModelEffect(LevelActor *actor, ActorMotionState *ow
         }
     }
     node = SetN64_SpawnModelEffect(&g_modelEffectPool, &owner->animation, kind,
-                         actor->position1, *(CVector3 *)&params.v, params.w, 0.0f);
+                         actor->position1, *(CVector3 *)&params.v, params.owner, 0.0f);
     if (node != 0) {
         node->actor.collisionEnabled = 0;
         owner->remainingCount -= 1;
@@ -239,7 +239,7 @@ void MovingAI_SpawnConfiguredModelEffect(LevelActor *actor, ActorMotionState *ow
  * @param spawnCount Value passed as the count argument; 0 spawns nothing.
  */
 void MovingAI_SpawnConfiguredSceneEffect(LevelActor *actor, ActorMotionState *spawnState, Triple spawnPosition, Triple spawnColor,
-                   s32 spawnOwner, s32 spawnId, s32 spawnCount) {
+                   struct Node75 *spawnOwner, s32 spawnId, s32 spawnCount) {
     if (Animpool_SpawnSceneEffect(&g_sceneEffectPool, spawnId, 0, spawnCount,
                       spawnOwner, *(CVector3 *)&spawnPosition,
                       actor->yaw,
@@ -783,7 +783,7 @@ void Triggered_PositionPlatformRider(LevelActor *actor, ActorMotionState *rider)
         break;
     }
     if (segment->radial == 0) {
-        Region_SetNodeGroupHeight(owner->model, Region_GetPolygonHeight(owner->model, owner->position0.x, owner->position0.z) + rider->ai.carried.y - owner->position0.y);
+        Region_SetNodeGroupHeight((u16 *)owner->region, Region_GetPolygonHeight(owner->region,owner->position0.x, owner->position0.z) + rider->ai.carried.y - owner->position0.y);
     }
 }
 

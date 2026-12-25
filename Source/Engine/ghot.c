@@ -24,7 +24,7 @@ void Ghot_DispatchAttachmentEffects(ModelAttachmentEffect *effectAttachments, s3
     Triple zero;
     CQuatern rotation;
     AttachmentEffectArgs params;
-    s32 room;
+    struct Node75 *room;
     f32 actorParticleScale;
     f32 lifetime;
     s32 actorDefinitionKind;

@@ -15,7 +15,7 @@ None.
 ### CCollision_CopyProbePosition
 
 ```c
-s32 CCollision_CopyProbePosition(struct LevelActor *unusedActor, CVector3 t, s32 room, s32 unusedRadius, CVector3 *outputPoint);
+s32 CCollision_CopyProbePosition(struct LevelActor *unusedActor, CVector3 t, struct Node75 *room, s32 unusedRadius,CVector3 *outputPoint);
 ```
 
 Accepts a probe position unchanged.
@@ -37,7 +37,7 @@ Returns: Always 1.
 ### CCollision_CopyPositionAndGetModelFlags
 
 ```c
-s32 CCollision_CopyPositionAndGetModelFlags(void *modelStorage, s32 unusedFlags, CVector3 t, s32 unusedRoom, s32 unusedRadius, void *outputStorage);
+s32 CCollision_CopyPositionAndGetModelFlags(void *modelStorage, s32 unusedFlags, CVector3 t, struct Node75 *unusedRoom, s32 unusedRadius,void *outputStorage);
 ```
 
 Copies a probe position and returns the model's flags.

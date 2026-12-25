@@ -52,17 +52,17 @@ CQuatern Insthdr_BuildActorGroundRotation(char *obj) {
     f32 half;
     char *self;
 
-    if (((LevelActor *)(obj))->model != 0 && is_held(obj) == 0) {
+    if (((LevelActor *)(obj))->region != 0 && is_held(obj) == 0) {
         if (((LevelActor *)obj)->kind == 1) {
             self = obj;
             if (((LevelActor *)(obj))->motionState & 3) {
                 goto identity;
             }
             if (((LevelActor *)(obj))->flags & 0x300000) {
-                if (Region_TestPolygonSlopeFlag(((LevelActor *)(obj))->model) != 0) {
+                if (Region_TestPolygonSlopeFlag((struct Triangle *)((LevelActor *)(obj))->region) != 0) {
                     goto identity;
                 }
-                Region_GetNodeNormal(&normal, ((LevelActor *)(obj))->model);
+                Region_GetNodeNormal(&normal, ((LevelActor *)(obj))->region);
                 up.x = 0.0f;
                 up.y = 1.0f;
                 up.z = 0.0f;
@@ -124,7 +124,7 @@ void Insthdr_PlayActorGraphSound(void *actor, CVector3 pos, s32 sound, f32 volum
     emitter = Portal_GetGraphPoint(&g_navigationGraph, Portal_FindNearestPointIndex(&g_navigationGraph, &pos));
     request.position = pos;
     at = request.position;
-    request.owner = ((struct LevelActor *)actor)->model;
+    request.owner = ((struct LevelActor *)actor)->region;
     if (emitter != 0) {
         at = *emitter;
     }
@@ -811,13 +811,13 @@ void InstHdr_ProjectPositionToActorGround(void *actor, void *position, void *pos
     CVector3 *source = position;
     CVector3 *output = positionOut;
     ActorSurfaceSampleVector t;
-    s32 groundNode;
+    struct Node75 *groundNode;
 
     t.a = source->x;
     t.b = 0;
     t.c = source->z;
     InstHdr_CopyActorPositionAndModel(actor, *(CVector3 *)&t, positionOut, &groundNode, 0, 0);
-    output->y = Region_GetPolygonHeight((struct Node75 *)groundNode, output->x, output->z);
+    output->y = Region_GetPolygonHeight(groundNode, output->x, output->z);
 }
 
 /**
@@ -825,12 +825,12 @@ void InstHdr_ProjectPositionToActorGround(void *actor, void *position, void *pos
  *
  * @behavior Reads the attached pointer of a kind 1 record. Writes nothing.
  * @param actorStorage Actor record.
- * @return The pointer as an integer for kind 1, otherwise 0.
+ * @return The attached actor for kind 1, otherwise 0.
  */
-int InstHdr_GetTypeOneItemValue(void *actorStorage) {
+void *InstHdr_GetTypeOneItemValue(void *actorStorage) {
     Shared_CollisionActor *item = actorStorage;
     if (item->type == 1) {
-        return (int)item->attached;
+        return item->attached;
     }
     return 0;
 }
@@ -978,11 +978,11 @@ int InstHdr_GetActorMotionFlags(void *levelActor) {
  * @param positionMode Unused.
  * @param modelMode Unused.
  */
-void InstHdr_CopyActorPositionAndModel(struct LevelActor *levelActor, CVector3 t, CVector3 *positionOut, s32 *modelOut, s32 positionMode, s32 modelMode) {
+void InstHdr_CopyActorPositionAndModel(struct LevelActor *levelActor, CVector3 t, CVector3 *positionOut, struct Node75 **modelOut, s32 positionMode, s32 modelMode) {
     char frameScratch[0x150];
     CVector3 *output = positionOut;
     *output = t;
-    *modelOut = ((LevelActor *)levelActor)->model;
+    *modelOut = ((LevelActor *)levelActor)->region;
 }
 
 /**
@@ -992,11 +992,11 @@ void InstHdr_CopyActorPositionAndModel(struct LevelActor *levelActor, CVector3 t
  * @param actorStorage Actor record.
  * @return The record address, or 0 without a ground polygon.
  */
-int InstHdr_FindActorModelEntry(void *actorStorage) {
-    int actorModel = ((LevelActor *)actorStorage)->model;
-    int result = 0;
-    if (actorModel != 0) {
-        result = (int)Scene_GetModelRecordByIndexPointer(&g_world, (void *)actorModel);
+struct RegionSet *InstHdr_FindActorModelEntry(void *actorStorage) {
+    struct Node75 *region = ((LevelActor *)actorStorage)->region;
+    struct RegionSet *result = 0;
+    if (region != 0) {
+        result = Scene_GetModelRecordByIndexPointer(&g_world, (u16 *)region);
     }
     return result;
 }

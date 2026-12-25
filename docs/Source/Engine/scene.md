@@ -154,7 +154,7 @@ Note: Returns after the cached list when there are no drawables.
 ### Scene_FindFloorPolygon
 
 ```c
-s32 Scene_FindFloorPolygon(Shared_World *world, CVector3 *pos);
+Node75 *Scene_FindFloorPolygon(Shared_World *world, CVector3 *pos);
 ```
 
 Finds the volume or floor polygon under a position.
@@ -168,7 +168,7 @@ Parameters:
 - `world`: World whose model sections hold the polygons and cells.
 - `pos`: World position.
 
-Returns: The polygon address as an integer, or 0 when none holds the point or screen image resources are disabled.
+Returns: The polygon, or 0 when none holds the point or screen image resources are disabled.
 
 ### Scene_CollectLevelSwitches
 
@@ -715,7 +715,7 @@ Returns: The record address, or 0 for a null pointer.
 ### Scene_GetModelSectionTwoIndex
 
 ```c
-u32 Scene_GetModelSectionTwoIndex(Shared_World *world, s32 modelId);
+u32 Scene_GetModelSectionTwoIndex(Shared_World *world, struct Node75 *region);
 ```
 
 Converts the address of a 32-byte record of model section 2 to its index.
@@ -727,14 +727,14 @@ Behavior:
 Parameters:
 
 - `world`: World with the model sections.
-- `modelId`: Record address, or 0.
+- `region`: Record, or 0.
 
 Returns: The index, or 0xFFFFFFFF for 0.
 
 ### Scene_GetModelSectionTwoRecord
 
 ```c
-s32 Scene_GetModelSectionTwoRecord(Shared_World *world, s32 modelId);
+Node75 *Scene_GetModelSectionTwoRecord(Shared_World *world, s32 modelId);
 ```
 
 Gets the address of a 32-byte record of model section 2.
@@ -748,7 +748,7 @@ Parameters:
 - `world`: World with the model sections.
 - `modelId`: Record index.
 
-Returns: The record address as an integer, or 0 when the index is out of range.
+Returns: The record, or 0 when the index is out of range.
 
 ### Scene_SetSecondaryLevelBit
 
@@ -1049,7 +1049,7 @@ Returns: The cache result, or 0 for id 0 or an unknown id.
 ### Scene_SpawnUnrotatedEffect
 
 ```c
-void Scene_SpawnUnrotatedEffect(s32 worldAddress, s32 ownerId, Triple position, s32 modelId, f32 lifetime);
+void Scene_SpawnUnrotatedEffect(Shared_World *world, struct Node75 *owner, Triple position, s32 modelId, f32 lifetime);
 ```
 
 Spawns a pooled model effect with no rotation.
@@ -1060,8 +1060,8 @@ Behavior:
 
 Parameters:
 
-- `worldAddress`: Address of the world.
-- `ownerId`: Effect owner.
+- `world`: World whose effect slots are used.
+- `owner`: Ground polygon that owns the effect.
 - `position`: Effect position.
 - `modelId`: Effect model id.
 - `lifetime`: Effect lifetime.

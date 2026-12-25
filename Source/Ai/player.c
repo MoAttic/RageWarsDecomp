@@ -132,7 +132,7 @@ void Playerai_HandlePlayerDeath(struct Player *player, void *attacker, s32 damag
     struct GameLocalizationState *localization;
     s32 *messageContext;
     CQuatern motionOutput;
-    s32 spawnProbeResult;
+    struct Node75 *spawnProbeResult;
 
     s8 *settingsBase;
     struct Shared_PlayerSettingsRecord *playerSettingsRecord;
@@ -1947,7 +1947,7 @@ void Player_UpdateFlyMode(void *player, void *bodyActor) {
     f32 held;
     f32 value;
     s32 flags;
-    s32 result;
+    struct Node75 *floor;
     void *data;
 
     if (((Player *)player)->pose == 0 &&
@@ -2030,9 +2030,9 @@ void Player_UpdateFlyMode(void *player, void *bodyActor) {
     Graphu64_ScaleVector(&direction, &direction, g_frameElapsedTime);
     Graphu64_AddVec3(&((Player *)(player))->previousPosition,
                   &((Player *)(player))->previousPosition, &direction);
-    result = Scene_FindFloorPolygon(&g_world, &((LevelActor *)bodyActor)->position0);
-    if (result != 0) {
-        ((LevelActor *)bodyActor)->model = result;
+    floor = Scene_FindFloorPolygon(&g_world, &((LevelActor *)bodyActor)->position0);
+    if (floor != 0) {
+        ((LevelActor *)bodyActor)->region = floor;
     }
 
     if (((Player *)player)->pose == 1 &&
@@ -4307,7 +4307,7 @@ void Playerai_UpdateHeldWeaponPose(void *player) {
     }
     ((Player *)player)->actorParts[1].position0 = ((LevelActor *)player)->position0;
     ((Player *)player)->actorParts[1].yaw = ((LevelActor *)player)->yaw;
-    ((Player *)player)->actorParts[1].model = ((LevelActor *)player)->model;
+    ((Player *)player)->actorParts[1].region = ((LevelActor *)player)->region;
     ((Player *)player)->actorParts[1].rotation = ((LevelActor *)player)->rotation;
 }
 
@@ -4558,15 +4558,15 @@ f32 Playerai_GetDefinedActorHeight(LevelActor *actor) {
  * explicitly and relies on the second argument register still holding newPosition.
  */
 int Playerai_SetPositionAndFloor(void *player, void *newPosition) {
-    int flag;
+    struct Node75 *floor;
     CVector3 *src;
     src = newPosition;
-    flag = ((int (*)(void *))Scene_FindFloorPolygon)(&g_world);
+    floor = ((struct Node75 *(*)(void *))Scene_FindFloorPolygon)(&g_world);
     ((LevelActor *)player)->position0 = *src;
-    ((LevelActor *)player)->model = flag;
+    ((LevelActor *)player)->region = floor;
     ((Player *)player)->actorParts[1].position0 = *src;
-    ((Player *)player)->actorParts[1].model = flag;
-    return flag != 0;
+    ((Player *)player)->actorParts[1].region = floor;
+    return floor != 0;
 }
 
 /**
@@ -5460,7 +5460,7 @@ void Playerai_UpdateModelBlend(void *actorView, void *bodyActor) {
     f32 blendDelta;
     f32 currentBlend;
 
-    result = (void *)InstHdr_FindActorModelEntry(bodyActor);
+    result = InstHdr_FindActorModelEntry(bodyActor);
     if (result != 0) {
         blendDelta = ((struct RegionSet *)result)->cameraVertEyeOffset;
         currentBlend = ((Player *)actorView)->cameraOffset;

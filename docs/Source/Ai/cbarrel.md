@@ -154,7 +154,7 @@ Note: The aim is rewritten for each nearer candidate that reaches the aim test, 
 ### Weapons_PlaceGoalBeside
 
 ```c
-static inline void Weapons_PlaceGoalBeside(LevelActor *actor, LevelActor *target, LevelActor *anchor, CVector3 *outPos, s32 *outRoom);
+static inline void Weapons_PlaceGoalBeside(LevelActor *actor, LevelActor *target, LevelActor *anchor, CVector3 *outPos, struct Node75 **outRoom);
 ```
 
 Places a goal point next to a target, on the side facing away from an anchor actor.
@@ -169,7 +169,7 @@ Parameters:
 - `target`: Actor the goal is placed beside. MUST NOT be null.
 - `anchor`: Actor the goal is pushed away from, or null to place it at the target.
 - `outPos`: Receives the goal position.
-- `outRoom`: Receives the target's room (model) word.
+- `outRoom`: Receives the target's room polygon.
 
 ### Cbarrel_ResolveTrackGoal
 
@@ -773,7 +773,7 @@ Parameters:
 ### Barrel_FindOffsetApproachPosition
 
 ```c
-void Barrel_FindOffsetApproachPosition(void *actor, s32 trackerState, void *target, Player *player, void *positionOut, s32 *modelFlagsOut);
+void Barrel_FindOffsetApproachPosition(void *actor, s32 trackerState, void *target, Player *player, void *positionOut, struct Node75 **modelFlagsOut);
 ```
 
 Finds an approach point beside a target on the side away from a player.
@@ -789,7 +789,7 @@ Parameters:
 - `target`: Actor being approached. MUST NOT be null.
 - `player`: Player to stay away from, or null to use the target position.
 - `positionOut`: Receives the approach position.
-- `modelFlagsOut`: Receives the target's room (model) word.
+- `modelFlagsOut`: Receives the target's room polygon.
 
 ### Barrel_ClearTargetInfo
 

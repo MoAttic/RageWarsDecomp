@@ -405,7 +405,7 @@ struct EffectSlot; void SetN64_RecycleEffectNode(void *container, struct EffectS
  * @param initialLifetime Lifetime in fifteenths of a second; 0 or less never times out.
  * @return The effect slot, or null when nothing was spawned.
  */
-void *SetN64_SpawnModelEffect(char *container, s32 *referenceCounter, s32 modelId, CVector3 rotation, CVector3 position, s32 effectOwner, f32 initialLifetime)
+void *SetN64_SpawnModelEffect(char *container, s32 *referenceCounter, s32 modelId, CVector3 rotation, CVector3 position, struct Node75 *effectOwner, f32 initialLifetime)
 {
   CVector3 center;
   s32 type;

@@ -24,10 +24,10 @@ extern f32 k_barrelTargetAimOffsets[],g_actorApproachRadiusMargin;
 
 extern f32 Graphu64_GetHorizontalAngle(CVector3 *);
 struct Cursor;
-extern s32 CCollision_CopyProbePosition(struct LevelActor *,CVector3,s32,s32,CVector3 *);
 struct Node75;
+extern s32 CCollision_CopyProbePosition(struct LevelActor *,CVector3,struct Node75 *,s32,CVector3 *);
 extern s32 Region_IsPointInTriangleXZ(struct Node75 *,f32,f32);
-extern void InstHdr_CopyActorPositionAndModel(struct LevelActor *,CVector3,CVector3 *,s32 *,s32,s32);
+extern void InstHdr_CopyActorPositionAndModel(struct LevelActor *,CVector3,CVector3 *,struct Node75 **,s32,s32);
 extern void Graphu64_AddVec3(CVector3 *,CVector3 *,CVector3 *);
 extern void Graphu64_SubtractVectors(CVector3 *,CVector3 *,CVector3 *);
 extern void Graphu64_ScaleVector(void *scaledVector, void *inputVector, f32 scaleFactor);
@@ -40,7 +40,7 @@ extern void Graphu64_ScaleVector(void *scaledVector, void *inputVector, f32 scal
  * @param posp Receives the resulting position.
  * @param roomp Receives the room of the resulting position.
  */
-static inline void approach(struct LevelActor *actor,struct LevelActor *target,struct LevelActor *referenceActor,CVector3 *posp,s32 *roomp) {
+static inline void approach(struct LevelActor *actor,struct LevelActor *target,struct LevelActor *referenceActor,CVector3 *posp,struct Node75 **roomp) {
  CVector3 delta,offset; f32 targetRadius;
         if (referenceActor != 0) {
             Graphu64_SubtractVectors(&delta, &target->position0, &referenceActor->position0);

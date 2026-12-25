@@ -87,13 +87,13 @@
  * @param index Slot index, unused.
  * @behavior A player and its weapon part start with their callbacks and flags and the placed scale.
  */
-void Player_InitActorParts(Player *player, LevelPlacedActorRecord *rec, s32 mode, s32 index) {
+void Player_InitActorParts(Player *player, LevelPlacedActorRecord *rec, struct Node75 *mode, s32 index) {
     char *actor = (char *)player;
     Player *record = (Player *)player;
     u32 flags;
     struct Desc *view;
     record->actorParts[0].controller = actor;
-    Gobjinst_InitializePlacedActor(actor, rec, (void *)mode, 0);
+    Gobjinst_InitializePlacedActor(actor, rec, mode, 0);
     record->actorParts[0].controller = actor;
     {
         u32 withPart = record->actorParts[0].flags | 0x100000;
@@ -114,7 +114,7 @@ void Player_InitActorParts(Player *player, LevelPlacedActorRecord *rec, s32 mode
         record->actorParts[0].update = ACTORPART_ACTION;
     }
     record->actorParts[1].controller = actor;
-    Gobjinst_InitializePlacedActor(((char *)&((Player *)actor)->actorParts[1]), rec, (void *)mode, 0);
+    Gobjinst_InitializePlacedActor(((char *)&((Player *)actor)->actorParts[1]), rec, mode, 0);
     record->actorParts[1].controllerUpdate = ACTORPART_PART1_T28C;
     record->actorParts[1].animationMarker = -1;
     record->actorParts[1].flags |= 0x200000;
@@ -348,8 +348,8 @@ void Player_InitActorHudState(Player *actor) {
     ((Player *)actor)->projectiles[1] = 0;
     ((Player *)actor)->projectiles[0] = 0;
     Cinema_ClearPlaybackFlag();
-    if (actor->model14 != 0) {
-        Link_DispatchObjectLinks(actor->model14, 1, actor);
+    if (actor->actorParts[0].region != 0) {
+        Link_DispatchObjectLinks(actor->actorParts[0].region, 1, actor);
     }
     Cinema_SetPlaybackFlag();
 }
@@ -713,7 +713,7 @@ void Player_ResetMenuPool(struct MenuPlayerPoolRecord *record) {
  */
 void Player_RefreshActivePlayerSceneState(CPlayerPool *pool) {
     void *message;
-    s32 floorPolygonResult;
+    struct Node75 *floorPolygonResult;
     struct IntPair *model;
     struct IntPair *modelValue;
     Player *actor;
@@ -726,8 +726,8 @@ void Player_RefreshActivePlayerSceneState(CPlayerPool *pool) {
         do {
             Player_InitActorHudState(actor);
             floorPolygonResult = Scene_FindFloorPolygon(&g_world, &actor->pos);
-            actor->actorParts[1].model = floorPolygonResult;
-            actor->actorParts[0].model = floorPolygonResult;
+            actor->actorParts[1].region = floorPolygonResult;
+            actor->actorParts[0].region = floorPolygonResult;
             Player_UpdatePlayerCamera(actor, actor);
             message = actor->camera;
             if (message != 0) {

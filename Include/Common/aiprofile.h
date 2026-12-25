@@ -189,8 +189,8 @@ struct Player {
             u8 pad6[2];
             /** World position of the body. @behavior Movement MUST update it. */
             CVector3 pos; /* 0x08 */
-            /** Model of the surface under the player. @behavior MAY be null. */
-            struct Shared_Model *model14; /* 0x14 */
+            /** Ground polygon under the player. @behavior MAY be null. */
+            struct Node75 *model14; /* 0x14 */
             /** Character definition of the body. @behavior MUST be non null while the player is placed. */
             void *definition; /* 0x18 */
             /** Velocity words of the body actor. @behavior Motion code MUST treat them as a vector. */

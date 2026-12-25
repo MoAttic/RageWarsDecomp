@@ -180,10 +180,11 @@ extern void Rumble_RecycleFinishedEffectNodes(void *pool);
 
 struct Shared_World;
 struct CVector3_t;
-extern s32 Scene_FindFloorPolygon(struct Shared_World *, struct CVector3_t *);
+struct Node75;
+extern struct Node75 *Scene_FindFloorPolygon(struct Shared_World *, struct CVector3_t *);
 
 struct Shared_World;
-extern s32 Scene_GetModelSectionTwoRecord(struct Shared_World *world, s32 modelId);
+extern struct Node75 *Scene_GetModelSectionTwoRecord(struct Shared_World *world, s32 modelId);
 
 extern void Sched_HandleRspCompletion(void *object);
 

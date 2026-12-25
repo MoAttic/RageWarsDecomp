@@ -174,7 +174,7 @@ s32 Cbarrel_IsTargetInViewCone(LevelActor *viewer, LevelActor *target, f32 range
  */
 s32 Cbarrel_UpdateTrackerAim(LevelActor *actor, Plan *tracker, LevelActor *candidate) {
     CVector3 pos,hit;
-    s32 room;
+    struct Node75 *room;
     f32 unusedAimValue;
     LevelActor *unusedAimActor;
     s32 resolvedRoom;
@@ -206,12 +206,12 @@ s32 Cbarrel_UpdateTrackerAim(LevelActor *actor, Plan *tracker, LevelActor *candi
     switch (targetKind) {
     case 6:
         pos = actor->position0;
-        room = actor->model;
+        room = actor->region;
         break;
     case 4:
         approachLocation = Playerai_GetRouteCursorPoint(&tracker->routeCursor);
         pos = approachLocation->pos;
-        room = approachLocation->room;
+        room = (struct Node75 *)approachLocation->room;
         break;
     case 3:
         pos = tracker->pos;
@@ -221,17 +221,17 @@ s32 Cbarrel_UpdateTrackerAim(LevelActor *actor, Plan *tracker, LevelActor *candi
         approach(actor, candidate, tracker->approachTarget, &pos, &room);
         break;
     case 1:
-        resolvedRoom = CCollision_CopyPositionAndGetModelFlags(actor, tracker->collisionMask, candidate->position0, candidate->model, tracker->probeParams[3], &pos);
-        room = resolvedRoom;
+        resolvedRoom = CCollision_CopyPositionAndGetModelFlags(actor, tracker->collisionMask, candidate->position0, candidate->region, tracker->probeParams[3], &pos);
+        room = (struct Node75 *)resolvedRoom;
         if (resolvedRoom == 0) {
         default:
             pos = candidate->position0;
-            room = candidate->model;
+            room = candidate->region;
         }
         break;
     }
     if (CCollision_CopyProbePosition(actor, pos, room, tracker->probeParams[3], &hit) != 0) {
-        if (Region_IsPointInTriangleXZ(actor->model, hit.x, hit.z) != 0) {
+        if (Region_IsPointInTriangleXZ(actor->region, hit.x, hit.z) != 0) {
             tracker->aimHeight = hit.y;
         } else {
             tracker->aimHeight = (f32) (hit.y + k_barrelTargetAimOffsets[0]);
@@ -372,7 +372,7 @@ LevelActor *Cbarrel_SelectCombatTarget(LevelActor *actor, Tracker *tracker, s32 
     if (combat != 0 && best == 0 &&
         Cbarrel_UpdateTrackerAim((LevelActor *)actor, (Plan *)tracker, 0) == 0) {
         tracker->homePos = actor->position0;
-        tracker->homeRoom = actor->model;
+        tracker->homeRoom = actor->region;
     }
     return best;
 }
@@ -390,9 +390,9 @@ struct Cursor;
  * @param target Actor the goal is placed beside. MUST NOT be null.
  * @param anchor Actor the goal is pushed away from, or null to place it at the target.
  * @param outPos Receives the goal position.
- * @param outRoom Receives the target's room (model) word.
+ * @param outRoom Receives the target's room polygon.
  */
-static inline void Weapons_PlaceGoalBeside(LevelActor *actor, LevelActor *target, LevelActor *anchor, CVector3 *outPos, s32 *outRoom) {
+static inline void Weapons_PlaceGoalBeside(LevelActor *actor, LevelActor *target, LevelActor *anchor, CVector3 *outPos, struct Node75 **outRoom) {
     CVector3 dir;
     CVector3 goal;
     if (anchor != 0) {
@@ -427,7 +427,7 @@ void Cbarrel_ResolveTrackGoal(LevelActor *actor, Tracker *tracker, s32 boost, Ba
     CVector3 probe;
     CVector3 away;
     CVector3 delta;
-    s32 room;
+    struct Node75 *room;
     LevelActor *target;
     s32 kind;
     s32 mode;
@@ -478,7 +478,7 @@ void Cbarrel_ResolveTrackGoal(LevelActor *actor, Tracker *tracker, s32 boost, Ba
             Weapons_PlaceGoalBeside(actor, target, tracker->anchor, &pos, &room);
         } else {
             pos = target->position0;
-            room = target->model;
+            room = target->region;
             if (mode == 1) {
                 pos.y += target->eyeHeight + Gobjinst_GetActorHeight(target) * (*(float *)&g_trackGoalTargetHeightFactor);
             }
@@ -503,7 +503,7 @@ void Cbarrel_ResolveTrackGoal(LevelActor *actor, Tracker *tracker, s32 boost, Ba
                 loc = (Location *)Playerai_GetRouteCursorPoint(&tracker->slot);
                 pos = loc->pos;
                 gap = 0.0f;
-                room = loc->room;
+                room = (struct Node75 *)loc->room;
                 if (tracker->slot == 2 || tracker->slot == kind) {
                     boost = 1;
                 }
@@ -515,7 +515,7 @@ void Cbarrel_ResolveTrackGoal(LevelActor *actor, Tracker *tracker, s32 boost, Ba
                 break;
             case 6:
                 pos = actor->position0;
-                room = actor->model;
+                room = actor->region;
                 if (mode == 2) {
                     pos.y = InstHdr_GetModelRecordValue20(actor);
                 }
@@ -974,7 +974,7 @@ void Barrel_SpawnActorEffect(void *actor, s32 kind, Triple input, s32 spawnFlags
     Triple copiedInput;
     CVector3 position;
     CQuatern rotation;
-    s32 actorField;
+    struct Node75 *actorField;
     CActor_t *typedActor;
     s32 mode;
     s32 eventValue;
@@ -1712,10 +1712,10 @@ void Barrel_StopActorLoopingSound(void *actor, void *soundState) {
  * @param target Actor being approached. MUST NOT be null.
  * @param player Player to stay away from, or null to use the target position.
  * @param positionOut Receives the approach position.
- * @param modelFlagsOut Receives the target's room (model) word.
+ * @param modelFlagsOut Receives the target's room polygon.
  */
 void Barrel_FindOffsetApproachPosition(void *actor, s32 trackerState, void *target, Player *player,
-                   void *positionOut, s32 *modelFlagsOut) {
+                   void *positionOut, struct Node75 **modelFlagsOut) {
     CVector3 offset;
     CVector3 position;
     f32 distance;

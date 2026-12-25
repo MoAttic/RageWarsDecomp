@@ -3,7 +3,9 @@
 #include "types.h"
 extern f32 InstHdr_GetActorTerritoryRadius(void *object);
 #include "Common/vector.h"
-extern void *SetN64_SpawnModelEffect(char *container, s32 *referenceCounter, s32 modelId, CVector3 rotation, CVector3 position, s32 effectOwner, f32 initialLifetime);
+struct Node75;
+struct RegionSet;
+extern void *SetN64_SpawnModelEffect(char *container, s32 *referenceCounter, s32 modelId, CVector3 rotation, CVector3 position, struct Node75 *effectOwner, f32 initialLifetime);
 #include "Frontend/frontend.h"
 #include "Ai/portal_isnodemovementblocked.h"
 #include "Common/probe.h"
@@ -14,7 +16,7 @@ struct ActorSurfaceSampleVector;
 
 typedef struct ActorSurfaceSampleVector ActorSurfaceSampleVector;
 
-extern int InstHdr_GetTypeOneItemValue(void *actorStorage);
+extern void *InstHdr_GetTypeOneItemValue(void *actorStorage);
 struct Shared_CollisionActor;
 extern f32 InstHdr_GetActorGroundHeight(struct Shared_CollisionActor *actor, s32 unusedFlag);
 extern s32 InstHdr_CanActorCastShadow(void *actor);

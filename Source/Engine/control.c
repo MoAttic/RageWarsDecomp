@@ -1110,7 +1110,7 @@ void Control_RestoreActorSnapshot(void) {
         if (snapshot->mode == 1) {
             *(Triple *)&actor->pos = snapshot->positions[i];
             actor->heading = snapshot->values[i];
-            actor->actorParts[0].model = Scene_GetModelSectionTwoRecord(&g_world, snapshot->handles[i]);
+            actor->actorParts[0].region = Scene_GetModelSectionTwoRecord(&g_world, snapshot->handles[i]);
         }
     }
 }
@@ -1151,7 +1151,7 @@ void Control_SaveActorSnapshot(void) {
         snapshot->blocks[i] = *(Block70 *)&actor->state;
         snapshot->positions[i] = *(Triple *)&actor->pos;
         snapshot->values[i] = actor->heading;
-        snapshot->handles[i] = Scene_GetModelSectionTwoIndex(&g_world, actor->actorParts[0].model);
+        snapshot->handles[i] = Scene_GetModelSectionTwoIndex(&g_world, actor->actorParts[0].region);
         list = (ActorList *)&g_playerViewRenderContext;
     }
 }

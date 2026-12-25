@@ -15,7 +15,7 @@ None.
 ### Gsky_SetPlayerViewInputs
 
 ```c
-void Gsky_SetPlayerViewInputs(GameplayCamera *camera, s32 bobSuppression, f32 lensFlareInputOne, f32 lensFlareInputTwo, f32 lensFlareInputThree, f32 lensFlareInputFour, f32 floorSampleX, f32 floorSampleY, f32 floorSampleZ, f32 floorHeightOffset, Shared_Quad floorSampleData, s32 floorPolygon, f32 requestedZoomBlend, f32 requestedZoomFov);
+void Gsky_SetPlayerViewInputs(GameplayCamera *camera, s32 bobSuppression, f32 lensFlareInputOne, f32 lensFlareInputTwo, f32 lensFlareInputThree, f32 lensFlareInputFour, f32 floorSampleX, f32 floorSampleY, f32 floorSampleZ, f32 floorHeightOffset, Shared_Quad floorSampleData, struct Node75 *floorPolygon, f32 requestedZoomBlend, f32 requestedZoomFov);
 ```
 
 Stores the view inputs in the camera, then refreshes its floor polygon and picks its floor surface type from the ground under it.

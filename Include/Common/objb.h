@@ -276,6 +276,7 @@ typedef Packed CollisionBuildFace;
 extern void SetN64_TransposeRecords(void *src, void *dst, s32 copyBack);
 
 extern void *memcpy(void *, const void *, unsigned int);
-extern s32 g_spawnReferenceFloorPolygon;
-extern void Player_InitActorParts(struct Player *player, struct LevelPlacedActorRecord *rec, s32 mode, s32 index);
+struct Node75;
+extern struct Node75 *g_spawnReferenceFloorPolygon;
+extern void Player_InitActorParts(struct Player *player, struct LevelPlacedActorRecord *rec, struct Node75 *mode, s32 index);
 #endif

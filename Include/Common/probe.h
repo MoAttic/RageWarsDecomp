@@ -15,6 +15,7 @@ extern float g_actorAffineMatrixHomogeneousUnit;
 
 
 struct SoundRequest;
+struct Node75;
 /**
  * @behavior Stack record of a model effect spawn: only position and owner are written and read.
  * @invariant No code reads kind, pad or flags; their meaning is unknown.
@@ -23,7 +24,7 @@ struct SoundRequest {
     s32 kind;
     CVector3 position;
     char pad[0x148];
-    s32 owner;
+    struct Node75 *owner;
     s32 flags;
 };
 

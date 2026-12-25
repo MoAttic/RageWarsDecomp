@@ -25,7 +25,7 @@ struct EffectDesc;
 /**
  * Description of a scene effect to spawn, laid out as a level actor.
  *
- * @behavior A spawn reads the model index from kind, the model id from type, the definition, the owner from model,
+ * @behavior A spawn reads the model index from kind, the model id from type, the definition, the owner from region,
  *    position0, the heading from yaw, the offset from position1 and the extent from scale.
  */
 struct EffectDesc {

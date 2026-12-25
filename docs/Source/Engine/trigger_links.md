@@ -55,24 +55,22 @@ Parameters:
 ### Link_DispatchObjectLinks
 
 ```c
-void Link_DispatchObjectLinks(s32 actorAddress, s32 event, void *actor);
+void Link_DispatchObjectLinks(struct Node75 *region, s32 event, void *actor);
 ```
 
-Pointer hazard: The id address and the trigger range travel as 32-bit guest pointers in s32 values; a native 64-bit host MUST pass them through guest handles.
+Pointer hazard: The trigger range travels as 32-bit guest pointers in s32 values; a native 64-bit host MUST pass them through guest handles.
 
 Dispatches an event to the triggers of an alternate trigger group.
 
 Behavior:
 
-- Does nothing for a null address. Otherwise it looks up the group's range in g_world and matches it with enter mask event and 0x7FF, with bits 0x3800 as grouped bits the event must share.
+- Does nothing for a null region. Otherwise it looks up the group's range in g_world and matches it with enter mask event and 0x7FF, with bits 0x3800 as grouped bits the event must share.
 
 Parameters:
 
-- `actorAddress`: Address of the u16 trigger group id.
+- `region`: Ground polygon whose first halfword is the trigger group id.
 - `event`: Event mask.
 - `actor`: Player that caused the event.
-
-Note: The 32-bit width of actorAddress and the range is kept to match the ROM.
 
 ### Link_ActivateTrigger
 

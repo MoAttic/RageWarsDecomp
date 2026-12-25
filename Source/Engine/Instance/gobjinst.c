@@ -401,8 +401,8 @@ void Gobjinst_ReadActorMotionIndex(void *record) {
  * @param offset Initial position1 (velocity).
  * @param trailingUnused Unused.
  */
-void Gobjinst_InitializeActor(char *obj, s32 model, s32 kind, s32 surfaceType, void *info, s32 effect, s32 owner, f32 heading,
-    CVector3 pos, s32 flags, CVector3 extent, CVector3 offset, s32 trailingUnused) {
+void Gobjinst_InitializeActor(char *obj, s32 model, s32 kind, s32 surfaceType, void *info, s32 effect, struct Node75 *owner, f32 heading,
+    CVector3 pos,s32 flags, CVector3 extent, CVector3 offset, s32 trailingUnused) {
     s32 lean;
     s32 delay;
     Shared_World *world;
@@ -418,7 +418,7 @@ void Gobjinst_InitializeActor(char *obj, s32 model, s32 kind, s32 surfaceType, v
     ((LevelActor *)obj)->kind = 1;
     ((LevelActor *)obj)->modelIndex = model;
     ((LevelActor *)obj)->definition = info;
-    ((LevelActor *)obj)->model = owner;
+    ((LevelActor *)obj)->region = owner;
     ((LevelActor *)obj)->yaw = heading;
     ((LevelActor *)obj)->position0 = pos;
     ((LevelActor *)obj)->flags = flags;
@@ -673,7 +673,7 @@ void Gobjinst_UpdateActorGroundRotation(ActorModelLoadState *actor) {
     void *rotationDestination;
     actorFlags = actor->actor.flags;
     flags = actorFlags & 0x300000;
-    if (!(actorFlags & 1) && (rotationState = InstHdr_GetActorMotionState(actor), (actor->actor.modelIds != NULL)) && (vec = Insthdr_BuildActorGroundRotation(actor), resetRotationFlag = actor->actor.modelIds[1] & 1, (InstHdr_UsesGroundRotation(actor) != 0))) {
+    if (!(actorFlags & 1) && (rotationState = InstHdr_GetActorMotionState(actor), (actor->actor.region != NULL)) && (vec = Insthdr_BuildActorGroundRotation(actor), resetRotationFlag = actor->actor.region->flags & 1, (InstHdr_UsesGroundRotation(actor) != 0))) {
         if (resetRotationFlag != 0) {
             vec.x = vec.y = vec.z = 0.0f;
             vec.w = g_actorGroundRotationUnitW;
@@ -712,7 +712,7 @@ void Gobjinst_UpdateActorGroundRotation(ActorModelLoadState *actor) {
  */
 void Gobjinst_MoveActorWithContactCallback(char *actor, CVector3 *destination) {
     CCollisionInfo2_t *collision;
-    u16 *old_contact;
+    struct Node75 *old_contact;
     s32 collided;
     f32 saved;
     void (*callback)(void *, void *, CCollisionInfo2_t *);
@@ -726,17 +726,17 @@ void Gobjinst_MoveActorWithContactCallback(char *actor, CVector3 *destination) {
         if ((u32)(((LevelActor *)(actor))->typeId - 11020) < 8) {
             collision->GravityAcceleration = 0.0f;
         }
-        old_contact = ((LevelActor *)(actor))->modelIds;
+        old_contact = ((LevelActor *)(actor))->region;
         collided = Unicol_MoveActorWithCollision(actor, *destination, collision);
-        if (old_contact != ((LevelActor *)(actor))->modelIds) {
+        if (old_contact != ((LevelActor *)(actor))->region) {
             ((LevelActor *)(actor))->previousModel = old_contact;
         }
         collision->GravityAcceleration = saved;
-        if (old_contact != 0 && ((LevelActor *)(actor))->modelIds != 0 &&
-            *old_contact != *((LevelActor *)(actor))->modelIds &&
+        if (old_contact != 0 && ((LevelActor *)(actor))->region != 0 &&
+            old_contact->reservedHalf != ((LevelActor *)(actor))->region->reservedHalf &&
             ((LevelActor *)(actor))->definition->kind == 1) {
-            Link_DispatchObjectLinks((s32)old_contact, 128, actor);
-            Link_DispatchObjectLinks((s32)((LevelActor *)(actor))->modelIds, 64, actor);
+            Link_DispatchObjectLinks(old_contact, 128, actor);
+            Link_DispatchObjectLinks(((LevelActor *)(actor))->region, 64, actor);
         }
         if (collided != 0 && !(((LevelActor *)(actor))->flags & 0x300000) &&
             ((LevelActor *)(actor))->definition->kind == 1 && g_currentActorInstance.instance0 != 0 &&
@@ -2218,7 +2218,7 @@ void GameObject_DrawActorShadow(char *obj, s32 shadowContext, char *info) {
     f32 diff;
     char *light;
     s32 alpha;
-    if (((struct LevelActor *)(obj))->model == 0 || InstHdr_CanActorCastShadow(obj) == 0 || (((struct LevelActor *)(obj))->flags & 0x200000)) {
+    if (((struct LevelActor *)(obj))->region == 0 ||InstHdr_CanActorCastShadow(obj) == 0 || (((struct LevelActor *)(obj))->flags & 0x200000)) {
         return;
     }
     if (((struct LevelActor *)(obj))->flags & 0x10000000) {
@@ -2495,9 +2495,9 @@ void Gobjinst_DispatchActorTypeUpdate(char *actor)
  * @bug The saved state bit lookup reads the actor flags before the actor is initialized; its result only feeds
  *    an unused parameter.
  */
-void Gobjinst_InitializePlacedActor(void *actorStorage, LevelPlacedActorRecord *placement, s32 mode, s32 index) {
+void Gobjinst_InitializePlacedActor(void *actorStorage, LevelPlacedActorRecord *placement, struct Node75 *mode, s32 index) {
     void *resource0;
-    s32 resource1;
+    struct Node75 *resource1;
     s32 lookup;
     s32 amountRaw;
     f32 fzero;
@@ -2860,7 +2860,7 @@ void Gobjinst_DrawModelWithProjection(void *actor, Camera *camera, f32 *transfor
  * @param positionOut Receives the position.
  * @param modelOut Receives the ground polygon.
  */
-void Gobjinst_GetActorOffsetPositionAndModel(char *actor, CVector3 offset, void *positionOut, s32 *modelOut)
+void Gobjinst_GetActorOffsetPositionAndModel(char *actor, CVector3 offset, void *positionOut, struct Node75 **modelOut)
 {
     CVector3 turned;
     CVector3 target;
@@ -3287,7 +3287,7 @@ void Gobjinst_ApplyHorizontalAnimationRootOffset(LevelActor *actor, CGameAnimate
     scratch.position.z = actor->position0.z +
         (scratch.out[2] * actor->scale.z);
     InstHdr_CopyActorPositionAndModel(actor, scratch.position, &actor->position0,
-        &actor->model, 0, 0);
+        &actor->region, 0, 0);
 }
 
 /* GOBJINST_PACKAFFINEMATRIXWORDS.CPP */

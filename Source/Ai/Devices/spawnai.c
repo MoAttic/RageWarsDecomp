@@ -164,10 +164,10 @@ static __inline__ s32 copySpawnId(s32 id) {
  * @param id Model id.
  * @param position Spawn position.
  * @param owner The spawner's state record.
- * @param world Passed as the effect owner word.
+ * @param world Ground polygon that owns the effect.
  */
 static __inline__ void spawn(LevelActor *object, s32 id,
-        CVector3 position, SpawnDispatchOwner *owner, void *world) {
+        CVector3 position, SpawnDispatchOwner *owner, struct Node75 *world) {
     SceneEffect *actor;
     id = copySpawnId(id);
     if (id == 3031 && g_gameSettings.counters.m_bCTFOn && spawnBlocked()) {
@@ -180,7 +180,7 @@ static __inline__ void spawn(LevelActor *object, s32 id,
         }
     }
     actor = SetN64_SpawnModelEffect(&g_modelEffectPool, &owner->motion.animation, id,
-        object->position1, position, (s32)world, 0);
+        object->position1, position, world, 0);
     if (actor) {
         actor->actor.collisionEnabled = 0;
         owner->motion.remainingCount--;
@@ -196,11 +196,11 @@ static __inline__ void spawn(LevelActor *object, s32 id,
  * @param object Spawning actor, which supplies the rotation.
  * @param owner The spawner's state record.
  * @param id Chosen model id.
- * @param world Passed as the effect owner word.
+ * @param world Ground polygon that owns the effect.
  * @param position Spawn position.
  */
 static __inline__ void spawnSelected(LevelActor *object, SpawnDispatchOwner *owner, s32 id,
-        void *world, CVector3 position) {
+        struct Node75 *world, CVector3 position) {
     SceneEffect *actor;
     if (id == 3031 && g_gameSettings.counters.m_bCTFOn && spawnBlocked()) {
         return;
@@ -212,7 +212,7 @@ static __inline__ void spawnSelected(LevelActor *object, SpawnDispatchOwner *own
         }
     }
     actor = SetN64_SpawnModelEffect(&g_modelEffectPool, &owner->motion.animation, id,
-        object->position1, position, (s32)world, 0);
+        object->position1, position, world, 0);
     if (actor) {
         actor->actor.collisionEnabled = 0;
         owner->motion.remainingCount--;
@@ -234,8 +234,8 @@ static __inline__ void spawnSelected(LevelActor *object, SpawnDispatchOwner *own
  * @param world Passed as the effect owner word.
  */
 static __inline__ void spawnParticles(LevelActor *object, SpawnDispatchOwner *owner,
-        CVector3 position, CVector3 velocity, s32 type, s32 *entry, void *world) {
-    if (Animpool_SpawnSceneEffect(&g_sceneEffectPool, type, 0, (s32)entry, (s32)world, position,
+        CVector3 position, CVector3 velocity, s32 type, s32 *entry, struct Node75 *world) {
+    if (Animpool_SpawnSceneEffect(&g_sceneEffectPool, type, 0, (s32)entry, world, position,
             object->yaw, object->position1, velocity, &owner->motion.animation)) {
         owner->motion.remainingCount--;
     }
@@ -282,7 +282,7 @@ void SpawnAI_DispatchSpawnChoice(LevelActor *object, SpawnDispatchOwner *owner) 
     CVector3 velocity;
     WeightedTable picker;
     WeightedTable otherPicker;
-    void *world;
+    struct Node75 *world;
     SpawnDefinition *definition;
     s32 *entry;
     SpawnChoice *choice;
@@ -295,7 +295,7 @@ void SpawnAI_DispatchSpawnChoice(LevelActor *object, SpawnDispatchOwner *owner) 
 
     definition = &((ActorActionDescriptor *)object->definition)->info;
     position = object->position0;
-    world = object->modelIds;
+    world = object->region;
     if (world) {
         height = Region_GetPolygonHeight(world, object->position0.x, object->position0.z);
         if (position.y < height) {

@@ -111,7 +111,8 @@ extern void Gastate_ResetAnimationReference(void *record);
 extern void Gobjinst_QueueAnimation(void *actorStorage, unsigned int animationIndex);
 
 extern void Lists_ClearWeightedTable(struct WeightedTable *);
-void Gobjinst_InitializeActor(char *obj, s32 model, s32 kind, s32 surfaceType, void *info, s32 effect, s32 owner, f32 heading, CVector3 pos, s32 flags, CVector3 extent, CVector3 offset, s32 trailingUnused);
+struct Node75;
+void Gobjinst_InitializeActor(char *obj, s32 model, s32 kind, s32 surfaceType, void *info, s32 effect, struct Node75 *owner,f32 heading, CVector3 pos, s32 flags, CVector3 extent, CVector3 offset, s32 trailingUnused);
 /**
  * Head of a lit-model resource.
  *

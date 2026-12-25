@@ -98,19 +98,18 @@ void Link_DispatchActorLinks(struct LevelActor *actor, s32 event, void *context)
 /**
  * Dispatches an event to the triggers of an alternate trigger group.
  *
- * @behavior Does nothing for a null address. Otherwise it looks up the group's range in g_world and matches it with enter mask event and 0x7FF, with bits 0x3800 as grouped bits the event must share.
- * @param actorAddress Address of the u16 trigger group id.
+ * @behavior Does nothing for a null region. Otherwise it looks up the group's range in g_world and matches it with enter mask event and 0x7FF, with bits 0x3800 as grouped bits the event must share.
+ * @param region Ground polygon whose first halfword is the trigger group id.
  * @param event Event mask.
  * @param actor Player that caused the event.
- * @hazard The id address and the trigger range travel as 32-bit guest pointers in s32 values; a native 64-bit host MUST pass them through guest handles.
- * @note The 32-bit width of actorAddress and the range is kept to match the ROM.
+ * @hazard The trigger range travels as 32-bit guest pointers in s32 values; a native 64-bit host MUST pass them through guest handles.
  */
-void Link_DispatchObjectLinks(s32 actorAddress, s32 event, void *actor) {
+void Link_DispatchObjectLinks(struct Node75 *region, s32 event, void *actor) {
     s32 triggers;
     s32 triggerCount;
 
-    if (actorAddress != 0) {
-        Scene_FindAlternateTriggerRange(&g_world, actorAddress, &triggers, &triggerCount);
+    if (region != 0) {
+        Scene_FindAlternateTriggerRange(&g_world, (u16 *)region, &triggers, &triggerCount);
         if (triggerCount != 0) {
             Link_DispatchMatchingTriggers(triggers, triggerCount, 0, event & 0x7FF, event & 0x3800, 14336, actor);
         }

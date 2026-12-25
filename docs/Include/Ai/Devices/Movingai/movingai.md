@@ -14,11 +14,11 @@ Source: `Include/Ai/Devices/Movingai/movingai.h`
 struct Params
 ```
 
-Effect parameters made of a vector and a word.
+Effect parameters made of a vector and a ground polygon.
 
 Behavior:
 
-- A spawned effect takes its offset and its extra value from these parameters.
+- A spawned effect takes its offset and its owner from these parameters.
 
 ## Functions
 

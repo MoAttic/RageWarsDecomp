@@ -347,9 +347,9 @@ void Scene_DrawTransparentObjects(Shared_World *world, void *camera) {
  * @behavior Walks the terrain cells whose x and z bounds hold the position. A polygon with flag 0x40 that contains the point between its floor and ceiling is returned at once; otherwise the containing polygon without that flag nearest in height is returned.
  * @param world World whose model sections hold the polygons and cells.
  * @param pos World position.
- * @return The polygon address as an integer, or 0 when none holds the point or screen image resources are disabled.
+ * @return The polygon, or 0 when none holds the point or screen image resources are disabled.
  */
-s32 Scene_FindFloorPolygon(Shared_World *world, CVector3 *pos) {
+Node75 *Scene_FindFloorPolygon(Shared_World *world, CVector3 *pos) {
     Node75 *polys;
     FloorPolygonTable *polygonTable;
     FloorGrid *grid;
@@ -396,7 +396,7 @@ s32 Scene_FindFloorPolygon(Shared_World *world, CVector3 *pos) {
                         if (poly->flags & 0x40) {
                             ceiling = Graphu64_GetTrianglePlaneHeight(poly, pos->x, pos->z);
                             if (floor <= pos->y && pos->y <= ceiling) {
-                                return (s32)poly;
+                                return poly;
                             }
                         } else {
                             dist = pos->y - floor;
@@ -420,7 +420,7 @@ s32 Scene_FindFloorPolygon(Shared_World *world, CVector3 *pos) {
             i++;
         } while (i < cellCount);
     }
-    return (s32)best;
+    return best;
 }
 
 /* SCENE_LOADLEVELRESOURCES.CPP */
@@ -2845,18 +2845,18 @@ void *Scene_GetModelRecordByIndexPointer(Shared_World *world, u16 *modelIndex) {
  *
  * @behavior Reads the section base only.
  * @param world World with the model sections.
- * @param modelId Record address, or 0.
+ * @param region Record, or 0.
  * @return The index, or 0xFFFFFFFF for 0.
  */
-u32 Scene_GetModelSectionTwoIndex(Shared_World *world, s32 modelId) {
-    s32 offset;
+u32 Scene_GetModelSectionTwoIndex(Shared_World *world, struct Node75 *region) {
+    char *offset;
     s32 result;
 
-    if (modelId == 0) {
+    if (region == 0) {
         return -1;
     }
     offset = ((char *)SetN64_GetPackSection(world->modelSections, 2)) + 8;
-    result = modelId - offset;
+    result = (char *)region - offset;
     return (u32)result >> 5;
 }
 
@@ -2872,18 +2872,18 @@ u32 Scene_GetModelSectionTwoIndex(Shared_World *world, s32 modelId) {
  * @behavior Reads only.
  * @param world World with the model sections.
  * @param modelId Record index.
- * @return The record address as an integer, or 0 when the index is out of range.
+ * @return The record, or 0 when the index is out of range.
  */
-s32 Scene_GetModelSectionTwoRecord(Shared_World *world, s32 modelId) {
-    s32 raw;
-    s32 base;
+Node75 *Scene_GetModelSectionTwoRecord(Shared_World *world, s32 modelId) {
+    char *raw;
+    char *base;
 
     raw = SetN64_GetPackSection((world)->modelSections, 2);
     base = raw + 8;
     if (modelId < 0 || modelId >= ((StridedTable *)raw)->count) {
         return 0;
     }
-    return base + (modelId << 5);
+    return (Node75 *)(base + (modelId << 5));
 }
 
 
@@ -3442,19 +3442,19 @@ s32 Scene_StartWorldEffect(Shared_World *world, s32 id, s32 flags, s32 extra) {
  * Spawns a pooled model effect with no rotation.
  *
  * @behavior Calls SetN64_SpawnModelEffect on the world's effect slots.
- * @param worldAddress Address of the world.
- * @param ownerId Effect owner.
+ * @param world World whose effect slots are used.
+ * @param owner Ground polygon that owns the effect.
  * @param position Effect position.
  * @param modelId Effect model id.
  * @param lifetime Effect lifetime.
  */
-void Scene_SpawnUnrotatedEffect(s32 worldAddress, s32 ownerId, Triple position, s32 modelId, f32 lifetime) {
+void Scene_SpawnUnrotatedEffect(Shared_World *world, struct Node75 *owner, Triple position, s32 modelId, f32 lifetime) {
     Triple zero;
 
     zero.x = 0;
     zero.y = 0;
     zero.z = 0;
-    SetN64_SpawnModelEffect(&((Shared_World *)worldAddress)->effectSlots, 0, modelId, *(CVector3 *)&zero, *(CVector3 *)&position, ownerId, lifetime);
+    SetN64_SpawnModelEffect(&world->effectSlots, 0, modelId, *(CVector3 *)&zero, *(CVector3 *)&position, owner, lifetime);
 }
 
 /**

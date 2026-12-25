@@ -305,7 +305,7 @@ Parameters:
 ### SetN64_SpawnModelEffect
 
 ```c
-void *SetN64_SpawnModelEffect(char *container, s32 *referenceCounter, s32 modelId, CVector3 rotation, CVector3 position, s32 effectOwner, f32 initialLifetime);
+void *SetN64_SpawnModelEffect(char *container, s32 *referenceCounter, s32 modelId, CVector3 rotation, CVector3 position, struct Node75 *effectOwner, f32 initialLifetime);
 ```
 
 Spawns a short lived model effect in a pool.

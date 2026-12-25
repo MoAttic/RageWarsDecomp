@@ -145,9 +145,9 @@ void Actor_InitSpawnedActor(LevelActor *source, Dest *actor, ActorSpawnCallbacks
     actor->height90 = source->position0.y;
     actor->height9C = source->yaw;
     actor->positionA0 = source->position0;
-    actor->surfaceAC = (void *)source->model;
+    actor->surfaceAC = source->region;
     actor->positionB0 = source->position0;
-    surface = (void *)source->model;
+    surface = source->region;
     actor->surfaceBC = surface;
     if ((source->definition->gate & 4) && surface != NULL) {
         actor->positionB0.y = Region_GetPolygonHeight(surface, actor->positionB0.x, actor->positionB0.z);

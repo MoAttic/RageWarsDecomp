@@ -131,7 +131,8 @@ extern void Events_ClearActorEventBit(void *actor, s32 targetActor, s32 eventKin
 extern void Events_SetActorEffectMode(struct LevelActor *actor, int unusedTarget, int unusedKind, Blast blast);
 
 typedef CVector3 Vec3f;
-extern struct SceneEffect *Animpool_SpawnAnimationObject(struct CAnimPool *scene, s32 variant, s32 owner, CVector3 position, f32 scale, CVector3 direction,
+struct Node75;
+extern struct SceneEffect *Animpool_SpawnAnimationObject(struct CAnimPool *scene, s32 variant, struct Node75 *owner,CVector3 position, f32 scale, CVector3 direction,
                       CVector3 color, s32 *ref);
 
 #endif

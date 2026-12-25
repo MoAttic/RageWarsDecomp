@@ -5,13 +5,14 @@
 
 
 struct Params;
+struct Node75;
 /**
- * Effect parameters made of a vector and a word.
- * @behavior A spawned effect takes its offset and its extra value from these parameters.
+ * Effect parameters made of a vector and a ground polygon.
+ * @behavior A spawned effect takes its offset and its owner from these parameters.
  */
 struct Params {
     Triple v;
-    s32 w;
+    struct Node75 *owner;
 };
 typedef struct Params Params;
 

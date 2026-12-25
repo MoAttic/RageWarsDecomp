@@ -664,20 +664,20 @@ void Playerai_UpdateSwimmingRaptorChestbursterDeathSequenceWait(void *sequencePl
  */
 void Playerai_InitializeActorModelEffect(void *effectPlayerState, void *sourceActor) {
     char *effectPlayer = (char *)effectPlayerState;
-    s32 actorModelEntry;
+    struct RegionSet *actorModelEntry;
     CVector3 modelEffectOffset;
     CVector3 effectDisplacement;
 
     actorModelEntry = InstHdr_FindActorModelEntry(sourceActor);
-    ((Player *)effectPlayerState)->effectModel = (void *)actorModelEntry;
+    ((Player *)effectPlayerState)->effectModel = actorModelEntry;
     if (actorModelEntry != 0) {
         ((Player *)effectPlayerState)->modelState = 0;
         ((Player *)effectPlayerState)->effectPosition.x = ((LevelActor *)sourceActor)->position0.x;
         ((Player *)effectPlayerState)->effectPosition.y = ((LevelActor *)sourceActor)->position0.y;
         ((Player *)effectPlayerState)->effectPosition.z = ((LevelActor *)sourceActor)->position0.z;
-        modelEffectOffset.x = ((struct RegionSet *)actorModelEntry)->jumpPadEnd.x;
-        modelEffectOffset.y = ((struct RegionSet *)actorModelEntry)->jumpPadEnd.y;
-        modelEffectOffset.z = ((struct RegionSet *)actorModelEntry)->jumpPadEnd.z;
+        modelEffectOffset.x = actorModelEntry->jumpPadEnd.x;
+        modelEffectOffset.y = actorModelEntry->jumpPadEnd.y;
+        modelEffectOffset.z = actorModelEntry->jumpPadEnd.z;
         Graphu64_SubtractVectors(&effectDisplacement, &modelEffectOffset, &((Player *)effectPlayerState)->effectPosition);
         effectDisplacement.y = 0.0f;
         ((Player *)effectPlayerState)->modelDistance = Graphu64_GetHorizontalAngle(&effectDisplacement);
@@ -1046,8 +1046,8 @@ void Playerai_ApplyRangedPitchToMatrix(void *matrix, Shared_PoseContext *poseEve
 s32 Playerai_HasLinkedWorldFlagSix(struct LevelActor *object) {
     ColorBlendRecord *entry;
 
-    if (object->model != 0) {
-        entry = Scene_GetModelRecordByIndexPointer(&g_world, object->modelIds);
+    if (object->region != 0) {
+        entry =Scene_GetModelRecordByIndexPointer(&g_world, (u16 *)object->region);
         if (entry != 0 && (entry->materialFlags & 0x40)) {
             return 1;
         }

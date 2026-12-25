@@ -34,7 +34,7 @@ Returns: The effect, or null when none may be used.
 ### spawn_effect
 
 ```c
-static inline SceneEffect *spawn_effect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, s32 owner, CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
+static inline SceneEffect *spawn_effect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, struct Node75 *owner, CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
 ```
 
 Spawns a scene effect from explicit values for the animation object path.
@@ -61,7 +61,7 @@ Returns: The effect, or null when it was not spawned.
 ### Animpool_SpawnAnimationObject
 
 ```c
-SceneEffect *Animpool_SpawnAnimationObject(struct CAnimPool *scene, s32 variant, s32 owner, CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
+SceneEffect *Animpool_SpawnAnimationObject(struct CAnimPool *scene, s32 variant, struct Node75 *owner,CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
 ```
 
 Spawns the effect of an animation object variant.
@@ -105,7 +105,7 @@ Returns: The effect, or null when none may be used.
 ### spawn_effect_animpool_spawndescribedsceneeffect
 
 ```c
-static inline SceneEffect *spawn_effect_animpool_spawndescribedsceneeffect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, s32 owner, CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
+static inline SceneEffect *spawn_effect_animpool_spawndescribedsceneeffect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, struct Node75 *owner,CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
 ```
 
 Spawns a scene effect for a description record.
@@ -209,7 +209,7 @@ Returns: 1 when they overlap, otherwise 0.
 ### Animpool_SpawnSceneEffect
 
 ```c
-SceneEffect *Animpool_SpawnSceneEffect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, s32 owner, CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
+SceneEffect *Animpool_SpawnSceneEffect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, struct Node75 *owner,CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
 ```
 
 Spawns an effect in a scene.

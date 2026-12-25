@@ -1279,7 +1279,7 @@ Note: DE builds ignore kind 801.
 ### Events_SpawnPositionedEffect
 
 ```c
-s32 Events_SpawnPositionedEffect(s32 sourceActor, LevelActor *targetActor, s32 eventKind, Triple eventPosition, Extra effectParams);
+void *Events_SpawnPositionedEffect(LevelActor *sourceActor,LevelActor *targetActor, s32 eventKind, Triple eventPosition, Extra effectParams);
 ```
 
 Spawns a pooled model effect at an actor's position.
@@ -1296,7 +1296,7 @@ Parameters:
 - `eventPosition`: Not read.
 - `effectParams`: Model id of the effect; its scale is unused.
 
-Returns: The effect slot as an integer, or 0.
+Returns: The effect slot, or null.
 
 ### Events_PlayTeamEffect
 

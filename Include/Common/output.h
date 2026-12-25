@@ -195,6 +195,7 @@ struct Range {
 
 struct LevelActor;
 struct CCollisionResults;
+struct Node75;
 /**
  * Results of a collision move.
  *
@@ -203,8 +204,8 @@ struct CCollisionResults;
 struct CCollisionResults {
     /** First contacted actor. @behavior Null when no instance was hit. */
     struct LevelActor *instance0;
-    /** Model word of the first contacted actor. @behavior Zero when there is none. */
-    s32 instanceValue4;
+    /** Ground polygon of the first contacted actor. @behavior Null when there is none. */
+    struct Node75 *instanceValue4;
     /** Contact point of the first actor. @behavior Valid while instance0 is set. */
     CVector3 vec8;
     /** Part index of the first actor, -1 for none. @behavior Selects a bone matrix. */
@@ -213,8 +214,8 @@ struct CCollisionResults {
     BoxContactTransform block18;
     /** Secondary contacted actor. @behavior Null when there is none. */
     struct LevelActor *instance88;
-    /** Model word of the secondary actor. @behavior Set with instance88. */
-    s32 instanceValue8C;
+    /** Ground polygon of the secondary actor. @behavior Set with instance88. */
+    struct Node75 *instanceValue8C;
     /** Contact point of the secondary actor. @behavior Valid while instance88 is set. */
     CVector3 vec90;
     /** Flags of the contact record at 0xA0. @behavior Zero when there is none. */
@@ -228,8 +229,8 @@ struct CCollisionResults {
     s32 contactFlagsB4; /* 0xB4 */
     /** Point of the floor contact. @behavior Valid while contactFlagsB4 is set. */
     CVector3 floorContactPoint; /* 0xB8 */
-    /** Model word of the third contact. @behavior Zero when there is none. */
-    s32 instanceValueC4;
+    /** Ground polygon of the third contact. @behavior Null when there is none. */
+    struct Node75 *instanceValueC4;
     /** Third contact point. @behavior Valid while instanceValueC4 is set. */
     CVector3 vecC8;
     /** Material of the third contact. @behavior Set with vecC8. */

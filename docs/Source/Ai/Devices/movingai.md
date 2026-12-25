@@ -167,13 +167,13 @@ Parameters:
 
 - `actor`: Spawning actor.
 - `owner`: The spawner's state record.
-- `params`: Spawn position (`v`) and effect owner word (`w`).
+- `params`: Spawn position (`v`) and effect owner (`owner`).
 - `kind`: Model id to spawn.
 
 ### MovingAI_SpawnConfiguredSceneEffect
 
 ```c
-void MovingAI_SpawnConfiguredSceneEffect(LevelActor *actor, ActorMotionState *spawnState, Triple spawnPosition, Triple spawnColor, s32 spawnOwner, s32 spawnId, s32 spawnCount);
+void MovingAI_SpawnConfiguredSceneEffect(LevelActor *actor, ActorMotionState *spawnState, Triple spawnPosition, Triple spawnColor, struct Node75 *spawnOwner, s32 spawnId, s32 spawnCount);
 ```
 
 Spawns one scene effect for a spawner and charges it against the spawner's budget.

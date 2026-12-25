@@ -3,6 +3,7 @@
 #include "types.h"
 #include "Common/vector.h"
 struct ActorDefinitionHeader;
+struct Node75;
 /* The world record opens with a pool of 32 effect slots of 0x1E0 bytes each (Effect_InitEffectPool). */
 #define EFFECT_SLOTS 32
 #define EFFECT_STRIDE 0x1E0
@@ -16,7 +17,7 @@ struct EffectSlot {
     s16 model;
     char pad6[2];
     CVector3 position;
-    s32 owner;
+    struct Node75 *owner;
     struct ActorDefinitionHeader *definition;
     CVector3 rotation;
     char pad28[0x28];

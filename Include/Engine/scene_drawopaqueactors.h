@@ -13,5 +13,6 @@ void Scene_DrawWorldParticles(s32 world, s32 view);
 s32 Scene_FindModelIdIndex(struct Shared_World *world, s32 modelId);
 char *Scene_GetLinkedResourceSection(struct Shared_World *world, s32 resourceId);
 void *Scene_GetModelRecordByIndexPointer(struct Shared_World *world, u16 *modelIndex);
-u32 Scene_GetModelSectionTwoIndex(struct Shared_World *world, s32 modelId);
+struct Node75;
+u32 Scene_GetModelSectionTwoIndex(struct Shared_World *world, struct Node75 *region);
 #endif

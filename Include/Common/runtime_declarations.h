@@ -3264,6 +3264,7 @@ struct VoiceVolumeParameters {
     char pad1A[0x1A];
 };
 struct Plan;
+struct Node75;
 /**
  * @behavior Bot plan record that holds the aim target flag, current and approach targets, collision mask, aim yaw and height, route cursor and position.
  */
@@ -3283,7 +3284,7 @@ struct Plan {
     signed char routeCursor;
     char p95[27];
     CVector3 pos;
-    s32 aimRoom;
+    struct Node75 *aimRoom;
 };
 struct Player1680;
 

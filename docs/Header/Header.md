@@ -48,7 +48,7 @@ Page: [vertex_light_and_actor_views](../Include/Actors/vertex_light_and_actor_vi
 
 Page: [Include/Ai/Devices/Movingai/movingai](../Include/Ai/Devices/Movingai/movingai.md)
 
-- [Include/Ai/Devices/Movingai/movingai struct Params](../Include/Ai/Devices/Movingai/movingai.md#struct-params): Effect parameters made of a vector and a word.
+- [Include/Ai/Devices/Movingai/movingai struct Params](../Include/Ai/Devices/Movingai/movingai.md#struct-params): Effect parameters made of a vector and a ground polygon.
 
 ## Include/Ai/Devices/actionai_layouts.h
 

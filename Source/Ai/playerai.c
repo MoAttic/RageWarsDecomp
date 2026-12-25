@@ -1217,7 +1217,7 @@ void Player_PlacePlayerAtSpawnPoint(struct Player *player, s32 model, s32 scale,
     f32 bestDistance;
     f32 distance;
     Player *other;
-    s32 floor;
+    struct Node75 *floor;
     s32 cell;
     Player_ReleaseObjectHandles(player);
     Control_SetProfileMode(((Player *)player)->weaponAnimation, 0);
@@ -1262,8 +1262,8 @@ void Player_PlacePlayerAtSpawnPoint(struct Player *player, s32 model, s32 scale,
         ((LevelActor *)player)->yaw = ((Player *)player)->actorParts[1].yaw = single.heading;
         floor = Scene_GetModelSectionTwoRecord(world, single.modelSectionIndex);
     }
-    ((Player *)player)->actorParts[1].model = floor;
-    ((Player *)player)->actorParts[0].model = floor;
+    ((Player *)player)->actorParts[1].region = floor;
+    ((Player *)player)->actorParts[0].region = floor;
     Player_InitActorHudState(player);
     goto done;
 fallback:
@@ -2218,7 +2218,7 @@ void Playerai_StopInactivePlayerSounds(char *game) {
                 }
                 ((Player *)actor)->actorParts[1].position0 = ((Player *)actor)->pos;
                 ((Player *)actor)->actorParts[1].yaw = ((Player *)actor)->heading;
-                ((Player *)actor)->actorParts[1].model = (s32)((Player *)actor)->model14;
+                ((Player *)actor)->actorParts[1].region = ((Player *)actor)->model14;
                 ((Player *)actor)->actorParts[1].rotation = ((Player *)actor)->orientation;
                 ((Player *)actor)->actorParts[1].flags &= ~0x200;
             }

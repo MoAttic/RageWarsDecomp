@@ -15,7 +15,7 @@ None.
 ### Player_InitActorParts
 
 ```c
-void Player_InitActorParts(Player *player, LevelPlacedActorRecord *rec, s32 mode, s32 index);
+void Player_InitActorParts(Player *player, LevelPlacedActorRecord *rec, struct Node75 *mode, s32 index);
 ```
 
 Initializes a player actor and its weapon part: sets the callbacks and flag bits, starts the weapon state and copies the placed scale into the actor.

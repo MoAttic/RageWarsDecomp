@@ -493,7 +493,7 @@ void Scene_BuildPlacedActors(Shared_World *world, struct CacheResourceNode **han
     Shared_Placed extra;
     s32 n;
     LevelActor *objects;
-    s32 mode;
+    struct Node75 *mode;
     struct CacheResourceNode *block;
     s32 nspawns;
     LevelNode *node;

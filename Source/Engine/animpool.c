@@ -52,7 +52,7 @@ static inline SceneEffect *take_effect(struct CAnimPool *scene, s32 *ref) {
  * @param ref Counter raised while the effect lives, or null.
  * @return The effect, or null when it was not spawned.
  */
-static inline SceneEffect *spawn_effect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, s32 owner, CVector3 position,
+static inline SceneEffect *spawn_effect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, struct Node75 *owner, CVector3 position,
                                    f32 scale, CVector3 direction, CVector3 color, s32 *ref) {
     SceneEffect *effect;
     if (g_screenImageResourcesEnabled == 0) {
@@ -94,7 +94,7 @@ static inline SceneEffect *spawn_effect(struct CAnimPool *scene, s32 id, s32 var
  * @param ref Counted reference attached to the effect, or 0.
  * @return The effect, or 0 when the variant or a resource is missing or the spawn fails.
  */
-SceneEffect *Animpool_SpawnAnimationObject(struct CAnimPool *scene, s32 variant, s32 owner, CVector3 position, f32 scale, CVector3 direction,
+SceneEffect *Animpool_SpawnAnimationObject(struct CAnimPool *scene, s32 variant, struct Node75 *owner,CVector3 position, f32 scale, CVector3 direction,
                       CVector3 color, s32 *ref) {
     SceneEffect *effect;
     s32 id;
@@ -173,7 +173,7 @@ static inline SceneEffect *take_effect_animpool_spawndescribedsceneeffect(struct
  * @param ref Counter raised while the effect lives, or null.
  * @return The effect, or null when it was not spawned.
  */
-static inline SceneEffect *spawn_effect_animpool_spawndescribedsceneeffect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, s32 owner, CVector3 position,
+static inline SceneEffect *spawn_effect_animpool_spawndescribedsceneeffect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, struct Node75 *owner,CVector3 position,
                                    f32 scale, CVector3 direction, CVector3 color, s32 *ref) {
     SceneEffect *effect;
 
@@ -210,7 +210,7 @@ static inline SceneEffect *spawn_effect_animpool_spawndescribedsceneeffect(struc
  * @return The effect, or 0 when resources are off, the count is 0, the id is unresolved or no node is free.
  */
 SceneEffect *Animpool_SpawnDescribedSceneEffect(struct CAnimPool *scene, EffectDesc *desc) {
-    return spawn_effect_animpool_spawndescribedsceneeffect(scene, desc->actor.kind, desc->actor.type, (s32)desc->actor.definition, desc->actor.model,
+    return spawn_effect_animpool_spawndescribedsceneeffect(scene, desc->actor.kind, desc->actor.type, (s32)desc->actor.definition, desc->actor.region,
                         desc->actor.position0, desc->actor.yaw, desc->actor.position1, desc->actor.scale, 0);
 }
 
@@ -298,7 +298,7 @@ static inline s32 overlaps(SceneEffect *effect, f32 *max) {
  * @param ref Counted reference attached to the effect, or 0.
  * @return The effect, or 0.
  */
-SceneEffect *Animpool_SpawnSceneEffect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, s32 owner, CVector3 position, f32 scale,
+SceneEffect *Animpool_SpawnSceneEffect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, struct Node75 *owner,CVector3 position, f32 scale,
                       CVector3 direction, CVector3 color, s32 *ref) {
     SceneEffect *effect;
 

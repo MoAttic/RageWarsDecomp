@@ -325,7 +325,7 @@ Parameters:
 ### Gobjinst_InitializeActor
 
 ```c
-void Gobjinst_InitializeActor(char *obj, s32 model, s32 kind, s32 surfaceType, void *info, s32 effect, s32 owner, f32 heading, CVector3 pos, s32 flags, CVector3 extent, CVector3 offset, s32 trailingUnused);
+void Gobjinst_InitializeActor(char *obj, s32 model, s32 kind, s32 surfaceType, void *info, s32 effect, struct Node75 *owner, f32 heading, CVector3 pos,s32 flags, CVector3 extent, CVector3 offset, s32 trailingUnused);
 ```
 
 Fills an actor record from a model, type and placement data.
@@ -919,7 +919,7 @@ Parameters:
 ### Gobjinst_InitializePlacedActor
 
 ```c
-void Gobjinst_InitializePlacedActor(void *actorStorage, LevelPlacedActorRecord *placement, s32 mode, s32 index);
+void Gobjinst_InitializePlacedActor(void *actorStorage, LevelPlacedActorRecord *placement, struct Node75 *mode, s32 index);
 ```
 
 Original bug: The saved state bit lookup reads the actor flags before the actor is initialized; its result only feeds an unused parameter.
@@ -1171,7 +1171,7 @@ Parameters:
 ### Gobjinst_GetActorOffsetPositionAndModel
 
 ```c
-void Gobjinst_GetActorOffsetPositionAndModel(char *actor, CVector3 offset, void *positionOut, s32 *modelOut);
+void Gobjinst_GetActorOffsetPositionAndModel(char *actor, CVector3 offset, void *positionOut, struct Node75 **modelOut);
 ```
 
 Computes the world position and ground polygon of an offset from an actor.

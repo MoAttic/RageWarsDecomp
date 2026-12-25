@@ -9,6 +9,7 @@
 #include "Common/ccollisioninfo2_t.h"
 struct ActorDefinitionHeader;
 struct InteractionModeInfo;
+struct Node75;
 typedef struct LevelActor LevelActor;
 
 /* Set on an actor in LevelActor.flags while it is visible. */
@@ -33,12 +34,8 @@ struct LevelActor {
     s16 modelIndex; /* 0x04 */
     /** World position. @behavior Movement MUST advance it. */
     CVector3 position0; /* 0x08 */
-    union {
-        /** Region the actor stands in, as a word. @behavior MAY be zero. */
-        s32 model;
-        /** Region the actor stands in, read as its identifier words. @behavior MAY be null. */
-        u16 *modelIds;
-    }; /* 0x14 */
+    /** Region the actor stands in, as its ground polygon. @behavior MAY be null. */
+    struct Node75 *region; /* 0x14 */
     /** Actor definition. @behavior MUST stay resident while the actor lives. */
     struct ActorDefinitionHeader *definition; /* 0x18 */
     /** Velocity of the actor. @behavior Collision MAY change it. */
@@ -221,7 +218,7 @@ struct LevelActor {
     /** Target picked by sight. @behavior MAY be null. */
     char *lockOn; /* 0x1F0 */
     /** Region the actor stood in before its last move. @behavior Contact moves MUST record it. */
-    u16 *previousModel; /* 0x1F4 */
+    struct Node75 *previousModel; /* 0x1F4 */
     /** Actor the path leads to. @behavior MAY be null. */
     struct LevelActor *pathTarget; /* 0x1F8 */
     /** Heading of the path goal. @behavior Goal resolving MUST update it. */
