@@ -8,19 +8,28 @@
 extern OSThread *__osActiveQueue;
 extern void System_CleanupThreadEntry(void);
 
-void osCreateThread(OSThread *t, s32 id, void (*entry)(void *), void *arg, void *sp, s32 p)
+/**
+ * Prepares a thread context and links the thread into the active queue without starting it.
+ * @param t the thread block to initialise
+ * @param id the thread identifier
+ * @param entry the function the thread runs
+ * @param arg the argument given to entry
+ * @param stackTop one past the highest address of the stack
+ * @param priority the scheduling priority
+ */
+void osCreateThread(OSThread *t, s32 id, void (*entry)(void *), void *arg, void *stackTop, s32 priority)
 {
     register u32 saveMask;
     u32 mask;
     OSThread **active;
 
     t->id = id;
-    t->priority = p;
+    t->priority = priority;
     t->next = 0;
     t->queue = 0;
     t->context.pc = (u32)entry;
     t->context.a0 = (s64)(s32)arg;
-    t->context.sp = (s64)(s32)sp - 16;
+    t->context.sp = (s64)(s32)stackTop - 16;
     t->context.ra = (s64)(s32)System_CleanupThreadEntry;
     mask = 0x3FFF01;
     t->context.sr = (mask & 0xFF01) | 0x04000002;

@@ -1,6 +1,12 @@
 #include "Scene/scene_updateanddrawworld.h"
 
 #include "Common/game_session.h"
+
+/**
+ * Handles the end of a signal processor task and starts the next runnable ones.
+ * @param object the scheduler
+ * @note A yielded task goes back to the head of the graphics list; task durations feed the profiler totals.
+ */
 void Sched_HandleRspCompletion(void *object) {
  OSSched *scheduler=object;
  OSScTask *nextRsp,*nextRdp;
@@ -71,10 +77,14 @@ extern s32 g_schedulerQueuedFrameCount;
 
 extern u32 g_schedulerFrameQueueWriteIndex;
 
+/**
+ * Handles the end of a display processor task, then swaps or queues its framebuffer.
+ * @param sc the scheduler
+ */
 void Sched_HandleRdpCompletion(OSSched *sc)
 {
-    s32 value1 = 0;
-    s32 value2 = 0;
+    OSScTask *nextRspTask = 0;
+    OSScTask *nextRdpTask = 0;
     OSScTask *task = sc->curRDPTask;
     void *framebuffer;
     Frame *schedule;
@@ -119,7 +129,7 @@ void Sched_HandleRdpCompletion(OSSched *sc)
     }
     Sched_CompleteTaskAndSwapBuffer(sc, task);
     flags = (sc->curRSPTask == 0) * 2 | (sc->curRDPTask == 0);
-    if (Sched_SelectRunnableTasks(sc, &value1, &value2, flags) != flags) {
-        Sched_StartSelectedTasks(sc, value1, value2);
+    if (Sched_SelectRunnableTasks(sc, &nextRspTask, &nextRdpTask, flags) != flags) {
+        Sched_StartSelectedTasks(sc, nextRspTask, nextRdpTask);
     }
 }

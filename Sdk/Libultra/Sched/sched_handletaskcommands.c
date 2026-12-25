@@ -1,9 +1,14 @@
 #include "types.h"
 #include "Engine/Cache/decmprsr.h"
 #include "Common/lldivresult.h"
+#include "../../Include/Sched/osscremoveclient.H"
 
 extern s32 g_resourceLoadPriorityBoost;
 
+/**
+ * Asks the running graphics task to yield the signal processor.
+ * @param scheduler the scheduler
+ */
 void __scYield(void *scheduler) {
     OSScTask *currentRspTask;
     currentRspTask = ((OSSched *)scheduler)->curRSPTask;
@@ -13,10 +18,14 @@ void __scYield(void *scheduler) {
     }
 }
 
+/**
+ * Moves submitted tasks onto the scheduler lists and starts whatever can run.
+ * @param scheduler the scheduler
+ */
 void Sched_HandleTaskCommands(void *scheduler) {
     OSScTask *node = 0;
-    s32 value1 = 0;
-    s32 value2 = 0;
+    OSScTask *nextRspTask = 0;
+    OSScTask *nextRdpTask = 0;
     s32 flags;
 
     while (osRecvMesg(&((OSSched *)scheduler)->cmdQ, &node, 0) != -1) {
@@ -35,11 +44,16 @@ void Sched_HandleTaskCommands(void *scheduler) {
 
     flags = (((OSSched *)scheduler)->curRSPTask == 0) * 2 |
             (((OSSched *)scheduler)->curRDPTask == 0);
-    if (((s32 (*)(void *, s32 *, s32 *, s32))Sched_SelectRunnableTasks)(scheduler, &value1, &value2, flags) != flags) {
-        ((void (*)(void *, s32, s32))Sched_StartSelectedTasks)(scheduler, value1, value2);
+    if (Sched_SelectRunnableTasks(scheduler, &nextRspTask, &nextRdpTask, flags) != flags) {
+        Sched_StartSelectedTasks(scheduler, nextRspTask, nextRdpTask);
     }
 }
 
+/**
+ * Returns the address of the interrupt message queue of a scheduler.
+ * @param scheduler the scheduler address
+ * @return the queue address
+ */
 int Sched_GetInterruptQueueAddress(int scheduler) {
     return scheduler + 0x40;
 }

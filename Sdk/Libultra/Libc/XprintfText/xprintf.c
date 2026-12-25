@@ -100,7 +100,7 @@ s32 _Printf(void *(*prout)(void *, const char *, s32), void *arg, const char *fm
         if (x.flags & 4) {
             PRINTF_PAD(32, g_printfPaddingCharacters, x.width);
         }
-        fmt = (const char *)s + 1;
+        fmt = (const char *)(s + 1);
     }
 }
 

@@ -5,6 +5,7 @@
 #include "Sched/sky_postscreenmessage.h"
 #include "Sched/sky_postscreenmessage.h"
 #include "Sched/sky_postscreenmessage.h"
+#include "../../Include/Sched/osscremoveclient.H"
 extern s32 g_schedulerFrameCountdown, g_frontendCurrentVideoModeIndex;
 extern OSViMode g_schedulerAlternateVideoMode;
 extern OSViMode g_videoModeLabels[];
@@ -68,14 +69,14 @@ void Sched_RunEventLoopEu(OSSched *sc) {
 extern s32 g_resourceLoadPriorityBoost, g_resourceLoadIdlePriority;
 extern s32 g_schedulerFrameQueueReadIndex, g_schedulerRetracesSinceSwap, g_schedulerPendingFramebuffer, g_schedulerSwapPending, g_schedulerQueuedFrameCount;
 
-
-
-
-/** Handle one scheduler retrace, recover a lost yielded-task completion, and notify clients. */
+/**
+ * Handles one vertical retrace: swaps a due framebuffer, restarts a stalled graphics task and tells clients.
+ * @param sc the scheduler
+ */
 void Sched_HandleRetrace(OSSched *sc) {
     OSScTask *event = 0;
-    s32 value1 = 0;
-    s32 value2 = 0;
+    OSScTask *nextRspTask = 0;
+    OSScTask *nextRdpTask = 0;
     s32 flags;
     OSScTask *pending;
     OSScClientWork *work;
@@ -120,7 +121,7 @@ void Sched_HandleRetrace(OSSched *sc) {
     if (sc->doAudio != 0 && sc->curRSPTask != 0) __scYield(sc);
     else {
         flags = (sc->curRSPTask == 0) * 2 | (sc->curRDPTask == 0);
-        if (((s32 (*)(void *, s32 *, s32 *, s32))Sched_SelectRunnableTasks)(sc, &value1, &value2, flags) != flags) ((void (*)(void *, s32, s32))Sched_StartSelectedTasks)(sc, value1, value2);
+        if (Sched_SelectRunnableTasks(sc, &nextRspTask, &nextRdpTask, flags) != flags) Sched_StartSelectedTasks(sc, nextRspTask, nextRdpTask);
     }
     /* Notify retrace clients with room below the two-message limit before polling Paks. */
     work = sc->clientList;

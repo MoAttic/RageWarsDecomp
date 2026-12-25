@@ -5,7 +5,10 @@
 #include "Common/audio_effect_chain.h"
 #include "Common/packed_callback_symbols.h"
 
-/* mtxutil.CPP */
+/**
+ * Writes the fixed point identity matrix.
+ * @param m receives the matrix
+ */
 void guMtxIdent(Mtx *m) {
     s32 *fixedMatrix = (s32 *)m;
     f32 matrix[16];
@@ -22,10 +25,10 @@ void guMtxIdent(Mtx *m) {
     f32 *inPair;
     f32 mult;
     u32 mask;
-    f32 t1;
-    f32 t0;
-    s32 v0;
-    s32 v1;
+    f32 scaledFirst;
+    f32 scaledSecond;
+    s32 fixedFirst;
+    s32 fixedSecond;
     s32 i;
     s32 j;
 
@@ -61,15 +64,15 @@ void guMtxIdent(Mtx *m) {
         j = 0;
         inPair = inRow;
         do {
-            t1 = inPair[0] * mult;
-            t0 = inPair[1] * mult;
+            scaledFirst = inPair[0] * mult;
+            scaledSecond = inPair[1] * mult;
             inPair += 2;
             j++;
-            v0 = (s32)t1;
-            v1 = (s32)t0;
-            *outLo = (v0 & mask) | ((u32)v1 >> 16);
+            fixedFirst = (s32)scaledFirst;
+            fixedSecond = (s32)scaledSecond;
+            *outLo = (fixedFirst & mask) | ((u32)fixedSecond >> 16);
             outLo++;
-            *outHi = ((v0 << 16) & mask) | (v1 & 0xFFFF);
+            *outHi = ((fixedFirst << 16) & mask) | (fixedSecond & 0xFFFF);
             outHi++;
         } while (j < 2);
         i++;
@@ -77,6 +80,10 @@ void guMtxIdent(Mtx *m) {
     } while (i < 4);
 }
 
+/**
+ * Writes the floating point identity matrix.
+ * @param mf receives the matrix
+ */
 void guMtxIdentF(float mf[4][4]) {
     u8 *matrixBytes = (u8 *)mf;
     u8 *diag;
@@ -106,6 +113,11 @@ void guMtxIdentF(float mf[4][4]) {
     } while (r < 4);
 }
 
+/**
+ * Converts a floating point matrix to the fixed point format of the signal processor.
+ * @param mf the floating point matrix
+ * @param m receives the fixed point matrix
+ */
 void guMtxF2L(float mf[4][4], Mtx *m) {
     f32 *floatMatrix = (f32 *)mf;
     s32 *fixedMatrix = (s32 *)m;
@@ -115,10 +127,10 @@ void guMtxF2L(float mf[4][4], Mtx *m) {
     f32 *inPair;
     f32 mult;
     u32 mask;
-    f32 t1;
-    f32 t0;
-    s32 v0;
-    s32 v1;
+    f32 scaledFirst;
+    f32 scaledSecond;
+    s32 fixedFirst;
+    s32 fixedSecond;
     s32 i;
     s32 j;
 
@@ -132,15 +144,15 @@ void guMtxF2L(float mf[4][4], Mtx *m) {
         j = 0;
         inPair = inRow;
         do {
-            t1 = inPair[0] * mult;
-            t0 = inPair[1] * mult;
+            scaledFirst = inPair[0] * mult;
+            scaledSecond = inPair[1] * mult;
             inPair += 2;
             j += 1;
-            v0 = (s32) t1;
-            v1 = (s32) t0;
-            *outLo = (v0 & mask) | ((u32) v1 >> 16);
+            fixedFirst = (s32) scaledFirst;
+            fixedSecond = (s32) scaledSecond;
+            *outLo = (fixedFirst & mask) | ((u32) fixedSecond >> 16);
             outLo += 1;
-            *outHi = ((v0 << 16) & mask) | (v1 & 0xFFFF);
+            *outHi = ((fixedFirst << 16) & mask) | (fixedSecond & 0xFFFF);
             outHi += 1;
         } while (j < 2);
         i += 1;
@@ -148,6 +160,11 @@ void guMtxF2L(float mf[4][4], Mtx *m) {
     } while (i < 4);
 }
 
+/**
+ * Converts a fixed point matrix to floating point.
+ * @param mf receives the floating point matrix
+ * @param m the fixed point matrix
+ */
 void guMtxL2F(float mf[4][4], Mtx *m) {
     f32 *floatMatrix = (f32 *)mf;
     s32 *fixedMatrix = (s32 *)m;
@@ -159,8 +176,8 @@ void guMtxL2F(float mf[4][4], Mtx *m) {
     u32 mask;
     s32 raw0;
     u32 raw1;
-    s32 v0;
-    s32 v1;
+    s32 fixedFirst;
+    s32 fixedSecond;
     s32 i;
     s32 j;
 
@@ -177,12 +194,12 @@ void guMtxL2F(float mf[4][4], Mtx *m) {
             raw0 = *inLo;
             raw1 = *inHi;
             inHi += 1;
-            v0 = (raw0 & mask) | (raw1 >> 16);
-            v1 = ((raw0 << 16) & mask) | (raw1 & 0xFFFF);
+            fixedFirst = (raw0 & mask) | (raw1 >> 16);
+            fixedSecond = ((raw0 << 16) & mask) | (raw1 & 0xFFFF);
             inLo += 1;
             j += 1;
-            outPair[0] = (f32) v0 * mult;
-            outPair[1] = (f32) v1 * mult;
+            outPair[0] = (f32) fixedFirst * mult;
+            outPair[1] = (f32) fixedSecond * mult;
             outPair += 2;
         } while (j < 2);
         i += 1;
