@@ -298,7 +298,8 @@ def read_sequence(data: bytes) -> bytes:
 
 def walk_audio(
     ledger: Ledger, control: tuple[int, int], samples: tuple[int, int], cues: tuple[int, int], reader: Samples
-) -> None:
+) -> list[Wave]:
+    """Credit the three audio banks and give the waves of the control file."""
     rom = ledger.rom
     bank = read_control(rom[slice(*control)])
     ledger.credit(control[0], bank.write(), "audio.control", "audio")
@@ -323,3 +324,4 @@ def walk_audio(
             ledger.credit(start, read_sequence(rom[start:end]), name, "audio")
         else:
             tree.walk(ledger, start, end, name, "audio")
+    return list(bank.waves.values())

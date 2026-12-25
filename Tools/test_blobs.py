@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 
 from Tools.Blobs import __main__ as command
-from Tools.Blobs import archive, audio, image, records, rnc, sndebug, tree
+from Tools.Blobs import archive, audio, image, records, rnc, sndebug, stale, tree
 from Tools.Blobs.spans import BlobError, Ledger, Span, aligned, check_disjoint, skip_gaps, uncovered
 
 FLAT = [4] * 16
@@ -428,6 +428,81 @@ class DebugTest(unittest.TestCase):
         for bad in (good[:-1], flip(good, 4, 8), flip(good, 5, 0x40), flip(good, 12), flip(good, len(good) - 1, 0x80)):
             with self.assertRaises(BlobError):
                 sndebug.read_record(bad, 0, len(bad), True)
+
+
+def spans_of(ledger):
+    return sorted((s.start, s.end) for s in ledger.spans)
+
+
+class StaleTest(unittest.TestCase):
+    def test_an_old_menu_archive_counts_its_directory_and_whole_image_records(self):
+        menu, words = make_archive()
+        image_at = words[0]
+        cut = menu[: image_at + archive.IMAGE.size + 5]
+        ledger = Ledger(bytes(8) + cut + menu[:90])
+        stale.walk_archives(ledger, 0, len(ledger.rom))
+        second = 8 + len(cut)
+        self.assertEqual(spans_of(ledger), [(8, 92), (92, 120), (second, second + 84)])
+        for bad in (flip(menu[:120], 0), flip(menu[:120], 83, 2), flip(menu[:120], 7)):
+            ledger = Ledger(bad)
+            stale.walk_archives(ledger, 0, len(bad))
+            self.assertEqual(ledger.spans, [])
+
+    def test_an_old_model_resource_reads_as_a_live_one(self):
+        info = struct.pack(">6f4B2H", 1, 2, 3, 4, 5, 6, 1, 2, 3, 0, 4, 5)
+        kinds = struct.pack(">3I", 4, 1, 50) + bytes(4)
+        stream = stream1().ljust(tree.align8(len(stream1())), b"\0")
+        model = make_directory([make_directory([info, kinds]), stream, bytes(8), bytes(8)])
+        ledger = Ledger(b"\xee" * 3 + model + b"\xee")
+        stale.walk_models(ledger, 0, len(ledger.rom))
+        self.assertEqual(total(ledger.spans), len(model))
+        check_disjoint(ledger.spans, [])
+        short = Ledger(model[:-4])  # the last child was written over
+        stale.walk_models(short, 0, len(short.rom))
+        self.assertEqual(total(short.spans), len(model) - 8)
+
+    def test_an_old_directory_head_needs_a_child_that_reads(self):
+        stream = stream1()
+        root = make_directory([make_directory([stream]), b"12345678"])
+        rom = root[:-8]
+        ledger = Ledger(rom)
+        at = rom.index(stream)
+        ledger.credit(at, stream, "s", "stream")
+        stale.walk_directories(ledger, 0, len(rom))
+        self.assertEqual(total(ledger.spans), len(stream) + 16 + 16)
+        alone = Ledger(rom)
+        stale.walk_directories(alone, 0, len(rom))
+        self.assertEqual(alone.spans, [])
+
+    def make_object(self, first, size):
+        """A sample file of two waves and an object file whose code records hold it from `first` for `size` bytes."""
+        pcm = audio.decode_samples(SAMPLE, BOOK)
+        frames = audio.encode_samples(pcm * 1500, BOOK)
+        one, two = frames[:9000], frames[9000:27000]
+        bank = one + two
+        waves = [audio.Wave(0, len(one), BOOK, None), audio.Wave(len(one), len(two), BOOK, None)]
+        body = bank[first : first + size]
+        lead = 100
+        out = body[:lead]
+        for at in range(lead, len(body), stale.CHUNK):
+            out += stale.CHUNK_HEAD + body[at : at + stale.CHUNK]
+        return bank, out, waves
+
+    def test_an_object_file_of_samples_counts_its_heads_and_whole_frames(self):
+        bank, body, waves = self.make_object(4, 20000)
+        rom = bank + body
+        ledger = Ledger(rom)
+        stale.walk_sample_object(ledger, len(bank), len(rom), (0, len(bank)), waves, audio.Samples())
+        check_disjoint(ledger.spans, [])
+        # 5 bytes of the first frame and 6 of the last are cut off.
+        self.assertEqual(total(ledger.spans), len(body) - 11)
+
+    def test_an_object_file_of_other_bytes_counts_nothing(self):
+        bank, body, waves = self.make_object(0, 20000)
+        rom = bank + flip(body, 50)
+        ledger = Ledger(rom)
+        stale.walk_sample_object(ledger, len(bank), len(rom), (0, len(bank)), waves, audio.Samples())
+        self.assertEqual(ledger.spans, [])
 
 
 def make_image():

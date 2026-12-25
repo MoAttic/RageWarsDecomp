@@ -98,6 +98,7 @@ def align8(size: int) -> int:
 
 def find(name: str, size: int) -> Layout | None:
     """The layout of the record `name` that fills a child of `size` bytes, or None."""
+    name = name.removeprefix("stale.")  # an old resource has the layouts of the live one
     for pattern, layout in RECORDS:
         if align8(layout.size) == size and pattern.fullmatch(name):
             return layout
@@ -106,6 +107,7 @@ def find(name: str, size: int) -> Layout | None:
 
 def find_row(name: str, stride: int) -> Layout | None:
     """The layout of one row of the table `name` whose header gives `stride`, or None."""
+    name = name.removeprefix("stale.")
     for pattern, size, layout in TABLES:
         if size == stride and pattern.fullmatch(name):
             return layout
