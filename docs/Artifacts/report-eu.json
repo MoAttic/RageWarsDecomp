@@ -3,20 +3,20 @@
   "measures": {
     "fuzzy_match_percent": 99.9944,
     "total_code": "1113012",
-    "matched_code": "489956",
-    "matched_code_percent": 44.0207,
+    "matched_code": "490320",
+    "matched_code_percent": 44.0534,
     "total_data": "270204",
     "matched_data": "269399",
     "matched_data_percent": 99.7021,
     "total_functions": 4257,
-    "matched_functions": 2511,
-    "matched_functions_percent": 58.9852,
-    "complete_code": "144576",
-    "complete_code_percent": 12.9896,
+    "matched_functions": 2514,
+    "matched_functions_percent": 59.0557,
+    "complete_code": "148264",
+    "complete_code_percent": 13.321,
     "complete_data": "0",
     "complete_data_percent": 0.0,
     "total_units": 400,
-    "complete_units": 199
+    "complete_units": 201
   },
   "units": [
     {
@@ -26040,16 +26040,16 @@
     {
       "name": "Sdk/Libultra/Audio/seqplayer.c",
       "measures": {
-        "fuzzy_match_percent": 99.9992,
+        "fuzzy_match_percent": 99.9993,
         "total_code": "6832",
-        "matched_code": "6256",
-        "matched_code_percent": 91.5691,
+        "matched_code": "6372",
+        "matched_code_percent": 93.267,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 21,
-        "matched_functions": 18,
-        "matched_functions_percent": 85.7143,
+        "matched_functions": 19,
+        "matched_functions_percent": 90.4762,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -26133,7 +26133,7 @@
         {
           "name": "__vsVol",
           "size": "116",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150308532"
           }
@@ -27296,22 +27296,22 @@
     {
       "name": "Sdk/Libultra/Audio/synthesizer.c",
       "measures": {
-        "fuzzy_match_percent": 99.9995,
+        "fuzzy_match_percent": 100.0,
         "total_code": "1668",
-        "matched_code": "1584",
-        "matched_code_percent": 94.964,
+        "matched_code": "1668",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 9,
-        "matched_functions": 8,
-        "matched_functions_percent": 88.8889,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 9,
+        "matched_functions_percent": 100.0,
+        "complete_code": "1668",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
@@ -27357,7 +27357,7 @@
         {
           "name": "_collectPVoices",
           "size": "84",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150317852"
           }
@@ -27388,7 +27388,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Audio/synthesizer.c",
         "progress_categories": [
           "game"
@@ -27762,22 +27762,22 @@
     {
       "name": "Sdk/Libultra/Audio/reverb.c",
       "measures": {
-        "fuzzy_match_percent": 99.9992,
+        "fuzzy_match_percent": 100.0,
         "total_code": "2020",
-        "matched_code": "1856",
-        "matched_code_percent": 91.8812,
+        "matched_code": "2020",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 7,
-        "matched_functions": 6,
-        "matched_functions_percent": 85.7143,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 7,
+        "matched_functions_percent": 100.0,
+        "complete_code": "2020",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
@@ -27823,7 +27823,7 @@
         {
           "name": "_filterBuffer",
           "size": "164",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150327548"
           }
@@ -27838,7 +27838,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Audio/reverb.c",
         "progress_categories": [
           "game"
@@ -46083,20 +46083,20 @@
       "measures": {
         "fuzzy_match_percent": 99.9944,
         "total_code": "1113012",
-        "matched_code": "489956",
-        "matched_code_percent": 44.0207,
+        "matched_code": "490320",
+        "matched_code_percent": 44.0534,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 4257,
-        "matched_functions": 2511,
-        "matched_functions_percent": 58.9852,
-        "complete_code": "144576",
-        "complete_code_percent": 12.9896,
+        "matched_functions": 2514,
+        "matched_functions_percent": 59.0557,
+        "complete_code": "148264",
+        "complete_code_percent": 13.321,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 400,
-        "complete_units": 199
+        "complete_units": 201
       }
     }
   ]
