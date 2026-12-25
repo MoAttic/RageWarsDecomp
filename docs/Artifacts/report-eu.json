@@ -3,20 +3,20 @@
   "measures": {
     "fuzzy_match_percent": 99.9945,
     "total_code": "1113012",
-    "matched_code": "502692",
-    "matched_code_percent": 45.165,
+    "matched_code": "503244",
+    "matched_code_percent": 45.2146,
     "total_data": "270204",
     "matched_data": "269399",
     "matched_data_percent": 99.7021,
     "total_functions": 4257,
-    "matched_functions": 2564,
-    "matched_functions_percent": 60.2302,
-    "complete_code": "165056",
-    "complete_code_percent": 14.8297,
+    "matched_functions": 2568,
+    "matched_functions_percent": 60.3242,
+    "complete_code": "173220",
+    "complete_code_percent": 15.5632,
     "complete_data": "0",
     "complete_data_percent": 0.0,
     "total_units": 400,
-    "complete_units": 226
+    "complete_units": 229
   },
   "units": [
     {
@@ -25756,28 +25756,28 @@
     {
       "name": "Sdk/Libultra/cspsetbank.CPP.c",
       "measures": {
-        "fuzzy_match_percent": 99.9959,
+        "fuzzy_match_percent": 100.0,
         "total_code": "116",
-        "matched_code": "68",
-        "matched_code_percent": 58.6207,
+        "matched_code": "116",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 2,
-        "matched_functions": 1,
-        "matched_functions_percent": 50.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 2,
+        "matched_functions_percent": 100.0,
+        "complete_code": "116",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "alCSPSetBank",
           "size": "48",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150302032"
           }
@@ -25792,7 +25792,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/cspsetbank.CPP.c",
         "progress_categories": [
           "game"
@@ -26040,22 +26040,22 @@
     {
       "name": "Sdk/Libultra/Audio/seqplayer.c",
       "measures": {
-        "fuzzy_match_percent": 99.9997,
+        "fuzzy_match_percent": 100.0,
         "total_code": "6832",
-        "matched_code": "6660",
-        "matched_code_percent": 97.4824,
+        "matched_code": "6832",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 21,
-        "matched_functions": 20,
-        "matched_functions_percent": 95.2381,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 21,
+        "matched_functions_percent": 100.0,
+        "complete_code": "6832",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
@@ -26157,7 +26157,7 @@
         {
           "name": "__initFromBank",
           "size": "172",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150308740"
           }
@@ -26228,7 +26228,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Audio/seqplayer.c",
         "progress_categories": [
           "game"
@@ -28398,22 +28398,22 @@
     {
       "name": "Sdk/Libultra/Os/ControllerCpp/controller.CPP.c",
       "measures": {
-        "fuzzy_match_percent": 99.9973,
+        "fuzzy_match_percent": 100.0,
         "total_code": "1216",
-        "matched_code": "884",
-        "matched_code_percent": 72.6974,
+        "matched_code": "1216",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 6,
-        "matched_functions": 4,
-        "matched_functions_percent": 66.6667,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 6,
+        "matched_functions_percent": 100.0,
+        "complete_code": "1216",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
@@ -28427,7 +28427,7 @@
         {
           "name": "osContGetReadData",
           "size": "152",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150332564"
           }
@@ -28435,7 +28435,7 @@
         {
           "name": "__osPackReadData",
           "size": "180",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150332716"
           }
@@ -28466,7 +28466,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Os/ControllerCpp/controller.CPP.c",
         "progress_categories": [
           "game"
@@ -46083,20 +46083,20 @@
       "measures": {
         "fuzzy_match_percent": 99.9945,
         "total_code": "1113012",
-        "matched_code": "502692",
-        "matched_code_percent": 45.165,
+        "matched_code": "503244",
+        "matched_code_percent": 45.2146,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 4257,
-        "matched_functions": 2564,
-        "matched_functions_percent": 60.2302,
-        "complete_code": "165056",
-        "complete_code_percent": 14.8297,
+        "matched_functions": 2568,
+        "matched_functions_percent": 60.3242,
+        "complete_code": "173220",
+        "complete_code_percent": 15.5632,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 400,
-        "complete_units": 226
+        "complete_units": 229
       }
     }
   ]
