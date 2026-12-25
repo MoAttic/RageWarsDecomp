@@ -144,7 +144,7 @@ void Playerai_UpdateDamageTimers(void *actor) {
             }
             damageSource = ((CPlayerDamageOverTime *)(damageEffect))->m_pDamageSource;
             if (damageSource != 0 && *(u8 *)damageSource == 1 &&
-                (((Player *)(damageSource))->weaponFlags & 0x300000) &&
+                (((Player *)(damageSource))->actorParts[0].flags & 0x300000) &&
                 (((Player *)(damageSource))->reactionFlags & 0x200)) {
                 frameDamage *= g_playerDamageTimerFrameScale.value;
             }
@@ -747,7 +747,7 @@ void Playerai_OffsetActorForForceMarker(Actor126 *actor, Object126 *positionedOb
     f32 sine;
     f32 cosine;
 
-    actor->player.weaponFlags |= 0x800000;
+    actor->player.actorParts[0].flags |= 0x800000;
     actor->player.actorParts[0].holdTime = k_playeraiForceMarkerActorOffset;
     if (actor->player.previous == 15) {
         object = positionedObject;

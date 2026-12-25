@@ -551,7 +551,7 @@ void Nav_UpdateTargetSteering(AiController *controller) {
     if (target == 0 || controller->jumpLinkActive != 0 || controller->kindFourLinkActive != 0 || controller->linkTraversalPhase != 0) {
         Nav_SteerTowardPoint(controller, &controller->destination, 2.0f, 0.0f);
     } else {
-        Nav_SteerTowardPoint(controller, &target->record.linkedPlayer->pos, 2.0f, 0.0f);
+        Nav_SteerTowardPoint(controller, &target->record.actorParts[0].linkedPlayer->pos, 2.0f, 0.0f);
         Portal_DispatchActorBehavior(controller);
     }
     if (controller->routeComplete == 0) {
@@ -688,7 +688,7 @@ f32 Nav_SteerTowardPoint(AiController *brain, CVector3 *target, f32 rate, f32 of
             brain->player->steer = direction * scale;
         }
     }
-    Scaled_SetPitchFromAngle(brain, (brain->player->gear == 2 ? brain->previousPitch + brain->previousPitchDelta : brain->initialPitch + brain->pitchDelta) * 0.017453294f, (s32)rate);
+    Scaled_SetPitchFromAngle(brain, (brain->player->actorParts[1].gear == 2 ? brain->previousPitch + brain->previousPitchDelta : brain->initialPitch + brain->pitchDelta) * 0.017453294f, (s32)rate);
     return angle;
 }
 
@@ -724,7 +724,7 @@ void Scaled_UpdateTargetPitch(Brain *object) {
         origin = brain->player->pos;
         Player_GetPlayerViewTranslation(brain->player, &delta.x);
         ownHeight = delta.y - brain->player->pos.y;
-        target = brain->target->record.linkedPlayer;
+        target = brain->target->record.actorParts[0].linkedPlayer;
         if (target->computer) {
             Player_GetPlayerViewTranslation(target, &delta.x);
             targetHeight = delta.y - target->pos.y;

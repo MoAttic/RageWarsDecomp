@@ -121,66 +121,40 @@ struct Player {
     union {
         LevelActor actorParts[2]; /* +0x000, +0x2E8 */
         struct {
-    u8 kind; /* 0x0 */
-    u8 pad1[2];
-    u8 playerId; /* 0x3 */
-    u8 pad4[4];
-    CVector3 pos; /* 0x8 */
-    struct Shared_Model * model14; /* +0x14 */
-    void * definition; /* 0x18 */
-    s32 actorMotionWords[3]; /* +0x1C */
-    u8 pad28[0x10];
-    s32 movementFlags; /* +0x38 */
-    u8 reservedBytes3C[0x4];
-    f32 emitterFloat; /* +0x40 */
-    u8 reservedBytes44[0xC];
-    CVector3 scale; /* 0x50 */
-    CQuatern orientation; /* 0x5C */
-    f32 heading; /* 0x6C */
-    u8 pad70[0x4];
-    f32 matrix[16]; /* 0x74 */
-    u8 padB4[0x30];
-    u16 objectId; /* 0xE4 */
-    u8 padE6[0x1A];
-    s32 weaponFlags; /* 0x100 */
-    f32 idleTime; /* +0x104 */
-    s16 anim; /* +0x108 */
-    u8 reservedBytes10A[0x4];
-    s8 animationDone; /* 0x10E */
-    u8 reservedBytes10F[0x1D];
-    struct Player *projectileOwner; /* 0x12C: the player that fired a projectile actor */
-    u8 reservedBytes130[0x40];
-    s32 motionState; /* +0x170: controller state; actorParts[0] owns its fields; its first byte is the target probe state */
-    s32 actorHealth; /* +0x174: remaining health, 8 fractional bits */
-    u8 reservedBytes178[0x60];
-    struct Player *linkedPlayer; /* +0x1D8: the player a damage source actor links to */
-    u8 reservedBytes1DC[0x104];
-    u8 pad2E0[8];
-    struct ObjectSceneChangeInstanceModel weaponModel; /* 0x2E8 */
-    u8 reservedBytes3CE[0x8A];
-    s32 weaponSelectionContext; /* +0x458 */
-    s32 mirroredHealth; /* +0x45C */
-    u8 reservedBytes460[0x24];
-    struct AiBehaviourTable *weaponAnimationTable; /* 0x484 */
-    u8 reservedBytes488[0x4];
-    s8 state48C; /* +0x48C */
-    u8 reservedBytes48D[0x33];
-    void * self; /* +0x4C0 */
-    u8 reservedBytes4C4[0x5F];
-    s8 busy; /* +0x523 */
-    u8 reservedBytes524[0x54];
-    s32 weaponAnimationCount; /* 0x578 */
-    f32 weaponSpinStep; /* 0x57C: weapon state +0x124 */
-    f32 weaponSpin; /* 0x580: weapon state +0x128 */
-    u8 pad584[0xC];
-    s32 weaponReset; /* 0x590: weapon state +0x138 */
-    s32 gear; /* 0x594 */
-    u8 pad598[4];
-    s32 effectResetFlag; /* +0x59C: owned effect completion requests a reset */
-    f32 charge; /* +0x5A0 */
-    s32 ammoRewardType; /* +0x5A4: ammo granted when the owned effect finishes */
-    s32 ammoRewardAmount; /* +0x5A8 */
-    u8 pad5AC[0x24];
+            u8 kind; /* 0x00 */
+            s8 team; /* 0x01 */
+            char spawnSecond; /* 0x02 */
+            u8 playerId; /* 0x03 */
+            s16 modelIndex; /* 0x04 */
+            u8 pad6[2];
+            CVector3 pos; /* 0x08 */
+            struct Shared_Model *model14; /* 0x14 */
+            void *definition; /* 0x18 */
+            s32 actorMotionWords[3]; /* 0x1C */
+            CVector3 motionAngles; /* 0x28 */
+            void *attached; /* 0x34 */
+            s32 movementFlags; /* 0x38 */
+            s32 motionIndex; /* 0x3C */
+            f32 emitterFloat; /* 0x40: floor height */
+            CVector3 floorDirection; /* 0x44 */
+            CVector3 scale; /* 0x50 */
+            CQuatern orientation; /* 0x5C */
+            f32 heading; /* 0x6C */
+            f32 eyeHeight; /* 0x70 */
+            f32 matrix[16]; /* 0x74 */
+            void *animationMatrices; /* 0xB4 */
+            s32 alternateAnimationMatrices; /* 0xB8 */
+            void *shadow; /* 0xBC */
+            void *displayList; /* 0xC0 */
+            s32 resource; /* 0xC4 */
+            s32 resourceKey; /* 0xC8 */
+            s32 animationKey; /* 0xCC */
+            s32 resourceFlags; /* 0xD0 */
+            s32 resourceAlignment; /* 0xD4 */
+            s32 resourceHandle; /* 0xD8 */
+            s32 resourceState; /* 0xDC */
+            s32 resourceWindow; /* 0xE0 */
+            u16 objectId; /* 0xE4 */
         };
     };
     s32 actorState; /* +0x5D0 */

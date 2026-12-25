@@ -30,7 +30,7 @@ void Nav_InitTargetFollowing(struct LevelActor *actor) {
  */
 void Nav_ResetTargetFollowStateDe(void *object) {
     CloseAttackActor *actor = object;
-    Brain *brain = (Brain *)actor->record.linkedPlayer->controller;
+    Brain *brain = (Brain *)actor->record.actorParts[0].linkedPlayer->controller;
     brain->state = 0;
     Scaled_ResetBehaviorState(brain);
     brain->behaviorResetFlag = 0;
@@ -54,13 +54,13 @@ void Nav_UpdateTargetRouteFollow(void *actorObject)
     AiController *peer_state;
     s32 value;
 
-    state = actor->record.linkedPlayer->controller;
+    state = actor->record.actorParts[0].linkedPlayer->controller;
     peer = state->target;
     if (peer == 0) {
         Nav_RunBehaviorHandler(state);
         return;
     }
-    peer_state = peer->record.linkedPlayer->controller;
+    peer_state = peer->record.actorParts[0].linkedPlayer->controller;
     value = peer_state->current;
     if (value != state->fallback) {
         state->fallback = value;
@@ -80,7 +80,7 @@ void Nav_UpdateTargetRouteFollow(void *actorObject)
  * @param pThis Player view whose AI controller is reset.
  */
 void Nav_ResetTargetFollowStateEu(AiTarget *pThis) {
-    AiController *controller = pThis->record.linkedPlayer->controller;
+    AiController *controller = pThis->record.actorParts[0].linkedPlayer->controller;
     controller->handlerIndex = 0;
     Scaled_ResetBehaviorState(controller);
     controller->behaviorResetFlag = 0;
@@ -96,12 +96,12 @@ void Nav_ResetTargetFollowStateEu(AiTarget *pThis) {
  * @param pThis Player view whose AI controller is updated.
  */
 void Nav_UpdateTargetRouteFollowEu(AiTarget *pThis) {
-    AiController *controller = pThis->record.linkedPlayer->controller;
+    AiController *controller = pThis->record.actorParts[0].linkedPlayer->controller;
     s32 current;
     if (controller->target == 0) {
         Nav_RunBehaviorHandler(controller);
     } else {
-        current = controller->target->record.linkedPlayer->controller->current;
+        current = controller->target->record.actorParts[0].linkedPlayer->controller->current;
         if (current != controller->fallback) {
             controller->fallback = current;
         }

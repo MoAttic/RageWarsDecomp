@@ -529,7 +529,7 @@ block_47:
                 sourceKind = damageSource->kind;
                 if (sourceKind != 1) {
                     if (sourceKind == 2) {
-                        projectileOwner = (struct Shared_ReactionPlayer *)damageSource->projectileOwner;
+                        projectileOwner = (struct Shared_ReactionPlayer *)damageSource->actorParts[0].projectileOwner;
                         reaction_source = damageSource;
                         if (projectileOwner != 0) {
                             if (projectileOwner->category == 1) {
@@ -560,8 +560,8 @@ block_47:
                         }
                     }
                 } else {
-                    if (damageSource->weaponFlags & 0x300000) {
-                        creditedPlayer = (struct Shared_ReactionPlayer *)damageSource->linkedPlayer;
+                    if (damageSource->actorParts[0].flags & 0x300000) {
+                        creditedPlayer = (struct Shared_ReactionPlayer *)damageSource->actorParts[0].linkedPlayer;
                     }
 block_69:
                     damagedPlayer->hitDirection = 0;
@@ -593,8 +593,8 @@ block_69:
                         }
                     }
                     } while (0);
-                    if ((attributionSource != 0) && (attributionSource->kind == 1) && (attributionSource->weaponFlags & 0x300000)) {
-                        attributed_actor = attributionSource->linkedPlayer;
+                    if ((attributionSource != 0) && (attributionSource->kind == 1) && (attributionSource->actorParts[0].flags & 0x300000)) {
+                        attributed_actor = attributionSource->actorParts[0].linkedPlayer;
                         if (!(packet->damageFlags & 0x100000)) {
                             hitCounterIndex = attributed_actor->slot;
 block_86:
@@ -1002,10 +1002,10 @@ void Playerai_DispatchWeaponFireEffect(AimPlayer *aimPlayer, s32 effect) {
     if ((u16)aimPlayer->player.pose < 2 || (s16)(u16)aimPlayer->player.pose == 16 || (s16)(u16)aimPlayer->player.pose == 17) return;
     aim = Gobjinst_BuildActorAimQuaternion(aimPlayer);
     if (effect == 1081 || effect == 1220 || effect == 1074 || effect == 1251 ||
-        effect == 1049 || effect == 1235 || effect == 1061 || effect == 1226) aimPlayer->player.gear = 2;
+        effect == 1049 || effect == 1235 || effect == 1061 || effect == 1226) aimPlayer->player.actorParts[1].gear = 2;
     mode = Playerai_GetWeaponFireMode(aimPlayer, aimPlayer->player.selectedAction);
     if (effect == 1081 || effect == 1220 || effect == 1074 || effect == 1251 ||
-        effect == 1049 || effect == 1235 || effect == 1061 || effect == 1226) aimPlayer->player.gear = 1;
+        effect == 1049 || effect == 1235 || effect == 1061 || effect == 1226) aimPlayer->player.actorParts[1].gear = 1;
     if (mode) {
         WeaponInfo *table = g_weaponInfoByType[aimPlayer->player.selectedAction];
         if (!aimPlayer->player.computer && g_playerWeaponClassMode == 1) entries = &table->weaponClass;
@@ -1027,48 +1027,48 @@ fire:
         }
     }
     if (aimPlayer->player.state == 17) {
-        if (aimPlayer->player.animation == 4100) {timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[0];}
-        else if (aimPlayer->player.animation == 4000) {timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[1];}
+        if (aimPlayer->player.animation == 4100) {timer = aimPlayer->player.actorParts[0].animationTime; amount = g_playerWeaponFireDurations[0];}
+        else if (aimPlayer->player.animation == 4000) {timer = aimPlayer->player.actorParts[0].animationTime; amount = g_playerWeaponFireDurations[1];}
         else {
-            if (aimPlayer->player.state48C == 8) aimPlayer->player.animation = 4100;
+            if (aimPlayer->player.actorParts[1].animationMarker == 8) aimPlayer->player.animation = 4100;
             else aimPlayer->player.animation = 4000;
             goto clear;
         }
         goto consume;
     }
     if (aimPlayer->player.animation == 1) aimPlayer->player.animation = 4400;
-    else if (aimPlayer->player.animation == 4400) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[2]; goto consume; }
+    else if (aimPlayer->player.animation == 4400) { timer = aimPlayer->player.actorParts[0].animationTime; amount = g_playerWeaponFireDurations[2]; goto consume; }
     else if (aimPlayer->player.animation == 2600) aimPlayer->player.animation = 4405;
-    else if (aimPlayer->player.animation == 4405) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[3]; goto consume; }
+    else if (aimPlayer->player.animation == 4405) { timer = aimPlayer->player.actorParts[0].animationTime; amount = g_playerWeaponFireDurations[3]; goto consume; }
     else if (aimPlayer->player.animation == 20) aimPlayer->player.animation = 4420;
-    else if (aimPlayer->player.animation == 4420) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[4]; goto consume; }
-    else if (aimPlayer->player.selectedAction == 0 && aimPlayer->player.state48C == 8) aimPlayer->player.animation = 24158;
+    else if (aimPlayer->player.animation == 4420) { timer = aimPlayer->player.actorParts[0].animationTime; amount = g_playerWeaponFireDurations[4]; goto consume; }
+    else if (aimPlayer->player.selectedAction == 0 && aimPlayer->player.actorParts[1].animationMarker == 8) aimPlayer->player.animation = 24158;
     else {
-            if (aimPlayer->player.animation == 24158) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[5]; goto consume; }
+            if (aimPlayer->player.animation == 24158) { timer = aimPlayer->player.actorParts[0].animationTime; amount = g_playerWeaponFireDurations[5]; goto consume; }
         if ((u32)(aimPlayer->player.animation - 24100) < 3) aimPlayer->player.animation = 24150;
-        else if (aimPlayer->player.animation == 24150) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[7]; goto consume; }
+        else if (aimPlayer->player.animation == 24150) { timer = aimPlayer->player.actorParts[0].animationTime; amount = g_playerWeaponFireDurations[7]; goto consume; }
         else if (aimPlayer->player.animation == 24105) aimPlayer->player.animation = 24153;
-        else if (aimPlayer->player.animation == 24153) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[7]; goto consume; }
+        else if (aimPlayer->player.animation == 24153) { timer = aimPlayer->player.actorParts[0].animationTime; amount = g_playerWeaponFireDurations[7]; goto consume; }
         else if (aimPlayer->player.animation == 24106) aimPlayer->player.animation = 24154;
-        else if (aimPlayer->player.animation == 24154) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[6]; goto consume; }
+        else if (aimPlayer->player.animation == 24154) { timer = aimPlayer->player.actorParts[0].animationTime; amount = g_playerWeaponFireDurations[6]; goto consume; }
         else if (aimPlayer->player.animation == 24107) aimPlayer->player.animation = 24155;
-        else if (aimPlayer->player.animation == 24155) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[7]; goto consume; }
+        else if (aimPlayer->player.animation == 24155) { timer = aimPlayer->player.actorParts[0].animationTime; amount = g_playerWeaponFireDurations[7]; goto consume; }
         else if (aimPlayer->player.animation == 24108) aimPlayer->player.animation = 24156;
         else {
-                    if (aimPlayer->player.animation == 24156) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[7]; goto consume; }
+                    if (aimPlayer->player.animation == 24156) { timer = aimPlayer->player.actorParts[0].animationTime; amount = g_playerWeaponFireDurations[7]; goto consume; }
             if (aimPlayer->player.animation == 24109) aimPlayer->player.animation = 24157;
-            else if (aimPlayer->player.animation == 24157) { timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[7]; goto consume; }
-            else { aimPlayer->player.animationDone = 0; goto spawn; }
+            else if (aimPlayer->player.animation == 24157) { timer = aimPlayer->player.actorParts[0].animationTime; amount = g_playerWeaponFireDurations[7]; goto consume; }
+            else { aimPlayer->player.actorParts[0].animationPending = 0; goto spawn; }
         }
     }
     goto clear;
 ordinary:
-    timer = aimPlayer->player.idleTime; amount = g_playerWeaponFireDurations[7];
+    timer = aimPlayer->player.actorParts[0].animationTime; amount = g_playerWeaponFireDurations[7];
 consume:
-    if (!(amount <= timer)) { aimPlayer->player.animationDone = 0; goto spawn; }
-    aimPlayer->player.idleTime = timer-amount;
+    if (!(amount <= timer)) { aimPlayer->player.actorParts[0].animationPending = 0; goto spawn; }
+    aimPlayer->player.actorParts[0].animationTime = timer-amount;
 clear:
-    aimPlayer->player.animationDone = 0;
+    aimPlayer->player.actorParts[0].animationPending = 0;
 spawn:
     if (weapon && weapon->bobSuppressed != 1) direction = weapon->position;
     else Player_GetPlayerViewTranslation(aimPlayer, &direction.x);
@@ -1078,9 +1078,9 @@ spawn:
     Particle_SpawnEffectGroup(&g_actorParticleEffectSystem, aimPlayer, aimPlayer, 0, extra, effect, position, aim,
                      direction, &aimPlayer->player.aimPoint, -1, (aimPlayer->player.movementFlags&0x1000)?5:1);
     if (effect == 1044 || effect == 1069) {
-        s32 shots = aimPlayer->player.effectResetFlag - 1;
+        s32 shots = aimPlayer->player.actorParts[1].effectResetFlag - 1;
         if (shots < 0) shots = 0;
-        aimPlayer->player.effectResetFlag = shots;
+        aimPlayer->player.actorParts[1].effectResetFlag = shots;
     }
     if (aimPlayer->player.selectedAction != 9 && aimPlayer->player.selectedAction != 21 && aimPlayer->player.selectedAction != 20)
         g_playerCountedShots[aimPlayer->player.slot]++;
@@ -1189,9 +1189,9 @@ void Player_ResetPlayerWeapons(struct Player *player) {
     }
     if (g_frontendScreenStatus.settings.local != 0) {
         weaponInfo = g_weaponInfoByType[player->weapon];
-        player->weaponAnimationTable = weaponInfo->animation;
+        player->actorParts[1].animationTable = weaponInfo->animation;
         weaponInfo = g_weaponInfoByType[player->selectedAction];
-        player->weaponAnimationCount = weaponInfo->animationCount;
+        player->actorParts[1].weaponAnimationCount = weaponInfo->animationCount;
     }
 }
 
@@ -1467,7 +1467,7 @@ void Player_UpdateFragTagSelection(s8 *world) {
                                 }
                                 TeamSelect_EmptyWeaponWheelHook(&player->weaponBusy);
                                 player->locked = 0;
-                                Actor_RequestActorState(&player->weaponModel, &player->weaponSelectionContext, 1);
+                                Actor_RequestActorState(&player->actorParts[1], &player->actorParts[1].behaviorFlags, 1);
                                 Player_PlacePlayerAtSpawnPoint(player, player->model, 0, 1);
                                 Playerai_InitializePlayerHealth(player);
                                 player->health = (s32) g_playerRespawnHealth;
@@ -1492,7 +1492,7 @@ void Player_UpdateFragTagSelection(s8 *world) {
                                     restoredHealth += g_characterHealthBonuses[player->slot].value;
                                 }
                                 player->health = restoredHealth;
-                                player->actorHealth = restoredHealth;
+                                player->actorParts[0].actorHealth = restoredHealth;
                             }
                         }
                         playerIndex += 1;
@@ -1545,7 +1545,7 @@ void Player_UpdateFragTagSelection(s8 *world) {
                     }
                     TeamSelect_EmptyWeaponWheelHook(&rotatingPlayer->weaponBusy);
                     rotatingPlayer->locked = 0;
-                    Actor_RequestActorState(&rotatingPlayer->weaponModel, &rotatingPlayer->weaponSelectionContext, 1);
+                    Actor_RequestActorState(&rotatingPlayer->actorParts[1], &rotatingPlayer->actorParts[1].behaviorFlags, 1);
                     Player_PlacePlayerAtSpawnPoint(rotatingPlayer, rotatingPlayer->model, 0, 1);
                     Playerai_InitializePlayerHealth(rotatingPlayer);
                 }
@@ -1579,7 +1579,7 @@ void Player_UpdateFragTagSelection(s8 *world) {
                                 restoredHealth += g_characterHealthBonuses[rotatingPlayer->slot].value;
                             }
                             rotatingPlayer->health = restoredHealth;
-                            rotatingPlayer->actorHealth = restoredHealth;
+                            rotatingPlayer->actorParts[0].actorHealth = restoredHealth;
                         }
                         playerIndex += 1;
                     } while (eligiblePlayerCount >= playerIndex);
@@ -1630,7 +1630,7 @@ void Player_UpdateFragTagSelection(s8 *world) {
                     }
                     TeamSelect_EmptyWeaponWheelHook(&chosenPlayer->weaponBusy);
                     chosenPlayer->locked = 0;
-                    Actor_RequestActorState(&chosenPlayer->weaponModel, &chosenPlayer->weaponSelectionContext, 1);
+                    Actor_RequestActorState(&chosenPlayer->actorParts[1], &chosenPlayer->actorParts[1].behaviorFlags, 1);
                     Player_PlacePlayerAtSpawnPoint(chosenPlayer, chosenPlayer->model, 0, 1);
                     Playerai_InitializePlayerHealth(chosenPlayer);
                 }
@@ -1664,7 +1664,7 @@ void Player_UpdateFragTagSelection(s8 *world) {
                                 restoredHealth += g_characterHealthBonuses[chosenPlayer->slot].value;
                             }
                             chosenPlayer->health = restoredHealth;
-                            chosenPlayer->actorHealth = restoredHealth;
+                            chosenPlayer->actorParts[0].actorHealth = restoredHealth;
                         }
                         playerIndex += 1;
                     } while (eligiblePlayerCount >= playerIndex);
@@ -1716,7 +1716,7 @@ void Player_UpdateFragTagSelection(s8 *world) {
                                 }
                                 TeamSelect_EmptyWeaponWheelHook(&flippedPlayer->weaponBusy);
                                 flippedPlayer->locked = 0;
-                                Actor_RequestActorState(&flippedPlayer->weaponModel, &flippedPlayer->weaponSelectionContext, 1);
+                                Actor_RequestActorState(&flippedPlayer->actorParts[1], &flippedPlayer->actorParts[1].behaviorFlags, 1);
                                 Player_PlacePlayerAtSpawnPoint(flippedPlayer, flippedPlayer->model, 0, 1);
                                 Playerai_InitializePlayerHealth(flippedPlayer);
                             } else {
@@ -1728,7 +1728,7 @@ void Player_UpdateFragTagSelection(s8 *world) {
                             if (flippedProfile->bonus != 0) {
                                 case6_active_rules = &g_gameSettings.counters;
                                 flippedPlayer->health = (s32) case6_active_rules->mask;
-                                flippedPlayer->actorHealth = (s32) case6_active_rules->mask;
+                                flippedPlayer->actorParts[0].actorHealth = (s32) case6_active_rules->mask;
                             } else {
                                 if ((g_selectedProfileHealthOptionEnabled != 0) && (flippedProfile->enabled != 0)) {
                                     flippedCharacter = flippedProfile->character;
@@ -1750,7 +1750,7 @@ void Player_UpdateFragTagSelection(s8 *world) {
                                     restoredHealth += g_characterHealthBonuses[flippedPlayer->slot].value;
                                 }
                                 flippedPlayer->health = restoredHealth;
-                                flippedPlayer->actorHealth = restoredHealth;
+                                flippedPlayer->actorParts[0].actorHealth = restoredHealth;
                             }
                         }
                         playerIndex += 1;
@@ -2213,7 +2213,7 @@ void Playerai_StopInactivePlayerSounds(char *game) {
                 new_value = ((Player *)actor)->animation;
                 g_frameElapsedTime = saved_value;
                 if (old_value != new_value) {
-                    ((Player *)actor)->animationDone = 0;
+                    ((Player *)actor)->actorParts[0].animationPending = 0;
                 }
                 ((Player *)actor)->actorParts[1].position0 = ((Player *)actor)->pos;
                 ((Player *)actor)->actorParts[1].yaw = ((Player *)actor)->heading;

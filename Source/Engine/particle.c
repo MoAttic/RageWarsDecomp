@@ -71,18 +71,18 @@ void Particle_FinishActorEffects(Shared_Particle *actor) {
     if (((Shared_Particle *)(actor))->inst.type != 1044) {
         if (((Shared_Particle *)(actor))->inst.type == 1069) {
             state = Particle_GetEffectResource(actor);
-            if (((Player *)(state))->ammoRewardAmount != 0 && Playerai_IsPlayerInactive(state) == 0) {
-                Player_GiveAmmoWithMessage(state, ((Player *)(state))->ammoRewardType,
-                               ((Player *)(state))->ammoRewardAmount);
+            if (((Player *)(state))->actorParts[1].ammoRewardAmount != 0 && Playerai_IsPlayerInactive(state) == 0) {
+                Player_GiveAmmoWithMessage(state, ((Player *)(state))->actorParts[1].ammoRewardType,
+                               ((Player *)(state))->actorParts[1].ammoRewardAmount);
             }
             goto reset_state;
         }
     } else {
 reset_state:
         state = Particle_GetEffectResource(actor);
-        ((Player *)(state))->ammoRewardAmount = 0;
+        ((Player *)(state))->actorParts[1].ammoRewardAmount = 0;
         if (Playerai_IsPlayerInactive(state) == 0) {
-            ((Player *)(state))->effectResetFlag = 1;
+            ((Player *)(state))->actorParts[1].effectResetFlag = 1;
         }
     }
 

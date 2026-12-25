@@ -1125,7 +1125,7 @@ void Nav_SetLinkedActorNodeCosts(char *actor) {
         for (i = 0; i < 10; i++) {
             AiTarget *a = ((AiController *)actor)->candidates[i];
             if (a != 0) {
-                ((NavigationSearchNode *) Portal_FindSearchNode(table, a->record.linkedPlayer->controller->current))->extra = value;
+                ((NavigationSearchNode *) Portal_FindSearchNode(table, a->record.actorParts[0].linkedPlayer->controller->current))->extra = value;
             }
         }
     }
@@ -1721,7 +1721,7 @@ s32 Target_UpdateTargetSelection(void *object) {
 
     position = Scaled_GetControllerPosition(controller);
     if (controller->target != NULL) {
-        linked = controller->target->record.linkedPlayer;
+        linked = controller->target->record.actorParts[0].linkedPlayer;
         if (linked->health == 0) {
             controller->target = NULL;
         }
@@ -1734,7 +1734,7 @@ s32 Target_UpdateTargetSelection(void *object) {
             }
         }
         if (controller->target != NULL) {
-            linked = controller->target->record.linkedPlayer;
+            linked = controller->target->record.actorParts[0].linkedPlayer;
             linkedDistance = Graphu64_GetPointDistance(&position->x, &linked->pos.x);
         } else {
             linked = NULL;
@@ -1744,8 +1744,8 @@ s32 Target_UpdateTargetSelection(void *object) {
         linked = NULL;
         linkedDistance = 0.0f;
     }
-    if (controller->preferred != NULL && (controller->preferred->record.weaponFlags & 0x300000)) {
-        alternate = controller->preferred->record.linkedPlayer;
+    if (controller->preferred != NULL && (controller->preferred->record.actorParts[0].flags & 0x300000)) {
+        alternate = controller->preferred->record.actorParts[0].linkedPlayer;
         alternateDistance = Graphu64_GetPointDistance(&position->x, &alternate->pos.x);
     } else {
         alternate = NULL;
@@ -1856,7 +1856,7 @@ s32 Target_FindNearestFlaggedTarget(AiController *controller) {
         unset = nearest;
         count = controller->candidateCount;
         do {
-            if ((controller->candidates[i]->record.weaponFlags & mask) &&
+            if ((controller->candidates[i]->record.actorParts[0].flags & mask) &&
                 ((distance = (f32)controller->candidateDistances[i], distance < nearest) || (nearest == unset)) &&
                 (controller->candidateAccepted[i] != 0)) {
                 nearest = distance;
@@ -2090,7 +2090,7 @@ void Nav_SelectAvailableWeapon(WeaponSelectBrain *brain, s32 *ammo) {
         }
     }
     if (holding) {
-        if (brain->brain.player->selectedAction == 4 && brain->brain.player->gear == 2) {
+        if (brain->brain.player->selectedAction == 4 && brain->brain.player->actorParts[1].gear == 2) {
             return;
         }
         if (Particle_CountOwnerListOneEffects(g_actorParticleEffectSystem, brain->brain.player) > 0) {
@@ -2395,7 +2395,7 @@ void Nav_UpdateRangedCombat(CloseAttackActor *actor) {
     s32 unusedValue5;
     s32 unusedValue6;
 
-    brain = (Brain *)actor->record.linkedPlayer->controller;
+    brain = (Brain *)actor->record.actorParts[0].linkedPlayer->controller;
     Nav_RunBehaviorHandler(brain);
     target = brain->target;routes = (char *)&g_navigationGraph;
     if (target != 0) {
@@ -2403,7 +2403,7 @@ void Nav_UpdateRangedCombat(CloseAttackActor *actor) {
             brain->visible = Scaled_HasLineOfSight(brain, target);
         }
         brain->frames += 1;
-        targetActor = (CloseAttackActor *)brain->target->linkedPlayer;
+        targetActor = (CloseAttackActor *)brain->target->actorParts[0].linkedPlayer;
         ownStatusBits = brain->player->movementFlags&0x3000;targetHasStatus = (targetActor->record.movementFlags&0x3000)!=0;
         if (ownStatusBits && !targetHasStatus) {
             Scaled_SetBehaviourState(brain, 12);return;
@@ -2546,7 +2546,7 @@ void Nav_UpdateCloseCombat(CloseAttackActor *actor) {
     f32 dist, near, far, range, speed, strafe;
     s32 pattern;
 
-    brain = (Brain *)actor->record.linkedPlayer->controller;
+    brain = (Brain *)actor->record.actorParts[0].linkedPlayer->controller;
     Nav_RunBehaviorHandler(brain);
     player = (CloseAttackActor *)brain->target;
     routes = (char *)&g_navigationGraph;
@@ -2555,7 +2555,7 @@ void Nav_UpdateCloseCombat(CloseAttackActor *actor) {
             brain->visible = Scaled_HasLineOfSight(brain, player);
         }
         brain->frames += 1;
-        target = (CloseAttackActor *)brain->target->linkedPlayer;
+        target = (CloseAttackActor *)brain->target->actorParts[0].linkedPlayer;
         ownStatusBits = brain->player->movementFlags & 0x3000;
         targetHasStatus = (target->record.movementFlags & 0x3000) != 0;
         if (ownStatusBits && !targetHasStatus) {
@@ -2707,7 +2707,7 @@ void Nav_UpdateVisiblePursuit(Self *actor) {
     s32 roll;
     s32 targetHasStatus;
 
-    brain = (Brain *)actor->record.linkedPlayer->controller;
+    brain = (Brain *)actor->record.actorParts[0].linkedPlayer->controller;
     Nav_RunBehaviorHandler(brain);
     if (brain->target == 0) {
         brain->target = 0;
@@ -2718,7 +2718,7 @@ void Nav_UpdateVisiblePursuit(Self *actor) {
         brain->visible = Scaled_HasLineOfSight(brain, brain->target);
     }
     brain->frames++;
-    target = (CloseAttackActor *)brain->target->linkedPlayer;
+    target = (CloseAttackActor *)brain->target->actorParts[0].linkedPlayer;
     ownStatusBits = brain->player->movementFlags & 0x3000;
     targetHasStatus = (target->record.movementFlags & 0x3000) != 0;
     if (ownStatusBits && !targetHasStatus) {
@@ -2790,7 +2790,7 @@ void Nav_UpdateVisiblePursuit(Self *actor) {
  */
 void Nav_InitPursuitStrafe(void *closeAttackActor) {
     CloseAttackActor *actor = closeAttackActor;
-    CloseAttackActor *level1 = (CloseAttackActor *)actor->record.linkedPlayer;
+    CloseAttackActor *level1 = (CloseAttackActor *)actor->record.actorParts[0].linkedPlayer;
     Brain *inner = (Brain *)level1->record.controller;
     s32 r1, r2;
 
@@ -2813,7 +2813,7 @@ void Nav_InitPursuitStrafe(void *closeAttackActor) {
  * @param actor Player whose AI controller is reset.
  */
 void Nav_InitRangedCombat(CloseAttackActor *actor) {
-    CloseAttackActor *level1 = (CloseAttackActor *)actor->record.linkedPlayer;
+    CloseAttackActor *level1 = (CloseAttackActor *)actor->record.actorParts[0].linkedPlayer;
     Brain *inner = (Brain *)level1->record.controller;
     s32 r1, r2, r3;
 
@@ -2840,7 +2840,7 @@ void Nav_InitRangedCombat(CloseAttackActor *actor) {
  * @param actor Player whose AI controller is reset.
  */
 void Nav_InitCloseCombat(CloseAttackActor *actor) {
-    CloseAttackActor *level1 = (CloseAttackActor *)actor->record.linkedPlayer;
+    CloseAttackActor *level1 = (CloseAttackActor *)actor->record.actorParts[0].linkedPlayer;
     Brain *inner = (Brain *)level1->record.controller;
     s32 r1, r2, r3;
 
@@ -2869,7 +2869,7 @@ void Nav_InitCloseCombat(CloseAttackActor *actor) {
  * @param actor Player whose AI controller is reset.
  */
 void Nav_InitVisiblePursuit(CloseAttackActor *actor) {
-    CloseAttackActor *level1 = (CloseAttackActor *)actor->record.linkedPlayer;
+    CloseAttackActor *level1 = (CloseAttackActor *)actor->record.actorParts[0].linkedPlayer;
     Brain *inner = (Brain *)level1->record.controller;
     s32 r1, r2;
 
@@ -2921,7 +2921,7 @@ void Nav_SelectFarthestReachableNeighbor(AiController *object)
     Link *link;
     void *graph = &g_navigationGraph;
 
-    actor = object->target->record.linkedPlayer;
+    actor = object->target->record.actorParts[0].linkedPlayer;
     actor_node = actor->controller->current;
     position = actor->pos;
     for (i = 0; i < 64; i++) {
@@ -2986,14 +2986,14 @@ void Nav_ApproachCombatTargetAlongRoute(CloseAttackActor *actor)
     Brain *peer_state;
     s32 value;
 
-    state = (Brain *)actor->record.linkedPlayer->controller;
+    state = (Brain *)actor->record.actorParts[0].linkedPlayer->controller;
     peer = (CloseAttackActor *)state->target;
     if (peer == 0) {
         Nav_RunBehaviorHandler(state);
         return;
     }
 
-    peer_actor = (CloseAttackActor *)peer->record.linkedPlayer;
+    peer_actor = (CloseAttackActor *)peer->record.actorParts[0].linkedPlayer;
     peer_state = (Brain *)peer_actor->record.controller;
     value = peer_state->currentNode;
     state->destination = value;
@@ -3044,7 +3044,7 @@ void Nav_UpdateRetreatMovement(void *actorObject)
     CloseAttackActor *actor = actorObject;
     s32 previousDestination;
 
-    brain = (Brain *)actor->record.linkedPlayer->controller;
+    brain = (Brain *)actor->record.actorParts[0].linkedPlayer->controller;
     if (brain->target == 0) {
         Nav_RunBehaviorHandler(brain);
         return;
@@ -3061,7 +3061,7 @@ void Nav_UpdateRetreatMovement(void *actorObject)
     }
 
     if (g_navigationRetreatDistanceLimit < Graphu64_GetSquaredDistance(
-            &brain->target->linkedPlayer->pos.x,
+            &brain->target->actorParts[0].linkedPlayer->pos.x,
             &brain->player->pos.x)) {
         Scaled_SetBehaviourState(brain, brain->combat);
         return;
@@ -3193,7 +3193,7 @@ void Nav_SeekUnclaimedMarker(void *actorStorage) {
  */
 void Nav_InitCarrierRoute(AiTarget *aiTarget) {
     AiController *controller;
-    controller = aiTarget->record.linkedPlayer->controller;
+    controller = aiTarget->record.actorParts[0].linkedPlayer->controller;
     ((Brain *)controller)->state = 0;
     Scaled_ResetBehaviorState(controller);
     controller->behaviorResetFlag = 0;
@@ -3209,13 +3209,13 @@ void Nav_FollowMarkerCarrierRoute(AiTarget *aiTarget) {
     AiController *controller;
     void *markerHolder;
 
-    controller = aiTarget->record.linkedPlayer->controller;
+    controller = aiTarget->record.actorParts[0].linkedPlayer->controller;
     markerHolder = Playerai_FindPlayerWithMarker((char *)&g_playerViewRenderContext);
     if (markerHolder == 0 || markerHolder != (void *)controller->player) {
         Scaled_SetBehaviourState(controller, 2);
         return;
     }
-    controller = aiTarget->record.linkedPlayer->controller;
+    controller = aiTarget->record.actorParts[0].linkedPlayer->controller;
     Nav_RunBehaviorHandler(controller);
     Scaled_DistanceToNode(controller, controller->mode);
     Nav_SteerAlongRoute(controller);

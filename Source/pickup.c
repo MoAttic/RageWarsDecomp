@@ -67,7 +67,7 @@ s32 Pickup_CanCollect(s32 prop, Player *actor) {
     s32 i;
     Player *player;
     id = InstHdr_GetActorType(prop);
-    if (((actor)->kind == 1 && ((actor)->weaponFlags & 0x300000) != 0)) {
+    if (((actor)->kind == 1 && ((actor)->actorParts[0].flags & 0x300000) != 0)) {
         player = actor;
         if (player->health == 0) {
             return 0;
@@ -122,7 +122,7 @@ s32 Pickup_CanCollect(s32 prop, Player *actor) {
         }
         return 0;
     }
-    return ((actor)->kind == 1 && ((actor)->weaponFlags & 0x300000) != 0);
+    return ((actor)->kind == 1 && ((actor)->actorParts[0].flags & 0x300000) != 0);
 }
 /* Dispatches an item effect with the given id to an actor that can receive it: looks the id up in each item handler table in turn (g_pickupPowerupDefinitions, g_pickupWeaponDefinitions, g_pickupHealthDefinitions, g_pickupSingleDefinitions, g_pickupAmmoDefinitions, g_pickupTargetedDefinitions and g_pickupSpecialDefinitions) and returns the first nonzero handler result, clearing the given target from every actor's two lock-on slots after the g_pickupAmmoDefinitions handler. */
 

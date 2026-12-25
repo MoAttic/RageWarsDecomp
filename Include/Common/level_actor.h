@@ -54,7 +54,7 @@ struct LevelActor {
     void *animationMatrices; /* animation matrix buffer */
     s32 alternateAnimationMatrices;
     void *shadow; /* 0xBC */
-    u8 padC0[4];
+    void *displayList; /* 0xC0: display list of the instance */
     s32 resource; /* 0xC4 */
     s32 resourceKey; /* 0xC8 */
     s32 animationKey; /* 0xCC */
@@ -76,7 +76,9 @@ struct LevelActor {
     s8 animationChanged; /* 0x10F */
     u8 pad110[8];
     s32 animationReference; /* Gastate_ResetAnimationReference */
-    u8 pad11C[0x138 - 0x11C];
+    u8 pad11C[0x12C - 0x11C];
+    struct Player *projectileOwner; /* 0x12C: the player that fired a projectile actor */
+    u8 pad130[0x138 - 0x130];
     u8 state138;
     u8 state139;
     u8 shadowAlpha; /* 0x13A */
@@ -84,10 +86,11 @@ struct LevelActor {
     u8 pad13C[4];
     Shared_ParticleLighting lighting[2]; /* 0x140 */
     s32 behaviorFlags; /* 0x170 */
-    s32 active; /* 0x174 */
+    union { s32 active; s32 actorHealth; }; /* 0x174: a player mirrors its remaining health here, 8 fractional bits */
     u8 pad178[4];
     s32 mask;
-    u8 pad180[0x20];
+    u8 pad180[0x1C];
+    struct AiBehaviourTable *animationTable; /* 0x19C: weapon part animation table */
     union { s32 collisionEnabled; struct ActorCollisionResource *collisionResource; }; /* 0x1A0 */
     union { u8 aiMode; s8 animationMarker; };
     s8 animationState; /* 0x1A5 */
@@ -98,7 +101,7 @@ struct LevelActor {
     CVector3 referencePosition; /* 0x1C4: reset alongside position0 for menu rendering */
     u8 pad1D0[4];
     f32 holdTime; /* 0x1D4 */
-    void *controller; /* 0x1D8: linked actor */
+    union { void *controller; struct Player *linkedPlayer; }; /* 0x1D8: linked actor, or the player a damage source links to */
     u8 pad1DC[0x14];
     char *lockOn; /* 0x1F0 */
     u16 *previousModel; /* 0x1F4: the model the actor stood on before its last move */
@@ -108,7 +111,7 @@ struct LevelActor {
     u8 pad210[0x238 - 0x210];
     union { s16 animationType; u16 typeId; }; /* +0x238: Barrel_GetFacingSide tests the active animation */
     s8 lean; /* 0x23A */
-    u8 updateCount; /* 0x23B */
+    union { u8 updateCount; s8 busy; }; /* 0x23B: the weapon part reads it signed as a busy flag */
     s32 actionReady; /* 0x23C */
     u8 pad240[8];
     CVector3 attachmentPosition; /* 0x248: Ghot attachment world point, particle steering target */
@@ -122,13 +125,19 @@ struct LevelActor {
     void (*contactCallback)(void *, void *, struct CollisionInfo *); /* 0x284 */
     void (*projectileContactCallback)(struct LevelActor *, s32 *, void *); /* 0x288 */
     void (*controllerUpdate)(void *, void *); /* 0x28C */
-    void *table290;
+    union { void *table290; s32 weaponAnimationCount; }; /* 0x290 */
     union { f32 pitch; s32 pitchActive; }; /* 0x294 */
-    u8 pad298[0xC];
+    f32 weaponSpin; /* 0x298: weapon state spin */
+    u8 pad29C[8];
     f32 restPitch; /* 0x2A4 */
-    u8 pad2A8[4];
+    s32 weaponReset; /* 0x2A8: weapon state reset word */
     s32 gear; /* player actor offset 0x594 */
-    u8 pad2B0[0x30];
+    u8 pad2B0[4];
+    s32 effectResetFlag; /* 0x2B4: owned effect completion requests a reset */
+    f32 charge; /* 0x2B8 */
+    s32 ammoRewardType; /* 0x2BC: ammo granted when the owned effect finishes */
+    s32 ammoRewardAmount; /* 0x2C0 */
+    u8 pad2C4[0x2E0 - 0x2C4];
     s32 renderFlags; /* 0x2E0 */
     s32 flags2E4;
 };

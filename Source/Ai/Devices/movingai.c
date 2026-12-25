@@ -1065,7 +1065,7 @@ void Triggered_InitializeMotionState(void *object, void *state)
     motionState->openTimer = 0;
     motionState->progress = scaled;
     if (motionResource->motion.flags & 4) {
-        actor->weaponFlags = actor->weaponFlags & ~0x2000;
+        actor->actorParts[0].flags = actor->actorParts[0].flags & ~0x2000;
     }
 }
 
@@ -1086,7 +1086,7 @@ void Triggered_ResetMotionState(void *object, void *state) {
         Actor_RequestActorState(player, motionState, 4);
     }
     if (Rumble_TestActorStateBit(&g_world, player) == 0) {
-        player->weaponFlags &= ~0x100;
+        player->actorParts[0].flags &= ~0x100;
     }
 }
 

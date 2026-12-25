@@ -672,7 +672,7 @@ void Player_UpdateHealthRegeneration(Player *player) {
             limitedHealth = regenValue;
         }
         newHealth = limitedHealth;
-        player->health = newHealth; player->actorParts[0].active = newHealth; player->mirroredHealth =
+        player->health = newHealth; player->actorParts[0].active = newHealth; player->actorParts[1].active =
             player->health;
         return;
     }
@@ -814,7 +814,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
   }
   enable = 0;
   player->actorParts[0].controller = player;
-  player->self = player;
+  player->actorParts[1].controller = player;
   if ((player->movementFlags & 0x1000) && (game->local == 0))
   {
     enable = (game - 1)->flags == 0;
@@ -855,7 +855,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
   Playerai_UpdateDamageTimers(player);
   Playerai_UpdateReactionReserve(player);
   Playerai_UpdateDelayedDamage(player);
-  actor->weaponFlags &= ~0x20000;
+  actor->actorParts[0].flags &= ~0x20000;
   if (human && (player->cooldown <= 0.0f))
   {
     Gobjinst_UpdateActorRootDisplacement(actor);
@@ -1125,13 +1125,13 @@ void Player_UpdateBodyMovementAndActions(Player *player)
     before = InstHdr_FindActorModelEntry(actor);
     if (player->respawnHealth != 0)
     {
-      actor->weaponFlags |= 0x10000;
+      actor->actorParts[0].flags |= 0x10000;
       if (player->cooldown > 0.0f)
       {
         player->previousPosition = player->pos;
       }
       hit = Unicol_MoveActorWithCollision(actor, player->previousPosition, stateFlags);
-      actor->weaponFlags &= ~0x10000;
+      actor->actorParts[0].flags &= ~0x10000;
     }
     else
     {
@@ -1300,20 +1300,20 @@ void Player_UpdateBodyMovementAndActions(Player *player)
     {
       flag = first;
     }
-    if (actor->animationDone != 0)
+    if (actor->actorParts[0].animationPending != 0)
     {
-      if (actor->anim == low)
+      if (actor->actorParts[0].animation == low)
       {
         if (Graphu64_RandomFloat(100.0f) < 0.4f)
         {
           Gobjinst_RequestAnimationIndex(actor, flag, 0);
-          actor->animationDone = 0;
+          actor->actorParts[0].animationPending = 0;
         }
       }
       else
       {
         Gobjinst_RequestAnimationIndex(actor, low, 0);
-        actor->animationDone = 0;
+        actor->actorParts[0].animationPending = 0;
       }
     }
   }
@@ -1321,11 +1321,11 @@ void Player_UpdateBodyMovementAndActions(Player *player)
   {
     Gobjinst_UpdateActorGroundRotation(actor);
   }
-  (*(Shared_Emitter *)&player->weaponModel).pos = player->pos;
-  (*(Shared_Emitter *)&player->weaponModel).model = player->model14;
-  (*(Shared_Emitter *)&player->weaponModel).reservedFloat = player->emitterFloat;
-  (*(Shared_Emitter *)&player->weaponModel).yaw = player->heading;
-  (*(Shared_Emitter *)&player->weaponModel).rotation = (*(Shared_Quad *)&player->orientation);
+  (*(Shared_Emitter *)&player->actorParts[1]).pos = player->pos;
+  (*(Shared_Emitter *)&player->actorParts[1]).model = player->model14;
+  (*(Shared_Emitter *)&player->actorParts[1]).reservedFloat = player->emitterFloat;
+  (*(Shared_Emitter *)&player->actorParts[1]).yaw = player->heading;
+  (*(Shared_Emitter *)&player->actorParts[1]).rotation = (*(Shared_Quad *)&player->orientation);
   player->requestedPosition = player->pos;
   if ((g_gameSettings.flags & 8) || ((g_gameSettings.counters.enabled != 0) && (player->profile->enabled != 0)))
   {
@@ -1363,8 +1363,8 @@ void Player_UpdateBodyMovementAndActions(Player *player)
       player->pendingBonus = count - drain;
     }
   }
-  TeamSelect_UpdateDraftPanel((CBarrel *)&player->weaponBusy, player, &player->weaponSelectionContext);
-  Cteamselect_UpdateTeamWheel(&player->teamWheel, player, &player->weaponSelectionContext);
+  TeamSelect_UpdateDraftPanel((CBarrel *)&player->weaponBusy, player, &player->actorParts[1].behaviorFlags);
+  Cteamselect_UpdateTeamWheel(&player->teamWheel, player, &player->actorParts[1].behaviorFlags);
   if (player->selectedAction == 0)
   {
     player->states = (void *)&g_playerSpecialAnimationTable;
@@ -1379,7 +1379,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
     player->cooldown -= g_frameElapsedTime;
     if (player->cooldown <= 0.0f)
     {
-      player->weaponFlags |= 0x1000000;
+      player->actorParts[0].flags |= 0x1000000;
     }
   }
   if (player->impulse > 0.0f)
@@ -1413,10 +1413,10 @@ void Player_UpdateBodyMovementAndActions(Player *player)
       offset = 23;
     }
   }
-  ((void (*)(void *, void *, s32, s32))Scene_ChangeInstanceModel)(&g_world, &(*(Shared_Emitter *)&player->weaponModel),
+  ((void (*)(void *, void *, s32, s32))Scene_ChangeInstanceModel)(&g_world, &(*(Shared_Emitter *)&player->actorParts[1]),
       ((WeaponInfo *)g_weaponInfoByType[player->selectedAction])->model + offset,
-      player->weaponAnimationTable->defaultAnimation);
-  if (!(player->weaponFlags & 0x400))
+      player->actorParts[1].animationTable->defaultAnimation);
+  if (!(player->actorParts[0].flags & 0x400))
   {
     player->secondEffectId = player->animation;
   }
@@ -1567,7 +1567,7 @@ s32 Player_SetPlayerState(Player *player, void *stateContext, s32 state) {
     player->previous = player->pose;
     player->flags660 = player->sequenceFlags;
     player->pose = state;
-    player->weaponFlags &= ~0x800000;
+    player->actorParts[0].flags &= ~0x800000;
     enter = player->states13B4[state].enter;
     if (enter != 0) {
         enter(player, stateContext);
@@ -1668,14 +1668,14 @@ s32 Player_HasAmmoForMode(void *object, s32 weaponNumber)
     s16 *condition;
 
     definition = g_weaponInfoByType[weapon];
-    if (player->gear == 1) {
+    if (player->actorParts[1].gear == 1) {
         condition = definition->weaponClass;
     } else {
         condition = definition->alternateClass;
     }
     slot = condition != 0 ? condition[0] : -1;
     if (slot != -1) {
-        if (player->gear == 2) {
+        if (player->actorParts[1].gear == 2) {
             switch (weapon) {
             default: {
                 s16 *alternate = ((WeaponInfo *)g_weaponInfoByType[weapon])->alternateClass;
@@ -1690,7 +1690,7 @@ s32 Player_HasAmmoForMode(void *object, s32 weaponNumber)
                 return player->ammo[slot] >= 25;
             }
         }
-        if (player->gear == 1) {
+        if (player->actorParts[1].gear == 1) {
             switch (weapon) {
             default: {
                 s16 *primary = ((WeaponInfo *)g_weaponInfoByType[weapon])->weaponClass;

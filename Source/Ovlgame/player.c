@@ -394,7 +394,7 @@ void Player_ResetRespawnedPlayer(struct RespawnPlayer *player) {
         } else {
             player->record.health = 25600;
         }
-        player->record.actorHealth = player->record.health;
+        player->record.actorParts[0].actorHealth = player->record.health;
     }
     player->record.damageCooldown = g_respawnPlayerInitialBob;
     Playerai_InitializeMovementAndAim(player);
@@ -494,7 +494,7 @@ void Player_UpdateRunEndPlayer(struct Player *player)
 
         if ((game->controllerMode == 1 || game->controllerMode == 4) && player->computer == 0) {
             if (player->countdown <= 0) {
-                if (game->local && player->animationDone == 0 && player->profile->bonus == 0) {
+                if (game->local && player->actorParts[0].animationPending == 0 && player->profile->bonus == 0) {
                     return;
                 }
                 Player_SetPlayerState(player, player, 18);
@@ -804,7 +804,7 @@ void Player_InitializePlayerFromRecord(char *player, s32 slot, struct Shared_Pla
 void Player_ActivatePlayerAtSpawn(struct PlayerSpawnActivationActor *actor, s32 character) {
     actor->player.profile->loadFlagFirst = 1;
     Player_ResetPlayerForRound(actor, character, 1);
-    Actor_RequestActorState((void *)&actor->player.actorParts[1], (void *)&actor->player.weaponSelectionContext, 2);
+    Actor_RequestActorState((void *)&actor->player.actorParts[1], (void *)&actor->player.actorParts[1].behaviorFlags, 2);
     Player_PlacePlayerAtSpawnPoint(actor, g_gameSession.selector, 0, 1);
 }
 

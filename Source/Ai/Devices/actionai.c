@@ -137,8 +137,8 @@ void Action_UpdateBreakableProximity(u8 *self, u8 *hit) {
     }
     if (((ActorMotionState *)hit)->actionPending != 0) {
         if (*(u32 *)state & 2) {
-            clearedFlags = ((Player *)self)->weaponFlags & ~0x2000;
-            ((Player *)self)->weaponFlags = clearedFlags & ~0x100;
+            clearedFlags = ((Player *)self)->actorParts[0].flags & ~0x2000;
+            ((Player *)self)->actorParts[0].flags = clearedFlags & ~0x100;
         }
         if (((ActorMotionState *)hit)->remainingCount != 0) {
             Actor_RequestActorState(self, hit, 0);
@@ -173,7 +173,7 @@ s32 Action_ShowTriggerMessage(struct NavigationPlatform *object, ActorMotionStat
     if (record->soundEnabled == 0) goto out1;
     if (guard->mode != 0) goto out1;
     if (((Player *)player)->kind != 1) goto out1;
-    if ((((Player *)player)->weaponFlags & 0x300000) == 0) goto out1;
+    if ((((Player *)player)->actorParts[0].flags & 0x300000) == 0) goto out1;
     index = record->soundIndex;
     parent = (Player *)((Player *)player)->actorParts[0].controller;
     if (index != 0) {
@@ -262,12 +262,12 @@ void Action_ActivateBreakableState(Player *actor, void *state) {
         Actor_RequestActorState(actor, state, 1);
         switch (actor->objectId) {
         case 1612:
-            flags = actor->weaponFlags & ~0x2000;
-            actor->weaponFlags = flags & ~0x100;
+            flags = actor->actorParts[0].flags & ~0x2000;
+            actor->actorParts[0].flags = flags & ~0x100;
             break;
         case 1611:
         case 1614:
-            actor->weaponFlags &= 0xF7FFFFFF;
+            actor->actorParts[0].flags &= 0xF7FFFFFF;
             break;
         }
     } else {

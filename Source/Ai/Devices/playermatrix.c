@@ -49,11 +49,11 @@ void PlayerMatrix_UpdateTriggeredMotion(Player *mover, ActorMotionState *rider) 
     ActorMotionDefinition *body = &resource->motion;
 
     if (Rumble_TestActorStateBit(&g_world, mover) == 0) {
-        mover->weaponFlags &= ~0x10000;
-        mover->weaponFlags &= ~0x100;
+        mover->actorParts[0].flags &= ~0x10000;
+        mover->actorParts[0].flags &= ~0x100;
         return;
     }
-    mover->weaponFlags |= 0x10000;
+    mover->actorParts[0].flags |= 0x10000;
     if (rider->hooks != 0 && rider->hooks->onStep != 0) {
         rider->hooks->onStep(mover, rider);
     }
@@ -358,7 +358,7 @@ void PlayerMatrix_DisableEventActor(void *event) {
  */
 void PlayerMatrix_EnableCollisionFlags(void *object) {
     Player *player = object;
-    player->weaponFlags |= 0x2100;
+    player->actorParts[0].flags |= 0x2100;
 }
 
 /**
@@ -382,7 +382,7 @@ void PlayerMatrix_MarkOpenAndResetTimer(LevelActor *actor, ActorMotionState *mot
 void PlayerMatrix_MarkCloseRequested(char *object, unsigned int *flags) {
     Player *actor = (void *)object;
     *flags |= 0x20000;
-    actor->weaponFlags |= 0x2100;
+    actor->actorParts[0].flags |= 0x2100;
 }
 
 
@@ -396,8 +396,8 @@ s32 PlayerMatrix_ClearCollisionBit(void *player) {
     Player *actor = player;
     s32 updatedFlags;
 
-    updatedFlags = actor->weaponFlags & ~0x2000;
-    actor->weaponFlags = updatedFlags;
+    updatedFlags = actor->actorParts[0].flags & ~0x2000;
+    actor->actorParts[0].flags = updatedFlags;
     return updatedFlags;
 }
 

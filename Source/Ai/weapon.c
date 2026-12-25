@@ -41,7 +41,7 @@
  */
 void Weapon_SpawnTargetPlayerFireEffect(void *aiTarget, s32 behaviorFlags, s32 effect) {
     AiTarget *target = aiTarget;
-    Playerai_DispatchWeaponFireEffect(target->record.linkedPlayer, effect);
+    Playerai_DispatchWeaponFireEffect(target->record.actorParts[0].linkedPlayer, effect);
 }
 
 /**
@@ -602,7 +602,7 @@ void Weapon_UpdateNormalFireAction(void *actor, WeaponFireState *attack) {
         ((Player *)weaponOwner)->weapon = Weaponai_FindNextUsableWeapon(weaponOwner);
     } else {
         attack->mode = 1;
-        if (Weaponai_TryRequestFiringState(actor, attack) == 0 && !(((Player *)actor)->weaponFlags & WEAPON_FLAG_HOLD_ACTION)) {
+        if (Weaponai_TryRequestFiringState(actor, attack) == 0 && !(((Player *)actor)->actorParts[0].flags & WEAPON_FLAG_HOLD_ACTION)) {
             Actor_RequestActorState(actor, attack, action);
         }
     }

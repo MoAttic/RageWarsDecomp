@@ -57,7 +57,7 @@ s32 Nav_CollectEnemyTargets(AiController *brain) {
  * @return 1 when accepted, otherwise 0.
  */
 s32 Nav_EvaluateAttackTarget(AiController *brain, s32 index) {
-    Player *target = brain->candidates[index]->record.linkedPlayer;
+    Player *target = brain->candidates[index]->record.actorParts[0].linkedPlayer;
     s32 accept = 0;
     s32 nearLimit, middleLimit, farLimit;
     s32 range;

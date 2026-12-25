@@ -101,9 +101,9 @@ void CCinema_EnterSequenceScene(void) {
         player = group->lead;
         if (player != 0) {
             Playerai_ResetControllerMotion(player);
-            player->weaponSpinStep = 0.0f;
-            player->weaponSpin = 0.0f;
-            player->weaponReset = 0;
+            player->actorParts[1].pitch = 0.0f;
+            player->actorParts[1].weaponSpin = 0.0f;
+            player->actorParts[1].weaponReset = 0;
         }
         Gsky_ActivateAllMessagePools(group->members);
         Rumble_FreeAllPoolNodes(&g_controllerRumblePool);

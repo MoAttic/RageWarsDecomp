@@ -190,7 +190,7 @@ void Portal_UpdateAlternatingActionBursts(AiController *controller, AiConfig *ai
     }
     {
         AiTarget *aiTarget = controller->target;
-        Player *targetPlayer = aiTarget->record.linkedPlayer;
+        Player *targetPlayer = aiTarget->record.actorParts[0].linkedPlayer;
         if (!(randomRangeOrAngleLimit < Barrel_GetSignedAngleToPoint(controller->player,
                                     targetPlayer->pos))) {
             controller->fireRequested = 1;
@@ -247,7 +247,7 @@ void Portal_UpdateCountedEffectAction(Brain *controller, AiConfig *config) {
         return;
     }
     controller->actionDuration -= 1;
-    target = (CloseAttackActor *)controller->target->linkedPlayer;
+    target = (CloseAttackActor *)controller->target->actorParts[0].linkedPlayer;
     Particle_AverageOwnerEffectPositions(&g_actorParticleEffectSystem[0], controller->player, &pos);
     range = g_alternatingActionTargetRange;
     pos.y = target->record.pos.y;
@@ -319,7 +319,7 @@ void Portal_UpdateMeterGatedActionBurst(void *object, void *settings) {
         controller->fireRequested = 1;
         controller->actionDuration += minus_one;
     } else {
-        record = controller->target->record.linkedPlayer;
+        record = controller->target->record.actorParts[0].linkedPlayer;
         distance = Barrel_GetSignedAngleToPoint(controller->player,
                                  record->pos);
         if (Portal_GetEngagementDistance(controller) < distance) {
@@ -401,7 +401,7 @@ void Portal_UpdateTimedActionBurst(void *controller, void *settings) {
         ((AiController *)controller)->fireRequested = 1;
         ((AiController *)controller)->actionDuration += minus_one;
     } else {
-        record = ((AiController *)controller)->target->record.linkedPlayer;
+        record = ((AiController *)controller)->target->record.actorParts[0].linkedPlayer;
         distance = Barrel_GetSignedAngleToPoint(((AiController *)controller)->player, record->pos);
         if (Portal_GetEngagementDistance(controller) < distance) {
             return;
@@ -448,7 +448,7 @@ void Portal_UpdateHeldActionBurst(void *controller, void *settings) {
         return;
     }
     brain->actionDelay = -1;
-    record = brain->target->record.linkedPlayer;
+    record = brain->target->record.actorParts[0].linkedPlayer;
     distance = Barrel_GetSignedAngleToPoint(brain->player, record->pos);
     if (Portal_GetEngagementDistance(controller) < distance) {
         brain->fireRequested = 1;
@@ -788,7 +788,7 @@ static __inline__ s32 navigationBlocked(Player *actor, CNavData *graph, s32 inde
     s32 mode, result;
     position = ((NavigationPoint *)navigationRecord(graph->points, index))->position;
     position.y += 61.44f;
-    if (actor->kind == 1 && (actor->weaponFlags & 0x300000)) {
+    if (actor->kind == 1 && (actor->actorParts[0].flags & 0x300000)) {
         query = g_portalAlternateCollisionQuery;
     } else {
         mode = Insthdr_GetModelCollisionFlag1(actor);

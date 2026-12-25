@@ -800,7 +800,7 @@ void Turret_DecreaseHealth(void *actor, Dest *state, CDamageInfo *damage) {
  * @hazard In team games linked is dereferenced without a NULL check.
  */
 int AI_DynTurretOpposingPlayer(Player *self, int trackerState, Player *target) {
-    Player *linked = self->linkedPlayer;
+    Player *linked = self->actorParts[0].linkedPlayer;
     if (linked == target || target->health == 0) {
         return 0;
     }

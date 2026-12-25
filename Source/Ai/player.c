@@ -655,7 +655,7 @@ void Player_ApplyPlayerDamage(void *player, void *attacker, s32 amount, s32 dama
         }
     }
     ((Player *)player)->actorParts[0].active = ((struct Player *)player)->health;
-    ((Player *)player)->mirroredHealth = ((struct Player *)player)->health;
+    ((Player *)player)->actorParts[1].active = ((struct Player *)player)->health;
     dead = ((struct Player *)player)->health == 0;
     if (dead != 0) {
         if (wasDead == 0) {
@@ -1057,7 +1057,7 @@ s32 Playerai_CanLockTarget(Player *attacker, NavActor *target) {
                 return 0;
             }
             if (!Weapons_TargetShielded(target)) {
-                return Cbarrel_TestTargetEyeObstruction(attacker, &attacker->motionState, target) == 0;
+                return Cbarrel_TestTargetEyeObstruction(attacker, &attacker->actorParts[0].behaviorFlags, target) == 0;
             }
             return 0;
         }
@@ -1070,7 +1070,7 @@ s32 Playerai_CanLockTarget(Player *attacker, NavActor *target) {
                 return 0;
             }
             if (target->actor.active != 0) {
-                return Cbarrel_TestTargetEyeObstruction(attacker, &attacker->motionState, target) == 0;
+                return Cbarrel_TestTargetEyeObstruction(attacker, &attacker->actorParts[0].behaviorFlags, target) == 0;
             }
             return 0;
         }
@@ -1078,7 +1078,7 @@ s32 Playerai_CanLockTarget(Player *attacker, NavActor *target) {
     switch (target->actor.definition->kind) {
     case 4:
         if (target->actor.active != 0) {
-            return Cbarrel_TestTargetEyeObstruction(attacker, &attacker->motionState, target) == 0;
+            return Cbarrel_TestTargetEyeObstruction(attacker, &attacker->actorParts[0].behaviorFlags, target) == 0;
         }
         return 0;
     case 0:
@@ -1396,7 +1396,7 @@ block_15:
     } else {
         player->player.aimPoint2 = desired;
     }
-    if (player->player.selectedAction == 1 && player->player.gear == 2) {
+    if (player->player.selectedAction == 1 && player->player.actorParts[1].gear == 2) {
         aimIcon = 710;
     } else {
         weapon = g_weaponInfoByType[player->player.selectedAction]; aimIcon = weapon->idleIcon;
@@ -1523,7 +1523,7 @@ block_15:
                     aimResult.xyz.y = aimResult.xyz.y + lockedTarget->eyeHeight;
                     aimResult.xyz.y += Gobjinst_GetActorHeight(lockedTarget) * g_playerAimTargetHeightScale;
                 }
-                if (player->player.selectedAction == 1 && player->player.gear == 2) {
+                if (player->player.selectedAction == 1 && player->player.actorParts[1].gear == 2) {
                     aimIcon = 711;
                 } else {
                     weapon = g_weaponInfoByType[player->player.selectedAction]; aimIcon = weapon->lockedIcon;
@@ -1620,19 +1620,19 @@ void Playerai_DrawAimHud(Player *player, void *view) {
     if (player->pose == 39) {
         return;
     }
-    if (player->gear == 2 && player->selectedAction == 3) {
+    if (player->actorParts[1].gear == 2 && player->selectedAction == 3) {
         return;
     }
     if (Tsmos_IsFrontendActive() != 0) {
         return;
     }
     if (player->aimModelResource == 730) {
-        if (player->gear == 1) {
+        if (player->actorParts[1].gear == 1) {
             if (player->objectId != g_playerSpecialModelIds[0] && player->objectId != g_playerSpecialModelIds[1]) {
                 player->aimModelResource = 751;
-                if ((u8) player->state48C - 2U < 2) {
+                if ((u8) player->actorParts[1].animationMarker - 2U < 2) {
                     player->timer = 0.0f;
-                } else if (player->busy != 0) {
+                } else if (player->actorParts[1].busy != 0) {
                     player->timer = 0.0f;
                 } else {
                     player->timer = 1.0f;
@@ -1640,11 +1640,11 @@ void Playerai_DrawAimHud(Player *player, void *view) {
             }
         } else if (player->objectId != g_playerSpecialModelIds[0] && player->objectId != g_playerSpecialModelIds[1]) {
             player->aimModelResource = 753;
-            if (player->selectedAction == 9 && player->charge > 0.0f) {
+            if (player->selectedAction == 9 && player->actorParts[1].charge > 0.0f) {
                 player->timer = 1.0f;
-            } else if (player->state48C == 11 || player->state48C == 3 || player->state48C == 2) {
+            } else if (player->actorParts[1].animationMarker == 11 || player->actorParts[1].animationMarker == 3 || player->actorParts[1].animationMarker == 2) {
                 player->timer = 0.0f;
-            } else if (player->busy != 0) {
+            } else if (player->actorParts[1].busy != 0) {
                 player->timer = 0.0f;
             } else {
                 player->timer = 1.0f;
@@ -2077,20 +2077,20 @@ void Player_UpdateStandingState(Player *player, Player *body) {
         Player_SetPlayerState(player, body, 3);
     }
     animate = 1;
-    if ((player->animation == 4400 || player->animation == 4405) && player->animationDone == 0) {
+    if ((player->animation == 4400 || player->animation == 4405) && player->actorParts[0].animationPending == 0) {
         animate = 0;
     }
-    if ((player->animation == 24150 || player->animation == 24158) && player->animationDone == 0) {
+    if ((player->animation == 24150 || player->animation == 24158) && player->actorParts[0].animationPending == 0) {
         animate = 0;
     }
-    if ((player->animation == 4000 || player->animation == 4100) && player->animationDone == 0) {
+    if ((player->animation == 4000 || player->animation == 4100) && player->actorParts[0].animationPending == 0) {
         animate = 0;
     }
     if (animate) {
         if (player->objectId == g_fragTagModelId) {
-            if (player->animation == 1 && 12.0f <= player->idleTime) {
+            if (player->animation == 1 && 12.0f <= player->actorParts[0].animationTime) {
                 player->animation = 2;
-            } else if (player->animation == 2 && 21.0f <= player->idleTime) {
+            } else if (player->animation == 2 && 21.0f <= player->actorParts[0].animationTime) {
                 player->animation = 1;
             } else if ((u32) (player->animation - 1) >= 2) {
                 player->animation = 1;
@@ -2188,14 +2188,14 @@ void Playerai_UpdateWalkingMovement(void *playerContext, void *bodyContext) {
         kind = player->objectId;
         if (kind == g_playerSpecialModelIds[2]) {
             if (player->animation == 2010
-                    && player->idleTime >= g_playerWalkAnimationSwapTime) player->animation =
+                    && player->actorParts[0].animationTime >= g_playerWalkAnimationSwapTime) player->animation =
                         2011; else player->animation = 2010;
             return;
         }
         if (kind == g_playerSpecialModelIds[0]) {
             currentFireAnimation = player->animation;
-            if (currentFireAnimation == 4000 && player->idleTime < g_playerWalkFireDurations[0]) return;
-            if (currentFireAnimation == 4100 && player->idleTime < g_playerWalkFireDurations[1]) return;
+            if (currentFireAnimation == 4000 && player->actorParts[0].animationTime < g_playerWalkFireDurations[0]) return;
+            if (currentFireAnimation == 4100 && player->actorParts[0].animationTime < g_playerWalkFireDurations[1]) return;
         }
         if (body->movementFlags & 0xC0000) {
             if (player->stick >= 0.0f) player->animation = 2610;
@@ -2215,11 +2215,11 @@ sideways:
                 if (player->animationTable != &g_playerSpecialAnimationTable) { player->animation = 2050; return; }
                 leftStrafeAnimation = player->animation;
                 if ((u32)(leftStrafeAnimation - 24150) < 7U) {
-                    if (player->idleTime >= g_playerWalkFireDurations[2]) player->animation = 24107;
+                    if (player->actorParts[0].animationTime >= g_playerWalkFireDurations[2]) player->animation = 24107;
                     return;
                 }
                 if (leftStrafeAnimation == 24158) {
-                    if (player->idleTime >= g_playerWalkFireDurations[3]) player->animation = 24107;
+                    if (player->actorParts[0].animationTime >= g_playerWalkFireDurations[3]) player->animation = 24107;
                     return;
                 }
                 player->animation = 24107;
@@ -2227,11 +2227,11 @@ sideways:
                 if (player->animationTable != &g_playerSpecialAnimationTable) { player->animation = 2060; return; }
                 rightStrafeAnimation = player->animation;
                 if ((u32)(rightStrafeAnimation - 24150) < 7U) {
-                    if (player->idleTime >= g_playerWalkFireDurations[4]) player->animation = 24108;
+                    if (player->actorParts[0].animationTime >= g_playerWalkFireDurations[4]) player->animation = 24108;
                     return;
                 }
                 if (rightStrafeAnimation == 24158) {
-                    if (player->idleTime >= g_playerWalkFireDurations[5]) player->animation = 24108;
+                    if (player->actorParts[0].animationTime >= g_playerWalkFireDurations[5]) player->animation = 24108;
                     return;
                 }
                 player->animation = 24108;
@@ -2242,11 +2242,11 @@ forward:
                 if (player->animationTable != &g_playerSpecialAnimationTable) { player->animation = 2010; return; }
                 forwardAnimation = player->animation;
                 if ((u32)(forwardAnimation - 24150) < 9U) {
-                    if (player->idleTime >= g_playerWalkFireDurations[6]) player->animation = 24105;
+                    if (player->actorParts[0].animationTime >= g_playerWalkFireDurations[6]) player->animation = 24105;
                     return;
                 }
                 if (forwardAnimation == 24158) {
-                    if (player->idleTime >= g_playerWalkFireDurations[7]) player->animation = 24105;
+                    if (player->actorParts[0].animationTime >= g_playerWalkFireDurations[7]) player->animation = 24105;
                     return;
                 }
                 player->animation = 24105;
@@ -2254,7 +2254,7 @@ forward:
                 if (player->animationTable != &g_playerSpecialAnimationTable) { player->animation = 2015; return; }
                 backwardAnimation = player->animation;
                 if ((u32)(backwardAnimation - 24150) < 7U) {
-                    if (player->idleTime >= g_playerWalkFireDurations[8]) player->animation = 24106;
+                    if (player->actorParts[0].animationTime >= g_playerWalkFireDurations[8]) player->animation = 24106;
                     return;
                 }
                 nextAnimation = 24158;
@@ -2263,7 +2263,7 @@ forward:
                     player->animation = nextAnimation;
                 } else {
                     nextAnimation = 24106;
-                    if (player->idleTime >= g_playerWalkFireDurations[9]) player->animation = nextAnimation;
+                    if (player->actorParts[0].animationTime >= g_playerWalkFireDurations[9]) player->animation = nextAnimation;
                 }
             }
         }
@@ -2339,7 +2339,7 @@ void Player_UpdateWadingState(Player *player, Player *body) {
     if (!try_jump_Player_UpdateWadingState(player, body)) {
         idle = 0;
         if (player->animation == 4420) {
-            idle = player->animationDone == 0;
+            idle = player->actorParts[0].animationPending == 0;
         }
         if (player->objectId == g_fragTagModelId) {
             player->animation = 2210;
@@ -2405,7 +2405,7 @@ void Player_UpdateFloatingState(Player *player, Player *body) {
     }
     idle = 0;
     if (player->animation == 4420) {
-        idle = player->animationDone == 0;
+        idle = player->actorParts[0].animationPending == 0;
     }
     if (player->objectId == g_fragTagModelId) {
         player->animation = 2210;
@@ -2961,7 +2961,7 @@ void Playerai_UpdateHazardDamage(Player *player) {
         if (player->held->type == 1 && (player->held->flags & 0x300000)) {
             owner = player->held;
         }
-        player->weaponFlags &= ~0x800000;
+        player->actorParts[0].flags &= ~0x800000;
         Player_SetPlayerState(player, player, 2);
         if (owner->options & 0x200) {
             Barrel_FillDamagePacket(&hit, player->held, 0x30200, 25.599998f, 128, 0);
@@ -3351,7 +3351,7 @@ void Playerai_ApplyStun(Player *player, f32 amount) {
             player->overlay = 0;
             player->overlayState = 0;
         }
-        player->weaponFlags &= ~0x01000000;
+        player->actorParts[0].flags &= ~0x01000000;
         if (player->view5DC != 0) {
             if (player->view5DC->flash == 0) {
                 Gsky_StartFade(player->view5DC, 128, 0, 0, 250, (u8) (u32) Graphu64_RandomFloat(7.5f), 0,
@@ -3655,21 +3655,21 @@ void Playerai_CreditDamageSource(Player *damagedPlayer, TransientPlayerDamagePac
         sourceKind = damageSource->kind;
         if (sourceKind != 1) {
             if (sourceKind == 2) {
-                projectileOwner = damageSource->projectileOwner;
+                projectileOwner = damageSource->actorParts[0].projectileOwner;
                 if ((projectileOwner != 0) && (projectileOwner->kind == 1)) {
-                    if (projectileOwner->weaponFlags & 0x300000) {
+                    if (projectileOwner->actorParts[0].flags & 0x300000) {
                         creditedPlayer = projectileOwner;
                         if (creditedPlayer == damagedPlayer) {
                             damagePacket->amount =
                                 (s32) ((f32) damagePacket->amount * g_playerDamageFixedPointScale * g_playerDamageBaseScale * g_playerDamageDifficultyScale);
                         }
                     } else if (projectileOwner->objectId == 1036) {
-                        creditedPlayer = projectileOwner->linkedPlayer;
+                        creditedPlayer = projectileOwner->actorParts[0].linkedPlayer;
                     }
                 }
             }
-        } else if (damageSource->weaponFlags & 0x300000) {
-            creditedPlayer = damageSource->linkedPlayer;
+        } else if (damageSource->actorParts[0].flags & 0x300000) {
+            creditedPlayer = damageSource->actorParts[0].linkedPlayer;
         }
     } else {
         creditedPlayer = damagedPlayer;
@@ -4347,7 +4347,7 @@ f32 Playerai_GetSequenceFade(Player *rampState) {
  */
 s32 Playerai_GetWeaponFireMode(AimPlayer *aimPlayer, s32 weaponId) {
     void *weaponInfo = g_weaponInfoByType[weaponId];
-    if (aimPlayer->player.gear == 1) {
+    if (aimPlayer->player.actorParts[1].gear == 1) {
         return (s32)((WeaponInfo *)weaponInfo)->weaponClass;
     }
     return (s32)((WeaponInfo *)weaponInfo)->alternateClass;
@@ -4366,7 +4366,7 @@ s32 Playerai_GetWeaponClassId(Player *player, s32 weaponId) {
     WeaponInfo *weaponDefinition;
 
     weaponDefinition = g_weaponInfoByType[weaponId];
-    if (player->gear == 1) {
+    if (player->actorParts[1].gear == 1) {
         selectedClassEntry = weaponDefinition->weaponClass;
     } else {
         selectedClassEntry = weaponDefinition->alternateClass;
@@ -4394,7 +4394,7 @@ s32 Playerai_GetWeaponAmmo(void *actor, s32 weaponId) {
         return -1;
     }
     weapon = g_weaponInfoByType[weaponId];
-    if (((Player *)actor)->gear == 1) {
+    if (((Player *)actor)->actorParts[1].gear == 1) {
         selectedClassEntry = weapon->weaponClass;
     } else {
         selectedClassEntry = weapon->alternateClass;
@@ -4423,7 +4423,7 @@ s32 Playerai_GetSelectedAmmoIcon(void *player) {
     WeaponInfo *weapon;
 
     weapon = g_weaponInfoByType[((Player *)player)->selectedAction];
-    if (((Player *)player)->gear == 1) {
+    if (((Player *)player)->actorParts[1].gear == 1) {
         selectedClassEntry = weapon->weaponClass;
     } else {
         selectedClassEntry = weapon->alternateClass;
@@ -5215,9 +5215,9 @@ void Playerai_UpdateHeldWeaponModel(Player *actor) {
     }
     modelOffset = (g_playerWeaponClassMode == 1) ? 0 : 23;
 after:
-    ((void (*)(void *, void *, s32, s32))Scene_ChangeInstanceModel)(&g_world, &actor->weaponModel,
+    ((void (*)(void *, void *, s32, s32))Scene_ChangeInstanceModel)(&g_world, &actor->actorParts[1],
         ((WeaponInfo *)g_weaponInfoByType[actor->selectedAction])->model + modelOffset,
-        actor->weaponAnimationTable->defaultAnimation);
+        actor->actorParts[1].animationTable->defaultAnimation);
 }
 
 /**
@@ -6305,7 +6305,7 @@ void Player_UpdateFloatPose(void *playerState, LevelActor *actor) {
     Player_UpdateFlyingThrustAndBoost(player, actor, &g_playerFloatMovementParameters);
     busy = 0;
     if (player->animation == 4420) {
-        busy = player->animationDone == 0;
+        busy = player->actorParts[0].animationPending == 0;
     }
     if (player->objectId == g_fragTagModelId) {
         player->animation = 2210;
@@ -6430,10 +6430,10 @@ void Player_EmptyHandlerAfterResetStunAndReleaseHandles_de(void) {
  */
 void Player_ResetStunFlags(void *actorState) {
     Player *actor = actorState;
-    actor->weaponFlags &= 0xFF7FFFFF;
+    actor->actorParts[0].flags &= 0xFF7FFFFF;
     actor->cooldown = 0;
     actor->idleAnimationState = 0;
-    actor->weaponFlags |= 0x01000000;
+    actor->actorParts[0].flags |= 0x01000000;
 }
 
 /**
@@ -6460,15 +6460,15 @@ void Playerai_BeginRoundEndWait(Player *widget) {
 
     widget->roundEndWait = 0;
     Player_ReleaseObjectHandles((s32) widget);
-    clearedActorFlags = widget->weaponFlags & 0xFF7FFFFF;
-    widget->weaponFlags = clearedActorFlags;
+    clearedActorFlags = widget->actorParts[0].flags & 0xFF7FFFFF;
+    widget->actorParts[0].flags = clearedActorFlags;
     widget->actorMotionWords[0] = 0;
     widget->actorMotionWords[1] = 0;
     widget->actorMotionWords[2] = 0;
     widget->cooldown = 0.0f;
-    widget->weaponFlags = clearedActorFlags | 0x01000000;
+    widget->actorParts[0].flags = clearedActorFlags | 0x01000000;
     widget->idleAnimationState = 0;
-    widget->weaponFlags = clearedActorFlags | 0x01000000;
+    widget->actorParts[0].flags = clearedActorFlags | 0x01000000;
     if (widget->animationTable == &g_playerSpecialAnimationTable) {
         widget->animation = 24100;
     } else {
@@ -6488,13 +6488,13 @@ void Playerai_UpdateRoundEndWait(Player *player) {
     f32 waitLimit;
     CGameStatus *mode;
 
-    player->weaponFlags &= 0xFF7FFFFF;
+    player->actorParts[0].flags &= 0xFF7FFFFF;
     player->actorMotionWords[0] = 0;
     player->actorMotionWords[1] = 0;
     player->actorMotionWords[2] = 0;
     player->cooldown = 0.0f;
     player->idleAnimationState = 0;
-    player->weaponFlags |= 0x01000000;
+    player->actorParts[0].flags |= 0x01000000;
     if (player->animationTable == &g_playerSpecialAnimationTable) {
         player->animation = 24100;
     } else {
@@ -7252,7 +7252,7 @@ void Playerai_SelectMovementAnimation(Player *object) {
     float value;
 
     if (object->animation == 4420) {
-        suppress = object->animationDone == 0;
+        suppress = object->actorParts[0].animationPending == 0;
     }
     if (object->objectId == g_fragTagModelId) {
         object->animation = 2210;
@@ -7313,15 +7313,15 @@ void Playerai_UpdateStoredRunEndPlayer(void) {
 void Playerai_ResetMotionAndSelectIdleAnimation(Player *player)
 {
   s32 clearedActorFlags;
-  clearedActorFlags = player->weaponFlags & 0xFF7FFFFF;
-  player->weaponFlags = clearedActorFlags;
+  clearedActorFlags = player->actorParts[0].flags & 0xFF7FFFFF;
+  player->actorParts[0].flags = clearedActorFlags;
   player->actorMotionWords[0] = 0;
   player->actorMotionWords[1] = 0;
   player->actorMotionWords[2] = 0;
   player->cooldown = 0.0f;
-  player->weaponFlags = clearedActorFlags | 0x01000000;
+  player->actorParts[0].flags = clearedActorFlags | 0x01000000;
   player->idleAnimationState = 0;
-  player->weaponFlags = clearedActorFlags | 0x01000000;
+  player->actorParts[0].flags = clearedActorFlags | 0x01000000;
   if (player->animationTable == (&g_playerSpecialAnimationTable))
   {
     player->animation = 24100;

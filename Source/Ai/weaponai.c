@@ -34,7 +34,7 @@ void Weaponai_DrawRedMarkerQuad(void *object, void *drawContext) {
     MarkerActor *actor = object;
     MarkerNode *node;
     s32 red, alpha;
-    node = (MarkerNode *)actor->record.linkedPlayer;
+    node = (MarkerNode *)actor->record.actorParts[0].linkedPlayer;
     if (node->record.overlayState) {
         gSPMatrix(g_displayListCursor++, (uintptr_t)&node->record.beams[g_lightingBufferIndex], G_MTX_LOAD);
         gDPPipeSync(g_displayListCursor++);
@@ -564,7 +564,7 @@ void Weaponai_UpdateAlternateFire(void *actor, void *attack) {
             if (info->flags & 0x20) player->chargeEnabled = 0;
         }
     }
-    if (Weaponai_TryRequestFiringState(actor, attack) == 0 && !(((AiTarget *)actor)->record.weaponFlags & 0x400)) {
+    if (Weaponai_TryRequestFiringState(actor, attack) == 0 && !(((AiTarget *)actor)->record.actorParts[0].flags & 0x400)) {
         Actor_RequestActorState(actor, attack, action);
     }
 }
@@ -1772,7 +1772,7 @@ void Weaponai_UpdateHeldFire(Shared_Actor *actor, WeaponFireState *attack) {
                 Playerai_StopSecondaryAttachedSound(state);
                 SoundElement_PlaySoundAtPosition(1120, state->pos, &state->pos, -1);
             }
-            if (state->selectedAction == 3 && can_fire_Weaponai_UpdateForceMarkerTrigger((char *)state, &k_heldFireLockedNoticeScale) != 0 && state->gear == 2) {
+            if (state->selectedAction == 3 && can_fire_Weaponai_UpdateForceMarkerTrigger((char *)state, &k_heldFireLockedNoticeScale) != 0 && state->actorParts[1].gear == 2) {
                 Actor_RequestActorState(actor, attack, 11);
                 Playerai_BeginHeldAlternateFire(state);
             } else {
