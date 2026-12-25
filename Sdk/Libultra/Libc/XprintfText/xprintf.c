@@ -34,6 +34,15 @@ extern const char g_libcZeroPaddingText[];
         } \
     }
 extern unsigned int g_printfFlagBits[];
+
+/**
+ * Formats a printf style string and hands the text to an output callback piece by piece.
+ * @param prout writes a piece and returns the next argument for itself, or 0 to stop
+ * @param arg first argument given to prout
+ * @param fmt format string
+ * @param ap values the format consumes
+ * @return the number of characters written
+ */
 s32 _Printf(void *(*prout)(void *, const char *, s32), void *arg, const char *fmt, va_list ap) {
     _Pft x;
     x.nchar = 0;
