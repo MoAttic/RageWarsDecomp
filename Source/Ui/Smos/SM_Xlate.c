@@ -101,20 +101,20 @@ void SmXlate_SwitchScreen(s32 index) {
     if (previousScreenIndex >= 0) {
         search_bound = previousScreenIndex;
         screenCursor = (void *)screens;
-loop_4:
+scanNextScreen:
         screenSearchIndex += 1;
         if (screenCursor->owner == index) {
-            goto block_found_trampoline;
+            goto screenIsStacked;
         }
         screenCursor++;
         if (search_bound >= screenSearchIndex) {
-            goto loop_4;
+            goto scanNextScreen;
         }
     }
     screenFound = 0;
-block_search_check:
+checkScreenStacked:
     if (screenFound == 0) {
-        goto block_not_found;
+        goto openNewScreen;
     }
     {
         menuScreenOwnerResult = GetMenuScreenOwner();
@@ -154,7 +154,7 @@ block_search_check:
 
                 load_flag = 1;
                 current = g_screenManager->current;
-loop_18:
+popModalScreens:
                 if ((((u16) currentDefinition->widget.flags >> 12) & 1) == load_flag) {
                     currentScreenIndex = --g_screenManager->current;
                     g_screenManager->lowIndex = currentScreenIndex;
@@ -171,14 +171,14 @@ loop_18:
                     g_screenManager->cacheCount = 0;
                     currentDefinition = parentDefinition;
                     SmSmngr_InitializeCurrentScreen();
-                    goto loop_18;
+                    goto popModalScreens;
                 }
                 g_screenManager->current = current;
             }
-            goto block_78;
-block_found_trampoline:
+            goto markScreenChanged;
+screenIsStacked:
             screenFound = 1;
-            goto block_search_check;
+            goto checkScreenStacked;
         } else {
             currentDefinition = g_screenManager->screens[g_screenManager->current].primary;
             g_screenManager->cacheCount = 0;
@@ -192,21 +192,21 @@ block_found_trampoline:
                     if (callback_status == 1) {
                         refreshFocus = 0;
                         g_screenManager->handled = handled;
-                        goto after_found_callback;
+                        goto finishStackedSwitch;
                     }
                     g_screenManager->handled = handled;
                 }
                 DispatchCurrentScreenEvent(1, 3591, 0, 0, 0);
-                goto block_27;
+                goto clearRefreshFocus;
             } else {
-block_27:
+clearRefreshFocus:
                 refreshFocus = 0;
             }
         }
-after_found_callback:
-        goto block_78;
+finishStackedSwitch:
+        goto markScreenChanged;
     }
-block_not_found:
+openNewScreen:
     Node_AcquireArchiveEntry(index);
     if (((u16) (((Shared_MenuDefinition *)(Node_GetScreenData(index)))->widget.flags) >> 12) & 1) {
         focus = g_screenManager->screens[g_screenManager->current].focus;
@@ -270,13 +270,13 @@ after_e06:
                 callback_status = g_screenManager->handled;
                 if (callback_status == 1) {
                     g_screenManager->handled = savedPushReadyHandled;
-                    goto block_78;
+                    goto markScreenChanged;
                 }
                 g_screenManager->handled = savedPushReadyHandled;
             }
             DispatchCurrentScreenEvent(1, 3591, 0, 0, 0);
         }
-        goto block_78;
+        goto markScreenChanged;
     }
     if (g_screenManager->current != -1) {
         pushBeginCallback = g_screenManager->callback;
@@ -389,7 +389,7 @@ after_e07_second:
         g_screenManager->cacheCount = 0;
         return;
     }
-block_78:
+markScreenChanged:
     transition_state = &g_screenManager->screenChangePending;
     *transition_state = 1;
     while (refreshFocus != 0) {

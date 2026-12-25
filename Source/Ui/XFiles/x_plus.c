@@ -641,7 +641,7 @@ u8 *XPlus_CopyStringBounded(u8 *destination, u8 *source, s32 count) {
     remaining = count;
     start = destCursor;
     if (remaining != 0) {
-    loop_1:
+    copyNextCharacter:
         c = *sourceCursor;
         sourceCursor += 1;
         *destCursor = c;
@@ -649,7 +649,7 @@ u8 *XPlus_CopyStringBounded(u8 *destination, u8 *source, s32 count) {
         if (c & 0xFF) {
             remaining -= 1;
             if (remaining != 0) {
-                goto loop_1;
+                goto copyNextCharacter;
             }
         }
         if (remaining != 0) {
@@ -1109,50 +1109,48 @@ s32 XPlus_CompareMemory(u8 *a, u8 *b, s32 count) {
     bCursor = b;
     end = aCursor + count;
     if (count < 4) {
-        goto block_17;
+        goto checkBytesLeft;
     }
     if ((u32)aCursor & 3) {
-        goto block_17;
+        goto checkBytesLeft;
     }
     if ((u32)bCursor & 3) {
-        goto block_17;
+        goto checkBytesLeft;
     }
     end -= 4;
     if (end < aCursor) {
         end += 4;
-        goto block_16;
+        goto checkBytesLeft;
     }
-loop_6:
+compareNextWord:
     if (*(u32 *)aCursor != *(u32 *)bCursor) {
         aCursor -= 4;
         bCursor -= 4;
-        goto block_11;
+        goto compareRemainingBytes;
     }
     aCursor += 4;
     bCursor += 4;
     if (end >= aCursor) {
-        goto loop_6;
+        goto compareNextWord;
     }
-block_11:
+compareRemainingBytes:
     end += 4;
-    goto block_16;
-block_12:
+    goto checkBytesLeft;
+compareNextByte:
     aByte = *aCursor;
     bByte = *bCursor;
     if (aByte == bByte) {
         aCursor += 1;
         bCursor += 1;
-        goto block_16;
+        goto checkBytesLeft;
     }
     if (aByte < bByte) {
         return -1;
     }
     return 1;
-block_16:
-    ;
-block_17:
+checkBytesLeft:
     if (aCursor < end) {
-        goto block_12;
+        goto compareNextByte;
     }
     return 0;
 }

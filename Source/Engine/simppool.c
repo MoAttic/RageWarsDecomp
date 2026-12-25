@@ -27,14 +27,14 @@ s32 Simppool_CheckSequencePromptRequest(struct GameSession *request) {
                     prompt->opened = 1;
                     Track_RequestCameraRefresh();
                 }
-                goto block_6;
+                goto checkCountedPlayback;
             }
-            goto block_7;
+            goto checkCinemaPause;
         }
     }
-block_6:
+checkCountedPlayback:
     if (g_gameSettings.counters.first != 0) {
-block_7:
+checkCinemaPause:
         if (Cinema_GetPlaybackPauseState() != 0) return 1;
     }
     return 0;

@@ -116,7 +116,7 @@ void Audio_UpdateMusicPlayback(Track *queue) {
             g_musicRequestedTrack = queue->requestedSequence;
             return;
         }
-        goto block_44;
+        goto storePlaybackState;
     case 16:
     default:
         if ((g_musicRequestedTrack > 0) && (alCSPGetState((void *)queue->sequencePlayer) == 0)) {
@@ -127,7 +127,7 @@ void Audio_UpdateMusicPlayback(Track *queue) {
                 targetVolume = (f32) queue->baseVolume;
                 targetVolume *= queue->context->green * *(&g_musicVolumeAndFadeScale+1);
                 targetVolume *= queue->overrideGain;
-                goto block_37;
+                goto applyTargetVolume;
             }
             volumeContext = queue->context;
             targetVolume = (f32) queue->baseVolume * (volumeContext->green * g_musicPlaybackVolumeScale);
@@ -135,7 +135,7 @@ void Audio_UpdateMusicPlayback(Track *queue) {
                 targetVolume *= g_musicDuckedVolumeScale;
             }
             if (targetVolume != queue->currentVolume) {
-block_37:
+applyTargetVolume:
                 alCSPSetVol(queue->sequencePlayer, (s16) (s32) (targetVolume * g_musicTargetVolumeToMidiScale));
                 queue->currentVolume = targetVolume;
             }
@@ -154,7 +154,7 @@ block_37:
             }
             nextPlaybackState = 64;
             queue->playbackFlags = 0;
-block_44:
+storePlaybackState:
             queue->playbackState = nextPlaybackState;
         }
         break;

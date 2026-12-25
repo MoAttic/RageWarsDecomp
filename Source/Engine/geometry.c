@@ -1447,10 +1447,10 @@ void Geometry_QueueModelById(s32 modelIndex, void *matrix, void *lights, s32 tex
                                                 Cache_LockResource(0, resource);
                                                 g_modelBatchResources[g_modelBatchResourceCount] = resource;
                                                 g_modelBatchResourceCount += 1;
-                                                goto block_11;
+                                                goto queueBatchInstance;
                                         }
                                 } else {
-                                        block_11:
+                                        queueBatchInstance:
                                         g_modelBatchResource = resource;
 
                                         g_modelBatchPass = pass;
@@ -2209,10 +2209,10 @@ void Geometry_QueueModelInstance(void **a, void *b, s32 c, void *d, void *e, s32
             count = *countp;
             g_modelBatchResources[count] = (s32)a;
             *countp = count + 1;
-            goto block_7;
+            goto queueBatchInstance;
         }
     } else {
-block_7:
+queueBatchInstance:
         g_modelBatchResource = (s32)a;
         g_modelBatchPass = f;
         queueCountp = &g_modelInstanceQueueCount;
@@ -2577,7 +2577,7 @@ void *Geometry_FindMaterialNodeOrParent(MaterialTreeNode **root, u32 materialKey
   parent = 0;
   if (node != 0)
   {
-    loop_1:
+    descendTree:
     nodeKey = node->key;
 
     if (node->key)
@@ -2600,14 +2600,14 @@ void *Geometry_FindMaterialNodeOrParent(MaterialTreeNode **root, u32 materialKey
       }
       if (node == 0)
       {
-        goto block_6;
+        goto takeParentNode;
       }
-      goto loop_1;
+      goto descendTree;
     }
   }
   else
   {
-    block_6:
+    takeParentNode:
     node = parent;
 
   }

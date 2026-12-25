@@ -327,10 +327,10 @@ void Particle_SteerSoundTrackingParticle(void *particle) {
         if (sound != 0) {
             if ((sound->state != id) || (sound->value == -1)) {
                 Particle_StopSound(steeringParticle);
-                goto block_7;
+                goto startSteeringSound;
             }
         } else {
-block_7:
+startSteeringSound:
             steeringParticle->sound = SoundVoicePool_PlaySpatialSound(SoundVoicePool_GetGlobalState(), 1840, &steeringParticle->inst.pos, &steeringParticle->inst.pos, -1);
         }
         target = steeringParticle->target;
@@ -383,9 +383,9 @@ block_7:
             basisPoint.z = g_particleAttractionDirectionZ;
             Graphu64_TransformPoint(&steeringMatrix, &basisPoint, steeredDirection);
             Graphu64_ScaleVector(&steeringParticle->inst.velocity, steeredDirection, initialSpeed);
-            goto block_21;
+            goto applyAcceleration;
         }
-block_21:
+applyAcceleration:
         scale = Menu_ExpandFloatHighWord((s32) steeringParticle->desc->motion->acceleration);
         if (scale != 0.0f) {
             accelerationDirection = steeringParticle->direction;
@@ -762,62 +762,62 @@ void Particle_UpdateTypedMotion(Shared_Particle *particle)
   particleType = particle->inst.type;
   if (particleType == 295)
   {
-    goto block_26;
+    goto applyPlayerForces;
   }
   if (particleType < 296)
   {
     if (particleType == 46)
     {
-      goto block_46;
+      goto attractToNearbyPlayers;
     }
     if (particleType < 47)
     {
       if (particleType == 11)
       {
-        goto block_24;
+        goto steerSoundTracking;
       }
       if (particleType == 14)
       {
-        goto block_26;
+        goto applyPlayerForces;
       }
-      goto block_common;
+      goto applyTargetSteering;
     }
     if (particleType >= 97)
     {
-      goto block_common;
+      goto applyTargetSteering;
     }
     if (particleType >= 95)
     {
-      goto block_26;
+      goto applyPlayerForces;
     }
-    goto block_common;
+    goto applyTargetSteering;
   }
   if (particleType == 1044)
   {
-    goto block_540;
+    goto steerHoming;
   }
   if (particleType < 1045)
   {
     if (particleType == 297)
     {
-      goto block_24;
+      goto steerSoundTracking;
     }
     if (particleType == 1004)
     {
-      goto block_26;
+      goto applyPlayerForces;
     }
-    goto block_common;
+    goto applyTargetSteering;
   }
   if (particleType == 1069)
   {
-    goto block_540;
+    goto steerHoming;
   }
   if (particleType == 1204)
   {
-    goto block_26;
+    goto applyPlayerForces;
   }
-  goto block_common;
-  block_46:
+  goto applyTargetSteering;
+  attractToNearbyPlayers:
   nearbyActorCursor = g_transientPlayerList.actorList;
 
   if (nearbyActorCursor != ((void *) 0))
@@ -868,15 +868,15 @@ void Particle_UpdateTypedMotion(Shared_Particle *particle)
   Graphu64_ClampMotionLength(motionVector, Menu_ExpandFloatHighWord((s32) particle->desc->motion->speedLimit));
 #endif
   return;
-  block_24:
+  steerSoundTracking:
   Particle_SteerSoundTrackingParticle(particle);
 
   return;
-  block_540:
+  steerHoming:
   Particle_SteerHoming(particle);
 
   return;
-  block_26:
+  applyPlayerForces:
   Playerai_ApplyPlayerForces(&g_playerViewRenderContext, particle);
 
 #if defined(VERSION_EU)
@@ -920,7 +920,7 @@ void Particle_UpdateTypedMotion(Shared_Particle *particle)
   }
   Particle_UpdateSineMotion(particle, 1.0f);
   return;
-  block_common:
+  applyTargetSteering:
   targetValue = particle->target;
 
   particleDescriptor = particle->desc;

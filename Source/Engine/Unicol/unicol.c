@@ -147,7 +147,7 @@ s32 Unicol_MoveActorWithCollision(UnicolActor *actor, CVector3 position, u32 *mo
         collisionCount = 0;
         loopMask = 0x80000;
         collisionOne = 1;
-        loop_34:
+        sweepAgain:
         if (*motionSettings & loopMask) {
             frame.surface = Scene_ResolveFloorPolygon(frame.surface, &frame.targetX);
         }
@@ -161,11 +161,11 @@ s32 Unicol_MoveActorWithCollision(UnicolActor *actor, CVector3 position, u32 *mo
                         CCollision_UpdateSurfaceResponseFlags(&frame.actor, &frame.hitType);
                     }
                 } else {
-                    goto block_42;
+                    goto clearSurfaceResponseFlag;
                 }
             } else {
                 frame.motionSettingsBit1 = 0;
-                block_42:
+                clearSurfaceResponseFlag:
                 frame.motionFlags &= ~0x80;
             }
             CCollision_StoreContactResult(&frame.actor);
@@ -180,7 +180,7 @@ s32 Unicol_MoveActorWithCollision(UnicolActor *actor, CVector3 position, u32 *mo
         remainingIterations -= 1;
         if (motionContinuation == 0) {
         } else if (remainingIterations != 0) {
-            goto loop_34;
+            goto sweepAgain;
         }
         __builtin_memcpy(&actor->x, &frame.startX, 12);
         __builtin_memcpy(&actor->room, &frame.room, 12);
@@ -204,7 +204,7 @@ s32 Unicol_MoveActorWithCollision(UnicolActor *actor, CVector3 position, u32 *mo
             actor->contactZ = 0.0f;
             actor->contactBits = k_collisionUpNormalY_de;
             actor->groundY = (f32) (actor->y - dropDistance);
-            loop_49:
+            probeFloor:
             if (CCollision_TraceActorMotion((s8 *) &frame.actor) != 0) {
                 if (frame.probeHitType == 7) {
                     frame.groundFollowEnabled = 0;
@@ -250,15 +250,15 @@ s32 Unicol_MoveActorWithCollision(UnicolActor *actor, CVector3 position, u32 *mo
                 }
                 if (repeatFloorProbe != 0) {
                     __builtin_memcpy(&frame.startX, &frame.resultX, 12);
-                    goto block_71;
+                    goto checkRepeatProbe;
                 }
             } else {
                 repeatFloorProbe = 0;
-                block_71:
+                checkRepeatProbe:
                 if (repeatFloorProbe == 0) {
 
                 } else {
-                    goto loop_49;
+                    goto probeFloor;
                 }
             }
         }
