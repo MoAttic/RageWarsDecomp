@@ -2306,7 +2306,7 @@ void GameObject_DrawBlobShadow(struct LevelActor *actor, CVector3 *offset, s32 r
     if (packed != 0) {
         groundHeight = InstHdr_GetShadowGroundHeight(actor, 0);
         height = (actor->position0.y + actor->eyeHeight) - groundHeight;
-        radius = InstHdr_GetActorShadowRadius((Actor_u1 *)actor);
+        radius = InstHdr_GetActorShadowRadius((LevelActor *)actor);
         shrink = height * 0.1f;
         limitedRadius = radius - shrink;
         if (!(limitedRadius <= radius)) {
@@ -2875,11 +2875,11 @@ void Gobjinst_GetActorOffsetPositionAndModel(char *actor, CVector3 offset, void 
             Graphu64_TransformPoint((char *)&((GameplayCamera *)parent)->viewOrient, &offset, &target);
         } else {
             Gobjinst_TransformVectorByActorAim(&turned, actor, offset);
-            Graphu64_AddVec3(&target, &((NavActor *)(actor))->owner.position, &turned);
+            Graphu64_AddVec3(&target, &((NavActor *)(actor))->actor.position0, &turned);
         }
     } else {
         Gobjinst_TransformVectorByActorAim(&turned, actor, offset);
-        Graphu64_AddVec3(&target, &((NavActor *)(actor))->owner.position, &turned);
+        Graphu64_AddVec3(&target, &((NavActor *)(actor))->actor.position0, &turned);
     }
     InstHdr_CopyActorPositionAndModel(actor, target, positionOut, modelOut, 1, 1);
 }
@@ -3847,29 +3847,29 @@ s32 InstHdr_CanActorReceiveInteraction(InteractionActor *actor) {
  * @param actor Actor to read.
  * @return The height, or 0 for an unlisted kind.
  */
-f32 Gobjinst_GetActorHeight(Actor_u1 *actor) {
-    Resource_u1 *resource;
+f32 Gobjinst_GetActorHeight(LevelActor *actor) {
+    ActorDefinitionHeader *resource;
 
     if (actor->kind == 1 && actor->active <= 0) {
         return InstHdr_GetInactiveActorHeight(actor);
     }
-    switch (actor->resource->kind) {
+    switch (actor->definition->kind) {
     case 11:
         if (actor->kind == 1 && (actor->flags & 0x300000)) {
-            return actor->state->heightDelta;
+            return ((Player *)actor->controller)->heightDelta;
         }
-        return actor->resource->playerHeight;
+        return ((Character *)actor->definition)->height;
     case 1:
     case 4:
-        return actor->resource->bodyHeight;
+        return ((EnemyCollisionDefinition *)actor->definition)->bodyHeight;
     case 8:
-        resource = actor->resource;
-        if (resource->flags14 & 1) {
+        resource = actor->definition;
+        if (resource->flags & 1) {
             return 122.88f;
         }
-        return resource->standardHeight;
+        return ((CylinderCollisionDefinition *)resource)->collisionHeight;
     case 7:
-        return actor->resource->baseOffset;
+        return ((DestructibleCollisionDefinition *)actor->definition)->collisionHeight;
     case 6:
         return 102.399994f;
     case 0:
@@ -3878,7 +3878,7 @@ f32 Gobjinst_GetActorHeight(Actor_u1 *actor) {
     case 12:
     case 13:
     case 14:
-        return actor->resource->standardHeight;
+        return ((CylinderCollisionDefinition *)actor->definition)->collisionHeight;
     }
     return 0.0f;
 }
@@ -3891,23 +3891,23 @@ f32 Gobjinst_GetActorHeight(Actor_u1 *actor) {
  * @param actor Actor to read.
  * @return The radius, or 0 for an unlisted kind.
  */
-f32 Gobjinst_GetActorRadius(Actor_u1 *actor)
+f32 Gobjinst_GetActorRadius(LevelActor *actor)
 {
-    Resource_u1 *resource;
+    ActorDefinitionHeader *resource;
     f32 a;
     f32 b;
-    switch (actor->resource->kind) {
+    switch (actor->definition->kind) {
     case 11:
-        if (actor->kind == 1 && (actor->flags & 0x300000) && actor->state->active) {
+        if (actor->kind == 1 && (actor->flags & 0x300000) && ((Player *)actor->controller)->controllerEnabled) {
             return g_activePlayerActorRadius;
         }
-        return actor->resource->valueEC;
+        return ((Character *)actor->definition)->collisionRadius;
     case 0: case 5: case 8: case 10: case 12: case 13: case 14:
-        return actor->resource->radius;
+        return ((CylinderCollisionDefinition *)actor->definition)->collisionRadius;
     case 1: case 4:
-        return actor->resource->bodyRadius;
+        return ((EnemyCollisionDefinition *)actor->definition)->bodyRadius;
     case 2:
-        resource = actor->resource;
+        resource = actor->definition;
         if (((CollisionShapeResource *)resource)->mode == 2) {
             a = ((CollisionShapeResource *)resource)->width;
             b = ((CollisionShapeResource *)resource)->height;
@@ -3918,7 +3918,7 @@ f32 Gobjinst_GetActorRadius(Actor_u1 *actor)
         }
         return ((CollisionShapeResource *)resource)->height;
     case 7:
-        return actor->resource->standardHeight;
+        return ((DestructibleCollisionDefinition *)actor->definition)->collisionRadius;
     default:
         return 0.0f;
     }
@@ -4010,7 +4010,7 @@ CQuatern Gobjinst_BuildTargetAimOrientation(char *actor, CVector3 point) {
  * @param input Actor direction input.
  * @return The tilt quaternion.
  */
-CQuatern Gobjinst_BuildActorDirectionTilt(ActorDirectionTiltInput *input) {
+CQuatern Gobjinst_BuildActorDirectionTilt(LevelActor *input) {
     CVector3 source;
     CVector3 up;
     CVector3 axis;
@@ -4019,7 +4019,7 @@ CQuatern Gobjinst_BuildActorDirectionTilt(ActorDirectionTiltInput *input) {
     f32 scale;
     int state;
 
-    state = input->state;
+    state = input->kind;
     if (state == 0) {
         goto default_source;
     }
@@ -4035,7 +4035,7 @@ CQuatern Gobjinst_BuildActorDirectionTilt(ActorDirectionTiltInput *input) {
     source.z = 0.0f;
     goto source_ready;
     input_source:
-    source = input->direction;
+    source = input->floorDirection;
     source_ready:
 
     up.x = 0.0f;

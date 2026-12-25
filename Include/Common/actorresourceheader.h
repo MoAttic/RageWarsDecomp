@@ -107,6 +107,8 @@ typedef struct ActorBoneTwistState {
         f32 moveTime;
         /** Motion amount or delay of a device. @behavior MUST alias moveTime. */
         f32 speed;
+        /** Time until the next charge cue of a weapon. @behavior MUST alias moveTime. */
+        f32 cueTimer;
     };
     union {
         /** Actor being followed. @behavior MAY be null. */
@@ -207,6 +209,7 @@ typedef struct ActorBoneTwistState {
     /** Rebuilds the orientation matrix. @behavior MAY be null. */
     void (*calculateOrientation)(struct SceneObject *, void *);
 } ActorBoneTwistState;
+
 struct Node75;
 #include "Common/sharedplayer.h"
 

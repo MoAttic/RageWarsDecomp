@@ -4,7 +4,7 @@ struct Shared_PoseContext;
 struct BarrelTargetInfo;
 struct LevelActor;
 #include "Common/obj.h"
-extern int Turret_Anim_ACTIVATE(struct Owner *owner);
+extern int Turret_Anim_ACTIVATE(struct LevelActor *owner);
 extern void Turret_Construct(struct LevelActor *owner, struct TurretSetupState *record);
 extern void Turret_SpecialEffects(void *actor, struct Shared_PoseContext *event);
 extern CQuatern CVector3_GetDirectionRotation2(CVector3*dir);

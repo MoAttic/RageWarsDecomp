@@ -3,7 +3,7 @@
 struct WeaponEventSource;
 struct WeaponFireState;
 struct LevelActor;
-struct Shared_Actor;
+struct LevelActor;
 #include "Data/WeaponCallbacks/weapon_fire_state_table.h"
 
 /**
@@ -30,9 +30,9 @@ extern void Weapon_ApproachSpinPhaseAndRelease(void *actor, struct WeaponFireSta
 extern void Weapon_InitializeFireStateCallbacks(void *actor, void *fireState);
 extern void Weapon_RequestReleaseOnEnabledEvent(void *a, struct WeaponEventSource *b);
 extern void Weapon_UpdateAlternateTriggerCompletion(struct LevelActor *actor, struct WeaponFireState *fireState);
-extern void Weaponai_TryEnterAlternateAmmoMode(struct Shared_Actor *actor, struct WeaponFireState *fireState);
-extern void Weaponai_TryEnterChargedAlternateMode(struct Shared_Actor *actor, struct WeaponFireState *fireState);
-extern void Weaponai_UpdateForceMarkerTrigger(struct Shared_Actor *actor, struct WeaponFireState *attack);
+extern void Weaponai_TryEnterAlternateAmmoMode(struct LevelActor *actor, struct WeaponFireState *fireState);
+extern void Weaponai_TryEnterChargedAlternateMode(struct LevelActor *actor, struct WeaponFireState *fireState);
+extern void Weaponai_UpdateForceMarkerTrigger(struct LevelActor *actor, struct WeaponFireState *attack);
 extern unsigned short g_weaponAmmoRequirementPairs[120][2];
-extern void Weaponai_SettleSpinToThirdTurn(struct Shared_Actor *actor, struct WeaponFireState *fireState);
+extern void Weaponai_SettleSpinToThirdTurn(struct LevelActor *actor, struct WeaponFireState *fireState);
 #endif

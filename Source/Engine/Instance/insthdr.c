@@ -5,6 +5,7 @@
 #include "Gregion/gregion.h"
 #include "Gobjinst/gobjinst_buildtargetaimorientation.h"
 #include "Plane/plane.h"
+#include "Anim/collision_ray.h"
 #include "Cbarrel/barrel_spawnactoreffect.h"
 #include "Engine/gregion.h"
 #include "Engine/scene_drawopaqueactors.h"
@@ -43,7 +44,7 @@ CQuatern Insthdr_BuildActorGroundRotation(char *obj) {
     CQuatern tilt;
     CQuatern lean;
     CQuatern result;
-    Probe probe;
+    SurfaceHit probe;
     f32 slope;
     f32 sine;
     f32 cosine;
@@ -76,11 +77,11 @@ CQuatern Insthdr_BuildActorGroundRotation(char *obj) {
                 tilt = Gobjinst_BuildActorDirectionTilt(obj);
                 sine = Gu_Sinf(((LevelActor *)(self))->yaw);
                 cosine = Math_Cosf(((LevelActor *)(self))->yaw);
-                probe.dir = ((LevelActor *)(self))->floorDirection;
-                probe.start.x = ((LevelActor *)(self))->position0.x;
-                probe.start.y = ((LevelActor *)(self))->floorHeight;
-                probe.start.z = ((LevelActor *)(self))->position0.z;
-                slope = CPlane_GetSlopeAngle(&probe, ((LevelActor *)(obj))->position0.x, ((LevelActor *)(obj))->position0.z, ((LevelActor *)(obj))->position0.x - sine,
+                probe.normal = ((LevelActor *)(self))->floorDirection;
+                probe.vertices[0].x = ((LevelActor *)(self))->position0.x;
+                probe.vertices[0].y = ((LevelActor *)(self))->floorHeight;
+                probe.vertices[0].z = ((LevelActor *)(self))->position0.z;
+                slope = CPlane_GetSlopeAngle((struct Plane *)&probe, ((LevelActor *)(obj))->position0.x, ((LevelActor *)(obj))->position0.z, ((LevelActor *)(obj))->position0.x - sine,
                     ((LevelActor *)(obj))->position0.z - cosine);
                 slope = RW_MIN(slope, 25.0f) * 0.75f;
                 half = 0.5f;
@@ -204,16 +205,16 @@ s32 Insthdr_GetSharedModelFlag40(void *actorStorage)
  * @return 0x1 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 int Insthdr_GetModelPropertyFlag1(void *other) {
-    Actor_u1 *actor = other;
-    Resource_u1 *resource = actor->resource;
+    LevelActor *actor = other;
+    ActorDefinitionHeader *resource = actor->definition;
     unsigned int defaultResult = 0;
     if (resource->kind != 1) {
         return defaultResult;
     }
     if (defaultResult) {
-        return resource->flags14 & 1;
+        return resource->flags & 1;
     } else {
-        return resource->flags14 & 1;
+        return resource->flags & 1;
     }
 }
 
@@ -225,16 +226,16 @@ int Insthdr_GetModelPropertyFlag1(void *other) {
  * @return 0x2 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 int Insthdr_GetModelPropertyFlag2(void *actorStorage) {
-    Actor_u1 *actor = actorStorage;
-    Resource_u1 *resource = actor->resource;
+    LevelActor *actor = actorStorage;
+    ActorDefinitionHeader *resource = actor->definition;
     unsigned int defaultResult = 0;
     if (resource->kind != 1) {
         return defaultResult;
     }
     if (defaultResult) {
-        return resource->flags14 & 2;
+        return resource->flags & 2;
     } else {
-        return resource->flags14 & 2;
+        return resource->flags & 2;
     }
 }
 
@@ -292,16 +293,16 @@ s32 Insthdr_GetSharedModelFlag100(void *actorStorage)
  * @return 0x200 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 int Insthdr_GetModelPropertyFlag200(void *actorStorage) {
-    Actor_u1 *actor = actorStorage;
-    Resource_u1 *resource = actor->resource;
+    LevelActor *actor = actorStorage;
+    ActorDefinitionHeader *resource = actor->definition;
     unsigned int defaultResult = 0;
     if (resource->kind != 1) {
         return defaultResult;
     }
     if (defaultResult) {
-        return resource->flags14 & 0x200;
+        return resource->flags & 0x200;
     } else {
-        return resource->flags14 & 0x200;
+        return resource->flags & 0x200;
     }
 }
 
@@ -357,16 +358,16 @@ s32 Insthdr_IsKindElevenEnabledForLocalMode(void *actorStorage) {
  * @return 0x1 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 int Insthdr_GetModelCollisionFlag1(void *actorStorage) {
-    Actor_u1 *actor = actorStorage;
-    Resource_u1 *resource = actor->resource;
+    LevelActor *actor = actorStorage;
+    ActorDefinitionHeader *resource = actor->definition;
     unsigned int defaultResult = 0;
     if (resource->kind != 1) {
         return defaultResult;
     }
     if (defaultResult) {
-        return resource->flags4C & 1;
+        return ((EnemyCollisionDefinition *)resource)->optionFlags & 1;
     } else {
-        return resource->flags4C & 1;
+        return ((EnemyCollisionDefinition *)resource)->optionFlags & 1;
     }
 }
 
@@ -428,16 +429,16 @@ s32 Insthdr_IsInactiveOrCollisionOption4(void *actor) {
  * @return 0x8 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 int Insthdr_GetModelCollisionFlag8(void *actorStorage) {
-    Actor_u1 *actor = actorStorage;
-    Resource_u1 *resource = actor->resource;
+    LevelActor *actor = actorStorage;
+    ActorDefinitionHeader *resource = actor->definition;
     unsigned int defaultResult = 0;
     if (resource->kind != 1) {
         return defaultResult;
     }
     if (defaultResult) {
-        return resource->flags4C & 8;
+        return ((EnemyCollisionDefinition *)resource)->optionFlags & 8;
     } else {
-        return resource->flags4C & 8;
+        return ((EnemyCollisionDefinition *)resource)->optionFlags & 8;
     }
 }
 
@@ -472,10 +473,10 @@ s32 Insthdr_IsInactiveOrCollisionOption800(LevelActor *actor) {
  */
 s32 Insthdr_GetModelCollisionFlag1000(void *actorStorage)
 {
-    Actor_u1 *actor = actorStorage;
+    LevelActor *actor = actorStorage;
     unsigned int defaultResult;
-    Resource_u1 *actorDefinition;
-    actorDefinition = actor->resource;
+    ActorDefinitionHeader *actorDefinition;
+    actorDefinition = actor->definition;
     defaultResult = 0;
     if ((actorDefinition->kind) != 1)
     {
@@ -483,11 +484,11 @@ s32 Insthdr_GetModelCollisionFlag1000(void *actorStorage)
     }
     if (defaultResult)
     {
-        return (actorDefinition->flags4C) & 0x1000;
+        return ((EnemyCollisionDefinition *)actorDefinition)->optionFlags & 0x1000;
     }
     else
     {
-        return (actorDefinition->flags4C) & 0x1000;
+        return ((EnemyCollisionDefinition *)actorDefinition)->optionFlags & 0x1000;
     }
 }
 
@@ -521,16 +522,16 @@ s32 Insthdr_IsInactiveOrCollisionOption10(LevelActor *actor) {
  * @return 0x20 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 int Insthdr_GetModelCollisionFlag20(void *actorStorage) {
-    Actor_u1 *actor = actorStorage;
-    Resource_u1 *resource = actor->resource;
+    LevelActor *actor = actorStorage;
+    ActorDefinitionHeader *resource = actor->definition;
     unsigned int defaultResult = 0;
     if (resource->kind != 1) {
         return defaultResult;
     }
     if (defaultResult) {
-        return resource->flags4C & 0x20;
+        return ((EnemyCollisionDefinition *)resource)->optionFlags & 0x20;
     } else {
-        return resource->flags4C & 0x20;
+        return ((EnemyCollisionDefinition *)resource)->optionFlags & 0x20;
     }
 }
 
@@ -543,10 +544,10 @@ int Insthdr_GetModelCollisionFlag20(void *actorStorage) {
  */
 s32 Insthdr_GetModelCollisionFlag200(void *actorStorage)
 {
-    Actor_u1 *actor = actorStorage;
-    Resource_u1 *actorDefinition;
+    LevelActor *actor = actorStorage;
+    ActorDefinitionHeader *actorDefinition;
     int typeOne;
-    actorDefinition = actor->resource;
+    actorDefinition = actor->definition;
     typeOne = 1;
     if ((actorDefinition->kind) != typeOne)
     {
@@ -554,7 +555,7 @@ s32 Insthdr_GetModelCollisionFlag200(void *actorStorage)
     }
     if (typeOne)
     {
-        return (actorDefinition->flags4C) & 0x200;
+        return ((EnemyCollisionDefinition *)actorDefinition)->optionFlags & 0x200;
     }
 }
 
@@ -566,16 +567,16 @@ s32 Insthdr_GetModelCollisionFlag200(void *actorStorage)
  * @return 0x400 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 int Insthdr_GetModelCollisionFlag400(void *actorStorage) {
-    Actor_u1 *actor = actorStorage;
-    Resource_u1 *resource = actor->resource;
+    LevelActor *actor = actorStorage;
+    ActorDefinitionHeader *resource = actor->definition;
     unsigned int defaultResult = 0;
     if (resource->kind != 1) {
         return defaultResult;
     }
     if (defaultResult) {
-        return resource->flags4C & 0x400;
+        return ((EnemyCollisionDefinition *)resource)->optionFlags & 0x400;
     } else {
-        return resource->flags4C & 0x400;
+        return ((EnemyCollisionDefinition *)resource)->optionFlags & 0x400;
     }
 }
 
@@ -588,11 +589,11 @@ int Insthdr_GetModelCollisionFlag400(void *actorStorage) {
  */
 s32 Insthdr_GetModelCollisionFlag2000(void *actorStorage)
 {
-    Actor_u1 *actor = actorStorage;
-    Resource_u1 *modelDefinition;
+    LevelActor *actor = actorStorage;
+    ActorDefinitionHeader *modelDefinition;
     int propertyByteOffset;
-    Resource_u1 *actorDefinition;
-    actorDefinition = actor->resource;
+    ActorDefinitionHeader *actorDefinition;
+    actorDefinition = actor->definition;
     modelDefinition = actorDefinition;
     if ((modelDefinition->kind) != 1)
     {
@@ -606,7 +607,7 @@ s32 Insthdr_GetModelCollisionFlag2000(void *actorStorage)
         }
     }
     propertyByteOffset = 76;
-    return (actorDefinition->flags4C) & 0x2000;
+    return ((EnemyCollisionDefinition *)actorDefinition)->optionFlags & 0x2000;
 }
 
 /**
@@ -617,16 +618,16 @@ s32 Insthdr_GetModelCollisionFlag2000(void *actorStorage)
  * @return 0x4000 when the bit is set, otherwise 0; 0 for other definition kinds.
  */
 int Insthdr_GetModelCollisionFlag4000(void *actorStorage) {
-    Actor_u1 *actor = actorStorage;
-    Resource_u1 *resource = actor->resource;
+    LevelActor *actor = actorStorage;
+    ActorDefinitionHeader *resource = actor->definition;
     unsigned int defaultResult = 0;
     if (resource->kind != 1) {
         return defaultResult;
     }
     if (defaultResult) {
-        return resource->flags4C & 0x4000;
+        return ((EnemyCollisionDefinition *)resource)->optionFlags & 0x4000;
     } else {
-        return resource->flags4C & 0x4000;
+        return ((EnemyCollisionDefinition *)resource)->optionFlags & 0x4000;
     }
 }
 
@@ -639,11 +640,11 @@ int Insthdr_GetModelCollisionFlag4000(void *actorStorage) {
  * @param actor Actor with a non-null definition.
  * @return The radius in world units; g_defaultActorShadowRadius for other kinds.
  */
-f32 InstHdr_GetActorShadowRadius(Actor_u1 *actor) {
-    Resource_u1 *state;
+f32 InstHdr_GetActorShadowRadius(LevelActor *actor) {
+    ActorDefinitionHeader *state;
 
     {
-        s32 state_value = actor->resource->kind;
+        s32 state_value = actor->definition->kind;
         s32 sw_state_value = state_value - 1;
         if ((unsigned int)sw_state_value > 10) {
             goto sw_state_default;
@@ -664,23 +665,23 @@ f32 InstHdr_GetActorShadowRadius(Actor_u1 *actor) {
     }
     do {
         sw_state_11:
-        return actor->resource->valueEC;
+        return ((Character *)actor->definition)->collisionRadius;
         sw_state_1:
-        return actor->resource->shadowRadius;
+        return ((EnemyCollisionDefinition *)actor->definition)->shadowRadius;
         sw_state_2:
-        state = actor->resource;
+        state = actor->definition;
         if (((CollisionShapeResource *)state)->mode == 0) {
             return g_inactiveCollisionShapeShadowRadius;
         }
         return ((CollisionShapeResource *)state)->height;
         sw_state_5:
-        return actor->resource->radius;
+        return ((CylinderCollisionDefinition *)actor->definition)->collisionRadius;
         sw_state_8:
-        state = actor->resource;
-        if ((state->flags14 & 1) != 0) {
+        state = actor->definition;
+        if ((state->flags & 1) != 0) {
             return g_hiddenStaticObjectShadowRadius;
         }
-        return state->radius;
+        return ((CylinderCollisionDefinition *)state)->collisionRadius;
         sw_state_default:
         return g_defaultActorShadowRadius;
 
@@ -694,16 +695,16 @@ f32 InstHdr_GetActorShadowRadius(Actor_u1 *actor) {
  * @param actor Actor with a non-null definition.
  * @return The height in world units, or 0 for other kinds.
  */
-f32 InstHdr_GetInactiveActorHeight(Actor_u1 *actor) {
-    Resource_u1 *resource = actor->resource;
+f32 InstHdr_GetInactiveActorHeight(LevelActor *actor) {
+    ActorDefinitionHeader *resource = actor->definition;
     s32 kind = resource->kind;
 
     switch (kind) {
     case 11:
-        return resource->kind11InactiveHeight;
+        return ((Character *)resource)->collisionDeadHeight;
     case 4:
     case 1:
-        return resource->inactiveHeight;
+        return ((EnemyCollisionDefinition *)resource)->inactiveHeight;
     default:
         return 0.0f;
     }
@@ -717,13 +718,13 @@ f32 InstHdr_GetInactiveActorHeight(Actor_u1 *actor) {
  * @return The offset in world units, or 0.
  */
 f32 InstHdr_GetActorBaseOffset(void *actorStorage) {
-    Resource_u1 *nested;
+    ActorDefinitionHeader *nested;
     if (((LevelActor *)actorStorage)->kind == 1) {
         return ((LevelActor *)actorStorage)->eyeHeight;
     }
-    nested = ((Actor_u1 *)actorStorage)->resource;
+    nested = ((LevelActor *)actorStorage)->definition;
     if (nested->kind == 0) {
-        return nested->baseOffset;
+        return ((CylinderCollisionDefinition *)nested)->baseOffset;
     }
     return 0.0f;
 }
@@ -739,9 +740,9 @@ typedef struct MeasureObject MeasureObject;
  * @return The reach in world units, or 0.
  */
 f32 InstHdr_GetActorReach(MeasureObject *object) {
-    Resource_u1 *definition;
+    ActorDefinitionHeader *definition;
     top:
-    definition = (Resource_u1 *)object->actor.definition;
+    definition = (ActorDefinitionHeader *)object->actor.definition;
     switch (definition->kind) {
     case 11:
         if (object->actor.kind == 1 && (object->actor.flags & 0x300000) != 0 &&
@@ -749,12 +750,12 @@ f32 InstHdr_GetActorReach(MeasureObject *object) {
             object = (MeasureObject *)((Player *)object->actor.controller)->mount;
             goto top;
         }
-        return ((Resource_u1 *)object->actor.definition)->collisionExtent;
+        return ((Character *)object->actor.definition)->collisionWallRadius;
     case 4:
     case 1:
-        return definition->shadowRadius;
+        return ((EnemyCollisionDefinition *)definition)->shadowRadius;
     case 5:
-        return definition->radius;
+        return ((CylinderCollisionDefinition *)definition)->collisionRadius;
     default:
         if (object->actor.kind == 2) {
             return Menu_ExpandFloatHighWord(((MeasureModel *)object->actor.previousTrack.time)->resource->packedValue);
@@ -773,10 +774,10 @@ f32 InstHdr_GetActorReach(MeasureObject *object) {
  * @return The field for kind 1, otherwise 0.
  */
 float InstHdr_GetTypeOneResourceValue50(void *object) {
-    Actor_u1 *actor = object;
-    Resource_u1 *nested = actor->resource;
+    LevelActor *actor = object;
+    ActorDefinitionHeader *nested = actor->definition;
     if (nested->kind == 1) {
-        return nested->typeOneValue;
+        return ((EnemyCollisionDefinition *)nested)->typeOneValue;
     }
     return 0.0f;
 }
@@ -789,10 +790,10 @@ float InstHdr_GetTypeOneResourceValue50(void *object) {
  * @return The radius for kind 1, otherwise 0.
  */
 float InstHdr_GetActorTerritoryRadius(void *object) {
-    Actor_u1 *actor = object;
-    Resource_u1 *nested = actor->resource;
+    LevelActor *actor = object;
+    ActorDefinitionHeader *nested = actor->definition;
     if (nested->kind == 1) {
-        return nested->territoryRadius;
+        return ((EnemyCollisionDefinition *)nested)->territoryRadius;
     }
     return 0.0f;
 }
@@ -1234,7 +1235,7 @@ s32 InstHdr_IsActorControllerActive(char *actor)
         if (!(((LevelActor *)actor)->flags & 0x300000)) {
             return 0;
         }
-        if (((Player *)((Shared_Actor *)actor)->entity)->controllerEnabled != 0 || Cinema_IsSequenceInWindow() != 0) {
+        if (((Player *)((LevelActor *)actor)->entity)->controllerEnabled != 0 || Cinema_IsSequenceInWindow() != 0) {
             return 1;
         }
         return 0;

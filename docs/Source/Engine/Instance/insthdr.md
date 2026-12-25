@@ -492,7 +492,7 @@ Returns: 0x4000 when the bit is set, otherwise 0; 0 for other definition kinds.
 ### InstHdr_GetActorShadowRadius
 
 ```c
-f32 InstHdr_GetActorShadowRadius(Actor_u1 *actor);
+f32 InstHdr_GetActorShadowRadius(LevelActor *actor);
 ```
 
 Returns the shadow radius of an actor according to its definition kind.
@@ -510,7 +510,7 @@ Returns: The radius in world units; g_defaultActorShadowRadius for other kinds.
 ### InstHdr_GetInactiveActorHeight
 
 ```c
-f32 InstHdr_GetInactiveActorHeight(Actor_u1 *actor);
+f32 InstHdr_GetInactiveActorHeight(LevelActor *actor);
 ```
 
 Returns the definition height used for an actor by interaction and inactivity code.
@@ -1087,6 +1087,6 @@ Returns: 0 for definition kinds 1, 4, 9 and 11, otherwise 1.
 
 ## Related
 
-- Uses: [Include/Ai/player_layouts](../../../Include/Ai/player_layouts.md), [actor_header](../../../Include/Common/actor_header.md), [obj](../../../Include/Common/obj.md), [objb](../../../Include/Common/objb.md), [probe](../../../Include/Common/probe.md), [vector](../../../Include/Common/vector.md), [insthdr_layouts](../../../Include/Engine/Instance/insthdr_layouts.md), [Include/Frontend/frontend](../../../Include/Frontend/frontend.md), [types](../../../Include/types.md), [gregion](../gregion.md)
+- Uses: [Include/Ai/player_layouts](../../../Include/Ai/player_layouts.md), [collision_ray](../../../Include/Anim/collision_ray.md), [actor_header](../../../Include/Common/actor_header.md), [obj](../../../Include/Common/obj.md), [objb](../../../Include/Common/objb.md), [probe](../../../Include/Common/probe.md), [vector](../../../Include/Common/vector.md), [insthdr_layouts](../../../Include/Engine/Instance/insthdr_layouts.md), [Include/Frontend/frontend](../../../Include/Frontend/frontend.md), [types](../../../Include/types.md), [gregion](../gregion.md)
 - Used By: [wheel](../../Ai/Nav/wheel.md), [cbarrel](../../Ai/cbarrel.md), [player_updateplayercamera](../../Ai/player_updateplayercamera.md), [PLTFMCOL](../Unicol/PLTFMCOL.md), [unicol](../Unicol/unicol.md), [Source/Engine/session](../session.md)
 - Related Blobs: none

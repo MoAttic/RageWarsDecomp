@@ -1,3 +1,5 @@
+#include "Common/actorresourceheader.h"
+#include "Common/rec.h"
 #include "Common/ai_behaviour_types.h"
 #include "Render/rangenode.h"
 #include "Common/playerprofiles.h"
@@ -194,7 +196,7 @@ void Weapon_ApplySwitchAndRequestIdle(void *actor, void *fireState) {
  * @return Nonzero when firing is allowed, otherwise 0.
  */
 int Weapon_CheckSinglePlayerFirePermission(Player *player) {
-    SettingsE *rules;
+    struct Shared_Game *rules;
     int result;
 
     if (player->cooldown > 0.0f) {
@@ -204,7 +206,7 @@ int Weapon_CheckSinglePlayerFirePermission(Player *player) {
         return 1;
     }
     rules = &g_gameSettings;
-    if (rules->players != 1) {
+    if (rules->controllerMode != 1) {
         return 1;
     }
     result = Player_GetProfileAchievementFlag((char *)&g_localPlayerProfiles[player->slot], player->selectedAction);
@@ -379,7 +381,7 @@ void Weapon_ResetControllerAndSpin(LevelActor *actor, WeaponFireState *fireState
     ((Player *)controller)->controllerTimer = 0;
     fireState->spinStep = 0;
     fireState->spin = 0;
-    if ((fireState->triggerMode != 0) && (Weaponai_TryRequestFiringState(actor, fireState) == 0)) {
+    if ((fireState->ai.animationPlayed != 0) && (Weaponai_TryRequestFiringState(actor, fireState) == 0)) {
         Actor_RequestActorState(actor, fireState, 2);
     }
 }
@@ -459,11 +461,11 @@ void Weapon_InitializeChargeForWeaponEight(Player *actorView, WeaponFireState *f
 void Weapon_UpdateTriggerReleaseState(void *actor, void *attack) {
     Player *state;
 
-    state = ((Shared_Actor *)actor)->entity;
-    if (((WeaponFireState *)attack)->triggerMode != 0) {
+    state = ((LevelActor *)actor)->entity;
+    if (((WeaponFireState *)attack)->ai.animationPlayed != 0) {
         if (Weaponai_TryRequestFiringState(actor, attack) != 0) {
-            ((WeaponFireState *)attack)->triggerMode = 0;
-            ((WeaponFireState *)attack)->queuedAction = -1;
+            ((WeaponFireState *)attack)->ai.animationPlayed = 0;
+            ((WeaponFireState *)attack)->ai.modeLastFrame = -1;
         } else {
             switch (state->selectedAction) {
             case 8:
@@ -552,7 +554,7 @@ void Weapon_AdvanceSpinAndTriggerMode(Player *actor, WeaponFireState *attack) {
         controller->effectPool.baseLevel = (f32) g_weaponSpinClampedFeedback;
     }
 
-    if (attack->triggerMode != 0) {
+    if (attack->ai.animationPlayed != 0) {
         attack->mode = 2;
         if (Weaponai_TryRequestFiringState(actor, attack) != 0) {
             attack->mode = 1;
@@ -622,7 +624,7 @@ void Weapon_InitializeChargeAndStartupCues(Player *actorView, WeaponFireState *f
     s16 index;
 
     cueOwner = actorView->actorParts[0].controller;
-    fireState->cueTimer = 0;
+    fireState->ai.cueTimer = 0;
     if ((cueOwner->computer == 0) &&
         (g_playerWeaponClassMode == 1)) {
         Playerai_DispatchWeaponFireEffect(actorView->actorParts[0].controller, 1017);
@@ -688,7 +690,7 @@ void Weapon_EnterChargeStateWithCues(Player *actor, WeaponFireState *fireState) 
     if (fireState->mode == 2) {
         Player_SetPlayerState(player, player, 2);
     } else {
-        fireState->cueTimer = g_weaponChargeEntryCueAndRate[0];
+        fireState->ai.cueTimer = g_weaponChargeEntryCueAndRate[0];
         if ((((Player *)player)->computer == 0) &&
             (g_playerWeaponClassMode == 1)) {
             Playerai_DispatchWeaponFireEffect(actor->actorParts[0].controller, 1019);
@@ -844,7 +846,7 @@ void Weapon_UpdateAlternateTriggerCompletion(LevelActor *actor, WeaponFireState 
     void *controller;
 
     controller = actor->controller;
-    if (fireState->triggerMode != 0) {
+    if (fireState->ai.animationPlayed != 0) {
         fireState->mode = 2;
         if (Weaponai_TryRequestFiringState(actor, fireState) != 0) {
             fireState->mode = 1;
@@ -868,7 +870,7 @@ void Weapon_EaseSpinAndUpdateFeedback(Player *actor, void *fireState) {
     ControllerProfile *controller;
 
     value = actor->actorParts[0].controller;
-    if (((WeaponFireState *)(fireState))->variant == 5) {
+    if (((WeaponFireState *)(fireState))->ai.mode == 5) {
         Graphu64_EaseValueToward(&((WeaponFireState *)fireState)->spin, (f32) g_weaponEasedSpinSpinTarget * g_weaponEasedSpinSpinTargetScale, 0.4f);
     } else {
         Graphu64_EaseValueToward(&((WeaponFireState *)fireState)->spin, 0.0f, 0.4f);

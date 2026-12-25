@@ -56,10 +56,10 @@ Returns: The rotation quaternion.
 ### Turret_CalcOrientMtx
 
 ```c
-void Turret_CalcOrientMtx(struct Owner *owner, struct TurretSetupState *rider);
+void Turret_CalcOrientMtx(struct LevelActor *owner, struct TurretSetupState *rider);
 ```
 
-Original bug: With no rotation node (m_RotNode -1) the quaternion takes its sine from owner->heading and its cosine from rider->ai.startYaw.
+Original bug: With no rotation node (m_RotNode -1) the quaternion takes its sine from owner->yaw and its cosine from rider->ai.startYaw.
 
 Builds the turret's world matrix from its mounting direction, heading, scale and position.
 
@@ -75,7 +75,7 @@ Parameters:
 ### Turret_Move
 
 ```c
-void Turret_Move(struct Owner *owner, struct TurretSetupState *rider, s32 mode, Player *target);
+void Turret_Move(struct LevelActor *owner, struct TurretSetupState *rider, s32 mode, Player *target);
 ```
 
 Pointer hazard: Mode 2 divides by the segment radius without a zero check.
@@ -245,7 +245,7 @@ Parameters:
 ### Turret_Anim_ACTIVATE
 
 ```c
-int Turret_Anim_ACTIVATE(struct Owner *owner);
+int Turret_Anim_ACTIVATE(struct LevelActor *owner);
 ```
 
 Selects the animation of the activation state.
@@ -348,7 +348,7 @@ Parameters:
 ### Turret_LinkEffect_MakeVisible
 
 ```c
-void Turret_LinkEffect_MakeVisible(Shared_Actor *actor, void *effectActor, s32 unusedEvent);
+void Turret_LinkEffect_MakeVisible(LevelActor *actor, void *effectActor, s32 unusedEvent);
 ```
 
 Shows the turret in response to a link event unless it is already recorded in the world state.
@@ -390,7 +390,7 @@ Shows and wakes a variant 0 turret in response to a link event.
 
 Behavior:
 
-- When the world state bit is clear and state->variant is 0, calls Turret_LinkEffect_MakeVisible and requests state 1.
+- When the world state bit is clear and state->ai.mode is 0, calls Turret_LinkEffect_MakeVisible and requests state 1.
 
 Parameters:
 
@@ -516,6 +516,6 @@ Returns: 1 when nothing or other is hit, otherwise 0.
 
 ## Related
 
-- Uses: [turretai_layouts](../../../Include/Ai/Enemies/turretai_layouts.md), [animationtriggerdefinition](../../../Include/Common/animationtriggerdefinition.md), [breakable_hits](../../../Include/Common/breakable_hits.md), [output](../../../Include/Common/output.md), [world](../../../Include/Common/world.md), [types](../../../Include/types.md), [instcol](../../Engine/Unicol/instcol.md)
+- Uses: [turretai_layouts](../../../Include/Ai/Enemies/turretai_layouts.md), [actorresourceheader](../../../Include/Common/actorresourceheader.md), [animationtriggerdefinition](../../../Include/Common/animationtriggerdefinition.md), [breakable_hits](../../../Include/Common/breakable_hits.md), [output](../../../Include/Common/output.md), [rec](../../../Include/Common/rec.md), [world](../../../Include/Common/world.md), [types](../../../Include/types.md), [instcol](../../Engine/Unicol/instcol.md)
 - Used By: none
 - Related Blobs: none

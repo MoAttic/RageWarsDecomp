@@ -1310,12 +1310,10 @@ Page: [player_score_table](../Include/Common/player_score_table.md)
 Page: [probe](../Include/Common/probe.md)
 
 - [probe struct SoundRequest](../Include/Common/probe.md#struct-soundrequest): No docblock yet.
-- [probe struct ActorDirectionTiltInput](../Include/Common/probe.md#struct-actordirectiontiltinput): No docblock yet.
-- [probe struct Probe](../Include/Common/probe.md#struct-probe): No docblock yet.
-- [probe struct Resource_u1](../Include/Common/probe.md#struct-resource_u1): No docblock yet.
+- [probe struct EnemyCollisionDefinition](../Include/Common/probe.md#struct-enemycollisiondefinition): Enemy definition as collision queries read it: the common header followed by the enemy settings.
+- [probe struct CylinderCollisionDefinition](../Include/Common/probe.md#struct-cylindercollisiondefinition): Definition with a collision cylinder right after the common header.
+- [probe struct DestructibleCollisionDefinition](../Include/Common/probe.md#struct-destructiblecollisiondefinition): Destructible definition, named as in the retail CDestructibleIntelligence_t record.
 - [probe struct CollisionShapeResource](../Include/Common/probe.md#struct-collisionshaperesource): No docblock yet.
-- [probe struct State_u1](../Include/Common/probe.md#struct-state_u1): No docblock yet.
-- [probe struct Actor_u1](../Include/Common/probe.md#struct-actor_u1): No docblock yet.
 
 ## Include/Common/propgeometry.h
 
@@ -1336,6 +1334,7 @@ Page: [rec](../Include/Common/rec.md)
 - [rec struct CPlatformIntelligence](../Include/Common/rec.md#struct-cplatformintelligence): Platform intelligence settings, the type settings of a platform or door definition.
 - [rec struct ActorMotionResource](../Include/Common/rec.md#struct-actormotionresource): Intelligence record of a moving device.
 - [rec struct ActorMotionState](../Include/Common/rec.md#struct-actormotionstate): AI state of a moving device: the actor AI state followed by the device words.
+- [rec struct WeaponFireState](../Include/Common/rec.md#struct-weaponfirestate): AI state of a weapon actor: the common actor AI state followed by the weapon words.
 
 ## Include/Common/record.h
 
@@ -1798,15 +1797,9 @@ Page: [vector](../Include/Common/vector.md)
 Page: [vector4f](../Include/Common/vector4f.md)
 
 - [vector4f struct CQuatern_t](../Include/Common/vector4f.md#struct-cquatern_t): No docblock yet.
-- [vector4f struct Hook](../Include/Common/vector4f.md#struct-hook): No docblock yet.
-- [vector4f struct WeaponFireState](../Include/Common/vector4f.md#struct-weaponfirestate): No docblock yet.
 - [vector4f struct FloatOrWord](../Include/Common/vector4f.md#struct-floatorword): No docblock yet.
-- [vector4f struct SettingsE](../Include/Common/vector4f.md#struct-settingse): No docblock yet.
-- [vector4f struct SliderStepRecord](../Include/Common/vector4f.md#struct-slidersteprecord): No docblock yet.
 - [vector4f struct Info](../Include/Common/vector4f.md#struct-info): No docblock yet.
-- [vector4f struct Shared_Actor](../Include/Common/vector4f.md#struct-shared_actor): No docblock yet.
 - [vector4f struct WeaponActionRecord](../Include/Common/vector4f.md#struct-weaponactionrecord): No docblock yet.
-- [vector4f struct Owner](../Include/Common/vector4f.md#struct-owner): No docblock yet.
 
 ## Include/Common/virtual_pager.h
 

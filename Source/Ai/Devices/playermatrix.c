@@ -291,7 +291,7 @@ void PlayerMatrix_AdvanceClosing(void *object, void *state) {
  * @param actor Mover actor.
  * @param motionFlags The actor's state record, whose first word holds the request bits.
  */
-void PlayerMatrix_RequestOpen(struct Shared_Actor *actor, int *motionFlags) {
+void PlayerMatrix_RequestOpen(struct LevelActor *actor, int *motionFlags) {
     actor->weaponFlags |= 0x2100;
     *motionFlags |= 0x10000;
     Actor_RequestActorState(actor, motionFlags, 1);
@@ -303,7 +303,7 @@ void PlayerMatrix_RequestOpen(struct Shared_Actor *actor, int *motionFlags) {
  * @param actor Mover actor.
  * @param motionFlags The actor's state record, whose first word holds the request bits.
  */
-void PlayerMatrix_RequestClose(struct Shared_Actor *actor, int *motionFlags) {
+void PlayerMatrix_RequestClose(struct LevelActor *actor, int *motionFlags) {
     actor->weaponFlags |= 0x2100;
     *motionFlags |= 0x20000;
     Actor_RequestActorState(actor, motionFlags, 3);
@@ -314,7 +314,7 @@ void PlayerMatrix_RequestClose(struct Shared_Actor *actor, int *motionFlags) {
  * @behavior Sets the actor's world state bit and actor flag 0x100.
  * @param actor Mover actor.
  */
-void PlayerMatrix_ActivateMotion(struct Shared_Actor *actor) {
+void PlayerMatrix_ActivateMotion(struct LevelActor *actor) {
     Rumble_SetActorStateBit(&g_world, actor, 1);
     actor->weaponFlags |= 0x100;
 }
@@ -335,7 +335,7 @@ void PlayerMatrix_EnableEventActor(void *event) {
  * @behavior Clears the actor's world state bit and actor flag 0x100.
  * @param actor Mover actor.
  */
-void PlayerMatrix_DeactivateMotion(struct Shared_Actor *actor) {
+void PlayerMatrix_DeactivateMotion(struct LevelActor *actor) {
     Rumble_SetActorStateBit(&g_world, actor, 0);
     actor->weaponFlags &= ~0x100;
 }

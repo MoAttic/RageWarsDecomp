@@ -6,7 +6,7 @@
 #include "Common/probe.h"
 #include "Common/sharedplayer.h"
 struct LevelActor;
-extern f32 InstHdr_GetInactiveActorHeight(Actor_u1 *actor);
+extern f32 InstHdr_GetInactiveActorHeight(struct LevelActor *actor);
 extern float InstHdr_GetTypeOneResourceValue50(void *object);
 extern void InstHdr_ProjectPositionToActorGround(void *actor, void *, void *);
 extern int InstHdr_GetActorMotionFlags(void *levelActor);

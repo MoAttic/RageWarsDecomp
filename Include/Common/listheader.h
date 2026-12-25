@@ -2,7 +2,7 @@
 #define COMMON_LISTHEADER_H
 struct ListHeader;
 struct ListLink;
-struct Shared_Actor;
+struct LevelActor;
 #ifndef COMMON_LISTHEADER_BODY_H
 #define COMMON_LISTHEADER_BODY_H
 #include "types.h"

@@ -37,7 +37,7 @@ Parameters:
 ### Link_DispatchActorLinks
 
 ```c
-void Link_DispatchActorLinks(struct Shared_Actor *actor, s32 event, void *context);
+void Link_DispatchActorLinks(struct LevelActor *actor, s32 event, void *context);
 ```
 
 Dispatches an event to the triggers placed on an actor.
@@ -210,7 +210,7 @@ Parameters:
 ### Link_DeactivateActorState
 
 ```c
-void Link_DeactivateActorState(struct Shared_Actor *actor, s32 *stateFlags);
+void Link_DeactivateActorState(struct LevelActor *actor, s32 *stateFlags);
 ```
 
 Trigger callback that switches an actor off.
@@ -311,7 +311,7 @@ Parameters:
 ### Link_ClearActorStateBit
 
 ```c
-void Link_ClearActorStateBit(struct Shared_Actor *actor);
+void Link_ClearActorStateBit(struct LevelActor *actor);
 ```
 
 Clears the 0x10000 state bit of an actor.
@@ -327,7 +327,7 @@ Parameters:
 ### Link_SetActorStateBit
 
 ```c
-void Link_SetActorStateBit(Shared_Actor *object);
+void Link_SetActorStateBit(LevelActor *object);
 ```
 
 Sets the 0x10000 state bit of an actor.

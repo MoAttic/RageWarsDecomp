@@ -83,7 +83,7 @@ void Link_DispatchTrigger(Trigger *trigger) {
  * @param event Event mask.
  * @param context Player that caused the event.
  */
-void Link_DispatchActorLinks(struct Shared_Actor *actor, s32 event, void *context) {
+void Link_DispatchActorLinks(struct LevelActor *actor, s32 event, void *context) {
     s32 triggers;
     s32 triggerCount;
 
@@ -240,7 +240,7 @@ void Link_DispatchTriggerAudio(s32 actorAddress, s32 event, Trigger *trigger) {
  * @param actor Actor to shut down.
  * @param stateFlags Actor state word, also the looping sound state.
  */
-void Link_DeactivateActorState(struct Shared_Actor *actor, s32 *stateFlags) {
+void Link_DeactivateActorState(struct LevelActor *actor, s32 *stateFlags) {
     s32 flags;
 
     Barrel_StopActorLoopingSound(actor, stateFlags);
@@ -315,7 +315,7 @@ void Link_SetTriggerTrack(struct LinkTriggerRecord *trigger) {
  * @behavior Clears bit 0x10000 of the actor's weapon flags.
  * @param actor Actor to change.
  */
-void Link_ClearActorStateBit(struct Shared_Actor *actor) {
+void Link_ClearActorStateBit(struct LevelActor *actor) {
     actor->weaponFlags &= ~0x10000;
 }
 
@@ -325,7 +325,7 @@ void Link_ClearActorStateBit(struct Shared_Actor *actor) {
  * @behavior Sets bit 0x10000 of the actor's weapon flags.
  * @param object Actor to change.
  */
-void Link_SetActorStateBit(Shared_Actor *object) {
+void Link_SetActorStateBit(LevelActor *object) {
     object->weaponFlags |= 0x10000;
 }
 

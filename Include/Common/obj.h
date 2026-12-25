@@ -149,8 +149,6 @@ typedef union NavActor {
     Player player;
     /** The actor as a level actor. @behavior Trackers MUST receive it. */
     LevelActor actor;
-    /** The actor as a track owner. @behavior Track movement MUST receive it. */
-    struct Owner owner;
 } NavActor;
 /**
  * A navigation vector with a fourth word.

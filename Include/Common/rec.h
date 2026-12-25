@@ -83,7 +83,6 @@ typedef struct CPlatformIntelligence {
     u8 linear; /* 0x29 */
     /** Yaw mode. @behavior Motion MUST select how the platform turns. */
     u8 yawMode; /* 0x2A */
-    u8 pad2B;
     /** Height the device rises. @behavior Motion MUST add it over the travel. */
     f32 rise; /* 0x2C */
     /** Radius of circular movement. @behavior Used when radial is set. */
@@ -164,4 +163,39 @@ typedef struct ActorMotionState {
     /** Time the device has been open. @behavior Closing MUST wait for it. */
     s32 openTimer; /* 0x16C */
 } ActorMotionState;
+
+/**
+ * AI state of a weapon actor: the common actor AI state followed by the weapon words.
+ * @behavior Weapon modes, timers and handlers MUST live in ai; a weapon switch MUST reset the weapon words.
+ * @invariant pad140 holds a word no weapon code reads.
+ */
+typedef struct WeaponFireState {
+    /** Actor AI state. @behavior Its mode table, running mode and timers MUST drive the weapon. */
+    ActorBoneTwistState ai; /* 0x000 */
+    /** Animation count of the weapon. @behavior Equipping MUST take it from the weapon table. */
+    s32 animationCount; /* 0x120 */
+    /** Spin added each step. @behavior Equipping MUST clear it. */
+    f32 spinStep; /* 0x124 */
+    /** Spin of the weapon part. @behavior The weapon MUST advance it. */
+    f32 spin; /* 0x128 */
+    /** Charge the weapon starts with. @behavior Fire state setup MUST set it. */
+    f32 initialCharge; /* 0x12C */
+    /** Time left before another shot may start. @behavior A positive value MUST refuse firing and count down. */
+    f32 charge; /* 0x130 */
+    /** Rest pitch of the weapon. @behavior The weapon MUST ease back to it. */
+    f32 restPitch; /* 0x134 */
+    /** Reset word of the weapon state. @behavior A weapon switch MUST clear it. */
+    s32 resetState; /* 0x138 */
+    /** Fire mode. @behavior 1 MUST mean the primary mode and 2 the alternate one. */
+    s32 mode; /* 0x13C */
+    u8 pad140[4];
+    /** Rounds left in the weapon. @behavior Weapons with a magazine MUST refuse to fire at zero. */
+    s32 rounds; /* 0x144 */
+    /** Cooldown of the weapon. @behavior A positive value MUST count down each frame. */
+    f32 cooldown; /* 0x148 */
+    /** Set while a marker trigger is held. @behavior A release MUST clear it. */
+    s32 triggered; /* 0x14C */
+    /** Alternate marker state. @behavior It MUST toggle between triggers. */
+    s32 alternate; /* 0x150 */
+} WeaponFireState;
 #endif

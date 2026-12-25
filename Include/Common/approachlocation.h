@@ -2,7 +2,7 @@
 #define COMMON_APPROACHLOCATION_H
 #include "types.h"
 #include "Common/probe.h"
-extern f32 Gobjinst_GetActorRadius(Actor_u1 *actor);
+extern f32 Gobjinst_GetActorRadius(struct LevelActor *actor);
 #include "types.h"
 #include "Common/probe.h"
 

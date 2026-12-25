@@ -17,16 +17,16 @@
 #define WEAPON_FIRE_MODE_SINGLE 1
 #define WEAPON_FIRE_MODE_REPEAT 2
 
-struct Shared_Actor;
+struct LevelActor;
 struct WeaponFireState;
 extern u8 *g_weaponLockedNoticeTextEu[];
 
 extern u8 *g_weaponLockedNoticeTextEuX[];
 
-extern void Weaponai_DecaySpinAndActivateEffect(struct Shared_Actor *actor, struct WeaponFireState *weapon);
+extern void Weaponai_DecaySpinAndActivateEffect(struct LevelActor *actor, struct WeaponFireState *weapon);
 
 extern void Weaponai_ForwardActorStateRequest(void *actor, void *stateController, s32 action);
 struct LevelActor;
 struct Dest;
-extern void Weaponai_UpdateChargeAndRepeatCue(struct LevelActor *actor, struct Dest *attack);
+extern void Weaponai_UpdateChargeAndRepeatCue(struct LevelActor *actor, struct WeaponFireState *attack);
 #endif

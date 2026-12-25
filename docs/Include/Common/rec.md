@@ -80,6 +80,22 @@ Behavior:
 
 - Setup MUST clear the device words before the first update.
 
+### struct WeaponFireState
+
+```c
+struct WeaponFireState
+```
+
+AI state of a weapon actor: the common actor AI state followed by the weapon words.
+
+Behavior:
+
+- Weapon modes, timers and handlers MUST live in ai; a weapon switch MUST reset the weapon words.
+
+Invariants:
+
+- pad140 holds a word no weapon code reads.
+
 ## Functions
 
 None.
@@ -89,5 +105,5 @@ None.
 ## Related
 
 - Uses: [actorresourceheader](actorresourceheader.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [vector4f](vector4f.md), [types](../types.md)
-- Used By: [actionai_layouts](../Ai/Devices/actionai_layouts.md), [movingai_layouts](../Ai/Devices/movingai_layouts.md), [cbarrel_layouts](../Ai/cbarrel_layouts.md), [animationtriggerdefinition](animationtriggerdefinition.md), [navigation_node_and_route_views](navigation_node_and_route_views.md), [gobjinst_layouts](../Engine/Instance/gobjinst_layouts.md), [Include/Render/movingai](../Render/movingai.md), [actionhit](../../Source/Ai/Devices/actionhit.md), [damageai](../../Source/Ai/Devices/damageai.md), [Source/Ai/Devices/movingai](../../Source/Ai/Devices/movingai.md), [trigger_links](../../Source/Engine/trigger_links.md)
+- Used By: [actionai_layouts](../Ai/Devices/actionai_layouts.md), [movingai_layouts](../Ai/Devices/movingai_layouts.md), [cbarrel_layouts](../Ai/cbarrel_layouts.md), [animationtriggerdefinition](animationtriggerdefinition.md), [navigation_node_and_route_views](navigation_node_and_route_views.md), [gobjinst_layouts](../Engine/Instance/gobjinst_layouts.md), [Include/Render/movingai](../Render/movingai.md), [actionhit](../../Source/Ai/Devices/actionhit.md), [damageai](../../Source/Ai/Devices/damageai.md), [Source/Ai/Devices/movingai](../../Source/Ai/Devices/movingai.md), [turretai](../../Source/Ai/Enemies/turretai.md), [Source/Ai/weapon](../../Source/Ai/weapon.md), [weaponai](../../Source/Ai/weaponai.md), [trigger_links](../../Source/Engine/trigger_links.md)
 - Related Blobs: none

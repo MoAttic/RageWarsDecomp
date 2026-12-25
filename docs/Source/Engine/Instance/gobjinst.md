@@ -1780,7 +1780,7 @@ Returns: Nonzero when the interaction is allowed, otherwise 0.
 ### Gobjinst_GetActorHeight
 
 ```c
-f32 Gobjinst_GetActorHeight(Actor_u1 *actor);
+f32 Gobjinst_GetActorHeight(LevelActor *actor);
 ```
 
 Returns an actor's height by its definition kind.
@@ -1798,7 +1798,7 @@ Returns: The height, or 0 for an unlisted kind.
 ### Gobjinst_GetActorRadius
 
 ```c
-f32 Gobjinst_GetActorRadius(Actor_u1 *actor);
+f32 Gobjinst_GetActorRadius(LevelActor *actor);
 ```
 
 Returns an actor's collision radius by its definition kind.
@@ -1835,7 +1835,7 @@ Returns: The orientation, identity when there is no target.
 ### Gobjinst_BuildActorDirectionTilt
 
 ```c
-CQuatern Gobjinst_BuildActorDirectionTilt(ActorDirectionTiltInput *input);
+CQuatern Gobjinst_BuildActorDirectionTilt(LevelActor *input);
 ```
 
 Builds the tilt orientation from an actor's direction state.

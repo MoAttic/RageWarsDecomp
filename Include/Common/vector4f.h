@@ -15,7 +15,6 @@
 #endif
 
 
-
 struct CQuatern_t;
 typedef struct CQuatern_t CQuatern;
 
@@ -30,23 +29,6 @@ struct CQuatern_t {
     float w;
 };
 
-struct Hook;
-/**
- * @behavior Hook record holding a callback function pointer that takes two opaque arguments, located at offset 0x8.
- */
-struct Hook {
-    char pad[8];
-    void (*fn)(void *, void *);
-};
-
-struct Hook;
-typedef struct Hook Hook;
-
-
-
-
-
-
 
 struct Character;
 struct Profile;
@@ -58,38 +40,6 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct TeamInfo;
 struct GameplayCamera;
-
-struct WeaponFireState;
-/**
- * @behavior Weapon firing state with animation table, trigger mode, queued action, charge, spin, cooldown and remaining rounds.
- */
-struct WeaponFireState {
-    char pad0[0x2C];
-    struct AiBehaviourTable *animation;
-    void *callbackOwner; /* 0x30: hook record the weapon marker calls each frame */
-    s8 variant;
-    s8 queuedAction; /* 0x35 */
-    char pad36[0x40 - 0x36];
-    f32 releaseLevel; /* 0x40 */
-    char pad44[0x64 - 0x44];
-    f32 cueTimer;
-    char pad68[0xCB - 0x68];
-    s8 triggerMode; /* 0xCB */
-    char padCC[0x120 - 0xCC];
-    s32 animationCount;
-    f32 spinStep;
-    f32 spin;
-    char pad12C[4];
-    f32 charge; /* 0x130 */
-    char pad134[4];
-    s32 resetState; /* 0x138 */
-    s32 mode;
-    char pad140[4];
-    s32 rounds;
-    f32 cooldown; /* 0x148 */
-    s32 triggered;
-    s32 alternate;
-};
 
 union FloatOrWord;
 typedef union FloatOrWord FloatOrWord;
@@ -104,42 +54,12 @@ union FloatOrWord {
 };
 
 
-struct Shared_Actor;
-typedef struct Shared_Actor Shared_Actor;
-
-
-
-
-
-
-
-struct SettingsE;
-/**
- * @behavior Partial view of a settings block exposing the player count byte at offset 0xD.
- */
-struct SettingsE {
-    char pad0[0xD];
-    u8 players;
-};
-
-
-
-
-
-
-
-
-struct SliderStepRecord;
-/**
- * @behavior Partial view of a slider step record exposing its active state at offset 0x54.
- */
-struct SliderStepRecord {
-    char pad0[0x54];
-    s32 activeState;
-};
-
 struct WeaponActionRecord;
 typedef struct WeaponActionRecord WeaponActionRecord;
+
+struct LevelActor;
+/** @behavior Older name of LevelActor, kept for code that still spells it. */
+typedef struct LevelActor Shared_Actor;
 
 struct Info;
 typedef struct Info Info;
@@ -153,39 +73,6 @@ struct Info {
     f32 scale; /* 0x14: waypoint response scale */
 };
 
-struct Shared_Actor;
-struct Shared_Entity;
-struct Shared_Variant;
-/**
- * @behavior Actor record with color, subtype, variant pointer, action, weapon flags, six effect infos and an entity pointer.
- */
-struct Shared_Actor {
-    u8 pad0;
-    u8 color;
-    u8 pad1;
-    s8 subtype;
-    u8 pad2[20];
-    struct Shared_Variant * variant;
-    u8 pad3[152];
-    s32 action;
-    u8 pad4[0x100 - 0xB8];
-    s32 weaponFlags;
-    u8 pad104[0x140 - 0x104];
-    Info effects[6];
-    u8 pad5[8];
-    struct Shared_Entity * entity;
-};
-
-struct WeaponFireState;
-typedef struct WeaponFireState WeaponFireState;
-
-
-
-
-
-
-struct SliderStepRecord;
-typedef struct SliderStepRecord SliderStepRecord;
 
 struct WeaponActionRecord;
 /**
@@ -195,18 +82,6 @@ struct WeaponActionRecord {
     s16 action;
     char pad2[0x16];
 };
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 struct Shared_PoseContext;
@@ -222,47 +97,6 @@ struct Shared_PoseContext;
 #endif
 
 
-
-
-
-
-
-
-
-
 struct Shared_PoseContext;
-
-
-struct SettingsE;
-typedef struct SettingsE SettingsE;
-
-
-
-
-
-
-struct Owner;
-struct NavigationTrack;
-/**
- * @behavior Owner transform record with position, track pointer, scale, orientation quaternion, heading and a transform matrix.
- */
-struct Owner {
-    char pad0[8];
-    CVector3 position;
-    char pad14[4];
-    union {
-        char *track;
-        struct NavigationTrack *navigationTrack;
-    };
-    char pad1C[0x34];
-    CVector3 scale;
-    CQuatern orientation;
-    f32 heading;
-    char pad70[4];
-    struct CMatrix4 transform;
-};
-
-
-
 
 #endif

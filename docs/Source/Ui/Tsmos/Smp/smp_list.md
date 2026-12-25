@@ -33,7 +33,7 @@ Returns: Always 0.
 ### SmpList_HandleIncrementInput
 
 ```c
-s32 SmpList_HandleIncrementInput(struct SliderStepRecord *menu, void *second, void *third, s32 active, s32 fifth);
+s32 SmpList_HandleIncrementInput(struct MenuSliderWidget *menu, void *second, void *third, s32 active, s32 fifth);
 ```
 
 Handles the increase input of a slider: steps it once and keeps it scrolling up while the input is held.
@@ -55,7 +55,7 @@ Returns: Always 0.
 ### SmpList_HandleDecrementInput
 
 ```c
-s32 SmpList_HandleDecrementInput(struct SliderStepRecord *menu, void *second, void *third, s32 active, s32 fifth);
+s32 SmpList_HandleDecrementInput(struct MenuSliderWidget *menu, void *second, void *third, s32 active, s32 fifth);
 ```
 
 Handles the decrease input of a slider: steps it once and keeps it scrolling down while the input is held.
@@ -77,7 +77,7 @@ Returns: Always 0.
 ### SmpList_HandleStopEvent
 
 ```c
-s32 SmpList_HandleStopEvent(struct SliderStepRecord *object, void *eventKind, u32 event, s32 value);
+s32 SmpList_HandleStopEvent(struct MenuSliderWidget *object, void *eventKind, u32 event, s32 value);
 ```
 
 Ends held scrolling of a slider when a type 3 event with code 6 or 7 arrives.
@@ -98,7 +98,7 @@ Returns: Always 0.
 ### SmpList_UpdateSliderMotion
 
 ```c
-s32 SmpList_UpdateSliderMotion(struct SliderStepRecord *menu);
+s32 SmpList_UpdateSliderMotion(struct MenuSliderWidget *menu);
 ```
 
 Applies one tick of held scrolling to a slider.

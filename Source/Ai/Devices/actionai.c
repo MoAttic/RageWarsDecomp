@@ -190,7 +190,7 @@ out1:
     return 1;
 }
 
-typedef struct Owner Owner;
+typedef struct LevelActor Owner;
 
 
 struct RibbonWorld;
@@ -210,9 +210,9 @@ struct RibbonWorld;
  * @hazard The actor's definition pointer is not NULL checked.
  */
 void Actionai_CopyTrackBytes(char *ownerRecord, char *eventRecord) {
-    Owner *owner = (void *)ownerRecord;
+    LevelActor *owner = (void *)ownerRecord;
     ActorMotionState *event = (void *)eventRecord;
-    char *base = &((struct NavigationTrack *)owner->track)->segment;
+    char *base = &((struct NavigationTrack *)owner->definition)->segment;
     InteractionModeInfo *hooks = event->ai.modeInfo;
 
     if (hooks != 0 && hooks->update != 0) {

@@ -1144,7 +1144,7 @@ Parameters:
 ### Nav_SeekNearbyUnrestrictedGoal
 
 ```c
-void Nav_SeekNearbyUnrestrictedGoal(Shared_Actor *actor);
+void Nav_SeekNearbyUnrestrictedGoal(LevelActor *actor);
 ```
 
 Pointer hazard: graph result is not reset before the search or checked after it: a failed search reuses the old result, or dereferences a null node when that is -1.
@@ -1312,7 +1312,7 @@ Parameters:
 ### Nav_UpdateRoamingWithJumps
 
 ```c
-void Nav_UpdateRoamingWithJumps(Shared_Actor *actorContext);
+void Nav_UpdateRoamingWithJumps(LevelActor *actorContext);
 ```
 
 Per frame update of roaming: moves from random goal to random goal, jumping at random intervals.
@@ -1328,7 +1328,7 @@ Parameters:
 ### Nav_InitRoamingWithJumps
 
 ```c
-void Nav_InitRoamingWithJumps(Shared_Actor *actorStorage);
+void Nav_InitRoamingWithJumps(LevelActor *actorStorage);
 ```
 
 Enter routine of the roaming state.

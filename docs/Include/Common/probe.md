@@ -18,43 +18,51 @@ No docblock yet.
 
 Behavior:
 
-- Describes a positional sound request with its kind, world position, owner and flags.
+- Stack record of a model effect spawn: only position and owner are written and read.
 
-### struct ActorDirectionTiltInput
+Invariants:
+
+- No code reads kind, pad or flags; their meaning is unknown.
+
+### struct EnemyCollisionDefinition
 
 ```c
-struct ActorDirectionTiltInput
+struct EnemyCollisionDefinition
 ```
 
-No docblock yet.
+Enemy definition as collision queries read it: the common header followed by the enemy settings.
 
 Behavior:
 
-- Carries an actor state byte and its direction vector as the input for the direction tilt calculation.
+- Definitions of kinds 1 and 4 MUST be read through this layout.
 
-### struct Probe
+Invariants:
+
+- pad18, pad38 and pad40 hold enemy words these queries do not read.
+
+### struct CylinderCollisionDefinition
 
 ```c
-struct Probe
+struct CylinderCollisionDefinition
 ```
 
-No docblock yet.
+Definition with a collision cylinder right after the common header.
 
 Behavior:
 
-- Describes a collision probe ray with its start position and direction vector.
+- Radius and height queries of kinds 0, 5, 6, 8, 10, 12, 13 and 14 MUST read this layout.
 
-### struct Resource_u1
+### struct DestructibleCollisionDefinition
 
 ```c
-struct Resource_u1
+struct DestructibleCollisionDefinition
 ```
 
-No docblock yet.
+Destructible definition, named as in the retail CDestructibleIntelligence_t record.
 
 Behavior:
 
-- Describes an actor collision resource with its kind, flags, radius, class specific heights and collision extent.
+- Kind 7 radius and height queries MUST read this layout.
 
 ### struct CollisionShapeResource
 
@@ -68,29 +76,9 @@ Behavior:
 
 - Describes a kind 2 collision resource with a collision mode halfword followed by the height, width and depth of its shape.
 
-### struct State_u1
+Invariants:
 
-```c
-struct State_u1
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays an actor state record to expose the height delta at offset 0x6F4 and the active flag at offset 0x80C.
-
-### struct Actor_u1
-
-```c
-struct Actor_u1
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays an actor record to expose its kind, position, yaw, flags, active flag, collision resource and state pointer.
+- pad24 holds a word no code reads.
 
 ## Functions
 
@@ -100,6 +88,6 @@ None.
 
 ## Related
 
-- Uses: [resident_event_handler](resident_event_handler.md), [sharedplayer](sharedplayer.md), [types](../types.md)
+- Uses: [actor_definition](actor_definition.md), [resident_event_handler](resident_event_handler.md), [sharedplayer](sharedplayer.md), [types](../types.md)
 - Used By: [approachlocation](approachlocation.md), [propgeometry](propgeometry.md), [gobjinst](../../Source/Engine/Instance/gobjinst.md), [insthdr](../../Source/Engine/Instance/insthdr.md)
 - Related Blobs: none

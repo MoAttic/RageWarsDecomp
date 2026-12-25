@@ -234,7 +234,7 @@ Parameters:
 ### Weapons_ProbeHeading
 
 ```c
-static inline f32 Weapons_ProbeHeading(Actor_u1 *actor, CVector3 point);
+static inline f32 Weapons_ProbeHeading(LevelActor *actor, CVector3 point);
 ```
 
 Measures the signed horizontal angle from an actor's facing to a point.
@@ -253,7 +253,7 @@ Returns: Signed angle in radians within -pi to pi, or 0 when the point is at the
 ### Barrel_FindClearAimAngle
 
 ```c
-f32 Barrel_FindClearAimAngle(Actor_u1 *actor, CVector3 point, s32 target, f32 distance);
+f32 Barrel_FindClearAimAngle(LevelActor *actor, CVector3 point, s32 target, f32 distance);
 ```
 
 Returns a heading offset toward a point, swinging to either side when the direct move is blocked.

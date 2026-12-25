@@ -3,7 +3,7 @@
 #include "Fx/fx_spawnimpactmark.h"
 struct Shared_World;
 struct ActorLinkCallbackEvent;
-struct Shared_Actor;
+struct LevelActor;
 struct Player;
 #ifndef COMMON_ANIMATIONTRIGGERDEFINITION_BODY_H
 #define COMMON_ANIMATIONTRIGGERDEFINITION_BODY_H

@@ -5,8 +5,8 @@
 
 
 #include "Ai/source.h"
-struct Shared_Actor;
-extern void Nav_InitRoamingWithJumps(struct Shared_Actor *actor);
+struct LevelActor;
+extern void Nav_InitRoamingWithJumps(struct LevelActor *actor);
 extern void Nav_ChooseNewRoamingGoal(void *actor);
-extern void Nav_UpdateRoamingWithJumps(struct Shared_Actor *actor);
+extern void Nav_UpdateRoamingWithJumps(struct LevelActor *actor);
 #endif

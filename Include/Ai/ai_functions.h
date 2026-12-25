@@ -22,7 +22,7 @@ struct AiController;
 struct PatrolActor;
 struct Result;
 struct TurretSetupState;
-struct Shared_Actor;
+struct LevelActor;
 struct WeaponFireState;
 /* AI functions referenced by address from dispatch tables in the AI slice. */
 int Nav_SelectSecondAmmoGroupVariantOne(void *controller);
@@ -53,8 +53,8 @@ void Weapon_UpdateTriggerReleaseState(void *actor, void *attack);
 void Weaponai_SelectReleasedFireState(struct Player *actor, void *stateController);
 void Weaponai_UpdateAfterAmmoModeChange(struct LevelActor *levelActor, void *weaponSlot);
 void Weaponai_UpdateAlternateFire(void *actor, void *attack);
-void Weaponai_UpdateHeldFire(struct Shared_Actor *actor, struct WeaponFireState *attack);
-void Weaponai_UpdateSpinAndAlternateFire(struct Shared_Actor *actor, struct WeaponFireState *fire);
+void Weaponai_UpdateHeldFire(struct LevelActor *actor, struct WeaponFireState *attack);
+void Weaponai_UpdateSpinAndAlternateFire(struct LevelActor *actor, struct WeaponFireState *fire);
 /* Functions defined in other modules or placed by the symbol map, declared once for the AI slice. */
 struct AiController;
 struct Graph;
@@ -70,7 +70,7 @@ void *Playerai_GetRouteCursorNextPoint(struct Cursor *);
 /* Takes a PackedFloatRange by value; one caller passes the packed word. */
 f32 Rumble_SamplePackedFloatRange();
 void Triggered_PositionPlatformRider(struct LevelActor *, struct ActorMotionState *);
-void Turret_Move(struct Owner *owner, struct TurretSetupState *rider, s32 mode, struct Player *target);
+void Turret_Move(struct LevelActor *owner, struct TurretSetupState *rider, s32 mode, struct Player *target);
 s32 XPlus_NextRandomInteger(void);
 /* Navigation functions defined in the AI slice and called across its files. */
 struct CNavData_t;

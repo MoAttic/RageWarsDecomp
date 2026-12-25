@@ -439,7 +439,7 @@ void Triggered_StartTriggerAnimation(void *actor, void *motionState, Trigger *tr
  * @behavior Clears actor flags 0x2000 and 0x100 and sets the actor's world state bit.
  * @param actor Actor to change.
  */
-void Triggered_ClearCollisionAndActivate(Shared_Actor *actor) {
+void Triggered_ClearCollisionAndActivate(LevelActor *actor) {
     s32 clearedFlags = actor->weaponFlags;
     clearedFlags &= ~0x2000;
     clearedFlags &= ~0x100;
@@ -464,7 +464,7 @@ void Triggered_EnableTriggeredActorState(Trigger *trigger) {
  * @param actor Actor to change.
  * @param sequenceFlags First word of the actor's state record.
  */
-void Triggered_DeactivateForSequence(Shared_Actor *actor, s32 *sequenceFlags) {
+void Triggered_DeactivateForSequence(LevelActor *actor, s32 *sequenceFlags) {
     actor->weaponFlags |= 0x2100;
     if (Cinema_IsSequenceInWindow() != 0) {
         *sequenceFlags |= 0x200;
@@ -490,7 +490,7 @@ void Triggered_DisableTriggeredActorState(Trigger *trigger) {
  * @param unusedContext Unused.
  * @param trackRequest Address of the track request ids.
  */
-void Triggered_RequestTrackAndDeactivate(struct Shared_Actor *actor, s32 unusedContext, s32 trackRequest) {
+void Triggered_RequestTrackAndDeactivate(struct LevelActor *actor, s32 unusedContext, s32 trackRequest) {
     Track_RequestTrackByIds((s32)actor, (void *)trackRequest);
     actor->weaponFlags |= 0x2100;
     Rumble_SetActorStateBit(&g_world, actor, 0);

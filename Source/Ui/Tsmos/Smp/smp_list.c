@@ -42,12 +42,12 @@ s32 SmpList_ResetEntryCommands(struct CommandListMenu *commandListMenu) {
  * @param fifth Signed analog amount of the event, compared by magnitude with `Smos_GetControlRepeatLimit`.
  * @return Always 0.
  */
-s32 SmpList_HandleIncrementInput(struct SliderStepRecord *menu, void *second, void *third, s32 active, s32 fifth) {
+s32 SmpList_HandleIncrementInput(struct MenuSliderWidget *menu, void *second, void *third, s32 active, s32 fifth) {
     if (XMath_AbsoluteInteger(fifth) < Smos_GetControlRepeatLimit()) {
-        menu->activeState = 2;
+        menu->mode = 2;
     }
     if (active == 1) {
-        menu->activeState = active;
+        menu->mode = active;
         SmpSlider_IncrementSliderItem(menu);
         return 0;
     }
@@ -65,12 +65,12 @@ s32 SmpList_HandleIncrementInput(struct SliderStepRecord *menu, void *second, vo
  * @param fifth Signed analog amount of the event, compared by magnitude with `Smos_GetControlRepeatLimit`.
  * @return Always 0.
  */
-s32 SmpList_HandleDecrementInput(struct SliderStepRecord *menu, void *second, void *third, s32 active, s32 fifth) {
+s32 SmpList_HandleDecrementInput(struct MenuSliderWidget *menu, void *second, void *third, s32 active, s32 fifth) {
     if (XMath_AbsoluteInteger(fifth) < Smos_GetControlRepeatLimit()) {
-        menu->activeState = 2;
+        menu->mode = 2;
     }
     if (active == 1) {
-        menu->activeState = 0;
+        menu->mode = 0;
         SmpSlider_DecrementSliderItem(menu);
         return 0;
     }
@@ -87,9 +87,9 @@ s32 SmpList_HandleDecrementInput(struct SliderStepRecord *menu, void *second, vo
  * @param value Event code.
  * @return Always 0.
  */
-s32 SmpList_HandleStopEvent(struct SliderStepRecord *object, void *eventKind, u32 event, s32 value) {
+s32 SmpList_HandleStopEvent(struct MenuSliderWidget *object, void *eventKind, u32 event, s32 value) {
     if ((event >> 16) == 3 && value < 8 && value >= 6) {
-        object->activeState = 2;
+        object->mode = 2;
     }
     return 0;
 }
@@ -101,11 +101,11 @@ s32 SmpList_HandleStopEvent(struct SliderStepRecord *object, void *eventKind, u3
  * @param menu Slider controller.
  * @return Always 0.
  */
-s32 SmpList_UpdateSliderMotion(struct SliderStepRecord *menu)
+s32 SmpList_UpdateSliderMotion(struct MenuSliderWidget *menu)
 {
-    struct SliderStepRecord *target = menu;
+    struct MenuSliderWidget *target = menu;
 
-    switch (menu->activeState) {
+    switch (menu->mode) {
     case 0:
         SmpSlider_DecrementSliderItem(menu);
         break;

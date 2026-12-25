@@ -191,7 +191,7 @@ Parameters:
 ### PlayerMatrix_RequestOpen
 
 ```c
-void PlayerMatrix_RequestOpen(struct Shared_Actor *actor, int *motionFlags);
+void PlayerMatrix_RequestOpen(struct LevelActor *actor, int *motionFlags);
 ```
 
 Asks a mover to open.
@@ -208,7 +208,7 @@ Parameters:
 ### PlayerMatrix_RequestClose
 
 ```c
-void PlayerMatrix_RequestClose(struct Shared_Actor *actor, int *motionFlags);
+void PlayerMatrix_RequestClose(struct LevelActor *actor, int *motionFlags);
 ```
 
 Asks a mover to close.
@@ -225,7 +225,7 @@ Parameters:
 ### PlayerMatrix_ActivateMotion
 
 ```c
-void PlayerMatrix_ActivateMotion(struct Shared_Actor *actor);
+void PlayerMatrix_ActivateMotion(struct LevelActor *actor);
 ```
 
 Switches a mover on.
@@ -259,7 +259,7 @@ Parameters:
 ### PlayerMatrix_DeactivateMotion
 
 ```c
-void PlayerMatrix_DeactivateMotion(struct Shared_Actor *actor);
+void PlayerMatrix_DeactivateMotion(struct LevelActor *actor);
 ```
 
 Switches a mover off.

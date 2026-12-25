@@ -183,9 +183,9 @@
   - [player_join_requests](Include/Common/player_join_requests.md): 3 types, 0 functions
   - [player_pool_and_inode_cache_views](Include/Common/player_pool_and_inode_cache_views.md): 3 types, 0 functions
   - [player_score_table](Include/Common/player_score_table.md): 4 types, 0 functions
-  - [probe](Include/Common/probe.md): 7 types, 0 functions
+  - [probe](Include/Common/probe.md): 5 types, 0 functions
   - [propgeometry](Include/Common/propgeometry.md): 4 types, 0 functions
-  - [rec](Include/Common/rec.md): 6 types, 0 functions
+  - [rec](Include/Common/rec.md): 7 types, 0 functions
   - [record](Include/Common/record.md): 1 type, 0 functions
   - [rectangle_draw](Include/Common/rectangle_draw.md): 1 type, 0 functions
   - [rendercounters](Include/Common/rendercounters.md): 1 type, 0 functions
@@ -231,7 +231,7 @@
   - [track_transform_keys](Include/Common/track_transform_keys.md): 3 types, 0 functions
   - [trigger_and_float_value_operations](Include/Common/trigger_and_float_value_operations.md): 0 types, 1 function
   - [vector](Include/Common/vector.md): 1 type, 0 functions
-  - [vector4f](Include/Common/vector4f.md): 10 types, 0 functions
+  - [vector4f](Include/Common/vector4f.md): 4 types, 0 functions
   - [virtual_pager](Include/Common/virtual_pager.md): 7 types, 0 functions
   - [weapon_marker_and_profile_views](Include/Common/weapon_marker_and_profile_views.md): 4 types, 0 functions
   - [weapon_unlock_presets](Include/Common/weapon_unlock_presets.md): 2 types, 0 functions

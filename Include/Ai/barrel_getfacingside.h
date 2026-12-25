@@ -2,7 +2,7 @@
 #define AI_BARREL_GETFACINGSIDE_H
 #include "types.h"
 #include "Common/probe.h"
-extern f32 Barrel_FindClearAimAngle(Actor_u1 *actor, CVector3 point, s32 target, f32 distance);
+extern f32 Barrel_FindClearAimAngle(struct LevelActor *actor, CVector3 point, s32 target, f32 distance);
 #include "types.h"
 #include "Common/probe.h"
 #include "Common/vector.h"

@@ -1,3 +1,5 @@
+#include "Common/actorresourceheader.h"
+#include "Common/rec.h"
 #include "Ai/Weapon/weapon.h"
 #include "Common/player_record_and_fragtag_views.h"
 #include "Engine/Audio/channel.h"
@@ -271,9 +273,9 @@ void Weaponai_UpdateCallbacksAndTimers(void *actorStorage, void *stateController
         Actor_RequestActorState(actorStorage, stateController, 1);
     }
 
-    callback_owner = ((WeaponFireState *)(stateController))->callbackOwner;
+    callback_owner = ((WeaponFireState *)(stateController))->ai.modeInfo;
     if (callback_owner != 0) {
-        callback = ((struct Hook *) callback_owner)->fn;
+        callback = ((struct InteractionModeInfo *) callback_owner)->update;
         if (callback != 0) {
             callback(actorStorage, stateController);
         }
@@ -316,7 +318,7 @@ void Weaponai_InitializeSwitchAndRequestIdle(void *actor, void *weaponFireState)
             ((Player *)state)->specialChanged = 1;
         }
         ((Player *)state)->selectedAction = unsigned_index;
-        ((WeaponFireState *)weaponFireState)->animation = ((WeaponInfo *)g_weaponInfoByType[(s16)unsigned_index])->animation;
+        ((WeaponFireState *)weaponFireState)->ai.modeTable = ((WeaponInfo *)g_weaponInfoByType[(s16)unsigned_index])->animation;
         ((WeaponFireState *)weaponFireState)->animationCount = ((WeaponInfo *)(g_weaponInfoByType[((Player *)state)->selectedAction]))->animationCount;
         owner = ((Player *)state)->camera;
         if ((owner != 0) && ((u32)g_gameLoopFrameCount >= 5U)) {
@@ -325,7 +327,7 @@ void Weaponai_InitializeSwitchAndRequestIdle(void *actor, void *weaponFireState)
         }
         ((WeaponFireState *)weaponFireState)->spinStep = 0;
         ((WeaponFireState *)weaponFireState)->spin = 0;
-        ((Shared_Actor *)actor)->color = 0;
+        ((LevelActor *)actor)->team = 0;
         ((WeaponFireState *)weaponFireState)->charge = 0;
     }
     Actor_RequestActorState(actor, weaponFireState, 0);
@@ -357,7 +359,7 @@ void Weaponai_InitializeSwitchForSingleRound(void *actor, WeaponFireState *fireS
             ((Player *)player)->specialChanged = 1;
         }
         ((Player *)player)->selectedAction = nextWeaponUnsigned;
-        fireState->animation = ((WeaponInfo *)(g_weaponInfoByType[(s16)nextWeaponUnsigned]))->animation;
+        fireState->ai.modeTable = ((WeaponInfo *)(g_weaponInfoByType[(s16)nextWeaponUnsigned]))->animation;
         fireState->animationCount = ((WeaponInfo *)(g_weaponInfoByType[((Player *)player)->selectedAction]))->animationCount;
         messageOwner = ((Player *)player)->camera;
         if ((messageOwner != 0) && ((u32)g_gameLoopFrameCount >= 5U)) {
@@ -366,7 +368,7 @@ void Weaponai_InitializeSwitchForSingleRound(void *actor, WeaponFireState *fireS
         }
         fireState->spinStep = 0;
         fireState->spin = 0;
-        ((Shared_Actor *)actor)->color = 0;
+        ((LevelActor *)actor)->team = 0;
         fireState->charge = 0;
     }
     fireState->mode = 1;
@@ -487,7 +489,7 @@ s32 Weaponai_TryRequestFiringState(void *actor, void *attack) {
             return 2;
         }
         Actor_RequestActorState(actor, attack, ACTOR_STATE_FIRE_SINGLE);
-        ((WeaponFireState *)(attack))->triggerMode = 0;
+        ((WeaponFireState *)(attack))->ai.animationPlayed = 0;
         return 1;
     }
     return 0;
@@ -735,7 +737,7 @@ static inline s32 released_Weaponai_UpdateSpinAndAlternateFire(void *actor, char
  * @param actor Weapon actor whose entity is the player.
  * @param fire Weapon fire state.
  */
-void Weaponai_UpdateSpinAndAlternateFire(Shared_Actor *actor, WeaponFireState *fire) {
+void Weaponai_UpdateSpinAndAlternateFire(LevelActor *actor, WeaponFireState *fire) {
     char *player;
     s32 action;
     char *model;
@@ -814,7 +816,7 @@ void Weaponai_SelectReleasedFireState(Player *actor, void *stateController) {
             }
         } else {
 check_height:
-            if (!(((WeaponFireState *)(stateController))->releaseLevel > g_weaponAlternateFireDelayLimit)) {
+            if (!(((WeaponFireState *)(stateController))->ai.modeTime > g_weaponAlternateFireDelayLimit)) {
                 Actor_RequestActorState(actor, stateController, 9);
             } else {
                 Actor_RequestActorState(actor, stateController, 5);
@@ -840,7 +842,7 @@ done:
  * @param actor Weapon actor whose controller is the player.
  * @param attack Weapon fire state.
  */
-void Weaponai_UpdateChargeAndRepeatCue(LevelActor *actor, Dest *attack) {
+void Weaponai_UpdateChargeAndRepeatCue(LevelActor *actor, WeaponFireState *attack) {
     char *player;
     CVector3 *position;
     char *target;
@@ -857,13 +859,13 @@ void Weaponai_UpdateChargeAndRepeatCue(LevelActor *actor, Dest *attack) {
         Playerai_StopPrimaryAttachedSound(player);
         Playerai_StopSecondaryAttachedSound(player);
         SoundElement_PlaySoundAtPosition(1940, *position, position, -1);
-        Graphu64_EaseValueToward(&attack->charge, (f32)g_weaponEasedSpinSpinTarget * g_weaponAlternateChargeScales[0], 0.4f);
+        Graphu64_EaseValueToward(&attack->spin, (f32)g_weaponEasedSpinSpinTarget * g_weaponAlternateChargeScales[0], 0.4f);
         return;
     }
-    Graphu64_EaseValueToward(&attack->charge, (f32)g_weaponEasedSpinSpinTarget * g_weaponAlternateChargeScales[1], 0.4f);
-    attack->cueTimer -= g_frameElapsedTime;
-    if (attack->cueTimer <= 0.0f) {
-        attack->cueTimer += g_weaponAlternateChargeCueInterval;
+    Graphu64_EaseValueToward(&attack->spin, (f32)g_weaponEasedSpinSpinTarget * g_weaponAlternateChargeScales[1], 0.4f);
+    attack->ai.cueTimer -= g_frameElapsedTime;
+    if (attack->ai.cueTimer <= 0.0f) {
+        attack->ai.cueTimer += g_weaponAlternateChargeCueInterval;
         if (((Player *)player)->computer == 0 && g_playerWeaponClassMode == 1) {
             Playerai_DispatchWeaponFireEffect(actor->controller, 1017);
         } else {
@@ -922,11 +924,11 @@ static inline s32 can_fire_Weaponai_DecaySpinAndActivateEffect(char *player) {
  * @param actor Weapon actor whose entity is the player.
  * @param weapon Weapon fire state.
  */
-void Weaponai_DecaySpinAndActivateEffect(Shared_Actor *actor, WeaponFireState *weapon) {
+void Weaponai_DecaySpinAndActivateEffect(LevelActor *actor, WeaponFireState *weapon) {
     char *player;
     char *model;
     player = actor->entity;
-    if (weapon->variant != 4) {
+    if (weapon->ai.mode != 4) {
         weapon->spin = Graphu64_DecayToZero(weapon->spin, 0.013613569f);
     }
     weapon->spinStep += weapon->spin * g_frameElapsedTime * 2.0f;
@@ -1001,7 +1003,7 @@ static inline s32 can_fire_Weaponai_ToggleFiringModeWithAmmoCheck(char *player) 
  * @param actor Weapon actor whose entity is the player.
  * @param fireState Weapon fire state.
  */
-void Weaponai_ToggleFiringModeWithAmmoCheck(Shared_Actor *actor, WeaponFireState *fireState) {
+void Weaponai_ToggleFiringModeWithAmmoCheck(LevelActor *actor, WeaponFireState *fireState) {
     char *player;
     s32 action;
     player = actor->entity;
@@ -1065,7 +1067,7 @@ static inline s32 released_Weaponai_UpdateSpinAndRepeatCue(void *actor, Player *
     if (player->cooldown > g_weaponChargeCooldownLimit) {
         return 1;
     }
-    if ((((Shared_Actor *)actor)->weaponFlags & 0x300000) && player->computer != 0) {
+    if ((((LevelActor *)actor)->weaponFlags & 0x300000) && player->computer != 0) {
         control = player->controller;
         latch = control->fireRequested;
         control->fireRequested = 0;
@@ -1088,7 +1090,7 @@ static inline s32 released_Weaponai_UpdateSpinAndRepeatCue(void *actor, Player *
  * @param actor Weapon actor whose entity is the player.
  * @param attack Weapon fire state.
  */
-void Weaponai_UpdateSpinAndRepeatCue(Shared_Actor *actor, WeaponFireState *attack) {
+void Weaponai_UpdateSpinAndRepeatCue(LevelActor *actor, WeaponFireState *attack) {
     Player *player;
     CVector3 *position;
     GameplayCamera *target;
@@ -1108,9 +1110,9 @@ void Weaponai_UpdateSpinAndRepeatCue(Shared_Actor *actor, WeaponFireState *attac
         return;
     }
     Graphu64_EaseValueToward(&attack->spin, (f32)g_weaponChargeSpinTarget * g_weaponChargeSpinScale, 0.4f);
-    attack->cueTimer -= g_frameElapsedTime;
-    if (attack->cueTimer <= 0.0f) {
-        attack->cueTimer = g_weaponChargeCueInterval;
+    attack->ai.cueTimer -= g_frameElapsedTime;
+    if (attack->ai.cueTimer <= 0.0f) {
+        attack->ai.cueTimer = g_weaponChargeCueInterval;
         if (player->computer == 0 && g_playerWeaponClassMode == 1) {
             Playerai_DispatchWeaponFireEffect(actor->entity, 1019);
         } else {
@@ -1128,7 +1130,7 @@ void Weaponai_UpdateSpinAndRepeatCue(Shared_Actor *actor, WeaponFireState *attac
  * @param actor Weapon actor whose entity is the player.
  * @param fireState Weapon fire state.
  */
-void Weaponai_SettleSpinToThirdTurn(Shared_Actor *actor, WeaponFireState *fireState) {
+void Weaponai_SettleSpinToThirdTurn(LevelActor *actor, WeaponFireState *fireState) {
     f32 spin;
     f32 remainingSpin;
     f32 animationSpin;
@@ -1136,7 +1138,7 @@ void Weaponai_SettleSpinToThirdTurn(Shared_Actor *actor, WeaponFireState *fireSt
     void *weaponAnimation;
 
     entity = (Player *)actor->entity;
-    if (fireState->variant != 4) {
+    if (fireState->ai.mode != 4) {
         spin = fireState->spin;
         if (spin > 0.0f) {
             fireState->spin = Graphu64_DecayToZero(spin, g_weaponAnimatedFiringSpinDecay);
@@ -1226,7 +1228,7 @@ static inline s32 can_fire_Weaponai_UpdateSpinAndRepeatCue(Player *player) {
  * @param actor Weapon actor whose entity is the player.
  * @param fireState Weapon fire state.
  */
-void Weaponai_UpdateAnimatedFiringMode(Shared_Actor *actor, WeaponFireState *fireState) {
+void Weaponai_UpdateAnimatedFiringMode(LevelActor *actor, WeaponFireState *fireState) {
     Player *player;
     s32 action;
     s32 single;
@@ -1338,7 +1340,7 @@ static inline s32 can_fire_Weaponai_TryEnterAmmoCostState(char *player) {
  * @param actor Weapon actor whose entity is the player.
  * @param fireState Weapon fire state.
  */
-void Weaponai_TryEnterAmmoCostState(Shared_Actor *actor, WeaponFireState *fireState) {
+void Weaponai_TryEnterAmmoCostState(LevelActor *actor, WeaponFireState *fireState) {
     char *player;
     s32 action;
 
@@ -1429,7 +1431,7 @@ static inline s32 can_fire_Weaponai_TryEnterAlternateFireState(char *player) {
  * @param actor Weapon actor whose entity is the player.
  * @param attack Weapon fire state.
  */
-void Weaponai_TryEnterAlternateFireState(Shared_Actor *actor, void *attack) {
+void Weaponai_TryEnterAlternateFireState(LevelActor *actor, void *attack) {
     char *player;
     s32 action;
 
@@ -1500,7 +1502,7 @@ static inline s32 can_fire_Weaponai_TryEnterAlternateAmmoMode(char *player) {
  * @param actor Weapon actor whose entity is the player.
  * @param fireState Weapon fire state.
  */
-void Weaponai_TryEnterAlternateAmmoMode(Shared_Actor *actor, WeaponFireState *fireState) {
+void Weaponai_TryEnterAlternateAmmoMode(LevelActor *actor, WeaponFireState *fireState) {
     char *player;
     s32 action;
 
@@ -1588,7 +1590,7 @@ static inline s32 can_fire_Weaponai_TryEnterChargedAlternateMode(char *player) {
  * @param actor Weapon actor whose entity is the player.
  * @param fireState Weapon fire state.
  */
-void Weaponai_TryEnterChargedAlternateMode(Shared_Actor *actor, WeaponFireState *fireState) {
+void Weaponai_TryEnterChargedAlternateMode(LevelActor *actor, WeaponFireState *fireState) {
     char *player;
     s32 action;
     s32 *pos;
@@ -1691,7 +1693,7 @@ static inline s32 can_fire_Weaponai_UpdateForceMarkerTrigger(char *player, f32 *
  * @param actor Weapon actor whose entity is the player.
  * @param attack Weapon fire state.
  */
-void Weaponai_UpdateForceMarkerTrigger(Shared_Actor *actor, WeaponFireState *attack) {
+void Weaponai_UpdateForceMarkerTrigger(LevelActor *actor, WeaponFireState *attack) {
     char *player;
     s32 action;
 
@@ -1739,11 +1741,11 @@ void Weaponai_UpdateForceMarkerTrigger(Shared_Actor *actor, WeaponFireState *att
  * @param actor Weapon actor whose entity is the player.
  * @param attack Weapon fire state.
  */
-void Weaponai_UpdateHeldFire(Shared_Actor *actor, WeaponFireState *attack) {
+void Weaponai_UpdateHeldFire(LevelActor *actor, WeaponFireState *attack) {
     Player *state;
     s32 finished;
     state = (Player *)actor->entity;
-    if (attack->triggerMode != 0) {
+    if (attack->ai.animationPlayed != 0) {
         if (state->selectedAction == 4 || state->selectedAction == 14 || state->selectedAction == 15) {
             goto no;
         }
@@ -1765,8 +1767,8 @@ void Weaponai_UpdateHeldFire(Shared_Actor *actor, WeaponFireState *attack) {
             finished = Weaponai_TryRequestFiringState(actor, attack);
         }
         if (finished != 0) {
-            attack->triggerMode = 0;
-            attack->queuedAction = -1;
+            attack->ai.animationPlayed = 0;
+            attack->ai.modeLastFrame = -1;
         } else {
             if (state->selectedAction == 5) {
                 Playerai_StopSecondaryAttachedSound(state);
@@ -1821,7 +1823,7 @@ void Weaponai_ApplyWeaponSwitch(void *part, void *body) {
             ((Player *)state)->specialChanged = 1;
         }
         ((Player *)state)->selectedAction = unsigned_index;
-        ((WeaponFireState *)body)->animation = ((WeaponInfo *)g_weaponInfoByType[(s16)unsigned_index])->animation;
+        ((WeaponFireState *)body)->ai.modeTable = ((WeaponInfo *)g_weaponInfoByType[(s16)unsigned_index])->animation;
         ((WeaponFireState *)body)->animationCount = ((WeaponInfo *)(g_weaponInfoByType[((Player *)state)->selectedAction]))->animationCount;
         owner = ((Player *)state)->camera;
         if ((owner != 0) && ((u32)g_gameLoopFrameCount >= 5U)) {
@@ -1834,7 +1836,7 @@ void Weaponai_ApplyWeaponSwitch(void *part, void *body) {
         }
         ((WeaponFireState *)body)->spinStep = 0;
         ((WeaponFireState *)body)->spin = 0;
-        ((Shared_Actor *)part)->color = 0;
+        ((LevelActor *)part)->team = 0;
         ((WeaponFireState *)body)->charge = 0;
     }
 }

@@ -278,7 +278,7 @@ void Events_ApplyDamageReaction(void *sourceObject, char *targetObject, s32 abso
             impulse.x = 0.0f; impulse.y = 0.0f; impulse.z = 0.0f;
         }
         if ((victim->flags & 0x300000) && (hitFlags & 0x200)) {
-            Link_DispatchActorLinks((struct Shared_Actor *)source, 16, victim);
+            Link_DispatchActorLinks((struct LevelActor *)source, 16, victim);
         }
     }
     if (source->definition->kind == 1 || source->definition->kind == 11) {

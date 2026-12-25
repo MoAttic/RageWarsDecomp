@@ -5244,9 +5244,9 @@ void Playerai_DrawCachedModelAndShadow(void *actorIn, s32 shadowMode) {
             if (shadowMode != 0) {
                 message = actor->camera;
                 if (message != 0) {
-                    viewOffset.x = message->position.x - object->owner.position.x;
+                    viewOffset.x = message->position.x - object->actor.position0.x;
                     viewOffset.y = 0.0f;
-                    viewOffset.z = actor->camera->position.z - object->owner.position.z;
+                    viewOffset.z = actor->camera->position.z - object->actor.position0.z;
                     GameObject_DrawBlobShadow(actorIn, &viewOffset, shadowMode);
                 }
             }
@@ -6044,7 +6044,7 @@ void Player_BeginJump(Player *player, void *bodyActor) {
         scale = g_playerJumpInitialSpeedScaleSpecial;
     }
     ((LevelActor *)bodyActor)->position1.y =
-        scale * ((Resource_u1 *)((LevelActor *)bodyActor)->definition)->baseOffset;
+        scale * ((Character *)((LevelActor *)bodyActor)->definition)->jumpScaler;
     result = InstHdr_GetEnabledItemValue(bodyActor);
     if (result != 0) {
         InstHdr_GetActorTargetOffset(result, &vector);
@@ -6117,7 +6117,7 @@ transition:
     goto finish;
 scale_value:
     actor->position1.y =
-        scale * ((Resource_u1 *)actor->definition)->baseOffset;
+        scale * ((Character *)actor->definition)->jumpScaler;
 finish:
     Player_UpdateJumpAirMotion(player, actor);
 }

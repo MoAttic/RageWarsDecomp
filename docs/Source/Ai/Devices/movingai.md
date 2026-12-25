@@ -353,7 +353,7 @@ Parameters:
 ### Triggered_ClearCollisionAndActivate
 
 ```c
-void Triggered_ClearCollisionAndActivate(Shared_Actor *actor);
+void Triggered_ClearCollisionAndActivate(LevelActor *actor);
 ```
 
 Removes a triggered actor and records it as activated.
@@ -387,7 +387,7 @@ Parameters:
 ### Triggered_DeactivateForSequence
 
 ```c
-void Triggered_DeactivateForSequence(Shared_Actor *actor, s32 *sequenceFlags);
+void Triggered_DeactivateForSequence(LevelActor *actor, s32 *sequenceFlags);
 ```
 
 Makes an actor present and marks it off, flagging its state record while a cinematic sequence runs.
@@ -422,7 +422,7 @@ Parameters:
 ### Triggered_RequestTrackAndDeactivate
 
 ```c
-void Triggered_RequestTrackAndDeactivate(struct Shared_Actor *actor, s32 unusedContext, s32 trackRequest);
+void Triggered_RequestTrackAndDeactivate(struct LevelActor *actor, s32 unusedContext, s32 trackRequest);
 ```
 
 Requests an actor's track resources, makes the actor present and marks it off.

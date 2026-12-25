@@ -264,7 +264,7 @@ Returns: 1 when released, otherwise 0.
 ### Weaponai_UpdateSpinAndAlternateFire
 
 ```c
-void Weaponai_UpdateSpinAndAlternateFire(Shared_Actor *actor, WeaponFireState *fire);
+void Weaponai_UpdateSpinAndAlternateFire(LevelActor *actor, WeaponFireState *fire);
 ```
 
 Updates a spin-up weapon: charged alternate shot on demand, otherwise spin grows as it fires.
@@ -298,7 +298,7 @@ Parameters:
 ### Weaponai_UpdateChargeAndRepeatCue
 
 ```c
-void Weaponai_UpdateChargeAndRepeatCue(LevelActor *actor, Dest *attack);
+void Weaponai_UpdateChargeAndRepeatCue(LevelActor *actor, WeaponFireState *attack);
 ```
 
 Sustains a charge weapon, repeating its fire effect until the trigger is released.
@@ -333,7 +333,7 @@ Returns: Nonzero when allowed, otherwise 0.
 ### Weaponai_DecaySpinAndActivateEffect
 
 ```c
-void Weaponai_DecaySpinAndActivateEffect(Shared_Actor *actor, WeaponFireState *weapon);
+void Weaponai_DecaySpinAndActivateEffect(LevelActor *actor, WeaponFireState *weapon);
 ```
 
 Winds down the barrel spin and activates the timed player effect on the alternate input.
@@ -368,7 +368,7 @@ Returns: Nonzero when allowed, otherwise 0.
 ### Weaponai_ToggleFiringModeWithAmmoCheck
 
 ```c
-void Weaponai_ToggleFiringModeWithAmmoCheck(Shared_Actor *actor, WeaponFireState *fireState);
+void Weaponai_ToggleFiringModeWithAmmoCheck(LevelActor *actor, WeaponFireState *fireState);
 ```
 
 Updates a two-mode weapon: ammo fallback, mode toggle, then firing.
@@ -404,7 +404,7 @@ Returns: 1 when released, otherwise 0.
 ### Weaponai_UpdateSpinAndRepeatCue
 
 ```c
-void Weaponai_UpdateSpinAndRepeatCue(Shared_Actor *actor, WeaponFireState *attack);
+void Weaponai_UpdateSpinAndRepeatCue(LevelActor *actor, WeaponFireState *attack);
 ```
 
 Sustains a spin-charge weapon, repeating its fire effect until the trigger is released.
@@ -421,7 +421,7 @@ Parameters:
 ### Weaponai_SettleSpinToThirdTurn
 
 ```c
-void Weaponai_SettleSpinToThirdTurn(Shared_Actor *actor, WeaponFireState *fireState);
+void Weaponai_SettleSpinToThirdTurn(LevelActor *actor, WeaponFireState *fireState);
 ```
 
 Spins down a three-barrel style spin and parks its angle on a third of a turn.
@@ -456,7 +456,7 @@ Returns: Nonzero when allowed, otherwise 0.
 ### Weaponai_UpdateAnimatedFiringMode
 
 ```c
-void Weaponai_UpdateAnimatedFiringMode(Shared_Actor *actor, WeaponFireState *fireState);
+void Weaponai_UpdateAnimatedFiringMode(LevelActor *actor, WeaponFireState *fireState);
 ```
 
 Updates a rotating-frame weapon with single and fast fire modes.
@@ -491,7 +491,7 @@ Returns: Nonzero when allowed, otherwise 0.
 ### Weaponai_TryEnterAmmoCostState
 
 ```c
-void Weaponai_TryEnterAmmoCostState(Shared_Actor *actor, WeaponFireState *fireState);
+void Weaponai_TryEnterAmmoCostState(LevelActor *actor, WeaponFireState *fireState);
 ```
 
 Starts a shot that requires 25 ammo on the alternate input.
@@ -526,7 +526,7 @@ Returns: Nonzero when allowed, otherwise 0.
 ### Weaponai_TryEnterAlternateFireState
 
 ```c
-void Weaponai_TryEnterAlternateFireState(Shared_Actor *actor, void *attack);
+void Weaponai_TryEnterAlternateFireState(LevelActor *actor, void *attack);
 ```
 
 Enters alternate fire state 8 on the alternate input, otherwise handles ordinary firing.
@@ -561,7 +561,7 @@ Returns: Nonzero when allowed, otherwise 0.
 ### Weaponai_TryEnterAlternateAmmoMode
 
 ```c
-void Weaponai_TryEnterAlternateAmmoMode(Shared_Actor *actor, WeaponFireState *fireState);
+void Weaponai_TryEnterAlternateAmmoMode(LevelActor *actor, WeaponFireState *fireState);
 ```
 
 Starts the second fire mode on the alternate input, requiring 48 ammo for weapon 4.
@@ -596,7 +596,7 @@ Returns: Nonzero when allowed, otherwise 0.
 ### Weaponai_TryEnterChargedAlternateMode
 
 ```c
-void Weaponai_TryEnterChargedAlternateMode(Shared_Actor *actor, WeaponFireState *fireState);
+void Weaponai_TryEnterChargedAlternateMode(LevelActor *actor, WeaponFireState *fireState);
 ```
 
 Starts an alternate shot requiring 50 ammo on the alternate input.
@@ -632,7 +632,7 @@ Returns: Nonzero when allowed, otherwise 0.
 ### Weaponai_UpdateForceMarkerTrigger
 
 ```c
-void Weaponai_UpdateForceMarkerTrigger(Shared_Actor *actor, WeaponFireState *attack);
+void Weaponai_UpdateForceMarkerTrigger(LevelActor *actor, WeaponFireState *attack);
 ```
 
 Turns alternate-input gestures into force marker placement, then handles ordinary firing.
@@ -649,7 +649,7 @@ Parameters:
 ### Weaponai_UpdateHeldFire
 
 ```c
-void Weaponai_UpdateHeldFire(Shared_Actor *actor, WeaponFireState *attack);
+void Weaponai_UpdateHeldFire(LevelActor *actor, WeaponFireState *attack);
 ```
 
 Resolves a latched trigger according to the weapon, firing or ending the action.
@@ -719,6 +719,6 @@ Parameters:
 
 ## Related
 
-- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [ai_behaviour_types](../../Include/Common/ai_behaviour_types.md), [sharedplayer](../../Include/Common/sharedplayer.md), [vector4f](../../Include/Common/vector4f.md), [pak_load](../../Include/Menu/pak_load.md), [weapon_initializechargeandstartupcues_data](../../Include/Render/weapon_initializechargeandstartupcues_data.md), [types](../../Include/types.md), [channel](../Engine/Audio/channel.md)
+- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [actorresourceheader](../../Include/Common/actorresourceheader.md), [ai_behaviour_types](../../Include/Common/ai_behaviour_types.md), [rec](../../Include/Common/rec.md), [sharedplayer](../../Include/Common/sharedplayer.md), [vector4f](../../Include/Common/vector4f.md), [pak_load](../../Include/Menu/pak_load.md), [weapon_initializechargeandstartupcues_data](../../Include/Render/weapon_initializechargeandstartupcues_data.md), [types](../../Include/types.md), [channel](../Engine/Audio/channel.md)
 - Used By: none
 - Related Blobs: none

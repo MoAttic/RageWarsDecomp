@@ -97,8 +97,12 @@ struct LevelActor {
     u8 modelCount; /* 0xE7 */
     /** World space box. @behavior The visibility scan MUST test it. */
     Box bounds; /* 0xE8 */
-    /** Actor flags. @behavior ACTOR_FLAG_VISIBLE MUST be set while visible. */
-    s32 flags; /* 0x100 */
+    union {
+        /** Actor flags. @behavior ACTOR_FLAG_VISIBLE MUST be set while visible. */
+        s32 flags;
+        /** The flags as weapon effects name them; bits 0x300000 mark a controlled player. @behavior MUST alias flags. */
+        s32 weaponFlags;
+    }; /* 0x100 */
     /** Frame position of the playing animation. @behavior Advancing the animation MUST move it. */
     f32 animationTime; /* 0x104 */
     /** Playing animation. @behavior MUST index the animation set. */
@@ -205,6 +209,8 @@ struct LevelActor {
         void *controller;
         /** Player a damage source actor links to. @behavior MAY be null. */
         struct Player *linkedPlayer;
+        /** The linked record as an opaque pointer. @behavior MUST alias controller. */
+        void *entity;
     }; /* 0x1D8 */
     /** Offset added to a tracked goal. @behavior Actor setup MUST clear it. */
     CVector3 targetOffset; /* 0x1DC */

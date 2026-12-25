@@ -3099,7 +3099,7 @@ void Nav_InitNearbyUnrestrictedGoal(LevelActor *actor) {
  * @hazard graph result is not reset before the search or checked after it: a failed search reuses the old result,
  * or dereferences a null node when that is -1.
  */
-void Nav_SeekNearbyUnrestrictedGoal(Shared_Actor *actor)
+void Nav_SeekNearbyUnrestrictedGoal(LevelActor *actor)
 {
     AiController *state;
     CNavData *table;
@@ -3595,7 +3595,7 @@ struct AiController;
  * traversal. Then runs a handler step, follows the route and steers.
  * @param actorContext Actor whose entity is the computer player.
  */
-void Nav_UpdateRoamingWithJumps(Shared_Actor *actorContext) {
+void Nav_UpdateRoamingWithJumps(LevelActor *actorContext) {
     void *actor = ((Player *)(actorContext->entity))->controller;
     void *player;
     s32 busy;
@@ -3662,7 +3662,7 @@ store_c:
  * and sets jumpTimer to -1.
  * @param actorStorage Actor whose entity is the computer player.
  */
-void Nav_InitRoamingWithJumps(Shared_Actor *actorStorage)
+void Nav_InitRoamingWithJumps(LevelActor *actorStorage)
 {
     void *actor = ((Player *)(actorStorage->entity))->controller;
 

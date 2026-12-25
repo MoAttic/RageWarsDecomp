@@ -1,9 +1,10 @@
 #ifndef ENGINE_INSTANCE_SIMPINST_H
 #define ENGINE_INSTANCE_SIMPINST_H
+struct LevelActor;
 #include "Common/propgeometry.h"
 #include "World/static_model_instance_views.h"
 
-extern f32 InstHdr_GetActorShadowRadius(Actor_u1 *);
+extern f32 InstHdr_GetActorShadowRadius(struct LevelActor *);
 
 extern void Simpinst_RefreshModelResourceUsage(struct ObjB *staticObject);
 struct ObjB;

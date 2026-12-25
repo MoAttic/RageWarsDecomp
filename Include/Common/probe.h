@@ -2,8 +2,8 @@
 #define COMMON_PROBE_H
 #include "types.h"
 #include "Common/sharedplayer.h"
+#include "Common/actor_definition.h"
 #include "Common/resident_event_handler.h"
-
 
 
 extern float g_actorBoneAimSourceY;
@@ -11,18 +11,13 @@ extern float g_actorBoneAimSourceY;
 extern float g_actorBoneAimAngleScale;
 
 
-
-
-
 extern float g_actorAffineMatrixHomogeneousUnit;
 
 
-struct Probe;
-typedef struct Probe Probe;
-
 struct SoundRequest;
 /**
- * @behavior Describes a positional sound request with its kind, world position, owner and flags.
+ * @behavior Stack record of a model effect spawn: only position and owner are written and read.
+ * @invariant No code reads kind, pad or flags; their meaning is unknown.
  */
 struct SoundRequest {
     s32 kind;
@@ -35,108 +30,84 @@ struct SoundRequest {
 extern float g_actorBoneAimUpY;
 
 
-
-
-
-
-
-struct ActorDirectionTiltInput;
-typedef struct ActorDirectionTiltInput ActorDirectionTiltInput;
-
-struct ActorDirectionTiltInput;
-/**
- * @behavior Carries an actor state byte and its direction vector as the input for the direction tilt calculation.
- */
-struct ActorDirectionTiltInput {
-    u8 state;
-    u8 pad[0x43];
-    CVector3 direction;
-};
-
-
-struct Probe;
-/**
- * @behavior Describes a collision probe ray with its start position and direction vector.
- */
-struct Probe {
-    char pad0[0x18];
-    CVector3 start;
-    char pad24[0x24];
-    CVector3 dir;
-    char pad54[0x8C];
-};
-
 struct SoundRequest;
 typedef struct SoundRequest SoundRequest;
 
 
 /**
- * @behavior Describes an actor collision resource with its kind, flags, radius, class specific heights and collision extent.
+ * Enemy definition as collision queries read it: the common header followed by the enemy settings.
+ * @behavior Definitions of kinds 1 and 4 MUST be read through this layout.
+ * @invariant pad18, pad38 and pad40 hold enemy words these queries do not read.
  */
-typedef struct {
-    s32 kind;
-    u8 pad4[0x10];
-    s32 flags14; /* 0x14 */
-    f32 radius; /* 0x18: scalar-radius resource kinds */
-    f32 standardHeight;
-    f32 baseOffset;
-    u8 pad24[4];
-    f32 bodyRadius;
+typedef struct EnemyCollisionDefinition {
+    /** Common definition header. @behavior Its flag word MUST hold the enemy property bits. */
+    ActorDefinitionHeader header; /* 0x00 */
+    u8 pad18[0x10];
+    /** Collision radius of the body. @behavior Radius queries MUST return it. */
+    f32 bodyRadius; /* 0x28 */
+    /** Radius of the shadow. @behavior Shadow and reach queries MUST return it. */
     f32 shadowRadius; /* 0x2C */
-    f32 bodyHeight; /* 0x30: class-specific height */
+    /** Height of a live actor. @behavior Height queries MUST return it. */
+    f32 bodyHeight; /* 0x30 */
+    /** Height of an inactive actor. @behavior Inactive actors MUST use it. */
     f32 inactiveHeight; /* 0x34 */
     u8 pad38[4];
+    /** Territory radius. @behavior Territory queries MUST return it. */
     f32 territoryRadius; /* 0x3C */
     u8 pad40[0xC];
-    s32 flags4C; /* 0x4C */
+    /** Collision option bits. @behavior Option queries MUST mask this word. */
+    s32 optionFlags; /* 0x4C */
+    /** Value read by InstHdr_GetTypeOneResourceValue50. @behavior Only kind 1 definitions MUST supply it. */
     f32 typeOneValue; /* 0x50 */
-    u8 pad54[0x98];
-    f32 valueEC;
-    f32 collisionExtent; /* +0xF0: 8024E464 returns this for kind 11 collision queries. */
-    f32 playerHeight; /* 0xF4: player descriptor height */
-    f32 kind11InactiveHeight; /* 0xF8: InstHdr_GetInactiveActorHeight returns it for kind 11 */
-} Resource_u1;
+} EnemyCollisionDefinition;
+
+/**
+ * Definition with a collision cylinder right after the common header.
+ * @behavior Radius and height queries of kinds 0, 5, 6, 8, 10, 12, 13 and 14 MUST read this layout.
+ */
+typedef struct CylinderCollisionDefinition {
+    /** Common definition header. @behavior Its flag word MUST hold the property bits. */
+    ActorDefinitionHeader header; /* 0x00 */
+    /** Collision radius. @behavior Radius queries MUST return it. */
+    f32 collisionRadius; /* 0x18 */
+    /** Collision height. @behavior Height queries MUST return it. */
+    f32 collisionHeight; /* 0x1C */
+    /** Height of the origin above the base. @behavior Base offset queries of kind 0 MUST return it. */
+    f32 baseOffset; /* 0x20 */
+} CylinderCollisionDefinition;
+
+/**
+ * Destructible definition, named as in the retail CDestructibleIntelligence_t record.
+ * @behavior Kind 7 radius and height queries MUST read this layout.
+ */
+typedef struct DestructibleCollisionDefinition {
+    /** Common definition header. @behavior Its flag word MUST hold the destructible flags. */
+    ActorDefinitionHeader header; /* 0x00 */
+    /** Starting health. @behavior MUST match the intelligence record. */
+    s16 health; /* 0x18 */
+    /** Collision radius. @behavior Radius queries MUST return it. */
+    f32 collisionRadius; /* 0x1C */
+    /** Collision height. @behavior Height queries MUST return it. */
+    f32 collisionHeight; /* 0x20 */
+} DestructibleCollisionDefinition;
 
 /**
  * @behavior Describes a kind 2 collision resource with a collision mode halfword followed by the height, width and depth of its shape.
+ * @invariant pad24 holds a word no code reads.
  */
 typedef struct CollisionShapeResource {
-    s32 kind;
-    u8 pad4[0x14];
+    /** Common definition header. */
+    ActorDefinitionHeader header; /* 0x00 */
+    /** Shape mode. @behavior Mode 2 MUST select the largest extent as radius. */
     u16 mode; /* 0x18 */
-    u8 pad1A[2];
+    /** Height of the shape. @behavior Radius queries MUST use it. */
     f32 height; /* 0x1C */
+    /** Width of the shape. @behavior Radius queries of mode 2 MUST compare it. */
     f32 width; /* 0x20 */
     u8 pad24[4];
+    /** Depth of the shape. @behavior Radius queries of mode 2 MUST compare it. */
     f32 depth; /* 0x28 */
 } CollisionShapeResource;
-/**
- * @behavior Overlays an actor state record to expose the height delta at offset 0x6F4 and the active flag at offset 0x80C.
- */
-typedef struct {
-    u8 pad0[0x6F4];
-    f32 heightDelta; /* 0x6F4: AiProfile.heightDelta */
-    u8 pad6F8[0x80C - 0x6F8];
-    s32 active; /* 0x80C */
-} State_u1;
-/**
- * @behavior Overlays an actor record to expose its kind, position, yaw, flags, active flag, collision resource and state pointer.
- */
-typedef struct {
-    u8 kind;
-    u8 pad1[7];
-    CVector3 position;
-    u32 reservedWord;
-    Resource_u1 *resource;
-    u8 pad1C[0x50];
-    f32 yaw;
-    u8 pad70[0x90];
-    u32 flags;
-    u8 pad104[0x174 - 0x104];
-    s32 active; /* 0x174 */
-    u8 pad178[0x1D8 - 0x178];
-    State_u1 *state;
-} Actor_u1;
 extern f32 g_activePlayerActorRadius;
 extern f32 g_collisionShapeRadiusScale;
 #endif

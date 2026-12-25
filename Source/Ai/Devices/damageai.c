@@ -226,7 +226,7 @@ void *k_DamageaiData[2] = {
 #endif
 
 
-struct Owner;
+struct LevelActor;
 
 /**
  * Installs the handlers of a damageable actor and resets its draw selectors.
@@ -283,7 +283,7 @@ void DamageAI_InvokeOwnerCallback(void *callbackContext, ActorMotionState *callb
  * @hazard The definition pointer is not NULL checked.
  */
 int DamageAI_GetActivationSound(void *owner) {
-    int activationSound = ((Hold5324 *)((struct Owner *)owner)->track)->r.sound;
+    int activationSound = ((Hold5324 *)((LevelActor *)owner)->definition)->r.sound;
     if (activationSound != 0) {
         return activationSound;
     }
@@ -374,5 +374,5 @@ void DamageAI_ClearCollisionFlagsOnHit(BreakableHitContext *breakableHitContext,
  * @hazard The definition pointer is not NULL checked.
  */
 int DamageAI_GetDefinitionValue(void *object) {
-    return ((struct Access_s32_40 *) ((struct Owner *) object)->track)->field;
+    return ((struct Access_s32_40 *) ((LevelActor *) object)->definition)->field;
 }

@@ -1,3 +1,5 @@
+#include "Common/actorresourceheader.h"
+#include "Common/rec.h"
 #include "Common/output.h"
 #include "Common/libsn_and_resident_callbacks.h"
 #include "Ai/Enemies/turretai.h"
@@ -78,10 +80,10 @@ CQuatern CVector3_GetDirectionRotation2(CVector3 *dir) {
  *    owner->transform. The yaw is the rider heading; also writes g_turretAimSine.
  * @param owner Turret whose transform is written; its navigationTrack MUST be valid.
  * @param rider Rider giving aim direction and heading.
- * @bug With no rotation node (m_RotNode -1) the quaternion takes its sine from owner->heading and its cosine from
+ * @bug With no rotation node (m_RotNode -1) the quaternion takes its sine from owner->yaw and its cosine from
  *    rider->ai.startYaw.
  */
-void Turret_CalcOrientMtx(struct Owner *owner, struct TurretSetupState *rider) {
+void Turret_CalcOrientMtx(struct LevelActor *owner, struct TurretSetupState *rider) {
     CQuatern rotation;
     CQuatern combined;
     f32 model[16];
@@ -91,17 +93,17 @@ void Turret_CalcOrientMtx(struct Owner *owner, struct TurretSetupState *rider) {
     f32 angle;
     f32 sine;
 
-    segment = &owner->navigationTrack->segment;
+    segment = &((struct NavigationTrack *)owner->definition)->segment;
     alignment_from_rider(alignment, rider);
     if (segment->m_RotNode == -1) {
-        angle = owner->heading;
+        angle = owner->yaw;
         angleScale = k_turretQuaternionAngleScale;
         sine = Gu_Sinf(angle * angleScale);
         rotation.x = 0.0f;
         rotation.y = sine;
         g_turretAimSine = sine;
         rotation.z = 0.0f;
-        rotation.w = Math_Cosf(owner->heading * angleScale);
+        rotation.w = Math_Cosf(owner->yaw * angleScale);
     } else {
         g_turretAimSine = Gu_Sinf(rider->ai.startYaw * k_turretHeadingSineScale);
     }
@@ -109,16 +111,16 @@ void Turret_CalcOrientMtx(struct Owner *owner, struct TurretSetupState *rider) {
     rotation.z = 0.0f;
     rotation.y = g_turretAimSine;
     rotation.w = Math_Cosf(rider->ai.startYaw * k_turretHeadingCosineScale);
-    MultiplyQuaternions(&combined, &rotation, &owner->orientation);
+    MultiplyQuaternions(&combined, &rotation, &owner->rotation);
     MatrixFromQuaternion(&combined, model);
     ScaleMatrixLocal(model, owner->scale.x, owner->scale.y, owner->scale.z);
-    Graphu64_LimitVectorLength(&owner->position.x, 20000.0f);
-    TranslateMatrix((char *)model, owner->position.x, owner->position.y, owner->position.z);
-    Graphu64_MultiplyAffineMatrices(&owner->transform.right.x, alignment, model);
-    SwapMatrixUpForward(&owner->transform);
+    Graphu64_LimitVectorLength(&owner->position0.x, 20000.0f);
+    TranslateMatrix((char *)model, owner->position0.x, owner->position0.y, owner->position0.z);
+    Graphu64_MultiplyAffineMatrices(owner->transform, alignment, model);
+    SwapMatrixUpForward((struct CMatrix4 *)owner->transform);
 }
 
-struct Owner;
+struct LevelActor;
 
 /* Moves a rider along its path segment: limits the throttle change by the segment's length over its radius, then
  * either rocks the throttle back and forth between 0 and 1 (mode 1, flipping direction at the ends) or steers it
@@ -156,7 +158,7 @@ unsigned int g_turretUpDirectionLinkerFill[2] = {
  * @param target Player followed in mode 2, may be NULL.
  * @hazard Mode 2 divides by the segment radius without a zero check.
  */
-void Turret_Move(struct Owner *owner, struct TurretSetupState *rider, s32 mode, Player *target) {
+void Turret_Move(struct LevelActor *owner, struct TurretSetupState *rider, s32 mode, Player *target) {
     CTurretIntelligence *segment;
     f32 throttle;
     f32 limit;
@@ -167,7 +169,7 @@ void Turret_Move(struct Owner *owner, struct TurretSetupState *rider, s32 mode, 
     CVector3 local;
     f32 matrix[16];
 
-    segment = &((struct NavigationTrack *)owner->track)->segment;
+    segment = &((struct NavigationTrack *)owner->definition)->segment;
     throttle = rider->ai.moveTime;
     if (segment->m_HorizDist != 0.0f || segment->m_VertDist != 0.0f) {
         limit = segment->m_MoveSpeed / Gu_Sqrtf(segment->m_HorizDist * segment->m_HorizDist + segment->m_VertDist * segment->m_VertDist);
@@ -342,7 +344,7 @@ typedef struct NavWork {
 /** Run the object's update hook, then advance its timer and fire the expiry action when due. */
 
 
-struct Owner;
+struct LevelActor;
 
 /**
  * Runs one frame of turret aiming: chooses a target, turns and moves toward it and reports whether it may fire.
@@ -432,12 +434,12 @@ block_12:
                 }
             }
         }
-        Turret_Move(&actor->owner, riderState, turret->m_TargetVisibleMotionType, target);
+        Turret_Move(&actor->actor, riderState, turret->m_TargetVisibleMotionType, target);
     } else {
         desiredSpeed = 0.0f;
 
         aimError = -work.heading;
-        Turret_Move(&actor->owner, riderState, turret->m_TargetNotVisibleMotionType, target);
+        Turret_Move(&actor->actor, riderState, turret->m_TargetNotVisibleMotionType, target);
     }
 
     if (aimError<0.0f) {
@@ -545,10 +547,10 @@ void Turret_Setup(LevelActor *actor, struct TurretSetupState *turret) {
  * @param state Turret state with mode hook, count and timer.
  */
 void Turret_Advance(char *actor, struct TurretSetupState *state) {
-    struct Hook *hook = state->ai.modeInfo;
+    InteractionModeInfo *hook = state->ai.modeInfo;
 
-    if (hook != 0 && hook->fn != 0) {
-        hook->fn(actor, state);
+    if (hook != 0 && hook->update != 0) {
+        hook->update(actor, state);
     }
     if (((struct LevelActor *)(actor))->type == 1036) {
         state->timer += g_frameElapsedTime;
@@ -564,8 +566,8 @@ void Turret_Advance(char *actor, struct TurretSetupState *state) {
  * @param owner Turret whose track record is read.
  * @return That word when nonzero, otherwise 12100.
  */
-int Turret_Anim_ACTIVATE(struct Owner *owner) {
-    int activationAnimation = ((struct MenuRules *) owner->track)->locked;
+int Turret_Anim_ACTIVATE(struct LevelActor *owner) {
+    int activationAnimation = ((struct MenuRules *) owner->definition)->locked;
     if (activationAnimation != 0) {
         return activationAnimation;
     }
@@ -653,7 +655,7 @@ void Turret_Code_DEATH(LevelActor *actor, ActorMotionState *state) {
  * @param effectActor Unused.
  * @param unusedEvent Unused.
  */
-void Turret_LinkEffect_MakeVisible(Shared_Actor *actor, void *effectActor, s32 unusedEvent) {
+void Turret_LinkEffect_MakeVisible(LevelActor *actor, void *effectActor, s32 unusedEvent) {
     if (Rumble_TestActorStateBit(&g_world, actor) == 0) {
         actor->weaponFlags |= 0x2100;
     }
@@ -691,7 +693,7 @@ static inline void build_rotation(struct RotationObject *object, f32 *matrix) {
 
 /**
  * Shows and wakes a variant 0 turret in response to a link event.
- * @behavior When the world state bit is clear and state->variant is 0, calls Turret_LinkEffect_MakeVisible and
+ * @behavior When the world state bit is clear and state->ai.mode is 0, calls Turret_LinkEffect_MakeVisible and
  *    requests state 1.
  * @param actor Turret actor.
  * @param state Actor state holding the variant.
@@ -699,7 +701,7 @@ static inline void build_rotation(struct RotationObject *object, f32 *matrix) {
  */
 void Turret_LinkEffect_Activate(void *actor, WeaponFireState *state, s32 unusedArg) {
     if ((Rumble_TestActorStateBit(&g_world, actor) == 0) &&
-        (state->variant == 0)) {
+        (state->ai.mode == 0)) {
         Turret_LinkEffect_MakeVisible(actor, state, unusedArg);
         Actor_RequestActorState(actor, state, 1);
     }
