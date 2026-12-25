@@ -3,10 +3,22 @@
 /* HEAP.CPP */
 
 /**
- * Claims an allocation whose data starts at a caller-chosen address inside the arena's free space.
+ * Gets the block header at a byte offset from another block header.
+ *
+ * @behavior Computes the address only; it neither reads nor writes memory.
+ * @param block Block to measure from.
+ * @param skipBytes Distance in bytes.
+ * @return The header pointer at block plus skipBytes.
+ */
+static inline HeapAllocationBlock *Heap_BlockAfter(HeapAllocationBlock *block, s32 skipBytes) {
+    return (HeapAllocationBlock *)((char *)block + skipBytes);
+}
+
+/**
+ * Claims an allocation whose data starts at a caller-chosen address inside the heap's free space.
  *
  * @behavior Walks the address-ordered free list to the block whose free span should hold the address. When the 0x20-byte header and rounded data fit that span, writes a new block there, gives it the trailing space, leaves the leading space with the old block, removes the old block from the free list if it keeps none, and links the new block into the physical chain.
- * @param arena Heap record holding the free-list head at 0x8 and tail at 0xC.
+ * @param arena The struct Heap to claim from, typed as bytes by its callers' header.
  * @param requestedAddress Wanted data address; SHOULD be 16-byte aligned.
  * @param requestedBytes Wanted data size in bytes; with the header it is rounded up to 16.
  * @return requestedAddress, or 0 when the list is empty or the span cannot hold the block.
@@ -14,86 +26,88 @@
  * @note The search stops at the first free block whose successor is at or above the address, so it relies on the free list being in address order.
  */
 s32 Heap_AllocateAtAddress(s8 *arena, void *requestedAddress, s32 requestedBytes) {
+    struct Heap *heap = (struct Heap *)arena;
     s32 alignedBlockBytes;
     s32 leadingFreeBytes;
-    u32 followingFreeAddress;
-    u32 unlinkSuccessorAddress;
-    u32 candidateNextAddress;
-    u32 replacementTailAddress;
-    void *nextPhysicalBlock;
-    void *previousFreeBlock;
-    void *allocationEnd;
-    void *freeSpanEnd;
-    void *freeSpanStart;
-    void *firstFreeBlock;
-    void *allocationHeader;
-    void *containingBlock;
+    HeapAllocationBlock *followingFree;
+    HeapAllocationBlock *unlinkSuccessor;
+    HeapAllocationBlock *candidateNext;
+    HeapAllocationBlock *replacementTail;
+    HeapAllocationBlock *nextPhysicalBlock;
+    HeapAllocationBlock *previousFreeBlock;
+    char *allocationEnd;
+    char *freeSpanEnd;
+    char *freeSpanStart;
+    HeapAllocationBlock *firstFreeBlock;
+    HeapAllocationBlock *allocation;
+    HeapAllocationBlock *containingBlock;
+
     alignedBlockBytes = (requestedBytes + 47) & ~0xF;
-    firstFreeBlock = ((struct HeapArena_Heap *)(arena))->head;
+    firstFreeBlock = heap->head;
     if (firstFreeBlock != NULL) {
         containingBlock = firstFreeBlock;
-        while ((u32) ((HeapArenaBlock *)(containingBlock))->next != 0) {
-            candidateNextAddress = (u32) ((HeapArenaBlock *)(containingBlock))->next;
-            if (candidateNextAddress >= (u32) requestedAddress) {
+        while (containingBlock->nextFree != 0) {
+            candidateNext = containingBlock->nextFree;
+            if ((u32) candidateNext >= (u32) requestedAddress) {
                 break;
             }
-            containingBlock = (void *) candidateNextAddress;
+            containingBlock = candidateNext;
         }
-        freeSpanStart = containingBlock + ((HeapArenaBlock *)(containingBlock))->offset;
-        freeSpanEnd = freeSpanStart + ((HeapArenaBlock *)(containingBlock))->size;
-        allocationHeader = requestedAddress - sizeof(HeapArenaBlock);
-        allocationEnd = allocationHeader + alignedBlockBytes;
-        if ((u32) allocationHeader >= (u32) freeSpanStart) {
+        freeSpanStart = (char *) Heap_BlockAfter(containingBlock, containingBlock->size);
+        freeSpanEnd = freeSpanStart + containingBlock->free;
+        allocation = (HeapAllocationBlock *) requestedAddress - 1;
+        allocationEnd = (char *) allocation + alignedBlockBytes;
+        if ((u32) allocation >= (u32) freeSpanStart) {
             if ((u32) freeSpanEnd >= (u32) allocationEnd) {
                 s32 trailingFreeBytes = freeSpanEnd - allocationEnd;
-                ((HeapArenaBlock *)(allocationHeader))->offset = alignedBlockBytes;
-                ((HeapArenaBlock *)(allocationHeader))->size = trailingFreeBytes;
+                allocation->size = alignedBlockBytes;
+                allocation->free = trailingFreeBytes;
                 if (trailingFreeBytes != 0) {
-                    ((HeapArenaBlock *)(requestedAddress))[-1].prev = containingBlock;
-                    followingFreeAddress = (u32) ((HeapArenaBlock *)(containingBlock))->next;
-                    ((HeapArenaBlock *)(allocationHeader))->next = (HeapArenaBlock *) followingFreeAddress;
-                    if ((u32) ((HeapArenaBlock *)(containingBlock))->next != 0) {
-                        *(void **) followingFreeAddress = allocationHeader;
+                    ((HeapAllocationBlock *) requestedAddress)[-1].prevFree = containingBlock;
+                    followingFree = containingBlock->nextFree;
+                    allocation->nextFree = followingFree;
+                    if (containingBlock->nextFree != 0) {
+                        followingFree->prevFree = allocation;
                     }
-                    ((HeapArenaBlock *)(containingBlock))->next = (HeapArenaBlock *) allocationHeader;
-                    if (((struct HeapArena_Heap *)(arena))->tail == containingBlock) {
-                        ((struct HeapArena_Heap *)(arena))->tail = allocationHeader;
+                    containingBlock->nextFree = allocation;
+                    if (heap->tail == containingBlock) {
+                        heap->tail = allocation;
                     }
                 } else {
-                    ((HeapArenaBlock *)(requestedAddress))[-1].prev = NULL;
-                    ((HeapArenaBlock *)(allocationHeader))->next = NULL;
+                    ((HeapAllocationBlock *) requestedAddress)[-1].prevFree = NULL;
+                    allocation->nextFree = NULL;
                 }
-                leadingFreeBytes = allocationHeader - (containingBlock + ((HeapArenaBlock *)(containingBlock))->offset);
-                ((HeapArenaBlock *)(containingBlock))->size = leadingFreeBytes;
+                leadingFreeBytes = (char *) allocation - (char *) Heap_BlockAfter(containingBlock, containingBlock->size);
+                containingBlock->free = leadingFreeBytes;
                 if (leadingFreeBytes == 0) {
-                    previousFreeBlock = ((HeapArenaBlock *)(containingBlock))->prev;
+                    previousFreeBlock = containingBlock->prevFree;
                     if (previousFreeBlock != NULL) {
-                        ((HeapArenaBlock *)(previousFreeBlock))->next = ((HeapArenaBlock *)(containingBlock))->next;
+                        previousFreeBlock->nextFree = containingBlock->nextFree;
                     }
-                    unlinkSuccessorAddress = (u32) ((HeapArenaBlock *)(containingBlock))->next;
-                    if (unlinkSuccessorAddress != 0) {
-                        *(void **) unlinkSuccessorAddress = ((HeapArenaBlock *)(containingBlock))->prev;
+                    unlinkSuccessor = containingBlock->nextFree;
+                    if (unlinkSuccessor != 0) {
+                        unlinkSuccessor->prevFree = containingBlock->prevFree;
                     }
-                    if (((struct HeapArena_Heap *)(arena))->head == containingBlock) {
-                        ((struct HeapArena_Heap *)(arena))->head = ((HeapArenaBlock *)(containingBlock))->next;
+                    if (heap->head == containingBlock) {
+                        heap->head = containingBlock->nextFree;
                     }
-                    if (((struct HeapArena_Heap *)(arena))->tail == containingBlock) {
-                        replacementTailAddress = (u32) ((HeapArenaBlock *)(containingBlock))->next;
-                        if (replacementTailAddress == 0) {
-                            replacementTailAddress = (u32) ((HeapArenaBlock *)(containingBlock))->prev;
+                    if (heap->tail == containingBlock) {
+                        replacementTail = containingBlock->nextFree;
+                        if (replacementTail == 0) {
+                            replacementTail = containingBlock->prevFree;
                         }
-                        ((struct HeapArena_Heap *)(arena))->tail = (void *) replacementTailAddress;
+                        heap->tail = replacementTail;
                     }
-                    ((HeapArenaBlock *)(containingBlock))->prev = NULL;
-                    ((HeapArenaBlock *)(containingBlock))->next = NULL;
+                    containingBlock->prevFree = NULL;
+                    containingBlock->nextFree = NULL;
                 }
-                ((HeapArenaBlock *)(allocationHeader))->prev_phys = containingBlock;
-                nextPhysicalBlock = ((HeapArenaBlock *)(containingBlock))->next_phys;
-                ((HeapArenaBlock *)(allocationHeader))->next_phys = nextPhysicalBlock;
-                if (((HeapArenaBlock *)(containingBlock))->next_phys != NULL) {
-                    ((HeapArenaBlock *)(nextPhysicalBlock))->prev_phys = allocationHeader;
+                allocation->prev = containingBlock;
+                nextPhysicalBlock = containingBlock->next;
+                allocation->next = nextPhysicalBlock;
+                if (containingBlock->next != NULL) {
+                    nextPhysicalBlock->prev = allocation;
                 }
-                ((HeapArenaBlock *)(containingBlock))->next_phys = allocationHeader;
+                containingBlock->next = allocation;
                 return (s32) requestedAddress;
             }
         }
@@ -102,78 +116,78 @@ s32 Heap_AllocateAtAddress(s8 *arena, void *requestedAddress, s32 requestedBytes
 }
 
 /**
- * Releases every block above an arena's anchor block, merging all their space into the anchor.
+ * Releases every block above a heap's first block, merging all their space into it.
  *
- * @behavior Until the anchor has no physical successor, absorbs that successor whether or not it is allocated. An anchor with no free space is first put on the free list; its free size then grows by the successor's used and free bytes, the successor leaves the physical chain, and a successor that had free space leaves the free list.
- * @param arena Heap record whose anchor (first physical block) MUST be valid.
+ * @behavior Until the first block has no physical successor, absorbs that successor whether or not it is allocated. A first block with no free space is first put on the free list; its free size then grows by the successor's used and free bytes, the successor leaves the physical chain, and a successor that had free space leaves the free list.
+ * @param heap Heap whose first physical block MUST be valid.
  * @hazard Every pointer into an absorbed block becomes invalid.
  */
-void Heap_CoalesceEmptyPhysicalBlocks(HeapArena_Heap *arena)
+void Heap_CoalesceEmptyPhysicalBlocks(struct Heap *heap)
 {
-    HeapArenaBlock *block;
-    HeapArenaBlock *header;
-    HeapArenaBlock *other;
-    HeapArenaBlock *scan;
-    HeapArenaBlock *next;
+    HeapAllocationBlock *block;
+    HeapAllocationBlock *header;
+    HeapAllocationBlock *other;
+    HeapAllocationBlock *scan;
+    HeapAllocationBlock *next;
 
-    while (arena->anchor->next_phys != 0) {
-        header = arena->anchor->next_phys;
-        block = header->prev_phys;
-        if (block->size == 0) {
-            other = header->prev;
+    while (heap->first->next != 0) {
+        header = heap->first->next;
+        block = header->prev;
+        if (block->free == 0) {
+            other = header->prevFree;
             if (other != 0) {
-                block->prev = other;
+                block->prevFree = other;
             } else {
                 scan = block;
                 while (scan != 0) {
-                    if (scan->size != 0) {
+                    if (scan->free != 0) {
                         break;
                     }
-                    scan = scan->prev_phys;
+                    scan = scan->prev;
                 }
                 if (scan != 0) {
-                    block->prev = scan;
+                    block->prevFree = scan;
                 } else {
                     goto insert_head;
                 }
                 other = scan;
             }
-            next = other->next;
-            block->next = next;
-            if (other->next != 0) {
-                next->prev = block;
+            next = other->nextFree;
+            block->nextFree = next;
+            if (other->nextFree != 0) {
+                next->prevFree = block;
             }
-            other->next = block;
-            if (arena->tail == other) {
-                arena->tail = block;
+            other->nextFree = block;
+            if (heap->tail == other) {
+                heap->tail = block;
             }
             goto merge;
             insert_head:
-            block->next = arena->head;
-            if (arena->head != 0) {
-                arena->head->prev = block;
+            block->nextFree = heap->head;
+            if (heap->head != 0) {
+                heap->head->prevFree = block;
             } else {
-                arena->tail = block;
+                heap->tail = block;
             }
-            arena->head = block;
+            heap->head = block;
         }
 
         merge:
-        block->size += header->offset + header->size;
-        if (header->next_phys != 0) {
-            header->next_phys->prev_phys = header->prev_phys;
+        block->free += header->size + header->free;
+        if (header->next != 0) {
+            header->next->prev = header->prev;
         }
-        header->prev_phys->next_phys = header->next_phys;
+        header->prev->next = header->next;
 
-        if (header->size != 0) {
-            if (header->prev != 0) {
-                header->prev->next = header->next;
+        if (header->free != 0) {
+            if (header->prevFree != 0) {
+                header->prevFree->nextFree = header->nextFree;
             }
-            if (header->next != 0) {
-                header->next->prev = header->prev;
+            if (header->nextFree != 0) {
+                header->nextFree->prevFree = header->prevFree;
             }
-            if (arena->tail == header) {
-                arena->tail = header->prev;
+            if (heap->tail == header) {
+                heap->tail = header->prevFree;
             }
         }
     }
@@ -204,24 +218,12 @@ void Heap_InitializeArena(struct Heap *heap, char *start, s32 size) {
     block->free = size - 32;
     heap->first = block;
     if (block->free != 0) {
-        heap->last = block;
-        heap->free = block;
+        heap->tail = block;
+        heap->head = block;
     } else {
-        heap->last = 0;
-        heap->free = 0;
+        heap->tail = 0;
+        heap->head = 0;
     }
-}
-
-/**
- * Gets the block header at a byte offset from another block header.
- *
- * @behavior Computes the address only; it neither reads nor writes memory.
- * @param block Block to measure from.
- * @param skipBytes Distance in bytes.
- * @return The header pointer at block plus skipBytes.
- */
-static inline HeapAllocationBlock *Heap_BlockAfter(HeapAllocationBlock *block, s32 skipBytes) {
-    return (HeapAllocationBlock *)((char *)block + skipBytes);
 }
 
 /**
@@ -232,7 +234,7 @@ static inline HeapAllocationBlock *Heap_BlockAfter(HeapAllocationBlock *block, s
  * @param request Data bytes wanted; with the 0x20-byte header it is rounded up to 16.
  * @return The new block's data pointer, or 0 when no free span is large enough.
  */
-void *Heap_AllocateFromFront(HeapFreeBlockList *heap, s32 request) {
+void *Heap_AllocateFromFront(struct Heap *heap, s32 request) {
     HeapAllocationBlock *block;
     HeapAllocationBlock *split;
     u32 size;
@@ -292,7 +294,7 @@ void *Heap_AllocateFromFront(HeapFreeBlockList *heap, s32 request) {
  * @param request Data bytes wanted; with the 0x20-byte header it is rounded up to 16.
  * @return The new block's data pointer, or 0 when no free span is large enough.
  */
-void *Heap_AllocateFromBack(HeapFreeBlockList *heap, s32 request)
+void *Heap_AllocateFromBack(struct Heap *heap, s32 request)
 {
     HeapAllocationBlock *block;
     HeapAllocationBlock *split;
@@ -339,107 +341,107 @@ void *Heap_AllocateFromBack(HeapFreeBlockList *heap, s32 request)
  * Frees a heap allocation by merging its block into the physical predecessor.
  *
  * @behavior A predecessor with no free space is first put on the free list: after the freed block's free-list predecessor, else after the nearest earlier block with free space, else at the head. Its free size grows by the freed block's used and free bytes, the freed block leaves the physical chain, and a freed block that had free space leaves the free list.
- * @param arena Heap record holding the free-list head and tail.
+ * @param heap Heap whose free-list head and tail are updated.
  * @param dataToFree Data pointer returned by an allocation from this heap; MUST NOT be null or already freed.
  * @return The predecessor's free bytes after the merge, less 0x20: the largest data size it can now hold.
  * @hazard The pointer is not validated; a stale or foreign pointer corrupts both block lists.
  */
-s32 Heap_FreeAllocation(HeapArenaBlockList *arena, char *dataToFree) {
-    HeapArenaBlock *block;
-    HeapArenaBlock *header;
-    HeapArenaBlock *other;
-    HeapArenaBlock *scan;
-    u32 next;
+s32 Heap_FreeAllocation(struct Heap *heap, char *dataToFree) {
+    HeapAllocationBlock *block;
+    HeapAllocationBlock *header;
+    HeapAllocationBlock *other;
+    HeapAllocationBlock *scan;
+    HeapAllocationBlock *next;
 
-    header = (HeapArenaBlock *)(dataToFree - sizeof(HeapArenaBlock));
-    block = header->prev_phys;
-    if (block->size == 0) {
-        other = header->prev;
+    header = (HeapAllocationBlock *)dataToFree - 1;
+    block = header->prev;
+    if (block->free == 0) {
+        other = header->prevFree;
         if (other != 0) {
-            block->prev = other;
+            block->prevFree = other;
         } else {
             scan = block;
             while (scan != 0) {
-                if (scan->size != 0) {
+                if (scan->free != 0) {
                     break;
                 }
-                scan = scan->prev_phys;
+                scan = scan->prev;
             }
             if (scan != 0) {
-                block->prev = scan;
+                block->prevFree = scan;
             } else {
                 goto insert_head;
             }
             other = scan;
         }
-        next = (u32)other->next;
-        block->next = (HeapArenaBlock *)next;
-        if (other->next != 0) {
-            *(HeapArenaBlock **)next = block;
+        next = other->nextFree;
+        block->nextFree = next;
+        if (other->nextFree != 0) {
+            next->prevFree = block;
         }
-        other->next = block;
-        if (arena->tail == other) {
-            arena->tail = block;
+        other->nextFree = block;
+        if (heap->tail == other) {
+            heap->tail = block;
         }
         goto merge;
         insert_head:
-        block->next = arena->head;
-        if (arena->head != 0) {
-            arena->head->prev = block;
+        block->nextFree = heap->head;
+        if (heap->head != 0) {
+            heap->head->prevFree = block;
         } else {
-            arena->tail = block;
+            heap->tail = block;
         }
-        arena->head = block;
+        heap->head = block;
     }
 
     merge:
-    block->size += header->offset + header->size;
-    if (header->next_phys != 0) {
-        header->next_phys->prev_phys = header->prev_phys;
+    block->free += header->size + header->free;
+    if (header->next != 0) {
+        header->next->prev = header->prev;
     }
-    header->prev_phys->next_phys = header->next_phys;
+    header->prev->next = header->next;
 
-    if (header->size != 0) {
-        if (header->prev != 0) {
-            header->prev->next = header->next;
+    if (header->free != 0) {
+        if (header->prevFree != 0) {
+            header->prevFree->nextFree = header->nextFree;
         }
-        if (header->next != 0) {
-            header->next->prev = header->prev;
+        if (header->nextFree != 0) {
+            header->nextFree->prevFree = header->prevFree;
         }
-        if (arena->tail == header) {
-            arena->tail = header->prev;
+        if (heap->tail == header) {
+            heap->tail = header->prevFree;
         }
     }
-    return block->size - 32;
+    return block->free - 32;
 }
 
 /**
  * Reports the total and the largest free space of a heap.
  *
  * @behavior Zeroes both outputs, then walks the free list from its head, adding each block's free bytes to the total and keeping the maximum.
- * @param arena Heap record holding the free-list head.
+ * @param heap Heap whose free list is walked.
  * @param totalBytesOut Receives the sum of the free spans in bytes.
  * @param largestBlockBytesOut Receives the largest free span in bytes.
  * @note Each span still has to hold the 0x20-byte header of an allocation.
  */
-void Heap_GetFreeByteCounts(HeapArenaBlockList *arena, s32 *totalBytesOut, u32 *largestBlockBytesOut) {
+void Heap_GetFreeByteCounts(struct Heap *heap, s32 *totalBytesOut, u32 *largestBlockBytesOut) {
     u32 previousLargestBytes;
     u32 largestBytes;
-    void *freeBlockCursor;
+    HeapAllocationBlock *freeBlockCursor;
 
     *totalBytesOut = 0;
     *largestBlockBytesOut = 0;
-    freeBlockCursor = arena->head;
+    freeBlockCursor = heap->head;
     if (freeBlockCursor != 0) {
         do {
-            *totalBytesOut += (u32)((HeapArenaBlock *)freeBlockCursor)->size;
-            largestBytes = (u32)((HeapArenaBlock *)freeBlockCursor)->size;
+            *totalBytesOut += (u32)freeBlockCursor->free;
+            largestBytes = (u32)freeBlockCursor->free;
             previousLargestBytes = *largestBlockBytesOut;
             if (largestBytes < previousLargestBytes) {
                 largestBytes = previousLargestBytes;
             }
             *largestBlockBytesOut = largestBytes;
-            freeBlockCursor = ((HeapArenaBlock *)freeBlockCursor)->next;
+            freeBlockCursor = freeBlockCursor->nextFree;
         } while (freeBlockCursor != 0);
     }
 }

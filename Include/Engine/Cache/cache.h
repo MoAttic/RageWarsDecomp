@@ -52,16 +52,16 @@ extern s32 Cache_RequestWordCountedResourcePinned(s32 unusedCache, void **handle
 struct CacheResourceNode;
 struct CachedResource;
 /**
- * The resource manager from its request queue onward, g_resourceRequestManager.
+ * Request queues, frame slot counters, heap lock and activity state of the resource cache, g_resourceRequestManager.
  *
- * @behavior Aliases struct ResMgr from its requestQueue member; both layouts MUST change together.
+ * @behavior Is the tail of the resource manager, nested in ResourceLockState, with its own map symbol.
  */
 struct Manager {
-    /** Queue of the completion worker. */
+    /** Queue of the completion worker (+0x0). */
     OSMesgQueue requests;
-    /** Backing store of the queue. */
+    /** Backing store of the queue (+0x18). */
     OSMesg requestMessages[64];
-    /** Stack of the completion worker, growing down. */
+    /** Stack of the completion worker, growing down (+0x118). */
     u8 completionWorkerStack[0x800];
     /** Free load requests. */
     IntrusiveList available;
@@ -73,7 +73,7 @@ struct Manager {
     s32 slotActivity[2];
     /** Number of free resource nodes. */
     s32 freeNodeCount;
-    /** Queue of the heap lock. */
+    /** Queue of the heap lock, on which tasks wait. */
     OSMesgQueue heapLockQueue;
     /** Backing store of the heap lock queue. */
     OSMesg heapLockMessage;
@@ -98,90 +98,54 @@ struct ResourceNodePair {
     struct CacheResourceNode *second;
 };
 /**
- * The resource manager from its selected frame slot onward, g_resourceSlotLockState.
+ * Selected frame slot, completion worker and queues of the resource cache, g_resourceSlotLockState.
  *
- * @behavior Aliases struct ResMgr from its selectedSlot member so that one base reaches the slot and the heap lock queue.
+ * @behavior Is the part of the resource manager from the selected slot on, so that one base reaches the slot and the heap lock queue.
  */
 typedef struct ResourceLockState {
     /** Selected frame slot, or -1. */
     s32 slot;
     /** Completion worker thread. */
     OSThread completionWorker;
-    /** Queue of the completion worker. */
-    OSMesgQueue requests;
-    /** Backing store of the queue. */
-    OSMesg requestMessages[64];
-    /** Stack of the completion worker, growing down. */
-    u8 completionWorkerStack[0x800];
-    /** Free load requests. */
-    IntrusiveList available;
-    /** Allocated load requests that are not yet in flight. */
-    IntrusiveList pending;
-    /** Load requests in flight. */
-    IntrusiveList active;
-    /** Marked resource count of each frame slot. */
-    s32 slotActivity[2];
-    /** Number of free resource nodes. */
-    s32 freeNodeCount;
-    /** Queue of the heap lock, on which tasks wait. */
-    OSMesgQueue waitQueue;
+    /** Request queues, heap lock and activity state. */
+    struct Manager queues;
 } ResourceLockState;
 extern struct CachedResource *Cache_RequestPairedResource(s32 cacheContext, s32 key, struct CachedResource *first, struct CachedResource *second, s32 mode, void *owner, void *tag, void *spare, s32 async);
 
 /**
- * Resource manager of the cache, g_resourceCacheManager.
+ * Compaction cursor, request records and node lists of the resource cache, g_resourceAllocationCandidate.
  *
- * @behavior Holds the node pool, the resource and request lists, the frame slot state, the completion worker and the two queues of the cache.
+ * @behavior Is the part of the resource manager that compaction walks, with its own map symbol.
  */
-struct ResMgr {
-    /** Array of resource nodes. */
-    struct CMemEntry *nodes;
-    /** Stack of free nodes. */
-    struct CMemEntry **slots;
-    /** Node at which the next compaction pass resumes, or zero. */
-    s32 compactionCursor;
+typedef struct ResourceCompaction {
+    /** Node at which the next compaction pass resumes, or NULL. */
+    struct CacheEvictionNode *cursor;
     /** Array of load requests. */
     struct ResourceLoadRequest *requestRecords;
     /** Nodes in use, most recently used first. */
     IntrusiveList entries;
     /** Nodes in use with a heap block, in address order. */
     IntrusiveList recent;
+} ResourceCompaction;
+
+/**
+ * Resource manager of the cache, g_resourceCacheManager.
+ *
+ * @behavior Holds the node pool, the node lists, the frame slot flags and the worker and queue state.
+ */
+struct ResMgr {
+    /** Array of resource nodes. */
+    struct CMemEntry *nodes;
+    /** Stack of free nodes. */
+    struct CMemEntry **slots;
+    /** Compaction cursor, request records and node lists. */
+    ResourceCompaction compaction;
     /** Nonzero while a frame slot protects the resources it uses. */
     s32 slotProtected[2];
     /** Nonzero while a task waits for a frame slot to be released. */
     s32 slotWaiting[2];
-    /** Selected frame slot, or -1. */
-    s32 selectedSlot;
-    /** Completion worker thread. */
-    OSThread completionWorker;
-    /** Queue of the completion worker. */
-    OSMesgQueue requestQueue;
-    /** Backing store of the queue. */
-    OSMesg requestMessages[64];
-    /** Stack of the completion worker, growing down. */
-    u8 completionWorkerStack[0x800];
-    /** Free load requests. */
-    IntrusiveList freeLinks;
-    /** Allocated load requests that are not yet in flight. */
-    IntrusiveList activeRequests;
-    /** Load requests in flight. */
-    IntrusiveList pendingRequests;
-    /** Marked resource count of each frame slot. */
-    s32 slotActivity[2];
-    /** Number of free resource nodes. */
-    s32 freeNodeCount;
-    /** Queue of the heap lock. */
-    OSMesgQueue heapLockQueue;
-    /** Backing store of the heap lock queue. */
-    OSMesg heapLockMessage;
-    /** Number of holders and waiters of the heap lock. */
-    s32 heapLockUsers;
-    /** Queue that wakes a task waiting for a frame slot. */
-    OSMesgQueue completionWakeQueue;
-    /** Backing store of the wake queue. */
-    OSMesg completionWakeMessage[1];
-    /** Activity flag and frame stamp. */
-    ResourceManagerState activity;
+    /** Selected slot, completion worker and queues. */
+    ResourceLockState frameSlot;
 };
 
 extern void Cache_ClearCurrentResourceSlot(void);
@@ -212,7 +176,7 @@ extern OSMesgQueue g_resourceHeapLockQueue;
 extern void Cache_TouchResourceByKey(s32 unusedCache, s32 resourceKey);
 
 extern s32 g_resourceFreeNodeCount;
-extern int g_resourceSlotLockState;
+extern ResourceLockState g_resourceSlotLockState;
 extern int g_resourceHeapLockUsers;
 extern int g_resourceSlotProtected[];
 extern void Cache_WaitForResourceSlotRelease(s32 slot);

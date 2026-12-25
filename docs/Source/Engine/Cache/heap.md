@@ -8,43 +8,38 @@ Source: `Include/Engine/Cache/heap.h`, `Source/Engine/Cache/heap.c`
 
 ## Data
 
-### struct HeapArena_Heap
-
-```c
-struct HeapArena_Heap
-```
-
-A heap record as the coalesce and claim calls see it.
-
-Behavior:
-
-- Holds the byte range, the free list ends and the first block in address order.
-
 ### struct Heap
 
 ```c
 struct Heap
 ```
 
-A first-fit heap over a byte range.
+A first-fit heap over a byte range, such as the game's main heap g_runtimeHeap.
 
 Behavior:
 
-- g_runtimeHeap is the game's main heap; allocations walk its free list.
-
-### struct HeapFreeBlockList
-
-```c
-struct HeapFreeBlockList
-```
-
-A heap record as the front and back allocators see it.
-
-Behavior:
-
-- Holds the byte range and the free list ends that the allocators walk and update.
+- Allocations walk the free list; every block also sits on a chain in address order.
 
 ## Functions
+
+### Heap_BlockAfter
+
+```c
+static inline HeapAllocationBlock *Heap_BlockAfter(HeapAllocationBlock *block, s32 skipBytes);
+```
+
+Gets the block header at a byte offset from another block header.
+
+Behavior:
+
+- Computes the address only; it neither reads nor writes memory.
+
+Parameters:
+
+- `block`: Block to measure from.
+- `skipBytes`: Distance in bytes.
+
+Returns: The header pointer at block plus skipBytes.
 
 ### Heap_AllocateAtAddress
 
@@ -54,7 +49,7 @@ s32 Heap_AllocateAtAddress(s8 *arena, void *requestedAddress, s32 requestedBytes
 
 Pointer hazard: The address alignment is not checked, so a misaligned address yields a misaligned block chain.
 
-Claims an allocation whose data starts at a caller-chosen address inside the arena's free space.
+Claims an allocation whose data starts at a caller-chosen address inside the heap's free space.
 
 Behavior:
 
@@ -62,7 +57,7 @@ Behavior:
 
 Parameters:
 
-- `arena`: Heap record holding the free-list head at 0x8 and tail at 0xC.
+- `arena`: The struct Heap to claim from, typed as bytes by its callers' header.
 - `requestedAddress`: Wanted data address; SHOULD be 16-byte aligned.
 - `requestedBytes`: Wanted data size in bytes; with the header it is rounded up to 16.
 
@@ -73,20 +68,20 @@ Note: The search stops at the first free block whose successor is at or above th
 ### Heap_CoalesceEmptyPhysicalBlocks
 
 ```c
-void Heap_CoalesceEmptyPhysicalBlocks(HeapArena_Heap *arena);
+void Heap_CoalesceEmptyPhysicalBlocks(struct Heap *heap);
 ```
 
 Pointer hazard: Every pointer into an absorbed block becomes invalid.
 
-Releases every block above an arena's anchor block, merging all their space into the anchor.
+Releases every block above a heap's first block, merging all their space into it.
 
 Behavior:
 
-- Until the anchor has no physical successor, absorbs that successor whether or not it is allocated. An anchor with no free space is first put on the free list; its free size then grows by the successor's used and free bytes, the successor leaves the physical chain, and a successor that had free space leaves the free list.
+- Until the first block has no physical successor, absorbs that successor whether or not it is allocated. A first block with no free space is first put on the free list; its free size then grows by the successor's used and free bytes, the successor leaves the physical chain, and a successor that had free space leaves the free list.
 
 Parameters:
 
-- `arena`: Heap record whose anchor (first physical block) MUST be valid.
+- `heap`: Heap whose first physical block MUST be valid.
 
 ### Heap_InitializeArena
 
@@ -108,29 +103,10 @@ Parameters:
 - `start`: First byte of the range.
 - `size`: Size of the range in bytes; MUST leave at least 0x20 bytes after alignment.
 
-### Heap_BlockAfter
-
-```c
-static inline HeapAllocationBlock *Heap_BlockAfter(HeapAllocationBlock *block, s32 skipBytes);
-```
-
-Gets the block header at a byte offset from another block header.
-
-Behavior:
-
-- Computes the address only; it neither reads nor writes memory.
-
-Parameters:
-
-- `block`: Block to measure from.
-- `skipBytes`: Distance in bytes.
-
-Returns: The header pointer at block plus skipBytes.
-
 ### Heap_AllocateFromFront
 
 ```c
-void *Heap_AllocateFromFront(HeapFreeBlockList *heap, s32 request);
+void *Heap_AllocateFromFront(struct Heap *heap, s32 request);
 ```
 
 Allocates from the first free block that fits, placing the data at the bottom of its free space.
@@ -149,7 +125,7 @@ Returns: The new block's data pointer, or 0 when no free span is large enough.
 ### Heap_AllocateFromBack
 
 ```c
-void *Heap_AllocateFromBack(HeapFreeBlockList *heap, s32 request);
+void *Heap_AllocateFromBack(struct Heap *heap, s32 request);
 ```
 
 Allocates from the last free block that fits, placing the data at the top of its free space.
@@ -168,7 +144,7 @@ Returns: The new block's data pointer, or 0 when no free span is large enough.
 ### Heap_FreeAllocation
 
 ```c
-s32 Heap_FreeAllocation(HeapArenaBlockList *arena, char *dataToFree);
+s32 Heap_FreeAllocation(struct Heap *heap, char *dataToFree);
 ```
 
 Pointer hazard: The pointer is not validated; a stale or foreign pointer corrupts both block lists.
@@ -181,7 +157,7 @@ Behavior:
 
 Parameters:
 
-- `arena`: Heap record holding the free-list head and tail.
+- `heap`: Heap whose free-list head and tail are updated.
 - `dataToFree`: Data pointer returned by an allocation from this heap; MUST NOT be null or already freed.
 
 Returns: The predecessor's free bytes after the merge, less 0x20: the largest data size it can now hold.
@@ -189,7 +165,7 @@ Returns: The predecessor's free bytes after the merge, less 0x20: the largest da
 ### Heap_GetFreeByteCounts
 
 ```c
-void Heap_GetFreeByteCounts(HeapArenaBlockList *arena, s32 *totalBytesOut, u32 *largestBlockBytesOut);
+void Heap_GetFreeByteCounts(struct Heap *heap, s32 *totalBytesOut, u32 *largestBlockBytesOut);
 ```
 
 Reports the total and the largest free space of a heap.
@@ -200,7 +176,7 @@ Behavior:
 
 Parameters:
 
-- `arena`: Heap record holding the free-list head.
+- `heap`: Heap whose free list is walked.
 - `totalBytesOut`: Receives the sum of the free spans in bytes.
 - `largestBlockBytesOut`: Receives the largest free span in bytes.
 

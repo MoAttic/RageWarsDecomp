@@ -542,7 +542,7 @@
     - [cache](Source/Engine/Cache/cache.md): 5 types, 80 functions
     - [decmprsr](Source/Engine/Cache/decmprsr.md): 0 types, 8 functions
     - [hashtable](Source/Engine/Cache/hashtable.md): 1 type, 5 functions
-    - [heap](Source/Engine/Cache/heap.md): 3 types, 8 functions
+    - [heap](Source/Engine/Cache/heap.md): 1 type, 8 functions
     - [list](Source/Engine/Cache/list.md): 0 types, 14 functions
     - [loader](Source/Engine/Cache/loader.md): 0 types, 7 functions
     - [mutex](Source/Engine/Cache/mutex.md): 1 type, 2 functions

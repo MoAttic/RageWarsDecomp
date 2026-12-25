@@ -14,11 +14,11 @@ Source: `Include/Engine/Cache/cache.h`, `Source/Engine/Cache/cache.c`
 struct Manager
 ```
 
-The resource manager from its request queue onward, g_resourceRequestManager.
+Request queues, frame slot counters, heap lock and activity state of the resource cache, g_resourceRequestManager.
 
 Behavior:
 
-- Aliases struct ResMgr from its requestQueue member; both layouts MUST change together.
+- Is the tail of the resource manager, nested in ResourceLockState, with its own map symbol.
 
 ### struct ResourceNodePair
 
@@ -38,11 +38,23 @@ Behavior:
 struct ResourceLockState
 ```
 
-The resource manager from its selected frame slot onward, g_resourceSlotLockState.
+Selected frame slot, completion worker and queues of the resource cache, g_resourceSlotLockState.
 
 Behavior:
 
-- Aliases struct ResMgr from its selectedSlot member so that one base reaches the slot and the heap lock queue.
+- Is the part of the resource manager from the selected slot on, so that one base reaches the slot and the heap lock queue.
+
+### struct ResourceCompaction
+
+```c
+struct ResourceCompaction
+```
+
+Compaction cursor, request records and node lists of the resource cache, g_resourceAllocationCandidate.
+
+Behavior:
+
+- Is the part of the resource manager that compaction walks, with its own map symbol.
 
 ### struct ResMgr
 
@@ -54,19 +66,7 @@ Resource manager of the cache, g_resourceCacheManager.
 
 Behavior:
 
-- Holds the node pool, the resource and request lists, the frame slot state, the completion worker and the two queues of the cache.
-
-### struct ResourceCompaction
-
-```c
-struct ResourceCompaction
-```
-
-The resource manager from its compaction cursor onward, g_resourceAllocationCandidate.
-
-Behavior:
-
-- Aliases struct ResMgr from its compactionCursor member; both layouts MUST change together.
+- Holds the node pool, the node lists, the frame slot flags and the worker and queue state.
 
 ## Functions
 
@@ -1041,7 +1041,7 @@ Sets the cache activity flag.
 
 Behavior:
 
-- Writes g_resourceCacheManager.activity.active.
+- Writes g_resourceCacheManager.frameSlot.queues.activity.active.
 
 Parameters:
 
@@ -1057,7 +1057,7 @@ Reads the cache activity flag.
 
 Behavior:
 
-- Reads g_resourceCacheManager.activity.active.
+- Reads g_resourceCacheManager.frameSlot.queues.activity.active.
 
 Returns: The flag value.
 

@@ -7,62 +7,29 @@
 #include "Common/vector4f.h"
 #include "Common/sharedplayer.h"
 #include "Common/music_track_volume.h"
-typedef struct HeapFreeBlockList HeapFreeBlockList;
-typedef struct HeapArena_Heap HeapArena_Heap;
 
-struct HeapArena_Heap;
 /**
- * A heap record as the coalesce and claim calls see it.
- * @behavior Holds the byte range, the free list ends and the first block in address order.
- */
-struct HeapArena_Heap {
-    /** First byte of the heap range. */
-    char *start;
-    /** End of the heap range. */
-    char *end;
-    /** First block of the free list. */
-    struct HeapArenaBlock *head;
-    /** Last block of the free list. */
-    struct HeapArenaBlock *tail;
-    /** First block in address order. */
-    struct HeapArenaBlock *anchor;
-};
-/**
- * A first-fit heap over a byte range.
- * @behavior g_runtimeHeap is the game's main heap; allocations walk its free list.
+ * A first-fit heap over a byte range, such as the game's main heap g_runtimeHeap.
+ *
+ * @behavior Allocations walk the free list; every block also sits on a chain in address order.
  */
 struct Heap {
-    /** First byte of the range. */
+    /** First byte of the range (+0x0). */
     char *start;
-    /** End of the range, not rounded. */
+    /** End of the range, not rounded (+0x4). */
     char *end;
-    /** First block of the free list. */
-    struct HeapAllocationBlock *free;
-    /** Last block of the free list. */
-    struct HeapAllocationBlock *last;
-    /** First block in address order. */
+    /** First block of the free list (+0x8). */
+    struct HeapAllocationBlock *head;
+    /** Last block of the free list (+0xC). */
+    struct HeapAllocationBlock *tail;
+    /** First block in address order (+0x10). */
     struct HeapAllocationBlock *first;
 };
-/**
- * A heap record as the front and back allocators see it.
- * @behavior Holds the byte range and the free list ends that the allocators walk and update.
- */
-struct HeapFreeBlockList {
-    /** First byte of the heap range. */
-    char *start;
-    /** End of the heap range. */
-    char *end;
-    /** First block of the free list. */
-    struct HeapAllocationBlock *head;
-    /** Last block of the free list. */
-    struct HeapAllocationBlock *tail;
-};
-extern void Heap_CoalesceEmptyPhysicalBlocks(struct HeapArena_Heap *arena);
-extern void Heap_GetFreeByteCounts(struct HeapArenaBlockList *arena, s32 *totalBytesOut, u32 *largestBlockBytesOut);
-struct HeapFreeBlockList;
-void *Heap_AllocateFromBack(struct HeapFreeBlockList *heap, s32 request);
-void *Heap_AllocateFromFront(struct HeapFreeBlockList *heap, s32 request);
-struct Heap;
+
+extern void Heap_CoalesceEmptyPhysicalBlocks(struct Heap *heap);
+extern void Heap_GetFreeByteCounts(struct Heap *heap, s32 *totalBytesOut, u32 *largestBlockBytesOut);
+void *Heap_AllocateFromBack(struct Heap *heap, s32 request);
+void *Heap_AllocateFromFront(struct Heap *heap, s32 request);
 void Heap_InitializeArena(struct Heap *heap, char *start, s32 size);
-extern s32 Heap_FreeAllocation(struct HeapArenaBlockList *arena, char *dataToFree);
+extern s32 Heap_FreeAllocation(struct Heap *heap, char *dataToFree);
 #endif

@@ -50,37 +50,37 @@ void Cache_InitializeResourceCache(s32 cacheContext, s32 count) {
     }
     g_resourceCacheManager.nodes = (struct CMemEntry *)Heap_AllocateFromFront(&g_runtimeHeap, g_resourceCacheNodeCapacity * sizeof(struct CMemEntry));
     g_resourceCacheManager.slots = (struct CMemEntry **)Heap_AllocateFromFront(&g_runtimeHeap, g_resourceCacheNodeCapacity * sizeof(void *));
-    g_resourceCacheManager.requestRecords = (struct ResourceLoadRequest *)Heap_AllocateFromFront(&g_runtimeHeap, g_resourceCacheNodeCapacity * sizeof(struct ResourceLoadRequest));
-    osCreateMesgQueue(&g_resourceCacheManager.completionWakeQueue, g_resourceCacheManager.completionWakeMessage, 1);
+    g_resourceCacheManager.compaction.requestRecords = (struct ResourceLoadRequest *)Heap_AllocateFromFront(&g_runtimeHeap, g_resourceCacheNodeCapacity * sizeof(struct ResourceLoadRequest));
+    osCreateMesgQueue(&g_resourceCacheManager.frameSlot.queues.completionWakeQueue, g_resourceCacheManager.frameSlot.queues.completionWakeMessage, 1);
     g_resourceCacheManager.slotWaiting[1] = 0;
     g_resourceCacheManager.slotWaiting[0] = 0;
-    List_InitializeIntrusive(&g_resourceCacheManager.entries, 24, 28);
-    List_InitializeIntrusive(&g_resourceCacheManager.recent, 32, 36);
-    g_resourceCacheManager.freeNodeCount = 0;
+    List_InitializeIntrusive(&g_resourceCacheManager.compaction.entries, 24, 28);
+    List_InitializeIntrusive(&g_resourceCacheManager.compaction.recent, 32, 36);
+    g_resourceCacheManager.frameSlot.queues.freeNodeCount = 0;
     for (i = 0; i < g_resourceCacheNodeCapacity; i++) {
         struct CMemEntry *node = &g_resourceCacheManager.nodes[i];
         node->flags = 0;
         g_resourceCacheManager.slots[i] = node;
-        g_resourceCacheManager.freeNodeCount += 1;
+        g_resourceCacheManager.frameSlot.queues.freeNodeCount += 1;
     }
     g_resourceCacheManager.slotProtected[0] = g_resourceCacheManager.slotProtected[1] = 1;
-    g_resourceCacheManager.selectedSlot = -1;
-    g_resourceCacheManager.slotActivity[0] = 0;
-    g_resourceCacheManager.slotActivity[1] = 0;
-    g_resourceCacheManager.compactionCursor = 0;
+    g_resourceCacheManager.frameSlot.slot = -1;
+    g_resourceCacheManager.frameSlot.queues.slotActivity[0] = 0;
+    g_resourceCacheManager.frameSlot.queues.slotActivity[1] = 0;
+    g_resourceCacheManager.compaction.cursor = 0;
 #if defined(VERSION_US)
-    g_resourceCacheManager.activity.active = 0;
+    g_resourceCacheManager.frameSlot.queues.activity.active = 0;
 #else
-    g_resourceCacheManager.activity.active = 1;
+    g_resourceCacheManager.frameSlot.queues.activity.active = 1;
 #endif
-    g_resourceCacheManager.activity.count = 0;
-    List_InitializeIntrusive(&g_resourceCacheManager.freeLinks, 40, 36);
-    List_InitializeIntrusive(&g_resourceCacheManager.activeRequests, 40, 36);
-    List_InitializeIntrusive(&g_resourceCacheManager.pendingRequests, 40, 36);
+    g_resourceCacheManager.frameSlot.queues.activity.count = 0;
+    List_InitializeIntrusive(&g_resourceCacheManager.frameSlot.queues.available, 40, 36);
+    List_InitializeIntrusive(&g_resourceCacheManager.frameSlot.queues.pending, 40, 36);
+    List_InitializeIntrusive(&g_resourceCacheManager.frameSlot.queues.active, 40, 36);
     for (i = 0; i < g_resourceCacheNodeCapacity; i++) {
-        struct ResourceLoadRequest *link = &g_resourceCacheManager.requestRecords[i];
+        struct ResourceLoadRequest *link = &g_resourceCacheManager.compaction.requestRecords[i];
         link->flags = 0;
-        List_AppendIntrusive(&g_resourceCacheManager.freeLinks, link);
+        List_AppendIntrusive(&g_resourceCacheManager.frameSlot.queues.available, link);
     }
     HashTable_InitializeResourceTable(g_resourceCacheNodeCapacity);
     osCreateMesgQueue(&g_resourceRequestManager.requests, g_resourceRequestManager.requestMessages, 64);
@@ -93,9 +93,9 @@ void Cache_InitializeResourceCache(s32 cacheContext, s32 count) {
         __osRestoreInt(unlockMask);
     }
 /* The completion worker thread record and its stack are members of the resource manager. */
-    XPlus_FillMemory(g_resourceCacheManager.completionWorkerStack, count, sizeof(g_resourceCacheManager.completionWorkerStack));
-    thread = &g_resourceCacheManager.completionWorker;
-    osCreateThread(thread, count, &addrLow_Cache_RunResourceCompletionWorker, 0, g_resourceCacheManager.completionWorkerStack + sizeof(g_resourceCacheManager.completionWorkerStack), g_resourceCompletionWorkerPriority);
+    XPlus_FillMemory(g_resourceCacheManager.frameSlot.queues.completionWorkerStack, count, sizeof(g_resourceCacheManager.frameSlot.queues.completionWorkerStack));
+    thread = &g_resourceCacheManager.frameSlot.completionWorker;
+    osCreateThread(thread, count, &addrLow_Cache_RunResourceCompletionWorker, 0, g_resourceCacheManager.frameSlot.queues.completionWorkerStack + sizeof(g_resourceCacheManager.frameSlot.queues.completionWorkerStack), g_resourceCompletionWorkerPriority);
     osStartThread(thread);
 }
 
@@ -111,7 +111,7 @@ static inline CMemEntry *find_stale(CMemEntry **recent) {
 
     for (node = g_resourceCompactionEntries; node != 0; node = node->next) {
         if (!(node->flags & 0x702)) {
-            if ((u32)(g_resourceCacheManager.activity.count - node->lastUsed) >= 5) {
+            if ((u32)(g_resourceCacheManager.frameSlot.queues.activity.count - node->lastUsed) >= 5) {
                 return node;
             }
             *recent = node;
@@ -119,7 +119,7 @@ static inline CMemEntry *find_stale(CMemEntry **recent) {
         }
     }
     for (; node != 0; node = node->next) {
-        if (!(node->flags & 0x702) && (u32)(g_resourceCacheManager.activity.count - node->lastUsed) >= 5) {
+        if (!(node->flags & 0x702) && (u32)(g_resourceCacheManager.frameSlot.queues.activity.count - node->lastUsed) >= 5) {
             return node;
         }
     }
@@ -137,19 +137,19 @@ static inline CMemEntry *find_stale(CMemEntry **recent) {
 static inline void *pool_alloc(s32 byteCount) {
     struct CMemEntry *cacheEntry;
 
-    if (g_resourceCacheManager.freeNodeCount == 0) {
+    if (g_resourceCacheManager.frameSlot.queues.freeNodeCount == 0) {
         return 0;
     }
-    g_resourceCacheManager.freeNodeCount -= 1;
-    cacheEntry = g_resourceCacheManager.slots[g_resourceCacheManager.freeNodeCount];
+    g_resourceCacheManager.frameSlot.queues.freeNodeCount -= 1;
+    cacheEntry = g_resourceCacheManager.slots[g_resourceCacheManager.frameSlot.queues.freeNodeCount];
     cacheEntry->flags = 0x800;
     cacheEntry->references = 0;
     cacheEntry->resource = 0;
     cacheEntry->callback = 0;
     cacheEntry->pending = 0;
     cacheEntry->owner = 0;
-    cacheEntry->lastUsed = g_resourceCacheManager.activity.count;
-    List_PrependIntrusive(&g_resourceCacheManager.entries, cacheEntry);
+    cacheEntry->lastUsed = g_resourceCacheManager.frameSlot.queues.activity.count;
+    List_PrependIntrusive(&g_resourceCacheManager.compaction.entries, cacheEntry);
     cacheEntry->flags |= (byteCount & 0xC);
     return cacheEntry;
 }
@@ -174,7 +174,7 @@ void Cache_WaitForResourceSlotRelease(s32 slot) {
     slotCursor = 0;
     do {
         if (g_resourceSlotActivity[slotCursor] != 0) {
-            if (g_resourceSlotLockState != slotCursor) {
+            if (g_resourceSlotLockState.slot != slotCursor) {
                 pendingReleaseCount += 1;
                 g_resourceSlotOwners[slotCursor] = 1;
                 goto block_7;
@@ -253,6 +253,7 @@ s32 Cache_EvictResource(s32 cacheContext, s32 evictionMode, s32 keep_recent) {
         } else {
             node->flags = 0;
         }
+        /* The byte-offset store makes the count reload below, as the ROM does. */
         *(CMemEntry **)(g_resourceFreeNodeCount * 4 + (char *)g_resourceFreeNodeStack) = node;
         g_resourceFreeNodeCount++;
         return result;
@@ -284,22 +285,6 @@ void *Cache_AcquireResourceNodeWithEviction(s32 cacheContext, s32 flags) {
 }
 
 /**
- * The resource manager from its compaction cursor onward, g_resourceAllocationCandidate.
- *
- * @behavior Aliases struct ResMgr from its compactionCursor member; both layouts MUST change together.
- */
-typedef struct ResourceCompaction {
-    /** Node at which the next compaction pass resumes, or NULL. */
-    CacheEvictionNode *cursor;
-    /** Array of load requests. */
-    struct ResourceLoadRequest *requestRecords;
-    /** Nodes in use, most recently used first. */
-    IntrusiveList entries;
-    /** Nodes in use with a heap block, in address order. */
-    IntrusiveList recent;
-} ResourceCompaction;
-
-/**
  * Slides movable resource blocks toward the start of the heap to close gaps.
  *
  * @behavior Walks a persistent cursor over the address list, restarting when compactAll is set or it is empty. A node without flags 0x701 that lies above the first free block is freed, reallocated from the front and, if lower, moved and reinserted in address order. Without compactAll it stops after the first such node.
@@ -313,8 +298,8 @@ void Cache_CompactResourceHeap(s32 cacheContext, s32 compactAll) {
     CacheEvictionNode *next;
     CacheEvictionNode *scan;
     u32 split;
-    s32 *arena_end;
-    s32 *arena;
+    struct HeapAllocationBlock **freeListHead;
+    struct Heap *heap;
     ResourceCompaction *pool;
 
     List_InitializeIntrusive(&queue, 32, 36);
@@ -326,14 +311,15 @@ void Cache_CompactResourceHeap(s32 cacheContext, s32 compactAll) {
     }
 
     pool = (ResourceCompaction *)&g_resourceAllocationCandidate;
-    arena_end = ((s32 *)&g_runtimeHeap) + 2;
-    arena = arena_end - 2;
+    /* The free list head has its own register, and the heap record is derived back from it. */
+    freeListHead = &((struct Heap *)&g_runtimeHeap)->head;
+    heap = (struct Heap *)((char *)freeListHead - offsetof(struct Heap, head));
     do {
         node = pool->cursor;
         pool->cursor = node->next;
-        if (!(node->flags & 0x701) && (u32)(*arena_end + 32) < node->start) {
-            Heap_FreeAllocation(arena, node->start);
-            split = Heap_AllocateFromFront(arena, node->end);
+        if (!(node->flags & 0x701) && (u32)*freeListHead + 32 < node->start) {
+            Heap_FreeAllocation(heap, (char *)node->start);
+            split = (u32)Heap_AllocateFromFront(heap, node->end);
             if (split < node->start) {
                 Defs_MoveMemory(split, node->start, node->end);
                 node->start = split;
@@ -523,8 +509,8 @@ static inline void Cache_AddResourceReference(CachedResource *node) {
  * @param node Resource that was used.
  */
 static inline void Cache_StampResource(CachedResource *node) {
-    node->stamp = g_resourceCacheManager.activity.count;
-    List_MoveIntrusiveToHead(&g_resourceCacheManager.entries, (s32)node);
+    node->stamp = g_resourceCacheManager.frameSlot.queues.activity.count;
+    List_MoveIntrusiveToHead(&g_resourceCacheManager.compaction.entries, (s32)node);
 }
 
 /**
@@ -690,8 +676,8 @@ static inline void addref(CachedResource *node) {
  * @param node Resource that was used.
  */
 static inline void stamp(CachedResource *node) {
-    node->stamp = g_resourceCacheManager.activity.count;
-    List_MoveIntrusiveToHead(&g_resourceCacheManager.entries, node);
+    node->stamp = g_resourceCacheManager.frameSlot.queues.activity.count;
+    List_MoveIntrusiveToHead(&g_resourceCacheManager.compaction.entries, node);
 }
 
 /**
@@ -989,16 +975,16 @@ static inline void find(s32 key, ResourceLoadRequest **out) {
  * @note The caller MUST hold the heap lock.
  */
 static inline void release_cache_drawmemoryusage(s32 node) {
-    List_RemoveIntrusive(&g_resourceCacheManager.entries, (void *)node);
+    List_RemoveIntrusive(&g_resourceCacheManager.compaction.entries, (void *)node);
     if (((CachedResource *)node)->flags & 0x1000) {
-        List_RemoveIntrusive(&g_resourceCacheManager.recent, (void *)node);
+        List_RemoveIntrusive(&g_resourceCacheManager.compaction.recent, (void *)node);
     }
-    if (g_resourceCacheManager.compactionCursor == node) {
-        g_resourceCacheManager.compactionCursor = 0;
+    if (g_resourceCacheManager.compaction.cursor == (CacheEvictionNode *)node) {
+        g_resourceCacheManager.compaction.cursor = 0;
     }
     ((CachedResource *)node)->flags = 0;
-    g_resourceCacheManager.slots[g_resourceCacheManager.freeNodeCount] = (void *)node;
-    g_resourceCacheManager.freeNodeCount += 1;
+    g_resourceCacheManager.slots[g_resourceCacheManager.frameSlot.queues.freeNodeCount] = (void *)node;
+    g_resourceCacheManager.frameSlot.queues.freeNodeCount += 1;
 }
 
 /**
@@ -1015,10 +1001,8 @@ ResourceLoadRequest *Cache_FinalizeResourceLoad(s32 cacheContext, ResourceLoadRe
     ResourceLoadRequest *existing;
     CachedResource *node;
 
-    List_RemoveIntrusive(&g_resourceCacheManager.pendingRequests, request);
-    List_PrependIntrusive((char *)&g_resourceCacheManager.pendingRequests -
-        ((char *)&((struct ResMgr *)0)->pendingRequests -
-         (char *)&((struct ResMgr *)0)->activeRequests), request);
+    List_RemoveIntrusive(&g_resourceCacheManager.frameSlot.queues.active, request);
+    List_PrependIntrusive(&g_resourceCacheManager.frameSlot.queues.pending, request);
     if (request->node != 0) {
         find(request->key, &existing);
         if (existing != 0) {
@@ -1175,7 +1159,7 @@ void Cache_DrawMemoryUsage(s32 cacheContext, s32 left, s32 top, s32 right, s32 b
 
             if (!(node->flags & 0x702)) {
                 r = g = b = 0xFF;
-                if ((u32)(g_resourceCacheManager.activity.count - node->stamp) >= 5U) {
+                if ((u32)(g_resourceCacheManager.frameSlot.queues.activity.count - node->stamp) >= 5U) {
                     gDPSetPrimColor(g_displayListCursor++, 0, 0, r, g, b, 255);
                     if (hi < lo) {
                         gDPFillRectangle(g_displayListCursor++, left + 8, hi, right, lo);
@@ -1351,7 +1335,7 @@ void Cache_RunCompactionPasses(s32 cacheContext) {
     OSMesgQueue *receive;
     OSMesgQueue *send;
 
-    resourceManager = &g_resourceCacheManager.activity;
+    resourceManager = &g_resourceCacheManager.frameSlot.queues.activity;
 #if defined(VERSION_US)
     if (resourceManager->active != 0) {
         resourceManager->active--;
@@ -1362,7 +1346,7 @@ void Cache_RunCompactionPasses(s32 cacheContext) {
     g_resourceHeapLockUsers = pendingPasses;
     if (pendingPasses != 1) {
         __osRestoreInt(mask);
-        queueAddress = &g_resourceCacheManager.heapLockQueue;
+        queueAddress = &g_resourceCacheManager.frameSlot.queues.heapLockQueue;
         receive = queueAddress;
         osRecvMesg(receive, 0, 1);
 #else
@@ -1374,7 +1358,7 @@ void Cache_RunCompactionPasses(s32 cacheContext) {
         g_resourceHeapLockUsers = pendingPasses;
         if (pendingPasses != passIndex) {
             __osRestoreInt(mask);
-            queueAddress = &g_resourceCacheManager.heapLockQueue;
+            queueAddress = &g_resourceCacheManager.frameSlot.queues.heapLockQueue;
             receive = queueAddress;
             osRecvMesg(receive, 0, passIndex);
 #endif
@@ -1665,11 +1649,11 @@ void Cache_SelectResourceSlot(s32 cacheContext, s32 resourceSlot) {
     g_resourceHeapLockUsers = lockClaimCount;
     if (lockClaimCount != 1) {
         __osRestoreInt(mask);
-        osRecvMesg(&((ResourceLockState *)&g_resourceSlotLockState)->waitQueue, 0, 1);
+        osRecvMesg(&g_resourceSlotLockState.queues.heapLockQueue, 0, 1);
     } else {
         __osRestoreInt(mask);
     }
-    base = (ResourceLockState *)&g_resourceSlotLockState;
+    base = &g_resourceSlotLockState;
     base->slot = resourceSlot;
     g_resourceSlotProtected[resourceSlot] = 1;
     releaseInterruptMask = __osDisableInt();
@@ -1677,7 +1661,7 @@ void Cache_SelectResourceSlot(s32 cacheContext, s32 resourceSlot) {
     g_resourceHeapLockUsers = lockReleaseCount;
     if (lockReleaseCount != 0) {
         __osRestoreInt(releaseInterruptMask);
-        osSendMesg(&base->waitQueue, 0, 1);
+        osSendMesg(&base->queues.heapLockQueue, 0, 1);
         return;
     }
     __osRestoreInt(releaseInterruptMask);
@@ -1693,7 +1677,7 @@ void Cache_SelectResourceSlot(s32 cacheContext, s32 resourceSlot) {
 s32 Cache_FinishResourceSlot(void) {
     s32 lockClaimCount;
     s32 lockReleaseCount;
-    s32 *base;
+    ResourceLockState *base;
     u32 mask;
     u32 releaseInterruptMask;
     s32 result;
@@ -1704,20 +1688,20 @@ s32 Cache_FinishResourceSlot(void) {
     g_resourceHeapLockUsers = lockClaimCount;
     if (lockClaimCount != 1) {
         __osRestoreInt(mask);
-        osRecvMesg((&((ResourceLockState *)&g_resourceSlotLockState)->waitQueue), 0, 1);
+        osRecvMesg((&g_resourceSlotLockState.queues.heapLockQueue), 0, 1);
     } else {
         __osRestoreInt(mask);
     }
     base = &g_resourceSlotLockState;
-    slot = &g_resourceSlotProtected[*base];
+    slot = &g_resourceSlotProtected[base->slot];
     result = *slot;
-    *base = -1;
+    base->slot = -1;
     releaseInterruptMask = __osDisableInt();
     lockReleaseCount = g_resourceHeapLockUsers - 1;
     g_resourceHeapLockUsers = lockReleaseCount;
     if (lockReleaseCount != 0) {
         __osRestoreInt(releaseInterruptMask);
-        osSendMesg(&((ResourceLockState *)base)->waitQueue, 0, 1);
+        osSendMesg(&base->queues.heapLockQueue, 0, 1);
     } else {
         __osRestoreInt(releaseInterruptMask);
     }
@@ -1738,18 +1722,18 @@ void Cache_MarkResourceInUse(s32 cacheContext, CacheResourceNode *resource) {
     s32 flags;
     s32 counter;
     s32 counter2;
-    s32 *base;
+    ResourceLockState *base;
     u32 token;
     u32 token2;
 
     base = &g_resourceSlotLockState;
-    index = *base;
+    index = base->slot;
     token = __osDisableInt();
     counter = g_resourceHeapLockUsers + 1;
     g_resourceHeapLockUsers = counter;
     if (counter != 1) {
         __osRestoreInt(token);
-        osRecvMesg((&((ResourceLockState *)base)->waitQueue), 0, 1);
+        osRecvMesg((&base->queues.heapLockQueue), 0, 1);
     } else {
         __osRestoreInt(token);
     }
@@ -1788,7 +1772,7 @@ void Cache_MarkResourceInUse(s32 cacheContext, CacheResourceNode *resource) {
  */
 void Cache_SendCompletionMessage(s32 unusedCache, s32 message)
 {
-    osSendMesg(&(*(int *)&g_resourceRequestManager), message, 1);
+    osSendMesg(&g_resourceRequestManager.requests, message, 1);
 }
 
 /**
@@ -2213,21 +2197,21 @@ struct CacheResourceNode *Cache_AllocatePinnedResourceBlock(s32 cacheContext, s3
 /**
  * Sets the cache activity flag.
  *
- * @behavior Writes g_resourceCacheManager.activity.active.
+ * @behavior Writes g_resourceCacheManager.frameSlot.queues.activity.active.
  * @param value New flag value.
  */
 void Cache_SetResourceActivityState(unsigned int value) {
-    g_resourceCacheManager.activity.active = value;
+    g_resourceCacheManager.frameSlot.queues.activity.active = value;
 }
 
 /**
  * Reads the cache activity flag.
  *
- * @behavior Reads g_resourceCacheManager.activity.active.
+ * @behavior Reads g_resourceCacheManager.frameSlot.queues.activity.active.
  * @return The flag value.
  */
 int Cache_GetResourceActivityState(void) {
-    return g_resourceCacheManager.activity.active;
+    return g_resourceCacheManager.frameSlot.queues.activity.active;
 }
 
 /**
@@ -2247,7 +2231,7 @@ int Cache_GetPendingRequestCount(void) {
  * @return Number of free nodes.
  */
 int Cache_GetFreeResourceNodeCount(void) {
-    return g_resourceCacheManager.freeNodeCount;
+    return g_resourceCacheManager.frameSlot.queues.freeNodeCount;
 }
 
 /**
@@ -2406,19 +2390,19 @@ void Cache_ReleaseResourceCompletely(void *cacheContext, struct IntrusiveList *r
 void *Cache_AcquirePendingResourceEntry(s32 cacheContext, s32 requestFlags) {
     struct CMemEntry *cacheEntry;
 
-    if (g_resourceCacheManager.freeNodeCount == 0) {
+    if (g_resourceCacheManager.frameSlot.queues.freeNodeCount == 0) {
         return 0;
     }
-    g_resourceCacheManager.freeNodeCount -= 1;
-    cacheEntry = g_resourceCacheManager.slots[g_resourceCacheManager.freeNodeCount];
+    g_resourceCacheManager.frameSlot.queues.freeNodeCount -= 1;
+    cacheEntry = g_resourceCacheManager.slots[g_resourceCacheManager.frameSlot.queues.freeNodeCount];
     cacheEntry->flags = 0x800;
     cacheEntry->references = 0;
     cacheEntry->resource = 0;
     cacheEntry->callback = 0;
     cacheEntry->pending = 0;
     cacheEntry->owner = 0;
-    cacheEntry->lastUsed = g_resourceCacheManager.activity.count;
-    List_PrependIntrusive(&g_resourceCacheManager.entries, cacheEntry);
+    cacheEntry->lastUsed = g_resourceCacheManager.frameSlot.queues.activity.count;
+    List_PrependIntrusive(&g_resourceCacheManager.compaction.entries, cacheEntry);
     cacheEntry->flags |= (requestFlags & 0xC);
     return cacheEntry;
 }
@@ -2432,16 +2416,16 @@ void *Cache_AcquirePendingResourceEntry(s32 cacheContext, s32 requestFlags) {
  * @note The caller MUST hold the heap lock.
  */
 void Cache_ReleasePendingResourceEntry(s32 cacheContext, s32 entryAddress) {
-    List_RemoveIntrusive(&g_resourceCacheManager.entries, entryAddress);
+    List_RemoveIntrusive(&g_resourceCacheManager.compaction.entries, entryAddress);
     if (((CachedResource *)entryAddress)->flags & 0x1000) {
-        List_RemoveIntrusive(&g_resourceCacheManager.recent, entryAddress);
+        List_RemoveIntrusive(&g_resourceCacheManager.compaction.recent, entryAddress);
     }
-    if (g_resourceCacheManager.compactionCursor == entryAddress) {
-        g_resourceCacheManager.compactionCursor = 0;
+    if (g_resourceCacheManager.compaction.cursor == (CacheEvictionNode *)entryAddress) {
+        g_resourceCacheManager.compaction.cursor = 0;
     }
     ((CachedResource *)entryAddress)->flags = 0;
-    g_resourceCacheManager.slots[g_resourceCacheManager.freeNodeCount] = (void *)entryAddress;
-    g_resourceCacheManager.freeNodeCount += 1;
+    g_resourceCacheManager.slots[g_resourceCacheManager.frameSlot.queues.freeNodeCount] = (void *)entryAddress;
+    g_resourceCacheManager.frameSlot.queues.freeNodeCount += 1;
 }
 
 /**
@@ -2546,7 +2530,7 @@ void Cache_InsertResourceByAddress(s32 cacheContext, void *object) {
  * @behavior Clears the slot's node bits, activity and protected flag without locking. A slot MUST be selected.
  */
 void Cache_ClearCurrentResourceSlot(void) {
-    s32 *p = &g_resourceSlotLockState;
+    s32 *p = &g_resourceSlotLockState.slot;
     Cache_ClearResourceSlotProtection(0, *p);
     g_resourceSlotProtected[*p] = 0;
 }
@@ -2604,7 +2588,7 @@ void Cache_TouchResource(void *cacheContext, void *resource) {
     CMemEntry *animationResource = resource;
     s32 *p = &g_resourceCacheFrameStamp;
     animationResource->lastUsed = *p;
-    List_MoveIntrusiveToHead((char *)p - (((char *)&((struct ResMgr *)0)->activity.count - (char *)0) - ((char *)&((struct ResMgr *)0)->entries - (char *)0)), (s32)resource);
+    List_MoveIntrusiveToHead((char *)p - (offsetof(struct ResMgr, frameSlot.queues.activity.count) - offsetof(struct ResMgr, compaction.entries)), (s32)resource);
 }
 
 /**
@@ -2636,12 +2620,12 @@ void Cache_DetachResourceRequest(void *cacheContext, void *resourceCacheEntry) {
  * @note The caller MUST hold the heap lock.
  */
 void *Cache_AcquireLoadRequest(void) {
-    IntrusiveList *p = &g_resourceCacheManager.freeLinks;
+    IntrusiveList *p = &g_resourceCacheManager.frameSlot.queues.available;
     void *head = p->head;
     if (head != 0) {
         List_RemoveIntrusive(p, head);
         ((ResourceLoadRequest *)head)->flags = 1;
-        List_PrependIntrusive(&g_resourceCacheManager.activeRequests, head);
+        List_PrependIntrusive(&g_resourceCacheManager.frameSlot.queues.pending, head);
     }
     return head;
 }
@@ -2655,9 +2639,9 @@ void *Cache_AcquireLoadRequest(void) {
  * @note The caller MUST hold the heap lock.
  */
 void Cache_RecycleLoadRequest(s32 cacheContext, void *request) {
-    List_RemoveIntrusive(&g_resourceCacheManager.activeRequests, request);
+    List_RemoveIntrusive(&g_resourceCacheManager.frameSlot.queues.pending, request);
     ((RequestCacheRunResourceCompletionWorker *)request)->flags = 0;
-    List_PrependIntrusive(&g_resourceCacheManager.freeLinks, request);
+    List_PrependIntrusive(&g_resourceCacheManager.frameSlot.queues.available, request);
 }
 
 /**
@@ -2723,7 +2707,7 @@ CacheEvictionEntry *Cache_FindEvictableResource(s32 cacheContext, EntryList *lis
     if (*recent == 0) {
         for (; e != 0; e = e->next) {
             if (!(e->flags & 0x702)) {
-                if ((u32)(g_resourceCacheManager.activity.count - e->stamp) >= 5) {
+                if ((u32)(g_resourceCacheManager.frameSlot.queues.activity.count - e->stamp) >= 5) {
                     return e;
                 }
                 *recent = e;
@@ -2732,7 +2716,7 @@ CacheEvictionEntry *Cache_FindEvictableResource(s32 cacheContext, EntryList *lis
         }
     }
     for (; e != 0; e = e->next) {
-        if (!(e->flags & 0x702) && (u32)(g_resourceCacheManager.activity.count - e->stamp) >= 5) {
+        if (!(e->flags & 0x702) && (u32)(g_resourceCacheManager.frameSlot.queues.activity.count - e->stamp) >= 5) {
             return e;
         }
     }

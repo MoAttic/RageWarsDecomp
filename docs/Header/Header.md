@@ -2213,18 +2213,17 @@ Page: [sequencer](../Source/Engine/Audio/sequencer.md)
 
 Page: [Source/Engine/Cache/cache](../Source/Engine/Cache/cache.md)
 
-- [Source/Engine/Cache/cache struct Manager](../Source/Engine/Cache/cache.md#struct-manager): The resource manager from its request queue onward, g_resourceRequestManager.
+- [Source/Engine/Cache/cache struct Manager](../Source/Engine/Cache/cache.md#struct-manager): Request queues, frame slot counters, heap lock and activity state of the resource cache, g_resourceRequestManager.
 - [Source/Engine/Cache/cache struct ResourceNodePair](../Source/Engine/Cache/cache.md#struct-resourcenodepair): Pair of cache resource nodes.
-- [Source/Engine/Cache/cache struct ResourceLockState](../Source/Engine/Cache/cache.md#struct-resourcelockstate): The resource manager from its selected frame slot onward, g_resourceSlotLockState.
+- [Source/Engine/Cache/cache struct ResourceLockState](../Source/Engine/Cache/cache.md#struct-resourcelockstate): Selected frame slot, completion worker and queues of the resource cache, g_resourceSlotLockState.
+- [Source/Engine/Cache/cache struct ResourceCompaction](../Source/Engine/Cache/cache.md#struct-resourcecompaction): Compaction cursor, request records and node lists of the resource cache, g_resourceAllocationCandidate.
 - [Source/Engine/Cache/cache struct ResMgr](../Source/Engine/Cache/cache.md#struct-resmgr): Resource manager of the cache, g_resourceCacheManager.
 
 ## Include/Engine/Cache/heap.h
 
 Page: [heap](../Source/Engine/Cache/heap.md)
 
-- [heap struct HeapArena_Heap](../Source/Engine/Cache/heap.md#struct-heaparena_heap): A heap record as the coalesce and claim calls see it.
-- [heap struct Heap](../Source/Engine/Cache/heap.md#struct-heap): A first-fit heap over a byte range.
-- [heap struct HeapFreeBlockList](../Source/Engine/Cache/heap.md#struct-heapfreeblocklist): A heap record as the front and back allocators see it.
+- [heap struct Heap](../Source/Engine/Cache/heap.md#struct-heap): A first-fit heap over a byte range, such as the game's main heap g_runtimeHeap.
 
 ## Include/Engine/Cache/mutex.h
 
