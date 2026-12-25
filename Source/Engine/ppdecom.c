@@ -1,8 +1,7 @@
 #include "Common/packed_callback_symbols.h"
 #include "LIBC.H"
 #include "Render/particle_spawninterpolatedtrail.h"
-#include "LibgultraInferred/RNC_UNPACKMETHOD2.H"
-#include "Libgultra/RNC_UNPACKMETHOD1.H"
+#include "LibgultraInferred/rnc_unpack.h"
 #include "Engine/Cache/cache_allocresourceblock.h"
 #include "Engine/ppdecom.h"
 

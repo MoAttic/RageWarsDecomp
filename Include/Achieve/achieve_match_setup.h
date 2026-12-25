@@ -10,8 +10,6 @@
 extern s32 Achieve_MatchQualifies(void);
 struct Player;
 void Achieve_ApplyPlayerOptionOverrides(struct Player *p);
-struct WeaponPlayer;
-void Achieve_EnableLevelWeapons(struct WeaponPlayer *player);
 
 extern void Achieve_OpenResultsFrontend(void);
 

@@ -1,4 +1,5 @@
-#include "../../Include/LibgultraInferred/cseq.H"
+#include "Common/compressed_sequence_and_event_views.h"
+#include "../../Include/Libultra/Audio/cseq.h"
 #include "types.h"
 #include "Common/runtime_declarations.h"
 #include "Common/resident_event_handler.h"

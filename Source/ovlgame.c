@@ -3,7 +3,13 @@
 
 #include "Engine/Cache/list.h"
 #include "Common/runtime_declarations.h"
-#include "Pfs/CONTROLLER.H"
+#include "Common/level_track.h"
+#include "Common/resident_event_handler.h"
+#include "Common/audio_callbacks.h"
+#include "Common/sharedplayer.h"
+#include "Common/packed.h"
+#include "Common/vector4f.h"
+#include "Common/level_input.h"
 #include "Common/pakqueuestate.h"
 #include "Common/results.h"
 struct EffectSlotPool;

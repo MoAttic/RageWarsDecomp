@@ -4284,4 +4284,5 @@ typedef struct TablePakUpdateDialogList TablePakUpdateDialogList;
 struct CROMSwoosh_t;
 struct WidgetFrontendUpdateSliderGeometry;
 typedef char * va_list;
+extern unsigned int g_actorStateTableEndWords[];
 #endif

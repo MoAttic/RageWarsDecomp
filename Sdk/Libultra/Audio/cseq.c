@@ -1,4 +1,4 @@
-#include "../../Include/LibgultraInferred/cseq.H"
+#include "Common/compressed_sequence_and_event_views.h"
 #include "../../Include/Libultra/alcseqnewmarker_data.CPP.h"
 #include "../../Include/Libultra/Audio/cseq.h"
 

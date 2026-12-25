@@ -50,7 +50,7 @@
 #include "Menu/Items/Scene/ovlscene_loadsceneresources.h"
 #include "Ovlgame/ovlgame_initializeplayerpool.h"
 #include "Setn64/setn64_updateframetiming.h"
-#include "Libultra/libultra_exchangedebuglinkwords.H"
+#include "LibgultraInferred/libultra_exchangedebuglinkwords.H"
 #include "Engine/Unicol/collide.h"
 #include "Engine/defs.h"
 #include "Common/pakqueuestate.h"

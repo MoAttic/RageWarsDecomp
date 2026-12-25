@@ -124,7 +124,6 @@ void Libsn_CopyPortBytes(s32 address, s32 port, s32 count) {
 extern void Libsn_EnumerateMemoryRanges(void);
 extern u8 g_libsnHostAddressAdjustment[];
 extern void Libsn_ReadPortBuffer(s32, u8 *, u32);
-extern void Libsn_CopyPortToWordMemory(s32, s32, u32);
 /* Split the debugger's memory transfer at permission boundaries. */
 void Libsn_TransferHostMemoryRanges(u32 mode) {
     u32 address, remaining, chunk, flags, port;

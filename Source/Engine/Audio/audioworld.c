@@ -15,7 +15,7 @@
 #include "Common/sharedplayer.h"
 #include "Common/vector4f.h"
 #include "Texture/sound_updateaudiocontext.h"
-#include "Audio/AUDIO.H"
+#include "Engine/Audio/RAXPlayer.h"
 #include "Fade/fade.h"
 #include "Render/setn64_updatefadetransition.h"
 #include "Engine/Audio/audioworld.h"

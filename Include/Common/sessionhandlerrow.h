@@ -42,7 +42,7 @@
 #include "Common/aiprofile.h"
 #include "Common/display.h"
 #include "Common/textlayermetrics.h"
-#include "Pfs/OVLGAME_INITIALIZERENDERDIRECTION.H"
+#include "Source/ovlgame.h"
 
 
 

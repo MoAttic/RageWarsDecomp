@@ -37,7 +37,6 @@
 #include "Ui/XFiles/x_plus.h"
 #include "Ai/Player/playerai_buildforcemarkertransform.h"
 #include "Particle/particle_spawninterpolatedtrail.h"
-#include "Libultra/ACTOR_STATE_TABLE_END_DATA.H"
 #include "Common/frustum.h"
 #include "Engine/engine_address_symbols.h"
 #include "Engine/graphics_math.h"
