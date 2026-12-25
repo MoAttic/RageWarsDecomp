@@ -8,18 +8,6 @@ Source: `Include/Io/controller_request.h`
 
 ## Data
 
-### struct ControllerRequest
-
-```c
-struct ControllerRequest
-```
-
-Queue protocol used by the controller filesystem wrappers.
-
-Behavior:
-
-- A controller file request carries its command, arguments and the queue that receives the reply.
-
 ### struct ControllerResponse
 
 ```c

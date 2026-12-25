@@ -2728,7 +2728,6 @@ Page: [player_updatefragtagselection_data](../Include/Gfx/player_updatefragtagse
 
 Page: [controller_request](../Include/Io/controller_request.md)
 
-- [controller_request struct ControllerRequest](../Include/Io/controller_request.md#struct-controllerrequest): Queue protocol used by the controller filesystem wrappers.
 - [controller_request struct ControllerResponse](../Include/Io/controller_request.md#struct-controllerresponse): Reply of a controller request.
 
 ## Include/Io/debug_memory.h
