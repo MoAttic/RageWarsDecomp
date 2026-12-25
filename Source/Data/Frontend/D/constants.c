@@ -47,8 +47,13 @@ Gfx g_boundedParticleQuadDisplayListsEu[36] = {
 
 /* BARREL_SPAWNFLAGGEDEFFECTS_DATA.CPP */
 #if defined(VERSION_US_REV1)
-s32 g_flaggedActorEffectStateWords[2] = {
+/**
+ * (flag mask, sound id) pairs walked by Barrel_SpawnFlaggedEffects for the secondary effect mask.
+ * @behavior One pair, then the zero flag mask that ends the walk.
+ */
+s32 g_flaggedActorEffectStateWords[3] = {
     1, 2200,
+    0,
 };
 #endif
 

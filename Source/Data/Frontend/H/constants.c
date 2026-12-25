@@ -483,11 +483,21 @@ char g_menuNumberLabelText[4] = "51\000\000";
 /* S_NRWETEXT.CPP */
 #if defined(VERSION_US_REV1)
 char s_nrweText[8] = "NRWE";
+/**
+ * Empty label strings that follow "NRWE"; the US rev 1 menu label slot tables point at each one.
+ * @note Shares the section of s_nrweText because the link script places that section only.
+ */
+char g_menuBlankLabelsAfterNrwe[30][4] __attribute__((section(".data.s_nrweText"))) = { "" };
 #endif
 
 /* S_OTHERGAMETEXT.CPP */
 #if defined(VERSION_US_REV1)
 char s_otherGameText[12] = "OTHER GAME";
+/**
+ * Empty label strings that follow "OTHER GAME"; the US rev 1 menu label slot tables point at each one.
+ * @note Shares the section of s_otherGameText because the link script places that section only.
+ */
+char g_menuBlankLabelsAfterOtherGame[16][4] __attribute__((section(".data.s_otherGameText"))) = { "" };
 #endif
 
 /* G_NOTEDIFFICULTYMENUTEXTPOOL.CPP */

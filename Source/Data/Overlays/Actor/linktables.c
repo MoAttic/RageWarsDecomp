@@ -324,8 +324,12 @@ void * g_targetUpdateTargetSelectionCallback[1] = {
 
 /* ACTOR_HANDLER_RUN2_US_REV1_DATA.CPP */
 #if defined(VERSION_US_REV1)
-void * g_actorNavStateHandler[2] = {
-    (void *)addrLow_Nav_SelectPlayerState, 0
+/**
+ * Last 17 slots of the 20-slot navigation actor handler table that begins at g_actorNavRouteHandlers.
+ * @behavior Slot 0 is the state selection handler; the other 16 slots are empty.
+ */
+void * g_actorNavStateHandler[17] = {
+    (void *)addrLow_Nav_SelectPlayerState
 };
 #endif
 

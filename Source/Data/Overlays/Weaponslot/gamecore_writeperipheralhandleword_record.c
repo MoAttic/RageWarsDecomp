@@ -288,6 +288,15 @@ struct {
 
 s32 g_audioClockRate = 48681812;
 
+#if defined(VERSION_US)
+/**
+ * Pre-NMI shutdown flag of the US release, read and set by the exception handler in exceptasm.s.
+ * @note Shares the section of g_audioClockRate because the link script places that section only; exceptasm.s
+ *    addresses this word as the literal 0x800D3F04.
+ */
+s32 g_preNmiShutdownFlagUs __attribute__((section(".data.g_audioClockRate"))) = 0;
+#endif
+
 s32 g_audioAbortdisktransferDataConstantWords = 4194049;
 
 char s_audioRetainedTextFragment_us[4] __attribute__((aligned(4))) = "RD_L";

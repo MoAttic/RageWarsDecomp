@@ -197,7 +197,12 @@ typedef char g_secondaryCollisionContextAnimIdEndFragmentSizeCheck[
 
 /* K_TRIGGERACTORACTIONHANDLERS.CPP */
 #if defined(VERSION_US_REV1)
-void * k_triggerActorActionHandlers[23] = {
+/**
+ * Trigger actor action handlers, followed by the start of the damage dispatch table.
+ * @behavior The last ten words are empty; the final three are the leading words of record 1 of the 32-byte records
+ *    that DamageAI_InitializeDispatch installs as the actor dispatch table.
+ */
+void * k_triggerActorActionHandlers[26] = {
     0, 0, 0, 0, 0, 0, 0, (void *)addrLow_Action_SetEnterHandler,
     (void *)addrLow_Action_ToggleActorState, 0, 0, (void *)addrLow_Action_RequestInactiveState, (void *)addrLow_Action_EnableTriggerActor,
     (void *)addrLow_Action_RequestActiveState, (void *)addrLow_Action_DisableTriggerActor, 0,

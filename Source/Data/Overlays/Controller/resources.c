@@ -115,5 +115,9 @@ NavControllerStateRecord g_navControllerStateRecords[13] __attribute__((aligned(
 };
 typedef char g_navControllerStateRecordsSizeCheck[(sizeof(g_navControllerStateRecords) == 0x1A0) ? 1 : -1];
 
-s32 g_navControllerEnd = -1;
+/**
+ * Closing 32-byte record of g_navControllerStateRecords.
+ * @behavior Word 0 is the -1 end marker of the state ids; the other seven record words are zero.
+ */
+s32 g_navControllerEnd[8] = { -1 };
 #endif

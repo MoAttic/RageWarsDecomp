@@ -87,10 +87,14 @@ struct {
 };
 typedef char g_weaponChargeRepeatCueAnimationSizeCheck[(sizeof(g_weaponChargeRepeatCueAnimation) == 16) ? 1 : -1];
 
+/**
+ * Closing 32-byte record of the charge and repeat cue weapon state table.
+ */
 struct {
-    s32 endState;
+    s32 endState;      /**< -1 end marker of the state ids. */
+    s32 recordRest[7]; /**< Zero remainder of the 32-byte record. */
 } g_weaponChargeRepeatCueEndState __attribute__((aligned(4))) = {
     -1
 };
-typedef char g_weaponChargeRepeatCueEndStateSizeCheck[(sizeof(g_weaponChargeRepeatCueEndState) == 4) ? 1 : -1];
+typedef char g_weaponChargeRepeatCueEndStateSizeCheck[(sizeof(g_weaponChargeRepeatCueEndState) == 32) ? 1 : -1];
 #endif
