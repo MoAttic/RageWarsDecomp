@@ -38,11 +38,11 @@ Behavior:
 struct InteractionModeInfo
 ```
 
-AI mode entry an actor is attached to.
+Interaction mode of an actor state.
 
 Behavior:
 
-- Flag 0x10000 MUST refuse the interaction of a kind 1 actor.
+- Holds the entry and update callbacks, the collision settings the actor moves with and the interaction flags of one mode. Flag 0x10000 MUST refuse the interaction of a kind 1 actor.
 
 ### struct InteractionActor
 

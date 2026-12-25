@@ -8,18 +8,6 @@ Source: `Include/Common/localdecoderange.h`
 
 ## Data
 
-### struct Anim
-
-```c
-struct Anim
-```
-
-Playback state of one animation track.
-
-Behavior:
-
-- The resource MUST be resident before the frame fields are sampled.
-
 ### struct Pack
 
 ```c
@@ -52,6 +40,6 @@ None.
 
 ## Related
 
-- Uses: [resident_event_handler](resident_event_handler.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [Include/Common/stream](stream.md), [types](../types.md)
+- Uses: [anim](anim.md), [resident_event_handler](resident_event_handler.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [Include/Common/stream](stream.md), [types](../types.md)
 - Used By: [object_instance_transform_and_render_views](object_instance_transform_and_render_views.md), [track_spline](track_spline.md), [polytrak2_decodescalarsamples_data](../System/polytrak2_decodescalarsamples_data.md), [compressed_motion](../../Source/Engine/Anim/compressed_motion.md)
 - Related Blobs: none

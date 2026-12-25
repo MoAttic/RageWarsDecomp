@@ -757,7 +757,7 @@ f32 InstHdr_GetActorReach(MeasureObject *object) {
         return definition->radius;
     default:
         if (object->actor.kind == 2) {
-            return Menu_ExpandFloatHighWord(((MeasureModel *)object->actor.animationReference)->resource->packedValue);
+            return Menu_ExpandFloatHighWord(((MeasureModel *)object->actor.previousTrack.time)->resource->packedValue);
         }
         return 0.0f;
     }

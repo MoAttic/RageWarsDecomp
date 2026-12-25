@@ -248,7 +248,6 @@ s32 Cbarrel_UpdateTrackerAim(LevelActor *actor, Plan *tracker, LevelActor *candi
     return 0;
 }
 
-typedef struct CollisionInfo CollisionInfo;
 
 
 /* The nearest-player queries return entries in the shared player list. */
@@ -1288,7 +1287,6 @@ s32 Cbarrel_ClassifyTrackTarget(LevelActor *actor, RouteChaseBot *routeChaseBot,
     return 0;
 }
 
-struct CollisionInfo;
 
 
 /**
@@ -1327,7 +1325,6 @@ s32 Cbarrel_TestFlaggedAimObstruction(LevelActor *probingActor, void *trackerSta
     return 0;
 }
 
-struct CollisionInfo;
 
 
 

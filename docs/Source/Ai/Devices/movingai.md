@@ -483,7 +483,7 @@ Draws every model variant of a multi-variant actor with its shadow.
 
 Behavior:
 
-- For each index below the signed count at `stateE7`, requests that model variant; when it is available, stores it in `info->first` and `info->second`, draws the shadow and draws the model with the actor's matrices, lighting and render pass.
+- For each index below the signed count at `modelCount`, requests that model variant; when it is available, stores it in `info->first` and `info->second`, draws the shadow and draws the model with the actor's matrices, lighting and render pass.
 
 Parameters:
 

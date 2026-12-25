@@ -427,13 +427,13 @@ void Gobjinst_InitializeActor(char *obj, s32 model, s32 kind, s32 surfaceType, v
     ((LevelActor *)obj)->type = kind;
     ((LevelActor *)obj)->rotation = Insthdr_BuildActorGroundRotation(obj);
     ((LevelActor *)obj)->eyeHeight = 0;
-    ((LevelActor *)obj)->stateE6 = 0;
-    ((LevelActor *)obj)->stateE7 = 0;
-    ((LevelActor *)obj)->state139 = 0;
-    ((LevelActor *)obj)->state138 = 0;
+    ((LevelActor *)obj)->animationCount = 0;
+    ((LevelActor *)obj)->modelCount = 0;
+    ((LevelActor *)obj)->blendFinish = 0;
+    ((LevelActor *)obj)->blendStart = 0;
     ((LevelActor *)obj)->renderFlags = 0x17800074;
     Gastate_ResetAnimationReference(&((LevelActor *)obj)->animationTime);
-    Gastate_ResetAnimationReference((char *)&((LevelActor *)obj)->animationReference);
+    Gastate_ResetAnimationReference((char *)&((LevelActor *)obj)->previousTrack);
     Gobjinst_QueueAnimation(obj, 0);
     ((LevelActor *)obj)->flags = (((LevelActor *)obj)->flags & ~0x400) | 0x2100;
     Graphu64_IdentityMatrix(&((LevelActor *)obj)->transform);
@@ -574,7 +574,7 @@ void Gobjinst_LoadModel(void *actorStorage, s32 *modelDirectory, s32 directoryBa
         ((LevelActor *)actorStorage)->animationKey = SetN64_GetDirectoryEntry(entry, key, 1);
         found = Cache_RequestWordCountedResource(0, &animationMetadata, ((LevelActor *)actorStorage)->animationKey, &s_animModelsIndexText, 1);
         if (found != 0) {
-            ((LevelActor *)actorStorage)->stateE7 = (u8)*animationMetadata;
+            ((LevelActor *)actorStorage)->modelCount = (u8)*animationMetadata;
             ((LevelActor *)actorStorage)->resourceAlignment = ((*animationMetadata * 4) + 15) & ~7;
             Cache_UnlockResource(0, (void *)found);
         }
@@ -589,8 +589,8 @@ void Gobjinst_LoadModel(void *actorStorage, s32 *modelDirectory, s32 directoryBa
             ((LevelActor *)actorStorage)->controllerUpdate(actorStorage, &((LevelActor *)actorStorage)->behaviorFlags);
             Graphu64_TransformBoundingBox(&((LevelActor *)actorStorage)->transform, (s32)modelBounds, &((LevelActor *)actorStorage)->bounds);
             Gastate_ResetAnimationReference(&((LevelActor *)actorStorage)->animationTime);
-            Gastate_ResetAnimationReference((char *)&((LevelActor *)actorStorage)->animationReference);
-            ((LevelActor *)actorStorage)->stateE6 = (u8)((ResourceManagerState *)SetN64_GetPackSection(node, 1))->count;
+            Gastate_ResetAnimationReference((char *)&((LevelActor *)actorStorage)->previousTrack);
+            ((LevelActor *)actorStorage)->animationCount = (u8)((ResourceManagerState *)SetN64_GetPackSection(node, 1))->count;
             ((LevelActor *)actorStorage)->flags |= 0x40000;
             if (extra > 0) {
                 extra = Gobjinst_ChooseAnimationVariant(actorStorage, extra, -1);
@@ -613,7 +613,6 @@ void Gobjinst_LoadModel(void *actorStorage, s32 *modelDirectory, s32 directoryBa
     }
 }
 
-struct CollisionInfo;
 
 /**
  * Advances an actor's root motion and applies it through collision.
@@ -712,27 +711,27 @@ void Gobjinst_UpdateActorGroundRotation(ActorModelLoadState *actor) {
  * @note Types 11020 to 11027 have a collision parameter zeroed for the move and restored after it.
  */
 void Gobjinst_MoveActorWithContactCallback(char *actor, CVector3 *destination) {
-    struct CollisionInfo *collision;
+    CCollisionInfo2_t *collision;
     u16 *old_contact;
     s32 collided;
     f32 saved;
-    void (*callback)(void *, void *, struct CollisionInfo *);
+    void (*callback)(void *, void *, CCollisionInfo2_t *);
 
-    if ((((LevelActor *)(actor))->flags & 0x10000) && ((LevelActor *)(actor))->collisionResource != 0) {
-        collision = ((LevelActor *)(actor))->collisionResource->collisionInfo;
+    if ((((LevelActor *)(actor))->flags & 0x10000) && ((LevelActor *)(actor))->modeInfo != 0) {
+        collision = ((LevelActor *)(actor))->modeInfo->collisionInfo;
         if (collision == 0) {
-            collision = &g_defaultActorCollisionInfo;
+            collision = (CCollisionInfo2_t *)g_defaultActorCollisionInfo;
         }
-        saved = collision->collisionParams.value;
+        saved = collision->GravityAcceleration;
         if ((u32)(((LevelActor *)(actor))->typeId - 11020) < 8) {
-            collision->collisionParams.word = 0;
+            collision->GravityAcceleration = 0.0f;
         }
         old_contact = ((LevelActor *)(actor))->modelIds;
         collided = Unicol_MoveActorWithCollision(actor, *destination, collision);
         if (old_contact != ((LevelActor *)(actor))->modelIds) {
             ((LevelActor *)(actor))->previousModel = old_contact;
         }
-        collision->collisionParams.value = saved;
+        collision->GravityAcceleration = saved;
         if (old_contact != 0 && ((LevelActor *)(actor))->modelIds != 0 &&
             *old_contact != *((LevelActor *)(actor))->modelIds &&
             ((LevelActor *)(actor))->definition->kind == 1) {
@@ -3826,7 +3825,7 @@ s32 InstHdr_CanActorReceiveInteraction(InteractionActor *actor) {
         return actor->actor.flags & 0x10000;
     case 1:
         if (actor->actor.kind != 1 || (actor->actor.flags & 0x2000) == 0) return 0;
-        link = (InteractionModeInfo *)actor->actor.collisionResource;
+        link = actor->actor.modeInfo;
         if (link == 0) return 0;
         bit = link->flags & 0x10000;
         return !bit;

@@ -77,6 +77,7 @@
   - [albank_s](Include/Common/albank_s.md): 1 type, 0 functions
   - [alparam_s](Include/Common/alparam_s.md): 7 types, 0 functions
   - [alsequenceplayer](Include/Common/alsequenceplayer.md): 0 types, 1 function
+  - [anim](Include/Common/anim.md): 1 type, 0 functions
   - [animation](Include/Common/animation.md): 3 types, 0 functions
   - [animation_pool](Include/Common/animation_pool.md): 5 types, 0 functions
   - [animationtriggerdefinition](Include/Common/animationtriggerdefinition.md): 21 types, 0 functions
@@ -126,7 +127,7 @@
   - [legacy_collision_actor](Include/Common/legacy_collision_actor.md): 4 types, 0 functions
   - [lens_flare](Include/Common/lens_flare.md): 3 types, 0 functions
   - [level](Include/Common/level.md): 1 type, 0 functions
-  - [level_actor](Include/Common/level_actor.md): 3 types, 0 functions
+  - [level_actor](Include/Common/level_actor.md): 1 type, 0 functions
   - [level_goal](Include/Common/level_goal.md): 1 type, 0 functions
   - [level_input](Include/Common/level_input.md): 1 type, 0 functions
   - [level_placement](Include/Common/level_placement.md): 1 type, 0 functions
@@ -136,7 +137,7 @@
   - [listnode](Include/Common/listnode.md): 14 types, 0 functions
   - [lldivresult](Include/Common/lldivresult.md): 1 type, 0 functions
   - [loadout](Include/Common/loadout.md): 1 type, 0 functions
-  - [localdecoderange](Include/Common/localdecoderange.md): 3 types, 0 functions
+  - [localdecoderange](Include/Common/localdecoderange.md): 2 types, 0 functions
   - [manager](Include/Common/manager.md): 6 types, 0 functions
   - [match_settings](Include/Common/match_settings.md): 3 types, 0 functions
   - [material_tree](Include/Common/material_tree.md): 3 types, 0 functions

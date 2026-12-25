@@ -523,7 +523,7 @@ void Triggered_SetPairedDefinitionBytes(LevelActor *actor, int unusedContext, Tr
 
 /**
  * Draws every model variant of a multi-variant actor with its shadow.
- * @behavior For each index below the signed count at `stateE7`, requests that model variant; when it is available,
+ * @behavior For each index below the signed count at `modelCount`, requests that model variant; when it is available,
  * stores it in `info->first` and `info->second`, draws the shadow and draws the model with the actor's matrices, lighting
  * and render pass.
  * @param actor Level actor to draw.
@@ -535,7 +535,7 @@ void Triggered_DrawAnimatedVariants(char *actor, void *renderContext, Rec *info)
     int linkedStateCount;
     void *child;
 
-    linkedStateCount = (s8)((LevelActor *)actor)->stateE7;
+    linkedStateCount = (s8)((LevelActor *)actor)->modelCount;
     for (i = 0; i < linkedStateCount; i++) {
         child = Gobjinst_RequestAnimatedModelVariant(actor, i);
         if (child != 0) {

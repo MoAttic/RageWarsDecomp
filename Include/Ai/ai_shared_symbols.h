@@ -9,7 +9,8 @@
 struct Game;
 struct WeaponActionRecord;
 /* Globals and functions placed by the symbol map; no C definition exists. */
-extern struct CollisionInfo g_defaultProbeMotionSettings;
+struct CCollisionInfo2_t;
+extern struct CCollisionInfo2_t g_defaultProbeMotionSettings;
 extern struct Game g_gameplayRoundState;
 extern struct CollisionQuery g_portalDefaultCollisionQuery;
 extern struct WeaponActionRecord g_weaponActionRecords[];

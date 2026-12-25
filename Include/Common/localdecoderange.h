@@ -2,20 +2,7 @@
 #define COMMON_LOCALDECODERANGE_H
 #include "Engine/folded_constants.h"
 #include "types.h"
-/**
- * Playback state of one animation track.
- * @behavior The resource MUST be resident before the frame fields are sampled.
- */
-struct Anim {
-    s32 time; /* current frame position, float bits */
-    s16 current; /* playing animation */
-    s16 next; /* requested animation */
-    u16 frames; /* frames in the animation */
-    u8 blending; /* cycle completed flag */
-    u8 active; /* nonzero while playing */
-    s32 length; /* loop target frame */
-    void *resource; /* resident resource handle */
-};
+#include "Common/anim.h"
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
 #include "Common/resident_event_handler.h"
@@ -83,7 +70,6 @@ struct Anim;
 struct MotionPackHeader;
 
 struct Anim;
-typedef struct Anim Anim;
 
 struct Pack;
 typedef struct Pack Pack;

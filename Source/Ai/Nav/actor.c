@@ -193,7 +193,6 @@ void Actor_InitSpawnedActor(LevelActor *source, Dest *actor, ActorSpawnCallbacks
     }
 }
 
-struct CollisionInfo;
 
 
 

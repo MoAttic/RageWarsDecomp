@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](alparam_s.md) | [Up](../../Home.md) | [Next](animation.md)
+[Prev](alparam_s.md) | [Up](../../Home.md) | [Next](anim.md)
 
 # alsequenceplayer
 

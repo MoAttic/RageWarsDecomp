@@ -375,6 +375,12 @@ Page: [alsequenceplayer](../Include/Common/alsequenceplayer.md)
 
 - [alsequenceplayer postNextSeqEvent](../Include/Common/alsequenceplayer.md#postnextseqevent): Posts the next sequence reference event of a sequence player: reads the next delta, wraps the sequence back to the loop start when the loop end is reached, and queues the event delayed by delta ticks scaled by microseconds per tick.
 
+## Include/Common/anim.h
+
+Page: [anim](../Include/Common/anim.md)
+
+- [anim struct Anim](../Include/Common/anim.md#struct-anim): Playback state of one animation track.
+
 ## Include/Common/animation.h
 
 Page: [animation](../Include/Common/animation.md)
@@ -838,8 +844,6 @@ Page: [Include/Common/level](../Include/Common/level.md)
 
 Page: [level_actor](../Include/Common/level_actor.md)
 
-- [level_actor struct CollisionInfo](../Include/Common/level_actor.md#struct-collisioninfo): No docblock yet.
-- [level_actor struct ActorCollisionResource](../Include/Common/level_actor.md#struct-actorcollisionresource): No docblock yet.
 - [level_actor struct LevelActor](../Include/Common/level_actor.md#struct-levelactor): No docblock yet.
 
 ## Include/Common/level_goal.h
@@ -918,7 +922,6 @@ Page: [loadout](../Include/Common/loadout.md)
 
 Page: [localdecoderange](../Include/Common/localdecoderange.md)
 
-- [localdecoderange struct Anim](../Include/Common/localdecoderange.md#struct-anim): Playback state of one animation track.
 - [localdecoderange struct Pack](../Include/Common/localdecoderange.md#struct-pack): Header of a packed resource.
 - [localdecoderange struct CGameAnimateState_t](../Include/Common/localdecoderange.md#struct-cgameanimatestate_t): Playback state of a game animation.
 
@@ -2285,7 +2288,7 @@ Page: [gobjinst_layouts](../Include/Engine/Instance/gobjinst_layouts.md)
 
 - [gobjinst_layouts struct Shared_FrameProfile](../Include/Engine/Instance/gobjinst_layouts.md#struct-shared_frameprofile): Timing record of one profiled frame section.
 - [gobjinst_layouts struct SceneObject](../Include/Engine/Instance/gobjinst_layouts.md#struct-sceneobject): Actor seen by the cached display list draw.
-- [gobjinst_layouts struct InteractionModeInfo](../Include/Engine/Instance/gobjinst_layouts.md#struct-interactionmodeinfo): AI mode entry an actor is attached to.
+- [gobjinst_layouts struct InteractionModeInfo](../Include/Engine/Instance/gobjinst_layouts.md#struct-interactionmodeinfo): Interaction mode of an actor state.
 - [gobjinst_layouts struct InteractionActor](../Include/Engine/Instance/gobjinst_layouts.md#struct-interactionactor): Actor tested for an interaction.
 
 ## Include/Engine/Instance/insthdr.h

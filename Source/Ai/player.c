@@ -6662,7 +6662,6 @@ void Playerai_UpdateSequenceWait(void *player) {
  */
 void Playerai_StartGroundDeathSequence(void *player, void *body) { Playerai_TryStartPlayerSequence(player, body, 10); }
 
-struct CollisionInfo;
 
 
 /**

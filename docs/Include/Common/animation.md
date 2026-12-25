@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](alsequenceplayer.md) | [Up](../../Home.md) | [Next](animation_pool.md)
+[Prev](anim.md) | [Up](../../Home.md) | [Next](animation_pool.md)
 
 # animation
 

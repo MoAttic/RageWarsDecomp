@@ -5369,7 +5369,6 @@ void Particle_CheckNearbyPlayerContacts(Shared_Particle *particle) {
     } while (node != 0);
 }
 
-struct CollisionInfo;
 
 
 /**
