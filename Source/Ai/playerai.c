@@ -2193,7 +2193,7 @@ void Playerai_StopInactivePlayerSounds(char *game) {
             if (owner == 0) {
                 blocked = 0;
             } else {
-                blocked = ((PlayerCamera *)(owner))->shieldActive != 0;
+                blocked = ((GameplayCamera *)(owner))->messageList.flag != 0;
             }
             if (blocked == 0) {
                 Block *base;

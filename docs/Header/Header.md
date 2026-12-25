@@ -697,7 +697,6 @@ Page: [game_session](../Include/Common/game_session.md)
 
 Page: [gameplay_camera](../Include/Common/gameplay_camera.md)
 
-- [gameplay_camera struct UnitVp](../Include/Common/gameplay_camera.md#struct-unitvp): No docblock yet.
 - [gameplay_camera struct UnitVtx](../Include/Common/gameplay_camera.md#struct-unitvtx): No docblock yet.
 - [gameplay_camera struct SkyLayerRuntime](../Include/Common/gameplay_camera.md#struct-skylayerruntime): No docblock yet.
 - [gameplay_camera struct Scene](../Include/Common/gameplay_camera.md#struct-scene): No docblock yet.
@@ -1660,7 +1659,6 @@ Page: [sharedplayer](../Include/Common/sharedplayer.md)
 - [sharedplayer struct Shared_Emitter](../Include/Common/sharedplayer.md#struct-shared_emitter): No docblock yet.
 - [sharedplayer struct Shared_Effect](../Include/Common/sharedplayer.md#struct-shared_effect): No docblock yet.
 - [sharedplayer struct Record](../Include/Common/sharedplayer.md#struct-record): No docblock yet.
-- [sharedplayer struct PlayerCamera](../Include/Common/sharedplayer.md#struct-playercamera): No docblock yet.
 - [sharedplayer struct Shared_Body](../Include/Common/sharedplayer.md#struct-shared_body): No docblock yet.
 - [sharedplayer struct Shared_Input](../Include/Common/sharedplayer.md#struct-shared_input): No docblock yet.
 - [sharedplayer struct Shared_Slot](../Include/Common/sharedplayer.md#struct-shared_slot): No docblock yet.

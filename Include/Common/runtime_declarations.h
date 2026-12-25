@@ -3870,7 +3870,7 @@ struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
-struct PlayerCamera;
+struct GameplayCamera;
 struct Body;
 struct Character;
 struct Controller;
@@ -3913,7 +3913,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct PlayerCamera;
+struct GameplayCamera;
 struct Record;
 struct Shared_AnimState;
 /**

@@ -68,7 +68,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct PlayerCamera;
+struct GameplayCamera;
 
 struct WeaponFireState;
 /**

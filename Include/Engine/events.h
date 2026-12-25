@@ -118,7 +118,7 @@ struct StateInfo;
 
 struct TeamInfo;
 
-struct PlayerCamera;
+struct GameplayCamera;
 
 struct GameplayCamera;
 

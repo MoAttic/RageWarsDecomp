@@ -205,9 +205,9 @@ void Gsky_GetMaskedEffectColor(ThreeChannels *threeChannels, s8 *red, s8 *green,
         *blue = 0;
         return;
     }
-    *red = threeChannels->camera.clearRed & 0xF8;
-    *green = threeChannels->camera.clearGreen & 0xF8;
-    *blue = threeChannels->camera.clearBlue & 0xF8;
+    *red = threeChannels->camera.clearColor[0] & 0xF8;
+    *green = threeChannels->camera.clearColor[1] & 0xF8;
+    *blue = threeChannels->camera.clearColor[2] & 0xF8;
 }
 
 /**
@@ -359,7 +359,7 @@ int Gsky_StartFadeModeTwo(void *outputStorage) {
  */
 void Gsky_LoadProjectionMatrix(u32 cameraAddress) {
     GameplayCamera *camera = (GameplayCamera *)cameraAddress;
-    gSPMatrix(g_displayListCursor++, (u32)camera->hudProjection[g_lightingBufferIndex], G_MTX_LOAD | G_MTX_PROJECTION);
+    gSPMatrix(g_displayListCursor++, (u32)&camera->hudProjection[g_lightingBufferIndex], G_MTX_LOAD | G_MTX_PROJECTION);
 }
 
 /**

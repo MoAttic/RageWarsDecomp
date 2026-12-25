@@ -233,42 +233,6 @@ struct Record {
     u8 display;
 };
 
-struct PlayerCamera;
-typedef struct PlayerCamera PlayerCamera;
-/**
- * @behavior Camera view state with key pointer, viewport rectangle, position, plane normal, blend values and colors.
- */
-struct PlayerCamera {
-    char pad0[0x58];
-    u16 *key; /* 0x58 */
-    f32 blendOffset; /* 0x5C */
-    char pad60[0x128 - 0x60];
-    CVector3 position;
-    char pad134[0x29C - 0x134];
-    f32 viewport[4]; /* 0x29C: width, height, x, y */
-    char pad2AC[0x340 - 0x2AC];
-    CVector3 normal;
-    f32 distance;
-    char pad350[0x518 - 0x350];
-    s32 lastKey; /* 0x518 */
-    f32 blendTime;
-    u8 color[4];
-    u8 secondaryColor[4];
-    f32 blendA;
-    f32 previousA;
-    f32 blendB;
-    f32 previousB;
-    char pad538[4];
-    u32 blendN;
-    u32 previousN;
-    s32 flash; /* 0x544: screen flash word */
-    char pad548[0x54D - 0x548];
-    u8 level; /* 0x54D */
-    u8 reservedBytes54E[0x554 - 0x54E];
-    char menu[16]; /* 0x554 */
-    s32 shieldActive;
-};
-
 struct Shared_Body;
 /**
  * @behavior Partial view of a physics body exposing its kind code and ceiling height.
@@ -413,7 +377,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct PlayerCamera;
+struct GameplayCamera;
 
 
 struct PakStatusProfile;

@@ -112,7 +112,7 @@
   - [frontend_video_mode](Include/Common/frontend_video_mode.md): 4 types, 0 functions
   - [game_player_and_menu_state](Include/Common/game_player_and_menu_state.md): 1 type, 0 functions
   - [game_session](Include/Common/game_session.md): 1 type, 0 functions
-  - [gameplay_camera](Include/Common/gameplay_camera.md): 12 types, 0 functions
+  - [gameplay_camera](Include/Common/gameplay_camera.md): 11 types, 0 functions
   - [gameplay_movement](Include/Common/gameplay_movement.md): 6 types, 1 function
   - [gameplay_reactions](Include/Common/gameplay_reactions.md): 5 types, 0 functions
   - [gameplay_settings](Include/Common/gameplay_settings.md): 1 type, 0 functions
@@ -214,7 +214,7 @@
   - [shared_optionsscreen](Include/Common/shared_optionsscreen.md): 4 types, 0 functions
   - [shared_particleinstance](Include/Common/shared_particleinstance.md): 15 types, 0 functions
   - [shared_scratch](Include/Common/shared_scratch.md): 1 type, 0 functions
-  - [sharedplayer](Include/Common/sharedplayer.md): 30 types, 0 functions
+  - [sharedplayer](Include/Common/sharedplayer.md): 29 types, 0 functions
   - [sky_layers](Include/Common/sky_layers.md): 3 types, 0 functions
   - [small_records](Include/Common/small_records.md): 17 types, 0 functions
   - [snapshot_actor](Include/Common/snapshot_actor.md): 3 types, 0 functions

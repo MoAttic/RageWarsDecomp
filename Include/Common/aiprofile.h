@@ -287,7 +287,7 @@ struct Player {
         /** Camera seen as a view. @behavior MUST alias camera. */
         void * view;
         /** Camera seen as a player camera. @behavior MUST alias camera. */
-        struct PlayerCamera * view5DC;
+        struct GameplayCamera * view5DC;
     };
     /** Game state word of the player. @behavior Snapshot copies MUST start here. */
     s32 state; /* 0x5E0 */
@@ -921,7 +921,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct PlayerCamera;
+struct GameplayCamera;
 
 
 extern int g_fragTagModelId;

@@ -36,7 +36,7 @@ void Sky_DrawClippedEffectFan(SkyLayerRuntime *object, GameplayCamera *view) {
     s32 i, face, first, second, third;
     f32 scale, texturePeriod, wrapPeriod, distance, fade, depth, t;
     f32 maxS, minS, maxT, minT, shiftS, shiftT, factor;
-    UnitVtx *vertex;
+    Vtx *vertex;
 
     resource = Textload_RequestTextureVariation(object->texture, -1);
     if (resource != 0) {
@@ -160,17 +160,17 @@ draw_face:
                         else shiftT = 0.0f;
                         for (i = 0; i < 3; i++) {
                             vertex = i + &object->vertices[g_lightingBufferIndex][face * 3];
-                            vertex->flag = 0;
-                            vertex->x = (s32)triangle[i].x;
-                            vertex->y = (s32)triangle[i].y;
-                            vertex->z = (s32)triangle[i].z;
+                            vertex->v.flag = 0;
+                            vertex->v.ob[0] = (s32)triangle[i].x;
+                            vertex->v.ob[1] = (s32)triangle[i].y;
+                            vertex->v.ob[2] = (s32)triangle[i].z;
                             factor = 16384.0f / texturePeriod;
-                            vertex->s = (s32)((texcoord[i].x + shiftS) * factor);
-                            vertex->t = (s32)((texcoord[i].z + shiftT) * factor);
-                            vertex->r = (u32)triRed[i];
-                            vertex->g = (u32)triGreen[i];
-                            vertex->b = (u32)triBlue[i];
-                            vertex->a = (u32)triAlpha[i];
+                            vertex->v.tc[0] = (s32)((texcoord[i].x + shiftS) * factor);
+                            vertex->v.tc[1] = (s32)((texcoord[i].z + shiftT) * factor);
+                            vertex->v.cn[0] = (u32)triRed[i];
+                            vertex->v.cn[1] = (u32)triGreen[i];
+                            vertex->v.cn[2] = (u32)triBlue[i];
+                            vertex->v.cn[3] = (u32)triAlpha[i];
                         }
                         gSPVertex(g_displayListCursor++, &object->vertices[g_lightingBufferIndex][face * 3], 3, 0);
                         gSP1Triangle(g_displayListCursor++, 0, 1, 2, 0);

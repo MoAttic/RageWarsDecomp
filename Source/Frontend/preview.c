@@ -84,7 +84,7 @@ void Preview_DrawModelPreview(ModelPreview *self) {
         g_geometryFogEffectEnabled = 0;
         {
             Gfx *g = g_displayListCursor++;
-            gSPMatrix(g, (u32)((GameplayCamera *)view)->projection[g_lightingBufferIndex], G_MTX_LOAD | G_MTX_PROJECTION);
+            gSPMatrix(g, (u32)&((GameplayCamera *)view)->projection[g_lightingBufferIndex], G_MTX_LOAD | G_MTX_PROJECTION);
         }
         local10 = self->facing;
         Graphu64_TransformPoint(&view->camera, &local10, &local20);

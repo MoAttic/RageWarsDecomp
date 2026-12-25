@@ -64,7 +64,7 @@ Parameters:
 ### Camera_FindPlayerOwningCamera
 
 ```c
-static inline Player *Camera_FindPlayerOwningCamera(PlayerCamera *entity);
+static inline Player *Camera_FindPlayerOwningCamera(GameplayCamera *entity);
 ```
 
 Finds the player in the transient player list whose entity is the given view.
@@ -78,7 +78,7 @@ Returns: The owning player, or null when none owns the view.
 ### Camera_DrawViewportOverlays
 
 ```c
-void Camera_DrawViewportOverlays(PlayerCamera *entity);
+void Camera_DrawViewportOverlays(GameplayCamera *entity);
 ```
 
 Draws the owner's outline rectangle in the view color when its outline flag is set, updates the view projection and draws the sequence overlay.
@@ -89,12 +89,12 @@ Behavior:
 
 Parameters:
 
-- `entity`: View whose viewport and color are used.
+- `entity`: Camera whose viewport and clear color are used.
 
 ### Camera_AnimateViewColorsAndLight
 
 ```c
-void Camera_AnimateViewColorsAndLight(PlayerCamera *actor);
+void Camera_AnimateViewColorsAndLight(GameplayCamera *actor);
 ```
 
 Animates the shared player model light colors and direction from the frame count and sets both tint colors of the view.
@@ -105,12 +105,12 @@ Behavior:
 
 Parameters:
 
-- `actor`: View whose color and secondary color are set.
+- `actor`: Camera whose clear color and previous clear color are set.
 
 ### Camera_BlendEnvironmentColors
 
 ```c
-void Camera_BlendEnvironmentColors(PlayerCamera *self);
+void Camera_BlendEnvironmentColors(GameplayCamera *self);
 ```
 
 Blends the view color, fog scalar and previous values toward the environment record of its key, easing by a smoothstep.
@@ -121,7 +121,7 @@ Behavior:
 
 Parameters:
 
-- `self`: View whose color, secondary color and blend state are updated.
+- `self`: Camera whose clear color, fog, far plane and blend state are updated.
 
 ### Camera_BuildShakenViewTransform
 

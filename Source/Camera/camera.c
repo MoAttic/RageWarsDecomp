@@ -114,7 +114,7 @@ void Camera_AdvanceOverlayFade(Overlay *overlay) {
  * @param entity View to look up.
  * @return The owning player, or null when none owns the view.
  */
-static inline Player *Camera_FindPlayerOwningCamera(PlayerCamera *entity) {
+static inline Player *Camera_FindPlayerOwningCamera(GameplayCamera *entity) {
     Player *player;
 
     for (player = g_transientPlayerList.actorList; player != 0; player = player->next) {
@@ -127,10 +127,10 @@ static inline Player *Camera_FindPlayerOwningCamera(PlayerCamera *entity) {
 
 /**
  * Draws the owner's outline rectangle in the view color when its outline flag is set, updates the view projection and draws the sequence overlay.
- * @param entity View whose viewport and color are used.
+ * @param entity Camera whose viewport and clear color are used.
  * @behavior A view shows its colored outline, its projection stays current and its sequence overlays appear on top.
  */
-void Camera_DrawViewportOverlays(PlayerCamera *entity) {
+void Camera_DrawViewportOverlays(GameplayCamera *entity) {
     Player *owner;
     u8 color[4];
     s32 i;
@@ -140,10 +140,10 @@ void Camera_DrawViewportOverlays(PlayerCamera *entity) {
         return;
     }
     if (owner->movementFlags & 0x1000) {
-        color[0] = entity->color[0];
-        color[1] = entity->color[1];
-        color[2] = entity->color[2];
-        color[3] = entity->color[3];
+        color[0] = entity->clearColor[0];
+        color[1] = entity->clearColor[1];
+        color[2] = entity->clearColor[2];
+        color[3] = entity->clearColor[3];
         if (g_playerSequenceCompletionPending != 0) {
             for (i = 0; i < 4; i++) {
                 color[i] = g_playerSequenceSavedViewBytes[i];
@@ -154,8 +154,8 @@ void Camera_DrawViewportOverlays(PlayerCamera *entity) {
             color[1] >>= 3;
             color[2] >>= 3;
         }
-        SetN64_DrawColorRectangle(&g_gameSession, color, entity->viewport[2], entity->viewport[3], entity->viewport[2] + entity->viewport[0],
-                      entity->viewport[3] + entity->viewport[1]);
+        SetN64_DrawColorRectangle(&g_gameSession, color, entity->viewLeft, entity->viewTop, entity->viewLeft + entity->viewWidth,
+                      entity->viewTop + entity->viewHeight);
     }
     if (Cinema_IsSequenceInWindow() == 0 && SetN64_IsModeThirteen() != 0) {
         Playerai_UpdateViewPlayerProjection(&g_playerViewRenderContext, entity);
@@ -198,10 +198,10 @@ const unsigned int k_CameraZeroWords[1] = {
 #endif
 /**
  * Animates the shared player model light colors and direction from the frame count and sets both tint colors of the view.
- * @param actor View whose color and secondary color are set.
+ * @param actor Camera whose clear color and previous clear color are set.
  * @behavior Player models are lit by a light whose color and direction drift with time, and the view tints follow.
  */
-void Camera_AnimateViewColorsAndLight(PlayerCamera *actor) {
+void Camera_AnimateViewColorsAndLight(GameplayCamera *actor) {
     CVector3 direction;
     f32 phaseScale;
     f32 ambientScale;
@@ -244,24 +244,24 @@ void Camera_AnimateViewColorsAndLight(PlayerCamera *actor) {
     g_playerModelLighting[0].direction[2] = (u32)direction.z;
     red = (Gu_Sinf(2.0f * (phaseScale * (f32) (u32) g_gameLoopFrameCount) * 0.06981317698955536f) * 64.0f) + 128.0f;
     redByte = (u32)red & 0xF8;
-    actor->color[0] = redByte;
-    actor->secondaryColor[0] = redByte;
+    actor->clearColor[0] = redByte;
+    actor->previousClearColor[0] = redByte;
     green = (Gu_Sinf(phaseScale * (f32) (u32) g_gameLoopFrameCount * 0.20943953096866608f) * 64.0f) + 128.0f;
     greenByte = (u32)green & 0xF8;
-    actor->color[1] = greenByte;
-    actor->secondaryColor[1] = greenByte;
+    actor->clearColor[1] = greenByte;
+    actor->previousClearColor[1] = greenByte;
     blue = (Gu_Sinf(phaseScale * (f32) (u32) g_gameLoopFrameCount * 0.27925270795822144f) * 64.0f) + 128.0f;
     blueByte = (u32)blue & 0xF8;
-    actor->color[2] = blueByte;
-    actor->secondaryColor[2] = blueByte;
+    actor->clearColor[2] = blueByte;
+    actor->previousClearColor[2] = blueByte;
 }
 
 /**
  * Blends the view color, fog scalar and previous values toward the environment record of its key, easing by a smoothstep.
- * @param self View whose color, secondary color and blend state are updated.
+ * @param self Camera whose clear color, fog, far plane and blend state are updated.
  * @behavior View color and fog change smoothly toward the environment of the area the camera is in.
  */
-void Camera_BlendEnvironmentColors(PlayerCamera *self) {
+void Camera_BlendEnvironmentColors(GameplayCamera *self) {
     u8 target[4];
     ColorBlendRecord *rec;
     Player *node;
@@ -276,7 +276,7 @@ void Camera_BlendEnvironmentColors(PlayerCamera *self) {
     f32 t;
     f32 k;
     s32 i;
-    u16 *key = self->key;
+    u16 *key = (u16 *)self->floorPoly;
 
     if (key == 0) {
         if (&g_world == 0 || g_world.mode == 0) {
@@ -320,19 +320,19 @@ found:
         }
     }
 
-    if (key != 0 && (*key != self->lastKey || hold != 0 || freeze != 0)) {
-        if (self->lastKey == -1 || hold != 0 || freeze != 0) {
-            self->blendTime = 1.0f;
+    if (key != 0 && (*key != self->lastEnvironmentKey || hold != 0 || freeze != 0)) {
+        if (self->lastEnvironmentKey == -1 || hold != 0 || freeze != 0) {
+            self->environmentBlend = 1.0f;
         } else {
-            self->blendTime = 0.0f;
+            self->environmentBlend = 0.0f;
         }
-        self->lastKey = *key;
+        self->lastEnvironmentKey = *key;
         for (i = 0; i < 4; i++) {
-            self->secondaryColor[i] = self->color[i];
+            self->previousClearColor[i] = self->clearColor[i];
         }
-        self->previousA = self->blendA;
-        self->previousN = self->blendN;
-        self->previousB = self->blendB;
+        self->previousFarPlane = self->farPlane;
+        self->previousFogNear = self->fogNear;
+        self->previousVerticalFieldOfView = self->verticalFieldOfView;
     }
 
     if (hold != 0 || freeze != 0 || fadeA != 0 || fadeB != 0) {
@@ -353,48 +353,48 @@ found:
     }
 
     if (g_gameLoopFrameCount == 0 || rec->period == 0.0f) {
-        self->blendTime = 1.0f;
+        self->environmentBlend = 1.0f;
     } else {
         f32 progress;
-        progress = self->blendTime + g_frameElapsedTime / (rec->period * 15.0f);
+        progress = self->environmentBlend + g_frameElapsedTime / (rec->period * 15.0f);
         if (1.0f < progress) {
             progress = 1.0f;
         }
-        self->blendTime = progress;
+        self->environmentBlend = progress;
     }
 
-    t = self->blendTime;
+    t = self->environmentBlend;
     k = t * (t * -2.0f) * t + t * (t * 3.0f);
 
     /* Clamp the interpolated channels to [0, 255] and the scalar to [0, 995]. */
     for (i = 0; i < 4; i++) {
-        self->color[i] = (u32)(
-            (255.0f < ((f32)self->secondaryColor[i] +
-                       k * ((f32)target[i] - (f32)self->secondaryColor[i]))
+        self->clearColor[i] = (u32)(
+            (255.0f < ((f32)self->previousClearColor[i] +
+                       k * ((f32)target[i] - (f32)self->previousClearColor[i]))
                  ? 255.0f
-                 : ((f32)self->secondaryColor[i] +
-                    k * ((f32)target[i] - (f32)self->secondaryColor[i]))) < 0.0f
+                 : ((f32)self->previousClearColor[i] +
+                    k * ((f32)target[i] - (f32)self->previousClearColor[i]))) < 0.0f
                 ? 0.0f
-                : (255.0f < ((f32)self->secondaryColor[i] +
-                             k * ((f32)target[i] - (f32)self->secondaryColor[i]))
+                : (255.0f < ((f32)self->previousClearColor[i] +
+                             k * ((f32)target[i] - (f32)self->previousClearColor[i]))
                        ? 255.0f
-                       : ((f32)self->secondaryColor[i] +
-                          k * ((f32)target[i] - (f32)self->secondaryColor[i]))));
+                       : ((f32)self->previousClearColor[i] +
+                          k * ((f32)target[i] - (f32)self->previousClearColor[i]))));
     }
-    self->blendN = (u32)(
-        (995.0f < ((f32)self->previousN + k * ((f32)endN - (f32)self->previousN))
+    self->fogNear = (u32)(
+        (995.0f < ((f32)self->previousFogNear + k * ((f32)endN - (f32)self->previousFogNear))
              ? 995.0f
-             : ((f32)self->previousN + k * ((f32)endN - (f32)self->previousN))) < 0.0f
+             : ((f32)self->previousFogNear + k * ((f32)endN - (f32)self->previousFogNear))) < 0.0f
             ? 0.0f
-            : (995.0f < ((f32)self->previousN + k * ((f32)endN - (f32)self->previousN))
+            : (995.0f < ((f32)self->previousFogNear + k * ((f32)endN - (f32)self->previousFogNear))
                    ? 995.0f
-                   : ((f32)self->previousN + k * ((f32)endN - (f32)self->previousN))));
+                   : ((f32)self->previousFogNear + k * ((f32)endN - (f32)self->previousFogNear))));
 
-    if (self->blendOffset > 0.0f) {
-        endA += self->blendOffset * 1024.0f;
+    if (self->zoomBlend > 0.0f) {
+        endA += self->zoomBlend * 1024.0f;
     }
-    self->blendA = self->previousA + k * (endA - self->previousA);
-    self->blendB = self->previousB + k * (endB - self->previousB);
+    self->farPlane = self->previousFarPlane + k * (endA - self->previousFarPlane);
+    self->verticalFieldOfView = self->previousVerticalFieldOfView + k * (endB - self->previousVerticalFieldOfView);
 }
 
 /* The camera position is passed as a three-word CVector3 value. */
@@ -701,7 +701,7 @@ void Camera_UpdateViewProjectionAndEffects(GameplayCamera *camera) {
     cameraOwner = 0;
 owner_found:
     camera->elapsed = (f32) (camera->elapsed + g_frameElapsedTime);
-    Camera_BlendEnvironmentColors((PlayerCamera *) camera);
+    Camera_BlendEnvironmentColors(camera);
     camera->dirty = 1;
     if (Cinema_IsSequenceInWindow() == 0) {
         modeCallback = g_cameraModeCallbacks[camera->mode].fn;
@@ -822,7 +822,7 @@ owner_found:
     viewProjectionMatrix = (s8 *)camera->viewProjection;
     Graphu64_MultiplyMatrices((f32 *) viewProjectionMatrix, composedViewMatrix, horizontalFlipMatrix);
     Graphu64_ClampMatrixToFixedRange((f32 *) viewProjectionMatrix);
-    GraphU64_PackFixedMatrix((f32 *) viewProjectionMatrix, camera->projection[g_lightingBufferIndex]);
+    GraphU64_PackFixedMatrix((f32 *) viewProjectionMatrix, &camera->projection[g_lightingBufferIndex]);
     CopyMatrix(matrix, worldToViewMatrix);
     state = &((CameraRenderState *)&g_playerWeaponClassMode)->state;
     if (state->mode == 4) {
@@ -886,7 +886,7 @@ owner_found:
         Graphu64_BuildScaleMatrix(horizontalFlipMatrix, -1.0f, 1.0f, 1.0f);
         Graphu64_MultiplyMatrices(hudProjectionMatrix, composedViewMatrix, horizontalFlipMatrix);
         Graphu64_ClampMatrixToFixedRange(hudProjectionMatrix);
-        GraphU64_PackFixedMatrix(hudProjectionMatrix, camera->hudProjection[g_lightingBufferIndex]);
+        GraphU64_PackFixedMatrix(hudProjectionMatrix, &camera->hudProjection[g_lightingBufferIndex]);
     }
     Sky_UpdateSceneEffects(&camera->sceneEffects, camera);
     Menu_UpdateDialogList(&camera->messageList);
@@ -978,12 +978,12 @@ void Camera_SetupViewportAndFog(GameplayCamera *view) {
     }
     buffer = g_gameSession.ring.current;
     frame = g_lightingBufferIndex;
-    gSPMatrix((*gfx)++, view->projection[frame], G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPMatrix((*gfx)++, &view->projection[frame], G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
     gSPPerspNormalize((*gfx)++, view->perspNorm);
-    view->viewports[frame].vscale[0] = vx;
-    view->viewports[frame].vscale[1] = vy;
-    view->viewports[frame].vtrans[0] = (vx * 0.25f + view->viewLeft) * 4.0f;
-    view->viewports[frame].vtrans[1] = (vy * 0.25f + view->viewTop) * 4.0f;
+    view->viewports[frame].vp.vscale[0] = vx;
+    view->viewports[frame].vp.vscale[1] = vy;
+    view->viewports[frame].vp.vtrans[0] = (vx * 0.25f + view->viewLeft) * 4.0f;
+    view->viewports[frame].vp.vtrans[1] = (vy * 0.25f + view->viewTop) * 4.0f;
     gSPViewport((*gfx)++, &view->viewports[frame]);
     gDPSetScissor((*gfx)++, G_SC_NON_INTERLACE, ulx, uly, lrx, lry);
     gSPLookAtX((*gfx)++, &view->lights[frame].light0R);
@@ -1009,9 +1009,9 @@ void Camera_SetupViewportAndFog(GameplayCamera *view) {
             green = 0;
             blue = 0;
         } else {
-            red = view->clearRed & 0xF8;
-            green = view->clearGreen & 0xF8;
-            blue = view->clearBlue & 0xF8;
+            red = view->clearColor[0] & 0xF8;
+            green = view->clearColor[1] & 0xF8;
+            blue = view->clearColor[2] & 0xF8;
         }
         if (Cinema_IsSequenceInWindow() != 0) {
             color = Cinema_GetSequenceProperty();
@@ -1469,9 +1469,9 @@ void Camera_UpdateViewportLayoutAndBounds(ScreenMessageOwner *state) {
 void Camera_DrawActiveViews(ScreenMessageOwner *race, s32 world)
 {
     GameplayCamera *racer;
-    race->self.clearRed = 0;
-    race->self.clearGreen = 0;
-    race->self.clearBlue = 0;
+    race->self.clearColor[0] = 0;
+    race->self.clearColor[1] = 0;
+    race->self.clearColor[2] = 0;
     if (race->header.allocation != 0) {
         Cache_MarkResourceInUse(0, race->header.allocation);
     }
@@ -1490,10 +1490,10 @@ void Camera_DrawActiveViews(ScreenMessageOwner *race, s32 world)
             gDPPipeSync(g_displayListCursor++);
             gSPDisplayList(g_displayListCursor++, ((g_cameraViewDisplayListPrimary)));
             gSPDisplayList(g_displayListCursor++, ((g_cameraViewDisplayListSecondary)));
-            racer->viewports[g_lightingBufferIndex].vscale[0] = SCREEN_WD;
-            racer->viewports[g_lightingBufferIndex].vscale[1] = SCREEN_HT;
-            racer->viewports[g_lightingBufferIndex].vtrans[0] = SCREEN_WD;
-            racer->viewports[g_lightingBufferIndex].vtrans[1] = SCREEN_HT;
+            racer->viewports[g_lightingBufferIndex].vp.vscale[0] = SCREEN_WD;
+            racer->viewports[g_lightingBufferIndex].vp.vscale[1] = SCREEN_HT;
+            racer->viewports[g_lightingBufferIndex].vp.vtrans[0] = SCREEN_WD;
+            racer->viewports[g_lightingBufferIndex].vp.vtrans[1] = SCREEN_HT;
             gDma2p(g_displayListCursor++, G_MOVEMEM, ((&racer->viewports[g_lightingBufferIndex])), 16, G_MV_VIEWPORT, 0);
             gDPSetScissor(g_displayListCursor++, G_SC_NON_INTERLACE, 0, 0, SCREEN_WD - 1, SCREEN_HT - 1);
             gDPSetColorImage(g_displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, SCREEN_WD, (u32)((g_currentRenderFrame->colorImage)));
@@ -1511,7 +1511,7 @@ void Camera_DrawActiveViews(ScreenMessageOwner *race, s32 world)
         if (racer->monochrome != 0) {
             Gsky_DrawViewportEffectNoOp(racer, racer->effectArgument);
         }
-        Camera_DrawViewportOverlays((PlayerCamera *) racer);
+        Camera_DrawViewportOverlays(racer);
         Camera_DrawAndAdvanceMessages(race, racer);
         Menu_DispatchMenuListCallback(&racer->messageList);
         Camera_DrawViewportBorder(racer);
@@ -1523,7 +1523,7 @@ void Camera_DrawActiveViews(ScreenMessageOwner *race, s32 world)
     }
     Camera_SetupViewportAndFog(&race->self);
     if (race->header.views.count == 0) {
-        Camera_DrawViewportOverlays((PlayerCamera *) &race->self);
+        Camera_DrawViewportOverlays(&race->self);
     }
     Camera_DrawAndAdvanceMessages(race, &race->self);
     if (g_playerViewRenderContext.game.local != 0) {
@@ -1541,17 +1541,17 @@ void Camera_DrawActiveViews(ScreenMessageOwner *race, s32 world)
  * @behavior A thin black frame separates this view from its neighbors on the screen.
  */
 void Camera_DrawViewportBorder(GameplayCamera *racer) {
-    PlayerCamera *entity = (PlayerCamera *)racer;
+    GameplayCamera *entity = racer;
     f32 x;
     f32 y;
     f32 width;
     f32 height;
 
     Geometry_InvalidateMaterialKeys();
-    x = entity->viewport[2];
-    y = entity->viewport[3];
-    width = entity->viewport[0];
-    height = entity->viewport[1];
+    x = entity->viewLeft;
+    y = entity->viewTop;
+    width = entity->viewWidth;
+    height = entity->viewHeight;
     gDPPipeSync(g_displayListCursor++);
     gDPSetCycleType(g_displayListCursor++, G_CYC_1CYCLE);
     gDPSetCombineLERP(g_displayListCursor++, 0, 0, 0, PRIMITIVE, 0, 0, 0, PRIMITIVE,

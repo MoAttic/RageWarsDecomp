@@ -21,7 +21,6 @@ extern float g_creditsScrollPosition;
 struct EngineSessionHandlers;
 struct SessionInitializeHandler;
 struct TimingWorld;
-struct UnitVp;
 struct EffectSlotPool;
 /* Byte size of the RSP boot microcode, from its linker boundary symbols. */
 #define RSP_BOOT_TEXT_SIZE ((u32)rspbootTextEnd - (u32)rspbootTextStart)
@@ -411,7 +410,7 @@ extern s32 g_schedulerQueuedFrameCount;
 extern s32 g_schedulerRetracesSinceSwap;
 extern s32 g_schedulerSwapPending;
 extern struct SessionInitializeHandler g_sessionInitializeHandlers[];
-extern struct UnitVp g_fullScreenViewports[];
+extern Vp g_fullScreenViewports[];
 extern char g_videoModeDefaultLabel[];
 extern f32 g_backdropModelFillValue;
 extern f32 g_backdropTextScalePair;

@@ -142,23 +142,23 @@ Parameters:
 - `player`: Player whose weapon is drawn.
 - `camera`: Camera supplying view size, origin and monochrome flag.
 
-### Weapons_TargetShielded
+### Weapons_TargetHasOpenMenu
 
 ```c
-static inline s32 Weapons_TargetShielded(NavActor *target);
+static inline s32 Weapons_TargetHasOpenMenu(NavActor *target);
 ```
 
-Tells whether a target's screen view currently has its shield on.
+Tells whether a target's screen view currently has a menu open.
 
 Behavior:
 
-- Reads target->player.view and its shieldActive field.
+- Reads target->player.view and the open menu count of its message list.
 
 Parameters:
 
 - `target`: Target to test; it must be a player, since the player view pointer is read.
 
-Returns: 1 when the view exists and shieldActive is nonzero, otherwise 0.
+Returns: 1 when the view exists and has an open menu, otherwise 0.
 
 ### Playerai_CanLockTarget
 
@@ -170,7 +170,7 @@ Decides whether the attacker's selected weapon may lock onto a target.
 
 Behavior:
 
-- Weapon 18 accepts player targets (flags 0x300000) with definition flag 0x20, and kind 1 actors with definition flags 0x2400, excluding some animation markers, with a clear eye line. Otherwise kind 4 needs an active target in clear line, kind 11 needs an active, unshielded target outside markers 18 and 38, and every other kind is refused.
+- Weapon 18 accepts player targets (flags 0x300000) with definition flag 0x20, and kind 1 actors with definition flags 0x2400, excluding some animation markers, with a clear eye line. Otherwise kind 4 needs an active target in clear line, kind 11 needs an active, target without an open menu outside markers 18 and 38, and every other kind is refused.
 
 Parameters:
 
@@ -260,7 +260,7 @@ Parameters:
 ### Playerai_DrawProjectedAimIcon
 
 ```c
-void Playerai_DrawProjectedAimIcon(PlayerCamera *view, CVector3 *point, s32 icon, f32 frame, f32 scale, f32 size);
+void Playerai_DrawProjectedAimIcon(GameplayCamera *view, CVector3 *point, s32 icon, f32 frame, f32 scale, f32 size);
 ```
 
 Draws an aim icon at a projected world point, or at the view centre for the fixed crosshair icons.
@@ -1889,17 +1889,17 @@ Note: If settings flag 1 is set on the expiry frame the damage is dropped, not d
 int Playerai_HasActiveCamera(void *object);
 ```
 
-Tell whether the shield of the camera that follows the player is active.
+Tell whether the camera that follows the player has a menu open.
 
 Behavior:
 
-- Reads camera->shieldActive of the player. Writes nothing.
+- Reads the open menu count of the camera of the player. Writes nothing.
 
 Parameters:
 
 - `object`: Player record; MUST NOT be null. Its camera pointer may be null.
 
-Returns: 1 when a camera exists and its shieldActive field is nonzero, otherwise 0.
+Returns: 1 when a camera exists and has an open menu, otherwise 0.
 
 ### Player_IsClockPaused
 

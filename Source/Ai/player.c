@@ -1018,23 +1018,23 @@ void Player_DrawHeldWeapon(void *player, GameplayCamera *camera) {
 }
 
 /**
- * Tells whether a target's screen view currently has its shield on.
- * @behavior Reads target->player.view and its shieldActive field.
+ * Tells whether a target's screen view currently has a menu open.
+ * @behavior Reads target->player.view and the open menu count of its message list.
  * @param target Target to test; it must be a player, since the player view pointer is read.
- * @return 1 when the view exists and shieldActive is nonzero, otherwise 0.
+ * @return 1 when the view exists and has an open menu, otherwise 0.
  */
-static inline s32 Weapons_TargetShielded(NavActor *target) {
-    PlayerCamera *view = target->player.view;
+static inline s32 Weapons_TargetHasOpenMenu(NavActor *target) {
+    GameplayCamera *view = target->player.view;
     if (view == NULL) {
         return 0;
     }
-    return view->shieldActive != 0;
+    return view->messageList.flag != 0;
 }
 /**
  * Decides whether the attacker's selected weapon may lock onto a target.
  * @behavior Weapon 18 accepts player targets (flags 0x300000) with definition flag 0x20, and kind 1 actors with
  * definition flags 0x2400, excluding some animation markers, with a clear eye line. Otherwise kind 4 needs an
- * active target in clear line, kind 11 needs an active, unshielded target outside markers 18 and 38, and every
+ * active target in clear line, kind 11 needs an active, target without an open menu outside markers 18 and 38, and every
  * other kind is refused.
  * @param attacker Player whose selectedAction and motion state are used.
  * @param target Candidate target; its definition must be valid.
@@ -1056,7 +1056,7 @@ s32 Playerai_CanLockTarget(Player *attacker, NavActor *target) {
             if (mode == 38 || mode == weapon || target->actor.active == 0) {
                 return 0;
             }
-            if (!Weapons_TargetShielded(target)) {
+            if (!Weapons_TargetHasOpenMenu(target)) {
                 return Cbarrel_TestTargetEyeObstruction(attacker, &attacker->actorParts[0].behaviorFlags, target) == 0;
             }
             return 0;
@@ -1087,7 +1087,7 @@ s32 Playerai_CanLockTarget(Player *attacker, NavActor *target) {
     case 11:
         canLock = 0;
         mode = target->actor.animationMarker;
-        if (mode != 38 && mode != 18 && target->actor.active != 0 && !Weapons_TargetShielded(target)) {
+        if (mode != 38 && mode != 18 && target->actor.active != 0 && !Weapons_TargetHasOpenMenu(target)) {
             canLock = 1;
         }
         return canLock;
@@ -1568,18 +1568,18 @@ reset_position:
  * @param scale Half extent used to centre the sprite.
  * @param size Sprite scale factor on both axes.
  */
-void Playerai_DrawProjectedAimIcon(PlayerCamera *view, CVector3 *point, s32 icon, f32 frame, f32 scale, f32 size) {
+void Playerai_DrawProjectedAimIcon(GameplayCamera *view, CVector3 *point, s32 icon, f32 frame, f32 scale, f32 size) {
     f32 x;
     f32 y;
     f32 offset;
 
     if (icon == 730 || icon == 740 || icon == 700 || icon == 751 || icon == 752
         || icon == 753 || icon == 754) {
-        x = view->viewport[2] + view->viewport[0] * 0.5f;
-        y = view->viewport[3] + view->viewport[1] * 0.5f;
+        x = view->viewLeft + view->viewWidth * 0.5f;
+        y = view->viewTop + view->viewHeight * 0.5f;
     } else {
-        if (!(view->normal.x * point->x + view->normal.y * point->y + view->normal.z * point->z
-              <= view->distance)) {
+        if (!(view->clipPlanes[5].x * point->x + view->clipPlanes[5].y * point->y + view->clipPlanes[5].z * point->z
+              <= view->clipPlanes[5].w)) {
             return;
         }
         Gsky_ProjectToScreen(view, point, &x, &y);
@@ -1588,8 +1588,8 @@ void Playerai_DrawProjectedAimIcon(PlayerCamera *view, CVector3 *point, s32 icon
             return;
         }
         if (g_gameSettings.local != 0) {
-            x = view->viewport[2] + x / g_hudReferenceViewportWidth * view->viewport[0];
-            y = view->viewport[3] + y / *(&g_hudReferenceViewportWidth + 1) * view->viewport[1];
+            x = view->viewLeft + x / g_hudReferenceViewportWidth * view->viewWidth;
+            y = view->viewTop + y / *(&g_hudReferenceViewportWidth + 1) * view->viewHeight;
         }
     }
     offset = scale * size - 1.0f;
@@ -2654,16 +2654,16 @@ void Playerai_ResetPlayerAfterDeath(Player *player, Player *body) {
         if (player->computer == 0) {
             switch (player->slot) {
             case 0:
-                Menu_OpenDialog(player->view5DC->menu, g_playerDeathDialogs[0], player, player->weaponAnimation, 0);
+                Menu_OpenDialog(&player->view5DC->messageList, g_playerDeathDialogs[0], player, player->weaponAnimation, 0);
                 break;
             case 1:
-                Menu_OpenDialog(player->view5DC->menu, g_playerDeathDialogs[1], player, player->weaponAnimation, 0);
+                Menu_OpenDialog(&player->view5DC->messageList, g_playerDeathDialogs[1], player, player->weaponAnimation, 0);
                 break;
             case 2:
-                Menu_OpenDialog(player->view5DC->menu, g_playerDeathDialogs[2], player, player->weaponAnimation, 0);
+                Menu_OpenDialog(&player->view5DC->messageList, g_playerDeathDialogs[2], player, player->weaponAnimation, 0);
                 break;
             case 3:
-                Menu_OpenDialog(player->view5DC->menu, g_playerDeathDialogs[3], player, player->weaponAnimation, 0);
+                Menu_OpenDialog(&player->view5DC->messageList, g_playerDeathDialogs[3], player, player->weaponAnimation, 0);
                 break;
             }
         }
@@ -2701,9 +2701,9 @@ void Playerai_ResetPlayerAfterDeath(Player *player, Player *body) {
         }
     } else if (player->view5DC != 0) {
         if (player->respawnHealth != 0) {
-            Menu_OpenDialog(player->view5DC->menu, &g_playerRespawnCountDialog_de, player, player->weaponAnimation, 0);
+            Menu_OpenDialog(&player->view5DC->messageList, &g_playerRespawnCountDialog_de, player, player->weaponAnimation, 0);
         } else {
-            Menu_OpenDialog(player->view5DC->menu, &g_playerRespawnDialog, player, player->weaponAnimation, 0);
+            Menu_OpenDialog(&player->view5DC->messageList, &g_playerRespawnDialog, player, player->weaponAnimation, 0);
         }
     }
 }
@@ -2772,7 +2772,7 @@ void Playerai_TryStartPlayerSequence(Player *playerActor, void *bodyActor, s32 s
             g_playerSequenceCompletionPending = 1;
             if (data != 0) {
                 for (i = 0; i < 4; i++) {
-                    g_playerSequenceSavedViewBytes[i] = playerActor->view5DC->color[i];
+                    g_playerSequenceSavedViewBytes[i] = playerActor->view5DC->clearColor[i];
                 }
             }
         }
@@ -3183,7 +3183,7 @@ void Player_UpdateWorldPlayers(struct WorldWeaponsUpdateWorldPlayers *world) {
                 if (Cinema_IsSequenceActive() != 0 || Cinema_HasSequenceResource() != 0) {
                     Cinema_RequestSequenceFade();
                 } else if (Tsmos_IsFrontendActive() == 0 && Menu_CountLiveNodes(&g_matchEndingTeamWheelClose) == 0 && player->health != 0
-                           && player->view5DC != 0 && player->view5DC->shieldActive == 0
+                           && player->view5DC != 0 && player->view5DC->messageList.flag == 0
                            && ((&((MenuWeaponsUpdateWorldPlayers *)&g_matchEndingTeamWheelClose)->rules)->locked == 0 || ((MenuWeaponsUpdateWorldPlayers *)&g_matchEndingTeamWheelClose)->allowed == 0)) {
                     ((MenuWeaponsUpdateWorldPlayers *)&g_matchEndingTeamWheelClose)->open = 1;
                     SoundElement_EnableMusicGainOverride();
@@ -3353,12 +3353,12 @@ void Playerai_ApplyStun(Player *player, f32 amount) {
         }
         player->actorParts[0].flags &= ~0x01000000;
         if (player->view5DC != 0) {
-            if (player->view5DC->flash == 0) {
+            if (player->view5DC->fadeEnabled == 0) {
                 Gsky_StartFade(player->view5DC, 128, 0, 0, 250, (u8) (u32) Graphu64_RandomFloat(7.5f), 0,
                               (u8) (u32) ((player->cooldown * 0.06666667f - 1.5f) * 15.0f));
             } else {
-                player->view5DC->flash = 3;
-                player->view5DC->level = (u32) player->cooldown;
+                player->view5DC->fadeEnabled = 3;
+                player->view5DC->fadeBlue = (u32) player->cooldown;
             }
         }
     }
@@ -5117,16 +5117,16 @@ void Playerai_UpdateDelayedDamage(void *player) {
 
 
 /**
- * Tell whether the shield of the camera that follows the player is active.
- * @behavior Reads camera->shieldActive of the player. Writes nothing.
+ * Tell whether the camera that follows the player has a menu open.
+ * @behavior Reads the open menu count of the camera of the player. Writes nothing.
  * @param object Player record; MUST NOT be null. Its camera pointer may be null.
- * @return 1 when a camera exists and its shieldActive field is nonzero, otherwise 0.
+ * @return 1 when a camera exists and has an open menu, otherwise 0.
  */
 int Playerai_HasActiveCamera(void *object) {
     Player *object_record = object;
-    PlayerCamera *nested = object_record->camera;
+    GameplayCamera *nested = object_record->camera;
     if (nested != 0) {
-        return nested->shieldActive != 0;
+        return nested->messageList.flag != 0;
     }
     return 0;
 }

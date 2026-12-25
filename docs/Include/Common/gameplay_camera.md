@@ -8,18 +8,6 @@ Source: `Include/Common/gameplay_camera.h`
 
 ## Data
 
-### struct UnitVp
-
-```c
-struct UnitVp
-```
-
-No docblock yet.
-
-Behavior:
-
-- Viewport descriptor holding four signed 16 bit scale values and four translation values for the display list viewport command.
-
 ### struct UnitVtx
 
 ```c
@@ -42,7 +30,11 @@ No docblock yet.
 
 Behavior:
 
-- Runtime state of one sky layer, holding its descriptor, texture scroll offsets, two vertex rows, throttle, phase, depth, scale and opacity.
+- Runtime state of one sky layer, holding its list links, descriptor, texture scroll offsets, two vertex rows, throttle, phase, depth, scale and opacity.
+
+Invariants:
+
+- The record is 0x228 bytes; pad8 is a word no code reads.
 
 ### struct Scene
 
@@ -92,6 +84,10 @@ Behavior:
 
 - Pair of directional lights, each with a color, a copy of that color and a direction vector in signed bytes.
 
+Invariants:
+
+- Each light starts on an 8 byte boundary, as in the RSP light record; the record is 0x20 bytes.
+
 ### struct GameplayCamera
 
 ```c
@@ -102,7 +98,11 @@ No docblock yet.
 
 Behavior:
 
-- Complete camera record for one split screen view, holding projection and view matrices, clip planes, bob, shake, fade, floor sampling, lights and effect pool state.
+- Complete camera record for one split screen view, holding projection and view matrices, clip planes, bob, shake, environment blend, fade, messages, floor sampling, lights and effect pool state.
+
+Invariants:
+
+- The record is 0xED8 bytes. pad11C, pad2D0 and pad508 hold bytes no code reads.
 
 ### struct CameraRenderState
 

@@ -1347,21 +1347,21 @@ void SetN64_RunGameLoop(GameSession *session) {
  * @param world Unused.
  */
 void SetN64_BeginFrameDisplayList(void *world) {
-    UnitVp *viewport;
+    Vp *viewport;
     g_displayListCursor = g_gameSession.ring.current->commands;
     gSPSegment(g_displayListCursor++, 0, 0);
     gSPDisplayList(g_displayListCursor++, g_cameraViewDisplayListPrimary);
     gSPDisplayList(g_displayListCursor++, g_cameraViewDisplayListSecondary);
     viewport = &g_fullScreenViewports[g_lightingBufferIndex];
     gDPSetDepthImage(g_displayListCursor++, g_depthImageBuffer);
-    viewport->vscale[0] = SCREEN_WD * 2;
-    viewport->vscale[1] = SCREEN_HT * 2;
-    viewport->vscale[2] = 1023;
-    viewport->vscale[3] = 0;
-    viewport->vtrans[0] = SCREEN_WD * 2;
-    viewport->vtrans[1] = SCREEN_HT * 2;
-    viewport->vtrans[2] = 0;
-    viewport->vtrans[3] = 0;
+    viewport->vp.vscale[0] = SCREEN_WD * 2;
+    viewport->vp.vscale[1] = SCREEN_HT * 2;
+    viewport->vp.vscale[2] = 1023;
+    viewport->vp.vscale[3] = 0;
+    viewport->vp.vtrans[0] = SCREEN_WD * 2;
+    viewport->vp.vtrans[1] = SCREEN_HT * 2;
+    viewport->vp.vtrans[2] = 0;
+    viewport->vp.vtrans[3] = 0;
     gSPViewport(g_displayListCursor++, viewport);
     gDPSetScissor(g_displayListCursor++, G_SC_NON_INTERLACE, 0, 0, SCREEN_WD - 1, SCREEN_HT - 1);
 }

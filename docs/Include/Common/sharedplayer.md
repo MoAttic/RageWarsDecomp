@@ -176,18 +176,6 @@ Behavior:
 
 - Per-player match record exposing character id, frag tag enable, team, difficulty and display fields.
 
-### struct PlayerCamera
-
-```c
-struct PlayerCamera
-```
-
-No docblock yet.
-
-Behavior:
-
-- Camera view state with key pointer, viewport rectangle, position, plane normal, blend values and colors.
-
 ### struct Shared_Body
 
 ```c
