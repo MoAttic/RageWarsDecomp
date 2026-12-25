@@ -2231,12 +2231,6 @@ Page: [mutex](../Source/Engine/Cache/mutex.md)
 
 - [mutex struct MenuRules](../Source/Engine/Cache/mutex.md#struct-menurules): Recursive lock made of a message queue, its single message slot and a depth count.
 
-## Include/Engine/Cache/mutex_layouts.h
-
-Page: [mutex_layouts](../Include/Engine/Cache/mutex_layouts.md)
-
-- [mutex_layouts struct Object](../Include/Engine/Cache/mutex_layouts.md#struct-object): A recursive style lock made of a message queue, its slot and a depth count.
-
 ## Include/Engine/Instance/gobjinst.h
 
 Page: [gobjinst](../Source/Engine/Instance/gobjinst.md)

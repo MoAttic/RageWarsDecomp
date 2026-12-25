@@ -25,18 +25,18 @@ Behavior:
 ### Mutex_WaitUntilReleased
 
 ```c
-void Mutex_WaitUntilReleased(Object *obj);
+void Mutex_WaitUntilReleased(MenuRules *lock);
 ```
 
 Blocks the caller until the current holder of a held lock releases it, then passes the lock on.
 
 Behavior:
 
-- Returns at once when the nesting depth is zero. Otherwise it increments the depth with interrupts disabled and, unless the depth is then exactly one, blocks on the object's message queue. It then decrements the depth under the same protection and, when the depth is still nonzero, sends a message to wake the next waiter.
+- Returns at once when the nesting depth is zero. Otherwise it increments the depth with interrupts disabled and, unless the depth is then exactly one, blocks on the lock's message queue. It then decrements the depth under the same protection and, when the depth is still nonzero, sends a message to wake the next waiter.
 
 Parameters:
 
-- `obj`: Lock object holding the nesting depth and the message queue; its queue MUST already be created.
+- `lock`: Lock holding the depth count and the message queue; its queue MUST already be created.
 
 Note: The function MAY block the calling thread, so it MUST NOT be called from an interrupt handler.
 
@@ -60,6 +60,6 @@ Parameters:
 
 ## Related
 
-- Uses: [cartridgereadworker](../../../Include/Common/cartridgereadworker.md), [mutex_layouts](../../../Include/Engine/Cache/mutex_layouts.md), [types](../../../Include/types.md)
+- Uses: [cartridgereadworker](../../../Include/Common/cartridgereadworker.md), [types](../../../Include/types.md)
 - Used By: [audio_context](../../../Include/Common/audio_context.md), [frag_tag_scores](../../../Include/Common/frag_tag_scores.md)
 - Related Blobs: none

@@ -8,9 +8,12 @@
  * @behavior A task that raises the depth above one blocks on the queue until the holder posts to it.
  */
 struct MenuRules {
-    OSMesgQueue queue; /* queue on which waiters block */
-    OSMesg message; /* single message backing store of the queue */
-    s32 locked; /* number of holders and waiters, zero when free */
+    /** Queue on which waiters block (+0x0). */
+    OSMesgQueue queue;
+    /** Single message backing store of the queue (+0x18). */
+    OSMesg message;
+    /** Number of holders and waiters, zero when free (+0x1C). */
+    s32 locked;
 };
 typedef struct MenuRules MenuRules;
 void Mutex_InitializeQueueLock(struct MenuRules *menuRules);

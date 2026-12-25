@@ -266,8 +266,6 @@
   - Audio
     - [audio](Include/Engine/Audio/audio.md): 1 type, 0 functions
     - [channel_layouts](Include/Engine/Audio/channel_layouts.md): 6 types, 0 functions
-  - Cache
-    - [mutex_layouts](Include/Engine/Cache/mutex_layouts.md): 1 type, 0 functions
   - Instance
     - [gobjinst_layouts](Include/Engine/Instance/gobjinst_layouts.md): 3 types, 0 functions
     - [insthdr_layouts](Include/Engine/Instance/insthdr_layouts.md): 3 types, 0 functions

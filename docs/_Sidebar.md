@@ -261,8 +261,6 @@
     - Audio
       - [audio](Include/Engine/Audio/audio.md)
       - [channel_layouts](Include/Engine/Audio/channel_layouts.md)
-    - Cache
-      - [mutex_layouts](Include/Engine/Cache/mutex_layouts.md)
     - Instance
       - [gobjinst_layouts](Include/Engine/Instance/gobjinst_layouts.md)
       - [insthdr_layouts](Include/Engine/Instance/insthdr_layouts.md)

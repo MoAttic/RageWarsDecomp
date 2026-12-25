@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Cache/mutex_layouts.md) | [Up](../../../Home.md) | [Next](insthdr_layouts.md)
+[Prev](../Audio/channel_layouts.md) | [Up](../../../Home.md) | [Next](insthdr_layouts.md)
 
 # gobjinst_layouts
 
