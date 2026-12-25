@@ -19,7 +19,6 @@ struct CloseAttackActor;
 struct LevelActor;
 struct ActorMotionState;
 struct AiController;
-struct PatrolActor;
 struct Result;
 struct TurretSetupState;
 struct LevelActor;

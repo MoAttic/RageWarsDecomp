@@ -14,6 +14,6 @@ struct Clip {
 };
 typedef struct Clip Clip;
 
-struct PatrolActor;
-extern void Nav_UpdatePatrolRoute(struct PatrolActor *actor);
+struct LevelActor;
+extern void Nav_UpdatePatrolRoute(struct LevelActor *actor);
 #endif

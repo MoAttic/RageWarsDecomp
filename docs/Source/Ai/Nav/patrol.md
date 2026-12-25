@@ -15,7 +15,7 @@ None.
 ### Nav_UpdatePatrolRoute
 
 ```c
-void Nav_UpdatePatrolRoute(PatrolActor *actor);
+void Nav_UpdatePatrolRoute(LevelActor *actor);
 ```
 
 Per frame update that patrols a level route, or wanders random nodes when the level has none.

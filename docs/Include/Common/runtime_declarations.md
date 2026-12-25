@@ -488,42 +488,6 @@ Behavior:
 
 - Partial voice parameter block that exposes the pan value at offset 0x18.
 
-### struct PatrolBot
-
-```c
-struct PatrolBot
-```
-
-No docblock yet.
-
-Behavior:
-
-- Patrol view of a bot that exposes the current node, goal, route and position along the route.
-
-### struct PatrolPlayer
-
-```c
-struct PatrolPlayer
-```
-
-No docblock yet.
-
-Behavior:
-
-- Patrol view of a player that reaches the controlling PatrolBot at offset 0x1454.
-
-### struct PatrolActor
-
-```c
-struct PatrolActor
-```
-
-No docblock yet.
-
-Behavior:
-
-- Patrol view of an actor that reaches its PatrolPlayer at offset 0x1D8.
-
 ### struct Plan
 
 ```c
@@ -559,30 +523,6 @@ No docblock yet.
 Behavior:
 
 - Rank display record that exposes the text array pointer at offset 0x10.
-
-### struct SoundPlayerSlot
-
-```c
-struct SoundPlayerSlot
-```
-
-No docblock yet.
-
-Behavior:
-
-- Slot of the sound player that holds its owner, state, value, timer, amount and flags.
-
-### struct SoundPlayerSlotPool
-
-```c
-struct SoundPlayerSlotPool
-```
-
-No docblock yet.
-
-Behavior:
-
-- Pool of sound player slots that exposes the slot array pointer and the slot count.
 
 ### struct ResultsHeadingName
 
