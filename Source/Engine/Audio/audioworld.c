@@ -19,6 +19,7 @@
 #include "Fade/fade.h"
 #include "Render/setn64_updatefadetransition.h"
 #include "Engine/Audio/audioworld.h"
+#include "Engine/Audio/sequencer.h"
 #include "Sequencer/audio_loadmusicsequence.h"
 #include "Voice/voice.h"
 #include "Common/soundinfo.h"
@@ -842,8 +843,8 @@ s32 Sound_UpdateAudioContext(void *context) {
 
     AudioWorld_DispatchPendingSounds((char *)&audio->pendingSounds);
     Audio_UpdateDialogPlayer((char *)&audio->dialog);
-    Audio_UpdateMusicFade((char *)&audio->musicTrack);
-    Audio_UpdateMusicPlayback((char *)&audio->musicTrack);
+    Audio_UpdateMusicFade(audio->musicTrack);
+    Audio_UpdateMusicPlayback((Track *)audio->musicTrack);
 
     if (g_audioContextInitialized != 0 &&
         audio->spatialAudioEnabled != 0 &&
@@ -1292,7 +1293,7 @@ void Audio_StopAudioExceptKey(void *context, s32 matchValue) {
  * @param contextAddress Audio context address.
  */
 void Audio_FadeOutContextMusic(int contextAddress) {
-    Audio_FadeOutMusic((char *)&((GameAudioContext *)contextAddress)->musicTrack);
+    Audio_FadeOutMusic((struct MusicFadeState *)((GameAudioContext *)contextAddress)->musicTrack);
 }
 
 /**
@@ -1444,7 +1445,7 @@ s32 Audio_CountSoundVoices(char *obj, s32 owner)
  * @param contextAddress Audio context address.
  */
 void Audio_StopContextMusic(int contextAddress) {
-    Audio_StopMusic((char *)&((GameAudioContext *)contextAddress)->musicTrack);
+    Audio_StopMusic((Track *)((GameAudioContext *)contextAddress)->musicTrack);
 }
 
 /**
@@ -1475,7 +1476,7 @@ void Audio_SetClampedAudioLevel(GameAudioContext *obj, float value) {
  * @param contextAddress Audio context address.
  */
 void Audio_EnableContextMusicGainOverride(int contextAddress) {
-    Audio_EnableMusicGainOverride((char *)&((GameAudioContext *)contextAddress)->musicTrack);
+    Audio_EnableMusicGainOverride((Track *)((GameAudioContext *)contextAddress)->musicTrack);
 }
 
 /**
@@ -1485,7 +1486,7 @@ void Audio_EnableContextMusicGainOverride(int contextAddress) {
  * @param contextAddress Audio context address.
  */
 void Audio_DisableContextMusicGainOverride(int contextAddress) {
-    Audio_DisableMusicGainOverride((char *)&((GameAudioContext *)contextAddress)->musicTrack);
+    Audio_DisableMusicGainOverride((Track *)((GameAudioContext *)contextAddress)->musicTrack);
 }
 
 /**

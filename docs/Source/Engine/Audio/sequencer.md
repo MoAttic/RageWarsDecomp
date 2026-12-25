@@ -175,7 +175,7 @@ Parameters:
 ### Audio_StopMusic
 
 ```c
-void Audio_StopMusic(s32 a);
+void Audio_StopMusic(Track *track);
 ```
 
 Stops the music immediately.
@@ -186,7 +186,7 @@ Behavior:
 
 Parameters:
 
-- `a`: Address of the music track state.
+- `track`: Music track.
 
 ### Sequencer_SelectTrackSequence
 
@@ -261,5 +261,5 @@ Parameters:
 ## Related
 
 - Uses: [heap_arena](../../../Include/Common/heap_arena.md), [runtime_declarations](../../../Include/Common/runtime_declarations.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [soundvoicepool](../../../Include/Common/soundvoicepool.md), [vector4f](../../../Include/Common/vector4f.md), [types](../../../Include/types.md), [Source/Engine/session](../session.md)
-- Used By: none
+- Used By: [audioworld](audioworld.md)
 - Related Blobs: none

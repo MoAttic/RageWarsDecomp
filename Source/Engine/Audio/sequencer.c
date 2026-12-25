@@ -31,7 +31,6 @@ void Audio_UpdateMusicPlayback(Track *queue) {
     s32 requestedSequence;
     s32 sectionIndex;
     s32 startupFrames;
-    s32 sortedValueResult;
     s32 playbackState;
     s32 i;
     s32 nextPlaybackState;
@@ -73,8 +72,7 @@ void Audio_UpdateMusicPlayback(Track *queue) {
         nextPlaybackState = 16;
         if (requestedSequence != -1) {
             sequenceContext = queue->context;
-            sortedValueResult = Defs_FindSortedValue(sequenceContext->sequenceData, sequenceContext->sequenceCount, requestedSequence);
-            sectionIndex = sortedValueResult;
+            sectionIndex = Defs_FindSortedValue(sequenceContext->sequenceData, sequenceContext->sequenceCount, requestedSequence);
             if (sectionIndex != -1) {
                 sectionIndex *= 2;
                 sequenceData = SetN64_GetPackSection(queue->context->sequenceIndex, sectionIndex | 1);
@@ -204,24 +202,24 @@ void Audio_InitializeMusicPlayer(struct AudioStateD844 *state, struct AudioRootD
  * @param queue Music track state (Track).
  */
 void Audio_UpdateMusicFade(void *queue) {
-    Track *o = queue;
+    Track *track = queue;
     f32 currentGain;
     f32 targetGain;
     f32 nextGain;
     s32 nextVolume;
 
-    if (o->playbackFlags & 2) {
-        alCSPSetVol(o->sequencePlayer, (s16)o->fadeStartVolume);
-        nextVolume = (s32) ((f32) o->fadeStartVolume - o->fadeStep);
-        o->fadeStartVolume = nextVolume;
+    if (track->playbackFlags & 2) {
+        alCSPSetVol(track->sequencePlayer, (s16)track->fadeStartVolume);
+        nextVolume = (s32) ((f32) track->fadeStartVolume - track->fadeStep);
+        track->fadeStartVolume = nextVolume;
         if (nextVolume <= 0) {
-            o->fadeStartVolume = 0;
-            alCSPStop(o->sequencePlayer);
-            o->playbackFlags |= 4;
+            track->fadeStartVolume = 0;
+            alCSPStop(track->sequencePlayer);
+            track->playbackFlags |= 4;
         }
-    } else if (o->gainOverride != 0) {
-        currentGain = o->overrideGain;
-        targetGain = o->targetGain;
+    } else if (track->gainOverride != 0) {
+        currentGain = track->overrideGain;
+        targetGain = track->targetGain;
         if (targetGain < currentGain) {
             nextGain = currentGain - g_musicFadeGainStep;
             if (targetGain <= nextGain) {
@@ -237,7 +235,7 @@ void Audio_UpdateMusicFade(void *queue) {
             clamp:
             nextGain = targetGain;
             store:
-            o->overrideGain = nextGain;
+            track->overrideGain = nextGain;
         }
     }
 }
@@ -267,11 +265,7 @@ s32 Audio_LoadMusicSequence(Track *state, s32 index) {
         selected = SetN64_GetPackSection(state->context->sequenceIndex, selection | 1);
         command = SetN64_GetPackSection(state->context->sequenceIndex, selection);
         state->baseVolume = command->baseVolume;
-#if defined(VERSION_EU)
         duration = Menu_ExpandFloatHighWord(command->durationHighWord);
-#else
-        duration = Menu_ExpandFloatHighWord(command->durationHighWord);
-#endif
         state->fadeDuration = duration;
         if (duration <= 0.0f) state->fadeDuration = g_musicSequenceFallbackDuration;
         result = selected;
@@ -329,11 +323,11 @@ void Audio_DisableMusicGainOverride(Track *track) {
  * Stops the music immediately.
  *
  * @behavior Sets the requested sequence to -1 and stops the sequence player.
- * @param a Address of the music track state.
+ * @param track Music track.
  */
-void Audio_StopMusic(s32 a) {
-    ((Track *)a)->requestedSequence = -1;
-    alCSPStop(((Track *)a)->sequencePlayer);
+void Audio_StopMusic(Track *track) {
+    track->requestedSequence = -1;
+    alCSPStop(track->sequencePlayer);
 }
 
 /* TRACK_SEQUENCE_AND_VOLUME.CPP */
@@ -358,11 +352,7 @@ void *Sequencer_SelectTrackSequence(Track *state, s32 index) {
         result = SetN64_GetPackSection(state->context->sequenceIndex, selection | 1);
         command = SetN64_GetPackSection(state->context->sequenceIndex, selection);
         state->baseVolume = command->baseVolume;
-#if defined(VERSION_EU)
         duration = Menu_ExpandFloatHighWord(command->durationHighWord);
-#else
-        duration = Menu_ExpandFloatHighWord(command->durationHighWord);
-#endif
         state->fadeDuration = duration;
         if (duration <= 0.0f) state->fadeDuration = g_sequencerFallbackDuration;
         return result;
@@ -392,27 +382,27 @@ void Sequencer_SetTrackVolume(void *trackState, f32 volume) {
  * @param trackState Music track (Track).
  */
 void Sequencer_UpdateTrackVolume(void *trackState) {
-    Track *o = trackState;
+    Track *track = trackState;
     f32 effectiveVolume;
     GameAudioContext *context;
 
-    if (o->gainOverride != 0) {
-        f32 prod = o->context->green;
-        prod = prod * g_sequencerOverrideVolumePercentScale;
-        effectiveVolume = (f32) (o->baseVolume);
-        effectiveVolume = effectiveVolume * prod;
-        effectiveVolume = effectiveVolume * o->overrideGain;
+    if (track->gainOverride != 0) {
+        f32 volumeScale = track->context->green;
+        volumeScale = volumeScale * g_sequencerOverrideVolumePercentScale;
+        effectiveVolume = (f32) (track->baseVolume);
+        effectiveVolume = effectiveVolume * volumeScale;
+        effectiveVolume = effectiveVolume * track->overrideGain;
         goto do_update;
     }
-    context = o->context;
-    effectiveVolume = (f32) (o->baseVolume) * (context->green * g_sequencerVolumePercentScale);
+    context = track->context;
+    effectiveVolume = (f32) (track->baseVolume) * (context->green * g_sequencerVolumePercentScale);
     if (context->dialogEnabled != 0) {
         effectiveVolume = effectiveVolume * (0.699999988079071f);
     }
-    if (effectiveVolume != o->currentVolume) {
+    if (effectiveVolume != track->currentVolume) {
         do_update:
-        alCSPSetVol(o->sequencePlayer, (s16) (s32) (effectiveVolume * g_sequencerContextVolumeScale));
-        o->currentVolume = effectiveVolume;
+        alCSPSetVol(track->sequencePlayer, (s16) (s32) (effectiveVolume * g_sequencerContextVolumeScale));
+        track->currentVolume = effectiveVolume;
     }
 }
 

@@ -29,6 +29,12 @@ struct AudioStateD844 {
     Track track; /* the music track */
 };
 
+extern s32 Audio_LoadMusicSequence(struct Track *state, s32 index);
+
+extern void Audio_StopMusic(struct Track *track);
+
+extern void *Sequencer_SelectTrackSequence(struct Track *state, s32 index);
+
 extern void Sequencer_SetTrackVolume(void *track, f32 volume);
 
 extern void Sequencer_UpdateTrackVolume(void *trackState);

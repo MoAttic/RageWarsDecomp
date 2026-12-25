@@ -62,7 +62,6 @@ extern s8 SoundInfo_GetPriority(void *);
 extern s16 SoundInfo_GetFlags(void *);
 extern void Sound_LoadSoundAndSequenceTables(struct GameAudioContext *ctx);
 
-extern void Audio_StopMusic(s32 a);
 extern void Audio_SetClampedAudioLevel(struct GameAudioContext *obj, float value);
 
 extern void Audio_InsertChannelLink(void **listHead, struct ListLink *channelLink);
