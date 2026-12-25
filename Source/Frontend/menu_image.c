@@ -258,10 +258,10 @@ s32 Frontend_DispatchEquipmentEvent(void *eventTarget, s32 eventId, s32 eventCod
         entry = &g_equipmentEventHandlers;
         index = 0;
         do {
-            if (g_equipmentEventIds[index].value == eventId) {
+            if (g_equipmentEventIds[index][0] == eventId) {
                 actor = eventTarget;
                 actor_kind = actor->resource;
-                table_kind = g_equipmentEventActorKinds[index].value;
+                table_kind = g_equipmentEventActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(eventTarget, eventId, eventCode, eventValue, repeatCount);
                 }

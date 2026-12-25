@@ -122,7 +122,7 @@ struct ScreenScenarioSetupSelectPreviousCatalogueCategory {
 
 extern void ScenarioSetup_ClearFlagBits(void);
 
-struct Label;
+struct MenuWidget;
 
 
 struct ResourceSmpFlickerCreateFlickerWidget;
@@ -195,7 +195,7 @@ struct ResourceSmpFlickerCreateFlickerWidget;
 
 
 
-struct Label;
+struct MenuWidget;
 struct ScreenScenarioSetupRefreshSelectedArenaLabel;
 /**
  * Scenario setup screen as the arena label refresh sees it.
@@ -205,7 +205,7 @@ struct ScreenScenarioSetupRefreshSelectedArenaLabel;
 struct ScreenScenarioSetupRefreshSelectedArenaLabel {
     void *window;
     char pad4[0x3EC - 0x4];
-    struct Label *label;
+    struct MenuWidget *label;
     void *widgetB;
     char text[0x434 - 0x3F4];
     s32 category;

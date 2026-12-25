@@ -424,7 +424,7 @@ extern CMenuFontInfo g_menuFontStyles[];
 extern Gfx *g_displayListCursor;
 extern s32 g_lightingBufferIndex, g_hudReferenceViewportWidth, g_gameLoopFrameCount;
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
-extern FieldRow g_titleButtonEventActorKinds[];
+extern s32 g_titleButtonEventActorKinds[][3];
 extern TitleButtonColumnEventHandler g_titleButtonEventHandlers;
 #endif
 #endif

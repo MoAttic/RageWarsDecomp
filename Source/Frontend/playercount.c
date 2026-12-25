@@ -332,10 +332,10 @@ s32 Frontend_DispatchPlayerCountEvent(void *widget, s32 eventId, s32 eventData0,
         entry = &g_playerCountEventHandlers;
         index = 0;
         do {
-            if (g_playerCountEventIds[index].value == eventId) {
+            if (g_playerCountEventIds[index][0] == eventId) {
                 actor = widget;
                 actor_kind = actor->resource;
-                table_kind = g_playerCountEventActorKinds[index].value;
+                table_kind = g_playerCountEventActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(widget, eventId, eventData0, eventData1, eventData2);
                 }

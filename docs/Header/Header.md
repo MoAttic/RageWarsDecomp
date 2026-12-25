@@ -2529,22 +2529,11 @@ Page: [archivedata](../Include/Frontend/archivedata.md)
 
 Page: [Include/Frontend/frontend](../Include/Frontend/frontend.md)
 
-- [Include/Frontend/frontend struct FieldRow](../Include/Frontend/frontend.md#struct-fieldrow): One 12 byte row of a frontend table that leads with a value word.
 - [Include/Frontend/frontend struct sm_font_char](../Include/Frontend/frontend.md#struct-sm_font_char): Font records contain a four-byte header and 147 eight-byte glyph records.
 - [Include/Frontend/frontend struct GlyphBuffer](../Include/Frontend/frontend.md#struct-glyphbuffer): A font glyph table: a header word followed by 147 glyph records.
 - [Include/Frontend/frontend struct MenuWidget](../Include/Frontend/frontend.md#struct-menuwidget): A menu widget node in the sibling and child tree of a frontend screen.
-- [Include/Frontend/frontend struct TextSpriteGlyphKey](../Include/Frontend/frontend.md#struct-textspriteglyphkey): Partial view of a text sprite whose only named field is the glyph key at offset 0x14.
 - [Include/Frontend/frontend struct StateFlags](../Include/Frontend/frontend.md#struct-stateflags): A pair of halfwords holding a state value and its flags.
-- [Include/Frontend/frontend struct StateFrontendUpdateOptionsPageExit](../Include/Frontend/frontend.md#struct-statefrontendupdateoptionspageexit): State record of the options page whose menu pointer sits at offset 0 and exit value at offset 0x20.
-- [Include/Frontend/frontend struct ListScreenRecord](../Include/Frontend/frontend.md#struct-listscreenrecord): One player slot record of a list screen, 0x96 bytes with the active flag at 0x78 and the controller, character, costume and bot flag after it.
 - [Include/Frontend/frontend struct FrontendTextureTimerEntry](../Include/Frontend/frontend.md#struct-frontendtexturetimerentry): Use record of one cached menu texture or font, holding its id and whether it is retained.
-- [Include/Frontend/frontend struct Label](../Include/Frontend/frontend.md#struct-label): Partial view of a label widget whose only named field is the text pointer at offset 0x38.
-- [Include/Frontend/frontend struct RecordFrontendSetPreviewModel](../Include/Frontend/frontend.md#struct-recordfrontendsetpreviewmodel): Partial view of a preview owner with a count at offset 0 and a model handle at offset 0x34.
-- [Include/Frontend/frontend struct HudStatusShared_MatchRules](../Include/Frontend/frontend.md#struct-hudstatusshared_matchrules): The match rule block of the shared settings, holding the time limit, hud visibility, team and squad scores, count rule, squads and markers.
-- [Include/Frontend/frontend struct Pair14](../Include/Frontend/frontend.md#struct-pair14): Partial view of a record holding two halfwords at offset 0x14.
-- [Include/Frontend/frontend struct List](../Include/Frontend/frontend.md#struct-list): Partial view of a list widget that holds its visible size, maximum, cursor, scroll and minimum positions from offset 0x48.
-- [Include/Frontend/frontend struct Status](../Include/Frontend/frontend.md#struct-status): Partial view of a 150 byte player slot status with the active flag at 0x78, the kind at 0x80 and the pending clear flag at 0x91.
-- [Include/Frontend/frontend struct HudStatusShared_Settings](../Include/Frontend/frontend.md#struct-hudstatusshared_settings): The shared match settings: flags, selection, hud state, the eight player roster, language, match rules and the human won result.
 
 ## Include/Frontend/frontend_address_symbols.h
 

@@ -716,10 +716,10 @@ s32 CTrialCatalogue_DispatchCatalogueEvent(void *eventObject, s32 eventId, s32 e
         entry = &g_trialCatalogueEventHandlers;
         index = 0;
         do {
-            if (g_trialCatalogueEventIds[index].value == eventId) {
+            if (g_trialCatalogueEventIds[index][0] == eventId) {
                 actor = eventObject;
                 actor_kind = actor->resource;
-                table_kind = g_trialCatalogueEventKinds[index].value;
+                table_kind = g_trialCatalogueEventKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(eventObject, eventId, eventPayload, eventValue, eventExtra);
                 }
@@ -754,10 +754,10 @@ s32 CTrialCatalogue_DispatchOptionsEvent(void *eventObject, s32 eventId, s32 eve
         entry = &g_trialOptionsEventHandlers;
         index = 0;
         do {
-            if (g_trialOptionsEventIds[index].value == eventId) {
+            if (g_trialOptionsEventIds[index][0] == eventId) {
                 actor = eventObject;
                 actor_kind = actor->resource;
-                table_kind = g_trialOptionsEventKinds[index].value;
+                table_kind = g_trialOptionsEventKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(eventObject, eventId, eventPayload, eventValue, eventExtra);
                 }
@@ -853,15 +853,15 @@ s32 Results_CreateResultsOptionsScreen(MenuWidget *rootWidget) {
     g_trialCatalogueScreen->item155 = Node_FindWidgetByResourceId(rootWidget, resultsRes(341));
     g_trialCatalogueScreen->player = 0;
     for (i = 0; i < 4; i++) {
-        if (((struct Status *)g_playerSettings)[i].active == 1) {
+        if (((Shared_PlayerSettingsRecord *)g_playerSettings)[i].enabled == 1) {
             g_trialCatalogueScreen->player = i;
             break;
         }
     }
     for (i = 0; i < 8; i++) {
-        if (((struct Status *)g_playerSettings)[i].pendingClear == 1) {
-            ((struct Status *)g_playerSettings)[i].active = 0;
-            ((struct Status *)g_playerSettings)[i].pendingClear = 0;
+        if (((Shared_PlayerSettingsRecord *)g_playerSettings)[i].locked == 1) {
+            ((Shared_PlayerSettingsRecord *)g_playerSettings)[i].enabled = 0;
+            ((Shared_PlayerSettingsRecord *)g_playerSettings)[i].locked = 0;
         }
     }
     Results_LoadTrialCompletionFlags();
@@ -931,7 +931,7 @@ s32 Results_ShowResultsPlayerModels(void) {
     s32 row;
     s32 i;
     CVector3 scale;
-    struct Status *status;
+    Shared_PlayerSettingsRecord *status;
     s32 statusOffset;
 
     Tsmos_SetMenuModelFlag(1);
@@ -943,14 +943,14 @@ s32 Results_ShowResultsPlayerModels(void) {
     previewOffset = 32;
     g_trialCatalogueScreen->controllerStateActivated = 0;
 next:
-    status = (struct Status *)((char *)g_playerSettings + statusOffset);
-    if (status->active == 1) {
+    status = (Shared_PlayerSettingsRecord *)((char *)g_playerSettings + statusOffset);
+    if (status->enabled == 1) {
         shown++;
-        row = Key_FindKeyIndex(status->kind);
+        row = Key_FindKeyIndex(status->character);
         scale.x = g_characterPortraitRecords[row].scale[layout];
         scale.y = g_characterPortraitRecords[row].scale[layout];
         scale.z = g_characterPortraitRecords[row].scale[layout];
-        Preview_InitModelPreview((char *)g_trialCatalogueScreen + previewOffset, 9, status->kind + 911, 75, 24000, scale,
+        Preview_InitModelPreview((char *)g_trialCatalogueScreen + previewOffset, 9, status->character + 911, 75, 24000, scale,
                       g_characterPortraitRecords[row].position[layout], g_characterPortraitRecords[row].distance[layout],
                       g_characterPortraitRecords[row].light[layout]);
         previewOffset += 1192;
@@ -960,7 +960,7 @@ next:
         }
     }
     i++;
-    statusOffset += sizeof(struct Status);
+    statusOffset += sizeof(Shared_PlayerSettingsRecord);
     if (i < 4) {
         goto next;
     }
@@ -1194,12 +1194,12 @@ enum { HEADING_ITEM = 339, NAME_PHRASE = 105, TIME_PHRASE = 61, TIME_ITEM = 342 
  */
 void Results_UpdateResultsHeading(void) {
     Shared_Game *settings;
-    struct Label *item;
+    struct MenuWidget *item;
     s32 time;
     u8 best;
     char buffer[32];
 
-    ((struct Label *) Node_FindWidgetByResourceId(g_trialCatalogueScreen->parent, HEADING_ITEM))->text = g_trialCatalogueScreen->heading;
+    ((struct MenuWidget *) Node_FindWidgetByResourceId(g_trialCatalogueScreen->parent, HEADING_ITEM))->text = g_trialCatalogueScreen->heading;
     settings = &g_gameSettings;
     switch (settings->controllerMode) {
     case 1:
@@ -1209,7 +1209,7 @@ void Results_UpdateResultsHeading(void) {
         break;
     case 3:
         XPlus_CopyString(g_trialCatalogueScreen->time, Node_GetStringByIndex(TIME_PHRASE));
-        item = (struct Label *) Node_FindWidgetByResourceId(g_trialCatalogueScreen->parent, TIME_ITEM);
+        item = (struct MenuWidget *) Node_FindWidgetByResourceId(g_trialCatalogueScreen->parent, TIME_ITEM);
         Widget_SetWidgetFlag08(item, 1);
         item->text = g_trialCatalogueScreen->time;
         time = g_localPlayerProfiles[g_trialCatalogueScreen->player].times[g_trialCatalogueScreen->selection];
@@ -1700,10 +1700,10 @@ s32 Frontend_DispatchResultsEvent(void *eventObject, s32 eventId, s32 eventPaylo
         entry = &g_resultsEventHandlers;
         index = 0;
         do {
-            if (g_resultsEventIds[index].value == eventId) {
+            if (g_resultsEventIds[index][0] == eventId) {
                 actor = eventObject;
                 actor_kind = actor->resource;
-                table_kind = g_resultsEventKinds[index].value;
+                table_kind = g_resultsEventKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(eventObject, eventId, eventPayload, eventValue, eventExtra);
                 }

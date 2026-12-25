@@ -277,7 +277,7 @@
       - [polycol_tracegeometry](Include/Engine/Unicol/Polycol/polycol_tracegeometry.md): 1 type, 0 functions
 - Frontend
   - [archivedata](Include/Frontend/archivedata.md): 8 types, 0 functions
-  - [frontend](Include/Frontend/frontend.md): 16 types, 0 functions
+  - [frontend](Include/Frontend/frontend.md): 5 types, 0 functions
   - [frontend_address_symbols](Include/Frontend/frontend_address_symbols.md): 3 types, 0 functions
   - [frontend_dispatchplayercountevent](Include/Frontend/frontend_dispatchplayercountevent.md): 1 type, 0 functions
   - [frontend_drawmodelpreview](Include/Frontend/frontend_drawmodelpreview.md): 2 types, 0 functions

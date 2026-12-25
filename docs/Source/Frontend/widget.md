@@ -399,7 +399,7 @@ Parameters:
 ### Widget_SetPairValues
 
 ```c
-void Widget_SetPairValues(struct Pair14 *record, s16 first, s16 second);
+void Widget_SetPairValues(struct MenuWidget *record, s16 first, s16 second);
 ```
 
 Writes the two adjacent 16-bit fields at byte offset 0x14 of a record.

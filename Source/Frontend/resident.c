@@ -152,10 +152,10 @@ s32 Frontend_DispatchResidentActorEvent(void *menuActor, s32 eventKind, s32 even
         entry = &g_residentActorEventHandlers;
         index = 0;
         do {
-            if (g_residentEventEntries[index].value == eventKind) {
+            if (g_residentEventEntries[index][0] == eventKind) {
                 actor = menuActor;
                 actor_kind = actor->resource;
-                table_kind = g_residentActorEventKinds[index].value;
+                table_kind = g_residentActorEventKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(menuActor, eventKind, eventDataOne, eventDataTwo, eventDataThree);
                 }

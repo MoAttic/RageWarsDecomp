@@ -362,7 +362,7 @@ Behavior:
 ### Node_CompareRecordShortValues
 
 ```c
-int Node_CompareRecordShortValues(struct TextSpriteGlyphKey *a, struct TextSpriteGlyphKey *b);
+int Node_CompareRecordShortValues(struct TextSprite *a, struct TextSprite *b);
 ```
 
 Sort comparator that orders glyph keys by their unsigned halfword at offset 0x14.
@@ -1132,7 +1132,7 @@ Note: With siblings zero only the chain of first children is visited.
 ### Node_ClampListCursorAndScroll
 
 ```c
-void Node_ClampListCursorAndScroll(List *list);
+void Node_ClampListCursorAndScroll(MenuWidget *list);
 ```
 
 Restores a list's cursor to its allowed range and scrolls so that it is on screen.
@@ -1352,7 +1352,7 @@ Parameters:
 ### Node_SelectPreviousGridRow
 
 ```c
-s32 Node_SelectPreviousGridRow(List *list, void *second, void *third, s32 active);
+s32 Node_SelectPreviousGridRow(MenuWidget *list, void *second, void *third, s32 active);
 ```
 
 Input handler that moves a grid cursor up one row.
@@ -1373,7 +1373,7 @@ Returns: always 0.
 ### Node_SelectNextGridRow
 
 ```c
-s32 Node_SelectNextGridRow(List *list, void *second, void *third, s32 active);
+s32 Node_SelectNextGridRow(MenuWidget *list, void *second, void *third, s32 active);
 ```
 
 Input handler that moves a grid cursor down one row.
@@ -1394,7 +1394,7 @@ Returns: always 0.
 ### Node_SelectPreviousGridColumn
 
 ```c
-s32 Node_SelectPreviousGridColumn(List *list, void *second, void *third, s32 active);
+s32 Node_SelectPreviousGridColumn(MenuWidget *list, void *second, void *third, s32 active);
 ```
 
 Input handler that moves a grid cursor left one column.
@@ -1415,7 +1415,7 @@ Returns: always 0.
 ### Node_SelectNextGridColumn
 
 ```c
-s32 Node_SelectNextGridColumn(List *list, void *second, void *third, s32 active);
+s32 Node_SelectNextGridColumn(MenuWidget *list, void *second, void *third, s32 active);
 ```
 
 Input handler that moves a grid cursor right one column.

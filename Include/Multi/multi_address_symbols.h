@@ -9,7 +9,7 @@
 /* Symbols that exist only at a fixed ROM address; each is referenced through its address. */
 extern char g_playerViewRenderContextPlayerNamesDe[];
 #include "Data/Common/common_resource_link_words.h"
-extern struct List g_controllerPakEnabledDialogResource;
+extern struct MenuBuildDefinition g_controllerPakEnabledDialogResource;
 extern u8 g_menuResidentRegionStart[];
 extern char Player_FreeAlternatePlayerSettingsScreen_Address[];
 extern char Frontend_HandleProfileResetConfirm_Address[];

@@ -270,7 +270,7 @@ struct t_dldc {
 };
 
 
-struct Pair14;
+struct MenuWidget;
 
 struct WidgetFrontendUpdateSliderGeometry;
 /**

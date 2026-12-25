@@ -218,7 +218,7 @@ s32 Frontend_HandleOptionsPageShortcut(void) {
  * @return always zero.
  */
 s32 Frontend_CloseOptionsPage(void) {
-    struct StateFrontendUpdateOptionsPageExit *state;
+    struct OptionsCommitContext *state;
 
     MarkMenuEventHandled();
     state = g_optionsPage;
@@ -317,10 +317,10 @@ s32 Frontend_DispatchOptionsPageEvent(void *menuActor, s32 eventKind, s32 eventD
         entry = &g_gameOptionsEventHandlers;
         index = 0;
         do {
-            if (g_gameOptionsEventKinds[index].value == eventKind) {
+            if (g_gameOptionsEventKinds[index][0] == eventKind) {
                 actor = menuActor;
                 actor_kind = actor->resource;
-                table_kind = g_gameOptionsActorKinds[index].value;
+                table_kind = g_gameOptionsActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(menuActor, eventKind, eventDataOne, eventDataTwo, eventDataThree);
                 }
@@ -509,10 +509,10 @@ s32 Frontend_DispatchCompactOptionsEvent(void *menuActor, s32 eventKind, s32 eve
         entry = &g_compactOptionsEventHandlers;
         index = 0;
         do {
-            if (g_compactOptionsEventKinds[index].value == eventKind) {
+            if (g_compactOptionsEventKinds[index][0] == eventKind) {
                 actor = menuActor;
                 actor_kind = actor->resource;
-                table_kind = g_compactOptionsActorKinds[index].value;
+                table_kind = g_compactOptionsActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(menuActor, eventKind, eventDataOne, eventDataTwo, eventDataThree);
                 }
@@ -672,10 +672,10 @@ s32 Frontend_DispatchTabOptionsEvent(void *menuActor, s32 eventKind, s32 eventDa
         entry = &g_tabOptionsEventHandlers;
         index = 0;
         do {
-            if (g_tabOptionsEventKinds[index].value == eventKind) {
+            if (g_tabOptionsEventKinds[index][0] == eventKind) {
                 actor = menuActor;
                 actor_kind = actor->resource;
-                table_kind = g_tabOptionsActorKinds[index].value;
+                table_kind = g_tabOptionsActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(menuActor, eventKind, eventDataOne, eventDataTwo, eventDataThree);
                 }

@@ -303,7 +303,7 @@ s32 CScenarioSetup_OpenScenarioSetupScreen(void *window) {
     MenuWidget *item1, *item2, *item3, *item4, *item5, *item6, *item7, *item8;
     MenuWidget *opacityItem;
     f32 z;
-    ListScreenRecord *record;
+    Shared_PlayerSettingsRecord *record;
     s32 i;
     s32 x;
     s32 id;
@@ -378,9 +378,9 @@ s32 CScenarioSetup_OpenScenarioSetupScreen(void *window) {
 
     for (i = 0; i < 8; i++) {
         record = &g_playerSettings[i];
-        if (record->m_IsBot == 1) {
-            record->active = 0;
-            record->m_IsBot = 0;
+        if (record->locked == 1) {
+            record->enabled = 0;
+            record->locked = 0;
         }
     }
     Tsmos_SetMenuModelFlag(1);

@@ -7,7 +7,7 @@ struct WidgetTreeNode;
 extern void Node_SwapWidgetTreePositions(struct WidgetTreeNode *a, struct WidgetTreeNode *b);
 extern void Node_SetArchiveHandle(void *object, int value);
 extern void Node_AssignArchiveHandle(void *object, int value);
-extern int Node_CompareRecordShortValues(struct TextSpriteGlyphKey *a, struct TextSpriteGlyphKey *b);
+extern int Node_CompareRecordShortValues(struct TextSprite *a, struct TextSprite *b);
 extern void Node_NoOperation(void);
 extern s32 Node_MeasureTextPrefix(s32 font, u8 *text, s32 length);
 extern void Node_SetRecordBytePair(struct Pair2C *record, u8 first, u8 second);

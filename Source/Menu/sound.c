@@ -223,10 +223,10 @@ s32 Menu_DispatchSoundOptionsEvent(void *eventTarget, s32 event, s32 itemId, s32
         entry = &g_soundOptionsEventHandlers;
         index = 0;
         do {
-            if (g_soundOptionsEventIds[index].value == event) {
+            if (g_soundOptionsEventIds[index][0] == event) {
                 actor = eventTarget;
                 actor_kind = actor->resource;
-                table_kind = g_soundOptionsEventKinds[index].value;
+                table_kind = g_soundOptionsEventKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(eventTarget, event, itemId, value, context);
                 }
@@ -390,10 +390,10 @@ s32 Menu_DispatchSoundSliderEvent(void *eventTarget, s32 event, s32 itemId, s32 
         entry = &g_soundSliderEventHandlers;
         index = 0;
         do {
-            if (g_soundSliderEventIds[index].value == event) {
+            if (g_soundSliderEventIds[index][0] == event) {
                 actor = eventTarget;
                 actor_kind = actor->resource;
-                table_kind = g_soundSliderEventKinds[index].value;
+                table_kind = g_soundSliderEventKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(eventTarget, event, itemId, value, context);
                 }

@@ -15,7 +15,7 @@ None.
 ### Model_SetPreviewModel
 
 ```c
-s32 Model_SetPreviewModel(struct RecordFrontendSetPreviewModel *record, s32 count);
+s32 Model_SetPreviewModel(struct StateFrontendInitModelPreviewTransform *record, s32 count);
 ```
 
 Chooses which model a preview record shows.

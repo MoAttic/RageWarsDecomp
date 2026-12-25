@@ -96,9 +96,9 @@ s32 Frontend_DispatchNodePairMenuEvent(struct Tree *eventTarget, s32 eventId, s3
         entry = (char *)&g_nodePairMenuEventHandlers;
         index = 0;
         do {
-            if (g_nodePairMenuEventIds[index].value == eventId) {
+            if (g_nodePairMenuEventIds[index][0] == eventId) {
                 actor_kind = eventTarget->id;
-                table_kind = g_nodePairMenuEventActorKinds[index].value;
+                table_kind = g_nodePairMenuEventActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*(NodePairMenuEventHandler *)entry)(eventTarget, eventId, eventCode, eventValue, repeatCount);
                 }

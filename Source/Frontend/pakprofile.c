@@ -732,10 +732,10 @@ s32 Frontend_DispatchPakProfileEvent(void *eventTarget, s32 event, s32 eventValu
         entry = &g_pakProfileHandlers;
         index = 0;
         do {
-            if (g_pakProfileHandlerEvents[index].value == event) {
+            if (g_pakProfileHandlerEvents[index][0] == event) {
                 actor = eventTarget;
                 actor_kind = actor->resource;
-                table_kind = g_pakProfileHandlerKinds[index].value;
+                table_kind = g_pakProfileHandlerKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(eventTarget, event, eventValue, eventData, eventContext);
                 }

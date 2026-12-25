@@ -1,3 +1,4 @@
+#include "Common/results_text.h"
 #include "Rsp/random_direction_and_affine_math.h"
 #include "types.h"
 #include "Render/material_color_and_fog_views.h"
@@ -11,7 +12,6 @@
 #include "Menu/character_unlocks.h"
 #include "Data/data_address_symbols.h"
 
-#define g_gameSettingsView ((HudStatusShared_Settings *)&g_gameSettings)
 
 #if defined(VERSION_DE)
 /**
@@ -111,20 +111,20 @@ void Menu_RefreshCharacterUnlocks(void) {
                 found = found || Player_TestAchievementFlag7(&g_localPlayerProfiles[j], g_frontendKeyUnlockEntries[i].key);
             }
         }
-        if (g_gameSettingsView->trialKind == 0 || g_gameSettingsView->trialKind == 2) {
-            if (g_gameSettingsView->flags & 0x8000000) {
+        if (currentGame()->controllerMode == 0 || currentGame()->controllerMode == 2) {
+            if (currentGame()->flags & 0x8000000) {
                 found = 1;
             }
         }
         Defs_SetBitValue(bits, i, found);
     }
-    if (g_gameSettingsView->trialKind == 1) {
+    if (currentGame()->controllerMode == 1) {
         Defs_SetBitValue(bits, 11, 0);
         Defs_SetBitValue(bits, 12, 0);
         Defs_SetBitValue(bits, 13, 0);
         Defs_SetBitValue(bits, 14, 0);
     }
-    if (g_gameSettingsView->trialKind == 0 || g_gameSettingsView->trialKind == 2) {
+    if (currentGame()->controllerMode == 0 || currentGame()->controllerMode == 2) {
         Defs_SetBitValue(bits, 1, 1);
     }
     for (i = 0; i < 17; i++) {
@@ -135,7 +135,7 @@ void Menu_RefreshCharacterUnlocks(void) {
                 Widget_SetWidgetFlag100(widget, 1);
                 Widget_SetWidgetFlag08(widget, 0);
             }
-        } else if (g_gameSettingsView->trialKind == 1 && Defs_TestBit(g_profileUnlockedTrialBits, g_frontendKeyUnlockEntries[i].key) == 1) {
+        } else if (currentGame()->controllerMode == 1 && Defs_TestBit(g_profileUnlockedTrialBits, g_frontendKeyUnlockEntries[i].key) == 1) {
             mark = Node_FindWidgetByResourceId(widget, UNLOCK_MARK);
             Widget_SetWidgetFlag08(mark, 1);
             mark->alpha = 50;
@@ -243,7 +243,7 @@ void Menu_ApplySlotValueGfx(int player, int choice) {
     int i;
     int j;
     int count;
-    ListScreenRecord *slot;
+    Shared_PlayerSettingsRecord *slot;
     int kind;
 
     g_characterSelectionMenu->players[player].selectionState = 3;
@@ -266,22 +266,22 @@ void Menu_ApplySlotValueGfx(int player, int choice) {
         return;
     }
 
-    slot = g_gameSettingsView->roster;
+    slot = g_gameSettings.playerSettings;
     for (i = 0; i < 8; i++) {
-        slot[i].active = 0;
+        slot[i].enabled = 0;
         if (g_characterSelectionMenu->players[i].selectionState == 3) {
-            slot[i].m_IsBot = 0;
-            slot[i].active = 1;
-            slot[i].m_nController = i;
+            slot[i].locked = 0;
+            slot[i].enabled = 1;
+            slot[i].slot = i;
             kind = Key_GetCharacterPreviewModel(g_characterSelectionMenu->players[i].kind);
-            slot[i].m_nCharacter = kind;
-            if (g_gameSettingsView->trialKind == 1) {
+            slot[i].character = kind;
+            if (currentGame()->controllerMode == 1) {
                 g_profileCharacterSelections[i * 400] = kind;
             }
             slot[i].variant = (u8)g_characterSelectionMenu->players[i].choice;
         }
     }
-    SmXlate_SwitchScreen(g_gameSettingsView->trialKind == 1 ? 10 : 8);
+    SmXlate_SwitchScreen(currentGame()->controllerMode == 1 ? 10 : 8);
 }
 
 /**
@@ -354,7 +354,6 @@ s32 Menu_CountPendingCharacterSelections(void) {
     return count;
 }
 
-#undef g_gameSettingsView
 
 #if !(defined(VERSION_DE))
 #if defined(VERSION_US_REV1)

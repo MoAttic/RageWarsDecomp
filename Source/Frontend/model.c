@@ -9,13 +9,13 @@
  * @param count model id to show; 0 or less shows none.
  * @return the stored model index, or -1.
  */
-s32 Model_SetPreviewModel(struct RecordFrontendSetPreviewModel *record, s32 count) {
-    record->count = count;
-    record->handle = -1;
+s32 Model_SetPreviewModel(struct StateFrontendInitModelPreviewTransform *record, s32 count) {
+    record->modelId = count;
+    record->modelIndex = -1;
     if (count > 0) {
-        record->handle = Scene_FindModelIdIndex(&g_world, count);
+        record->modelIndex = Scene_FindModelIdIndex(&g_world, count);
     }
-    return record->handle;
+    return record->modelIndex;
 }
 
 /**
@@ -25,7 +25,7 @@ s32 Model_SetPreviewModel(struct RecordFrontendSetPreviewModel *record, s32 coun
  * @return the stored model id; 0 or less means no model.
  */
 s32 Model_GetModelRecordCount(s32 *record) {
-    return ((struct RecordFrontendSetPreviewModel *)record)->count;
+    return ((struct StateFrontendInitModelPreviewTransform *)record)->modelId;
 }
 
 /**

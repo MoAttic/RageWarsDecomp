@@ -11,7 +11,7 @@
 
 
 
-extern s32 Model_SetPreviewModel(struct RecordFrontendSetPreviewModel *record, s32 count);
+extern s32 Model_SetPreviewModel(struct StateFrontendInitModelPreviewTransform *record, s32 count);
 
 
 #if defined(VERSION_DE)

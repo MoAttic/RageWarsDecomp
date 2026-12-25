@@ -88,7 +88,7 @@ Returns: the handler's result, or 0 when no row matches.
 ### Frontend_CreatePauseConfirmation
 
 ```c
-s32 Frontend_CreatePauseConfirmation(struct Pair14 *window);
+s32 Frontend_CreatePauseConfirmation(struct MenuWidget *window);
 ```
 
 Builds the pause confirmation screen with no destination chosen yet.
@@ -220,7 +220,7 @@ Returns: the handler's result, or 0 when no row matches.
 ### Frontend_CreateTimedMenu
 
 ```c
-s32 Frontend_CreateTimedMenu(struct Pair14 *window);
+s32 Frontend_CreateTimedMenu(struct MenuWidget *window);
 ```
 
 Builds the resident choice screen and its menu image.

@@ -27,5 +27,5 @@ Returns: Pointer to the global game settings.
 ## Related
 
 - Uses: [shared_gameslot](shared_gameslot.md), [types](../types.md)
-- Used By: [Source/Engine/scene](../../Source/Engine/scene.md)
+- Used By: [Source/Engine/scene](../../Source/Engine/scene.md), [character_unlocks](../../Source/Menu/character_unlocks.md)
 - Related Blobs: none

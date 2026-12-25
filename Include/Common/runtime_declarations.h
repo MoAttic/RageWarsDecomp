@@ -124,7 +124,6 @@ struct Ctx;
 struct Entry190;
 struct Extra;
 struct FftTables;
-struct FieldRow;
 struct FileHeader;
 struct GameState;
 struct GeometryModelInstanceEntry;
@@ -151,7 +150,7 @@ struct CMemEntry;
 struct CacheEntry;
 struct Clip;
 struct EffectSlot;
-struct Label;
+struct MenuWidget;
 struct ListScreenItem;
 struct MenuWidget;
 struct PakMenuSlot;
@@ -215,7 +214,7 @@ extern char g_pakChannelReadyMessage_SnapshotCheckstatusprompt[];
 
 
 
-extern struct FieldRow g_gameOptionsActorKinds[];
+extern s32 g_gameOptionsActorKinds[][3];
 
 extern const f64 k_xmathFractionIntegralLimit;
 
@@ -259,7 +258,7 @@ extern char *g_pakScannedChannelNumberLabelsByLanguage[];
 extern s32 g_creditsReturnToFrontend;
 
 
-extern struct FieldRow g_scenarioCatalogueEventActorKinds[];
+extern s32 g_scenarioCatalogueEventActorKinds[][3];
 
 
 extern WidgetEventHandler g_typedWidgetEventHandlers;
@@ -355,7 +354,7 @@ extern s32 g_stdioResourceCloseRomEntry;
 
 
 
-extern struct FieldRow g_alternatePlayerSettingsEventActorKinds[];
+extern s32 g_alternatePlayerSettingsEventActorKinds[][3];
 
 extern char g_pakAlternateReadyDialogResource[];
 
@@ -381,7 +380,7 @@ extern OSMesgQueue g_resourcePagerCompletionQueue;
 
 extern f32 g_frameHeapLowUsageStats[3];
 
-extern struct FieldRow g_equipmentEventIds[];
+extern s32 g_equipmentEventIds[][3];
 
 extern f32 g_playerSourceEffectDuration;
 
@@ -436,7 +435,7 @@ extern u32 g_sourceAlphaMask;
 
 
 
-extern struct FieldRow g_gameOptionsEventKinds[];
+extern s32 g_gameOptionsEventKinds[][3];
 
 extern s32 g_controllerReturnResourceRange;
 
@@ -479,7 +478,7 @@ extern s32 g_artsendPreviousFrameHoldCount;
 
 extern s32 g_artsendTextureViewerFrameCount;
 
-extern struct FieldRow g_playerCountEventIds[];
+extern s32 g_playerCountEventIds[][3];
 
 extern char g_Cartridge_RunReadWorkerPackedAddress;
 extern char addrLow_Cartridge_RunReadWorker;
@@ -515,7 +514,7 @@ extern struct StateFlags *g_collisionProbePrimaryActor;
 extern char *g_playerAimCandidateActors[];
 
 
-extern struct FieldRow g_resultsActorEventIds[];
+extern s32 g_resultsActorEventIds[][3];
 
 
 extern s32 g_controllerPakProbePending[];
@@ -568,7 +567,7 @@ extern char g_ownerModeOtherText[];
 
 extern char g_pakStatusSecondaryLabel[];
 
-extern struct FieldRow g_trialCatalogueEventIds[];
+extern s32 g_trialCatalogueEventIds[][3];
 
 extern s32 g_overlaySlotEventActorKinds;
 
@@ -664,13 +663,13 @@ extern const float g_sineNegativeRoundingBias;
 
 extern s32 g_playerSequenceWindowEnabled;
 
-extern struct FieldRow g_playModeEventIds[];
+extern s32 g_playModeEventIds[][3];
 
 
 struct CGameDynamicLight_t;
 extern struct CGameDynamicLight_t g_dynamicLightPool;
 
-extern struct FieldRow g_profileResetEventActorKinds[];
+extern s32 g_profileResetEventActorKinds[][3];
 
 extern struct Extra g_profileGameSpeedPreview;
 
@@ -702,12 +701,12 @@ extern s32 g_introSelectionState;
 extern u8 g_profileMilestoneCompletionBits[];
 
 
-extern struct FieldRow g_alternatePlayerSettingsEventIds[];
+extern s32 g_alternatePlayerSettingsEventIds[][3];
 
 #if defined(VERSION_US)
 extern struct ResidentEventHandlerEntry g_pakProfileHandlerEvents[];
 #else
-extern struct FieldRow g_pakProfileHandlerEvents[];
+extern s32 g_pakProfileHandlerEvents[][3];
 #endif
 
 
@@ -724,7 +723,7 @@ extern s16 DEBUG_LINK_BLOCK_CONTROL_REGISTER;
 extern const double g_cosineInversePi;
 
 
-extern struct FieldRow g_playerSettingsEventActorKinds[];
+extern s32 g_playerSettingsEventActorKinds[][3];
 
 
 extern struct Clip g_profilePlayerAnimationChoices[];
@@ -860,7 +859,7 @@ extern char *g_currentDiskPeripheralHandle;
 
 extern s32 g_menuBinaryChoice;
 
-extern struct FieldRow g_nodePairMenuEventActorKinds[];
+extern s32 g_nodePairMenuEventActorKinds[][3];
 
 
 
@@ -870,7 +869,7 @@ extern u8 g_controllerReadStatusBytes[];
 
 extern char *g_pakProfileLoadSnapshotChoiceLabels[];
 
-extern struct FieldRow g_pauseMenuEventIds[];
+extern s32 g_pauseMenuEventIds[][3];
 
 extern s32 g_pagerStatisticBuffer[];
 
@@ -883,7 +882,7 @@ extern struct Texture *g_combineBoundImage;
 extern const char g_simpModelsIndexText[];
 
 
-extern struct FieldRow g_matchOptionsEventCodes[];
+extern s32 g_matchOptionsEventCodes[][3];
 
 extern f32 g_platformCollisionHeightOffsets[];
 
@@ -906,7 +905,7 @@ extern char g_initialDialogTopRowResource[];
 
 extern f32 k_xmathAtanQuadrantOffsets[4];
 
-extern struct FieldRow g_tabOptionsEventKinds[];
+extern s32 g_tabOptionsEventKinds[][3];
 
 extern char g_menuOptionAllMapEnabledText[];
 
@@ -999,7 +998,7 @@ extern f32 g_playerAnimatedSpriteScaleX;
 
 extern f32 g_playerBaseAndEasyMovementFactors[];
 
-extern struct FieldRow g_profileResetEventIds[];
+extern s32 g_profileResetEventIds[][3];
 
 extern s32 g_controllerInitializationQueue;
 
@@ -1077,7 +1076,7 @@ extern u16 g_pagerPageCounters[];
 
 extern WidgetEventHandler g_buttonWidgetEventHandlers;
 
-extern struct FieldRow g_compactOptionsEventKinds[];
+extern s32 g_compactOptionsEventKinds[][3];
 
 
 
@@ -1135,7 +1134,7 @@ extern char g_playerOptionControlSideRightText[];
 
 extern s32 g_numericWidgetEventIds;
 
-extern struct FieldRow g_resultsEventKinds[];
+extern s32 g_resultsEventKinds[][3];
 
 extern s32 g_flickerWidgetEventActorKinds;
 
@@ -1154,7 +1153,7 @@ extern char g_playerSwimViewAngleParameters;
 
 extern char g_playerMenuStepFormatGerman[];
 
-extern struct FieldRow g_soundOptionsEventKinds[];
+extern s32 g_soundOptionsEventKinds[][3];
 
 extern struct QuadN64EngDrawNumericWidgetChildren g_osExceptionPreamble[];
 
@@ -1204,7 +1203,7 @@ extern u64 g_systemClockFrequency;
 
 extern char *g_pakSaveMenuSnapshotChannelLabels[];
 
-extern struct FieldRow g_titleButtonColumnEventIds[];
+extern s32 g_titleButtonColumnEventIds[][3];
 
 
 
@@ -1272,9 +1271,9 @@ extern const f64 g_lowPassFixedPointScale;
 
 extern int g_frontendControllerState;
 
-extern struct FieldRow g_soundSliderEventIds[];
+extern s32 g_soundSliderEventIds[][3];
 
-extern struct FieldRow g_settingsColumnEventKinds[];
+extern s32 g_settingsColumnEventKinds[][3];
 
 extern s32 g_pakRecheckRequested;
 
@@ -1300,7 +1299,7 @@ extern int g_frontendScreenModeHiRezLetterboxLabel;
 
 extern s32 g_selectedProfileHealthOptionEnabled;
 
-extern struct FieldRow g_settingsColumnEventIds[];
+extern s32 g_settingsColumnEventIds[][3];
 
 extern f32 g_audioRoundedSampleTimeConstants[2];
 
@@ -1315,7 +1314,7 @@ extern f32 g_actorOffsetTransformConstants[];
 struct ImageDescriptor;
 extern struct ImageDescriptor *g_conversionSourceImage;
 
-extern struct FieldRow g_soundOptionsEventIds[];
+extern s32 g_soundOptionsEventIds[][3];
 
 
 
@@ -1392,7 +1391,7 @@ extern WidgetEventHandler g_numericWidgetEventHandlers;
 
 extern int __osFaultedThread;
 
-extern struct FieldRow g_resultsActorEventKinds[];
+extern s32 g_resultsActorEventKinds[][3];
 
 
 
@@ -1409,7 +1408,7 @@ extern char *g_playerOptionAutoAimOnText;
 
 extern u8 g_audioDmaBoundaryWorkaroundFlag[];
 
-extern struct FieldRow g_profileResetEventIdsEu[];
+extern s32 g_profileResetEventIdsEu[][3];
 
 extern char addrLow_Libsn_DisableInterrupts;
 
@@ -1436,7 +1435,7 @@ extern s32 g_controllerSetupSaved;
 
 extern s32 g_attractTimeoutEnabled;
 
-extern struct FieldRow g_resultsEventIds[];
+extern s32 g_resultsEventIds[][3];
 
 
 extern char g_playerMenuStepFormat[];
@@ -1523,7 +1522,7 @@ extern void (*g_writeDestinationIndex)(void);
 
 
 
-extern struct FieldRow g_compactOptionsActorKinds[];
+extern s32 g_compactOptionsActorKinds[][3];
 
 extern const char g_simpModelText[];
 
@@ -1598,7 +1597,7 @@ extern u8 g_particleSpriteViewMode;
 extern f32 k_barrelSecondarySoundRandomMinimum;
 
 
-extern struct FieldRow g_confirmationMenuEventIds[];
+extern s32 g_confirmationMenuEventIds[][3];
 
 extern u8 DEBUG_LINK_BLOCK_STATUS_BYTE;
 
@@ -1620,7 +1619,7 @@ extern char s_nodeAlternateFieldText[];
 
 
 
-extern struct FieldRow g_trialOptionsEventKinds[];
+extern s32 g_trialOptionsEventKinds[][3];
 
 extern s16 g_voiceAttenuationTable[];
 
@@ -1655,7 +1654,7 @@ extern s32 g_pointLightSavedBufferOffset;
 
 extern s32 g_frontendArchiveResident;
 
-extern struct FieldRow g_pakProfileHandlerKinds[];
+extern s32 g_pakProfileHandlerKinds[][3];
 
 extern s32 g_resultReplayPending;
 
@@ -1724,7 +1723,7 @@ extern s32 g_textBatchCount;
 
 extern s32 g_profilePrimaryMenuResource;
 
-extern struct FieldRow g_soundSliderEventKinds[];
+extern s32 g_soundSliderEventKinds[][3];
 
 extern char g_pakStatusPromptAlternate[];
 
@@ -1783,7 +1782,7 @@ extern s32 g_menuElementLoadCount;
 
 extern f32 g_playerReserveBounds_de[2];
 
-extern struct FieldRow g_pauseMenuEventActorKinds[];
+extern s32 g_pauseMenuEventActorKinds[][3];
 
 extern f32 k_spawnActionMinimumDelay;
 
@@ -1895,7 +1894,7 @@ extern f32 g_frameHeapHighAllocationStatLowerLimit;
 
 extern char g_menuOptionJuansCheatDisabledText[];
 
-extern struct FieldRow g_tabOptionsActorKinds[];
+extern s32 g_tabOptionsActorKinds[][3];
 
 
 extern u8 g_connectedControllerProfileCount;
@@ -2005,13 +2004,13 @@ extern char s_nodeDefaultFieldText[];
 
 extern char g_ownerNotificationDisabledLabels[];
 
-extern struct FieldRow g_scenarioCatalogueEventIds[];
+extern s32 g_scenarioCatalogueEventIds[][3];
 
 extern s32 g_pakUseDefaultPreviewLabels;
 
 extern u8 g_imageHighBoostNibbleRemap[];
 
-extern struct FieldRow g_residentActorEventKinds[];
+extern s32 g_residentActorEventKinds[][3];
 
 extern struct ScalarFloat g_simpleObjectScaleTransitionFactor;
 
@@ -2049,7 +2048,7 @@ extern char g_botControllerProfile[];
 
 extern CVector3 g_actorRadialDirections[8];
 
-extern struct FieldRow g_matchOptionsActorKinds[];
+extern s32 g_matchOptionsActorKinds[][3];
 
 extern u8 g_controllerPresenceBits[];
 
@@ -2058,7 +2057,7 @@ extern char g_turretDispatchTable[];
 extern s16 DEBUG_LINK_HANDSHAKE_REGISTER;
 
 
-extern struct FieldRow g_trialCatalogueEventKinds[];
+extern s32 g_trialCatalogueEventKinds[][3];
 
 extern s32 g_ctfWaitingPlayerFlag;
 
@@ -2160,7 +2159,7 @@ extern struct Preset g_achievementPresetCopy;
 extern f32 g_playerCrouchMinimumRiseAndBaseClearance[];
 
 
-extern struct FieldRow g_titleButtonColumnEventActorKinds[];
+extern s32 g_titleButtonColumnEventActorKinds[][3];
 
 extern int g_controlMenuControlFlag;
 
@@ -2191,7 +2190,7 @@ extern int g_menuScreenOwnerOverride;
 
 extern struct Tuning g_playerSwimMovementParameters;
 
-extern struct FieldRow g_confirmationMenuEventActorKinds[];
+extern s32 g_confirmationMenuEventActorKinds[][3];
 
 extern char g_pauseOptionsMenuResource_eu[];
 
@@ -2254,7 +2253,7 @@ extern f32 g_transitionAlphaScaleTable[];
 
 extern u32 g_destinationAlphaMask;
 
-extern struct FieldRow g_playerCountEventActorKinds[];
+extern s32 g_playerCountEventActorKinds[][3];
 
 extern s32 g_extraOptionsActorKinds[];
 
@@ -2263,7 +2262,7 @@ extern s32 g_extraOptionsActorKinds[];
 #if defined(VERSION_US)
 extern struct ResidentEventHandlerEntry g_residentEventEntries[];
 #else
-extern struct FieldRow g_residentEventEntries[];
+extern s32 g_residentEventEntries[][3];
 #endif
 
 
@@ -2285,7 +2284,7 @@ extern f32 g_barrelEffectSoundMinimumPitch;
 extern s32 g_hudCountMoverScript[];
 
 
-extern struct FieldRow g_playerSettingsEventIds[];
+extern s32 g_playerSettingsEventIds[][3];
 
 extern struct VideoDeviceManager g_videoDeviceManager;
 
@@ -2320,7 +2319,7 @@ extern f32 g_frameHeapRestoreStatLowerLimit;
 
 extern u8 g_profileUnlockedTrialBits[];
 
-extern struct FieldRow g_nodePairMenuEventIds[];
+extern s32 g_nodePairMenuEventIds[][3];
 
 extern const f32 g_sineExceptionalResult;
 
@@ -2378,13 +2377,13 @@ extern s32 g_pakActionMenuEventKinds[];
 
 extern s32 g_pakDialogEventActorKinds;
 
-extern struct FieldRow g_trialOptionsEventIds[];
+extern s32 g_trialOptionsEventIds[][3];
 
 
 extern char g_menuOptionPenAndInkModeDisabledText[];
 
 
-extern struct FieldRow g_equipmentEventActorKinds[];
+extern s32 g_equipmentEventActorKinds[][3];
 
 
 extern char g_promptActionHeadingText[];
@@ -2393,7 +2392,7 @@ extern char g_staticDataRegionByteCount;
 
 
 
-extern struct FieldRow g_playModeEventKinds[];
+extern s32 g_playModeEventKinds[][3];
 
 extern s32 g_creditsSelectSpawnOnExit;
 
@@ -3683,7 +3682,7 @@ struct OptionsOpenScreen {
     s32 open;
     s32 full;
 };
-struct Label;
+struct MenuWidget;
 struct EntryOvlSceneDispatchAndRecycleQueuedTriggers;
 struct SceneTriggerQueueOwner;
 struct PakNotesMenuItem;
@@ -4115,7 +4114,7 @@ struct StyleNextState;
 struct StyleNextState {
     char a[20];
     s32 item;
-    struct Label *label;
+    struct MenuWidget *label;
     char text[1];
 };
 struct TargetSelectionObj;

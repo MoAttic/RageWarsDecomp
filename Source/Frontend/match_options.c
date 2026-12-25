@@ -307,10 +307,10 @@ s32 Frontend_DispatchMatchOptionsEvent(void *object, s32 event, s32 eventData, s
         entry = &g_matchOptionsEventCallbacks;
         index = 0;
         do {
-            if (g_matchOptionsEventCodes[index].value == event) {
+            if (g_matchOptionsEventCodes[index][0] == event) {
                 actor = object;
                 actor_kind = actor->resource;
-                table_kind = g_matchOptionsActorKinds[index].value;
+                table_kind = g_matchOptionsActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(object, event, eventData, eventValue, eventContext);
                 }

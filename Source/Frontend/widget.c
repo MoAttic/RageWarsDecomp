@@ -766,9 +766,9 @@ void Widget_SetWidgetFlag100(void *object, int enable) {
  * @param first value for the field at offset 0x14.
  * @param second value for the field at offset 0x16.
  */
-void Widget_SetPairValues(struct Pair14 *record, s16 first, s16 second) {
-    record->first = first;
-    record->second = second;
+void Widget_SetPairValues(struct MenuWidget *record, s16 first, s16 second) {
+    record->x = first;
+    record->y = second;
 }
 
 /**

@@ -551,7 +551,7 @@ void SmpOverlay_RefreshPakDialog(void) {
     s32 pakStatus;
     s32 hasCapacity;
     s32 canContinue;
-    Label *statusTextWidget;
+    MenuWidget *statusTextWidget;
 
     Menu_SetFocusedElement(SLOT_RESOURCE_962);
     Widget_SetWidgetFlag08(g_pakDialog->absent, 0);

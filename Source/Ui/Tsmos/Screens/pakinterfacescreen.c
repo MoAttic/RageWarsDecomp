@@ -2001,7 +2001,7 @@ void PAKInterface_LoadNoteList(s32 player)
     s32 size;
     s32 failed;
     s32 i;
-    Label *item;
+    MenuWidget *item;
     s32 note_status;
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -2079,7 +2079,7 @@ s_pakNoteSizeFormatEuropean,
     }
     if (failed == 0) {
         /* the hub EC30 returns the item view; Label is this unit's text-bearing view of it */
-        item = (Label *)Node_FindWidgetByResourceId(g_pakProfileScreenState->players[player].menuWidget, PAK_RESOURCE_2D8);
+        item = (MenuWidget *)Node_FindWidgetByResourceId(g_pakProfileScreenState->players[player].menuWidget, PAK_RESOURCE_2D8);
         if (Note_GetFreePages(player, &size) == 0) {
             XStdio_FormatBuffer(g_pakProfileScreenState->players[player].totalTexts[2],
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -2089,7 +2089,7 @@ g_noteInfoIntFormat,
 #endif
  size);
             item->text = g_pakProfileScreenState->players[player].totalTexts[2];
-            item = (Label *)Node_FindWidgetByResourceId(g_pakProfileScreenState->players[player].menuWidget, PAK_RESOURCE_2D7);
+            item = (MenuWidget *)Node_FindWidgetByResourceId(g_pakProfileScreenState->players[player].menuWidget, PAK_RESOURCE_2D7);
             size = PAKInterface_GetRecordsNoteSize();
             XStdio_FormatBuffer(g_pakProfileScreenState->players[player].totalTexts[1],
 #if defined(VERSION_EU) || defined(VERSION_EU_X)

@@ -332,7 +332,7 @@ unsigned int k_previewPointerPair[2] = {
 #endif
 
 /* Initializes the six object parameters and clears its transient state. */
-s32 Model_SetPreviewModel(struct RecordFrontendSetPreviewModel *record, s32 count);
+s32 Model_SetPreviewModel(struct StateFrontendInitModelPreviewTransform *record, s32 count);
 
 /**
  * Prepares a menu model item with a scale, a position and a model, without rotation or spin.
@@ -354,7 +354,7 @@ s32 Frontend_InitModelPreviewTransform(StateFrontendInitModelPreviewTransform *p
     preview->rotationSpeed.z = 0;
     Model_SetPreviewModel(preview, modelId);
     Model_SetPreviewRenderFlags(preview, 0);
-    return preview->modelId;
+    return preview->modelIndex;
 }
 
 /**

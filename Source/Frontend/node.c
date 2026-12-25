@@ -305,8 +305,8 @@ void Node_ReplaceNodeRefs(MenuWidget *node, void *from, void *to) {
             if (node->next == from) {
                 node->next = to;
             }
-            if ((void *)node->reservedWord == from) {
-                node->reservedWord = (s32)to;
+            if ((void *)node->thirdLink == from) {
+                node->thirdLink = (s32)to;
             }
             if (node->text == from) {
                 node->text = to;
@@ -480,7 +480,7 @@ void Node_SetRecordValueQuad(struct UiWidget *record, s32 first, s32 second, s32
 void Node_DrawButtonImage(DraftWidget *widget, sm_dldc args) {
     Shared_Quad box0;
     Shared_Quad box1;
-    struct Pair14 *image;
+    struct MenuWidget *image;
 
     if (Widget_ComputeWidgetBounds((struct WidgetRect *)&box0, (struct WidgetRect *)&box1, (WidgetLayout *)widget, &args) != 0) {
         if (args.flags & 0x100) {
@@ -491,8 +491,8 @@ void Node_DrawButtonImage(DraftWidget *widget, sm_dldc args) {
             image = widget->normal;
         }
         if (image != 0) {
-            args.x -= (s32)(image->first * args.XScale);
-            args.y -= (s32)(image->second * args.YScale);
+            args.x -= (s32)(image->x * args.XScale);
+            args.y -= (s32)(image->y * args.YScale);
             Widget_DrawWidget((struct DraftWidget *)image, args);
         }
     }
@@ -625,8 +625,8 @@ void Node_NoOperation(void) {
  * @param b second record.
  * @return the first value minus the second: negative, zero or positive.
  */
-int Node_CompareRecordShortValues(struct TextSpriteGlyphKey *a, struct TextSpriteGlyphKey *b) {
-    return a->value - b->value;
+int Node_CompareRecordShortValues(struct TextSprite *a, struct TextSprite *b) {
+    return a->glyph - b->glyph;
 }
 
 /* Releases every loaded slot of the active, referenced entries of the pool at g_frontendResourceFontCount: each
@@ -1958,30 +1958,30 @@ void Node_UpdateWidgetTextureRetention(Widget *widget, s32 load, s32 siblings) {
  * @note The upper clamp allows a cursor equal to the maximum, one past the last index that cursor movement
  *     reaches.
  */
-void Node_ClampListCursorAndScroll(List *list) {
-    if (list->maxY < list->cursorY) {
-        list->cursorY = list->maxY;
+void Node_ClampListCursorAndScroll(MenuWidget *list) {
+    if (list->rowCount < list->selectedRow) {
+        list->selectedRow = list->rowCount;
     }
-    if (list->maxX < list->cursorX) {
-        list->cursorX = list->maxX;
+    if (list->columnCount < list->selectedColumn) {
+        list->selectedColumn = list->columnCount;
     }
-    if (list->cursorY < list->minY) {
-        list->cursorY = list->minY;
+    if (list->selectedRow < list->minimumRow) {
+        list->selectedRow = list->minimumRow;
     }
-    if (list->cursorX < list->minX) {
-        list->cursorX = list->minX;
+    if (list->selectedColumn < list->minimumColumn) {
+        list->selectedColumn = list->minimumColumn;
     }
-    if (list->cursorY - list->scrollY >= list->visibleY - list->minY) {
-        list->scrollY = list->cursorY - (list->visibleY - list->minY) + 1;
+    if (list->selectedRow - list->initialRow >= list->cellHeight - list->minimumRow) {
+        list->initialRow = list->selectedRow - (list->cellHeight - list->minimumRow) + 1;
     }
-    if (list->cursorX - list->scrollX >= list->visibleX - list->minX) {
-        list->scrollX = list->cursorX - (list->visibleX - list->minX) + 1;
+    if (list->selectedColumn - list->initialColumn >= list->cellWidth - list->minimumColumn) {
+        list->initialColumn = list->selectedColumn - (list->cellWidth - list->minimumColumn) + 1;
     }
-    if (list->cursorY < list->scrollY) {
-        list->scrollY = list->cursorY;
+    if (list->selectedRow < list->initialRow) {
+        list->initialRow = list->selectedRow;
     }
-    if (list->cursorX < list->scrollX) {
-        list->scrollX = list->cursorX;
+    if (list->selectedColumn < list->initialColumn) {
+        list->initialColumn = list->selectedColumn;
     }
 }
 
@@ -2303,11 +2303,11 @@ void Node_GetGridSelection(s32 identifier, s32 *first, s32 *second) {
  * @param active nonzero permits the move.
  * @return always 0.
  */
-s32 Node_SelectPreviousGridRow(List *list, void *second, void *third, s32 active) {
-    s32 row = list->cursorX;
+s32 Node_SelectPreviousGridRow(MenuWidget *list, void *second, void *third, s32 active) {
+    s32 row = list->selectedColumn;
 
-    if (active && list->minX < row) {
-        list->cursorX = row - 1;
+    if (active && list->minimumColumn < row) {
+        list->selectedColumn = row - 1;
     }
     Node_ClampListCursorAndScroll(list);
     MarkMenuEventHandled();
@@ -2324,11 +2324,11 @@ s32 Node_SelectPreviousGridRow(List *list, void *second, void *third, s32 active
  * @param active nonzero permits the move.
  * @return always 0.
  */
-s32 Node_SelectNextGridRow(List *list, void *second, void *third, s32 active) {
-    u8 row = list->cursorX;
+s32 Node_SelectNextGridRow(MenuWidget *list, void *second, void *third, s32 active) {
+    u8 row = list->selectedColumn;
 
-    if (active && row < list->maxX - 1) {
-        list->cursorX = row + 1;
+    if (active && row < list->columnCount - 1) {
+        list->selectedColumn = row + 1;
     }
     Node_ClampListCursorAndScroll(list);
     MarkMenuEventHandled();
@@ -2345,11 +2345,11 @@ s32 Node_SelectNextGridRow(List *list, void *second, void *third, s32 active) {
  * @param active nonzero permits the move.
  * @return always 0.
  */
-s32 Node_SelectPreviousGridColumn(List *list, void *second, void *third, s32 active) {
-    s32 column = list->cursorY;
+s32 Node_SelectPreviousGridColumn(MenuWidget *list, void *second, void *third, s32 active) {
+    s32 column = list->selectedRow;
 
-    if (active && list->minY < column) {
-        list->cursorY = column - 1;
+    if (active && list->minimumRow < column) {
+        list->selectedRow = column - 1;
     }
     Node_ClampListCursorAndScroll(list);
     MarkMenuEventHandled();
@@ -2366,11 +2366,11 @@ s32 Node_SelectPreviousGridColumn(List *list, void *second, void *third, s32 act
  * @param active nonzero permits the move.
  * @return always 0.
  */
-s32 Node_SelectNextGridColumn(List *list, void *second, void *third, s32 active) {
-    u8 column = list->cursorY;
+s32 Node_SelectNextGridColumn(MenuWidget *list, void *second, void *third, s32 active) {
+    u8 column = list->selectedRow;
 
-    if (active && column < list->maxY - 1) {
-        list->cursorY = column + 1;
+    if (active && column < list->rowCount - 1) {
+        list->selectedRow = column + 1;
     }
     Node_ClampListCursorAndScroll(list);
     MarkMenuEventHandled();

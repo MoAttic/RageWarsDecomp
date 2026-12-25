@@ -29,8 +29,8 @@ struct MenuModelItem;
  * @behavior Holds what a menu screen needs to place, spin and draw one model, and screens keep each one in a 0xC0 byte slot.
  */
 struct MenuModelItem {
-    /** Leading word with no known reader. @behavior Callers MUST NOT rely on its value. */
-    s32 unused; /* +0x00 */
+    /** Model id the preview was last given. @behavior A value of 0 or less MUST mean no model. */
+    s32 modelId; /* +0x00 */
     /** Size of the model in reference viewport units. @behavior Drawing MUST scale it by the viewport size. */
     CVector3 scale; /* +0x04 */
     /** Placement of the model in camera space. @behavior Drawing MUST transform it by the camera. */

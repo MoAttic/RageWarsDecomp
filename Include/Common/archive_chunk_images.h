@@ -36,7 +36,7 @@ struct ArchiveImageReleasePool {
     struct TimerFrontendUpdateImageReleaseTimers *timers;
 };
 
-struct TextSpriteGlyphKey;
+struct TextSprite;
 
 struct UiWidget;
 

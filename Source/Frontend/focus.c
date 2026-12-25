@@ -94,31 +94,31 @@ void Focus_RefreshProfileStatistics(void) {
 
     item = Node_FindWidgetByResourceId(((ProfileStatisticsScreen *) g_profileStatisticsScreen)->handle, PROFILE_RESOURCE_499);
     Widget_SetWidgetFlag08(item, 1);
-    ((Label *) item)->text = g_localPlayerProfiles[((ProfileStatisticsScreen *) g_profileStatisticsScreen)->index].name;
+    ((MenuWidget *) item)->text = g_localPlayerProfiles[((ProfileStatisticsScreen *) g_profileStatisticsScreen)->index].name;
     item = Node_FindWidgetByResourceId(((ProfileStatisticsScreen *) g_profileStatisticsScreen)->handle, PROFILE_RESOURCE_498);
     Widget_SetWidgetFlag08(item, 1);
-    ((Label *) item)->text = Match_UpdateRankText(((ProfileStatisticsScreen *) g_profileStatisticsScreen)->index);
+    ((MenuWidget *) item)->text = Match_UpdateRankText(((ProfileStatisticsScreen *) g_profileStatisticsScreen)->index);
     item = Node_FindWidgetByResourceId(((ProfileStatisticsScreen *) g_profileStatisticsScreen)->handle, PROFILE_RESOURCE_509);
     Widget_SetWidgetFlag08(item, 1);
     XStdio_FormatBuffer(((ProfileStatisticsScreen *) g_profileStatisticsScreen)->kills, g_longAndIntFormats, g_localPlayerProfiles[((ProfileStatisticsScreen *) g_profileStatisticsScreen)->index].statistics.kills);
-    ((Label *) item)->text = ((ProfileStatisticsScreen *) g_profileStatisticsScreen)->kills;
+    ((MenuWidget *) item)->text = ((ProfileStatisticsScreen *) g_profileStatisticsScreen)->kills;
     item = Node_FindWidgetByResourceId(((ProfileStatisticsScreen *) g_profileStatisticsScreen)->handle, PROFILE_RESOURCE_500);
     Widget_SetWidgetFlag08(item, 1);
     XStdio_FormatBuffer(((ProfileStatisticsScreen *) g_profileStatisticsScreen)->wins, g_longAndIntFormats, g_localPlayerProfiles[((ProfileStatisticsScreen *) g_profileStatisticsScreen)->index].statistics.wins);
-    ((Label *) item)->text = ((ProfileStatisticsScreen *) g_profileStatisticsScreen)->wins;
+    ((MenuWidget *) item)->text = ((ProfileStatisticsScreen *) g_profileStatisticsScreen)->wins;
     item = Node_FindWidgetByResourceId(((ProfileStatisticsScreen *) g_profileStatisticsScreen)->handle, PROFILE_RESOURCE_502);
     Widget_SetWidgetFlag08(item, 1);
     XStdio_FormatBuffer(((ProfileStatisticsScreen *) g_profileStatisticsScreen)->deaths, g_longAndIntFormats, g_localPlayerProfiles[((ProfileStatisticsScreen *) g_profileStatisticsScreen)->index].statistics.deaths);
-    ((Label *) item)->text = ((ProfileStatisticsScreen *) g_profileStatisticsScreen)->deaths;
+    ((MenuWidget *) item)->text = ((ProfileStatisticsScreen *) g_profileStatisticsScreen)->deaths;
     score = Achieve_CountEarnedAchievements(((ProfileStatisticsScreen *) g_profileStatisticsScreen)->index);
     item = Node_FindWidgetByResourceId(((ProfileStatisticsScreen *) g_profileStatisticsScreen)->handle, PROFILE_RESOURCE_505);
     Widget_SetWidgetFlag08(item, 1);
     XStdio_FormatBuffer(((ProfileStatisticsScreen *) g_profileStatisticsScreen)->score, g_profileStatisticsNumberFormat, score);
-    ((Label *) item)->text = ((ProfileStatisticsScreen *) g_profileStatisticsScreen)->score;
+    ((MenuWidget *) item)->text = ((ProfileStatisticsScreen *) g_profileStatisticsScreen)->score;
     item = Node_FindWidgetByResourceId(((ProfileStatisticsScreen *) g_profileStatisticsScreen)->handle, PROFILE_RESOURCE_506);
     Widget_SetWidgetFlag08(item, 1);
     XStdio_FormatBuffer(((ProfileStatisticsScreen *) g_profileStatisticsScreen)->count, g_profileStatisticsNumberFormat, g_localPlayerProfiles[((ProfileStatisticsScreen *) g_profileStatisticsScreen)->index].count);
-    ((Label *) item)->text = ((ProfileStatisticsScreen *) g_profileStatisticsScreen)->count;
+    ((MenuWidget *) item)->text = ((ProfileStatisticsScreen *) g_profileStatisticsScreen)->count;
 }
 
 /**

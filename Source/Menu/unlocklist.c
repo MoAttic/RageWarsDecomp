@@ -273,10 +273,10 @@ s32 Menu_DispatchSettingsColumnEvent(void *eventObject, s32 eventId, s32 eventPa
         entry = &g_settingsColumnEventHandlers;
         index = 0;
         do {
-            if (g_settingsColumnEventIds[index].value == eventId) {
+            if (g_settingsColumnEventIds[index][0] == eventId) {
                 actor = eventObject;
                 actor_kind = actor->resource;
-                table_kind = g_settingsColumnEventKinds[index].value;
+                table_kind = g_settingsColumnEventKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(eventObject, eventId, eventPayload, eventValue, eventExtra);
                 }
@@ -318,7 +318,7 @@ s32 Menu_DispatchScrollingChoiceEvent(void *eventObject, s32 eventId, s32 eventP
             if (g_scrollingChoiceEventIds[index].event == eventId) {
                 actor = eventObject;
                 actor_kind = actor->resource;
-                table_kind = g_scrollingChoiceEventKinds[index].value;
+                table_kind = g_scrollingChoiceEventKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(eventObject, eventId, eventPayload, eventValue, eventExtra);
                 }

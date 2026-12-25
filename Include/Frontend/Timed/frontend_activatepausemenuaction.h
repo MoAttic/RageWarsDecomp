@@ -2,9 +2,9 @@
 #define FRONTEND_TIMED_FRONTEND_ACTIVATEPAUSEMENUACTION_H
 #include "Frontend/frontend.h"
 extern s32 Frontend_ActivatePauseMenuAction(void);
-extern s32 Frontend_CreatePauseConfirmation(struct Pair14 *window);
+extern s32 Frontend_CreatePauseConfirmation(struct MenuWidget *window);
 
-extern s32 Frontend_CreateTimedMenu(struct Pair14 *window);
+extern s32 Frontend_CreateTimedMenu(struct MenuWidget *window);
 
 extern s32 Timed_UpdateTimedScreen(void);
 

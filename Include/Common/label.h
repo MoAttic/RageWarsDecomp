@@ -6,7 +6,7 @@
 #include "Common/aiprofile.h"
 #include "Common/resident_event_handler.h"
 #include "Common/menu_model_preview.h"
-struct Label;
+struct MenuWidget;
 
 
 
@@ -74,7 +74,7 @@ struct ProfileStatisticsScreen {
     /** Focused unlock entry widget. @behavior MAY be null when no entry is focused. */
     struct MenuWidget *focus; /* +0x0EC */
     /** Caption of the focused entry. @behavior Its text MUST match the focused entry. */
-    struct Label *label; /* +0x0F0 */
+    struct MenuWidget *label; /* +0x0F0 */
     /** Button prompt widget. @behavior MUST be refreshed with the screen. */
     struct MenuWidget *promptItem; /* +0x0F4 */
     /** Entry alpha added per frame while fading in. @behavior MUST be applied once per frame of the fade. */

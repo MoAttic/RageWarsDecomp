@@ -408,10 +408,10 @@ s32 Player_DispatchPlayerSettingsEvent(void *eventTarget, s32 eventId, s32 event
         entry = &g_playerSettingsEventHandlers;
         index = 0;
         do {
-            if (g_playerSettingsEventIds[index].value == eventId) {
+            if (g_playerSettingsEventIds[index][0] == eventId) {
                 actor = eventTarget;
                 actor_kind = actor->resource;
-                table_kind = g_playerSettingsEventActorKinds[index].value;
+                table_kind = g_playerSettingsEventActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(eventTarget, eventId, eventCode, eventValue, repeatCount);
                 }
@@ -678,10 +678,10 @@ s32 Player_DispatchAlternatePlayerSettingsEvent(void *eventObject, s32 eventId, 
         entry = &g_alternatePlayerSettingsEventHandlers;
         index = 0;
         do {
-            if (g_alternatePlayerSettingsEventIds[index].value == eventId) {
+            if (g_alternatePlayerSettingsEventIds[index][0] == eventId) {
                 actor = eventObject;
                 actor_kind = actor->resource;
-                table_kind = g_alternatePlayerSettingsEventActorKinds[index].value;
+                table_kind = g_alternatePlayerSettingsEventActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(eventObject, eventId, eventPayload, eventValue, eventExtra);
                 }

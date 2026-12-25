@@ -689,9 +689,9 @@ s32 Achieve_DispatchResultsActorEvent(ActorDefinitionHeader *actor, s32 event, s
         entry = &g_resultsActorEventHandlers;
         index = 0;
         do {
-            if (g_resultsActorEventIds[index].value == event) {
+            if (g_resultsActorEventIds[index][0] == event) {
                 actor_kind = actor->character;
-                table_kind = g_resultsActorEventKinds[index].value;
+                table_kind = g_resultsActorEventKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(actor, event, itemId, value, context);
                 }

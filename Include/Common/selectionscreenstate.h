@@ -100,8 +100,8 @@ typedef struct SlotSelectionPlayerConfig SlotSelectionPlayerConfig;
 struct SlotSelectionMenuBlock {
     void *root;
     s32 list;
-    struct RecordFrontendSetPreviewModel record;
-    char pad40[0xC8 - 0x40];
+    struct StateFrontendInitModelPreviewTransform record; /* 0x08: preview of the selected profile's character */
+    char pad40[0xC8 - 0x40]; /* matrices and render flags of the preview */
     SlotSelectionWidget *item492; /* 0xC8: left panel */
     union { s32 round492; struct { u16 round492High; u16 leftStep; }; }; /* 0xCC: slide step of the left panel in the low half */
     SlotSelectionWidget *item491; /* 0xD0: right panel */

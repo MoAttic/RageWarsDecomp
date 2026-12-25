@@ -148,27 +148,27 @@ s32 Menu_DispatchTitleButtonTableEvent(ActorDefinitionHeader *actor, s32 event, 
  * id or the wildcard 30000, passing all five arguments.
  */
 s32 Menu_DispatchTitleButtonOffsetEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2) {
-    char *entry;
-    s32 offset;
+    WidgetEventHandler *entry;
+    s32 index;
     s32 wildcard;
     s32 actor_kind;
     s32 table_kind;
 
     if (g_titleButtonEventHandlers != 0) {
         wildcard = 30000;
-        entry = (char *)&g_titleButtonEventHandlers;
-        offset = 0;
+        entry = (WidgetEventHandler *)&g_titleButtonEventHandlers;
+        index = 0;
         do {
-            if (((struct FieldRow *) (((char *) (&g_titleButtonEventTable)) + offset))->value == eventId) {
+            if (g_titleButtonEventTable[index].event == eventId) {
                 actor_kind = ((struct MenuWidget *)widget)->resource;
-                table_kind = ((struct FieldRow *) (((char *) (&g_titleButtonEventActorKinds)) + offset))->value;
+                table_kind = g_titleButtonEventActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
-                    return (*(WidgetEventHandler *)entry)(widget, eventId, eventData0, eventData1, eventData2);
+                    return (*entry)(widget, eventId, eventData0, eventData1, eventData2);
                 }
             }
-            entry += sizeof(ResidentEventHandlerEntry);
-            offset += 12;
-        } while (*(WidgetEventHandler *)entry != 0);
+            entry += 3;
+            index++;
+        } while (*entry != 0);
     }
     return 0;
 }
@@ -202,10 +202,10 @@ s32 Menu_DispatchTitleButtonColumnEvent(void *widget, s32 eventId, s32 eventData
         entry = &g_titleButtonColumnEventHandlers;
         index = 0;
         do {
-            if (g_titleButtonColumnEventIds[index].value == eventId) {
+            if (g_titleButtonColumnEventIds[index][0] == eventId) {
                 actor = widget;
                 actor_kind = actor->resource;
-                table_kind = g_titleButtonColumnEventActorKinds[index].value;
+                table_kind = g_titleButtonColumnEventActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(widget, eventId, eventData0, eventData1, eventData2);
                 }
@@ -248,7 +248,7 @@ s32 Menu_DispatchTitleButtonEvent(void *widget, s32 eventId, s32 eventData0, s32
             if (g_titleButtonEventTable[index].event == eventId) {
                 actor = widget;
                 actor_kind = actor->resource;
-                table_kind = g_titleButtonEventActorKinds[index].value;
+                table_kind = g_titleButtonEventActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(widget, eventId, eventData0, eventData1, eventData2);
                 }

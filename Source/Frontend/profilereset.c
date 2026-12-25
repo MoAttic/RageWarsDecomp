@@ -232,12 +232,12 @@ s32 Frontend_DispatchProfileResetEvent(Shared_Body *widget, s32 eventId, s32 eve
         index = 0;
         do {
 #if defined(VERSION_EU)
-            if (g_profileResetEventIdsEu[index].value == eventId) {
+            if (g_profileResetEventIdsEu[index][0] == eventId) {
 #else
-            if (g_profileResetEventIds[index].value == eventId) {
+            if (g_profileResetEventIds[index][0] == eventId) {
 #endif
                 actor_kind = widget->kind;
-                table_kind = g_profileResetEventActorKinds[index].value;
+                table_kind = g_profileResetEventActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*(MenuEventHandler *)entry)(widget, eventId, eventData0, eventData1, eventData2);
                 }

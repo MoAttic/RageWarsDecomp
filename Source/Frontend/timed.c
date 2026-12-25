@@ -122,10 +122,10 @@ s32 Frontend_DispatchPauseMenuEvent(void *eventTarget, s32 eventId, s32 eventCod
         entry = &g_pauseMenuEventHandlers;
         index = 0;
         do {
-            if (g_pauseMenuEventIds[index].value == eventId) {
+            if (g_pauseMenuEventIds[index][0] == eventId) {
                 actor = eventTarget;
                 actor_kind = actor->resource;
-                table_kind = g_pauseMenuEventActorKinds[index].value;
+                table_kind = g_pauseMenuEventActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(eventTarget, eventId, eventCode, eventValue, repeatCount);
                 }
@@ -143,16 +143,16 @@ s32 Frontend_DispatchPauseMenuEvent(void *eventTarget, s32 eventId, s32 eventCod
  * @param window window position pair to adjust.
  * @return always 0.
  */
-s32 Frontend_CreatePauseConfirmation(struct Pair14 *window) {
+s32 Frontend_CreatePauseConfirmation(struct MenuWidget *window) {
     g_pauseTimedMenu = Cache_AllocateMemory(32);
     Tsmos_ActivateControllerState();
     g_pauseTimedMenu->locked = -1;
     Frontend_InitMenuImage(g_pauseTimedMenu, 103, 0, 0, 0);
     if (Frontend_GetScreenMode() == 1) {
-        window->first = 98;
-        window->second = 69;
+        window->x = 98;
+        window->y = 69;
     } else if (Frontend_GetScreenMode() == 2) {
-        window->first = 105;
+        window->x = 105;
     }
     return 0;
 }
@@ -318,10 +318,10 @@ s32 Frontend_DispatchConfirmationEvent(void *eventTarget, s32 eventId, s32 event
         entry = &g_confirmationMenuEventHandlers;
         index = 0;
         do {
-            if (g_confirmationMenuEventIds[index].value == eventId) {
+            if (g_confirmationMenuEventIds[index][0] == eventId) {
                 actor = eventTarget;
                 actor_kind = actor->resource;
-                table_kind = g_confirmationMenuEventActorKinds[index].value;
+                table_kind = g_confirmationMenuEventActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(eventTarget, eventId, eventCode, eventValue, repeatCount);
                 }
@@ -339,15 +339,15 @@ s32 Frontend_DispatchConfirmationEvent(void *eventTarget, s32 eventId, s32 event
  * @param window window position pair to adjust.
  * @return always 0.
  */
-s32 Frontend_CreateTimedMenu(struct Pair14 *window) {
+s32 Frontend_CreateTimedMenu(struct MenuWidget *window) {
     g_residentChoiceScreen = Cache_AllocateMemory(28);
     Tsmos_ActivateControllerState();
     Frontend_InitMenuImage(g_residentChoiceScreen, 103, 0, 0, 0);
     if (Frontend_GetScreenMode() == 1) {
-        window->first = 98;
-        window->second = 69;
+        window->x = 98;
+        window->y = 69;
     } else if (Frontend_GetScreenMode() == 2) {
-        window->first = 105;
+        window->x = 105;
     }
     return 0;
 }

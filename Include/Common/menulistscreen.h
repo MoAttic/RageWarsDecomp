@@ -4,7 +4,6 @@
 #include "types.h"
 #include "Common/resident_event_handler.h"
 #include "Common/runtime_declarations.h"
-struct FieldRow;
 struct MenuFrontendUpdatePlayModeMenu;
 struct StateMenuUpdateScrollingChoiceScreen;
 /**
@@ -48,7 +47,7 @@ struct MenuMenuCreateTitleButtonScreen {
 struct MenuListScreen;
 typedef struct MenuListScreen MenuListScreen;
 
-struct Label;
+struct MenuWidget;
 
 struct MenuListScreen;
 /**
@@ -67,7 +66,7 @@ struct MenuListScreen {
     /** Player being edited, 0 to 3. @behavior MUST stay within the four players. */
     s32 currentPlayer;
     /** Player number label widget. @behavior MUST belong to the screen root. */
-    struct Label *numberLabel;
+    struct MenuWidget *numberLabel;
     /** Formatted player number. @behavior The label MUST NOT outlive it. */
     char numberText[0x34];
 };
@@ -99,7 +98,7 @@ typedef struct StateMenuSelectPlayerSettingsEntry {
     /** Player being edited, 0 to 3. @behavior MUST stay within the four players. */
     s32 currentPlayer;
     /** Player number label widget. @behavior Its text MUST point at numberText. */
-    struct Label *numberLabel;
+    struct MenuWidget *numberLabel;
     /** Formatted player number. @behavior The label MUST NOT outlive it. */
     char numberText[0x34];
 } StateMenuSelectPlayerSettingsEntry;
@@ -110,5 +109,5 @@ extern s32 g_playerSettingsSlotNumberTranslations[];
 extern void Random_SetMenuChoiceResult(s32);
 
 extern struct ResidentEventHandlerEntry g_scrollingChoiceEventIds[];
-extern struct FieldRow g_scrollingChoiceEventKinds[];
+extern s32 g_scrollingChoiceEventKinds[][3];
 #endif

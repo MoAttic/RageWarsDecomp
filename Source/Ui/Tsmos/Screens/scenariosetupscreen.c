@@ -1206,10 +1206,10 @@ s32 ScenarioSetup_DispatchCatalogueEvent(void *widget, s32 eventId, s32 eventDat
         entry = &g_scenarioCatalogueEventHandlers;
         index = 0;
         do {
-            if (g_scenarioCatalogueEventIds[index].value == eventId) {
+            if (g_scenarioCatalogueEventIds[index][0] == eventId) {
                 actor = widget;
                 actor_kind = actor->resource;
-                table_kind = g_scenarioCatalogueEventActorKinds[index].value;
+                table_kind = g_scenarioCatalogueEventActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*entry)(widget, eventId, eventData0, eventData1, eventData2);
                 }

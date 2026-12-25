@@ -8,18 +8,6 @@ Source: `Include/Frontend/frontend.h`
 
 ## Data
 
-### struct FieldRow
-
-```c
-struct FieldRow
-```
-
-One 12 byte row of a frontend table that leads with a value word.
-
-Behavior:
-
-- Gives frontend code access to the leading value of each row in a field table.
-
 ### struct sm_font_char
 
 ```c
@@ -54,19 +42,7 @@ A menu widget node in the sibling and child tree of a frontend screen.
 
 Behavior:
 
-- Holds a widget's tree links, resource id, kind, flags, position, size, alpha and value, plus the cell grid fields used by grid widgets, which screen layout and input code read and update.
-
-### struct TextSpriteGlyphKey
-
-```c
-struct TextSpriteGlyphKey
-```
-
-Partial view of a text sprite whose only named field is the glyph key at offset 0x14.
-
-Behavior:
-
-- Lets the text renderer read the glyph key of a queued sprite.
+- Holds a widget's tree links, resource id, kind, flags, bounds, scale, four links, default action, handler and the cell grid used by grid widgets, which screen layout and input code read and update.
 
 ### struct StateFlags
 
@@ -80,30 +56,6 @@ Behavior:
 
 - Carries a state value with its flag bits for frontend screens that test or set them together.
 
-### struct StateFrontendUpdateOptionsPageExit
-
-```c
-struct StateFrontendUpdateOptionsPageExit
-```
-
-State record of the options page whose menu pointer sits at offset 0 and exit value at offset 0x20.
-
-Behavior:
-
-- Gives the options page update access to its menu and the value that decides how it exits.
-
-### struct ListScreenRecord
-
-```c
-struct ListScreenRecord
-```
-
-One player slot record of a list screen, 0x96 bytes with the active flag at 0x78 and the controller, character, costume and bot flag after it.
-
-Behavior:
-
-- Describes who occupies a player slot on the roster screens, so they can show the slot's controller, selected character and costume and whether it is a bot.
-
 ### struct FrontendTextureTimerEntry
 
 ```c
@@ -115,90 +67,6 @@ Use record of one cached menu texture or font, holding its id and whether it is 
 Behavior:
 
 - Lets the resource cache decide when an unused texture or font can be released.
-
-### struct Label
-
-```c
-struct Label
-```
-
-Partial view of a label widget whose only named field is the text pointer at offset 0x38.
-
-Behavior:
-
-- Lets frontend code read or replace the string a label widget shows.
-
-### struct RecordFrontendSetPreviewModel
-
-```c
-struct RecordFrontendSetPreviewModel
-```
-
-Partial view of a preview owner with a count at offset 0 and a model handle at offset 0x34.
-
-Behavior:
-
-- Lets the preview setup read how many previews are present and store the handle of the model it loaded.
-
-### struct HudStatusShared_MatchRules
-
-```c
-struct HudStatusShared_MatchRules
-```
-
-The match rule block of the shared settings, holding the time limit, hud visibility, team and squad scores, count rule, squads and markers.
-
-Behavior:
-
-- Tells the hud and results screens which rules the current match runs under and the scores kept for teams and squads.
-
-### struct Pair14
-
-```c
-struct Pair14
-```
-
-Partial view of a record holding two halfwords at offset 0x14.
-
-Behavior:
-
-- Lets frontend code read the first and second halfword of that pair.
-
-### struct List
-
-```c
-struct List
-```
-
-Partial view of a list widget that holds its visible size, maximum, cursor, scroll and minimum positions from offset 0x48.
-
-Behavior:
-
-- Gives menu input code the cursor and scroll state of a list, so it can move the selection within its visible window.
-
-### struct Status
-
-```c
-struct Status
-```
-
-Partial view of a 150 byte player slot status with the active flag at 0x78, the kind at 0x80 and the pending clear flag at 0x91.
-
-Behavior:
-
-- Tells frontend code whether a player slot is active, what kind it is and whether it is waiting to be cleared.
-
-### struct HudStatusShared_Settings
-
-```c
-struct HudStatusShared_Settings
-```
-
-The shared match settings: flags, selection, hud state, the eight player roster, language, match rules and the human won result.
-
-Behavior:
-
-- Carries the settings chosen on the frontend screens into the match and the outcome back out, and the hud and results screens read it.
 
 ## Functions
 
