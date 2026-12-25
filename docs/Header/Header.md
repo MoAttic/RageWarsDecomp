@@ -801,7 +801,6 @@ Page: [integerstate2c](../Include/Common/integerstate2c.md)
 - [integerstate2c struct Shared_Arg0](../Include/Common/integerstate2c.md#struct-shared_arg0): The navigation graph as object linking sees it.
 - [integerstate2c struct NavigationRawByteStorage](../Include/Common/integerstate2c.md#struct-navigationrawbytestorage): A byte window onto loaded navigation data.
 - [integerstate2c struct Shared_WeaponSlot](../Include/Common/integerstate2c.md#struct-shared_weaponslot): A level actor as object linking sees it.
-- [integerstate2c struct AiCharacterDefinition](../Include/Common/integerstate2c.md#struct-aicharacterdefinition): A character definition as the computer player reads it.
 - [integerstate2c struct AiConfig](../Include/Common/integerstate2c.md#struct-aiconfig): Timing settings of one computer player action.
 
 ## Include/Common/label.h
@@ -1076,7 +1075,6 @@ Page: [name](../Include/Common/name.md)
 
 Page: [navigation_actor_search_views](../Include/Common/navigation_actor_search_views.md)
 
-- [navigation_actor_search_views struct WeaponSelectionDefinition](../Include/Common/navigation_actor_search_views.md#struct-weaponselectiondefinition): A character definition as weapon selection reads it.
 - [navigation_actor_search_views struct PlayerWeaponsGetAmmoCapacity](../Include/Common/navigation_actor_search_views.md#struct-playerweaponsgetammocapacity): A player as the ammo capacity lookup sees it.
 - [navigation_actor_search_views struct PlayerViewRenderListNode](../Include/Common/navigation_actor_search_views.md#struct-playerviewrenderlistnode): A listed player as first person weapon drawing sees it.
 - [navigation_actor_search_views struct PlayerViewListNode](../Include/Common/navigation_actor_search_views.md#struct-playerviewlistnode): A listed player as third person drawing sees it.

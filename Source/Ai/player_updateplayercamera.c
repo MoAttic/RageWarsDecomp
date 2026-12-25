@@ -677,7 +677,7 @@ void Player_UpdateHealthRegeneration(Player *player) {
             player->health;
         return;
     }
-    regenValue = ((Character *)player->definition)->regeneration;
+    regenValue = ((Character *)player->definition)->healHealth;
     if (g_frontendScreenStatus.settings.local == 0) return;
     if (regenValue < g_movementHealthRegenerationSpeedThreshold) return;
     currentValue = player->health;

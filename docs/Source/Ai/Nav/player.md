@@ -412,7 +412,7 @@ Gives the character's engagement value adjusted for the player's difficulty.
 
 Behavior:
 
-- Multiplies definition->engagement by g_difficultyEngagementScale, then by g_difficultyEngagementDefaultMultiplier at difficulty 0 or g_difficultyEngagementOtherMultiplier at 2; difficulty 1 is unscaled. Any other difficulty is rewritten to 0 in the player profile and treated as 0.
+- Multiplies definition->accuracy by g_difficultyEngagementScale, then by g_difficultyEngagementDefaultMultiplier at difficulty 0 or g_difficultyEngagementOtherMultiplier at 2; difficulty 1 is unscaled. Any other difficulty is rewritten to 0 in the player profile and treated as 0.
 
 Parameters:
 
@@ -430,7 +430,7 @@ Gives the character's aggression adjusted for the player's difficulty.
 
 Behavior:
 
-- Multiplies definition->aggression by g_aiAggressionBaseScale, then by the easy scale at difficulty 0 or the hard scale at 2; difficulty 1 is unscaled. Any other difficulty is rewritten to 0 in the player profile and treated as 0.
+- Multiplies definition->aggressiveness by g_aiAggressionBaseScale, then by the easy scale at difficulty 0 or the hard scale at 2; difficulty 1 is unscaled. Any other difficulty is rewritten to 0 in the player profile and treated as 0.
 
 Parameters:
 
@@ -448,7 +448,7 @@ Gives the character's characterSetting value adjusted for the player's difficult
 
 Behavior:
 
-- Multiplies definition->characterSetting by g_aiCharacterSettingBaseScale, then by the easy scale at difficulty 0 or the hard scale at 2; difficulty 1 is unscaled. Any other difficulty is rewritten to 0 in the player profile and treated as 0.
+- Multiplies definition->evasiveness by g_aiCharacterSettingBaseScale, then by the easy scale at difficulty 0 or the hard scale at 2; difficulty 1 is unscaled. Any other difficulty is rewritten to 0 in the player profile and treated as 0.
 
 Parameters:
 
@@ -466,7 +466,7 @@ Gives the character's attack range value adjusted for the player's difficulty.
 
 Behavior:
 
-- Multiplies definition->attackRange by g_aiAttackRangeBaseScale, then by the easy scale at difficulty 0 or the hard scale at 2; difficulty 1 is unscaled. Any other difficulty is rewritten to 0 in the player profile and treated as 0.
+- Multiplies definition->awareness by g_aiAttackRangeBaseScale, then by the easy scale at difficulty 0 or the hard scale at 2; difficulty 1 is unscaled. Any other difficulty is rewritten to 0 in the player profile and treated as 0.
 
 Parameters:
 

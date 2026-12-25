@@ -102,7 +102,7 @@ No docblock yet.
 
 Behavior:
 
-- Character definition record behind a player's definition pointer: the common actor header, health and AI tuning, the starting items, preferred weapon slots, collision height, model scale and ammo capacities.
+- Character definition record behind a player's definition pointer: the common actor header, then the player intelligence settings named as in the retail CPlayerIntelligence_t record.
 
 ### struct Saved
 

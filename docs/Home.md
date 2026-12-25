@@ -121,7 +121,7 @@
   - [group](Include/Common/group.md): 1 type, 0 functions
   - [heap_arena](Include/Common/heap_arena.md): 5 types, 0 functions
   - [hud_effects](Include/Common/hud_effects.md): 14 types, 0 functions
-  - [integerstate2c](Include/Common/integerstate2c.md): 5 types, 0 functions
+  - [integerstate2c](Include/Common/integerstate2c.md): 4 types, 0 functions
   - [label](Include/Common/label.md): 1 type, 0 functions
   - [legacy_collision_actor](Include/Common/legacy_collision_actor.md): 4 types, 0 functions
   - [lens_flare](Include/Common/lens_flare.md): 3 types, 0 functions
@@ -156,7 +156,7 @@
   - [mtx](Include/Common/mtx.md): 1 type, 0 functions
   - [multiplayeroptions](Include/Common/multiplayeroptions.md): 6 types, 0 functions
   - [name](Include/Common/name.md): 9 types, 0 functions
-  - [navigation_actor_search_views](Include/Common/navigation_actor_search_views.md): 9 types, 0 functions
+  - [navigation_actor_search_views](Include/Common/navigation_actor_search_views.md): 8 types, 0 functions
   - [navigation_graph](Include/Common/navigation_graph.md): 5 types, 5 functions
   - [navigation_node_and_route_views](Include/Common/navigation_node_and_route_views.md): 2 types, 0 functions
   - [note_state](Include/Common/note_state.md): 2 types, 0 functions

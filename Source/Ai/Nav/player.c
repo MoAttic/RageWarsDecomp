@@ -978,7 +978,7 @@ int Scaled_IsSeekingPickup(AiController *object) {
 
 /**
  * Gives the character's engagement value adjusted for the player's difficulty.
- * @behavior Multiplies definition->engagement by g_difficultyEngagementScale, then by
+ * @behavior Multiplies definition->accuracy by g_difficultyEngagementScale, then by
  *    g_difficultyEngagementDefaultMultiplier at difficulty 0 or g_difficultyEngagementOtherMultiplier at 2;
  *    difficulty 1 is unscaled. Any other difficulty is rewritten to 0 in the player profile and treated as 0.
  * @param controller Controller to read. Its player, definition and profile MUST be valid.
@@ -987,14 +987,14 @@ int Scaled_IsSeekingPickup(AiController *object) {
 f32 Scaled_GetDifficultyEngagementAdjustment(AiController *controller)
 {
   Player *object;
-    AiCharacterDefinition *definition;
+    Character *definition;
   u8 state;
   f32 difficultyMultiplier;
   f32 engagementAdjustment;
   object = controller->player;
     definition = object->definition;
   state = object->profile->difficulty;
-  engagementAdjustment = definition->engagement;
+  engagementAdjustment = definition->accuracy;
   engagementAdjustment = engagementAdjustment * g_difficultyEngagementScale;
   switch (state)
   {
@@ -1022,7 +1022,7 @@ f32 Scaled_GetDifficultyEngagementAdjustment(AiController *controller)
 
 /**
  * Gives the character's aggression adjusted for the player's difficulty.
- * @behavior Multiplies definition->aggression by g_aiAggressionBaseScale, then by the easy scale at difficulty 0
+ * @behavior Multiplies definition->aggressiveness by g_aiAggressionBaseScale, then by the easy scale at difficulty 0
  *    or the hard scale at 2; difficulty 1 is unscaled. Any other difficulty is rewritten to 0 in the player
  *    profile and treated as 0.
  * @param controller Controller to read. Its player, definition and profile MUST be valid.
@@ -1032,12 +1032,12 @@ f32 Scaled_GetScaledAggression(AiController *controller) {
     f32 value;
     u8 difficulty;
     Player *player;
-    AiCharacterDefinition *definition;
+    Character *definition;
 
     player = controller->player;
     definition = player->definition;
     difficulty = player->profile->difficulty;
-    value = definition->aggression;
+    value = definition->aggressiveness;
     value *= g_aiAggressionBaseScale;
     switch (difficulty) {
     case 1:
@@ -1056,7 +1056,7 @@ f32 Scaled_GetScaledAggression(AiController *controller) {
 
 /**
  * Gives the character's characterSetting value adjusted for the player's difficulty.
- * @behavior Multiplies definition->characterSetting by g_aiCharacterSettingBaseScale, then by the easy scale at
+ * @behavior Multiplies definition->evasiveness by g_aiCharacterSettingBaseScale, then by the easy scale at
  *    difficulty 0 or the hard scale at 2; difficulty 1 is unscaled. Any other difficulty is rewritten to 0 in the
  *    player profile and treated as 0.
  * @param controller Controller to read. Its player, definition and profile MUST be valid.
@@ -1067,12 +1067,12 @@ f32 Scaled_ScaleCharacterSettingByDifficulty(AiController *controller) {
     f32 value;
     u8 difficulty;
     Player *player;
-    AiCharacterDefinition *definition;
+    Character *definition;
 
     player = controller->player;
     definition = player->definition;
     difficulty = player->profile->difficulty;
-    value = definition->characterSetting;
+    value = definition->evasiveness;
     value *= g_aiCharacterSettingBaseScale;
     switch (difficulty) {
     case 1:
@@ -1093,7 +1093,7 @@ done:
 
 /**
  * Gives the character's attack range value adjusted for the player's difficulty.
- * @behavior Multiplies definition->attackRange by g_aiAttackRangeBaseScale, then by the easy scale at difficulty
+ * @behavior Multiplies definition->awareness by g_aiAttackRangeBaseScale, then by the easy scale at difficulty
  *    0 or the hard scale at 2; difficulty 1 is unscaled. Any other difficulty is rewritten to 0 in the player
  *    profile and treated as 0.
  * @param controller Controller to read. Its player, definition and profile MUST be valid.
@@ -1104,12 +1104,12 @@ f32 Scaled_GetScaledAttackRange(AiController *controller) {
     f32 value;
     u8 difficulty;
     Player *player;
-    AiCharacterDefinition *definition;
+    Character *definition;
 
     player = controller->player;
     definition = player->definition;
     difficulty = player->profile->difficulty;
-    value = definition->attackRange;
+    value = definition->awareness;
     value *= g_aiAttackRangeBaseScale;
     switch (difficulty) {
     case 1:

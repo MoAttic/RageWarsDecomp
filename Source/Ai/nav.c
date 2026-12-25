@@ -2118,7 +2118,7 @@ void Nav_SelectAvailableWeapon(WeaponSelectBrain *brain, s32 *ammo) {
  */
 int Nav_SelectWeaponFromFirstAmmoGroup(void *controller) {
     WeaponSelectBrain *brain = controller;
-    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->brain.player->definition);
+    Character *definition = (Character *)(*(char * *)&brain->brain.player->definition);
     Nav_SelectAvailableWeapon(brain, definition->ammoGroups[0]);
     return 1;
 }
@@ -2131,7 +2131,7 @@ int Nav_SelectWeaponFromFirstAmmoGroup(void *controller) {
  */
 int Nav_SelectWeaponFromSecondAmmoGroup(void *controller) {
     WeaponSelectBrain *brain = controller;
-    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->brain.player->definition);
+    Character *definition = (Character *)(*(char * *)&brain->brain.player->definition);
     Nav_SelectAvailableWeapon(brain, definition->ammoGroups[1]);
     return 1;
 }
@@ -2144,7 +2144,7 @@ int Nav_SelectWeaponFromSecondAmmoGroup(void *controller) {
  */
 int Nav_SelectWeaponFromThirdAmmoGroup(void *controller) {
     WeaponSelectBrain *brain = controller;
-    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->brain.player->definition);
+    Character *definition = (Character *)(*(char * *)&brain->brain.player->definition);
     Nav_SelectAvailableWeapon(brain, definition->ammoGroups[2]);
     return 1;
 }
@@ -2157,7 +2157,7 @@ int Nav_SelectWeaponFromThirdAmmoGroup(void *controller) {
  */
 int Nav_SelectSecondAmmoGroupVariantOne(void *controller) {
     WeaponSelectBrain *brain = controller;
-    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->brain.player->definition);
+    Character *definition = (Character *)(*(char * *)&brain->brain.player->definition);
     Nav_SelectAvailableWeapon(brain, definition->ammoGroups[1]);
     return 1;
 }
@@ -2170,7 +2170,7 @@ int Nav_SelectSecondAmmoGroupVariantOne(void *controller) {
  */
 int Nav_SelectSecondAmmoGroupVariantTwo(void *controller) {
     WeaponSelectBrain *brain = controller;
-    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->brain.player->definition);
+    Character *definition = (Character *)(*(char * *)&brain->brain.player->definition);
     Nav_SelectAvailableWeapon(brain, definition->ammoGroups[1]);
     return 1;
 }

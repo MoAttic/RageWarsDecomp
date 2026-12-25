@@ -139,17 +139,6 @@ extern float g_linkedActorNodeDefaultCost;
 
 
 extern s32 Weapon_PickRandomArmedWeapon(void *player);
-/**
- * A character definition as weapon selection reads it.
- * @behavior Selection MUST take one of the three slot groups.
- */
-typedef struct WeaponSelectionDefinition {
-    /** Common definition header. @behavior MUST describe a character. */
-    ActorDefinitionHeader header;
-    u8 padBeforeAmmoGroups[0x74];
-    /** Preferred weapon slots, three groups of eight. @behavior A negative entry MUST be skipped. */
-    s32 ammoGroups[3][8]; /* 0x8C */
-} WeaponSelectionDefinition;
 
 struct PlayerWeaponsGetAmmoCapacity;
 /**

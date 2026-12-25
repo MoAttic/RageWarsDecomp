@@ -140,37 +140,55 @@ struct PlayerActionPhysics {
 };
 struct Profile;
 /**
- * @behavior Character definition record behind a player's definition pointer: the common actor header, health and AI tuning, the starting items, preferred weapon slots, collision height, model scale and ammo capacities.
+ * @behavior Character definition record behind a player's definition pointer: the common actor header, then the player intelligence settings named as in the retail CPlayerIntelligence_t record.
  */
 struct Character {
     /** Common definition header. @behavior Its kind, character id and flags MUST describe a character. */
     ActorDefinitionHeader header; /* 0x00 */
     /** Starting health. @behavior Spawning MUST shift it into health units. */
     s32 startHealth; /* 0x18 */
-    u8 pad1C[8];
+    /** Movement speed scale of the character. @behavior MUST match the intelligence record. */
+    f32 speedScaler; /* 0x1C */
+    /** Jump scale of the character. @behavior MUST match the intelligence record. */
+    f32 jumpScaler; /* 0x20 */
     /** Health regained over time. @behavior Regeneration MUST scale by it. */
-    f32 regeneration; /* 0x24 */
-    /** Aggression of a computer player. @behavior MUST be scaled by difficulty before use. */
-    f32 aggression; /* 0x28 */
-    /** Engagement of a computer player. @behavior MUST be scaled by difficulty before use. */
-    f32 engagement; /* 0x2C */
-    /** Attack range of a computer player. @behavior MUST be scaled by difficulty before use. */
-    f32 attackRange; /* 0x30 */
-    /** Character specific AI setting. @behavior MUST be scaled by difficulty before use. */
-    f32 characterSetting; /* 0x34 */
-    u8 pad38[0xC];
-    /** Resource flag bits. @behavior Resource loading MUST test them. */
-    u32 resourceFlagBits; /* 0x44 */
-    u8 pad48[4];
+    f32 healHealth; /* 0x24 */
+    /** Aggressiveness of a computer player. @behavior MUST be scaled by difficulty before use. */
+    f32 aggressiveness; /* 0x28 */
+    /** Accuracy of a computer player. @behavior MUST be scaled by difficulty before use. */
+    f32 accuracy; /* 0x2C */
+    /** Awareness of a computer player. @behavior MUST be scaled by difficulty before use. */
+    f32 awareness; /* 0x30 */
+    /** Evasiveness of a computer player. @behavior MUST be scaled by difficulty before use. */
+    f32 evasiveness; /* 0x34 */
+    /** Kill zone seeking of a computer player. @behavior MUST match the intelligence record. */
+    f32 seekKillZone; /* 0x38 */
+    /** Death zone avoidance of a computer player. @behavior MUST match the intelligence record. */
+    f32 avoidDeathZone; /* 0x3C */
+    /** Comfort at close attack range. @behavior MUST match the intelligence record. */
+    f32 closeAttackComfort; /* 0x40 */
+    union {
+        /** Comfort at medium attack range. @behavior MUST match the intelligence record. */
+        f32 mediumAttackComfort;
+        /** The same word read as flag bits from a model record. @behavior Sequence starts MUST test them. */
+        u32 resourceFlagBits;
+    }; /* 0x44 */
+    /** Comfort at far attack range. @behavior MUST match the intelligence record. */
+    f32 farAttackComfort; /* 0x48 */
     /** Item ids the character starts with. @behavior Ids from 1219 up MUST name weapons. */
     s32 loadout[8]; /* 0x4C */
-    u8 pad6C[0x20];
-    /** Preferred weapon slots, three groups of eight. @behavior A negative entry MUST be skipped. */
+    /** Accuracy with each listed weapon. @behavior MUST follow the order of loadout. */
+    f32 weaponAccuracy[8]; /* 0x6C */
+    /** Preferred weapon slots for close, medium and far range. @behavior A negative entry MUST be skipped. */
     s32 ammoGroups[3][8]; /* 0x8C */
-    u8 padEC[8];
+    /** Collision radius of the character. @behavior MUST match the intelligence record. */
+    f32 collisionRadius; /* 0xEC */
+    /** Collision radius against walls. @behavior MUST match the intelligence record. */
+    f32 collisionWallRadius; /* 0xF0 */
     /** Height of the character. @behavior View and ceiling checks MUST scale from it. */
     f32 height; /* 0xF4 */
-    u8 padF8[4];
+    /** Collision height once dead. @behavior MUST match the intelligence record. */
+    f32 collisionDeadHeight; /* 0xF8 */
     /** Model scale on x. @behavior Spawning MUST copy it to the actor. */
     f32 scaleX; /* 0xFC */
     /** Model scale on y. @behavior Spawning MUST copy it to the actor. */

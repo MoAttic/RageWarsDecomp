@@ -44,18 +44,6 @@ Behavior:
 
 - Linking MUST match the actor type or model against the point.
 
-### struct AiCharacterDefinition
-
-```c
-struct AiCharacterDefinition
-```
-
-A character definition as the computer player reads it.
-
-Behavior:
-
-- Difficulty scaling MUST start from these character values.
-
 ### struct AiConfig
 
 ```c

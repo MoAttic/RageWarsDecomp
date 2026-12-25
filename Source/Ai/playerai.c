@@ -1109,7 +1109,7 @@ void Player_ResetPlayerWeapons(struct Player *player) {
     s32 j;
     s32 actionSlot;
     struct WeaponInfo *weaponInfo;
-    AiCharacterDefinition *definition;
+    Character *definition;
     for (i = 6; i >= 0; i--) {
         player->ammo[i] = 0;
     }

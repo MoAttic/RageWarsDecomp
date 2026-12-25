@@ -159,31 +159,6 @@ extern float g_actionBurstPrimaryAngleLimit;
 
 #include "Common/ai_behaviour_types.h"
 /**
- * A character definition as the computer player reads it.
- * @behavior Difficulty scaling MUST start from these character values.
- */
-typedef struct AiCharacterDefinition {
-    /** Common definition header. @behavior MUST describe a character. */
-    ActorDefinitionHeader header;
-    /** Starting health. @behavior Spawning MUST shift it into health units. */
-    s32 startHealth; /* 0x18 */
-    u8 padBeforeAggression[0xc];
-    /** Aggression. @behavior MUST be scaled by difficulty before use. */
-    f32 aggression; /* 0x28 */
-    /** Engagement. @behavior MUST be scaled by difficulty before use. */
-    f32 engagement; /* 0x2C */
-    /** Attack range. @behavior MUST be scaled by difficulty before use. */
-    f32 attackRange; /* 0x30 */
-    /** Character specific setting. @behavior MUST be scaled by difficulty before use. */
-    f32 characterSetting; /* 0x34 */
-    u8 padBeforeResourceFlags[0xc];
-    /** Resource flag bits. @behavior Resource loading MAY test them. */
-    u32 resourceFlagBits; /* 0x44 */
-    u8 padBeforeLoadout[4];
-    /** Starting weapon item ids. @behavior The second entry's low half MUST name the starting weapon. */
-    u32 loadout[4]; /* 0x4C */
-} AiCharacterDefinition;
-/**
  * Timing settings of one computer player action.
  * @behavior Each roll MUST add a spread share to its base.
  */

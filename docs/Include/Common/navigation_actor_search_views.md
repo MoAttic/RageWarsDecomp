@@ -8,18 +8,6 @@ Source: `Include/Common/navigation_actor_search_views.h`
 
 ## Data
 
-### struct WeaponSelectionDefinition
-
-```c
-struct WeaponSelectionDefinition
-```
-
-A character definition as weapon selection reads it.
-
-Behavior:
-
-- Selection MUST take one of the three slot groups.
-
 ### struct PlayerWeaponsGetAmmoCapacity
 
 ```c
