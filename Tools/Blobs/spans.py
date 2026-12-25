@@ -1,4 +1,4 @@
-"""The ledger every decoder writes to: verified spans, bytes that were met but not read, and padding."""
+"""The ledger every decoder writes to: verified spans and the bytes that no decoder reads."""
 
 from __future__ import annotations
 
@@ -41,9 +41,17 @@ class Ledger:
         self.spans.append(Span(start, end, name, kind))
 
     def skip(self, start: int, end: int, name: str, why: str) -> None:
-        """Record bytes that no decoder reads. They are never credited, not even as padding."""
+        """Record bytes that no decoder reads. They are never credited."""
         if start < end:
             self.unread.append(Span(start, end, name, why))
+
+
+def aligned(rom: bytes, base: int, start: int, again: bytes) -> bytes:
+    """`again` with the zeros that bring its end to a multiple of 8 bytes from `base`, where a bank aligns its next
+    part. The bytes stay as they are when the image holds anything but zeros there."""
+    pad = bytes(-(start + len(again) - base) % 8)
+    at = start + len(again)
+    return again + pad if rom[at : at + len(pad)] == pad else again
 
 
 def uncovered(taken: list[tuple[int, int]], low: int, high: int) -> list[tuple[int, int]]:
@@ -66,18 +74,16 @@ def check_disjoint(spans: list[Span], owned: list[tuple[int, int]]) -> None:
         last = span
 
 
-def credit_padding(ledger: Ledger, owned: list[tuple[int, int]]) -> None:
-    """Credit each gap that is zero from end to end. The gap at the image end may close with the 0xFF fill of the
-    unwritten cartridge. A gap with any other byte is recorded as unread."""
-    rom = ledger.rom
+def skip_gaps(ledger: Ledger, owned: list[tuple[int, int]]) -> None:
+    """Record every range that no decoder met as unread, and say what it holds. Fill that no decoder reads earns nothing,
+    whether it is zeros or the 0xFF of the unwritten cartridge."""
     taken = owned + [(s.start, s.end) for s in ledger.spans + ledger.unread]
-    for start, end in uncovered(taken, 0, len(rom)):
-        zeros = end - start - len(rom[start:end].lstrip(b"\0"))
-        rest = end - start - zeros
-        if rest and (end != len(rom) or rom.count(b"\xff", start + zeros, end) != rest):
-            ledger.skip(start, end, f"gap.{start:x}", "no reader")
-            continue
-        if zeros:
-            ledger.credit(start, bytes(zeros), f"padding.{start:x}", "padding")
-        if rest:
-            ledger.credit(start + zeros, b"\xff" * rest, f"fill.{start + zeros:x}", "padding")
+    for start, end in uncovered(taken, 0, len(ledger.rom)):
+        body = ledger.rom[start:end]
+        if not any(body):
+            why = "zero fill"
+        elif not body.lstrip(b"\0").strip(b"\xff"):
+            why = "zero and unwritten cartridge fill"
+        else:
+            why = "no reader"
+        ledger.skip(start, end, f"gap.{start:x}", why)

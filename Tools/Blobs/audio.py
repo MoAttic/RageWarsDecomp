@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from itertools import pairwise
 
 from . import tree
-from .spans import Ledger, need
+from .spans import Ledger, aligned, need
 
 POINTER_BASE = 0x800000
 FRAME = 9
@@ -307,7 +307,8 @@ def walk_audio(
         start = samples[0] + at
         need(start + size <= samples[1], f"sample {at:#x} is outside the sample file")
         name = f"audio.sample.{start:x}"
-        ledger.credit(start, reader.read(rom[start : start + size], wave, name), name, "audio")
+        again = reader.read(rom[start : start + size], wave, name)
+        ledger.credit(start, aligned(rom, samples[0], start, again), name, "audio")
     groups, music = tree.children(ledger, *cues, "audio.cues", 2)
     tree.walk(ledger, *groups, "audio.cues.0", "audio")
     ids, files = tree.children(ledger, *music, "audio.music", 2)

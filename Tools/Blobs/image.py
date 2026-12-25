@@ -10,7 +10,7 @@ from __future__ import annotations
 import struct
 
 from . import archive, audio, rnc, sndebug, tree
-from .spans import BlobError, Ledger, check_disjoint, credit_padding, need, uncovered
+from .spans import BlobError, Ledger, check_disjoint, need, skip_gaps, uncovered
 
 ARCHIVE = 0x200000
 BANKS = struct.Struct(">8I")
@@ -63,6 +63,6 @@ def decode(rom: bytes, owned: list[tuple[int, int]], samples: audio.Samples) -> 
     for name, (start, end) in zip(RESOURCES, parts, strict=True):
         tree.walk(ledger, start, end, name, name)
     walk_leftovers(ledger, owned, ARCHIVE)
-    credit_padding(ledger, owned)
+    skip_gaps(ledger, owned)
     check_disjoint(ledger.spans, owned)
     return ledger

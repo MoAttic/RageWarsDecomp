@@ -15,7 +15,7 @@ from pathlib import Path
 
 from Tools.Blobs import __main__ as command
 from Tools.Blobs import archive, audio, image, records, rnc, sndebug, tree
-from Tools.Blobs.spans import BlobError, Ledger, Span, check_disjoint, credit_padding, uncovered
+from Tools.Blobs.spans import BlobError, Ledger, Span, aligned, check_disjoint, skip_gaps, uncovered
 
 FLAT = [4] * 16
 BOOK = ((0,) * 8 + (2048,) + (0,) * 7, (0,) * 8 + (1024,) * 8)
@@ -82,22 +82,19 @@ class LedgerTest(unittest.TestCase):
         with self.assertRaises(BlobError):
             check_disjoint([Span(0, 4, "a", "k")], [(3, 8)])
 
-    def test_padding_is_zero_from_end_to_end(self):
+    def test_fill_that_no_decoder_reads_is_unread(self):
         ledger = Ledger(b"A" + bytes(3) + b"B" + b"\0\1\0" + b"C" + bytes(2) + b"\xff" * 2)
-        credit_padding(ledger, [(0, 1), (4, 5), (8, 9)])
-        self.assertEqual([(s.start, s.end) for s in ledger.spans], [(1, 4), (9, 11), (11, 13)])
-        self.assertEqual([(s.start, s.end) for s in ledger.unread], [(5, 8)])
+        skip_gaps(ledger, [(0, 1), (4, 5), (8, 9)])
+        self.assertEqual(ledger.spans, [])
+        self.assertEqual(
+            [(s.start, s.end, s.kind) for s in ledger.unread],
+            [(1, 4, "zero fill"), (5, 8, "no reader"), (9, 13, "zero and unwritten cartridge fill")],
+        )
 
-    def test_unwritten_fill_counts_only_at_the_image_end(self):
-        ledger = Ledger(b"A" + b"\xff" * 4 + b"B")
-        credit_padding(ledger, [(0, 1), (5, 6)])
-        self.assertEqual((ledger.spans, total(ledger.unread)), ([], 4))
-
-    def test_unread_zeros_are_not_padding(self):
-        ledger = Ledger(bytes(8))
-        ledger.skip(0, 4, "record", "no reader")
-        credit_padding(ledger, [])
-        self.assertEqual([(s.start, s.end) for s in ledger.spans], [(4, 8)])
+    def test_alignment_is_zeros_up_to_a_multiple_of_8_from_the_base(self):
+        rom = b"ab" + b"XYZ" + bytes(5) + b"N"
+        self.assertEqual(aligned(rom, 2, 2, b"XYZ"), b"XYZ" + bytes(5))
+        self.assertEqual(aligned(flip(rom, 6), 2, 2, b"XYZ"), b"XYZ")
 
 
 class RncTest(unittest.TestCase):
@@ -298,7 +295,7 @@ class ArchiveTest(unittest.TestCase):
         ledger = Ledger(b"##" + data)
         self.assertEqual(archive.walk_archive(ledger, 2), len(data) + 2)
         check_disjoint(ledger.spans, [])
-        self.assertEqual(total(ledger.spans), len(data) - 4)  # less the alignment of the pixel section
+        self.assertEqual(total(ledger.spans), len(data))
 
     def test_bad_records_are_refused(self):
         data, words = make_archive()
@@ -406,7 +403,7 @@ class ImageTest(unittest.TestCase):
         self.assertIn(Span(0x1104, 0x1104 + len(stream1()), "stream.1104", "stream"), ledger.spans)
         reasons = {s.name: s.end - s.start for s in ledger.unread}
         self.assertEqual(reasons.pop("audio.music.0.unset"), 2)
-        self.assertEqual(len(reasons), 1, reasons)  # the leftover gap that holds `??`
+        self.assertEqual(reasons.pop(f"gap.{len(rom) - 96:x}"), 96)  # the zeros and 0xFF after the last bank
 
     def test_a_damaged_leftover_stream_earns_nothing(self):
         rom = flip(make_image(), 0x1104 + 20)

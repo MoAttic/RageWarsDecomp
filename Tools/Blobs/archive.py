@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import struct
 
-from .spans import Ledger, need
+from .spans import Ledger, aligned, need
 
 SECTIONS = ("image", "font", "palette", "glyph", "language", "string", "page", "node", "pixel", "bitmap")
 HEAD = struct.Struct(">21I")
@@ -87,7 +87,8 @@ class Archive:
             self.ledger.credit(start, pixels(body, depth, stride, colors), name, "image")
             if colors:
                 start, body = self.part("pixel", shades, 2 * colors)
-                self.ledger.credit(start, palette(body), f"{name}.palette", "image")
+                again = aligned(self.rom, self.sections["pixel"][0], start, palette(body))
+                self.ledger.credit(start, again, f"{name}.palette", "image")
 
     def fonts(self) -> None:
         shades = self.rows("palette", struct.Struct(">I"))
