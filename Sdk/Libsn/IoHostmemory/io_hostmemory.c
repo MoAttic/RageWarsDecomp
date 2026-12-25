@@ -334,33 +334,37 @@ s32 Libsn_SendHostCommand(s32 command, s32 firstArgument, s32 secondArgument, s3
     } while (Libsn_ReadPortWord(0xB1FFFFE0) != 0);
     return Libsn_ReadPortWord(0xB1FFFFDC);
 }
+
+/**
+ * Serves host requests for ever: moves the request buffer, runs the monitor command and replies.
+ */
 void Libsn_RunHostRequestThread(void) {
-    ControllerRequest *request;
+    HostRequest *request;
     for (;;) {
         osRecvMesg(&g_libsnHostRequestQueue, (OSMesg *)&request, 1);
-        if (request->status != 0 && request->reserved == 1) {
+        if (request->length != 0 && request->isWrite == 1) {
             if (request->command & 0x80000000) {
                 g_staticDataRegionStart = 0;
             }
-            Libsn_WritePortBufferWithDma(0xB1FF0000, (u8 *)request->header, request->status);
+            Libsn_WritePortBufferWithDma(0xB1FF0000, (u8 *)request->buffer, request->length);
             if (request->command & 0x80000000) {
                 g_staticDataRegionStart = 1;
             }
         }
         osRecvMesg(&g_libsnHostEventQueue, 0, 0);
-        Libsn_WritePortWord(0xB1FFFFE4, request->argument0);
-        Libsn_WritePortWord(0xB1FFFFE8, request->argument1);
-        Libsn_WritePortWord(0xB1FFFFEC, request->argument2);
+        Libsn_WritePortWord(0xB1FFFFE4, request->firstArgument);
+        Libsn_WritePortWord(0xB1FFFFE8, request->secondArgument);
+        Libsn_WritePortWord(0xB1FFFFEC, request->thirdArgument);
         Libsn_WritePortWord(0xB1FFFFD8, 0x01010101);
         Libsn_WritePortWord(0xB1FFFFE0, (u16)request->command);
         osRecvMesg(&g_libsnHostEventQueue, 0, 1);
-        if (request->status != 0 && request->reserved == 0) {
+        if (request->length != 0 && request->isWrite == 0) {
             s32 length = Libsn_ReadPortWord(0xB1FFFFDC);
             if (length != 0) {
                 if (request->command & 0x80000000) {
                     g_staticDataRegionStart = 0;
                 }
-                Libsn_ReadPortBufferWithDma(0xB1FF0000, (u8 *)request->header, length);
+                Libsn_ReadPortBufferWithDma(0xB1FF0000, (u8 *)request->buffer, length);
                 if (request->command & 0x80000000) {
                     g_staticDataRegionStart = 1;
                 }
@@ -382,35 +386,47 @@ s32 Libsn_InitializePollingHost(void)
     Libsn_RestoreInterruptEnable(previous);
     return result;
 }
+
+/**
+ * Starts the host request thread and asks the host to initialise.
+ * @return the reply of the host
+ */
 void *Libsn_InitializeQueuedHost(void) {
-    ControllerRequest request;
+    HostRequest request;
     ControllerResponse response;
     g_libsnHostTransportMode = 2;
     Libsn_InitializeHostRequestThread(0xFF);
-    request.status = 0;
+    request.length = 0;
     request.command = 0x80000101;
-    request.argument0 = 0;
-    request.argument1 = 0;
-    request.argument2 = 0;
+    request.firstArgument = 0;
+    request.secondArgument = 0;
+    request.thirdArgument = 0;
     request.reply = &g_libsnHostReplyQueue;
     osSendMesg(&g_libsnHostRequestQueue, &request, 1);
     osRecvMesg(&g_libsnHostReplyQueue, &response.message, 1);
     return response.message;
 }
+
+/**
+ * Sends a string to the host with command 0x202, through the thread or by polling.
+ * @param buffer NUL terminated string
+ * @param argument command argument
+ * @return the reply of the host, sign extended from 16 bits if negative
+ */
 u32 Libsn_SendHostStringRequest(u8 *buffer, s32 argument) {
-    ControllerRequest request;
+    HostRequest request;
     ControllerResponse response;
     s32 length;
     s32 saved;
     length = Libsn_MeasureTerminatedString(buffer);
     if (g_libsnHostTransportMode == 2) {
-        request.status = length;
-        request.argument0 = length;
-        request.header = (u32)buffer;
-        request.reserved = 1;
+        request.length = length;
+        request.firstArgument = length;
+        request.buffer = (u32)buffer;
+        request.isWrite = 1;
         request.command = 0x80000202;
-        request.argument1 = argument;
-        request.argument2 = 0;
+        request.secondArgument = argument;
+        request.thirdArgument = 0;
         request.reply = &g_libsnHostReplyQueue;
         osSendMesg(&g_libsnHostRequestQueue, &request, 1);
         osRecvMesg(&g_libsnHostReplyQueue, &response.message, 1);
@@ -429,20 +445,27 @@ u32 Libsn_SendHostStringRequest(u8 *buffer, s32 argument) {
     }
     return response.status;
 }
+
+/**
+ * Sends a name and its flags to the host with command 0x303.
+ * @param name NUL terminated name
+ * @param flags command argument
+ * @return the reply of the host, sign extended from 16 bits if negative
+ */
 s32 Libsn_SendHostNameFlags(u8 *name, u32 flags) {
-    ControllerRequest request;
+    HostRequest request;
     ControllerResponse response;
     s32 length;
     s32 saved;
     length = Libsn_MeasureTerminatedString(name);
     if (g_libsnHostTransportMode == 2) {
-        request.status = length;
-        request.argument0 = length;
-        request.header = (u32)name;
-        request.reserved = 1;
+        request.length = length;
+        request.firstArgument = length;
+        request.buffer = (u32)name;
+        request.isWrite = 1;
         request.command = 0x80000303;
-        request.argument1 = flags;
-        request.argument2 = 0;
+        request.secondArgument = flags;
+        request.thirdArgument = 0;
         request.reply = &g_libsnHostReplyQueue;
         osSendMesg(&g_libsnHostRequestQueue, &request, 1);
         osRecvMesg(&g_libsnHostReplyQueue, &response.message, 1);
@@ -461,16 +484,22 @@ s32 Libsn_SendHostNameFlags(u8 *name, u32 flags) {
     }
     return response.status;
 }
+
+/**
+ * Sends command 0x404 with one argument to the host.
+ * @param argument command argument
+ * @return the reply of the host, sign extended from 16 bits if negative
+ */
 s32 Libsn_SendHostScalarRequest(s32 argument) {
-    ControllerRequest request;
+    HostRequest request;
     ControllerResponse response;
     s32 saved;
     if (g_libsnHostTransportMode == 2) {
-        request.argument0 = argument;
-        request.status = 0;
+        request.firstArgument = argument;
+        request.length = 0;
         request.command = 0x80000404;
-        request.argument1 = 0;
-        request.argument2 = 0;
+        request.secondArgument = 0;
+        request.thirdArgument = 0;
         request.reply = &g_libsnHostReplyQueue;
         osSendMesg(&g_libsnHostRequestQueue, &request, 1);
         osRecvMesg(&g_libsnHostReplyQueue, &response.message, 1);
@@ -487,8 +516,16 @@ s32 Libsn_SendHostScalarRequest(s32 argument) {
     }
     return response.status;
 }
+
+/**
+ * Reads from a host channel with command 0x505 in blocks of up to 0x8000 bytes.
+ * @param channel host channel
+ * @param destination receives the data
+ * @param remaining bytes wanted
+ * @return the bytes read
+ */
 s32 Libsn_ReadHostChannel(s32 channel, u8 *destination, u32 remaining) {
-    ControllerRequest request;
+    HostRequest request;
     ControllerResponse response;
     s32 total = 0;
     s32 saved;
@@ -499,13 +536,13 @@ s32 Libsn_ReadHostChannel(s32 channel, u8 *destination, u32 remaining) {
             if (chunk > 0x8000) {
                 chunk = 0x8000;
             }
-            request.header = (u32)destination;
-            request.status = 1;
-            request.reserved = 0;
+            request.buffer = (u32)destination;
+            request.length = 1;
+            request.isWrite = 0;
             request.command = 0x80000505;
-            request.argument0 = channel;
-            request.argument1 = chunk;
-            request.argument2 = 0;
+            request.firstArgument = channel;
+            request.secondArgument = chunk;
+            request.thirdArgument = 0;
             request.reply = &g_libsnHostReplyQueue;
             osSendMesg(&g_libsnHostRequestQueue, &request, 1);
             osRecvMesg(&g_libsnHostReplyQueue, &response.message, 1);
@@ -536,8 +573,16 @@ s32 Libsn_ReadHostChannel(s32 channel, u8 *destination, u32 remaining) {
     }
     return total;
 }
+
+/**
+ * Writes to a host channel with command 0x606 in blocks of up to 0x8000 bytes.
+ * @param channel host channel
+ * @param source the data to send
+ * @param remaining bytes to send
+ * @return the bytes written
+ */
 s32 Libsn_WriteHostChannel(s32 channel, u8 *source, u32 remaining) {
-    ControllerRequest request;
+    HostRequest request;
     ControllerResponse response;
     s32 total = 0;
     s32 saved;
@@ -546,13 +591,13 @@ s32 Libsn_WriteHostChannel(s32 channel, u8 *source, u32 remaining) {
         while (remaining != 0) {
             chunk = remaining;
             if (chunk > 0x8000) chunk = 0x8000;
-            request.header = (u32)source;
-            request.status = chunk;
-            request.reserved = 1;
+            request.buffer = (u32)source;
+            request.length = chunk;
+            request.isWrite = 1;
             request.command = 0x80000606;
-            request.argument0 = channel;
-            request.argument1 = chunk;
-            request.argument2 = 0;
+            request.firstArgument = channel;
+            request.secondArgument = chunk;
+            request.thirdArgument = 0;
             request.reply = &g_libsnHostReplyQueue;
             osSendMesg(&g_libsnHostRequestQueue, &request, 1);
             osRecvMesg(&g_libsnHostReplyQueue, &response.message, 1);
@@ -577,16 +622,24 @@ s32 Libsn_WriteHostChannel(s32 channel, u8 *source, u32 remaining) {
     }
     return total;
 }
+
+/**
+ * Sends command 0x707 with three arguments to the host.
+ * @param firstArgument first command argument
+ * @param secondArgument second command argument
+ * @param thirdArgument third command argument
+ * @return the reply of the host
+ */
 s32 Libsn_SendHostTripleRequest(s32 firstArgument, u32 secondArgument, s32 thirdArgument) {
-    ControllerRequest request;
+    HostRequest request;
     ControllerResponse response;
     s32 saved;
     if (g_libsnHostTransportMode == 2) {
-        request.argument0 = firstArgument;
-        request.status = 0;
+        request.firstArgument = firstArgument;
+        request.length = 0;
         request.command = 0x80000707;
-        request.argument1 = secondArgument;
-        request.argument2 = thirdArgument;
+        request.secondArgument = secondArgument;
+        request.thirdArgument = thirdArgument;
         request.reply = &g_libsnHostReplyQueue;
         osSendMesg(&g_libsnHostRequestQueue, &request, 1);
         osRecvMesg(&g_libsnHostReplyQueue, &response.message, 1);
