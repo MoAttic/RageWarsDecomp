@@ -130,12 +130,12 @@ class TreeTest(unittest.TestCase):
         rows = struct.pack(">2I", 4, 3) + b"AAAABBBBCCCC" + bytes(4)
         odd = b"\xff\xfe\xfd\xfc" * 2
         slack = stream1() + b"\1"
-        root = make_directory([rows, odd, b"TWO WORDS".ljust(16, b"\0"), slack])
+        root = make_directory([rows, odd, b"TWO WORDS".ljust(16, b"\0"), slack, struct.pack(">2I", 0, 0)])
         ledger = Ledger(b"head" + root)
         tree.walk(ledger, 4, 4 + len(root), "r", "k")
         kinds = {s.name: s.kind for s in ledger.spans}
-        self.assertEqual(kinds, {"r": "directory", "r/0": "k", "r/2": "text", "r/3": "k"})
-        self.assertEqual({s.name: s.end - s.start for s in ledger.unread}, {"r/1": 8, "r/3.slack": 1})
+        self.assertEqual(kinds, {"r": "directory", "r/2": "text", "r/3": "k", "r/4": "k"})
+        self.assertEqual({s.name: s.end - s.start for s in ledger.unread}, {"r/0": len(rows), "r/1": 8, "r/3.slack": 1})
         self.assertEqual(total(ledger.spans + ledger.unread), len(root))
 
     def test_a_stream_counts_with_its_alignment_zeros(self):
@@ -161,6 +161,64 @@ class TreeTest(unittest.TestCase):
     def test_no_table(self):
         for stride, count, rest in ((4, 1, b"AAAA\0\0\0\1"), (0, 3, b""), (1 << 20, 0, b"")):
             self.assertIsNone(tree.table(struct.pack(">2I", stride, count) + rest))
+
+
+def make_table(stride, rows):
+    data = struct.pack(">2I", stride, len(rows)) + b"".join(rows)
+    return data.ljust(tree.align8(len(data)), b"\0")
+
+
+class TableTest(unittest.TestCase):
+    ENTRY = struct.pack(">4i8x32s2f3I", 0, 1, 601, 8, b"Map01".ljust(32, b"\0"), 1.0, 2.2, 0, 0, 0xFF00)
+    CASES = (
+        ("audio.cues.0/0", 4, struct.pack(">i", 256)),
+        ("audio.cues.0/2/3/1", 24, struct.pack(">2h2bH3h2b3h2x", 3, 0, 80, 100, 4, 0, -1, 0, 2, -2, -386, 0, 0)),
+        ("audio.cues.0/3", 12, struct.pack(">3H2h2x", 0xC000, 0x3E99, 0x3F73, 2, 0)),
+        ("audio.cues.0/4", 12, struct.pack(">3H2h2x", 0xC3C1, 0xC461, 0xC4E1, 60, 0)),
+        ("audio.cues.0/5", 12, struct.pack(">3H2h2x", 0x4280, 0x4294, 0x4294, 256, 0)),
+        ("audio.music.ids", 4, struct.pack(">i", 50)),
+        ("model/7/0/1", 4, struct.pack(">i", 2000)),
+        ("cinema/0", 76, ENTRY),
+        ("cinema/1/0/0/0", 12, struct.pack(">3f", 1.5, -2.0, 3.0)),
+        ("cinema/1/0/0/1", 4, struct.pack(">f", 0.5)),
+        ("cinema/1/3", 8, struct.pack(">2f", 75.0, 0.25)),
+    )
+
+    def walk(self, name, data):
+        ledger = Ledger(data)
+        tree.walk(ledger, 0, len(data), name, "k")
+        return [(s.start, s.end) for s in ledger.spans], [(s.start, s.end) for s in ledger.unread]
+
+    def test_rows_count_with_their_zero_gaps(self):
+        for name, stride, row in self.CASES:
+            data = make_table(stride, [row, row])
+            with self.subTest(name):
+                self.assertEqual(len(row), stride)
+                self.assertEqual(self.walk(name, data), ([(0, len(data))], []))
+
+    def test_bytes_that_are_no_field_stay_unread(self):
+        voice = self.CASES[1][2]
+        for name, stride, row, unread in (
+            ("audio.cues.0/2/0/1", 24, voice[:22] + b"B\0", (30, 32)),
+            ("audio.cues.0/3", 12, self.CASES[2][2][:10] + b"\2\0", (18, 20)),
+            ("cinema/0", 76, self.ENTRY[:16] + b"\1" + self.ENTRY[17:], (24, 32)),
+            ("cinema/0", 76, self.ENTRY[:40] + b"junk" + self.ENTRY[44:], (38, 64)),
+        ):
+            data = make_table(stride, [row])
+            with self.subTest(name, unread=unread):
+                spans, left = self.walk(name, data)
+                self.assertEqual(left, [unread])
+                self.assertEqual(spans, [x for x in ((0, unread[0]), (unread[1], len(data))) if x[0] < x[1]])
+
+    def test_a_table_needs_its_name_and_its_stride(self):
+        for name, stride, row in (("other", 4, bytes(4)), ("audio.cues.0/0", 8, bytes(8)), ("cinema/0", 4, bytes(4))):
+            data = make_table(stride, [b"\1" + row[1:]])
+            with self.subTest(name, stride=stride):
+                self.assertEqual(self.walk(name, data), ([], [(0, len(data))]))
+
+    def test_the_hold_flags_of_a_clip_are_a_record(self):
+        data = struct.pack(">2i", 0, 1)
+        self.assertEqual(self.walk("cinema/1/0/0/4", data), ([(0, 8)], []))
 
 
 class RecordTest(unittest.TestCase):
@@ -268,8 +326,8 @@ def make_archive():
     """One 4 bit image, one font of one style, two languages and one page of two nodes."""
     pixel = bytes([0x01] * 16) + struct.pack(">2H", 0xF801, 0x07C1) + bytes(4)
     glyphs = [(0, 0, 8, 1, 5)] + [(0, 8, 0, 0, 0)] * 95
-    root = struct.pack(">19I", 0, 0, 76, 1 << 16 | 2, *range(15))
-    child = struct.pack(">11I", 0, 0, 0, 2 << 16 | 1, *range(7))
+    root = archive.NODES[2].pack(0, 0, 76, 1, 2, 255, 8, *range(6), 1.0, 1.0, 0, *range(11))
+    child = archive.NODES[1].pack(0, 0, 0, 2, 1, 128, 8, *range(6), 2.0, 0.5, 1)
     parts = [
         struct.pack(">2I6H2I", 0, 0, 4, 9, 2, 2, 0, 0, 0, 16),
         struct.pack(">2I6H3I", 0, 0, 2, 8, 8, 1, 0, 0, 0, 0, 8),
@@ -302,6 +360,7 @@ class ArchiveTest(unittest.TestCase):
         starts = [words[2 * i] for i in (0, 1, 3, 4, 6, 7, 8)]
         image_at, font_at, glyph_at, language_at, page_at, node_at, pixel_at = starts
         cases = {
+            "node padding": node_at + 17,
             "section": 4, "image depth": image_at + 9, "font style": font_at + 15, "glyph": glyph_at + 5,
             "language": language_at + 11, "count": language_at + 15, "page": page_at + 7, "node type": node_at + 15,
             "node link": node_at + 11, "pixel": pixel_at,

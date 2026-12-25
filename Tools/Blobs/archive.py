@@ -18,8 +18,19 @@ GLYPH = struct.Struct(">2H2BH")
 PAGE = struct.Struct(">3I")
 GLYPHS = 96
 ROW_PIXELS = {4: 16, 8: 8, 16: 4}  # pixels of one 8 byte row unit, by depth
-NODE_HEAD = 11  # words of the common part of a page node: three links, id and type, flags, box, scale
-NODES = {1: 44, 2: 76, 3: 48, 4: 60, 6: 60, 8: 56, 9: 68}  # node size by type, 2 is the root
+# A page node is the common widget header and the fields of its type. The header is the three tree links, id and type,
+# alpha, flags, the rectangle, the draw offset, the scale and the switch that applies it (struct Layout).
+NODE_HEAD = "3I2HBxH6h2fi"
+NODE_TAILS = {
+    1: "",  # a group
+    2: "7i4B",  # the root (struct MenuWidget): four link words, screen, handler, cells and the grid size
+    3: "i",  # an image: its index
+    4: "6BHiI",  # a text (struct TextWidget): three font and style pairs, alignment, string id and literal
+    6: "4I",  # a gradient: one ARGB color per corner
+    8: "3I",  # a choice (struct DraftWidget): the normal, selected and disabled children
+    9: "6i",  # a widget drawn by a callback (struct MenuWidget): four link words, screen and handler
+}
+NODES = {kind: struct.Struct(">" + NODE_HEAD + tail) for kind, tail in NODE_TAILS.items()}
 
 
 def pixels(data: bytes, depth: int, stride: int, colors: int) -> bytes:
@@ -149,20 +160,20 @@ class Archive:
 
 
 def page_nodes(body: bytes, offset: int, name: str) -> bytes:
-    """The nodes of a page written back. They fill the page by their type sizes, the root comes first and alone, and
-    each parent, next and child link is zero or another node of the page."""
-    nodes: dict[int, tuple[int, ...]] = {}
+    """The nodes of a page read into the fields of their types and written back. They fill the page by their type sizes,
+    the root comes first and alone, and each parent, next and child link is zero or another node of the page."""
+    nodes: dict[int, tuple[int, tuple[float, ...]]] = {}
     at = 0
     while at < len(body):
-        need(at + 4 * NODE_HEAD <= len(body), f"{name}: a node is cut")
-        kind = struct.unpack_from(">I", body, at + 12)[0] & 0xFFFF
+        need(at + 16 <= len(body), f"{name}: a node is cut")
+        kind = struct.unpack_from(">H", body, at + 14)[0]
         need(kind in NODES and (kind == 2) == (at == 0), f"{name}: node type {kind} at {at:#x}")
-        need(at + NODES[kind] <= len(body), f"{name}: a node is cut")
-        nodes[at] = struct.unpack_from(f">{NODES[kind] // 4}I", body, at)
-        at += NODES[kind]
-    for words in nodes.values():
-        need(all(not x or x - offset in nodes for x in words[:3]), f"{name}: a link leaves the page")
-    return b"".join(struct.pack(f">{len(words)}I", *words) for words in nodes.values())
+        need(at + NODES[kind].size <= len(body), f"{name}: a node is cut")
+        nodes[at] = kind, NODES[kind].unpack_from(body, at)
+        at += NODES[kind].size
+    for _kind, fields in nodes.values():
+        need(all(not x or x - offset in nodes for x in fields[:3]), f"{name}: a link leaves the page")
+    return b"".join(NODES[kind].pack(*fields) for kind, fields in nodes.values())
 
 
 def walk_archive(ledger: Ledger, base: int) -> int:

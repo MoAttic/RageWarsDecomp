@@ -2,8 +2,8 @@
 
 A directory is a count, `count + 1` offsets and zeros up to the next 8 bytes, where its first child starts. The last
 offset is the end of the directory. A table is a stride, a count and that many records, with zeros up to the next 8
-bytes. A single record of a known struct is read by `records`. A leaf of any other shape is recorded as unread and earns
-nothing.
+bytes. The rows of a table and a single record of a known struct are read by `records`. A leaf of any other shape, and a
+table whose rows have no known struct, is recorded as unread and earns nothing.
 """
 
 from __future__ import annotations
@@ -49,8 +49,20 @@ def table(data: bytes) -> tuple[int, list[bytes]] | None:
     return stride, [data[at : at + stride] for at in range(8, end, stride or 1)]
 
 
-def write_table(stride: int, rows: list[bytes], size: int) -> bytes:
-    return (struct.pack(">II", stride, len(rows)) + b"".join(rows)).ljust(size, b"\0")
+def walk_table(ledger: Ledger, start: int, end: int, name: str, kind: str, stride: int, rows: list[bytes]) -> None:
+    """Credit the table header and each row read into the fields of its struct. A table with rows of no known struct
+    earns nothing."""
+    layout = records.find_row(name, stride)
+    if rows and layout is None:
+        ledger.skip(start, end, name, "table without a row reader")
+        return
+    pieces = [(0, struct.pack(">II", stride, len(rows)))]
+    for index in range(len(rows)):
+        at = 8 + index * stride
+        assert layout is not None
+        pieces += [(at + offset, again) for offset, again in layout.read(ledger.rom, start + at)]
+        pieces.append((at + stride, b""))  # a gap ends with its row
+    records.credit(ledger, start, end, name, kind, pieces)
 
 
 def text(data: bytes) -> str | None:
@@ -76,7 +88,7 @@ def walk(ledger: Ledger, start: int, end: int, name: str, kind: str) -> None:
         return
     layout = records.find(name, len(data))
     if layout is not None:
-        records.credit(ledger, start, end, name, kind, layout)
+        records.credit(ledger, start, end, name, kind, layout.read(ledger.rom, start))
         return
     offsets = directory(data)
     if offsets is not None:
@@ -86,7 +98,7 @@ def walk(ledger: Ledger, start: int, end: int, name: str, kind: str) -> None:
         return
     rows = table(data)
     if rows is not None:
-        ledger.credit(start, write_table(*rows, len(data)), name, kind)
+        walk_table(ledger, start, end, name, kind, *rows)
         return
     string = text(data)
     if string is not None:
