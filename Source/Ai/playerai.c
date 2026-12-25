@@ -336,7 +336,7 @@ void Player_PostKillMessages(Shared_ReactionPlayer *killer, Shared_ReactionPlaye
     nextMessage(&victim->messageNext);
 }
 
-/* TurretPlayerRelation, interaction and score views used to select reactions and record statistics. */
+/* Interaction and score records used to select reactions and record statistics. */
 
 /* Selects and records a player's reaction to an interaction. */
 

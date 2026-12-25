@@ -7,6 +7,8 @@
 #include "Engine/scene_drawtransitioncoloroverlay.h"
 #include "Particle/ghot_dispatchattachmenteffects_data.h"
 #include "Common/animationtriggerdefinition.h"
+#include "Common/results.h"
+#include "Common/session_state.h"
 #include "types.h"
 #include "Common/world.h"
 #include "Engine/actor_state_bits.h"
@@ -100,11 +102,11 @@ static __inline__ s32 spawnBlocked(void) {
  * @return 1 when the spawn is allowed, otherwise 0.
  */
 static __inline__ s32 available(s32 id) {
-    SpawnDispatchActor *actor;
+    SceneEffect *actor;
     if (id == 2127) {
         actor = g_spawnedActorList.head;
         while (actor) {
-            if (*actor->definition == 4) {
+            if (actor->actor.definition->kind == 4) {
                 return 0;
             }
             actor = actor->next;
@@ -122,14 +124,14 @@ static __inline__ s32 available(s32 id) {
  * @return 1 when the choice is allowed, otherwise 0.
  */
 static __inline__ s32 availableChoice(s32 id) {
-    SpawnDispatchActor *actor;
+    SceneEffect *actor;
     if (id != 2127) {
         id = 1;
         goto done;
     }
     actor = g_spawnedActorList.head;
     while (actor) {
-        if (*actor->definition == 4) {
+        if (actor->actor.definition->kind == 4) {
             return id = 0;
         }
         actor = actor->next;
@@ -164,9 +166,9 @@ static __inline__ s32 copySpawnId(s32 id) {
  * @param owner The spawner's state record.
  * @param world Passed as the effect owner word.
  */
-static __inline__ void spawn(SpawnDispatchObject *object, s32 id,
+static __inline__ void spawn(LevelActor *object, s32 id,
         CVector3 position, SpawnDispatchOwner *owner, void *world) {
-    SpawnDispatchActor *actor;
+    SceneEffect *actor;
     id = copySpawnId(id);
     if (id == 3031 && g_gameSettings.counters.m_bCTFOn && spawnBlocked()) {
         return;
@@ -178,11 +180,11 @@ static __inline__ void spawn(SpawnDispatchObject *object, s32 id,
         }
     }
     actor = SetN64_SpawnModelEffect(&g_modelEffectPool, &owner->motion.animation, id,
-        object->rotation, position, (s32)world, 0);
+        object->position1, position, (s32)world, 0);
     if (actor) {
-        actor->state = 0;
+        actor->actor.collisionEnabled = 0;
         owner->motion.remainingCount--;
-        Barrel_SpawnActorEffect(actor, 285, actor->position, 0);
+        Barrel_SpawnActorEffect(actor, 285, *(Triple *)&actor->actor.position0, 0);
     }
 }
 
@@ -197,9 +199,9 @@ static __inline__ void spawn(SpawnDispatchObject *object, s32 id,
  * @param world Passed as the effect owner word.
  * @param position Spawn position.
  */
-static __inline__ void spawnSelected(SpawnDispatchObject *object, SpawnDispatchOwner *owner, s32 id,
+static __inline__ void spawnSelected(LevelActor *object, SpawnDispatchOwner *owner, s32 id,
         void *world, CVector3 position) {
-    SpawnDispatchActor *actor;
+    SceneEffect *actor;
     if (id == 3031 && g_gameSettings.counters.m_bCTFOn && spawnBlocked()) {
         return;
     }
@@ -210,11 +212,11 @@ static __inline__ void spawnSelected(SpawnDispatchObject *object, SpawnDispatchO
         }
     }
     actor = SetN64_SpawnModelEffect(&g_modelEffectPool, &owner->motion.animation, id,
-        object->rotation, position, (s32)world, 0);
+        object->position1, position, (s32)world, 0);
     if (actor) {
-        actor->state = 0;
+        actor->actor.collisionEnabled = 0;
         owner->motion.remainingCount--;
-        Barrel_SpawnActorEffect(actor, 285, actor->position, 0);
+        Barrel_SpawnActorEffect(actor, 285, *(Triple *)&actor->actor.position0, 0);
     }
 }
 
@@ -231,10 +233,10 @@ static __inline__ void spawnSelected(SpawnDispatchObject *object, SpawnDispatchO
  * @param entry Actor definition pointer, passed as the count argument.
  * @param world Passed as the effect owner word.
  */
-static __inline__ void spawnParticles(SpawnDispatchObject *object, SpawnDispatchOwner *owner,
+static __inline__ void spawnParticles(LevelActor *object, SpawnDispatchOwner *owner,
         CVector3 position, CVector3 velocity, s32 type, s32 *entry, void *world) {
     if (Animpool_SpawnSceneEffect(&g_sceneEffectPool, type, 0, (s32)entry, (s32)world, position,
-            object->scale, object->rotation, velocity, &owner->motion.animation)) {
+            object->yaw, object->position1, velocity, &owner->motion.animation)) {
         owner->motion.remainingCount--;
     }
 }
@@ -249,10 +251,10 @@ static __inline__ void spawnParticles(SpawnDispatchObject *object, SpawnDispatch
  * @param position Spawn position.
  * @param count Effect group id, passed as the `kind` argument.
  */
-static __inline__ void spawnGroup(SpawnDispatchObject *object, SpawnDispatchOwner *owner,
+static __inline__ void spawnGroup(LevelActor *object, SpawnDispatchOwner *owner,
         CVector3 position, s32 count) {
     owner->motion.remainingCount -= Particle_SpawnEffectGroup((EffectSystem *)g_actorParticleEffectSystem, object, object, &owner->motion.animation,
-            0, count, object->rotation, object->motion, position, 0, -1, 0);
+            0, count, object->position1, object->rotation, position, 0, -1, 0);
 }
 
 
@@ -265,7 +267,7 @@ const u32 k_spawnaiConstants[2] = {
 
 /**
  * Spawns what a spawner's definition selects: a model, a scene effect, a particle group or a weighted pickup.
- * @behavior Raises the spawn height to the floor when `object->world` is set. Kind 0 reads the definition named by
+ * @behavior Raises the spawn height to the floor when the actor stands in a region. Kind 0 reads the definition named by
  * `selector`: type 8 spawns its model if id 2127 rules allow; types 1 to 7, 9 and 10 spawn a scene effect. Kind 1
  * spawns a particle group. Kind 2 draws up to three candidates for definition flags 0x20, 0x40 and 0x80: from fixed
  * tables when `g_gameSettings.local` is nonzero, else filtered by the first player's ammo room and health below
@@ -275,7 +277,7 @@ const u32 k_spawnaiConstants[2] = {
  * @param owner The spawner's state record.
  * @hazard `Lists_ChooseWeightedEntry` takes a modulus by the table's total weight without a zero check.
  */
-void SpawnAI_DispatchSpawnChoice(SpawnDispatchObject *object, SpawnDispatchOwner *owner) {
+void SpawnAI_DispatchSpawnChoice(LevelActor *object, SpawnDispatchOwner *owner) {
     CVector3 position;
     CVector3 velocity;
     WeightedTable picker;
@@ -284,18 +286,18 @@ void SpawnAI_DispatchSpawnChoice(SpawnDispatchObject *object, SpawnDispatchOwner
     SpawnDefinition *definition;
     s32 *entry;
     SpawnChoice *choice;
-    SpawnDispatchActor *actor;
+    SceneEffect *actor;
     s32 first, second;
     s32 third;
     s32 id;
     s32 context;
     f32 height;
 
-    definition = &object->definition->spawn;
-    position = object->position;
-    world = object->world;
+    definition = &((ActorActionDescriptor *)object->definition)->info;
+    position = object->position0;
+    world = object->modelIds;
     if (world) {
-        height = Region_GetPolygonHeight(world, object->position.x, object->position.z);
+        height = Region_GetPolygonHeight(world, object->position0.x, object->position0.z);
         if (position.y < height) {
             position.y = height;
         }
@@ -327,7 +329,7 @@ void SpawnAI_DispatchSpawnChoice(SpawnDispatchObject *object, SpawnDispatchOwner
         first = -1;
         second = -1;
         third = -1;
-        if (((SpawnDispatchConfig *)&g_gameSettings)->enabled) {
+        if (((Settings580 *)&g_gameSettings)->allowed) {
             if (definition->flags & 0x20) {
                 first = (s16)Lists_ChooseWeightedEntry((s16 *)spawnTable1());
             }
@@ -423,7 +425,7 @@ void SpawnAI_InitializeActorDispatch(void *levelActor, void *actorMotionState) {
  * Arms a spawner with its first random delay and its spawn budget.
  * @behavior When definition flag 0x10 is set and `g_gameSettings.local` is 0 or `mode1E` is not 1, only clears
  * actor flag 0x100. Otherwise sets the delay to a random value between `k_spawnActionMinimumDelay` and
- * `k_spawnActionMaximumDelay`, zeroes the live count (`timer`), sets the remaining spawn count (`duration`) from
+ * `k_spawnActionMaximumDelay`, zeroes the live count (`timer`), sets the remaining spawn count (`finiteTotal`) from
  * the definition, clears actor flag 0x2000 for type 1604 or definition flag 8, and requests state 0.
  * @param actor Spawner actor.
  * @param action The actor's state record.
@@ -431,14 +433,14 @@ void SpawnAI_InitializeActorDispatch(void *levelActor, void *actorMotionState) {
  * every flag 0x10 spawner that gets that far has `mode1E` equal to 1.
  */
 void SpawnAI_InitializeActionDelay(LevelActor *actor, Action *action) {
-    ActionInfo *info = &((ActorActionDescriptor *)actor->definition)->info;
+    SpawnDefinition *info = &((ActorActionDescriptor *)actor->definition)->info;
     if ((info->flags & 0x10) && (g_gameSettings.local == 0 || g_gameSettings.mode1E != 1)) {
         actor->flags &= ~0x100;
         return;
     }
     action->motion.speed = Graphu64_RandomBetween(k_spawnActionMinimumDelay, k_spawnActionMaximumDelay);
     action->motion.animation = 0;
-    action->motion.remainingCount = info->duration;
+    action->motion.remainingCount = info->finiteTotal;
     if (actor->type == 1604 || (info->flags & 8)) actor->flags &= ~0x2000;
     Actor_RequestActorState(actor, action, 0);
     if (!(info->flags & 0x10) || g_gameSettings.mode1E == 1) return;

@@ -15,7 +15,7 @@ None.
 ### Device_RespondToActivation
 
 ```c
-void Device_RespondToActivation(Obj54E0 *actor, void *responseContext);
+void Device_RespondToActivation(LevelActor *actor, void *responseContext);
 ```
 
 Pointer hazard: The definition pointer is not NULL checked.

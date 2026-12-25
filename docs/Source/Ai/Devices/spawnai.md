@@ -181,7 +181,7 @@ Returns: `id` unchanged.
 ### spawn
 
 ```c
-static __inline__ void spawn(SpawnDispatchObject *object, s32 id, CVector3 position, SpawnDispatchOwner *owner, void *world);
+static __inline__ void spawn(LevelActor *object, s32 id, CVector3 position, SpawnDispatchOwner *owner, void *world);
 ```
 
 Spawns one model effect for a spawner and charges it against the spawner's budget.
@@ -201,7 +201,7 @@ Parameters:
 ### spawnSelected
 
 ```c
-static __inline__ void spawnSelected(SpawnDispatchObject *object, SpawnDispatchOwner *owner, s32 id, void *world, CVector3 position);
+static __inline__ void spawnSelected(LevelActor *object, SpawnDispatchOwner *owner, s32 id, void *world, CVector3 position);
 ```
 
 Spawns the pickup chosen by the weighted draw and charges it against the spawner's budget.
@@ -221,7 +221,7 @@ Parameters:
 ### spawnParticles
 
 ```c
-static __inline__ void spawnParticles(SpawnDispatchObject *object, SpawnDispatchOwner *owner, CVector3 position, CVector3 velocity, s32 type, s32 *entry, void *world);
+static __inline__ void spawnParticles(LevelActor *object, SpawnDispatchOwner *owner, CVector3 position, CVector3 velocity, s32 type, s32 *entry, void *world);
 ```
 
 Spawns one scene effect for a spawner and charges it against the spawner's budget.
@@ -243,7 +243,7 @@ Parameters:
 ### spawnGroup
 
 ```c
-static __inline__ void spawnGroup(SpawnDispatchObject *object, SpawnDispatchOwner *owner, CVector3 position, s32 count);
+static __inline__ void spawnGroup(LevelActor *object, SpawnDispatchOwner *owner, CVector3 position, s32 count);
 ```
 
 Spawns a particle group for a spawner and charges each particle against the spawner's budget.
@@ -262,7 +262,7 @@ Parameters:
 ### SpawnAI_DispatchSpawnChoice
 
 ```c
-void SpawnAI_DispatchSpawnChoice(SpawnDispatchObject *object, SpawnDispatchOwner *owner);
+void SpawnAI_DispatchSpawnChoice(LevelActor *object, SpawnDispatchOwner *owner);
 ```
 
 Pointer hazard: `Lists_ChooseWeightedEntry` takes a modulus by the table's total weight without a zero check.
@@ -271,7 +271,7 @@ Spawns what a spawner's definition selects: a model, a scene effect, a particle 
 
 Behavior:
 
-- Raises the spawn height to the floor when `object->world` is set. Kind 0 reads the definition named by `selector`: type 8 spawns its model if id 2127 rules allow; types 1 to 7, 9 and 10 spawn a scene effect. Kind 1 spawns a particle group. Kind 2 draws up to three candidates for definition flags 0x20, 0x40 and 0x80: from fixed tables when `g_gameSettings.local` is nonzero, else filtered by the first player's ammo room and health below 25600. It then draws one with equal weight and spawns it. It does nothing with no candidate, no player, or another kind.
+- Raises the spawn height to the floor when the actor stands in a region. Kind 0 reads the definition named by `selector`: type 8 spawns its model if id 2127 rules allow; types 1 to 7, 9 and 10 spawn a scene effect. Kind 1 spawns a particle group. Kind 2 draws up to three candidates for definition flags 0x20, 0x40 and 0x80: from fixed tables when `g_gameSettings.local` is nonzero, else filtered by the first player's ammo room and health below 25600. It then draws one with equal weight and spawns it. It does nothing with no candidate, no player, or another kind.
 
 Parameters:
 
@@ -305,7 +305,7 @@ Arms a spawner with its first random delay and its spawn budget.
 
 Behavior:
 
-- When definition flag 0x10 is set and `g_gameSettings.local` is 0 or `mode1E` is not 1, only clears actor flag 0x100. Otherwise sets the delay to a random value between `k_spawnActionMinimumDelay` and `k_spawnActionMaximumDelay`, zeroes the live count (`timer`), sets the remaining spawn count (`duration`) from the definition, clears actor flag 0x2000 for type 1604 or definition flag 8, and requests state 0.
+- When definition flag 0x10 is set and `g_gameSettings.local` is 0 or `mode1E` is not 1, only clears actor flag 0x100. Otherwise sets the delay to a random value between `k_spawnActionMinimumDelay` and `k_spawnActionMaximumDelay`, zeroes the live count (`timer`), sets the remaining spawn count (`finiteTotal`) from the definition, clears actor flag 0x2000 for type 1604 or definition flag 8, and requests state 0.
 
 Parameters:
 
@@ -335,6 +335,6 @@ Parameters:
 
 ## Related
 
-- Uses: [animationtriggerdefinition](../../../Include/Common/animationtriggerdefinition.md), [breakable_hits](../../../Include/Common/breakable_hits.md), [world](../../../Include/Common/world.md), [types](../../../Include/types.md), [gregion](../../Engine/gregion.md), [Source/Engine/session](../../Engine/session.md)
+- Uses: [animationtriggerdefinition](../../../Include/Common/animationtriggerdefinition.md), [breakable_hits](../../../Include/Common/breakable_hits.md), [Include/Common/results](../../../Include/Common/results.md), [session_state](../../../Include/Common/session_state.md), [world](../../../Include/Common/world.md), [types](../../../Include/types.md), [gregion](../../Engine/gregion.md), [Source/Engine/session](../../Engine/session.md)
 - Used By: none
 - Related Blobs: none

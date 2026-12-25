@@ -79,7 +79,7 @@
   - [alsequenceplayer](Include/Common/alsequenceplayer.md): 0 types, 1 function
   - [animation](Include/Common/animation.md): 3 types, 0 functions
   - [animation_pool](Include/Common/animation_pool.md): 5 types, 0 functions
-  - [animationtriggerdefinition](Include/Common/animationtriggerdefinition.md): 32 types, 0 functions
+  - [animationtriggerdefinition](Include/Common/animationtriggerdefinition.md): 21 types, 0 functions
   - [approachlocation](Include/Common/approachlocation.md): 0 types, 1 function
   - [archive_chunk_images](Include/Common/archive_chunk_images.md): 7 types, 0 functions
   - [argb_color](Include/Common/argb_color.md): 1 type, 0 functions
@@ -90,7 +90,7 @@
   - [audio_voice_allocation](Include/Common/audio_voice_allocation.md): 3 types, 0 functions
   - [box_contact](Include/Common/box_contact.md): 7 types, 0 functions
   - [brain](Include/Common/brain.md): 2 types, 0 functions
-  - [breakable_hits](Include/Common/breakable_hits.md): 2 types, 0 functions
+  - [breakable_hits](Include/Common/breakable_hits.md): 3 types, 0 functions
   - [callback](Include/Common/callback.md): 4 types, 0 functions
   - [camera_shake](Include/Common/camera_shake.md): 2 types, 0 functions
   - [cartridgereadworker](Include/Common/cartridgereadworker.md): 8 types, 0 functions

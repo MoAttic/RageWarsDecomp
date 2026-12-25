@@ -398,10 +398,9 @@ Page: [animation_pool](../Include/Common/animation_pool.md)
 
 Page: [animationtriggerdefinition](../Include/Common/animationtriggerdefinition.md)
 
-- [animationtriggerdefinition struct AnimationTriggerDefinition](../Include/Common/animationtriggerdefinition.md#struct-animationtriggerdefinition): Trigger settings of an actor: flags, animation ids and delay bounds.
-- [animationtriggerdefinition struct AnimationTriggerResource](../Include/Common/animationtriggerdefinition.md#struct-animationtriggerresource): An actor definition that wraps an animation trigger.
-- [animationtriggerdefinition struct ActionInfo](../Include/Common/animationtriggerdefinition.md#struct-actioninfo): Action settings of an actor definition.
-- [animationtriggerdefinition struct Damage](../Include/Common/animationtriggerdefinition.md#struct-damage): Damage stages of an actor definition.
+- [animationtriggerdefinition struct Half54E0](../Include/Common/animationtriggerdefinition.md#struct-half54e0): A sound word split in halves, 0x54E0 layout.
+- [animationtriggerdefinition struct Word54E0](../Include/Common/animationtriggerdefinition.md#struct-word54e0): A sound word read whole or in halves, 0x54E0 layout.
+- [animationtriggerdefinition struct Damage](../Include/Common/animationtriggerdefinition.md#struct-damage): Destructible settings of an actor definition: health, activation and death effects and damage stages.
 - [animationtriggerdefinition struct Health](../Include/Common/animationtriggerdefinition.md#struct-health): Health words of an actor motion state.
 - [animationtriggerdefinition struct Hit](../Include/Common/animationtriggerdefinition.md#struct-hit): A hit delivered to an actor.
 - [animationtriggerdefinition struct Action](../Include/Common/animationtriggerdefinition.md#struct-action): The motion state as a timed action uses it.
@@ -410,26 +409,16 @@ Page: [animationtriggerdefinition](../Include/Common/animationtriggerdefinition.
 - [animationtriggerdefinition struct Descriptor](../Include/Common/animationtriggerdefinition.md#struct-descriptor): An actor definition as damage handling reads it.
 - [animationtriggerdefinition struct Damageable](../Include/Common/animationtriggerdefinition.md#struct-damageable): A level actor that takes damage.
 - [animationtriggerdefinition struct Cell](../Include/Common/animationtriggerdefinition.md#struct-cell): The motion state as trigger range tests see it.
-- [animationtriggerdefinition struct Access_s32_40](../Include/Common/animationtriggerdefinition.md#struct-access_s32_40): An actor definition as its value word is read.
-- [animationtriggerdefinition struct ActorActionDescriptor](../Include/Common/animationtriggerdefinition.md#struct-actoractiondescriptor): An actor definition as timed action setup reads it.
 - [animationtriggerdefinition struct Half5324](../Include/Common/animationtriggerdefinition.md#struct-half5324): A sound word split in halves, 0x5324 layout.
 - [animationtriggerdefinition struct Word5324](../Include/Common/animationtriggerdefinition.md#struct-word5324): A sound word read whole or in halves, 0x5324 layout.
-- [animationtriggerdefinition struct Rec5324](../Include/Common/animationtriggerdefinition.md#struct-rec5324): Activation settings in the 0x5324 layout.
-- [animationtriggerdefinition struct Hold5324](../Include/Common/animationtriggerdefinition.md#struct-hold5324): An actor definition that carries the 0x5324 settings.
+- [animationtriggerdefinition struct Rec5324](../Include/Common/animationtriggerdefinition.md#struct-rec5324): Activation settings: the head of the destructible settings.
+- [animationtriggerdefinition struct Hold5324](../Include/Common/animationtriggerdefinition.md#struct-hold5324): An actor definition that carries the activation settings.
+- [animationtriggerdefinition struct Access_s32_40](../Include/Common/animationtriggerdefinition.md#struct-access_s32_40): An actor definition as its value word is read.
 - [animationtriggerdefinition struct Pos5324](../Include/Common/animationtriggerdefinition.md#struct-pos5324): An actor position as a vector or three words, 0x5324 layout.
 - [animationtriggerdefinition struct Obj5324](../Include/Common/animationtriggerdefinition.md#struct-obj5324): A level actor as the 0x5324 activation reads it.
-- [animationtriggerdefinition struct Half54E0](../Include/Common/animationtriggerdefinition.md#struct-half54e0): A sound word split in halves, 0x54E0 layout.
-- [animationtriggerdefinition struct Word54E0](../Include/Common/animationtriggerdefinition.md#struct-word54e0): A sound word read whole or in halves, 0x54E0 layout.
-- [animationtriggerdefinition struct Rec54E0](../Include/Common/animationtriggerdefinition.md#struct-rec54e0): Activation settings in the 0x54E0 layout.
-- [animationtriggerdefinition struct Hold54E0](../Include/Common/animationtriggerdefinition.md#struct-hold54e0): An actor definition that carries the 0x54E0 settings.
-- [animationtriggerdefinition struct Pos54E0](../Include/Common/animationtriggerdefinition.md#struct-pos54e0): An actor position as a vector or three words, 0x54E0 layout.
-- [animationtriggerdefinition struct Obj54E0](../Include/Common/animationtriggerdefinition.md#struct-obj54e0): A level actor as the 0x54E0 activation reads it.
-- [animationtriggerdefinition struct SpawnDefinition](../Include/Common/animationtriggerdefinition.md#struct-spawndefinition): What a spawner creates.
-- [animationtriggerdefinition struct SpawnDispatchDefinition](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchdefinition): A spawner definition with its spawn settings.
-- [animationtriggerdefinition struct SpawnDispatchActor](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchactor): A spawned level actor and its list link.
-- [animationtriggerdefinition struct SpawnDispatchObject](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchobject): A spawner level actor.
+- [animationtriggerdefinition struct SpawnDefinition](../Include/Common/animationtriggerdefinition.md#struct-spawndefinition): Generator settings of a spawner: what it creates, how many and how often.
+- [animationtriggerdefinition struct ActorActionDescriptor](../Include/Common/animationtriggerdefinition.md#struct-actoractiondescriptor): A spawner definition with its generator settings.
 - [animationtriggerdefinition struct SpawnDispatchOwner](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchowner): The motion state as spawners and damageable actors install their handlers.
-- [animationtriggerdefinition struct SpawnDispatchConfig](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchconfig): Game settings as spawn dispatch reads them.
 
 ## Include/Common/approachlocation.h
 
@@ -527,6 +516,7 @@ Page: [brain](../Include/Common/brain.md)
 Page: [breakable_hits](../Include/Common/breakable_hits.md)
 
 - [breakable_hits struct BreakableHitContext](../Include/Common/breakable_hits.md#struct-breakablehitcontext): The level actor as hit handling reads it, with its team ids and hit counters.
+- [breakable_hits struct IntelligenceHead](../Include/Common/breakable_hits.md#struct-intelligencehead): The leading words of an intelligence record, ahead of its type settings.
 - [breakable_hits struct BreakableDefinition](../Include/Common/breakable_hits.md#struct-breakabledefinition): Definition of an action actor: the intelligence record head and its action settings.
 
 ## Include/Common/callback.h

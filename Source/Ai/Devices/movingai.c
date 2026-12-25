@@ -5,6 +5,7 @@
 #include "Ai/Player/player_getammocapacity.h"
 #include "Particle/ghot_dispatchattachmenteffects_data.h"
 #include "Common/animationtriggerdefinition.h"
+#include "Common/results.h"
 #include "types.h"
 #include "Common/world.h"
 #include "Engine/actor_state_bits.h"
@@ -25,7 +26,7 @@
 
 /**
  * Picks the random wait before a triggered spawner next fires.
- * @behavior Stores a random value between the definition's `delayMinimum` and `delayMaximum` in the state delay
+ * @behavior Stores a random value between the definition's `intervalMinimum` and `intervalMaximum` in the state delay
  * (`speed`). When `g_gameSettings.local` is nonzero and the session option `sessionOptionResetMode` is `n >= 3`,
  * replaces it with `delay * k_triggerDelayPercentScale * (100 - (n - 2) * 25)`.
  * @param levelActor Actor whose definition is read.
@@ -36,8 +37,8 @@
 void MovingAI_ChooseTriggerDelay(void *levelActor, void *actorMotionState) {
     LevelActor *actor = levelActor;
     ActorMotionState *motion = actorMotionState;
-    AnimationTriggerResource *resource;
-    AnimationTriggerDefinition *base;
+    ActorActionDescriptor *resource;
+    SpawnDefinition *base;
     Shared_Game *game;
     f32 result;
     s32 count;
@@ -46,8 +47,8 @@ void MovingAI_ChooseTriggerDelay(void *levelActor, void *actorMotionState) {
     f32 scaled;
 
     resource = (void *)actor->definition;
-    base = &resource->trigger;
-    result = Graphu64_RandomBetween(base->delayMinimum, base->delayMaximum);
+    base = &resource->info;
+    result = Graphu64_RandomBetween(base->intervalMinimum, base->intervalMaximum);
     motion->speed = result;
     game = &g_gameSettings;
     if (game->local != 0) {
@@ -67,8 +68,8 @@ void MovingAI_ChooseTriggerDelay(void *levelActor, void *actorMotionState) {
 
 /**
  * Fires a triggered spawner once its wait has elapsed and it is allowed to spawn.
- * @behavior Zeroes the state timer and returns when the spawn kind (`enabled`) is 0 and either id field is -1,
- * when the live spawn count (`motionState->animation`) equals the definition's `animation` limit, or when
+ * @behavior Zeroes the state timer and returns when the generator `kind` is 0 and either id field is -1,
+ * when the live spawn count (`motionState->animation`) equals the definition's `maxActive` limit, or when
  * definition flag 2 and actor flag 0x200 are both set. Returns without touching the timer when definition flag 1
  * is clear and `remainingCount` is not above 0. Otherwise requests state 1 once the timer reaches the delay
  * (`speed`).
@@ -76,24 +77,24 @@ void MovingAI_ChooseTriggerDelay(void *levelActor, void *actorMotionState) {
  * @param motionState The actor's state record.
  */
 void MovingAI_UpdateTriggerDelay(LevelActor *actor, ActorMotionState *motionState) {
-    AnimationTriggerResource *definition;
-    AnimationTriggerDefinition *triggerDefinition;
+    ActorActionDescriptor *definition;
+    SpawnDefinition *triggerDefinition;
     s32 flags;
     s32 interactionGuard;
 
     definition = (void *)actor->definition;
-    triggerDefinition = &definition->trigger;
-    if (triggerDefinition->enabled == 0) {
-        if (triggerDefinition->firstAnimation == -1) {
+    triggerDefinition = &definition->info;
+    if (triggerDefinition->kind == 0) {
+        if (triggerDefinition->id == -1) {
             motionState->timer = 0.0f;
             return;
         }
-        if (triggerDefinition->secondAnimation == -1) {
+        if (triggerDefinition->selector == -1) {
             motionState->timer = 0.0f;
             return;
         }
     }
-    if (motionState->animation == triggerDefinition->animation) {
+    if (motionState->animation == triggerDefinition->maxActive) {
         motionState->timer = 0.0f;
         return;
     }
@@ -201,7 +202,7 @@ void MovingAI_DisableTriggerActor(Trigger *trigger) {
  * @param kind Model id to spawn.
  */
 void MovingAI_SpawnConfiguredModelEffect(LevelActor *actor, ActorMotionState *owner, Params params, s32 kind) {
-    SpawnDispatchActor *node;
+    SceneEffect *node;
     CGameStatus *settings;
 
     if (kind == 3031) {
@@ -219,9 +220,9 @@ void MovingAI_SpawnConfiguredModelEffect(LevelActor *actor, ActorMotionState *ow
     node = SetN64_SpawnModelEffect(&g_modelEffectPool, &owner->animation, kind,
                          actor->position1, *(CVector3 *)&params.v, params.w, 0.0f);
     if (node != 0) {
-        node->state = 0;
+        node->actor.collisionEnabled = 0;
         owner->remainingCount -= 1;
-        Barrel_SpawnActorEffect(node, 285, node->position, 0);
+        Barrel_SpawnActorEffect(node, 285, *(Triple *)&node->actor.position0, 0);
     }
 }
 
@@ -279,12 +280,12 @@ void MovingAI_SpawnSceneEffectAtPosition(void *actor, ActorMotionState *spawnSta
  * @return 1 when the spawn is allowed, otherwise 0.
  */
 s32 MovingAI_CanSpawnActorKind(s32 actorKind) {
-    SpawnDispatchActor *node;
+    SceneEffect *node;
 
     if (actorKind == 2127) {
         node = g_spawnedActorList.head;
         while (node != 0) {
-            if (*node->definition == 4) {
+            if (node->actor.definition->kind == 4) {
                 return 0;
             }
             node = node->next;

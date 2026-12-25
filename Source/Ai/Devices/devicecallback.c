@@ -11,24 +11,24 @@
  * @param responseContext State record whose first word takes the emission flags.
  * @hazard The definition pointer is not NULL checked.
  */
-void Device_RespondToActivation(Obj54E0 *actor, void *responseContext) {
-    Rec54E0 *activationRecord;
+void Device_RespondToActivation(LevelActor *actor, void *responseContext) {
+    Damage *activationRecord;
 
-    activationRecord = &actor->holder->r;
+    activationRecord = &((Descriptor *)actor->definition)->damage;
     actor->flags = actor->flags & 0xFFFEFFFF;
     Link_DispatchActorLinks(actor, 0x40000, actor);
-    if (activationRecord->activationMode == 0) {
+    if (activationRecord->goDeathAnimation == 0) {
         actor->flags &= ~0x2000;
         actor->flags &= ~0x100;
     }
     if (g_world.mode == 4) {
-        if (activationRecord->soundIdWord.whole != -1) {
-            SoundElement_PlaySoundAtPosition(activationRecord->soundIdWord.half.id, actor->pos.v, 0, -1);
+        if (activationRecord->goDeathSoundEffect.whole != -1) {
+            SoundElement_PlaySoundAtPosition(activationRecord->goDeathSoundEffect.half.id, actor->position0, 0, -1);
         }
-        if (activationRecord->spawnEffectKind != -1) {
-            Barrel_SpawnActorEffect(actor, activationRecord->spawnEffectKind, actor->pos.t, 0);
+        if (activationRecord->goDeathParticleEffect != -1) {
+            Barrel_SpawnActorEffect(actor, activationRecord->goDeathParticleEffect, *(Triple *)&actor->position0, 0);
         }
-        Barrel_SpawnFlaggedEffects(actor, responseContext, 8, activationRecord->primaryEffectMask, activationRecord->secondaryEffectMask);
+        Barrel_SpawnFlaggedEffects(actor, responseContext, 8, activationRecord->goDeathPickupsFlag1, activationRecord->goDeathPickupsFlag2);
     }
 }
 

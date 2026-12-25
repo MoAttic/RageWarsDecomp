@@ -17,57 +17,13 @@ struct Player;
 #include "Cbarrel/barrel_spawnflaggedeffects.h"
 #include "Ai/player_symbols.h"
 #include "Engine/trigger_links.h"
-/**
- * Trigger settings of an actor: flags, animation ids and delay bounds.
- * @behavior Delays MUST be rolled between the two bounds.
- */
-typedef struct AnimationTriggerDefinition {
-    /** Trigger flags. @behavior MUST select the trigger conditions. */
-    s32 flags;
-    /** Spawn kind switch. @behavior Zero MUST require both animation ids. */
-    s32 enabled;
-    u8 padBeforeAnimation[2];
-    /** Live spawn limit. @behavior Spawning MUST stop at this count. */
-    s16 animation;
-    /** Shortest delay. @behavior MUST NOT exceed the longest delay. */
-    f32 delayMinimum;
-    /** Longest delay. @behavior The delay MUST be rolled below it. */
-    f32 delayMaximum;
-    /** First animation id. @behavior -1 MUST block a spawn of kind 0. */
-    s16 firstAnimation;
-    /** Second animation id. @behavior -1 MUST block a spawn of kind 0. */
-    s16 secondAnimation;
-} AnimationTriggerDefinition;
-/**
- * An actor definition that wraps an animation trigger.
- * @behavior The trigger MUST follow the common definition words.
- */
-typedef struct {
-    /** Definition kind. @behavior MUST select the handler. */
-    s32 kind;
-    u8 padBeforeTrigger[0x10];
-    /** Embedded trigger. @behavior Delays and animation ids MUST be read from it. */
-    AnimationTriggerDefinition trigger;
-} AnimationTriggerResource;
-
+#include "Common/breakable_hits.h"
+struct Shared_ReactionActor;
 
 extern unsigned int Device_GetHitStateBit(void *object);
 
 extern void MovingAI_ChooseTriggerDelay(void *levelActor, void *actorMotionState);
 
-
-struct ActionInfo;
-/**
- * Action settings of an actor definition.
- * @behavior Timed actions MUST start from these settings.
- */
-struct ActionInfo {
-    /** Action flags. @behavior Bit 0x10 MUST be tested before a delay starts. */
-    s32 flags;
-    u8 padBeforeDuration[4];
-    /** Action duration. @behavior MUST seed the action counter. */
-    s16 duration;
-};
 
 struct Damage;
 typedef struct Damage Damage;
@@ -77,15 +33,70 @@ typedef struct Cell Cell;
 
 
 
+/**
+ * A sound word split in halves, 0x54E0 layout.
+ * @behavior The low half MUST name the sound.
+ */
+typedef struct {
+    /** Upper half of the sound word. @behavior Sound playback MUST NOT use it. */
+    s16 hi;
+    /** Sound id. @behavior MUST be passed to sound playback. */
+    s16 id;
+} Half54E0;
+/**
+ * A sound word read whole or in halves, 0x54E0 layout.
+ * @behavior -1 in the whole word MUST mean no sound.
+ */
+typedef union {
+    /** Whole sound word. @behavior -1 MUST mean no sound. */
+    s32 whole;
+    /** Halves of the sound word. @behavior The low half MUST name the sound. */
+    Half54E0 half;
+} Word54E0;
 struct Damage;
 /**
- * Damage stages of an actor definition.
+ * Destructible settings of an actor definition: health, activation and death effects and damage stages.
  * @behavior The lowest threshold above the health share MUST select the stage.
  */
 struct Damage {
     /** Damage flags. @behavior MUST decide which hits count. */
     s32 flags;
-    u8 padBeforeModel[0x44];
+    /** Starting health. @behavior MUST match the destructible record. */
+    s16 health;
+    /** Collision radius. @behavior MUST match the destructible record. */
+    f32 radius;
+    /** Collision height. @behavior MUST match the destructible record. */
+    f32 height;
+    /** Idle animation. @behavior MUST match the destructible record. */
+    s32 idleAnimation;
+    /** Distance that activates the actor. @behavior MUST match the destructible record. */
+    f32 autoGoRadius;
+    /** Activation animation. @behavior MUST match the destructible record. */
+    s32 goAnimation;
+    /** Activation effect. @behavior -1 MUST spawn nothing. */
+    s32 goParticleEffect;
+    /** Activation sound. @behavior -1 MUST play nothing. */
+    s32 goSoundEffect;
+    /** First activation effect mask. @behavior MUST be passed to the flagged effects. */
+    s32 goPickupsFlag1;
+    /** Second activation effect mask. @behavior MUST be passed to the flagged effects. */
+    s32 goPickupsFlag2;
+    /** Death animation. @behavior Zero MUST clear the actor collision flags. */
+    s32 goDeathAnimation;
+    /** Death effect. @behavior -1 MUST spawn nothing. */
+    s32 goDeathParticleEffect;
+    /** Death sound. @behavior -1 MUST play nothing. */
+    Word54E0 goDeathSoundEffect;
+    /** First death effect mask. @behavior MUST be passed to the flagged effects. */
+    s32 goDeathPickupsFlag1;
+    /** Second death effect mask. @behavior MUST be passed to the flagged effects. */
+    s32 goDeathPickupsFlag2;
+    /** Totem mission duration. @behavior MUST match the destructible record. */
+    s32 totemMissionDuration;
+    /** Enemies attacking the totem. @behavior MUST match the destructible record. */
+    s16 enemiesAttacking;
+    /** Enemies to kill to save the totem. @behavior MUST match the destructible record. */
+    s16 enemiesToKill;
     /** Model of each stage. @behavior MUST be applied when its stage is chosen. */
     u8 model[4];
     /** Time of each stage. @behavior MUST be applied with the model. */
@@ -132,10 +143,12 @@ struct Hit;
  * @behavior Handlers MUST test the flags before applying damage.
  */
 struct Hit {
-    u8 padBeforeDamage[4];
+    /** Damage source actor. @behavior MUST match the damage request. */
+    struct Shared_ReactionActor *source;
     /** Damage amount. @behavior MUST be subtracted from health. */
     s32 damage;
-    u8 padBeforeFlags[4];
+    /** Damage radius. @behavior MUST match the damage request. */
+    f32 radius;
     /** Hit flags. @behavior Bit 0x200 MUST select the hit class. */
     u32 flags;
 };
@@ -183,9 +196,6 @@ struct Action {
     ActorMotionState motion;
 };
 
-struct ActionInfo;
-typedef struct ActionInfo ActionInfo;
-
 struct CallbackHolder;
 /**
  * The motion hooks as the state callback dispatch sees them.
@@ -210,11 +220,12 @@ struct ActorLinkCallbackEvent {
 struct Descriptor;
 /**
  * An actor definition as damage handling reads it.
- * @behavior The damage settings MUST follow the common words.
+ * @behavior The destructible settings MUST follow the intelligence head.
  */
 struct Descriptor {
-    u8 padBeforeDamage[0x14];
-    /** Damage settings. @behavior MUST drive stage selection. */
+    /** Intelligence record head. @behavior MUST precede the type settings. */
+    IntelligenceHead head;
+    /** Destructible settings. @behavior MUST drive stage selection. */
     Damage damage;
 };
 struct Damageable;
@@ -239,17 +250,6 @@ struct Cell {
     ActorMotionState motion;
 };
 
-struct Access_s32_40;
-/**
- * An actor definition as its value word is read.
- * @behavior The reader MUST NOT modify the definition.
- */
-struct Access_s32_40 {
-    u8 padBeforeField[0x40];
-    /** The value. @behavior MUST be returned unchanged. */
-    int field;
-};
-
 extern int Device_IsHitStateBitClear(struct Hit *hitRecord);
 
 struct Hit;
@@ -264,19 +264,6 @@ struct LevelActor;
 extern void DamageAI_InitializeDispatch(struct LevelActor *source, void *dest);
 
 extern int DamageAI_GetActivationMode(void *actor);
-
-struct ActorActionDescriptor;
-/**
- * An actor definition as timed action setup reads it.
- * @behavior Settings MUST follow the common words.
- */
-struct ActorActionDescriptor {
-    u8 padBeforeInfo[0x14];
-    /** Action settings. @behavior MUST seed the action. */
-    ActionInfo info;
-};
-struct ActorActionDescriptor;
-
 
 /**
  * A sound word split in halves, 0x5324 layout.
@@ -299,14 +286,22 @@ typedef union {
     Half5324 half;
 } Word5324;
 /**
- * Activation settings in the 0x5324 layout.
+ * Activation settings: the head of the destructible settings.
  * @behavior Activation MUST follow these settings.
  */
 typedef struct {
-    u8 padBeforeSound[0x10];
+    /** Destructible flags. @behavior MUST match the destructible record. */
+    s32 flags;
+    /** Starting health. @behavior MUST match the destructible record. */
+    s16 health;
+    /** Collision radius. @behavior MUST match the destructible record. */
+    f32 radius;
+    /** Collision height. @behavior MUST match the destructible record. */
+    f32 height;
     /** Activation sound. @behavior Zero MUST select the default sound. */
     s32 sound;
-    u8 padBeforeActivationMode[4];
+    /** Distance that activates the actor. @behavior MUST match the destructible record. */
+    f32 autoGoRadius;
     /** Activation mode. @behavior Zero MUST clear the actor collision flags. */
     s32 activationMode;
     /** Effect kind to spawn. @behavior -1 MUST spawn nothing. */
@@ -319,14 +314,27 @@ typedef struct {
     s32 secondaryEffectMask;
 } Rec5324;
 /**
- * An actor definition that carries the 0x5324 settings.
- * @behavior The settings MUST follow the common words.
+ * An actor definition that carries the activation settings.
+ * @behavior The settings MUST follow the intelligence head.
  */
 typedef struct {
-    u8 padBeforeRecord[0x14];
+    /** Intelligence record head. @behavior MUST precede the type settings. */
+    IntelligenceHead head;
     /** Activation settings. @behavior MUST be read through the definition. */
     Rec5324 r;
 } Hold5324;
+/**
+ * An actor definition as its value word is read.
+ * @behavior The reader MUST NOT modify the definition.
+ */
+struct Access_s32_40 {
+    /** Intelligence record head. @behavior MUST precede the type settings. */
+    IntelligenceHead head;
+    /** Activation settings. @behavior MUST precede the value. */
+    Rec5324 go;
+    /** Death animation word. @behavior MUST be returned unchanged. */
+    int field;
+};
 /**
  * An actor position as a vector or three words, 0x5324 layout.
  * @behavior Both members MUST describe the same point.
@@ -342,10 +350,20 @@ typedef union {
  * @behavior Activation MUST update the actor flags.
  */
 typedef struct {
-    u8 padBeforePosition[8];
+    /** Actor kind. @behavior Activation MUST NOT change it. */
+    u8 kind;
+    /** Actor team. @behavior Activation MUST NOT change it. */
+    s8 team;
+    /** Second spawn selector. @behavior Activation MUST NOT change it. */
+    char spawnSecond;
+    /** Render pass. @behavior Activation MUST NOT change it. */
+    s8 renderPass;
+    /** Model index. @behavior Activation MUST NOT change it. */
+    s16 modelIndex;
     /** Actor position. @behavior Sounds and effects MUST use it. */
     Pos5324 pos;
-    u8 padBeforeHolder[4];
+    /** Model word. @behavior Activation MUST NOT change it. */
+    s32 model;
     /** Actor definition. @behavior MUST be non null. */
     Hold5324 *holder;
     u8 padBeforeFlags[0xe4];
@@ -360,156 +378,42 @@ struct Player;
 struct Shared_World;
 
 /**
- * A sound word split in halves, 0x54E0 layout.
- * @behavior The low half MUST name the sound.
+ * Generator settings of a spawner: what it creates, how many and how often.
+ * @behavior Delays MUST be rolled between the two intervals and live spawns MUST stop at the limit.
  */
 typedef struct {
-    /** Upper half of the sound word. @behavior Sound playback MUST NOT use it. */
-    s16 hi;
-    /** Sound id. @behavior MUST be passed to sound playback. */
-    s16 id;
-} Half54E0;
-/**
- * A sound word read whole or in halves, 0x54E0 layout.
- * @behavior -1 in the whole word MUST mean no sound.
- */
-typedef union {
-    /** Whole sound word. @behavior -1 MUST mean no sound. */
-    s32 whole;
-    /** Halves of the sound word. @behavior The low half MUST name the sound. */
-    Half54E0 half;
-} Word54E0;
-/**
- * Activation settings in the 0x54E0 layout.
- * @behavior Activation MUST follow these settings.
- */
-typedef struct {
-    u8 padBeforeMode[0x2c];
-    /** Activation mode. @behavior Zero MUST clear the actor collision flags. */
-    s32 activationMode;
-    /** Effect kind to spawn. @behavior -1 MUST spawn nothing. */
-    s32 spawnEffectKind;
-    /** Sound id word. @behavior -1 MUST play nothing. */
-    Word54E0 soundIdWord;
-    /** First effect mask. @behavior MUST be passed to the flagged effects. */
-    s32 primaryEffectMask;
-    /** Second effect mask. @behavior MUST be passed to the flagged effects. */
-    s32 secondaryEffectMask;
-} Rec54E0;
-/**
- * An actor definition that carries the 0x54E0 settings.
- * @behavior The settings MUST follow the common words.
- */
-typedef struct {
-    u8 padBeforeRecord[0x14];
-    /** Activation settings. @behavior MUST be read through the definition. */
-    Rec54E0 r;
-} Hold54E0;
-/**
- * An actor position as a vector or three words, 0x54E0 layout.
- * @behavior Both members MUST describe the same point.
- */
-typedef union {
-    /** Position as a vector. @behavior Sounds MUST use it. */
-    CVector3 v;
-    /** Position as three words. @behavior Effects MUST receive it by value. */
-    Triple t;
-} Pos54E0;
-/**
- * A level actor as the 0x54E0 activation reads it.
- * @behavior Activation MUST update the actor flags.
- */
-typedef struct {
-    u8 padBeforePosition[8];
-    /** Actor position. @behavior Sounds and effects MUST use it. */
-    Pos54E0 pos;
-    u8 padBeforeHolder[4];
-    /** Actor definition. @behavior MUST be non null. */
-    Hold54E0 *holder;
-    u8 padBeforeFlags[0xe4];
-    /** Actor flags. @behavior Activation MUST clear the collision bits it names. */
-    s32 flags;
-} Obj54E0;
-
-
-/**
- * What a spawner creates.
- * @behavior The kind MUST select the spawn path.
- */
-typedef struct {
-    /** Spawn flags. @behavior MUST select the pickup tables. */
+    /** Generator flags. @behavior MUST select the trigger conditions and pickup tables. */
     u32 flags;
-    /** Spawn kind. @behavior MUST select model, particle or pickup. */
+    /** Generator type. @behavior MUST select model, particle or pickup. */
     s32 kind;
-    u8 padBeforeId[0xc];
-    /** Spawned id and definition selector. @behavior MUST name existing resources. */
-    s16 id, selector;
+    /** Spawn budget. @behavior MUST seed the remaining spawn count. */
+    s16 finiteTotal;
+    /** Live spawn limit. @behavior Spawning MUST stop at this count. */
+    s16 maxActive;
+    /** Shortest delay. @behavior MUST NOT exceed the longest delay. */
+    f32 intervalMinimum;
+    /** Longest delay. @behavior The delay MUST be rolled below it. */
+    f32 intervalMaximum;
+    /** Spawned object. @behavior -1 MUST block a spawn of type 0. */
+    s16 id;
+    /** Spawned variation. @behavior -1 MUST block a spawn of type 0. */
+    s16 selector;
     /** Initial velocity. @behavior Scene effects MUST start with it. */
     CVector3 velocity;
     /** Effect group id. @behavior Particle spawns MUST use it. */
     s16 count;
 } SpawnDefinition;
 /**
- * A spawner definition with its spawn settings.
- * @behavior The settings MUST follow the header.
+ * A spawner definition with its generator settings.
+ * @behavior The settings MUST follow the intelligence head.
  */
-typedef struct {
-    u8 padBeforeSpawn[0x14];
-    /** Spawn settings. @behavior MUST drive the dispatch. */
-    SpawnDefinition spawn;
-} SpawnDispatchDefinition;
-/**
- * A spawned level actor and its list link.
- * @behavior A new spawn MUST clear the state word.
- */
-typedef struct SpawnDispatchActor {
-    u8 padBeforePosition[8];
-    /** Position. @behavior Effects MUST spawn here. */
-    Triple position;
-    /** Room the actor is in. @behavior MAY be null. */
-    void *world;
-    /** Actor definition, led by its kind. @behavior MUST be non null. */
-    s32 *definition;
-    u8 padBeforeState[0x184];
-    /** State word. @behavior MUST be cleared on a new spawn. */
-    s32 state;
-    u8 padBeforeNext[0x148];
-    /** Next spawned actor. @behavior Null MUST end the list. */
-    struct SpawnDispatchActor *next;
-} SpawnDispatchActor;
-/**
- * A spawner level actor.
- * @behavior Spawns MUST start at its position.
- */
-typedef struct {
-    u8 padBeforePosition[8];
-    /** Position. @behavior Spawns MUST start here. */
-    CVector3 position;
-    /** Room the actor is in. @behavior A set room MUST raise spawns to its floor. */
-    void *world;
-    /** Spawner definition. @behavior MUST be non null. */
-    SpawnDispatchDefinition *definition;
-    /** Second position used as spawn rotation. @behavior Models MUST take it. */
-    CVector3 rotation;
-    /** Motion angles. @behavior Spawning MUST NOT change them. */
-    CVector3 motionAngles;
-    /** Attached object. @behavior Spawning MUST NOT change it. */
-    void *attached;
-    /** Motion state word. @behavior Spawning MUST NOT change it. */
-    s32 motionState;
-    /** Motion index. @behavior Spawning MUST NOT change it. */
-    s32 motionIndex;
-    /** Floor height. @behavior Spawning MUST NOT change it. */
-    f32 floorHeight;
-    /** Floor direction. @behavior Spawning MUST NOT change it. */
-    CVector3 floorDirection;
-    /** Model scale. @behavior Spawning MUST NOT change it. */
-    CVector3 modelScale;
-    /** Rotation quaternion. @behavior Particle groups MUST take it. */
-    CQuatern motion;
-    /** Heading used as effect scale. @behavior Scene effects MUST take it. */
-    f32 scale;
-} SpawnDispatchObject;
+struct ActorActionDescriptor {
+    /** Intelligence record head. @behavior MUST precede the type settings. */
+    IntelligenceHead head;
+    /** Generator settings. @behavior MUST drive spawning. */
+    SpawnDefinition info;
+};
+
 /**
  * The motion state as spawners and damageable actors install their handlers.
  * @behavior Installation MUST set every handler.
@@ -518,15 +422,6 @@ typedef struct {
     /** The motion state. @behavior Its animation word MUST hold the live spawn count. */
     ActorMotionState motion;
 } SpawnDispatchOwner;
-/**
- * Game settings as spawn dispatch reads them.
- * @behavior Dispatch MUST test the pickup switch.
- */
-typedef struct {
-    u8 padBeforeEnabled[0x1d];
-    /** Pickup table switch. @behavior A nonzero switch MUST use the fixed pickup tables. */
-    u8 enabled;
-} SpawnDispatchConfig;
 extern s32 Player_IsAmmoPickupBelowCapacity(void *context, s32 pickupType);
 extern int Playerai_IsHealthBelowThreshold(struct Player *object, s32 choiceId);
 

@@ -136,14 +136,14 @@ struct ActionFadeInput;
 struct Lookup;
 
 /**
- * Definition of an action actor: the intelligence record head and its action settings.
- * @behavior Setup MUST take the flags and the idle and go animations from it.
+ * The leading words of an intelligence record, ahead of its type settings.
+ * @behavior The type settings MUST follow at the next word boundary.
  */
-typedef struct BreakableDefinition {
+typedef struct IntelligenceHead {
     /** Intelligence type. @behavior MUST select the settings layout. */
     s32 kind;
     /** Intelligence flags. @behavior MUST match the intelligence record. */
-    s32 intelligenceFlags;
+    s32 flags;
     /** Squared level of detail distance. @behavior MUST match the intelligence record. */
     f32 lodDistanceSquared;
     /** Definition id. @behavior MUST match the intelligence record. */
@@ -158,6 +158,15 @@ typedef struct BreakableDefinition {
     u8 secondShadowModel;
     /** Texture. @behavior MUST match the intelligence record. */
     u8 texture;
+} IntelligenceHead;
+
+/**
+ * Definition of an action actor: the intelligence record head and its action settings.
+ * @behavior Setup MUST take the flags and the idle and go animations from it.
+ */
+typedef struct BreakableDefinition {
+    /** Intelligence record head. @behavior MUST precede the type settings. */
+    IntelligenceHead head;
     /** Action flags. @behavior Setup MUST test them before enabling behaviour. */
     s32 flags;
     /** Collision radius. @behavior MUST match the action record. */
