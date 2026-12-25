@@ -165,7 +165,7 @@ Returns: 1 when the player is left in the requested state, otherwise 0.
 ### Player_UpdateMovementSpeedFactor
 
 ```c
-void Player_UpdateMovementSpeedFactor(void *actorView, void *bodyActor, struct ModelBlend *ground);
+void Player_UpdateMovementSpeedFactor(void *actorView, void *bodyActor, struct RegionSet *ground);
 ```
 
 Recomputes how strongly a player's velocity translates into movement this frame.
@@ -215,7 +215,7 @@ Grants ammo to one of a player's slots without exceeding its capacity.
 
 Behavior:
 
-- Takes capacity from the definition, or, when controllerMode is 1, the base table plus a profile bonus for human players. Below capacity, adds amount and clamps; filling an empty slot 0, 1 or 2 also sets pendingWeapon to 1, 5 or 4.
+- Takes capacity from the definition, or, when controllerMode is 1, the base table plus a profile bonus for human players. Below capacity, adds amount and clamps; filling an empty slot 0, 1 or 2 also sets weaponWheel.m_DisplaySlot to 1, 5 or 4.
 
 Parameters:
 
@@ -377,5 +377,5 @@ Parameters:
 ## Related
 
 - Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [Include/Ai/player_layouts](../../Include/Ai/player_layouts.md), [playerai_updatedelayeddamage__player](../../Include/Ai/playerai_updatedelayeddamage__player.md), [game_session](../../Include/Common/game_session.md), [gameplay_camera](../../Include/Common/gameplay_camera.md), [player_action_and_pose_views](../../Include/Common/player_action_and_pose_views.md), [small_records](../../Include/Common/small_records.md), [vector](../../Include/Common/vector.md), [types](../../Include/types.md), [cteamselect](cteamselect.md), [insthdr](../Engine/Instance/insthdr.md), [PLTFMCOL](../Engine/Unicol/PLTFMCOL.md), [instcol](../Engine/Unicol/instcol.md), [gregion](../Engine/gregion.md)
-- Used By: [multiplayeroptions](../../Include/Common/multiplayeroptions.md), [attack_selectweightedattackbehavior](../../Include/Game/attack_selectweightedattackbehavior.md), [Source/Ai/player](player.md), [Source/Menu/pak](../Menu/pak.md)
+- Used By: [multiplayeroptions](../../Include/Common/multiplayeroptions.md), [attack_selectweightedattackbehavior](../../Include/Game/attack_selectweightedattackbehavior.md), [Source/Ai/player](player.md), [playerai](playerai.md), [Source/Menu/pak](../Menu/pak.md), [Source/Ovlgame/player](../Ovlgame/player.md), [ai](../ai.md)
 - Related Blobs: none

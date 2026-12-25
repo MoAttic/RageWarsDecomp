@@ -578,7 +578,7 @@ Keeps a player held by an actor until its timer ends, then releases and damages 
 
 Behavior:
 
-- With a view, about one frame in five flashes the screen and starts an emitter. Counts down actorParts[0].holdTime; at expiry or zero health clears weaponFlags 0x800000, enters state 2, clears held and applies damage from the holder: 0x30200 if its options have 0x200, else 0x4600, with damage flags 128.
+- With a view, about one frame in five flashes the screen and starts an emitter. Counts down actorParts[0].holdTime; at expiry or zero health clears actorParts[0].flags 0x800000, enters state 2, clears held and applies damage from the holder: 0x30200 if its options have 0x200, else 0x4600, with damage flags 128.
 
 Parameters:
 
@@ -737,7 +737,7 @@ Adds stun time to a player, up to 75, unless it is protected.
 
 Behavior:
 
-- Ignored for zero amount, stun already at 75, damageCooldown, the Bastille shield or reactionFlags 0x8000. Adds amount times 15 to cooldown, requests state 2 on the weapon part, cancels alternate fire (entering state 2 if alive), clears weaponFlags 0x01000000 and starts or refreshes the screen effect on the player's view.
+- Ignored for zero amount, stun already at 75, damageCooldown, the Bastille shield or reactionFlags 0x8000. Adds amount times 15 to cooldown, requests state 2 on the weapon part, cancels alternate fire (entering state 2 if alive), clears actorParts[0].flags 0x01000000 and starts or refreshes the screen effect on the player's view.
 
 Parameters:
 
@@ -1961,11 +1961,11 @@ Match the held weapon instance to the selected weapon.
 
 Behavior:
 
-- Adds 23 to the weapon's model id for a computer player while transitionActive is 0. Otherwise adds 0 when g_playerWeaponClassMode is 1 and 23 when it is not. Applies the model to actor->weaponModel through Scene_ChangeInstanceModel with weaponAnimationTable->defaultAnimation.
+- Adds 23 to the weapon's model id for a computer player while transitionActive is 0. Otherwise adds 0 when g_playerWeaponClassMode is 1 and 23 when it is not. Applies the model to actor->actorParts[1] through Scene_ChangeInstanceModel with weaponAnimationTable->defaultAnimation.
 
 Parameters:
 
-- `actor`: Player whose weaponModel is updated; selectedAction indexes g_weaponInfoByType.
+- `actor`: Player whose weapon actor is updated; selectedAction indexes g_weaponInfoByType.
 
 ### Playerai_DrawCachedModelAndShadow
 
@@ -2833,7 +2833,7 @@ Clear the player's cooldown and zoom.
 
 Behavior:
 
-- Clears weaponFlags (actor flags) bit 0x800000, sets bit 0x01000000 and zeroes cooldown and the zoom word. It is the entry handler of state 20 and leaves the animation and sounds alone.
+- Clears actorParts[0].flags bit 0x800000, sets bit 0x01000000 and zeroes cooldown and the zoom word. It is the entry handler of state 20 and leaves the animation and sounds alone.
 
 Parameters:
 

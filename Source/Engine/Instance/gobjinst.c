@@ -1,3 +1,4 @@
+#include "Ai/player_layouts.h"
 #include "Common/output.h"
 #include "Engine/events.h"
 #include "Engine/Anim/compressed_motion.h"
@@ -71,7 +72,7 @@ static inline s32 currentEnabled(NavActor *actor) {
  * @param movement Movement vector that receives the push.
  * @param applyDirectionalCurrent Nonzero to use the material's directional current and turning.
  */
-void GameObject_ApplyMaterialCurrents(NavActor *actor, struct ModelBlend *material, CVector3 *movement, s32 applyDirectionalCurrent) {
+void GameObject_ApplyMaterialCurrents(NavActor *actor, struct RegionSet *material, CVector3 *movement, s32 applyDirectionalCurrent) {
     NavActor *rider;
     f32 speed;
     CVector3 v10,v20;
@@ -105,21 +106,21 @@ void GameObject_ApplyMaterialCurrents(NavActor *actor, struct ModelBlend *materi
         actorCurrentEnabled = 0;
         riderMotionFlags = 0;
     }
-    if ((riderMotionFlags != 0) || ((actorCurrentEnabled == 0) && !(material->materialFlags & 0x8000))) {
+    if ((riderMotionFlags != 0) || ((actorCurrentEnabled == 0) && !(material->flags2 & 0x8000))) {
         actor->actor.motionAngles.x = 0.0f;
         actor->actor.motionAngles.y = 0.0f;
         actor->actor.motionAngles.z = 0.0f;
         return;
     }
-    if ((material->materialFlags & 0x100) && (applyDirectionalCurrent != 0)) {
-        v10.x = (f32) material->currentX * 0.007874016f;
-        v10.y = (f32) material->currentY * 0.007874016f;
-        v10.z = (f32) material->currentZ * 0.007874016f;
+    if ((material->flags2 & 0x100) && (applyDirectionalCurrent != 0)) {
+        v10.x = (f32) material->currentDirectionX * 0.007874016f;
+        v10.y = (f32) material->currentDirectionY * 0.007874016f;
+        v10.z = (f32) material->currentDirectionZ * 0.007874016f;
         strength = (f32) material->currentStrength;
         speed=strength * 3.0f;
         currentYawStep = (strength + 1.0f) * 0.00872664712369442f;
         Graphu64_ScaleVector(&v10,&v10,speed);
-        flags = material->materialFlags;
+        flags = material->flags2;
         if (flags & 0x600) {
             if (flags & 0x400) {
                 currentYawStep = -currentYawStep;
@@ -128,7 +129,7 @@ void GameObject_ApplyMaterialCurrents(NavActor *actor, struct ModelBlend *materi
                 actor->actor.yaw = (f32) (actor->actor.yaw + currentYawStep);
             }
         }
-        if ((material->materialFlags & 0x2000) && (actor->actor.kind == 1)) {
+        if ((material->flags2 & 0x2000) && (actor->actor.kind == 1)) {
             rider=actor;
             v20=v10;
             v20.y = 0.0f;
@@ -169,7 +170,7 @@ void GameObject_ApplyMaterialCurrents(NavActor *actor, struct ModelBlend *materi
     Graphu64_InterpolateVector(actorCurrent, currentBlend, actorCurrent, &v10);
     movement->x = (f32) (movement->x + actor->actor.motionAngles.x);
     movement->z = (f32) (movement->z + actor->actor.motionAngles.z);
-    if (material->materialFlags & 0x100) {
+    if (material->flags2 & 0x100) {
         if (v10.y != 0.0f) {
             actor->actor.position1.y = 0.0f;
         } else {

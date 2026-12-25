@@ -1,26 +1,7 @@
 #ifndef MENU_TEAMMENU_H
 #define MENU_TEAMMENU_H
 #include "types.h"
-#include "Common/vector4f.h"
-#include "Common/sharedplayer.h"
-#include "Common/runtime_declarations.h"
-#include "Cteamselect/player_resetplayerforround_data.h"
-#include "Ai/ai_shared_symbols.h"
-#include "Ovlgame/ovlgame_address_symbols.h"
-#include "Common/numberpadscreen.h"
-#include "Common/track_spline.h"
-#include "Common/animation.h"
-#include "Menu/scroll.h"
-#include "Menu/extraoptions.h"
-struct TeamMenu;
-typedef struct TeamMenu TeamMenu;
-
-extern float g_weaponWheelPositiveAnglePeriod;
-
-extern float g_teamMenuFloatConstantDe;
-
-struct Player;
-
+/* The wheel records precede the other includes: the player record embeds them and those includes reach it. */
 /**
  * The weapon barrel (wheel) menu: CBarrel_t and CBarrelWeapon_t of the debug catalog.
  * @behavior Describes one weapon on the wheel, its enabled state and its rotation, spin and scale, which the wheel animates and draws.
@@ -39,6 +20,7 @@ typedef struct CBarrelWeapon_t {
     /** Scale of the icon. @behavior Drawing MUST apply it. */
     f32 m_Scale;
 } CBarrelWeapon;
+
 /**
  * The weapon wheel with its mode, timers, rotation, glow, 36 weapon slots and selection state.
  * @behavior Runs the weapon selection wheel a player opens in play, which tracks the opening, the highlighted weapon and the quick select.
@@ -74,46 +56,8 @@ typedef struct CBarrel_t {
     s32 m_WheelIndexLastFrame;
 } CBarrel;
 
-extern float g_weaponWheelNegativeAnglePeriod;
-
-struct Item;
-typedef struct Item Item;
-
-struct TeamMenuSlot;
 typedef struct TeamMenuSlot TeamMenuSlot;
-
-
-struct Entry;
-typedef struct Entry Entry;
-
-struct MenuCteamselectDrawTeamWheel;
-typedef struct MenuCteamselectDrawTeamWheel MenuCteamselectDrawTeamWheel;
-
-struct TeamMenuIcon;
-typedef struct TeamMenuIcon TeamMenuIcon;
-
-
-struct Item;
-/**
- * One drawn item of the team wheel with its slot, weapon, position, icon and size.
- * @behavior Places one weapon icon on the wheel.
- */
-struct Item {
-    /** Wheel slot of the item. @behavior MUST name a listed slot. */
-    s32 slot;
-    /** Weapon the item shows. @behavior MUST select the icon. */
-    s32 weapon;
-    /** Position on the wheel. @behavior Drawing MUST project it. */
-    CVector3 position;
-    /** Icon image id. @behavior MUST be drawn. */
-    s32 icon;
-    /** Icon width. @behavior Drawing MUST apply it. */
-    f32 width;
-    /** Icon height. @behavior Drawing MUST apply it. */
-    f32 height;
-};
-
-struct TeamMenuSlot;
+typedef struct TeamMenu TeamMenu;
 /**
  * One slot of the team wheel: its team, enabled state, angle, angular velocity and scale.
  * @behavior A disabled slot MUST NOT be chosen.
@@ -156,6 +100,64 @@ struct TeamMenu {
     /** Slot under the stick. @behavior -1 MUST mean none. */
     s32 hover;
 };
+
+#include "Common/vector4f.h"
+#include "Common/sharedplayer.h"
+#include "Common/runtime_declarations.h"
+#include "Cteamselect/player_resetplayerforround_data.h"
+#include "Ai/ai_shared_symbols.h"
+#include "Ovlgame/ovlgame_address_symbols.h"
+#include "Common/numberpadscreen.h"
+#include "Common/track_spline.h"
+#include "Common/animation.h"
+#include "Menu/scroll.h"
+#include "Menu/extraoptions.h"
+
+extern float g_weaponWheelPositiveAnglePeriod;
+
+extern float g_teamMenuFloatConstantDe;
+
+struct Player;
+
+
+extern float g_weaponWheelNegativeAnglePeriod;
+
+struct Item;
+typedef struct Item Item;
+
+
+struct Entry;
+typedef struct Entry Entry;
+
+struct MenuCteamselectDrawTeamWheel;
+typedef struct MenuCteamselectDrawTeamWheel MenuCteamselectDrawTeamWheel;
+
+struct TeamMenuIcon;
+typedef struct TeamMenuIcon TeamMenuIcon;
+
+
+struct Item;
+/**
+ * One drawn item of the team wheel with its slot, weapon, position, icon and size.
+ * @behavior Places one weapon icon on the wheel.
+ */
+struct Item {
+    /** Wheel slot of the item. @behavior MUST name a listed slot. */
+    s32 slot;
+    /** Weapon the item shows. @behavior MUST select the icon. */
+    s32 weapon;
+    /** Position on the wheel. @behavior Drawing MUST project it. */
+    CVector3 position;
+    /** Icon image id. @behavior MUST be drawn. */
+    s32 icon;
+    /** Icon width. @behavior Drawing MUST apply it. */
+    f32 width;
+    /** Icon height. @behavior Drawing MUST apply it. */
+    f32 height;
+};
+
+struct TeamMenuSlot;
+
 
 
 struct TeamMenu;

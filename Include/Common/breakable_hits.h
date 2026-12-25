@@ -6,7 +6,6 @@
 struct Trigger;
 
 
-struct ModelBlend;
 
 extern float k_breakableDamageScale;
 

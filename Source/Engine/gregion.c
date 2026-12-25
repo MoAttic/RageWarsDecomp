@@ -1,3 +1,4 @@
+#include "Ai/player_layouts.h"
 #include "Common/obj.h"
 #include "Engine/gregion.h"
 #include "Engine/scene_drawopaqueactors.h"
@@ -542,11 +543,11 @@ CVector3 *Region_GetCachedCeilingNormal(CVector3 *out, Node75 *node) {
  * @return The byte, or 0 when the model record is missing.
  */
 s32 Region_GetModelBlendByte58(s32 modelId) {
-    ModelBlend *blend = Scene_GetModelRecordByIndexPointer(&g_world, modelId);
+    struct RegionSet *blend = Scene_GetModelRecordByIndexPointer(&g_world, modelId);
     if (blend == 0) {
         return 0;
     }
-    return blend->byte58;
+    return blend->groundMaterial;
 }
 
 /**
@@ -557,11 +558,11 @@ s32 Region_GetModelBlendByte58(s32 modelId) {
  * @return The byte, or 0 when the model record is missing.
  */
 s32 Region_GetModelBlendByte59(s32 modelId) {
-    ModelBlend *blend = Scene_GetModelRecordByIndexPointer(&g_world, modelId);
+    struct RegionSet *blend = Scene_GetModelRecordByIndexPointer(&g_world, modelId);
     if (blend == 0) {
         return 0;
     }
-    return blend->byte59;
+    return blend->wallMaterial;
 }
 
 /**

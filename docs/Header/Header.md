@@ -331,14 +331,13 @@ Page: [ai_behaviour_types](../Include/Common/ai_behaviour_types.md)
 
 Page: [aiprofile](../Include/Common/aiprofile.md)
 
-- [aiprofile struct PlayerHudEffect](../Include/Common/aiprofile.md#struct-playerhudeffect): No docblock yet.
-- [aiprofile struct AiProfile](../Include/Common/aiprofile.md#struct-aiprofile): No docblock yet.
-- [aiprofile struct ResourceLoadState](../Include/Common/aiprofile.md#struct-resourceloadstate): No docblock yet.
-- [aiprofile struct Player](../Include/Common/aiprofile.md#struct-player): No docblock yet.
-- [aiprofile struct CCameraText_t](../Include/Common/aiprofile.md#struct-ccameratext_t): No docblock yet.
-- [aiprofile struct ModelBlend](../Include/Common/aiprofile.md#struct-modelblend): No docblock yet.
-- [aiprofile struct AnimationEventHeader](../Include/Common/aiprofile.md#struct-animationeventheader): No docblock yet.
-- [aiprofile struct CollisionQuery](../Include/Common/aiprofile.md#struct-collisionquery): No docblock yet.
+- [aiprofile struct PlayerHudEffect](../Include/Common/aiprofile.md#struct-playerhudeffect): HUD model effect block of a player.
+- [aiprofile struct AiProfile](../Include/Common/aiprofile.md#struct-aiprofile): Saved player profile.
+- [aiprofile struct ResourceLoadState](../Include/Common/aiprofile.md#struct-resourceloadstate): Resource load bookkeeping.
+- [aiprofile struct Player](../Include/Common/aiprofile.md#struct-player): Player record of a match.
+- [aiprofile struct CCameraText_t](../Include/Common/aiprofile.md#struct-ccameratext_t): Camera text message node.
+- [aiprofile struct AnimationEventHeader](../Include/Common/aiprofile.md#struct-animationeventheader): Animation event section header.
+- [aiprofile struct CollisionQuery](../Include/Common/aiprofile.md#struct-collisionquery): Collision query words.
 
 ## Include/Common/alauxbus_s.h
 
@@ -3034,9 +3033,9 @@ Page: [teammenu](../Include/Menu/teammenu.md)
 
 - [teammenu struct CBarrelWeapon_t](../Include/Menu/teammenu.md#struct-cbarrelweapon_t): The weapon barrel (wheel) menu: CBarrel_t and CBarrelWeapon_t of the debug catalog.
 - [teammenu struct CBarrel_t](../Include/Menu/teammenu.md#struct-cbarrel_t): The weapon wheel with its mode, timers, rotation, glow, 36 weapon slots and selection state.
-- [teammenu struct Item](../Include/Menu/teammenu.md#struct-item): One drawn item of the team wheel with its slot, weapon, position, icon and size.
 - [teammenu struct TeamMenuSlot](../Include/Menu/teammenu.md#struct-teammenuslot): One slot of the team wheel: its team, enabled state, angle, angular velocity and scale.
 - [teammenu struct TeamMenu](../Include/Menu/teammenu.md#struct-teammenu): The team wheel menu: its phase, opening amount, spin, four slots, cursor and hover.
+- [teammenu struct Item](../Include/Menu/teammenu.md#struct-item): One drawn item of the team wheel with its slot, weapon, position, icon and size.
 - [teammenu struct Entry](../Include/Menu/teammenu.md#struct-entry): The wheel seen from one slot: offsetting the menu by a slot stride lands its team and enabled words.
 - [teammenu struct TeamMenuIcon](../Include/Menu/teammenu.md#struct-teammenuicon): One icon of the team wheel with its slot, position, icon and size.
 - [teammenu struct MenuCteamselectDrawTeamWheel](../Include/Menu/teammenu.md#struct-menucteamselectdrawteamwheel): The wheel as drawing reads it.

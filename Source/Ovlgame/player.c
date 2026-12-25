@@ -1,3 +1,4 @@
+#include "Ai/player_updateplayercamera.h"
 #include "Multi/initial.h"
 #include "Ai/cteamselect.h"
 #include "Ai/Player/playerai_buildforcemarkertransform.h"
@@ -90,7 +91,7 @@ void Player_InitActorParts(Player *player, LevelPlacedActorRecord *rec, s32 mode
     char *actor = (char *)player;
     Player *record = (Player *)player;
     u32 flags;
-    struct ModelBlend *view;
+    struct Desc *view;
     record->actorParts[0].controller = actor;
     Gobjinst_InitializePlacedActor(actor, rec, (void *)mode, 0);
     record->actorParts[0].controller = actor;
@@ -131,10 +132,10 @@ void Player_InitActorParts(Player *player, LevelPlacedActorRecord *rec, s32 mode
     if (record->camera != 0) {
         Cinema_UpdateSequenceTrack(record->camera);
     }
-    record->actorParts[0].scale.x = ((struct ModelBlend *)record->actorParts[0].definition)->initialScale.x;
-    record->actorParts[0].scale.y = ((struct ModelBlend *)record->actorParts[0].definition)->initialScale.y;
-    record->actorParts[0].scale.z = ((struct ModelBlend *)record->actorParts[0].definition)->initialScale.z;
-    view = (struct ModelBlend *)record->actorParts[0].definition;
+    record->actorParts[0].scale.x = ((struct Desc *)record->actorParts[0].definition)->intelligence.scale.x;
+    record->actorParts[0].scale.y = ((struct Desc *)record->actorParts[0].definition)->intelligence.scale.y;
+    record->actorParts[0].scale.z = ((struct Desc *)record->actorParts[0].definition)->intelligence.scale.z;
+    view = (struct Desc *)record->actorParts[0].definition;
     view->flags &= ~4;
 }
 struct RespawnPlayer;
@@ -162,7 +163,7 @@ void Player_ResetPlayerForRound(void *actor, s32 character, s32 force_active) {
     } else {
         ((Player *)actor)->camera = 0;
     }
-    TeamSelect_ResetWeaponWheel((char *)&((Player *)((Player *)actor))->weaponBusy);
+    TeamSelect_ResetWeaponWheel((char *)&((Player *)((Player *)actor))->weaponWheel);
     TeamSelect_ResetTeamWheel((char *)&((Player *)((Player *)actor))->teamWheel);
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
     for (i = 1; i < 22; i++) {

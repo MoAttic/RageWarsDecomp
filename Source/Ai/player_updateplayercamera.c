@@ -141,7 +141,7 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
         if (view->bobSuppressed == 0) {
             Playerai_DrawAnimatedSprite(&player->record.hud, view);
         }
-        TeamSelect_DrawWeaponWheelSprites(&player->record.weaponBusy, view, player);
+        TeamSelect_DrawWeaponWheelSprites(&player->record.weaponWheel, view, player);
         TeamSelect_DrawTeamWheelSprites(&player->record.teamWheel, view, player);
         ItemMenu_DrawEntries(&player->record.itemMenu, player);
         Onscrn_SetupSpriteMode(g_gameSettings.hudFade);
@@ -834,8 +834,8 @@ void Player_UpdateBodyMovementAndActions(Player *player)
         player->toggleState = 1;
       }
     }
-    if ((((g_frontendScreenStatus.settings.local == 0) && (!((player->weaponLocked != 0)
-            && (player->weaponBusy != 0)))) && (!((g_playerAlternateActionModifierEnabled != 0)
+    if ((((g_frontendScreenStatus.settings.local == 0) && (!((player->weaponWheel.m_QuickSelect != 0)
+            && (player->weaponWheel.m_Mode != 0)))) && (!((g_playerAlternateActionModifierEnabled != 0)
             && ((*(Shared_Input *)&player->tuning).held & 0x20))))
             && ((*(Shared_Input *)&player->tuning).pressed & 0x200))
     {
@@ -993,7 +993,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
     material = InstHdr_FindActorModelEntry(actor);
     if (material != 0)
     {
-      GameObject_ApplyMaterialCurrents(actor, (struct ModelBlend *)material, &player->previousPosition, 1);
+      GameObject_ApplyMaterialCurrents(actor, (struct RegionSet *)material, &player->previousPosition, 1);
       if ((material->flags & 0x4000) && (player->health > 0))
       {
         Player_SetPlayerState(player, player, 32);
@@ -1363,7 +1363,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
       player->pendingBonus = count - drain;
     }
   }
-  TeamSelect_UpdateDraftPanel((CBarrel *)&player->weaponBusy, player, &player->actorParts[1].behaviorFlags);
+  TeamSelect_UpdateDraftPanel(&player->weaponWheel, player, &player->actorParts[1].behaviorFlags);
   Cteamselect_UpdateTeamWheel(&player->teamWheel, player, &player->actorParts[1].behaviorFlags);
   if (player->selectedAction == 0)
   {
@@ -1603,7 +1603,7 @@ s32 Player_SetPlayerState(Player *player, void *stateContext, s32 state) {
  * @param ground Model record under the actor, or null.
  * @note A computer difficulty outside 0 to 2 is overwritten with 0 in the profile.
  */
-void Player_UpdateMovementSpeedFactor(void *actorView, void *bodyActor, struct ModelBlend *ground) {
+void Player_UpdateMovementSpeedFactor(void *actorView, void *bodyActor, struct RegionSet *ground) {
     u8 *options;
 
     if ((u16)((Player *)actorView)->pose < 2) {
@@ -1644,8 +1644,8 @@ void Player_UpdateMovementSpeedFactor(void *actorView, void *bodyActor, struct M
         ((Player *)actorView)->cameraScale *= ((Shared_Game *)options)->speedFactor;
     }
     if (!(((LevelActor *)(bodyActor))->motionState & 3) && ground != 0
-        && (InstHdr_GetActorMotionState(bodyActor) != 0 || (ground->materialFlags & 0x800))) {
-        ((Player *)actorView)->cameraScale *= ground->speedFactor;
+        && (InstHdr_GetActorMotionState(bodyActor) != 0 || (ground->flags2 & 0x800))) {
+        ((Player *)actorView)->cameraScale *= ground->cameraMovementScaler;
     }
 }
 
@@ -1719,7 +1719,7 @@ s32 Player_HasAmmoForMode(void *object, s32 weaponNumber)
  * Grants ammo to one of a player's slots without exceeding its capacity.
  * @behavior Takes capacity from the definition, or, when controllerMode is 1, the base table plus a profile bonus
  *    for human players. Below capacity, adds amount and clamps; filling an empty slot 0, 1 or 2 also sets
- *    pendingWeapon to 1, 5 or 4.
+ *    weaponWheel.m_DisplaySlot to 1, 5 or 4.
  * @param player Player receiving ammo.
  * @param slot Ammo slot index, or -1 for none.
  * @param amount Rounds to add.
@@ -1756,13 +1756,13 @@ s32 Player_AddAmmo(void *player, s32 slot, s32 amount) {
         if (have == 0 && amount > 0) {
             switch (slot) {
             case 0:
-                ((Player *)(player))->pendingWeapon = 1;
+                ((Player *)(player))->weaponWheel.m_DisplaySlot = 1;
                 break;
             case 1:
-                ((Player *)(player))->pendingWeapon = 5;
+                ((Player *)(player))->weaponWheel.m_DisplaySlot = 5;
                 break;
             case 2:
-                ((Player *)(player))->pendingWeapon = 4;
+                ((Player *)(player))->weaponWheel.m_DisplaySlot = 4;
                 break;
             }
         }
@@ -2371,7 +2371,7 @@ void Player_EaseOwnerHeightEffect(struct EffectOwnerObject *object) {
     f32 level;
 
     if (object->owner != 0) {
-        level = object->owner->height * g_playerOwnerHeightEffectTuning[0];
+        level = object->owner->intelligence.collisionHeight * g_playerOwnerHeightEffectTuning[0];
     } else {
         level = g_playerOwnerHeightEffectTuning[1];
     }

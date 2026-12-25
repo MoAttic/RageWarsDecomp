@@ -1,3 +1,4 @@
+#include "Ai/player_layouts.h"
 #include "Common/level_actor.h"
 #include "Common/output.h"
 #include "Engine/Unicol/Collide/ccollision_testoffsetpolygon.h"
@@ -1084,13 +1085,13 @@ void CCollision_UpdateModelSurfaceFlags(void *motionStorage, u16 *surfaceKey)
         surfaceRecord = Scene_GetModelRecordByIndexPointer(&g_world, surfaceKey);
         if (surfaceRecord != 0)
         {
-            if ((((ModelBlend *)surfaceRecord)->collisionFlags) & 0x400000)
+            if ((((struct RegionSet *)surfaceRecord)->flags) & 0x400000)
             {
                 ;
                 ((Shared_CollisionMoveFrame *)o)->motionFlags = (((Shared_CollisionMoveFrame *)o)->motionFlags) | 0x8000;
             }
             else
-            if ((((ModelBlend *)surfaceRecord)->materialFlags) & 0x80)
+            if ((((struct RegionSet *)surfaceRecord)->flags2) & 0x80)
             {
                 updatedMotionFlags = (((Shared_CollisionMoveFrame *)o)->motionFlags) | 0x10000;
                 ((Shared_CollisionMoveFrame *)o)->motionFlags = updatedMotionFlags;

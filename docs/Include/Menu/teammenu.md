@@ -32,18 +32,6 @@ Behavior:
 
 - Runs the weapon selection wheel a player opens in play, which tracks the opening, the highlighted weapon and the quick select.
 
-### struct Item
-
-```c
-struct Item
-```
-
-One drawn item of the team wheel with its slot, weapon, position, icon and size.
-
-Behavior:
-
-- Places one weapon icon on the wheel.
-
 ### struct TeamMenuSlot
 
 ```c
@@ -67,6 +55,18 @@ The team wheel menu: its phase, opening amount, spin, four slots, cursor and hov
 Behavior:
 
 - A player MUST pick an enabled slot before the wheel closes.
+
+### struct Item
+
+```c
+struct Item
+```
+
+One drawn item of the team wheel with its slot, weapon, position, icon and size.
+
+Behavior:
+
+- Places one weapon icon on the wheel.
 
 ### struct Entry
 
@@ -113,5 +113,5 @@ None.
 ## Related
 
 - Uses: [animation](../Common/animation.md), [numberpadscreen](../Common/numberpadscreen.md), [runtime_declarations](../Common/runtime_declarations.md), [sharedplayer](../Common/sharedplayer.md), [track_spline](../Common/track_spline.md), [vector4f](../Common/vector4f.md), [scroll](scroll.md), [types](../types.md)
-- Used By: [cbarrel](../../Source/Ai/cbarrel.md), [cteamselect](../../Source/Ai/cteamselect.md), [sequence](../../Source/Engine/Cinema/sequence.md), [Source/Menu/Items/character](../../Source/Menu/Items/character.md), [playerstate](../../Source/Menu/Misc/playerstate.md), [status](../../Source/Menu/Pak/status.md), [extraoptions](../../Source/Menu/extraoptions.md), [track](../../Source/Menu/track.md), [track_angles](../../Source/Menu/track_angles.md), [smp_list](../../Source/Ui/Tsmos/Smp/smp_list.md), [initfrontendmenus](../../Source/Ui/Tsmos/initfrontendmenus.md), [tsmos_initializeeuropeanfrontend](../../Source/Ui/Tsmos/tsmos_initializeeuropeanfrontend.md), [smp](../../Source/Ui/smp.md), [extra_options_menu](../../Source/extra_options_menu.md)
+- Used By: [aiprofile](../Common/aiprofile.md), [cbarrel](../../Source/Ai/cbarrel.md), [cteamselect](../../Source/Ai/cteamselect.md), [sequence](../../Source/Engine/Cinema/sequence.md), [Source/Menu/Items/character](../../Source/Menu/Items/character.md), [playerstate](../../Source/Menu/Misc/playerstate.md), [status](../../Source/Menu/Pak/status.md), [extraoptions](../../Source/Menu/extraoptions.md), [track](../../Source/Menu/track.md), [track_angles](../../Source/Menu/track_angles.md), [smp_list](../../Source/Ui/Tsmos/Smp/smp_list.md), [initfrontendmenus](../../Source/Ui/Tsmos/initfrontendmenus.md), [tsmos_initializeeuropeanfrontend](../../Source/Ui/Tsmos/tsmos_initializeeuropeanfrontend.md), [smp](../../Source/Ui/smp.md), [extra_options_menu](../../Source/extra_options_menu.md)
 - Related Blobs: none

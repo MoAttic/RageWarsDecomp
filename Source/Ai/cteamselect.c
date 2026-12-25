@@ -209,7 +209,7 @@ s32 TeamSelect_GetEightWayStickSlot(Player *player) {
  *    m_DisplaySlot -1, a new stick slot sets m_Selected and player->weapon, swaps the slot to the owned
  *    alternate unless movementFlags has 0x1000, and plays sound 3405 for a disabled slot.
  * @param menu Weapon wheel; mode, selection and slots are updated.
- * @param player Player record; reads controller and weapons, writes pendingWeapon, locked and weapon.
+ * @param player Player record; reads controller and weapons, writes weaponWheel.m_DisplaySlot, locked and weapon.
  * @param selectionContext Unused.
  * @note A disabled slot leaves m_WheelIndexLastFrame unchanged, so the sound repeats each frame the stick stays.
  */
@@ -234,13 +234,13 @@ void TeamSelect_UpdateWeaponWheelInput(CBarrel *menu, void *player, s32 selectio
     }
     if (menu->m_Mode == 0 || menu->m_Mode == 3) {
         if (!held) {
-            if (((Player *)(player))->pendingWeapon != -1 && menu->m_DisplaySlot != 8) {
+            if (((Player *)(player))->weaponWheel.m_DisplaySlot != -1 && menu->m_DisplaySlot != 8) {
                 TeamSelect_InitWeaponChoices(menu, 0, player);
                 menu->m_Mode = 1;
             }
             return;
         }
-        ((Player *)(player))->pendingWeapon = -1;
+        ((Player *)(player))->weaponWheel.m_DisplaySlot = -1;
         TeamSelect_InitWeaponChoices(menu, held, player);
         ((Player *)(player))->locked = 1;
         menu->m_Mode = 1;
@@ -295,7 +295,7 @@ void TeamSelect_UpdateWeaponWheelInput(CBarrel *menu, void *player, s32 selectio
 void TeamSelect_UpdateDraftPanel(CBarrel *wheel, Player *player, s32 selectionContext)
 {
     if ((u32)(player->state - 17) < 2) return;
-    if (((Player *)player)->teamWheel) return;
+    if (((Player *)player)->teamWheel.state) return;
     if (player->cooldown > 0.0f) return;
     if (Cinema_IsSequenceActive()) return;
     wheel->m_QuickSelect = player->profile->weaponWheelMode == 1;
@@ -304,7 +304,7 @@ void TeamSelect_UpdateDraftPanel(CBarrel *wheel, Player *player, s32 selectionCo
         if (((struct ControllerProfile *)player->weaponAnimation)->buttons & 0x8000) player->weapon = Weapon_PickRandomArmedWeapon(player);
     } else if ((((struct ControllerProfile *)player->weaponAnimation)->history[0] & 0x8000) && player->profile->weaponWheelMode) {
         player->weapon = Weaponai_NextAvailableWeapon(player);
-    } else if (player->profile->weaponWheelMode != 1 || (player->pendingWeapon != -1 && wheel->m_DisplaySlot != 8)) {
+    } else if (player->profile->weaponWheelMode != 1 || (player->weaponWheel.m_DisplaySlot != -1 && wheel->m_DisplaySlot != 8)) {
         TeamSelect_UpdateWeaponWheelInput(wheel, player, selectionContext);
     }
     if (player->weapon != player->selectedAction) {

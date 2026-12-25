@@ -215,7 +215,7 @@ settings_loop:
                     ((struct Player *)roundPlayer)->actorState = (s32) SETTINGS_GAME(settingsBase)->counters.m_nTalsetLives;
                     Player_ResetPlayerForRound(roundPlayer, playerSettingsRecord->character, 1);
                     roundPlayerModel = ((struct Player *)roundPlayer)->definition;
-                    ((struct ModelBlend *)roundPlayerModel)->flags = (s32) (((struct ModelBlend *)roundPlayerModel)->flags & ~4);
+                    ((struct Desc *)roundPlayerModel)->flags = (s32) (((struct Desc *)roundPlayerModel)->flags & ~4);
                     Actor_RequestActorState(&((struct Player *)roundPlayer)->actorParts[1], &((struct Player *)roundPlayer)->actorParts[1].behaviorFlags, 2);
                     Player_PlacePlayerAtSpawnPoint(roundPlayer, SETTINGS_GAME(settingsBase)->playerSpawnSelector, 0, 0);
                     List_RemoveIntrusive(playersGlobal->controller, roundPlayer);
@@ -2323,7 +2323,7 @@ void Player_UpdateWadingState(Player *player, Player *body) {
     Player_UpdateViewAngles(player, body, &g_playerAirViewAngleParameters);
     Player_UpdateGroundThrustAndBoost(player, body, &g_playerClimbMovementParameters);
     if (!(body->movementFlags & 0x2000)) {
-        TeamSelect_EmptyWeaponWheelHook(&((Player *)player)->weaponBusy);
+        TeamSelect_EmptyWeaponWheelHook(&((Player *)player)->weaponWheel);
         Player_SetPlayerState(player, body, 3);
         return;
     }
@@ -2393,7 +2393,7 @@ void Player_UpdateFloatingState(Player *player, Player *body) {
     player->sway[2] = 2.0f * Gu_Sinf(player->poseTimer * 0.10471976548f) * 0.017453294f;
     Player_UpdateFlyingThrustAndBoost(player, body, &g_playerSwimMovementParameters);
     if (!(body->movementFlags & 0x1000) && 2.0f < player->poseTimer) {
-        TeamSelect_EmptyWeaponWheelHook(&((Player *)player)->weaponBusy);
+        TeamSelect_EmptyWeaponWheelHook(&((Player *)player)->weaponWheel);
         body->actorMotionWords[1] = 0;
         SoundElement_PlaySoundAtPosition(734, body->pos, 0, -1);
         player->surfaced = 0;
@@ -2935,7 +2935,7 @@ void Playerai_UpdateMountedMovement(Player *player, Player *body) {
 /**
  * Keeps a player held by an actor until its timer ends, then releases and damages it.
  * @behavior With a view, about one frame in five flashes the screen and starts an emitter. Counts down
- * actorParts[0].holdTime; at expiry or zero health clears weaponFlags 0x800000, enters state 2, clears held and
+ * actorParts[0].holdTime; at expiry or zero health clears actorParts[0].flags 0x800000, enters state 2, clears held and
  * applies damage from the holder: 0x30200 if its options have 0x200, else 0x4600, with damage flags 128.
  * @param player Held player; held MUST NOT be NULL.
  * @hazard When held is not a type 1 actor with flags 0x300000, the local owner pointer is NULL and owner->options
@@ -3188,7 +3188,7 @@ void Player_UpdateWorldPlayers(struct WorldWeaponsUpdateWorldPlayers *world) {
                     ((MenuWeaponsUpdateWorldPlayers *)&g_matchEndingTeamWheelClose)->open = 1;
                     SoundElement_EnableMusicGainOverride();
                     SoundElement_DisablePeriodicSound();
-                    TeamSelect_EmptyWeaponWheelHook(&((Player *)player)->weaponBusy);
+                    TeamSelect_EmptyWeaponWheelHook(&((Player *)player)->weaponWheel);
                     player->hudMovers[4].handle = -1;
                     player->hudMovers[5].handle = -1;
                     Frontend_OpenGameplayFrontend();
@@ -3321,7 +3321,7 @@ void Player_BuildPlayerViewTransform(Player *player, f32 out[4][4])
  * Adds stun time to a player, up to 75, unless it is protected.
  * @behavior Ignored for zero amount, stun already at 75, damageCooldown, the Bastille shield or reactionFlags 0x8000.
  * Adds amount times 15 to cooldown, requests state 2 on the weapon part, cancels alternate fire (entering state 2 if
- * alive), clears weaponFlags 0x01000000 and starts or refreshes the screen effect on the player's view.
+ * alive), clears actorParts[0].flags 0x01000000 and starts or refreshes the screen effect on the player's view.
  * @param player Player to stun.
  * @param amount Stun in units of 15 cooldown time.
  * @note In VERSION_DE and VERSION_EU_X the shield also requires a nonzero controls->team.
@@ -4524,11 +4524,11 @@ int Playerai_IsHealthBelowThreshold(struct Player *object, s32 choiceId) {
  */
 f32 Playerai_GetObjectOwnerHeight(void *actorObject) {
     struct EffectOwnerObject *object = actorObject;
-    struct ModelBlend *owner;
+    struct Desc *owner;
 
     owner = object->owner;
     if (owner != 0) {
-        return owner->height * g_playerOwnerHeightScale;
+        return owner->intelligence.collisionHeight * g_playerOwnerHeightScale;
     }
     return g_playerDefaultOwnerHeight;
 }
@@ -5199,9 +5199,9 @@ void Playerai_UpdateCharacterModel(void *actor) {
 /**
  * Match the held weapon instance to the selected weapon.
  * @behavior Adds 23 to the weapon's model id for a computer player while transitionActive is 0. Otherwise adds 0 when
- * g_playerWeaponClassMode is 1 and 23 when it is not. Applies the model to actor->weaponModel through
+ * g_playerWeaponClassMode is 1 and 23 when it is not. Applies the model to actor->actorParts[1] through
  * Scene_ChangeInstanceModel with weaponAnimationTable->defaultAnimation.
- * @param actor Player whose weaponModel is updated; selectedAction indexes g_weaponInfoByType.
+ * @param actor Player whose weapon actor is updated; selectedAction indexes g_weaponInfoByType.
  * @hazard selectedAction is not range checked and weaponAnimationTable is not null checked.
  */
 void Playerai_UpdateHeldWeaponModel(Player *actor) {
@@ -5462,7 +5462,7 @@ void Playerai_UpdateModelBlend(void *actorView, void *bodyActor) {
 
     result = (void *)InstHdr_FindActorModelEntry(bodyActor);
     if (result != 0) {
-        blendDelta = ((ModelBlend *)result)->blend;
+        blendDelta = ((struct RegionSet *)result)->cameraVertEyeOffset;
         currentBlend = ((Player *)actorView)->cameraOffset;
         blendDelta = blendDelta - currentBlend;
         blendDelta = blendDelta * g_playerModelBlendRate;
@@ -6257,7 +6257,7 @@ void Player_AbsorbImpact(void *player, LevelActor *actor) {
 
     ((Player *)player)->collisionState = 0;
     Gsky_ResetHeadBob(((Player *)player)->camera);
-    TeamSelect_EmptyWeaponWheelHook(&((Player *)player)->weaponBusy);
+    TeamSelect_EmptyWeaponWheelHook(&((Player *)player)->weaponWheel);
 
     if (actor->motionState & 0x8000) {
         SoundElement_PlaySoundAtPosition(730, actor->position0, 0, -1);
@@ -6424,7 +6424,7 @@ void Player_EmptyHandlerAfterResetStunAndReleaseHandles_de(void) {
 
 /**
  * Clear the player's cooldown and zoom.
- * @behavior Clears weaponFlags (actor flags) bit 0x800000, sets bit 0x01000000 and zeroes cooldown and the zoom word.
+ * @behavior Clears actorParts[0].flags bit 0x800000, sets bit 0x01000000 and zeroes cooldown and the zoom word.
  * It is the entry handler of state 20 and leaves the animation and sounds alone.
  * @param actorState Player record; MUST NOT be null.
  */
@@ -7072,8 +7072,8 @@ void Playerai_SelectAlternateWeapon(Player *player) {
     if (g_frontendScreenStatus.settings.local != 0) {
         return;
     }
-    if (player->weaponLocked != 0) {
-        if (player->weaponBusy != 0) {
+    if (player->weaponWheel.m_QuickSelect != 0) {
+        if (player->weaponWheel.m_Mode != 0) {
             return;
         }
     }
@@ -7385,7 +7385,7 @@ void Playerai_RespawnFragTagPlayer(void *player) {
                       (s32)&((Player *)player)->pos, -1);
         break;
     }
-    TeamSelect_EmptyWeaponWheelHook(&((Player *)player)->weaponBusy);
+    TeamSelect_EmptyWeaponWheelHook(&((Player *)player)->weaponWheel);
     ((Player *)player)->locked = 0;
     Actor_RequestActorState(&((Player *)player)->actorParts[1], &((Player *)player)->actorParts[1].behaviorFlags, 1);
     Player_PlacePlayerAtSpawnPoint(player, ((Player *)player)->model, 0, 1);

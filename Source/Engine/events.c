@@ -304,7 +304,7 @@ static inline void storeActorHealth(Shared_ReactionActor *actor, s32 value) { ac
 /**
  * Stores the health of a player and mirrors it to the player's actor.
  *
- * @behavior Writes the player's health and actorHealth and the health of its embedded actor.
+ * @behavior Writes the player's health and actorParts[0].actorHealth and the health of its embedded actor.
  * @param player Player to change.
  * @param value New health.
  */

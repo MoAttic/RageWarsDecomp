@@ -745,7 +745,7 @@ s32 Pickup_HandlePowerWeaponPickup(struct Player *player, PowerupEntry *entry)
         player->actions[entry->slot][0] = 1;
         if (key3Free || key7Free) {
             if (!player->profile->bonus || !g_frontendScreenStatus.modes.tag) {
-                player->pendingWeapon = key3Free ? 3 : 7;
+                player->weaponWheel.m_DisplaySlot = key3Free ? 3 : 7;
                 player->actions[entry->slot][1] = key3Free ? 3 : 7;
             }
         } else {

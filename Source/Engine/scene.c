@@ -519,7 +519,7 @@ void Scene_LoadLevelResources(Shared_World *table, s32 target, s32 allowTransiti
     s32 kindActor, kind654, kind653, kind655, kind656;
     s32 primaryDefinitionType;
     u16 *primaryActorKind;
-    struct ModelBlend *primaryDefinition;
+    struct ActorActionDescriptor *primaryDefinition;
     s32 *unusedPointer3;
     CGameStatus *gameStatus;
     struct CacheResourceNode *resourceResult;
@@ -588,7 +588,7 @@ void Scene_LoadLevelResources(Shared_World *table, s32 target, s32 allowTransiti
     void *playerProfile;
     struct SceneResourceSixWordRecord *visibilityHeader;
     void *skyLayerTable;
-    struct ModelBlend *secondaryActorDefinition;
+    struct ActorActionDescriptor *secondaryActorDefinition;
     void *unusedPointer1;
     void *selectedActorSlot;
     u16 *secondaryActorKind;
@@ -899,10 +899,10 @@ loop_81:
         kind656 = 1622;
         primaryActorKind = &primaryActor->type;
 trackedActorLoop:
-        primaryDefinition = (struct ModelBlend *)((LevelActor *)((char *)primaryActorKind - offsetof(LevelActor, type)))->definition;
-        primaryDefinitionType = primaryDefinition->kind;
+        primaryDefinition = (struct ActorActionDescriptor *)((LevelActor *)((char *)primaryActorKind - offsetof(LevelActor, type)))->definition;
+        primaryDefinitionType = primaryDefinition->head.kind;
         if (primaryDefinitionType == actorType3) {
-            if (Scene_GetModelIdAtIndex(&g_world, primaryDefinition->modelIndex) != actorKindBd7) {
+            if (Scene_GetModelIdAtIndex(&g_world, primaryDefinition->info.id) != actorKindBd7) {
                 goto nextTrackedActor;
             }
             g_fragTagObjectiveActor = primaryActor;
@@ -960,10 +960,10 @@ trackedActorsFound:
         secondKind64e = 1614;
         secondaryActorKind = &secondaryActor->type;
 loop_114:
-        secondaryActorDefinition = (ModelBlend *) ((LevelActor *)((u8 *)secondaryActorKind - (u32)&((LevelActor *)0)->type))->definition;
-        secondaryDefinitionType = secondaryActorDefinition->kind;
+        secondaryActorDefinition = (struct ActorActionDescriptor *) ((LevelActor *)((u8 *)secondaryActorKind - (u32)&((LevelActor *)0)->type))->definition;
+        secondaryDefinitionType = secondaryActorDefinition->head.kind;
         if (secondaryDefinitionType == secondType3) {
-            if (secondaryActorDefinition->modelIndex == secondKindBd6) {
+            if (secondaryActorDefinition->info.id == secondKindBd6) {
                 g_sceneFlagReturnPickupActor = secondaryActor;
             }
         } else if (secondaryDefinitionType == secondType10) {

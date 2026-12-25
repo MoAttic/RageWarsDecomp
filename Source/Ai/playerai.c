@@ -1,3 +1,4 @@
+#include "Ai/player_updateplayercamera.h"
 #include "Engine/session.h"
 #include "Ai/Weapon/weapon.h"
 #include "Ai/Nav/Patrol/patrol.h"
@@ -913,7 +914,7 @@ void Playerai_InitializeMovementAndAim(void *playerObject) {
     player->reservedWord668 = 0;
     player->movementTimeScale = 0;
     if (player->definition != 0) {
-        player->heightDelta = ((struct ModelBlend *) player->definition)->height;
+        player->heightDelta = ((struct Desc *) player->definition)->intelligence.collisionHeight;
     } else {
         player->heightDeltaWord = 0;
     }
@@ -981,7 +982,7 @@ static __inline__ s32 containsFire(s16 **entries, s32 effect) {
  * Fires a weapon effect for a player, spending ammo, advancing the fire animation and counting the shot.
  * @behavior Returns for states below 2, 16 and 17. Ammo is spent when the effect matches the weapon's fire
  * records, or for weapons 0 and 16 (which spend none); an emptied weapon whose slot type is 3 or 7 is removed.
- * That path also advances the fire animation or consumes its timer and clears animationDone. Always spawns the group
+ * That path also advances the fire animation or consumes its timer and clears animationPending. Always spawns the group
  * with Particle_SpawnEffectGroup, decrements effectResetFlag for effects 1044 and 1069 and increments g_playerCountedShots
  * except for weapons 9, 20 and 21. Some effect ids leave gear set to 1.
  * @param aimPlayer Firing player.
@@ -1465,7 +1466,7 @@ void Player_UpdateFragTagSelection(s8 *world) {
                                     SoundElement_PlaySoundAtPosition(6405, player->pos, (intptr_t)&player->pos, -1);
                                     break;
                                 }
-                                TeamSelect_EmptyWeaponWheelHook(&player->weaponBusy);
+                                TeamSelect_EmptyWeaponWheelHook(&player->weaponWheel);
                                 player->locked = 0;
                                 Actor_RequestActorState(&player->actorParts[1], &player->actorParts[1].behaviorFlags, 1);
                                 Player_PlacePlayerAtSpawnPoint(player, player->model, 0, 1);
@@ -1483,10 +1484,10 @@ void Player_UpdateFragTagSelection(s8 *world) {
                                     } else if (initialCharacter == 13) {
                                     restoredHealth = 76800;
                                     } else {
-                                        restoredHealth = ((struct ModelBlend *)player->definition)->modelId << 8;
+                                        restoredHealth = ((struct Desc *)player->definition)->intelligence.startHealth << 8;
                                     }
                                 } else {
-                                    restoredHealth = ((struct ModelBlend *)player->definition)->modelId << 8;
+                                    restoredHealth = ((struct Desc *)player->definition)->intelligence.startHealth << 8;
                                 }
                                 if ((g_gameControllerMode == 1) && (player->computer == 0)) {
                                     restoredHealth += g_characterHealthBonuses[player->slot].value;
@@ -1543,7 +1544,7 @@ void Player_UpdateFragTagSelection(s8 *world) {
                         SoundElement_PlaySoundAtPosition(6405, rotatingPlayer->pos, (intptr_t)&rotatingPlayer->pos, -1);
                         break;
                     }
-                    TeamSelect_EmptyWeaponWheelHook(&rotatingPlayer->weaponBusy);
+                    TeamSelect_EmptyWeaponWheelHook(&rotatingPlayer->weaponWheel);
                     rotatingPlayer->locked = 0;
                     Actor_RequestActorState(&rotatingPlayer->actorParts[1], &rotatingPlayer->actorParts[1].behaviorFlags, 1);
                     Player_PlacePlayerAtSpawnPoint(rotatingPlayer, rotatingPlayer->model, 0, 1);
@@ -1569,10 +1570,10 @@ void Player_UpdateFragTagSelection(s8 *world) {
                                     } else if (ruleOrRandomValue == 13) {
                                     restoredHealth = 76800;
                                     } else {
-                                        restoredHealth = ((struct ModelBlend *)rotatingPlayer->definition)->modelId << 8;
+                                        restoredHealth = ((struct Desc *)rotatingPlayer->definition)->intelligence.startHealth << 8;
                                     }
                             } else {
-                                restoredHealth = ((struct ModelBlend *)rotatingPlayer->definition)->modelId << 8;
+                                restoredHealth = ((struct Desc *)rotatingPlayer->definition)->intelligence.startHealth << 8;
                             }
                             ruleOrRandomValue = g_gameControllerMode;
                             if ((ruleOrRandomValue == 1) && (rotatingPlayer->computer == 0)) {
@@ -1628,7 +1629,7 @@ void Player_UpdateFragTagSelection(s8 *world) {
                         SoundElement_PlaySoundAtPosition(6405, chosenPlayer->pos, (intptr_t)&chosenPlayer->pos, -1);
                         break;
                     }
-                    TeamSelect_EmptyWeaponWheelHook(&chosenPlayer->weaponBusy);
+                    TeamSelect_EmptyWeaponWheelHook(&chosenPlayer->weaponWheel);
                     chosenPlayer->locked = 0;
                     Actor_RequestActorState(&chosenPlayer->actorParts[1], &chosenPlayer->actorParts[1].behaviorFlags, 1);
                     Player_PlacePlayerAtSpawnPoint(chosenPlayer, chosenPlayer->model, 0, 1);
@@ -1654,10 +1655,10 @@ void Player_UpdateFragTagSelection(s8 *world) {
                                     } else if (ruleOrRandomValue == 13) {
                                     restoredHealth = 76800;
                                     } else {
-                                        restoredHealth = ((struct ModelBlend *)chosenPlayer->definition)->modelId << 8;
+                                        restoredHealth = ((struct Desc *)chosenPlayer->definition)->intelligence.startHealth << 8;
                                     }
                             } else {
-                                restoredHealth = ((struct ModelBlend *)chosenPlayer->definition)->modelId << 8;
+                                restoredHealth = ((struct Desc *)chosenPlayer->definition)->intelligence.startHealth << 8;
                             }
                             ruleOrRandomValue = g_gameControllerMode;
                             if ((ruleOrRandomValue == 1) && (chosenPlayer->computer == 0)) {
@@ -1714,7 +1715,7 @@ void Player_UpdateFragTagSelection(s8 *world) {
                                     SoundElement_PlaySoundAtPosition(6405, flippedPlayer->pos, (intptr_t)&flippedPlayer->pos, -1);
                                     break;
                                 }
-                                TeamSelect_EmptyWeaponWheelHook(&flippedPlayer->weaponBusy);
+                                TeamSelect_EmptyWeaponWheelHook(&flippedPlayer->weaponWheel);
                                 flippedPlayer->locked = 0;
                                 Actor_RequestActorState(&flippedPlayer->actorParts[1], &flippedPlayer->actorParts[1].behaviorFlags, 1);
                                 Player_PlacePlayerAtSpawnPoint(flippedPlayer, flippedPlayer->model, 0, 1);
@@ -1741,10 +1742,10 @@ void Player_UpdateFragTagSelection(s8 *world) {
                                     } else if (flippedCharacter == 13) {
                                     restoredHealth = 76800;
                                     } else {
-                                        restoredHealth = ((struct ModelBlend *)flippedPlayer->definition)->modelId << 8;
+                                        restoredHealth = ((struct Desc *)flippedPlayer->definition)->intelligence.startHealth << 8;
                                     }
                                 } else {
-                                    restoredHealth = ((struct ModelBlend *)flippedPlayer->definition)->modelId << 8;
+                                    restoredHealth = ((struct Desc *)flippedPlayer->definition)->intelligence.startHealth << 8;
                                 }
                                 if ((g_gameControllerMode == 1) && (flippedPlayer->computer == 0)) {
                                     restoredHealth += g_characterHealthBonuses[flippedPlayer->slot].value;

@@ -307,7 +307,7 @@ Stores the health of a player and mirrors it to the player's actor.
 
 Behavior:
 
-- Writes the player's health and actorHealth and the health of its embedded actor.
+- Writes the player's health and actorParts[0].actorHealth and the health of its embedded actor.
 
 Parameters:
 

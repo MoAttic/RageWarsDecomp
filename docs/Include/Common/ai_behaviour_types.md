@@ -30,7 +30,7 @@ Candidate target of a computer player, laid over the record of a player.
 
 Behavior:
 
-- Target selection reads record.pos, tests record.weaponFlags (0x300000 marks a player that may be targeted) and follows record.linkedPlayer to the player record.
+- Target selection reads record.pos, tests record.actorParts[0].flags (0x300000 marks a player that may be targeted) and follows record.linkedPlayer to the player record.
 
 ### struct AiBehaviourEntry
 

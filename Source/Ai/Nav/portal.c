@@ -1,3 +1,4 @@
+#include "Common/animationtriggerdefinition.h"
 #include "Render/rangenode.h"
 #include "Particle/particle_releaseownerlistoneeffects.h"
 #include "Portal/portal__player.h"
@@ -633,7 +634,7 @@ void Portal_LinkNavigationObjects(Shared_Arg0 *graph)
               {
                 goto advance;
               }
-              candidateObjectId = Scene_GetModelIdAtIndex(ww, ((ModelBlend *)candidateActor->actor.definition)->modelIndex);
+              candidateObjectId = Scene_GetModelIdAtIndex(ww, ((struct ActorActionDescriptor *)candidateActor->actor.definition)->info.id);
               compare_id = navigation_point_object_id(navigationPoint);
               compare:
               if (candidateObjectId == compare_id)

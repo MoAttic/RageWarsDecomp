@@ -162,7 +162,7 @@ Behavior:
 Parameters:
 
 - `menu`: Weapon wheel; mode, selection and slots are updated.
-- `player`: Player record; reads controller and weapons, writes pendingWeapon, locked and weapon.
+- `player`: Player record; reads controller and weapons, writes weaponWheel.m_DisplaySlot, locked and weapon.
 - `selectionContext`: Unused.
 
 Note: A disabled slot leaves m_WheelIndexLastFrame unchanged, so the sound repeats each frame the stick stays.

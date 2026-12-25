@@ -1,3 +1,4 @@
+#include "Ai/player_layouts.h"
 #include "Common/obj.h"
 #include "Common/actor_header.h"
 #include "Engine/Instance/insthdr.h"
@@ -378,7 +379,7 @@ int Insthdr_GetModelCollisionFlag1(void *actorStorage) {
  */
 s32 Insthdr_IsInactiveOrCollisionOption2(LevelActor *actor) {
     void *definition = actor->definition;
-    s32 actorKind = ((ModelBlend *)definition)->kind;
+    s32 actorKind = ((struct NavigationTrack *)definition)->kind;
 
     if (actorKind != 1) {
         if (actorKind != 11) {
@@ -388,7 +389,7 @@ s32 Insthdr_IsInactiveOrCollisionOption2(LevelActor *actor) {
     }
     {
         s32 result = 0;
-        if (actor->active <= 0 || (((ModelBlend *)definition)->collisionOptions & 2)) {
+        if (actor->active <= 0 || (((struct NavigationTrack *)definition)->segment.m_dwFlags & 2)) {
             result = 1;
         }
         return result;
@@ -405,13 +406,13 @@ s32 Insthdr_IsInactiveOrCollisionOption2(LevelActor *actor) {
  * @return 1 for a kind 1 definition with active at or below 0 or option 0x4 set; otherwise 0.
  */
 s32 Insthdr_IsInactiveOrCollisionOption4(void *actor) {
-    ModelBlend *modelBlend;
+    struct NavigationTrack *modelBlend;
     s32 result;
 
     modelBlend = ((LevelActor *)actor)->definition;
     if (modelBlend->kind == 1) {
         result = 0;
-        if (((LevelActor *)actor)->active <= 0 || (modelBlend->collisionOptions & 4)) {
+        if (((LevelActor *)actor)->active <= 0 || (modelBlend->segment.m_dwFlags & 4)) {
             result = 1;
         }
         return result;
@@ -448,13 +449,13 @@ int Insthdr_GetModelCollisionFlag8(void *actorStorage) {
  * @return 1 for a kind 1 definition with active at or below 0 or option 0x800 set; otherwise 0.
  */
 s32 Insthdr_IsInactiveOrCollisionOption800(LevelActor *actor) {
-    ModelBlend *definition;
+    struct NavigationTrack *definition;
     s32 result;
 
     definition = actor->definition;
     if (definition->kind == 1) {
         result = 0;
-        if (actor->active <= 0 || (definition->collisionOptions & 0x800)) {
+        if (actor->active <= 0 || (definition->segment.m_dwFlags & 0x800)) {
             result = 1;
         }
         return result;
@@ -498,13 +499,13 @@ s32 Insthdr_GetModelCollisionFlag1000(void *actorStorage)
  * @return 1 for a kind 1 definition with active at or below 0 or option 0x10 set; otherwise 0.
  */
 s32 Insthdr_IsInactiveOrCollisionOption10(LevelActor *actor) {
-    ModelBlend *definition;
+    struct NavigationTrack *definition;
     s32 result;
 
     definition = actor->definition;
     if (definition->kind == 1) {
         result = 0;
-        if (actor->active <= 0 || (definition->collisionOptions & 0x10)) {
+        if (actor->active <= 0 || (definition->segment.m_dwFlags & 0x10)) {
             result = 1;
         }
         return result;
@@ -1007,12 +1008,12 @@ int InstHdr_FindActorModelEntry(void *actorStorage) {
  * @return The scalar, or 0 without a surface, flag or record.
  */
 f32 InstHdr_GetModelRecordValue20(struct Shared_PoseActor *object) {
-    struct ModelBlend *entry;
+    struct RegionSet *entry;
 
     if (object->surface != 0 && (object->surface->flags & 1)) {
         entry = Scene_GetModelRecordByIndexPointer(&g_world, object->surface);
         if (entry != 0) {
-            return entry->scalar;
+            return entry->waterElevation;
         }
     }
     return 0.0f;

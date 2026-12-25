@@ -1,3 +1,5 @@
+#include "Ai/player_updateplayercamera.h"
+#include "Ai/player_layouts.h"
 #include "Engine/session.h"
 #include "Ai/ai_functions.h"
 #include "Render/material_color_and_fog_views.h"
@@ -673,9 +675,9 @@ void Playerai_InitializeActorModelEffect(void *effectPlayerState, void *sourceAc
         ((Player *)effectPlayerState)->effectPosition.x = ((LevelActor *)sourceActor)->position0.x;
         ((Player *)effectPlayerState)->effectPosition.y = ((LevelActor *)sourceActor)->position0.y;
         ((Player *)effectPlayerState)->effectPosition.z = ((LevelActor *)sourceActor)->position0.z;
-        modelEffectOffset.x = ((ModelBlend *)actorModelEntry)->effectOffset.x;
-        modelEffectOffset.y = ((ModelBlend *)actorModelEntry)->effectOffset.y;
-        modelEffectOffset.z = ((ModelBlend *)actorModelEntry)->effectOffset.z;
+        modelEffectOffset.x = ((struct RegionSet *)actorModelEntry)->jumpPadEnd.x;
+        modelEffectOffset.y = ((struct RegionSet *)actorModelEntry)->jumpPadEnd.y;
+        modelEffectOffset.z = ((struct RegionSet *)actorModelEntry)->jumpPadEnd.z;
         Graphu64_SubtractVectors(&effectDisplacement, &modelEffectOffset, &((Player *)effectPlayerState)->effectPosition);
         effectDisplacement.y = 0.0f;
         ((Player *)effectPlayerState)->modelDistance = Graphu64_GetHorizontalAngle(&effectDisplacement);
@@ -689,7 +691,7 @@ void Playerai_InitializeActorModelEffect(void *effectPlayerState, void *sourceAc
  */
 void Playerai_ClearPlayerWeaponLock(void *lockedPlayerState) {
     struct Player *player = lockedPlayerState;
-    TeamSelect_EmptyWeaponWheelHook(&player->weaponBusy);
+    TeamSelect_EmptyWeaponWheelHook(&player->weaponWheel);
     player->locked = 0;
 }
 
@@ -715,7 +717,7 @@ void Playerai_EnterMovingSequenceState(void *player, void *body) {
  */
 void Playerai_ResetPlayerWeaponLock(void *lockedPlayerState) {
     struct Player *player = lockedPlayerState;
-    TeamSelect_EmptyWeaponWheelHook(&player->weaponBusy);
+    TeamSelect_EmptyWeaponWheelHook(&player->weaponWheel);
     player->locked = 0;
 }
 
@@ -942,7 +944,7 @@ void Playerai_AdjustHeightForCollision(Player *player, LevelActor *actor) {
     f32 actorReach;
     f32 heightAdjustment;
 
-    heightAdjustment = (((((ModelBlend *)(player->definition))->height -
+    heightAdjustment = (((((struct Desc *)(player->definition))->intelligence.collisionHeight -
                     player->cameraOffset) -
                    player->crouchDepth) -
                   player->eyeOffset) -
