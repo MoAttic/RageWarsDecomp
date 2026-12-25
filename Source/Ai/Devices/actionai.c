@@ -278,23 +278,23 @@ void Action_ActivateBreakableState(Player *actor, void *state) {
 }
 
 /**
- * Makes actor flag 0x2000 follow the definition's trigger value.
- * @behavior Sets flag 0x2000 when `triggerValue` is nonzero and clears it when it is 0.
+ * Makes actor flag 0x2000 follow the definition's idle animation.
+ * @behavior Sets flag 0x2000 when `idleAnimation` is nonzero and clears it when it is 0.
  * @param actor Actor whose definition is read and whose flags are written.
- * @return The sign-extended 16-bit `triggerValue`.
+ * @return The sign-extended 16-bit `idleAnimation`.
  */
 s32 Actionai_UpdateTriggerFlag(LevelActor *actor) {
     void *resource = actor->definition;
     BreakableDefinition *definition = resource;
-    s32 triggerValue;
+    s32 idleAnimation;
 
-    triggerValue = definition->triggerValue;
-    if (triggerValue != 0) {
+    idleAnimation = definition->idleAnimation;
+    if (idleAnimation != 0) {
         actor->flags = actor->flags | 0x2000;
     } else {
         actor->flags = actor->flags & ~0x2000;
     }
-    return triggerValue;
+    return idleAnimation;
 }
 
 /**
@@ -312,23 +312,23 @@ void Action_ClearBreakableState(void *actor, void *actorMotionState) {
 }
 
 /**
- * Makes actor flags 0x2000 and 0x100 follow the definition's health.
- * @behavior With nonzero health, sets flag 0x2000. With zero health, clears flags 0x2000 and 0x100.
+ * Makes actor flags 0x2000 and 0x100 follow the definition's go animation.
+ * @behavior With a nonzero go animation, sets flag 0x2000. With zero, clears flags 0x2000 and 0x100.
  * @param actor Actor whose definition is read and whose flags are written.
- * @return The definition's sign-extended 16-bit `health`.
+ * @return The definition's sign-extended 16-bit `goAnimation`.
  */
 s32 Actionai_UpdateHealthFlag(LevelActor *actor) {
-    s32 health;
+    s32 goAnimation;
 
-    health = ((BreakableDefinition *)actor->definition)->health;
-    if (health != 0) {
+    goAnimation = ((BreakableDefinition *)actor->definition)->goAnimation;
+    if (goAnimation != 0) {
         actor->flags = actor->flags | 0x2000;
     } else {
         s32 flags = actor->flags & ~0x2000;
         flags &= ~0x100;
         actor->flags = flags;
     }
-    return health;
+    return goAnimation;
 }
 
 /**
@@ -336,7 +336,7 @@ s32 Actionai_UpdateHealthFlag(LevelActor *actor) {
  * @behavior Sets the actor's world state bit, dispatches links with event 0x80000 unless
  * `g_actionStateTransitionPending` is set, and recycles the particles the actor owns. When `g_world.mode` is not 4 it
  * also sets actor flag 0x08000000, clears flags 0x2000 and 0x100 if definition flag 2 is set, and clears flag 0x100
- * if the definition's health is 0.
+ * if the definition's go animation is 0.
  * @param actor Level actor to switch on.
  */
 void Action_SetBreakableState(void *actor) {
@@ -360,7 +360,7 @@ void Action_SetBreakableState(void *actor) {
             masked = masked & ~0x100;
             ((LevelActor *)actor)->flags = masked;
         }
-        if (((BreakableDefinition *)((LevelActor *)actor)->definition)->health == 0) {
+        if (((BreakableDefinition *)((LevelActor *)actor)->definition)->goAnimation == 0) {
             ((LevelActor *)actor)->flags = ((LevelActor *)actor)->flags & ~0x100;
         }
     }

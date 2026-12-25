@@ -527,7 +527,7 @@ Page: [brain](../Include/Common/brain.md)
 Page: [breakable_hits](../Include/Common/breakable_hits.md)
 
 - [breakable_hits struct BreakableHitContext](../Include/Common/breakable_hits.md#struct-breakablehitcontext): The level actor as hit handling reads it, with its team ids and hit counters.
-- [breakable_hits struct BreakableDefinition](../Include/Common/breakable_hits.md#struct-breakabledefinition): An actor definition as breakable setup reads it.
+- [breakable_hits struct BreakableDefinition](../Include/Common/breakable_hits.md#struct-breakabledefinition): Definition of an action actor: the intelligence record head and its action settings.
 
 ## Include/Common/callback.h
 
@@ -1590,7 +1590,6 @@ Page: [self](../Include/Common/self.md)
 Page: [session_state](../Include/Common/session_state.md)
 
 - [session_state struct MessageList](../Include/Common/session_state.md#struct-messagelist): The open menus of one owner: an intrusive list of menu nodes and the slot the next menu takes.
-- [session_state struct RosterEntry](../Include/Common/session_state.md#struct-rosterentry): Roster record of one player slot, 0x96 bytes apart.
 - [session_state struct Settings580](../Include/Common/session_state.md#struct-settings580): The option bytes and eight player roster at the start of the game settings record.
 - [session_state struct GameRules](../Include/Common/session_state.md#struct-gamerules): The match clock, limits, scores and frag tag and capture the flag state, laid out as CGameStatus.
 - [session_state struct GameSessionState](../Include/Common/session_state.md#struct-gamesessionstate): The fallback camera message list, the globals up to the game settings and the settings record, as one run of memory.
@@ -3459,8 +3458,7 @@ Page: [aim_types](../Include/Weapons/aim_types.md)
 
 Page: [player_inventory](../Include/Weapons/player_inventory.md)
 
-- [player_inventory struct WeaponStatus](../Include/Weapons/player_inventory.md#struct-weaponstatus): Weapon status of a player.
-- [player_inventory struct WeaponPlayer](../Include/Weapons/player_inventory.md#struct-weaponplayer): Player fields of the weapon inventory.
+- [player_inventory Achieve_EnableLevelWeapons](../Include/Weapons/player_inventory.md#achieve_enablelevelweapons): Grants the weapons listed in the level data to a player.
 
 ## Include/Weapons/weapon_switch_actions.h
 

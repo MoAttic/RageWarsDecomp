@@ -1,38 +1,15 @@
 #ifndef WEAPONS_PLAYER_INVENTORY_H
 #define WEAPONS_PLAYER_INVENTORY_H
 #include "types.h"
-struct WeaponStatus;
 /**
- * Weapon status of a player.
- * @behavior Weapon code reads the active and out flags through this layout.
+ * A player record as the level weapon grant receives it.
+ * @behavior The grant MUST read the player settings and fill the weapon slots of this record.
  */
-typedef struct WeaponStatus {
-    u8 pad[0x78];
-    u8 active;
-    u8 pad79[0x8F - 0x79];
-    u8 flag8F;
-    u8 pad90;
-    u8 out;
-} WeaponStatus;
+typedef struct WeaponPlayer WeaponPlayer;
 /**
- * Player fields of the weapon inventory.
- * @behavior Weapon code reads and writes the player's status, ammo, weapon slots, mode and recoil through this layout.
+ * Grants the weapons listed in the level data to a player.
+ * @behavior Only an enabled, unlocked player receives the weapons.
+ * @param player Player whose weapon slots are filled.
  */
-typedef struct WeaponPlayer {
-    u8 pad0[0x5D8];
-    struct WeaponStatus *status;
-    u8 pad5DC[0x5F6 - 0x5DC];
-    s16 ammo;
-    u8 pad5F8[0x602 - 0x5F8];
-    u8 weapons[22][2];
-    s16 mode;
-    u8 pad630[0x6AC - 0x630];
-    s32 flags6AC;
-    u8 pad6B0[0x788 - 0x6B0];
-    s32 state788;
-    u8 pad78C[0x11B4 - 0x78C];
-    s32 busy;
-    u8 pad11B8[0x11D8 - 0x11B8];
-    f32 recoil;
-} WeaponPlayer;
+extern void Achieve_EnableLevelWeapons(WeaponPlayer *player);
 #endif

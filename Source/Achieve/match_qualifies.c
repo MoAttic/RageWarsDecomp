@@ -23,17 +23,18 @@ void Achieve_ApplyPlayerOptionOverrides(struct Player *p) {
 
 /**
  * Grants the weapons listed in the level data to the player's weapon table.
- * @param player Weapon player whose weapons table is filled from the level data.
+ * @param player Weapon player whose weapon slots are filled from the level data.
  * @behavior The weapons the level lists become available to the player with their slot index.
  */
 void Achieve_EnableLevelWeapons(WeaponPlayer *player) {
-    WeaponStatus *status = player->status;
+    Player *record = (Player *)player;
+    Shared_PlayerSettingsRecord *status = record->settingsRecord;
     s32 i;
     u16 *entries;
     s32 id;
     s32 active;
 
-    if (status->out != 1 && status->active != 0) {
+    if (status->locked != 1 && status->enabled != 0) {
         void *table = Scene_GetBlLevelData(&g_world, g_selectedLevelId);
         i = 0;
         active = 1;
@@ -42,8 +43,8 @@ void Achieve_EnableLevelWeapons(WeaponPlayer *player) {
             id = entries[3];
             if (id >= 1219) {
                 id -= 1219;
-                player->weapons[id][0] = active;
-                player->weapons[id][1] = i;
+                record->actions[id][0] = active;
+                record->actions[id][1] = i;
             }
             i++;
             entries++;

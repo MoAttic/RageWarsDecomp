@@ -20,18 +20,6 @@ Behavior:
 
 - Head of the on-screen menu list, with its link offsets, live node count and list rotation.
 
-### struct RosterEntry
-
-```c
-struct RosterEntry
-```
-
-Roster record of one player slot, 0x96 bytes apart.
-
-Behavior:
-
-- Session code reads whether the slot is active and which team it plays for.
-
 ### struct Settings580
 
 ```c

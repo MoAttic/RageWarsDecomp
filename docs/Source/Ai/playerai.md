@@ -511,13 +511,13 @@ Returns: 1 when a qualifying player reaches the target, otherwise 0.
 s32 Player_CheckTeamPointWin(struct Shared_World *world);
 ```
 
-Pointer hazard: The search for an active roster entry is unbounded.
+Pointer hazard: The search for an enabled roster entry is unbounded.
 
 Reports whether a team has reached the point target, recording whether it is the human team.
 
 Behavior:
 
-- Returns 0 when the match rules pointTarget is 0. With a trial kind set, the human team is that of the first active roster entry. Scans five team point totals: a human team win sets humanWon to 1; another team's win clears it and counts only when no trial kind is set.
+- Returns 0 when the match rules pointTarget is 0. With a trial kind set, the human team is that of the first enabled roster entry. Scans five team point totals: a human team win sets humanWon to 1; another team's win clears it and counts only when no trial kind is set.
 
 Parameters:
 

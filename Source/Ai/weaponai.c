@@ -382,27 +382,27 @@ const unsigned int k_weaponIdleSelectionPad[1] = { 0x00000000 };
  * Applies the general and weapon-specific conditions for starting a shot.
  * @behavior Refuses while charge is positive, without ammo, when the player is the frag tag marked one, stunned or
  * busy. Extra rules: weapon 1 needs rounds; weapon 9 limits mode 2 by cooldown and 50 ammo and mode 1 by 10;
- * weapon 11 is blocked by flag 0x4000; weapon 12 allows under 3 live effects; weapon 18 needs state788 2.
+ * weapon 11 is blocked by flag 0x4000; weapon 12 allows under 3 live effects; weapon 18 needs controller mode 2.
  * @param owner Weapon actor whose controller is the player.
  * @param slot Weapon fire state.
  * @return 1 when firing may start, otherwise 0.
  */
 s32 Weaponai_CanStartFiring(void *owner, void *slot) {
     WeaponFireState *weaponSlot = (WeaponFireState *)slot;
-    WeaponPlayer *player = (WeaponPlayer *)((Player *)owner)->actorParts[0].controller;
-    if (weaponSlot->charge > 0.0f || !Player_HasAmmoForMode(player, player->mode)) return 0;
-    if ((player->status->flag8F == 1 && g_gameSettings.counters.m_bFragTagOn != 0) || player->recoil > 0.0f || player->busy != 0) return 0;
-    switch ((s16)(player->mode - 1)) {
+    Player *player = ((Player *)owner)->actorParts[0].controller;
+    if (weaponSlot->charge > 0.0f || !Player_HasAmmoForMode(player, player->selectedAction)) return 0;
+    if ((player->record->fragTagEnabled == 1 && g_gameSettings.counters.m_bFragTagOn != 0) || player->cooldown > 0.0f || player->locked != 0) return 0;
+    switch ((s16)(player->selectedAction - 1)) {
     case 10:
-        if (player->flags6AC & 0x4000) return 0;
+        if (player->inputFlags & 0x4000) return 0;
         break;
     case 17:
-        if (player->state788 != 2) return 0;
+        if (player->controllerMode != 2) return 0;
         break;
     case 8:
         if (weaponSlot->cooldown > 0.0f && weaponSlot->mode == 2) return 0;
-        if (player->ammo < 50 && weaponSlot->mode == 2) return 0;
-        if (player->ammo < 10) {
+        if (player->ammo[1] < 50 && weaponSlot->mode == 2) return 0;
+        if (player->ammo[1] < 10) {
             if (weaponSlot->mode == 1) return 0;
         }
         break;

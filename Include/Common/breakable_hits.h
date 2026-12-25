@@ -27,7 +27,6 @@ struct BreakableHitContext {
     s8 renderPass;
     /** Model index. @behavior Hit handling MUST NOT change it. */
     s16 modelIndex;
-    u8 padBeforePosition[2];
     /** World position. @behavior Hit effects MUST spawn here. */
     CVector3 position; /* 0x8 */
     /** Model word. @behavior Hit handling MUST NOT change it. */
@@ -85,7 +84,6 @@ struct BreakableHitContext {
     u16 type;
     /** Forced destruction flag. @behavior A value of 1 MUST destroy the actor on any hit. */
     s8 forced; /* 0xE6 */
-    u8 padBeforeBounds[1];
     /** World bounds. @behavior Hit handling MUST NOT change it. */
     Box bounds;
     /** Actor flags. @behavior Hit rules MUST test them before destroying. */
@@ -138,18 +136,43 @@ struct ActionFadeInput;
 struct Lookup;
 
 /**
- * An actor definition as breakable setup reads it.
- * @behavior Setup MUST take flags, trigger value and health from it.
+ * Definition of an action actor: the intelligence record head and its action settings.
+ * @behavior Setup MUST take the flags and the idle and go animations from it.
  */
 typedef struct BreakableDefinition {
-    u8 padBeforeFlags[0x14];
-    /** Definition flags. @behavior Setup MUST test them before enabling behaviour. */
-    s32 flags; /* 0x14 */
-    u8 padBeforeTriggerValue[8];
-    /** Result of the kind 10 state callback. @behavior The callback MUST return it. */
-    s16 triggerValue; /* 0x20 */
-    u8 padBeforeHealth[6];
-    /** Starting health. @behavior Zero MUST leave the actor indestructible. */
-    s16 health; /* 0x28 */
+    /** Intelligence type. @behavior MUST select the settings layout. */
+    s32 kind;
+    /** Intelligence flags. @behavior MUST match the intelligence record. */
+    s32 intelligenceFlags;
+    /** Squared level of detail distance. @behavior MUST match the intelligence record. */
+    f32 lodDistanceSquared;
+    /** Definition id. @behavior MUST match the intelligence record. */
+    s16 id;
+    /** Model. @behavior MUST match the intelligence record. */
+    u8 model;
+    /** Second model. @behavior MUST match the intelligence record. */
+    u8 secondModel;
+    /** Shadow model. @behavior MUST match the intelligence record. */
+    u8 shadowModel;
+    /** Second shadow model. @behavior MUST match the intelligence record. */
+    u8 secondShadowModel;
+    /** Texture. @behavior MUST match the intelligence record. */
+    u8 texture;
+    /** Action flags. @behavior Setup MUST test them before enabling behaviour. */
+    s32 flags;
+    /** Collision radius. @behavior MUST match the action record. */
+    f32 radius;
+    /** Collision height. @behavior MUST match the action record. */
+    f32 height;
+    /** Idle animation. @behavior The kind 10 state callback MUST return it. */
+    s16 idleAnimation;
+    /** Idle model. @behavior MUST match the action record. */
+    u8 idleModel;
+    /** Idle texture. @behavior MUST match the action record. */
+    u8 idleTexture;
+    /** Distance that starts the action. @behavior MUST match the action record. */
+    f32 autoGoRadius;
+    /** Active animation. @behavior Zero MUST leave the actor indestructible. */
+    s16 goAnimation;
 } BreakableDefinition;
 #endif

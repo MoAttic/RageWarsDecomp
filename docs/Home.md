@@ -206,7 +206,7 @@
   - [scene_switch](Include/Common/scene_switch.md): 4 types, 0 functions
   - [selectionscreenstate](Include/Common/selectionscreenstate.md): 6 types, 0 functions
   - [self](Include/Common/self.md): 5 types, 0 functions
-  - [session_state](Include/Common/session_state.md): 5 types, 0 functions
+  - [session_state](Include/Common/session_state.md): 4 types, 0 functions
   - [shared_debugfield](Include/Common/shared_debugfield.md): 2 types, 0 functions
   - [shared_gameslot](Include/Common/shared_gameslot.md): 3 types, 0 functions
   - [shared_menuselection](Include/Common/shared_menuselection.md): 2 types, 0 functions
@@ -409,7 +409,7 @@
   - [weapon_state_tables](Include/WeaponStateTables/weapon_state_tables.md): 1 type, 0 functions
 - Weapons
   - [aim_types](Include/Weapons/aim_types.md): 2 types, 0 functions
-  - [player_inventory](Include/Weapons/player_inventory.md): 2 types, 0 functions
+  - [player_inventory](Include/Weapons/player_inventory.md): 0 types, 1 function
   - [weapon_switch_actions](Include/Weapons/weapon_switch_actions.md): 2 types, 0 functions
 - World
   - [collision_records](Include/World/collision_records.md): 2 types, 0 functions

@@ -126,7 +126,7 @@ Applies the general and weapon-specific conditions for starting a shot.
 
 Behavior:
 
-- Refuses while charge is positive, without ammo, when the player is the frag tag marked one, stunned or busy. Extra rules: weapon 1 needs rounds; weapon 9 limits mode 2 by cooldown and 50 ammo and mode 1 by 10; weapon 11 is blocked by flag 0x4000; weapon 12 allows under 3 live effects; weapon 18 needs state788 2.
+- Refuses while charge is positive, without ammo, when the player is the frag tag marked one, stunned or busy. Extra rules: weapon 1 needs rounds; weapon 9 limits mode 2 by cooldown and 50 ammo and mode 1 by 10; weapon 11 is blocked by flag 0x4000; weapon 12 allows under 3 live effects; weapon 18 needs controller mode 2.
 
 Parameters:
 

@@ -8,33 +8,25 @@ Source: `Include/Weapons/player_inventory.h`
 
 ## Data
 
-### struct WeaponStatus
-
-```c
-struct WeaponStatus
-```
-
-Weapon status of a player.
-
-Behavior:
-
-- Weapon code reads the active and out flags through this layout.
-
-### struct WeaponPlayer
-
-```c
-struct WeaponPlayer
-```
-
-Player fields of the weapon inventory.
-
-Behavior:
-
-- Weapon code reads and writes the player's status, ammo, weapon slots, mode and recoil through this layout.
+None.
 
 ## Functions
 
-None.
+### Achieve_EnableLevelWeapons
+
+```c
+extern void Achieve_EnableLevelWeapons(WeaponPlayer *player);
+```
+
+Grants the weapons listed in the level data to a player.
+
+Behavior:
+
+- Only an enabled, unlocked player receives the weapons.
+
+Parameters:
+
+- `player`: Player whose weapon slots are filled.
 
 ---
 

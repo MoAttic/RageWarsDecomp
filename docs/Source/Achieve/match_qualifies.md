@@ -42,7 +42,7 @@ Behavior:
 
 Parameters:
 
-- `player`: Weapon player whose weapons table is filled from the level data.
+- `player`: Weapon player whose weapon slots are filled from the level data.
 
 ### Achieve_MatchQualifies
 

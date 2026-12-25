@@ -24,20 +24,6 @@ typedef struct MessageList {
 } MessageList;
 
 /**
- * Roster record of one player slot, 0x96 bytes apart.
- * @behavior Session code reads whether the slot is active and which team it plays for.
- */
-typedef struct RosterEntry {
-    char pad0[0x78];
-    /** Nonzero while the slot takes part. @behavior The human team is read from the first active slot. */
-    u8 active;
-    char pad79[0x92 - 0x79];
-    /** Team of the slot. @behavior Compared with the index of a team point total. */
-    u8 team;
-    char pad93[0x96 - 0x93];
-} RosterEntry;
-
-/**
  * The option bytes and eight player roster at the start of the game settings record.
  * @behavior Session settings block that holds the trial kind, an allowed flag and a roster of eight player entries.
  */
@@ -94,7 +80,7 @@ typedef struct Settings580 {
     /** Record a new player starts from. @behavior Copied into a slot when a player joins. */
     Shared_PlayerSettingsRecord defaults;
     /** The eight player slots. @behavior MUST stay indexed by player slot. */
-    RosterEntry roster[8];
+    Shared_PlayerSettingsRecord roster[8];
 } Settings580;
 
 struct GameRules;

@@ -110,17 +110,17 @@ Parameters:
 s32 Actionai_UpdateTriggerFlag(LevelActor *actor);
 ```
 
-Makes actor flag 0x2000 follow the definition's trigger value.
+Makes actor flag 0x2000 follow the definition's idle animation.
 
 Behavior:
 
-- Sets flag 0x2000 when `triggerValue` is nonzero and clears it when it is 0.
+- Sets flag 0x2000 when `idleAnimation` is nonzero and clears it when it is 0.
 
 Parameters:
 
 - `actor`: Actor whose definition is read and whose flags are written.
 
-Returns: The sign-extended 16-bit `triggerValue`.
+Returns: The sign-extended 16-bit `idleAnimation`.
 
 ### Action_ClearBreakableState
 
@@ -145,17 +145,17 @@ Parameters:
 s32 Actionai_UpdateHealthFlag(LevelActor *actor);
 ```
 
-Makes actor flags 0x2000 and 0x100 follow the definition's health.
+Makes actor flags 0x2000 and 0x100 follow the definition's go animation.
 
 Behavior:
 
-- With nonzero health, sets flag 0x2000. With zero health, clears flags 0x2000 and 0x100.
+- With a nonzero go animation, sets flag 0x2000. With zero, clears flags 0x2000 and 0x100.
 
 Parameters:
 
 - `actor`: Actor whose definition is read and whose flags are written.
 
-Returns: The definition's sign-extended 16-bit `health`.
+Returns: The definition's sign-extended 16-bit `goAnimation`.
 
 ### Action_SetBreakableState
 
@@ -167,7 +167,7 @@ Switches an action object on: saves the state bit, fires its on links and releas
 
 Behavior:
 
-- Sets the actor's world state bit, dispatches links with event 0x80000 unless `g_actionStateTransitionPending` is set, and recycles the particles the actor owns. When `g_world.mode` is not 4 it also sets actor flag 0x08000000, clears flags 0x2000 and 0x100 if definition flag 2 is set, and clears flag 0x100 if the definition's health is 0.
+- Sets the actor's world state bit, dispatches links with event 0x80000 unless `g_actionStateTransitionPending` is set, and recycles the particles the actor owns. When `g_world.mode` is not 4 it also sets actor flag 0x08000000, clears flags 0x2000 and 0x100 if definition flag 2 is set, and clears flag 0x100 if the definition's go animation is 0.
 
 Parameters:
 

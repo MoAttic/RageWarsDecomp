@@ -2039,11 +2039,11 @@ s32 Player_CheckTotalScoreWin(Root *root) {
 /**
  * Reports whether a team has reached the point target, recording whether it is the human team.
  * @behavior Returns 0 when the match rules pointTarget is 0. With a trial kind set, the human team is that of
- * the first active roster entry. Scans five team point totals: a human team win sets humanWon to 1; another
+ * the first enabled roster entry. Scans five team point totals: a human team win sets humanWon to 1; another
  * team's win clears it and counts only when no trial kind is set.
  * @param world World, unused.
  * @return 1 for a counted win, otherwise 0.
- * @hazard The search for an active roster entry is unbounded.
+ * @hazard The search for an enabled roster entry is unbounded.
  */
 s32 Player_CheckTeamPointWin(struct Shared_World *world) {
     GameRules *target;
@@ -2063,9 +2063,9 @@ s32 Player_CheckTeamPointWin(struct Shared_World *world) {
     settings = &g_gameSession.match.settings;
     humanTeam = 0xFF;
     if (settings->trialKind != 0) {
-        for (; settings->roster[i].active == 0; i++) {
+        for (; settings->roster[i].enabled == 0; i++) {
         }
-        humanTeam = g_gameSession.match.settings.roster[i].team;
+        humanTeam = g_gameSession.match.settings.roster[i].rank;
     }
     for (team = 0; team < 5; team++) {
         rules = g_gameSession.match.rules;

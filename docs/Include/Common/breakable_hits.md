@@ -26,11 +26,11 @@ Behavior:
 struct BreakableDefinition
 ```
 
-An actor definition as breakable setup reads it.
+Definition of an action actor: the intelligence record head and its action settings.
 
 Behavior:
 
-- Setup MUST take flags, trigger value and health from it.
+- Setup MUST take the flags and the idle and go animations from it.
 
 ## Functions
 
