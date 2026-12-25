@@ -38,9 +38,9 @@ static inline s32 load(Anim *anim, s32 table, s32 key, s32 id) {
         return 0;
     }
     header = Polytrak2_GetResidentResource(anim);
-    anim->frames = ((u16 *)SetN64_GetPackSection(header, 0))[3];
+    anim->frames = ((ResourceEntry *)SetN64_GetPackSection(header, 0))->count;
     anim->current = id;
-    anim->length = ((u16 *)SetN64_GetPackSection(SetN64_GetPackSection(header, 3), 0))[1];
+    anim->length = ((ResourceEntry *)SetN64_GetPackSection(SetN64_GetPackSection(header, 3), 0))->span;
     return 1;
 }
 
@@ -155,26 +155,21 @@ void Gastate_AdvanceRootMotion(CGameAnimateState_t *animationChannel, CVector3 *
     f32 wrappedFramePosition;
     f32 previousFramePosition;
     f32 startRootAngle;
-    f64 unusedFloat;
     f64 clampedLoopStart;
     f64 eventLoopStart;
     f64 positionLoopStart;
     f64 loopStartDouble;
     s32 followingAngleFrame;
     s32 followingEndAngleFrame;
-    s32 unusedValue;
     s32 followingCurrentAngleFrame;
     s16 *startAngleKeys;
     s16 *endAngleKeys;
-    s16 *unusedPointer;
     s16 *currentAngleKeys;
     s32 startAngleFrame;
     s32 endAngleFrame;
-    s32 unusedValue1;
     s32 currentAngleFrame;
     s32 nextStartAngleFrame;
     s32 nextEndAngleFrame;
-    s32 unusedValue2;
     s32 nextCurrentAngleFrame;
     RootClip *rootMotionClip;
     u16 loopStartFrame;

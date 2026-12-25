@@ -69,10 +69,9 @@ void Polytrak2_SampleVectorTrack(AnimRef *anim, s32 index, f32 time, CVector3 *o
         u8 *table = SetN64_GetPackSection(root, 2);
 
         s32 offset = index * *(s32 *)table + 8;
-        void *sample=table+offset;
-        CVector3 *vec=sample;
+        CROMInitialOrientation_t *orientation = (CROMInitialOrientation_t *)(table + offset);
 
-        *out=*vec;
+        *out = orientation->position;
     } else {
         frames = SetN64_GetPackSection(SetN64_GetPackSection(tracks, 1), key);
         frac = (position >= 0.0f) ? position-(s32)position : (f32)(s32)position==position ? position-(s32)position : position-((s32)position-1);
@@ -128,30 +127,24 @@ void Polytrak2_SampleRotationTrack(AnimRef *anim, s32 index, f32 time, CQuatern 
     s32 first;
     s32 second;
     CQuatern *frames;
-    s32 base;
 
     root = *anim->data;
     tracks = SetN64_GetPackSection((s32 *)root, 5);
     track = (MotionPackHeader *)SetN64_GetPackSection((s32 *)tracks, 0);
-    {
-        u8 *keys = (u8 *)SetN64_GetPackSection((s32 *)root, 1);
-        base = index * 4;
-        keys += base;
-        key = ((KeyIndex *)keys)->rotation;
-    }
+    { AnimKeyTable *keys = (AnimKeyTable *)SetN64_GetPackSection((s32 *)root, 1); key = keys->entries[index].rotation; }
     rate = track->frameStep;
     length = track->newFrameCount;
     time *= rate;
     if (key == -1) {
         u8 *table = SetN64_GetPackSection((s32 *)root, 2);
         s32 offset = index * *(s32 *)table + 8;
-        s16 *entry = (s16 *)(table + offset);
+        CROMInitialOrientation_t *orientation = (CROMInitialOrientation_t *)(table + offset);
         f32 scale = g_rotationTrackQuantizedComponentScale;
 
-        out->x = entry[6] * scale;
-        out->y = entry[7] * scale;
-        out->z = entry[8] * scale;
-        out->w = entry[9] * scale;
+        out->x = orientation->m_RotX * scale;
+        out->y = orientation->m_RotY * scale;
+        out->z = orientation->m_RotZ * scale;
+        out->w = orientation->m_RotW * scale;
     } else {
         frames = (CQuatern *)SetN64_GetPackSection((s32 *)SetN64_GetPackSection((s32 *)tracks, 2), key);
         if (anim->span == 0xFFFF) {
@@ -1011,7 +1004,6 @@ void Polytrak2_DecodeCubicSegment(Curve *compressedCurve)
   int weightedFirstSample;
   f32 halfRange;
   f32 coefficientScale;
-  f32 unusedCoefficientScratch;
   f32 cubicCoefficient;
   f32 linearCoefficient;
   f32 constantCoefficient;
@@ -1092,13 +1084,10 @@ void Polytrak2_DecodeCubicSegment(Curve *compressedCurve)
 static inline void seek(Stream *compressedCurve, u32 sampleIndex) {
     u32 segmentSampleCounts[64];
     s32 segmentSampleCount;
-    s32 segmentBitOffset;
     s32 firstSegmentBitAddress;
     s32 segmentBitStride;
     s32 segmentBitCursor;
     s32 segmentIndex;
-    u32 *sampleCountCursor;
-    u32 sampleCount;
     u32 activeSegmentStart;
     u32 segmentEndSample;
     u32 segmentStartSample;

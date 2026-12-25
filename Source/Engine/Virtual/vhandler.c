@@ -151,7 +151,6 @@ void Vhandler_MapResourcePage(s16 flags, ResourcePageMapping *item, s32 pageVirt
     s32 slot;
     ResourcePageMapping *entry;
     u32 first;
-    s32 second;
     pair = out;
     if (flags & 1) pair = out - 1;
     if (pair[0] != 0xFF && g_pagerSlotLookupStorage.marks[pair[0] * 16] != 0xFF) {

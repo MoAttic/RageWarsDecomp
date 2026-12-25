@@ -149,13 +149,10 @@ int Bitarray_GetCurveBitAddress(char *object) {
 void Bitarray_SeekCurveSegment(Stream *compressedCurve, u32 sampleIndex) {
     u32 segmentSampleCounts[64];
     s32 segmentSampleCount;
-    s32 segmentBitOffset;
     s32 firstSegmentBitAddress;
     s32 segmentBitStride;
     s32 segmentBitCursor;
     s32 segmentIndex;
-    u32 *sampleCountCursor;
-    u32 sampleCount;
     u32 activeSegmentStart;
     u32 segmentEndSample;
     u32 segmentStartSample;
