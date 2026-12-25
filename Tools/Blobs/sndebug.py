@@ -158,6 +158,16 @@ def credit_run(ledger: Ledger, run: list[tuple[int, Record]], linked: bool) -> i
     return at + len(pending)
 
 
+def walk_fragment(ledger: Ledger, start: int, end: int) -> None:
+    """Credit a run of at least 50 records that fills [start, end) to the last byte. It needs no anchor: the rest of an
+    object file that another segment cut off starts at any record."""
+    for linked in ANCHORS:
+        run = read_run(ledger.rom, start, end, linked)
+        if len(run) >= MINIMUM and run[-1][0] + len(write_record(run[-1][1], linked)) == end:
+            credit_run(ledger, run, linked)
+            return
+
+
 def walk_debug(ledger: Ledger, start: int, end: int) -> None:
     """Credit every run of at least 50 records in [start, end). A run starts at a definition record or right after the
     magic of an object file."""

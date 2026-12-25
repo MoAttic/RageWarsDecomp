@@ -43,6 +43,9 @@ def walk_leftovers(ledger: Ledger, owned: list[tuple[int, int]], end: int) -> No
         taken = [(s.start, s.end) for s in ledger.spans]
         for start, stop in uncovered(taken, low, high):
             sndebug.walk_debug(ledger, start, stop)
+        taken = [(s.start, s.end) for s in ledger.spans + ledger.unread]
+        for start, stop in uncovered(taken, low, high):
+            sndebug.walk_fragment(ledger, start, stop)
 
 
 def decode(rom: bytes, owned: list[tuple[int, int]], samples: audio.Samples) -> Ledger:

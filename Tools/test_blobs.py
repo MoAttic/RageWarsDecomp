@@ -340,6 +340,15 @@ class DebugTest(unittest.TestCase):
         body = sndebug.write_record((0, 0x2E, [7]), False) + b"".join(self.objects)
         self.assertEqual(self.spans(b"\xee" * 5 + b"LNK\2" + body)[0], [(5, 9), (9, 9 + len(body))])
 
+    def test_a_run_that_fills_the_range_needs_no_anchor(self):
+        patch = sndebug.write_record((0, 0x0A, [1, 4, (0x02, 6)]), False)
+        data = patch * 60 + sndebug.write_record((0, 0x0E, [3, "name"]), False)
+        self.assertEqual(self.spans(data)[0], [])
+        for image_bytes, spans in ((data, [(0, len(data))]), (data + b"\xee", []), (b"\xee" + data, [])):
+            ledger = Ledger(image_bytes)
+            sndebug.walk_fragment(ledger, 0, len(image_bytes))
+            self.assertEqual([(s.start, s.end) for s in ledger.spans], spans)
+
     def test_a_short_run_earns_nothing(self):
         self.assertEqual(self.spans(b"".join(self.linked[:40]))[0], [])
 
