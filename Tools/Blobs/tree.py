@@ -78,7 +78,7 @@ def walk(ledger: Ledger, start: int, end: int, name: str, kind: str) -> None:
     if offsets is not None:
         ledger.credit(start, write_directory(offsets), name, "directory")
         for index, (low, high) in enumerate(pairwise(offsets)):
-            walk(ledger, start + low, start + high, f"{name}.{index}", kind)
+            walk(ledger, start + low, start + high, f"{name}/{index}", kind)
         return
     rows = table(data)
     if rows is not None:

@@ -137,8 +137,8 @@ class TreeTest(unittest.TestCase):
         ledger = Ledger(b"head" + root)
         tree.walk(ledger, 4, 4 + len(root), "r", "k")
         kinds = {s.name: s.kind for s in ledger.spans}
-        self.assertEqual(kinds, {"r": "directory", "r.0": "k", "r.2": "text", "r.3": "k"})
-        self.assertEqual({s.name: s.end - s.start for s in ledger.unread}, {"r.1": 8, "r.3.slack": 1})
+        self.assertEqual(kinds, {"r": "directory", "r/0": "k", "r/2": "text", "r/3": "k"})
+        self.assertEqual({s.name: s.end - s.start for s in ledger.unread}, {"r/1": 8, "r/3.slack": 1})
         self.assertEqual(total(ledger.spans + ledger.unread), len(root))
 
     def test_a_broken_stream_stops_the_walk(self):
