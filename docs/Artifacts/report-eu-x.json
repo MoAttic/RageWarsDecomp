@@ -3,14 +3,14 @@
   "measures": {
     "fuzzy_match_percent": 99.9944,
     "total_code": "1113396",
-    "matched_code": "488480",
-    "matched_code_percent": 43.873,
+    "matched_code": "490080",
+    "matched_code_percent": 44.0167,
     "total_data": "200508",
     "matched_data": "199733",
     "matched_data_percent": 99.6135,
     "total_functions": 4258,
-    "matched_functions": 2501,
-    "matched_functions_percent": 58.7365,
+    "matched_functions": 2510,
+    "matched_functions_percent": 58.9479,
     "complete_code": "144944",
     "complete_code_percent": 13.0182,
     "complete_data": "0",
@@ -7502,16 +7502,16 @@
     {
       "name": "Source/Camera/gsky.c",
       "measures": {
-        "fuzzy_match_percent": 99.9925,
+        "fuzzy_match_percent": 99.9931,
         "total_code": "7788",
-        "matched_code": "1960",
-        "matched_code_percent": 25.1669,
+        "matched_code": "2452",
+        "matched_code_percent": 31.4843,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 51,
-        "matched_functions": 19,
-        "matched_functions_percent": 37.2549,
+        "matched_functions": 23,
+        "matched_functions_percent": 45.098,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -7707,7 +7707,7 @@
         {
           "name": "Gsky_StartEmitter",
           "size": "232",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149815548"
           }
@@ -7891,7 +7891,7 @@
         {
           "name": "Gsky_AllocateScreenMessageStorage",
           "size": "100",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149818832"
           }
@@ -7899,7 +7899,7 @@
         {
           "name": "Gsky_ReleaseScreenMessageRendering",
           "size": "88",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149818932"
           }
@@ -7907,7 +7907,7 @@
         {
           "name": "Gsky_ReleaseMessageBuffer",
           "size": "72",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149819020"
           }
@@ -7940,16 +7940,16 @@
     {
       "name": "Source/Camera/sky.c",
       "measures": {
-        "fuzzy_match_percent": 99.9902,
+        "fuzzy_match_percent": 99.9905,
         "total_code": "5316",
-        "matched_code": "108",
-        "matched_code_percent": 2.0316,
+        "matched_code": "248",
+        "matched_code_percent": 4.6652,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 10,
-        "matched_functions": 3,
-        "matched_functions_percent": 30.0,
+        "matched_functions": 5,
+        "matched_functions_percent": 50.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -8001,7 +8001,7 @@
         {
           "name": "Sky_AllocateEffectNode",
           "size": "76",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149824748"
           }
@@ -8009,7 +8009,7 @@
         {
           "name": "Sky_ReleaseEffectNode",
           "size": "64",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149824824"
           }
@@ -45568,16 +45568,16 @@
     {
       "name": "Source/Menu/Items/pools.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 99.9959,
         "total_code": "1632",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "968",
+        "matched_code_percent": 59.3137,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 6,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
+        "matched_functions": 3,
+        "matched_functions_percent": 50.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -45597,7 +45597,7 @@
         {
           "name": "Pools_ResetActorPools",
           "size": "700",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151987056"
           }
@@ -45605,7 +45605,7 @@
         {
           "name": "Pools_ResetPlayers",
           "size": "160",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151987756"
           }
@@ -45613,7 +45613,7 @@
         {
           "name": "Pools_InitGroupPools",
           "size": "108",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151987916"
           }
@@ -46151,14 +46151,14 @@
       "measures": {
         "fuzzy_match_percent": 99.9944,
         "total_code": "1113396",
-        "matched_code": "488480",
-        "matched_code_percent": 43.873,
+        "matched_code": "490080",
+        "matched_code_percent": 44.0167,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 4258,
-        "matched_functions": 2501,
-        "matched_functions_percent": 58.7365,
+        "matched_functions": 2510,
+        "matched_functions_percent": 58.9479,
         "complete_code": "144944",
         "complete_code_percent": 13.0182,
         "complete_data": "0",
