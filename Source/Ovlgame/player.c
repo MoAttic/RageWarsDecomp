@@ -426,13 +426,13 @@ void Player_ResetRespawnedPlayer(struct RespawnPlayer *player) {
             player->record.actions[i][1] = -1;
         }
     }
-    carried = (LevelActor *)player->record.reservedWord11E8;
+    carried = player->record.carriedActor;
     if (carried != 0) {
         releaseState(carried, &carried->behaviorFlags);
         carried->flags &= ~0x2000;
         carried->flags &= ~0x100;
-        Animpool_ReleaseSceneEffect((LevelActor *)player->record.reservedWord11E8);
-        player->record.reservedWord11E8 = 0;
+        Animpool_ReleaseSceneEffect(player->record.carriedActor);
+        player->record.carriedActor = 0;
     }
 }
 
@@ -594,7 +594,7 @@ initialize_object:
             ((struct Player *)(object))->firstHandle = 0;
             ((struct Player *)(object))->secondHandle = 0;
             ((struct Player *)(object))->model = 0;
-            ((struct Player *)(object))->reservedWord5F0 = 0;
+            ((struct Player *)(object))->saveCheckpointId = 0;
             ((struct Player *)(object))->reservedWord864 = 0;
             ((struct Player *)(object))->reservedWord868 = 0;
             ((struct Player *)(object))->actorParts[0].controller = object;
@@ -604,18 +604,18 @@ initialize_object:
             ((struct Player *)(object))->projectileBase = player_index;
             ((struct Player *)(object))->projectileIndex = 0;
             ((struct Player *)(object))->reactionFlags = 0;
-            ((struct Player *)(object))->reservedWord11CC = 0;
-            ((struct Player *)(object))->reservedWord1218 = 0;
+            ((struct Player *)(object))->scoreSpriteFrame = 0;
+            ((struct Player *)(object))->damageToggle = 0;
             for (j = 0; j < 8; j++) {
-                ((Player *)object)->reset12CC[j] = 0;
-                ((Player *)object)->reset12F4[j] = 0;
+                ((Player *)object)->killHistory[j] = 0;
+                ((Player *)object)->killHistoryTimers[j] = 0;
             }
-            ((struct Player *)(object))->reservedWord1338 = -1;
-            ((struct Player *)(object))->reservedWord12C4 = 0;
-            ((struct Player *)(object))->reservedWord12C8 = 0;
-            ((struct Player *)(object))->reservedWord1334 = 0;
+            ((struct Player *)(object))->killHistoryIndex = -1;
+            ((struct Player *)(object))->lastCountRuleVictim = 0;
+            ((struct Player *)(object))->lastSquadVictim = 0;
+            ((struct Player *)(object))->killHistoryOldest = 0;
             ((struct Player *)(object))->animationTable = g_playerActionStateHandlers;
-            ((struct Player *)(object))->reservedWord11E8 = 0;
+            ((struct Player *)(object))->carriedActor = 0;
             Playerai_InitializeMovementAndAim(object);
             ((struct Player *)(object))->pickupEffectToggle = 0;
             ((struct Player *)(object))->pendingBonus = 0;
@@ -650,7 +650,7 @@ initialize_object:
         ((struct Player *)(object))->firstHandle = 0;
         ((struct Player *)(object))->secondHandle = 0;
         ((struct Player *)(object))->model = 0;
-        ((struct Player *)(object))->reservedWord5F0 = 0;
+        ((struct Player *)(object))->saveCheckpointId = 0;
         ((struct Player *)(object))->reservedWord864 = 0;
         ((struct Player *)(object))->reservedWord868 = 0;
         ((struct Player *)(object))->actorParts[0].controller = object;
@@ -660,18 +660,18 @@ initialize_object:
         ((struct Player *)(object))->projectileBase = roster_index * 2;
         ((struct Player *)(object))->projectileIndex = 0;
         ((struct Player *)(object))->reactionFlags = 0;
-        ((struct Player *)(object))->reservedWord11CC = 0;
-        ((struct Player *)(object))->reservedWord1218 = 0;
+        ((struct Player *)(object))->scoreSpriteFrame = 0;
+        ((struct Player *)(object))->damageToggle = 0;
         for (j = 0; j < 8; j++) {
-            ((Player *)object)->reset12CC[j] = 0;
-            ((Player *)object)->reset12F4[j] = 0;
+            ((Player *)object)->killHistory[j] = 0;
+            ((Player *)object)->killHistoryTimers[j] = 0;
         }
-        ((struct Player *)(object))->reservedWord1338 = -1;
-        ((struct Player *)(object))->reservedWord12C4 = 0;
-        ((struct Player *)(object))->reservedWord12C8 = 0;
-        ((struct Player *)(object))->reservedWord1334 = 0;
+        ((struct Player *)(object))->killHistoryIndex = -1;
+        ((struct Player *)(object))->lastCountRuleVictim = 0;
+        ((struct Player *)(object))->lastSquadVictim = 0;
+        ((struct Player *)(object))->killHistoryOldest = 0;
         ((struct Player *)(object))->animationTable = g_playerActionStateHandlers;
-        ((struct Player *)(object))->reservedWord11E8 = 0;
+        ((struct Player *)(object))->carriedActor = 0;
         Playerai_InitializeMovementAndAim(object);
         ((struct Player *)(object))->pickupEffectToggle = 0;
         ((struct Player *)(object))->pendingBonus = 0;
@@ -767,7 +767,7 @@ void Player_InitializePlayerFromRecord(char *player, s32 slot, struct Shared_Pla
     ((Player *)player)->firstHandle = 0;
     ((Player *)player)->secondHandle = 0;
     ((Player *)player)->model = 0;
-    ((Player *)player)->reservedWord5F0 = 0;
+    ((Player *)player)->saveCheckpointId = 0;
     ((Player *)player)->reservedWord864 = 0;
     ((Player *)player)->reservedWord868 = 0;
     ((Player *)player)->actorParts[0].controller = player;
@@ -777,18 +777,18 @@ void Player_InitializePlayerFromRecord(char *player, s32 slot, struct Shared_Pla
     ((Player *)player)->projectileBase = slot * 2;
     ((Player *)player)->projectileIndex = 0;
     ((Player *)player)->reactionFlags = 0;
-    ((Player *)player)->reservedWord11CC = 0;
-    ((Player *)player)->reservedWord1218 = 0;
+    ((Player *)player)->scoreSpriteFrame = 0;
+    ((Player *)player)->damageToggle = 0;
     for (i = 0; i < 8; i++) {
-        ((Player *)player)->reset12CC[i] = 0;
-        ((Player *)player)->reset12F4[i] = 0;
+        ((Player *)player)->killHistory[i] = 0;
+        ((Player *)player)->killHistoryTimers[i] = 0;
     }
-    ((Player *)player)->reservedWord1338 = -1;
-    ((Player *)player)->reservedWord12C4 = 0;
-    ((Player *)player)->reservedWord12C8 = 0;
-    ((Player *)player)->reservedWord1334 = 0;
+    ((Player *)player)->killHistoryIndex = -1;
+    ((Player *)player)->lastCountRuleVictim = 0;
+    ((Player *)player)->lastSquadVictim = 0;
+    ((Player *)player)->killHistoryOldest = 0;
     ((Player *)player)->animationTable = g_playerActionStateHandlers;
-    ((Player *)player)->reservedWord11E8 = 0;
+    ((Player *)player)->carriedActor = 0;
     Playerai_InitializeMovementAndAim(player);
     ((Player *)player)->pickupEffectToggle = 0;
     ((Player *)player)->pendingBonus = 0;

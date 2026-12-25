@@ -288,7 +288,7 @@ Draws a player's lock marker and crosshair unless the mode or state hides them.
 
 Behavior:
 
-- Always advances player->timer. Returns when controllerMode is 0, for a remote-1 profile in frag tag, in pose 39, for gear 2 with weapon 3, or while the frontend is active. Replaces icon 730 in reservedWord798 by 751, 753 or 770 by gear and model, resetting the icon timer, then draws the icons in reservedWord7B8 and reservedWord798, hiding icon 730 by g_playerAimHudEnabled when frontend settings.local is set.
+- Always advances player->timer. Returns when controllerMode is 0, for a remote-1 profile in frag tag, in pose 39, for gear 2 with weapon 3, or while the frontend is active. Replaces icon 730 in aimModelResource by 751, 753 or 770 by gear and model, resetting the icon timer, then draws the icons in lockedAimModelResource and aimModelResource, hiding icon 730 by g_playerAimHudEnabled when frontend settings.local is set.
 
 Parameters:
 

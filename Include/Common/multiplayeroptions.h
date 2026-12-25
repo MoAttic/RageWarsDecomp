@@ -144,20 +144,6 @@ typedef struct PlayerWeaponsUpdatePlayerCamera PlayerWeaponsUpdatePlayerCamera;
 typedef struct BodyWeaponsUpdatePlayerCamera BodyWeaponsUpdatePlayerCamera;
 typedef struct Shared_HudPlayer Shared_HudPlayer;
 
-/**
- * Words the heads up display keeps in the player record beyond those the record names.
- * @behavior Player_DrawHeadsUpDisplay advances the icon frames and stores the drawn width of each ticker name here.
- */
-typedef struct HudTickerWords {
-    u8 pad0[0x11D0];
-    /** Frame of the capture icon. */
-    s32 squadFrame;
-    /** Frame of the frag tag icon. */
-    s32 countFrame;
-    u8 pad11D8[0x1314 - 0x11D8];
-    /** Drawn width of each name in the ticker. */
-    s32 nameWidths[8];
-} HudTickerWords;
 extern f32 g_playerHeavyThrowShakeStrength;
 extern f32 g_playerLightThrowShakeStrength;
 struct GameplayCamera;

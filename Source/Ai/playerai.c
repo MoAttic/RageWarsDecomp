@@ -861,7 +861,7 @@ void Playerai_InitializeMovementAndAim(void *playerObject) {
     f32 zero;
     f32 default_value;
     f32 tail_value;
-    CVector3 *tail_vector;
+    CQuatern *tail_vector;
     s32 type;
     if (player->computer != 0) {
         attributes = g_botControllerProfile;
@@ -911,15 +911,15 @@ void Playerai_InitializeMovementAndAim(void *playerObject) {
     player->previousTarget = player->pos;
     player->poseStride = 0;
     player->reservedWord668 = 0;
-    player->reservedWord66C = 0;
+    player->movementTimeScale = 0;
     if (player->definition != 0) {
         player->heightDelta = ((struct ModelBlend *) player->definition)->height;
     } else {
         player->heightDeltaWord = 0;
     }
-    tail_vector = &player->reservedVector7D8;
-    player->reservedWord7B0 = 0;
-    zero = player->reservedFloat7B0;
+    tail_vector = &player->aimRotation;
+    player->crosshairVelocityWords.z = 0;
+    zero = player->crosshairVelocity.z;
     tail_value = g_playerInitialAimScale;
     type = 2;
     player->crouchDepth = 0;
@@ -932,30 +932,30 @@ void Playerai_InitializeMovementAndAim(void *playerObject) {
     player->controllerTimer = 0;
     player->reservedWord790 = 0;
     player->controllerOwner = 0;
-    player->reservedWord798 = -1;
-    player->reservedWord79C = 0;
-    player->reservedWord7A0 = 0;
-    player->reservedWord7A4 = 0;
-    player->reservedWord7A8 = 0;
-    player->reservedWord7AC = 0;
+    player->aimModelResource = -1;
+    player->crosshairPositionWords.x = 0;
+    player->crosshairPositionWords.y = 0;
+    player->crosshairPositionWords.z = 0;
+    player->crosshairVelocityWords.x = 0;
+    player->crosshairVelocityWords.y = 0;
     tail_vector->x = tail_vector->y = tail_vector->z = zero;
-    player->aimScale = tail_value;
-    player->reservedWord7B4 = 0;
-    player->reservedWord7B8 = -1;
-    player->reservedFloat7C0 = zero;
-    player->reservedFloat7C4 = zero;
-    player->reservedFloat7C8 = zero;
-    player->reservedFloat7CC = zero;
-    player->reservedFloat7D0 = zero;
-    player->reservedFloat7D4 = zero;
+    player->aimRotation.w = tail_value;
+    player->candidateTarget = 0;
+    player->lockedAimModelResource = -1;
+    player->aimSpringPosition.x = zero;
+    player->aimSpringPosition.y = zero;
+    player->aimSpringPosition.z = zero;
+    player->aimSpringVelocity.x = zero;
+    player->aimSpringVelocity.y = zero;
+    player->aimSpringVelocity.z = zero;
     Player_SetPlayerState(player, player, type);
     player->controllerEnabled = 0;
-    player->reservedFloat838 = zero;
-    player->reservedFloat83C = zero;
+    player->rideWaveTime = zero;
+    player->rideBumpDistance = zero;
     player->recoveryTime = zero;
     player->collisionState = 0;
     player->profile->roundFlags[0] = 0;
-    player->reservedFloat704 = zero;
+    player->rideLiftTimer = zero;
     player->pickupEffectToggle = 0;
 }
 

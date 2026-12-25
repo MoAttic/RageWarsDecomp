@@ -287,7 +287,7 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
             if (player->record.hudMovers[9].handle != score) {
                 OnScreen_StartMoverScript(&player->record.hudMovers[9], &g_hudScoreMoverScript);
                 player->record.hudMovers[9].handle = score;
-                player->record.reservedWord11CC = 0;
+                player->record.scoreSpriteFrame = 0;
             }
             if (player->record.hudMovers[9].state == 0) {
                 player->record.hudMovers[9].state = 1;
@@ -321,39 +321,39 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
                     } else {
                         OnScreen_DrawSpriteResource(506, 0, x + scaleX * 8.0f, y + scaleY * 16.0f, scaleX, scaleY * 1.5f, 1);
                     }
-                    player->record.reservedWord1338 = 0;
-                    player->record.reservedWord1334 = 0;
+                    player->record.killHistoryIndex = 0;
+                    player->record.killHistoryOldest = 0;
                     for (i = 0; i < 8; i++) {
-                        player->record.reset12CC[i] = 0;
-                        player->record.reset12F4[i] = 0xFF;
+                        player->record.killHistory[i] = 0;
+                        player->record.killHistoryTimers[i] = 0xFF;
                     }
                 } else {
-                    if (++player->record.reservedWord11CC >= frames * 4) {
-                        player->record.reservedWord11CC = 0;
+                    if (++player->record.scoreSpriteFrame >= frames * 4) {
+                        player->record.scoreSpriteFrame = 0;
                         player->record.hudMovers[9].state = 1;
-                        player->record.reservedWord1338 = 0;
-                        player->record.reservedWord1334 = 0;
+                        player->record.killHistoryIndex = 0;
+                        player->record.killHistoryOldest = 0;
                         for (i = 0; i < 8; i++) {
-                            player->record.reset12CC[i] = 0;
-                            player->record.reset12F4[i] = 0xFF;
+                            player->record.killHistory[i] = 0;
+                            player->record.killHistoryTimers[i] = 0xFF;
                         }
                     }
                     if (hudRules()->enabled != 0) {
                         OnScreen_DrawSpriteResource(514, 0, x, y + scaleY * 11.0f, scaleX, scaleY * 1.5f, 1);
                     }
                     if (hudRules()->teams != 0) {
-                        OnScreen_DrawSpriteResource(516, player->record.reservedWord11CC % frames, x + scaleX * 8.0f, y + scaleY * 16.0f,
+                        OnScreen_DrawSpriteResource(516, player->record.scoreSpriteFrame % frames, x + scaleX * 8.0f, y + scaleY * 16.0f,
                                       scaleX, scaleY * 1.5f, 1);
                     } else {
-                        OnScreen_DrawSpriteResource(506, player->record.reservedWord11CC % frames, x + scaleX * 8.0f, y + scaleY * 16.0f,
+                        OnScreen_DrawSpriteResource(506, player->record.scoreSpriteFrame % frames, x + scaleX * 8.0f, y + scaleY * 16.0f,
                                       scaleX, scaleY * 1.5f, 1);
                     }
                     OnScreen_SetupTextRendering();
                     OnScreen_SetTextScale(1.0f, 1.0f);
                     if (g_gameSettings.counters.enabled == 0) {
                         /* Names scroll right to left, each fading out in steps of 6. */
-                        for (i = player->record.reservedWord1338; i >= player->record.reservedWord1334; i--) {
-                            if (player->record.reset12CC[i] != NULL) {
+                        for (i = player->record.killHistoryIndex; i >= player->record.killHistoryOldest; i--) {
+                            if (player->record.killHistory[i] != NULL) {
                                 if (g_frontendCurrentVideoModeIndex == 0 && g_playerWeaponClassMode == 1) {
                                     nameZoom = 0.75f;
                                     indent = 15;
@@ -362,31 +362,31 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
                                     indent = 0;
                                 }
                                 scaleX *= nameZoom;
-                                Libc_FormatString(text, s_hudPlayerNameFormat, ((Player *)player->record.reset12CC[i])->profile->name);
+                                Libc_FormatString(text, s_hudPlayerNameFormat, player->record.killHistory[i]->profile->name);
                                 OnScreen_SetTextColors(0, 0, 0, 1, 1, 1);
                                 textScale = g_gameSession.hud.width * 0.5f * scaleX * OnScreen_GetGlyphWidth();
                                 scaleY *= nameZoom;
                                 lineWidth = Menu_MeasureLine(text, textScale, OnScreen_GetGlyphWidth());
-                                ((HudTickerWords *)player)->nameWidths[i] = lineWidth;
+                                player->record.killNameWidths[i] = lineWidth;
                                 width = lineWidth;
-                                for (j = player->record.reservedWord1338; i < j; j--) {
-                                    width += ((HudTickerWords *)player)->nameWidths[j] + 8;
+                                for (j = player->record.killHistoryIndex; i < j; j--) {
+                                    width += player->record.killNameWidths[j] + 8;
                                 }
                                 left = (x - 12.0f) + indent;
                                 top = y + 4.0f;
                                 Onscrn_DrawText(text, left - width + 2, (top + 2) + scaleY * 16.0f,
-                                              player->record.reset12F4[i], 0, 0, scaleX * 0.5f, scaleY);
-                                if (player->record.reset12CC[i] == (s32)player) {
+                                              player->record.killHistoryTimers[i], 0, 0, scaleX * 0.5f, scaleY);
+                                if (player->record.killHistory[i] == (Player *)player) {
                                     OnScreen_SetTextColors(0xFF, 0, 0, 1, 1, 1);
                                 } else {
                                     OnScreen_SetTextColors(0xFF, 0xFF, 0xFF, 1, 1, 1);
                                 }
-                                Onscrn_DrawText(text, left - width, top + scaleY * 16.0f, player->record.reset12F4[i], 0, 0,
+                                Onscrn_DrawText(text, left - width, top + scaleY * 16.0f, player->record.killHistoryTimers[i], 0, 0,
                                               scaleX * 0.5f, scaleY);
-                                player->record.reset12F4[i] -= 6;
-                                if (player->record.reset12F4[i] < 0) {
-                                    player->record.reset12F4[i] = 0;
-                                    player->record.reservedWord1334 = (player->record.reservedWord1334 + 1) % 8;
+                                player->record.killHistoryTimers[i] -= 6;
+                                if (player->record.killHistoryTimers[i] < 0) {
+                                    player->record.killHistoryTimers[i] = 0;
+                                    player->record.killHistoryOldest = (player->record.killHistoryOldest + 1) % 8;
                                 }
                                 scaleX /= nameZoom;
                                 scaleY /= nameZoom;
@@ -428,11 +428,11 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
                     if ((u32)player->record.hudMovers[10].state < 2) {
                         OnScreen_DrawSpriteResource(509, 0, x + scaleX * 8.0f, y + scaleY * 16.0f, scaleX, scaleY, 1);
                     } else {
-                        if (++((HudTickerWords *)player)->countFrame >= n * 4) {
-                            ((HudTickerWords *)player)->countFrame = 0;
+                        if (++player->record.fragTagIconFrame >= n * 4) {
+                            player->record.fragTagIconFrame = 0;
                             player->record.hudMovers[10].state = 1;
                         }
-                        OnScreen_DrawSpriteResource(509, ((HudTickerWords *)player)->countFrame % n, x + scaleX * 8.0f, y + scaleY * 16.0f, scaleX,
+                        OnScreen_DrawSpriteResource(509, player->record.fragTagIconFrame % n, x + scaleX * 8.0f, y + scaleY * 16.0f, scaleX,
                                       scaleY, 1);
                     }
                 }
@@ -472,11 +472,11 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
                     if ((u32)player->record.hudMovers[11].state < 2) {
                         OnScreen_DrawSpriteResource(513, 0, x + scaleX * 8.0f, y + scaleY * 16.0f, scaleX, scaleY * 1.5f, 1);
                     } else {
-                        if (++((HudTickerWords *)player)->squadFrame >= frames * 4) {
-                            ((HudTickerWords *)player)->squadFrame = 0;
+                        if (++player->record.captureIconFrame >= frames * 4) {
+                            player->record.captureIconFrame = 0;
                             player->record.hudMovers[11].state = 1;
                         }
-                        OnScreen_DrawSpriteResource(513, ((HudTickerWords *)player)->squadFrame % frames, x + scaleX * 8.0f, y + scaleY * 16.0f,
+                        OnScreen_DrawSpriteResource(513, player->record.captureIconFrame % frames, x + scaleX * 8.0f, y + scaleY * 16.0f,
                                       scaleX, scaleY * 1.5f, 1);
                     }
                 }
@@ -874,14 +874,14 @@ void Player_UpdateBodyMovementAndActions(Player *player)
   {
     linkFlags |= 0x2000;
   }
-  if (player->reservedFloat704 > 0.0f)
+  if (player->rideLiftTimer > 0.0f)
   {
-    f32 left = player->reservedFloat704 - g_frameElapsedTime;
+    f32 left = player->rideLiftTimer - g_frameElapsedTime;
     if (left < 0.0f)
     {
       left = 0.0f;
     }
-    player->reservedFloat704 = left;
+    player->rideLiftTimer = left;
   }
   if (player->damageCooldown > 0.0f)
   {
@@ -1012,7 +1012,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
   }
           player->effectCountdown = material->deathTimeDelay;
         }
-        player->reservedWord12EC = 0;
+        player->partner = 0;
       }
     }
     held = actor->movementFlags & 0xC0000;
@@ -1188,7 +1188,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
       if (after->flags & 0x8000000)
       {
         player->model = after->saveCheckpointId;
-        player->reservedWord5F0 = after->saveCheckpointId;
+        player->saveCheckpointId = after->saveCheckpointId;
         g_world.selectionValues[3] = after->saveCheckpointId;
       }
     }
@@ -2041,7 +2041,7 @@ void Player_UpdateViewAngles(Player *player, Player *body, ViewTuning *tuning) {
 /**
  * Integrates a walking player's forward, strafe and boost speeds into this frame's movement.
  * @behavior Does nothing during a cinema sequence or while lockState is set. Accelerates or decays stick and
- *    lateralSpeed, clamps their combined motion, adds forward and side boosts (actionFlags 8 and 4, input6B8 1 and
+ *    lateralSpeed, clamps their combined motion, adds forward and side boosts (actionFlags 8 and 4, buttonHistory[1] 1 and
  *    2) and adds the result times movementTimeScale to previousPosition. A boost adds 7.5 cooldown and plays the
  *    boost sound.
  * @param player Player whose speeds, cooldown and movement target are updated.
@@ -2149,11 +2149,11 @@ block_42:
             player->forwardBoostSpeed = forwardBoostSpeed;
             motion.x += player->forwardBoostSpeed * Gu_Sinf(body->heading + 3.1415927f);
             motion.z += player->forwardBoostSpeed * Math_Cosf(body->heading + 3.1415927f);
-            if (boostReady && (player->input6B8 & 1)) {
+            if (boostReady && (player->buttonHistory[1] & 1)) {
                 player->boostStrength = movementProfile->boostSpeedOrLiftLimit;
                 player->boostStrength *= 0.75f;
                 boostApplied = 1;
-            } else if (boostReady && (player->input6B8 & 2)) {
+            } else if (boostReady && (player->buttonHistory[1] & 2)) {
                 player->boostStrength = -movementProfile->boostSpeedOrLiftLimit*0.75f;
                 boostApplied = 1;
             } else {
@@ -2257,11 +2257,11 @@ block_31:
         forwardBoostSpeed = Graphu64_DecayToZero(player->forwardBoostSpeed, movementProfile->strafeLimitOrBoostDecay);
     }
     player->forwardBoostSpeed = forwardBoostSpeed;
-    if (boostReady && (player->input6B8 & 1)) {
+    if (boostReady && (player->buttonHistory[1] & 1)) {
         player->boostStrength = movementProfile->strafeAccelerationOrBoostSpeed;
         player->boostStrength *= 0.75f;
         boostApplied = 1;
-    } else if (boostReady && (player->input6B8 & 2)) {
+    } else if (boostReady && (player->buttonHistory[1] & 2)) {
         player->boostStrength = -movementProfile->strafeAccelerationOrBoostSpeed*0.75f;
         boostApplied = 1;
     } else {

@@ -1062,7 +1062,6 @@ Page: [multiplayeroptions](../Include/Common/multiplayeroptions.md)
 - [multiplayeroptions struct PickupHealthActorDefinition](../Include/Common/multiplayeroptions.md#struct-pickuphealthactordefinition): Pickup definition that carries a health half word.
 - [multiplayeroptions struct MovementDescriptor](../Include/Common/multiplayeroptions.md#struct-movementdescriptor): Character definition as read by movement and pickup setup.
 - [multiplayeroptions struct DraftAimWeapon](../Include/Common/multiplayeroptions.md#struct-draftaimweapon): Leading part of a weapon information record.
-- [multiplayeroptions struct HudTickerWords](../Include/Common/multiplayeroptions.md#struct-hudtickerwords): Words the heads up display keeps in the player record beyond those the record names.
 
 ## Include/Common/name.h
 

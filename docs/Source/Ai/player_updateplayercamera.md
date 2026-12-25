@@ -313,7 +313,7 @@ Integrates a walking player's forward, strafe and boost speeds into this frame's
 
 Behavior:
 
-- Does nothing during a cinema sequence or while lockState is set. Accelerates or decays stick and lateralSpeed, clamps their combined motion, adds forward and side boosts (actionFlags 8 and 4, input6B8 1 and 2) and adds the result times movementTimeScale to previousPosition. A boost adds 7.5 cooldown and plays the boost sound.
+- Does nothing during a cinema sequence or while lockState is set. Accelerates or decays stick and lateralSpeed, clamps their combined motion, adds forward and side boosts (actionFlags 8 and 4, buttonHistory[1] 1 and 2) and adds the result times movementTimeScale to previousPosition. A boost adds 7.5 cooldown and plays the boost sound.
 
 Parameters:
 

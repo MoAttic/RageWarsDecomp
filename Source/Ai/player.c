@@ -190,7 +190,7 @@ void Playerai_HandlePlayerDeath(struct Player *player, void *attacker, s32 damag
     if (((struct Player *)player)->pose == 39) {
         Player_SetPlayerState(player, attacker, 2);
     }
-    ((struct Player *)player)->reservedWord1218 = 0;
+    ((struct Player *)player)->damageToggle = 0;
     Link_DispatchActorLinks(attacker, 1, attacker);
     Player_ReleaseObjectHandles(player);
     Playerai_ResetDamageTimers((s32)player);
@@ -423,9 +423,9 @@ case 7:
                 } while (childActor != 0);
             }
         }
-        ((struct Player *)player)->reservedWord1238 = -1;
-        ((struct Player *)player)->reservedWord1230 = 0;
-        ((struct Player *)player)->reservedWord1234 = 0;
+        ((struct Player *)player)->fxStage = -1;
+        ((struct Player *)player)->fxTime = 0;
+        ((struct Player *)player)->fxSpeed = 0;
         ((struct Player *)player)->opacity = 0;
         ((struct Player *)player)->reactionFlags = (s32) (((struct Player *)player)->reactionFlags & 0xFFFF0000);
         if (damageFlags & 0x4000) {
@@ -1599,9 +1599,9 @@ void Playerai_DrawProjectedAimIcon(PlayerCamera *view, CVector3 *point, s32 icon
 /**
  * Draws a player's lock marker and crosshair unless the mode or state hides them.
  * @behavior Always advances player->timer. Returns when controllerMode is 0, for a remote-1 profile in frag tag, in
- * pose 39, for gear 2 with weapon 3, or while the frontend is active. Replaces icon 730 in reservedWord798 by 751,
- * 753 or 770 by gear and model, resetting the icon timer, then draws the icons in reservedWord7B8 and
- * reservedWord798, hiding icon 730 by g_playerAimHudEnabled when frontend settings.local is set.
+ * pose 39, for gear 2 with weapon 3, or while the frontend is active. Replaces icon 730 in aimModelResource by 751,
+ * 753 or 770 by gear and model, resetting the icon timer, then draws the icons in lockedAimModelResource and
+ * aimModelResource, hiding icon 730 by g_playerAimHudEnabled when frontend settings.local is set.
  * @param player Player whose aim icons are drawn.
  * @param view View the icons are drawn in.
  */
@@ -1626,10 +1626,10 @@ void Playerai_DrawAimHud(Player *player, void *view) {
     if (Tsmos_IsFrontendActive() != 0) {
         return;
     }
-    if (player->reservedWord798 == 730) {
+    if (player->aimModelResource == 730) {
         if (player->gear == 1) {
             if (player->objectId != g_playerSpecialModelIds[0] && player->objectId != g_playerSpecialModelIds[1]) {
-                player->reservedWord798 = 751;
+                player->aimModelResource = 751;
                 if ((u8) player->state48C - 2U < 2) {
                     player->timer = 0.0f;
                 } else if (player->busy != 0) {
@@ -1639,7 +1639,7 @@ void Playerai_DrawAimHud(Player *player, void *view) {
                 }
             }
         } else if (player->objectId != g_playerSpecialModelIds[0] && player->objectId != g_playerSpecialModelIds[1]) {
-            player->reservedWord798 = 753;
+            player->aimModelResource = 753;
             if (player->selectedAction == 9 && player->charge > 0.0f) {
                 player->timer = 1.0f;
             } else if (player->state48C == 11 || player->state48C == 3 || player->state48C == 2) {
@@ -1650,13 +1650,13 @@ void Playerai_DrawAimHud(Player *player, void *view) {
                 player->timer = 1.0f;
             }
         } else {
-            player->reservedWord798 = 770;
+            player->aimModelResource = 770;
             player->timer = 0.0f;
         }
     }
     Onscrn_SetupSpriteMode(0xFF);
 
-    icon = player->reservedWord7B8;
+    icon = player->lockedAimModelResource;
     show = 1;
     if (icon == 730 && g_frontendScreenStatus.settings.local != 0) {
         show = g_playerAimHudEnabled;
@@ -1685,11 +1685,11 @@ void Playerai_DrawAimHud(Player *player, void *view) {
             break;
         }
         if (show) {
-            Playerai_DrawProjectedAimIcon(view, &(*(CVector3 *)&player->reservedFloat7C0), icon, player->timer, scale, 1.0f);
+            Playerai_DrawProjectedAimIcon(view, &player->aimSpringPosition, icon, player->timer, scale, 1.0f);
         }
     }
 
-    icon = player->reservedWord798;
+    icon = player->aimModelResource;
     show = 1;
     if (icon == 730 && g_frontendScreenStatus.settings.local != 0) {
         show = g_playerAimHudEnabled;
@@ -1716,7 +1716,7 @@ void Playerai_DrawAimHud(Player *player, void *view) {
             break;
         }
         if (show) {
-            Playerai_DrawProjectedAimIcon(view, &(*(CVector3 *)&player->reservedWord79C), icon, player->timer, scale, 1.0f);
+            Playerai_DrawProjectedAimIcon(view, &player->crosshairPosition, icon, player->timer, scale, 1.0f);
         }
     }
 }
@@ -2860,11 +2860,11 @@ void Playerai_UpdateMountedMovement(Player *player, Player *body) {
     SharedMovement *movement;
     f32 wave, yaw, unit, forward, side, bump, result, force, absolute, sway, rawForward, rawSide, time;
     mount = player->mount;
-    wave = Math_Cosf(player->reservedFloat838*g_playerRideWaveFrequency);
+    wave = Math_Cosf(player->rideWaveTime*g_playerRideWaveFrequency);
     wave = (((wave+g_playerRideWaveInputOffset)*g_playerRideWaveInputScale+g_playerRideWaveOutputOffset)*g_playerRideWaveOutputScale);
-    time = player->reservedFloat838;
+    time = player->rideWaveTime;
     sway = player->steer; sway *= wave;
-    time += g_frameElapsedTime;player->reservedFloat838 = time;
+    time += g_frameElapsedTime;player->rideWaveTime = time;
     unit = g_playerRideYawScale;
     yaw = body->heading;
     sway *= unit;force = yaw+sway;
@@ -2873,13 +2873,13 @@ void Playerai_UpdateMountedMovement(Player *player, Player *body) {
     Graphu64_EaseValueToward(&player->lean, yaw, 0.1f);
     Player_UpdateViewAngles(player, body, &g_playerRideViewAngleParameters);
     offset = 0;
-    if (player->input6B8&8) {
+    if (player->buttonHistory[1]&8) {
         Actor_RequestActorState(mount, &mount->animation, 46);
-        player->reservedFloat704 = g_playerRideDefaultLift;
+        player->rideLiftTimer = g_playerRideDefaultLift;
         player->stick = g_playerRideInitialSpeedHalf+g_playerRideInitialSpeedHalf;
     }
     absolute = player->stick;
-    bump = player->reservedFloat83C;
+    bump = player->rideBumpDistance;
     if (absolute<0.0f)absolute = -absolute;
     side = 2.0f*player->lateralSpeed;
     if (side<0.0f ? -side<absolute : side<absolute) {
@@ -2891,9 +2891,9 @@ void Playerai_UpdateMountedMovement(Player *player, Player *body) {
         if (rawSide<0.0f)result = bump-rawSide;
         else result = bump+rawSide;
     }
-    player->reservedFloat83C = result;
+    player->rideBumpDistance = result;
     if (g_playerRideBumpThreshold<result) {
-        player->reservedFloat83C = result-g_playerRideBumpThreshold;
+        player->rideBumpDistance = result-g_playerRideBumpThreshold;
         if (mount->animationId != 46) {
             player->stick *= g_playerRideSpeedDamping;
             player->lateralSpeed *= g_playerRideSpeedDamping;
@@ -2908,7 +2908,7 @@ void Playerai_UpdateMountedMovement(Player *player, Player *body) {
     if (0.0f<player->stick)Player_UpdateGroundThrustAndBoost(player, body, ((struct SharedMovement *)&g_playerRideMovementParameters));
     else Player_UpdateGroundThrustAndBoost(player, body, ((struct SharedMovement *)&g_playerRideMovementParameters + 1));
     forward = player->stick;
-    if (forward<0.0f ? g_playerRideReverseLiftThreshold < -forward : g_playerRideForwardLiftThreshold < forward)player->reservedFloat704 =
+    if (forward<0.0f ? g_playerRideReverseLiftThreshold < -forward : g_playerRideForwardLiftThreshold < forward)player->rideLiftTimer =
         g_playerRideRaisedLift;
     if (player->kind810 == 310) {
         offset = &g_playerRideOffset;
@@ -6604,8 +6604,8 @@ void Playerai_UpdateRunEndTransition(void *runEndPlayer)
   if (g_playerRunEndTransitionDelay < elapsedTime)
   {
     ((Player *)(runEndPlayer))->overkill = 1;
-    ((Player *)(runEndPlayer))->reservedWord1238 = -1;
-    ((Player *)(runEndPlayer))->reservedWord1230 = 0;
+    ((Player *)(runEndPlayer))->fxStage = -1;
+    ((Player *)(runEndPlayer))->fxTime = 0;
     ((Player *)(runEndPlayer))->reactionFlags = (((Player *)(runEndPlayer))->reactionFlags) & (~0x20);
     Player_UpdateRunEndPlayer(runEndPlayer);
     ((Player *)(runEndPlayer))->scale.x = g_playerRunEndModelScale;

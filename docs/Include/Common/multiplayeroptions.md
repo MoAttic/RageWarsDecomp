@@ -80,18 +80,6 @@ Behavior:
 
 - Aim assist reads the cone angle of the selected weapon.
 
-### struct HudTickerWords
-
-```c
-struct HudTickerWords
-```
-
-Words the heads up display keeps in the player record beyond those the record names.
-
-Behavior:
-
-- Player_DrawHeadsUpDisplay advances the icon frames and stores the drawn width of each ticker name here.
-
 ## Functions
 
 None.
