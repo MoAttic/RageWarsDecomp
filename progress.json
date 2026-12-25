@@ -2,26 +2,26 @@
  "carts": [
   {
    "blobs": {
-    "decoded": 0,
+    "decoded": 6598937,
     "total": 6999420
    },
    "cartridge_id": "NUS-NRWE-0",
    "code": {
-    "exact": 498736,
-    "fuzzy": 608836,
+    "exact": 543528,
+    "fuzzy": 564044,
     "matched": 1107572,
     "total": 1111972
    },
    "data": {
-    "exact": 203843,
+    "exact": 203847,
     "fuzzy": 0,
-    "matched": 203843,
+    "matched": 203847,
     "total": 273120
    },
    "description": "First NTSC release (black cartridge).",
    "functions": {
-    "exact": 2563,
-    "fuzzy": 1690,
+    "exact": 2728,
+    "fuzzy": 1525,
     "matched": 4253,
     "total": 4253
    },
@@ -62,26 +62,26 @@
   },
   {
    "blobs": {
-    "decoded": 0,
+    "decoded": 6651665,
     "total": 7143276
    },
    "cartridge_id": "NUS-NRWE-1",
    "code": {
-    "exact": 521388,
-    "fuzzy": 609932,
+    "exact": 566488,
+    "fuzzy": 564832,
     "matched": 1131320,
     "total": 1135684
    },
    "data": {
-    "exact": 104487,
+    "exact": 104803,
     "fuzzy": 0,
-    "matched": 104487,
+    "matched": 104803,
     "total": 105552
    },
    "description": "Revised NTSC release (grey cartridge).",
    "functions": {
-    "exact": 2664,
-    "fuzzy": 1694,
+    "exact": 2832,
+    "fuzzy": 1526,
     "matched": 4358,
     "total": 4358
    },
@@ -115,20 +115,20 @@
    "rom_size": 8388608,
    "sha256": "5dfbae59e4a3860b740ccbb28f33aad624315e30bfca6d60abd62d12a89e0089",
    "units": {
-    "total": 810,
+    "total": 807,
     "unmapped": 0
    },
    "version": "us-rev1"
   },
   {
    "blobs": {
-    "decoded": 0,
+    "decoded": 5896398,
     "total": 6997008
    },
    "cartridge_id": "NUS-NRWP-0",
    "code": {
-    "exact": 503244,
-    "fuzzy": 609768,
+    "exact": 548940,
+    "fuzzy": 564072,
     "matched": 1113012,
     "total": 1117300
    },
@@ -140,8 +140,8 @@
    },
    "description": "PAL release.",
    "functions": {
-    "exact": 2568,
-    "fuzzy": 1689,
+    "exact": 2734,
+    "fuzzy": 1523,
     "matched": 4257,
     "total": 4257
    },
@@ -182,13 +182,13 @@
   },
   {
    "blobs": {
-    "decoded": 0,
+    "decoded": 5962150,
     "total": 7066336
    },
    "cartridge_id": "NUS-NRWX-0",
    "code": {
-    "exact": 503368,
-    "fuzzy": 610028,
+    "exact": 549652,
+    "fuzzy": 563744,
     "matched": 1113396,
     "total": 1117668
    },
@@ -200,8 +200,8 @@
    },
    "description": "PAL multi-language release.",
    "functions": {
-    "exact": 2567,
-    "fuzzy": 1691,
+    "exact": 2736,
+    "fuzzy": 1522,
     "matched": 4258,
     "total": 4258
    },
@@ -242,13 +242,13 @@
   },
   {
    "blobs": {
-    "decoded": 0,
+    "decoded": 6461627,
     "total": 7001904
    },
    "cartridge_id": "NUS-NRWD-0",
    "code": {
-    "exact": 500916,
-    "fuzzy": 606428,
+    "exact": 545712,
+    "fuzzy": 561632,
     "matched": 1107344,
     "total": 1111812
    },
@@ -260,8 +260,8 @@
    },
    "description": "Censored German release.",
    "functions": {
-    "exact": 2563,
-    "fuzzy": 1690,
+    "exact": 2730,
+    "fuzzy": 1523,
     "matched": 4253,
     "total": 4253
    },
