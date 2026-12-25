@@ -69,7 +69,6 @@
     - [ai_behaviour_types](Include/Common/ai_behaviour_types.md)
     - [aiprofile](Include/Common/aiprofile.md)
     - [alauxbus_s](Include/Common/alauxbus_s.md)
-    - [albank_s](Include/Common/albank_s.md)
     - [alparam_s](Include/Common/alparam_s.md)
     - [alsequenceplayer](Include/Common/alsequenceplayer.md)
     - [anim](Include/Common/anim.md)

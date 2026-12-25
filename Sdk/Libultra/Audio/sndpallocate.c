@@ -1,30 +1,37 @@
 #include "Common/triple.h"
 
 /* sndpallocate.c */
-ALSndId alSndpAllocate(ALSndPlayer *pool, ALSound *owner) {
-    s32 count = ((SoundPlayerSlotPool *)pool)->count;
-    SoundPlayerSlot *slots = ((SoundPlayerSlotPool *)pool)->slots;
+/**
+ * Claims the first free sound state of a player for a sound and gives it the default settings.
+ * @behavior The state starts stopped at priority 5, unit pitch, centre pan and no effect mix.
+ * @param sndp the sound player
+ * @param sound the sound to play
+ * @return the index of the claimed state, or -1 if every state is in use
+ */
+ALSndId alSndpAllocate(ALSndPlayer *sndp, ALSound *sound) {
+    s32 maxSounds = sndp->maxSounds;
+    ALSoundState *states = sndp->sndState;
 
-    if (count > 0) {
+    if (maxSounds > 0) {
         s16 i = 0;
-        s16 state = 5;
-        f32 value = g_soundPlayerSlotInitialValue;
-        u8 flags = 0x40;
+        s16 priority = AL_DEFAULT_PRIORITY;
+        f32 pitch = g_soundPlayerSlotInitialValue;
+        u8 pan = AL_PAN_CENTER;
         do {
         s16 index = i;
-        SoundPlayerSlot *slot = (SoundPlayerSlot *)(index * sizeof(*slots) + (u32)slots);
-        if (slot->owner == 0) {
-            slot->owner = owner;
-            slot->state = state;
-            slot->timer = 0;
-            slot->value = value;
-            slot->flags = flags;
-            slot->extra = 0;
-            slot->amount = ((((ALSound *)(owner))->sampleVolume * 0x7FFF) / 127);
+        ALSoundState *state = (ALSoundState *)(index * sizeof(*states) + (u32)states);
+        if (state->sound == 0) {
+            state->sound = sound;
+            state->priority = priority;
+            state->state = AL_STOPPED;
+            state->pitch = pitch;
+            state->pan = pan;
+            state->fxMix = AL_DEFAULT_FXMIX;
+            state->vol = ((sound->sampleVolume * 0x7FFF) / 127);
             return index;
         }
         i++;
-        } while ((s16)i < ((SoundPlayerSlotPool *)pool)->count);
+        } while ((s16)i < sndp->maxSounds);
     }
     return -1;
 }

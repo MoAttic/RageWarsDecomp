@@ -88,6 +88,6 @@ None.
 
 ## Related
 
-- Uses: [albank_s](albank_s.md), [runtime_declarations](runtime_declarations.md), [types](../types.md)
+- Uses: [runtime_declarations](runtime_declarations.md), [types](../types.md)
 - Used By: none
 - Related Blobs: none

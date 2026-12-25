@@ -945,12 +945,19 @@ void __setInstChanState(void *seqPlayer, void *selectedInstrument, s32 channelNu
     ((ALChanState *)((stride + (s32)((ALSeqPlayer *)seqPlayer)->chanState)))->bendRange = (u16)((ALInstrument *)selectedInstrument)->bendRange;
 }
 
+/**
+ * Moves a voice into its release phase and posts the note end event that will free it.
+ * @param seqPlayer the sequence player that owns the voice
+ * @param releasedVoice the ALVoice to release
+ * @param releaseDuration the fade time in microseconds
+ * @note A voice still in its attack first drops its queued envelope event.
+ */
 void __seqpReleaseVoice(void *seqPlayer, void *releasedVoice, s32 releaseDuration) {
     ALEventListItem *cur;
     ALEventListItem *next;
     ALVoiceState *object;
     s32 type6;
-    SeqplayerVoiceEvent entry;
+    ALEvent noteEndEvent;
 
     object = ((ALVoice *)releasedVoice)->clientPrivate;
     if (object->envPhase == 0) {
@@ -978,9 +985,9 @@ void __seqpReleaseVoice(void *seqPlayer, void *releasedVoice, s32 releaseDuratio
     object->envEndTime = ((ALSeqPlayer *)seqPlayer)->curTime + releaseDuration;
     alSynSetPriority(((ALSeqPlayer *)seqPlayer)->drvr, releasedVoice, 0);
     alSynSetVol(((ALSeqPlayer *)seqPlayer)->drvr, releasedVoice, 0, releaseDuration);
-    entry.type = 5;
-    entry.object = releasedVoice;
-    alEvtqPostEvent(&((ALSeqPlayer *)seqPlayer)->evtq, &entry, releaseDuration);
+    noteEndEvent.type = AL_NOTE_END_EVT;
+    noteEndEvent.msg.note.voice = releasedVoice;
+    alEvtqPostEvent(&((ALSeqPlayer *)seqPlayer)->evtq, &noteEndEvent, releaseDuration);
 }
 
 void __seqpStopOsc(void *seqPlayer, void *voiceState) {

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](albank_s.md) | [Up](../../Home.md) | [Next](alsequenceplayer.md)
+[Prev](alauxbus_s.md) | [Up](../../Home.md) | [Next](alsequenceplayer.md)
 
 # alparam_s
 

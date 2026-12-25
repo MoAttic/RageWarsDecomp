@@ -351,12 +351,6 @@ Page: [alauxbus_s](../Include/Common/alauxbus_s.md)
 - [alauxbus_s struct AudioStopVoiceUpdate](../Include/Common/alauxbus_s.md#struct-audiostopvoiceupdate): Parameter update that stops a voice.
 - [alauxbus_s struct ALSave](../Include/Common/alauxbus_s.md#struct-alsave): Filter that writes the mixed output to memory.
 
-## Include/Common/albank_s.h
-
-Page: [albank_s](../Include/Common/albank_s.md)
-
-- [albank_s struct SeqplayerVoiceEvent](../Include/Common/albank_s.md#struct-seqplayervoiceevent): No docblock yet.
-
 ## Include/Common/alparam_s.h
 
 Page: [alparam_s](../Include/Common/alparam_s.md)

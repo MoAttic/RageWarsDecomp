@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](aiprofile.md) | [Up](../../Home.md) | [Next](albank_s.md)
+[Prev](aiprofile.md) | [Up](../../Home.md) | [Next](alparam_s.md)
 
 # alauxbus_s
 

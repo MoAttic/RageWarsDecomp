@@ -251,6 +251,11 @@ typedef struct {
     ALSound     *soundArray[1];
 } ALInstrument;
 
+/**
+ * One bank of instruments in a bank file.
+ * @behavior alBnkfNew turns the instrument offsets of the bank into pointers and sets flags so it is done once.
+ * @note pad is the alignment byte before sampleRate; the SDK declares it and no code reads or writes it.
+ */
 typedef struct ALBank_s {
     s16                 instCount;      /* number of programs in this bank */
     u8                  flags;
@@ -679,6 +684,10 @@ typedef struct {
     u32      division;
 } ALCMidiHdr;
 
+/**
+ * Read position of a compact MIDI sequence, one cursor for each of its 16 tracks.
+ * @behavior A track in backup mode reads curBULen bytes from curBUPtr before it returns to curLoc.
+ */
 typedef struct ALCSeq_s {
     ALCMidiHdr    *base;             /* ptr to start of sequence file         */
     u32           validTracks;       /* set of flags, showing valid tracks    */
@@ -690,19 +699,23 @@ typedef struct ALCSeq_s {
                                      /* may point to next event, or may point */
                                      /* to a backup code                      */
     u8            *curBUPtr[16];     /* ptr to next event if in backup mode   */
-    u8            curBULen[16];      /* if > 0, then in backup mode           */
-    u8            lastStatus[16];    /* for running status                    */
+    u8            curBULen[16];      /* @readers __getTrackByte, alCSeqNew, alCSeqNewMarker, alCSeqSetLoc, alCSeqGetLoc; > 0 in backup mode */
+    u8            lastStatus[16];    /* @readers __alCSeqGetTrackEvent, alCSeqNew, alCSeqNewMarker, alCSeqSetLoc, alCSeqGetLoc; running status */
     u32           evtDeltaTicks[16]; /* delta time to next event              */
 } ALCSeq;
 
+/**
+ * Snapshot of a compact sequence position that playback can return to.
+ * @behavior alCSeqGetLoc saves the track cursors of a sequence here and alCSeqSetLoc restores them.
+ */
 typedef struct {
     u32         validTracks;
     s32         lastTicks;
     u32         lastDeltaTicks;
     u8          *curLoc[16];
     u8          *curBUPtr[16];
-    u8          curBULen[16];
-    u8          lastStatus[16];
+    u8          curBULen[16];      /* @readers alCSeqNewMarker, alCSeqSetLoc, alCSeqGetLoc */
+    u8          lastStatus[16];    /* @readers alCSeqNewMarker, alCSeqSetLoc, alCSeqGetLoc */
     u32         evtDeltaTicks[16];
 } ALCSeqMarker;
 

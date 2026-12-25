@@ -74,7 +74,6 @@
   - [ai_behaviour_types](Include/Common/ai_behaviour_types.md): 5 types, 0 functions
   - [aiprofile](Include/Common/aiprofile.md): 7 types, 0 functions
   - [alauxbus_s](Include/Common/alauxbus_s.md): 7 types, 0 functions
-  - [albank_s](Include/Common/albank_s.md): 1 type, 0 functions
   - [alparam_s](Include/Common/alparam_s.md): 7 types, 0 functions
   - [alsequenceplayer](Include/Common/alsequenceplayer.md): 0 types, 1 function
   - [anim](Include/Common/anim.md): 1 type, 0 functions

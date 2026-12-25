@@ -28,6 +28,6 @@ Parameters:
 
 ## Related
 
-- Uses: [albank_s](albank_s.md), [runtime_declarations](runtime_declarations.md), [types](../types.md), [pakinterfacescreen](../../Source/Ui/Tsmos/Screens/pakinterfacescreen.md)
+- Uses: [runtime_declarations](runtime_declarations.md), [types](../types.md), [pakinterfacescreen](../../Source/Ui/Tsmos/Screens/pakinterfacescreen.md)
 - Used By: none
 - Related Blobs: none
