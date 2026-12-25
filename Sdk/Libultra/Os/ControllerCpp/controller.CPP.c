@@ -6,6 +6,13 @@
 #include "../../../Include/Libultra/Os/oscontreset_data.CPP.h"
 
 /* controller.CPP */
+/**
+ * Starts a read of the buttons and sticks of all controllers.
+ *
+ * @behavior Sends the read request first when the last SI command differs, then starts the reply DMA.
+ * @param completionQueue Queue that receives the SI completion message.
+ * @return Result of the reply DMA.
+ */
 s32 osContStartReadData(OSMesgQueue *completionQueue) {
     s32 result;
     u8 *p;
@@ -28,6 +35,12 @@ s32 osContStartReadData(OSMesgQueue *completionQueue) {
 
 
 
+/**
+ * Decodes the read reply of each controller channel.
+ *
+ * @behavior Sets errno of every channel and copies the buttons and stick only when it is 0.
+ * @param[out] data One pad record per channel.
+ */
 void osContGetReadData(OSContPad *data) {
     u8 *ptr = (u8 *)&g_controllerQueryPifBuffer;
     u8 *count = g_controllerChannelCount;
@@ -46,6 +59,11 @@ void osContGetReadData(OSContPad *data) {
     }
 }
 
+/**
+ * Packs the controller read request into PIF RAM.
+ *
+ * @behavior Clears the data words, sets the execute status, writes one read record per channel and the end byte.
+ */
 void __osPackReadData(void) {
     ContReadFormat readformat;
     u8 *ptr;
@@ -58,7 +76,7 @@ void __osPackReadData(void) {
     }
 
     g_controllerQueryPifBuffer.pifstatus = 1;
-    readformat.dummy = 0xFF;
+    readformat.pifNoOp = 0xFF;
     readformat.txsize = 1;
     readformat.rxsize = 4;
     readformat.cmd = 1;
@@ -74,6 +92,14 @@ void __osPackReadData(void) {
     *ptr = 0xFE;
 }
 
+/**
+ * Resets the controllers and reads their status.
+ *
+ * @behavior Sends the reset and status commands unless the last command was already the reset one.
+ * @param queue Queue that receives the SI completion messages.
+ * @param[out] controllerStatus Status of each channel.
+ * @return Result of the last reply DMA.
+ */
 s32 osContReset(OSMesgQueue *queue, OSContStatus *controllerStatus) {
     s32 output;
     s32 result;
@@ -104,6 +130,11 @@ s32 osContReset(OSMesgQueue *queue, OSContStatus *controllerStatus) {
     return result;
 }
 
+/**
+ * Packs the reset command bytes into PIF RAM.
+ *
+ * @behavior Sets the execute status, writes the reset byte for four channels and the end byte.
+ */
 void __osPackResetData(void) {
     OSPifRam *ram = (OSPifRam *)&g_controllerQueryPifBuffer;
     s32 channel;
@@ -122,6 +153,15 @@ void __osPackResetData(void) {
     *commandCursor = 0xFE;
 }
 
+/**
+ * Initializes the controller interface once.
+ *
+ * @behavior Waits out the power-on delay, queries the status of four channels and creates the SI queues.
+ * @param queue Queue that receives the SI completion messages.
+ * @param[out] valid Bit pattern of the connected channels.
+ * @param[out] connectedPatternOut Status of each channel.
+ * @return Result of the status read, or 0 when already initialized.
+ */
 s32 osContInit(OSMesgQueue *queue, u8 *valid, OSContStatus *connectedPatternOut) {
     s32 node[8];
     s32 timerQueue[6];

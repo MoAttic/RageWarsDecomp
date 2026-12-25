@@ -60,15 +60,23 @@ struct ALGlobalsalSndpNew {
 
 struct ContReadFormat;
 /**
- * @behavior Lays out one controller read command and reply, with transmit and receive sizes, a command byte, the button bits and stick axes.
+ * @behavior Lays out the 8-byte controller read command and reply in PIF RAM, one record per channel.
+ * @invariant __osPackReadData writes the record and osContGetReadData copies the reply back out of the same layout.
  */
 struct ContReadFormat {
-    u8 dummy;
+    /** PIF no-op byte. @behavior MUST be 0xFF; the PIF skips it, which keeps the record 8 bytes long. */
+    u8 pifNoOp;
+    /** Bytes sent to the controller. @behavior MUST be 1 for a pad read. */
     u8 txsize;
+    /** Bytes received. @behavior MUST be 4 on request; the top two bits of the reply byte report a channel error. */
     u8 rxsize;
+    /** Controller command. @behavior MUST be 1 for a pad read. */
     u8 cmd;
+    /** Button bits of the reply. @behavior The request fills it with 0xFFFF. */
     u16 button;
+    /** Horizontal stick position of the reply. @behavior The request fills it with -1. */
     s8 stick_x;
+    /** Vertical stick position of the reply. @behavior The request fills it with -1. */
     s8 stick_y;
 };
 

@@ -54,7 +54,11 @@ No docblock yet.
 
 Behavior:
 
-- Lays out one controller read command and reply, with transmit and receive sizes, a command byte, the button bits and stick axes.
+- Lays out the 8-byte controller read command and reply in PIF RAM, one record per channel.
+
+Invariants:
+
+- __osPackReadData writes the record and osContGetReadData copies the reply back out of the same layout.
 
 ### struct ContPad
 
