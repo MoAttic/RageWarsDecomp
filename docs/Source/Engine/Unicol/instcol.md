@@ -32,18 +32,6 @@ Behavior:
 
 - Pairs a mover with the ray fraction at its bounds so movers are tested nearest first.
 
-### struct HitState
-
-```c
-struct HitState
-```
-
-Collision settings words of a projectile ray.
-
-Behavior:
-
-- Holds the flag word and instance behaviour that decide whether movers are tested.
-
 ## Functions
 
 ### Anim_GetContactRadius
@@ -122,7 +110,7 @@ Parameters:
 ### CInstanceCollision_BuildSweepQuery
 
 ```c
-void CInstanceCollision_BuildSweepQuery(ActorMotion *motion, f32 *queryStorage);
+void CInstanceCollision_BuildSweepQuery(ActorMotion *motion, Query *query);
 ```
 
 Builds the sweep query of a moving actor.
@@ -134,7 +122,7 @@ Behavior:
 Parameters:
 
 - `motion`: Moving actor with a surface.
-- `queryStorage`: Receives the 48 byte Query.
+- `query`: Receives the sweep query.
 
 ### CInstanceCollision_TestBoxFaces
 
@@ -195,7 +183,7 @@ Behavior:
 
 Parameters:
 
-- `self`: Projectile contact ray, viewed as HitSelf.
+- `self`: Contact ray of a projectile.
 
 ### CCollision_ExpandBoxCoordinates
 

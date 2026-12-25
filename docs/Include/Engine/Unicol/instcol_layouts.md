@@ -8,29 +8,21 @@ Source: `Include/Engine/Unicol/instcol_layouts.h`
 
 ## Data
 
-### struct HitOwner
-
-```c
-struct HitOwner
-```
-
-View of the owner of an instance hit test.
-
-Behavior:
-
-- Exposes the kind byte, the position, the rule table and the target actor at their offsets.
-
 ### struct HitSelf
 
 ```c
 struct HitSelf
 ```
 
-View of the instance whose hit is tested.
+The contact ray of a projectile, as InstCol_ProcessEntityContacts receives it from the collision dispatch.
 
 Behavior:
 
-- Exposes the owner, the hit state, the bounding box and the range at their offsets.
+- Holds one BoxContactRay whose projectile is a particle. The ray supplies the response settings, the bounds of the move and the fraction of the nearest hit so far.
+
+Invariants:
+
+- Starts at the first byte of the BoxContactRay, so both pointers address the same record.
 
 ## Functions
 
@@ -40,6 +32,6 @@ None.
 
 ## Related
 
-- Uses: [types](../../types.md)
+- Uses: [box_contact](../../Common/box_contact.md), [types](../../types.md)
 - Used By: [instcol](../../../Source/Engine/Unicol/instcol.md)
 - Related Blobs: none

@@ -2325,8 +2325,7 @@ Page: [instcol](../Source/Engine/Unicol/instcol.md)
 
 Page: [instcol_layouts](../Include/Engine/Unicol/instcol_layouts.md)
 
-- [instcol_layouts struct HitOwner](../Include/Engine/Unicol/instcol_layouts.md#struct-hitowner): View of the owner of an instance hit test.
-- [instcol_layouts struct HitSelf](../Include/Engine/Unicol/instcol_layouts.md#struct-hitself): View of the instance whose hit is tested.
+- [instcol_layouts struct HitSelf](../Include/Engine/Unicol/instcol_layouts.md#struct-hitself): The contact ray of a projectile, as InstCol_ProcessEntityContacts receives it from the collision dispatch.
 
 ## Include/Engine/Unicol/polycol.h
 

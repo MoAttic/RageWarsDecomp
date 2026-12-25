@@ -6,6 +6,7 @@
 #include "Scene/cache_allocateresourceat.h"
 #include "Engine/session.h"
 #include "Common/shared_particleinstance.h"
+#include "Engine/Unicol/instcol_layouts.h"
 
 /* INSTCOL.CPP */
 
@@ -174,64 +175,65 @@ typedef struct Query Query;
  * @param obj Moving actor, an ActorMotion.
  */
 void CInstanceCollision_TraceInteractiveActors(char *obj) {
+    ActorMotion *motion = (ActorMotion *)obj;
     Query query;
     Query *q;
     CCollisionInfo2_t *shape;
     void *self;
     s32 count;
     s32 i;
-    u8 *entity;
+    LevelActor *entity;
     Shared_World *table;
     f32 radius;
     f32 bound;
 
-    shape = ((ActorMotion *)obj)->surface;
+    shape = motion->surface;
     if (shape->InstanceBehavior == 0 || shape == (void *)&g_collisionSurfaceExcludedFromTrace) {
         return;
     }
     table = &g_world;
     q = &query;
-    radius = ((ActorMotion *)obj)->radius;
-    self = ((ActorMotion *)obj)->actor;
+    radius = motion->radius;
+    self = motion->actor;
     q->radius = radius;
     count = table->interactiveCount;
     q->flag = shape->dwFlags & 0x400;
-    q->bottom = ((ActorMotion *)obj)->bottom;
-    q->top = q->bottom + ((ActorMotion *)obj)->height;
-    q->bottom1 = ((ActorMotion *)obj)->start.y + q->bottom;
-    q->top1 = ((ActorMotion *)obj)->start.y + q->top;
-    q->bottom2 = ((ActorMotion *)obj)->end.y + q->bottom;
-    q->top2 = ((ActorMotion *)obj)->end.y + q->top;
-    bound = ((ActorMotion *)obj)->end.x;
-    if (!(bound <= ((ActorMotion *)obj)->start.x)) {
-        bound = ((ActorMotion *)obj)->start.x;
+    q->bottom = motion->bottom;
+    q->top = q->bottom + motion->height;
+    q->bottom1 = motion->start.y + q->bottom;
+    q->top1 = motion->start.y + q->top;
+    q->bottom2 = motion->end.y + q->bottom;
+    q->top2 = motion->end.y + q->top;
+    bound = motion->end.x;
+    if (!(bound <= motion->start.x)) {
+        bound = motion->start.x;
     }
     q->minX = bound - radius;
-    bound = ((ActorMotion *)obj)->end.x;
-    if (!(((ActorMotion *)obj)->start.x <= bound)) {
-        bound = ((ActorMotion *)obj)->start.x;
+    bound = motion->end.x;
+    if (!(motion->start.x <= bound)) {
+        bound = motion->start.x;
     }
     q->maxX = bound + radius;
-    bound = ((ActorMotion *)obj)->end.z;
-    if (!(bound <= ((ActorMotion *)obj)->start.z)) {
-        bound = ((ActorMotion *)obj)->start.z;
+    bound = motion->end.z;
+    if (!(bound <= motion->start.z)) {
+        bound = motion->start.z;
     }
     q->minZ = bound - radius;
-    bound = ((ActorMotion *)obj)->end.z;
-    if (!(((ActorMotion *)obj)->start.z <= bound)) {
-        bound = ((ActorMotion *)obj)->start.z;
+    bound = motion->end.z;
+    if (!(motion->start.z <= bound)) {
+        bound = motion->start.z;
     }
     q->maxZ = bound + radius;
     for (i = 0; i < count; i++) {
-        entity = (u8 *)table->interactive[i];
+        entity = table->interactive[i];
         if (entity == self) {
             continue;
         }
-        switch (*entity) {
+        switch (entity->kind) {
         case 2:
             break;
         case 1:
-            if ((shape->dwFlags & 1) && ((LevelActor *)entity)->active == 0) {
+            if ((shape->dwFlags & 1) && entity->active == 0) {
                 continue;
             }
             break;
@@ -241,7 +243,7 @@ void CInstanceCollision_TraceInteractiveActors(char *obj) {
             }
             break;
         }
-        Instcol_TestEntityContact(obj, &query, entity);
+        Instcol_TestEntityContact((ActorMotion *)obj, &query, entity);
     }
 }
 
@@ -250,9 +252,9 @@ void CInstanceCollision_TraceInteractiveActors(char *obj) {
  *
  * @behavior Writes the radius, the body bottom and top, those heights at the start and end points, the horizontal sweep bounds widened by the radius and surface flag bit 0x400.
  * @param motion Moving actor with a surface.
- * @param queryStorage Receives the 48 byte Query.
+ * @param query Receives the sweep query.
  */
-void CInstanceCollision_BuildSweepQuery(ActorMotion *motion, f32 *queryStorage)
+void CInstanceCollision_BuildSweepQuery(ActorMotion *motion, Query *query)
 {
     f32 *height;
     f32 bottomOffset;
@@ -260,44 +262,44 @@ void CInstanceCollision_BuildSweepQuery(ActorMotion *motion, f32 *queryStorage)
     u32 *surfaceFlags;
     f32 bound;
     surfaceFlags = &motion->surface->dwFlags;
-    ((Query *)queryStorage)->radius = motion->radius;
-    ((Query *)queryStorage)->flag = (*surfaceFlags) & 0x400;
+    query->radius = motion->radius;
+    query->flag = (*surfaceFlags) & 0x400;
     bottomOffset = motion->bottom;
-    ((Query *)queryStorage)->bottom = bottomOffset;
+    query->bottom = bottomOffset;
     height = &motion->height;
-    ((Query *)queryStorage)->top = bottomOffset + (*height);
-    ((Query *)queryStorage)->bottom1 = (motion->start.y) + ((Query *)queryStorage)->bottom;
-    ((Query *)queryStorage)->top1 = (motion->start.y) + ((Query *)queryStorage)->top;
-    ((Query *)queryStorage)->bottom2 = (motion->end.y) + ((Query *)queryStorage)->bottom;
-    ((Query *)queryStorage)->top2 = (motion->end.y) + ((Query *)queryStorage)->top;
+    query->top = bottomOffset + (*height);
+    query->bottom1 = (motion->start.y) + query->bottom;
+    query->top1 = (motion->start.y) + query->top;
+    query->bottom2 = (motion->end.y) + query->bottom;
+    query->top2 = (motion->end.y) + query->top;
     value = motion->end.x;
     bound = motion->start.x;
     if (!(value <= bound))
     {
         value = bound;
     }
-    ((Query *)queryStorage)->minX = value - ((Query *)queryStorage)->radius;
+    query->minX = value - query->radius;
     value = motion->end.x;
     bound = motion->start.x;
     if (!(bound <= value))
     {
         value = bound;
     }
-    ((Query *)queryStorage)->maxX = value + ((Query *)queryStorage)->radius;
+    query->maxX = value + query->radius;
     value = motion->end.z;
     bound = motion->start.z;
     if (!(value <= bound))
     {
         value = bound;
     }
-    ((Query *)queryStorage)->minZ = value - ((Query *)queryStorage)->radius;
+    query->minZ = value - query->radius;
     value = motion->end.z;
     bound = motion->start.z;
     if (!(bound <= value))
     {
         value = bound;
     }
-    ((Query *)queryStorage)->maxZ = value + ((Query *)queryStorage)->radius;
+    query->maxZ = value + query->radius;
 }
 
 #if defined(VERSION_US)
@@ -590,28 +592,18 @@ typedef struct SortedCandidate {
     f32 distance; /* fraction along the ray where it meets the bounds */
 } SortedCandidate;
 /**
- * Collision settings words of a projectile ray.
- * @behavior Holds the flag word and instance behaviour that decide whether movers are tested.
- */
-typedef struct HitState {
-    u32 flags; /* 0x10000 tests movers; 0x8000 skips movers of type 1615 */
-    s8 mode; /* instance behaviour; 0 tests none */
-} HitState;
-#include "Engine/Unicol/instcol_layouts.h"
-
-/**
  * Tests a projectile's ray against every mover it may hit, nearest first.
  *
  * @behavior Needs a material with instance behavior and flag 0x10000. Collects up to 32 movers whose bounds the ray meets, sorts them by distance and tests each within the current hit range: players outside local mode by swept cylinder, others by their boxes.
- * @param self Projectile contact ray, viewed as HitSelf.
+ * @param self Contact ray of a projectile.
  */
 void InstCol_ProcessEntityContacts(HitSelf *self) {
-    HitState *state = self->state;
-    u8 scratch[48];
+    CCollisionInfo2_t *material = self->ray.material;
+    Query query;
     SortedCandidate list[32];
     SortedCandidate *entry;
-    HitOwner *owner;
-    CVector3 *ownerPosition;
+    Shared_Particle *projectile;
+    CVector3 *projectilePosition;
     Shared_World *world;
     Shared_Game *game;
     LevelActor *candidate;
@@ -620,42 +612,42 @@ void InstCol_ProcessEntityContacts(HitSelf *self) {
     s32 i, contactIndex;
     s32 kind;
     f32 distance;
-    if (state->mode == 0 || !(state->flags & 0x10000)) {
+    if (material->InstanceBehavior == 0 || !(material->dwFlags & 0x10000)) {
         return;
     }
     entry = list;
     count = i = 0;
-    owner = self->owner;
-    ownerPosition = &owner->position;
+    projectile = self->ray.projectile;
+    projectilePosition = &projectile->inst.pos;
     world = &g_world;
     total = world->moverCount;
     for (; i < total; i++) {
         if (count >= 32) break;
         candidate = world->movers[i];
-        if ((LevelActor *)owner == candidate) {
+        if ((LevelActor *)projectile == candidate) {
             continue;
         }
-        if (state->mode == 7 && g_collisionCurrentActor->instance0 == (void *)candidate) {
+        if (material->InstanceBehavior == 7 && g_collisionCurrentActor->instance0 == (void *)candidate) {
             continue;
         }
-        if ((state->flags & 0x8000) && candidate->type == 1615) {
+        if ((material->dwFlags & 0x8000) && candidate->type == 1615) {
             continue;
         }
-        if (owner->kind == 2 && owner->target == candidate) {
-            if (*owner->rules & 0x40) {
+        if ((u8)projectile->inst.kind == 2 && projectile->owner == candidate) {
+            if (projectile->desc->flags & 0x40) {
                 continue;
             }
-            kind = *(s32 *)candidate->definition;
+            kind = candidate->definition->kind;
             if (kind == 1 || kind == 4) {
                 continue;
             }
         }
-        if (!(self->box.max.x > candidate->bounds.min.x)) continue;
-        if (!(self->box.min.x < candidate->bounds.max.x)) continue;
-        if (!(self->box.max.z > candidate->bounds.min.z)) continue;
-        if (!(self->box.min.z < candidate->bounds.max.z)) continue;
-        if (!(self->box.max.y > candidate->bounds.min.y)) continue;
-        if (!(self->box.min.y < candidate->bounds.max.y)) continue;
+        if (!(self->ray.bounds.max.x > candidate->bounds.min.x)) continue;
+        if (!(self->ray.bounds.min.x < candidate->bounds.max.x)) continue;
+        if (!(self->ray.bounds.max.z > candidate->bounds.min.z)) continue;
+        if (!(self->ray.bounds.min.z < candidate->bounds.max.z)) continue;
+        if (!(self->ray.bounds.max.y > candidate->bounds.min.y)) continue;
+        if (!(self->ray.bounds.min.y < candidate->bounds.max.y)) continue;
         if (CCollision_IntersectSegmentBox(self, &candidate->bounds, &distance) != 0) {
             entry->object = candidate;
             entry->distance = distance;
@@ -669,15 +661,15 @@ void InstCol_ProcessEntityContacts(HitSelf *self) {
     PpDecom_QuickSortRecords(list, count, 8, CInstanceCollision_CompareSortedContacts, CInstanceCollision_SwapSortedContacts);
     entry = list;
     for (contactIndex = 0; contactIndex < count; contactIndex++, entry++) {
-        if (!(entry->distance < self->range)) {
+        if (!(entry->distance < self->ray.nearest.t)) {
             return;
         }
         candidate = entry->object;
         if ((candidate->flags & 0x300000) && (game = &g_gameSettings)->local == 0) {
-            CInstanceCollision_BuildSweepQuery(self, scratch);
-            Instcol_TestEntityContact(self, scratch, candidate);
+            CInstanceCollision_BuildSweepQuery((ActorMotion *)self, &query);
+            Instcol_TestEntityContact((ActorMotion *)self, &query, candidate);
         } else {
-            CInstanceCollision_TraceActorBounds(self, candidate, ownerPosition, &self->box);
+            CInstanceCollision_TraceActorBounds(&self->ray, (BoxContactActor *)candidate, projectilePosition, &self->ray.bounds);
         }
     }
 }
