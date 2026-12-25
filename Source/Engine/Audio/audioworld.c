@@ -177,10 +177,14 @@ u32 Sound_GetSampleDmaWindowAddress(s32 offset, s32 length) {
  * @behavior Gives the sequence table address and the bank file pointer.
  */
 typedef struct AudioBankHeader {
-    s32 unusedBeforeTable; /* word no code reads */
-    s32 table; /* address of the sequence table */
-    s32 unusedAfterTable; /* word no code reads */
-    ALBankFile *bankFile; /* relocated bank file */
+    /** First word of the region. @behavior Its content is unknown; no code reads or writes it. */
+    s32 pad0;
+    /** Address of the sequence table. @behavior Sound_InitializeContext MUST hand it to the music track. */
+    s32 table;
+    /** Third word of the region. @behavior Its content is unknown; no code reads or writes it. */
+    s32 pad8;
+    /** Relocated bank file. @behavior The context font MUST be its first bank. */
+    ALBankFile *bankFile;
 } AudioBankHeader;
 
 void *Vhandler_AllocateVirtualRegion(s32 byteCount, s32 arg1_unused, s32 allocationMode);
@@ -1625,7 +1629,7 @@ s32 Audio_ChooseWeightedSoundVariant(GameAudioContext *scene, s16 id, s16 avoid)
  * @param index Instrument index.
  */
 void Audio_ResolveInstrumentSectionZero(void *audioContext, s16 index) {
-    SetN64_GetPackSection(SetN64_GetPackSection((((GameAudioContext *) ((s8 *) audioContext))->instrumentIndex), (s32) index), 0);
+    SetN64_GetPackSection(SetN64_GetPackSection((((GameAudioContext *) audioContext)->instrumentIndex), (s32) index), 0);
 }
 
 /**
@@ -1636,7 +1640,7 @@ void Audio_ResolveInstrumentSectionZero(void *audioContext, s16 index) {
  * @param index Instrument index.
  */
 void Audio_ResolveInstrumentSectionOne(void *audioContext, s16 index) {
-    SetN64_GetPackSection(SetN64_GetPackSection((((GameAudioContext *) ((s8 *) audioContext))->instrumentIndex), (s32) index), 1);
+    SetN64_GetPackSection(SetN64_GetPackSection((((GameAudioContext *) audioContext)->instrumentIndex), (s32) index), 1);
 }
 
 /**
@@ -1822,8 +1826,8 @@ void AudioWorld_DispatchPendingSounds(Cache *cache) {
  * @param owner Owning audio context.
  */
 void AudioWorld_InitializeVoiceListSentinel(void *sentinel, s32 owner) {
-    (((struct AudioVoiceListLinks *) ((s8 *) sentinel))->next) = sentinel;
-    (((struct AudioVoiceListLinks *) ((s8 *) sentinel))->prev) = sentinel;
+    (((struct AudioVoiceListLinks *) sentinel)->next) = sentinel;
+    (((struct AudioVoiceListLinks *) sentinel)->prev) = sentinel;
     Audio_InitializeVoiceRecord(sentinel + 8, owner, -1);
 }
 

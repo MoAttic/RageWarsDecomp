@@ -28,7 +28,6 @@ void Audio_UpdateMusicPlayback(Track *queue) {
     f32 initialVolume;
     f32 targetVolume;
     f32 fadeDuration;
-    s32 unusedValue;
     s32 requestedSequence;
     s32 sectionIndex;
     s32 startupFrames;
