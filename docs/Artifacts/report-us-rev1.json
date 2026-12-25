@@ -1,22 +1,22 @@
 {
   "version": 2,
   "measures": {
-    "fuzzy_match_percent": 99.9945,
+    "fuzzy_match_percent": 99.9946,
     "total_code": "1131320",
-    "matched_code": "508444",
-    "matched_code_percent": 44.9425,
+    "matched_code": "520836",
+    "matched_code_percent": 46.0379,
     "total_data": "105552",
     "matched_data": "104487",
     "matched_data_percent": 98.991,
     "total_functions": 4358,
-    "matched_functions": 2609,
-    "matched_functions_percent": 59.8669,
-    "complete_code": "164580",
-    "complete_code_percent": 14.5476,
+    "matched_functions": 2660,
+    "matched_functions_percent": 61.0372,
+    "complete_code": "181392",
+    "complete_code_percent": 16.0337,
     "complete_data": "0",
     "complete_data_percent": 0.0,
     "total_units": 409,
-    "complete_units": 208
+    "complete_units": 234
   },
   "units": [
     {
@@ -344,16 +344,16 @@
     {
       "name": "Sdk/Libsn/IoHostmemory/io_hostmemory.c",
       "measures": {
-        "fuzzy_match_percent": 99.995,
+        "fuzzy_match_percent": 99.9993,
         "total_code": "5576",
-        "matched_code": "2772",
-        "matched_code_percent": 49.7131,
+        "matched_code": "5188",
+        "matched_code_percent": 93.0416,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 21,
-        "matched_functions": 11,
-        "matched_functions_percent": 52.381,
+        "matched_functions": 19,
+        "matched_functions_percent": 90.4762,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -461,7 +461,7 @@
         {
           "name": "Libsn_RunHostRequestThread",
           "size": "468",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149587104"
           }
@@ -477,7 +477,7 @@
         {
           "name": "Libsn_InitializeQueuedHost",
           "size": "132",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149587660"
           }
@@ -485,7 +485,7 @@
         {
           "name": "Libsn_SendHostStringRequest",
           "size": "304",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149587792"
           }
@@ -493,7 +493,7 @@
         {
           "name": "Libsn_SendHostNameFlags",
           "size": "304",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149588096"
           }
@@ -501,7 +501,7 @@
         {
           "name": "Libsn_SendHostScalarRequest",
           "size": "228",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149588400"
           }
@@ -509,7 +509,7 @@
         {
           "name": "Libsn_ReadHostChannel",
           "size": "388",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149588628"
           }
@@ -517,7 +517,7 @@
         {
           "name": "Libsn_WriteHostChannel",
           "size": "384",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149589016"
           }
@@ -525,7 +525,7 @@
         {
           "name": "Libsn_SendHostTripleRequest",
           "size": "208",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149589400"
           }
@@ -19840,22 +19840,22 @@
     {
       "name": "Sdk/Libultra/Sched/sched_handletaskcommands.c",
       "measures": {
-        "fuzzy_match_percent": 99.9917,
+        "fuzzy_match_percent": 100.0,
         "total_code": "372",
-        "matched_code": "64",
-        "matched_code_percent": 17.2043,
+        "matched_code": "372",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 3,
-        "matched_functions": 2,
-        "matched_functions_percent": 66.6667,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 3,
+        "matched_functions_percent": 100.0,
+        "complete_code": "372",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
@@ -19869,7 +19869,7 @@
         {
           "name": "Sched_HandleTaskCommands",
           "size": "308",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150169584"
           }
@@ -19884,7 +19884,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Sched/sched_handletaskcommands.c",
         "progress_categories": [
           "game"
@@ -26300,35 +26300,35 @@
     {
       "name": "Sdk/Libultra/alcseqnewmarker_data.CPP.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "608",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "608",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "608",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "__alCSeqGetTrackEvent",
           "size": "608",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150314240"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/alcseqnewmarker_data.CPP.c",
         "progress_categories": [
           "game"
@@ -26338,28 +26338,28 @@
     {
       "name": "Sdk/Libultra/Audio/cseq.c",
       "measures": {
-        "fuzzy_match_percent": 99.9901,
+        "fuzzy_match_percent": 100.0,
         "total_code": "2076",
-        "matched_code": "12",
-        "matched_code_percent": 0.578,
+        "matched_code": "2076",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 12,
-        "matched_functions": 1,
-        "matched_functions_percent": 8.3333,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 12,
+        "matched_functions_percent": 100.0,
+        "complete_code": "2076",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "alCSeqNewMarker",
           "size": "624",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150314848"
           }
@@ -26367,7 +26367,7 @@
         {
           "name": "__getTrackByte",
           "size": "184",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150315472"
           }
@@ -26375,7 +26375,7 @@
         {
           "name": "alCSeqNew",
           "size": "260",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150315656"
           }
@@ -26383,7 +26383,7 @@
         {
           "name": "alCSeqNextEvent",
           "size": "244",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150315916"
           }
@@ -26391,7 +26391,7 @@
         {
           "name": "alCSeqGetTicks",
           "size": "12",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150316160"
           }
@@ -26399,7 +26399,7 @@
         {
           "name": "alCSeqTicksToSec",
           "size": "104",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150316172"
           }
@@ -26407,7 +26407,7 @@
         {
           "name": "alCSeqSecToTicks",
           "size": "164",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150316276"
           }
@@ -26415,7 +26415,7 @@
         {
           "name": "alCSeqSetLoc",
           "size": "116",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150316440"
           }
@@ -26423,7 +26423,7 @@
         {
           "name": "alCSeqGetLoc",
           "size": "116",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150316556"
           }
@@ -26431,7 +26431,7 @@
         {
           "name": "__alCSeqNextDelta",
           "size": "124",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150316672"
           }
@@ -26439,7 +26439,7 @@
         {
           "name": "__readVarLen",
           "size": "116",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150316796"
           }
@@ -26454,7 +26454,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Audio/cseq.c",
         "progress_categories": [
           "game"
@@ -26464,22 +26464,22 @@
     {
       "name": "Sdk/Libultra/Audio/csplayer.c",
       "measures": {
-        "fuzzy_match_percent": 99.9989,
+        "fuzzy_match_percent": 100.0,
         "total_code": "4988",
-        "matched_code": "4432",
-        "matched_code_percent": 88.8532,
+        "matched_code": "4988",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 8,
-        "matched_functions": 5,
-        "matched_functions_percent": 62.5,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 8,
+        "matched_functions_percent": 100.0,
+        "complete_code": "4988",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
@@ -26501,7 +26501,7 @@
         {
           "name": "__CSPHandleNextSeqEvent",
           "size": "400",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150318624"
           }
@@ -26525,7 +26525,7 @@
         {
           "name": "__CSPPostNextSeqEvent",
           "size": "108",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150321616"
           }
@@ -26541,14 +26541,14 @@
         {
           "name": "__setUsptFromTempo",
           "size": "48",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150321868"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Audio/csplayer.c",
         "progress_categories": [
           "game"
@@ -26650,28 +26650,28 @@
     {
       "name": "Sdk/Libultra/cspsetseq.CPP.c",
       "measures": {
-        "fuzzy_match_percent": 99.9966,
+        "fuzzy_match_percent": 100.0,
         "total_code": "140",
-        "matched_code": "92",
-        "matched_code_percent": 65.7143,
+        "matched_code": "140",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 3,
-        "matched_functions": 2,
-        "matched_functions_percent": 66.6667,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 3,
+        "matched_functions_percent": 100.0,
+        "complete_code": "140",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "alCSPSetSeq",
           "size": "48",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150322176"
           }
@@ -26694,7 +26694,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/cspsetseq.CPP.c",
         "progress_categories": [
           "game"
@@ -26888,16 +26888,16 @@
     {
       "name": "Sdk/Libultra/Audio/seqplayer.c",
       "measures": {
-        "fuzzy_match_percent": 99.9993,
+        "fuzzy_match_percent": 99.9997,
         "total_code": "6832",
-        "matched_code": "6372",
-        "matched_code_percent": 93.267,
+        "matched_code": "6660",
+        "matched_code_percent": 97.4824,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 21,
-        "matched_functions": 19,
-        "matched_functions_percent": 90.4762,
+        "matched_functions": 20,
+        "matched_functions_percent": 95.2381,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -27037,7 +27037,7 @@
         {
           "name": "__seqpReleaseVoice",
           "size": "288",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150329316"
           }
@@ -27312,35 +27312,35 @@
     {
       "name": "Sdk/Libultra/Audio/sndpallocate.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "184",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "184",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "184",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "alSndpAllocate",
           "size": "184",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150331872"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Audio/sndpallocate.c",
         "progress_categories": [
           "game"
@@ -28864,28 +28864,28 @@
     {
       "name": "Sdk/Math/MTXUTIL.c",
       "measures": {
-        "fuzzy_match_percent": 99.9913,
+        "fuzzy_match_percent": 100.0,
         "total_code": "620",
-        "matched_code": "80",
-        "matched_code_percent": 12.9032,
+        "matched_code": "620",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 4,
-        "matched_functions": 1,
-        "matched_functions_percent": 25.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 4,
+        "matched_functions_percent": 100.0,
+        "complete_code": "620",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "guMtxIdent",
           "size": "236",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150349904"
           }
@@ -28901,7 +28901,7 @@
         {
           "name": "guMtxF2L",
           "size": "152",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150350220"
           }
@@ -28909,14 +28909,14 @@
         {
           "name": "guMtxL2F",
           "size": "152",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150350372"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Math/MTXUTIL.c",
         "progress_categories": [
           "game"
@@ -29124,35 +29124,35 @@
     {
       "name": "Sdk/Libultra/Io/aisetnextbuf.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "140",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "140",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "140",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "osAiSetNextBuffer",
           "size": "140",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150352080"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Io/aisetnextbuf.c",
         "progress_categories": [
           "game"
@@ -29162,35 +29162,35 @@
     {
       "name": "Sdk/Libultra/Io/ai.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "20",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "20",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "__osAiDeviceBusy",
           "size": "20",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150352224"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Io/ai.c",
         "progress_categories": [
           "game"
@@ -29408,35 +29408,35 @@
     {
       "name": "Sdk/Libultra/Io/dp.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "24",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "24",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "24",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "__osDpDeviceBusy",
           "size": "24",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150354176"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Io/dp.c",
         "progress_categories": [
           "game"
@@ -29744,35 +29744,35 @@
     {
       "name": "Sdk/Libultra/Io/pigetstat.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "20",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "20",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "osPiGetStatus",
           "size": "20",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150358688"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Io/pigetstat.c",
         "progress_categories": [
           "game"
@@ -29820,22 +29820,22 @@
     {
       "name": "Sdk/Libultra/Io/devmgr.c",
       "measures": {
-        "fuzzy_match_percent": 99.9917,
+        "fuzzy_match_percent": 100.0,
         "total_code": "1112",
-        "matched_code": "192",
-        "matched_code_percent": 17.2662,
+        "matched_code": "1112",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 2,
-        "matched_functions": 1,
-        "matched_functions_percent": 50.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 2,
+        "matched_functions_percent": 100.0,
+        "complete_code": "1112",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
@@ -29849,14 +29849,14 @@
         {
           "name": "__osDevMgrMain",
           "size": "920",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150359296"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Io/devmgr.c",
         "progress_categories": [
           "game"
@@ -29866,35 +29866,35 @@
     {
       "name": "Sdk/Libultra/Io/epirawdma.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "468",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "468",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "468",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "__osEPiRawStartDma",
           "size": "468",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150360224"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Io/epirawdma.c",
         "progress_categories": [
           "game"
@@ -29942,28 +29942,28 @@
     {
       "name": "Sdk/Libultra/Io/epirawwrite.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "532",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "532",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 2,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 2,
+        "matched_functions_percent": 100.0,
+        "complete_code": "532",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "osEPiRawWriteIo",
           "size": "320",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150361120"
           }
@@ -29971,14 +29971,14 @@
         {
           "name": "osLeoDiskInit",
           "size": "212",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150361440"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Io/epirawwrite.c",
         "progress_categories": [
           "game"
@@ -30042,35 +30042,35 @@
     {
       "name": "Sdk/Libultra/Io/pirawdma.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "212",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "212",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "212",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "__osPiRawStartDma",
           "size": "212",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150361904"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Io/pirawdma.c",
         "progress_categories": [
           "game"
@@ -30080,35 +30080,35 @@
     {
       "name": "Sdk/Libultra/Io/pirawread.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "148",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "148",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "148",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "osPiRawReadIo",
           "size": "148",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150362128"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Io/pirawread.c",
         "progress_categories": [
           "game"
@@ -30210,35 +30210,35 @@
     {
       "name": "Sdk/Libultra/Io/si.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "24",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "24",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "24",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "__osSiDeviceBusy",
           "size": "24",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150362720"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Io/si.c",
         "progress_categories": [
           "game"
@@ -30248,22 +30248,22 @@
     {
       "name": "Sdk/Libultra/Io/sptask.c",
       "measures": {
-        "fuzzy_match_percent": 99.9951,
+        "fuzzy_match_percent": 100.0,
         "total_code": "536",
-        "matched_code": "276",
-        "matched_code_percent": 51.4925,
+        "matched_code": "536",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 3,
-        "matched_functions": 2,
-        "matched_functions_percent": 66.6667,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 3,
+        "matched_functions_percent": 100.0,
+        "complete_code": "536",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
@@ -30277,7 +30277,7 @@
         {
           "name": "osSpTaskLoad",
           "size": "260",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150362984"
           }
@@ -30292,7 +30292,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Io/sptask.c",
         "progress_categories": [
           "game"
@@ -30302,35 +30302,35 @@
     {
       "name": "Sdk/Libultra/Io/sp.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "24",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "24",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "24",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "__osSpDeviceBusy",
           "size": "24",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150363296"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Io/sp.c",
         "progress_categories": [
           "game"
@@ -30378,35 +30378,35 @@
     {
       "name": "Sdk/Libultra/Io/spsetpc.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "44",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "44",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "44",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "__osSpSetPc",
           "size": "44",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150363584"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Io/spsetpc.c",
         "progress_categories": [
           "game"
@@ -30416,35 +30416,35 @@
     {
       "name": "Sdk/Libultra/Io/spsetstat.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "20",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "20",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "__osSpSetStatus",
           "size": "20",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150363632"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Io/spsetstat.c",
         "progress_categories": [
           "game"
@@ -30530,35 +30530,35 @@
     {
       "name": "Sdk/Libultra/Io/spgetstat.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "20",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "20",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "__osSpGetStatus",
           "size": "20",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150363776"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Io/spgetstat.c",
         "progress_categories": [
           "game"
@@ -31040,35 +31040,35 @@
     {
       "name": "Sdk/Libultra/Os/createthread.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "216",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "216",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "216",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "osCreateThread",
           "size": "216",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150366592"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Os/createthread.c",
         "progress_categories": [
           "game"
@@ -31200,28 +31200,28 @@
     {
       "name": "Sdk/Libultra/Os/initialize.c",
       "measures": {
-        "fuzzy_match_percent": 99.9932,
+        "fuzzy_match_percent": 100.0,
         "total_code": "796",
-        "matched_code": "252",
-        "matched_code_percent": 31.6583,
+        "matched_code": "796",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 3,
-        "matched_functions": 2,
-        "matched_functions_percent": 66.6667,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 3,
+        "matched_functions_percent": 100.0,
+        "complete_code": "796",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "osInitialize",
           "size": "544",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150367024"
           }
@@ -31244,7 +31244,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Os/initialize.c",
         "progress_categories": [
           "game"
@@ -31874,28 +31874,28 @@
     {
       "name": "Sdk/Libultra/Io/Leointerrupt/leointerrupt_resume.c.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "396",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "396",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 2,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 2,
+        "matched_functions_percent": 100.0,
+        "complete_code": "396",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "__osLeoAbnormalResume",
           "size": "212",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150374784"
           }
@@ -31903,14 +31903,14 @@
         {
           "name": "__osLeoResume",
           "size": "184",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150374996"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Io/Leointerrupt/leointerrupt_resume.c.c",
         "progress_categories": [
           "game"
@@ -32568,28 +32568,28 @@
     {
       "name": "Sdk/Libultra/Libc/XprintfText/xprintf.c",
       "measures": {
-        "fuzzy_match_percent": 99.9956,
+        "fuzzy_match_percent": 100.0,
         "total_code": "3072",
-        "matched_code": "1724",
-        "matched_code_percent": 56.1198,
+        "matched_code": "3072",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 3,
-        "matched_functions": 2,
-        "matched_functions_percent": 66.6667,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 3,
+        "matched_functions_percent": 100.0,
+        "complete_code": "3072",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "_Printf",
           "size": "1348",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150376736"
           }
@@ -32612,7 +32612,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/Libultra/Libc/XprintfText/xprintf.c",
         "progress_categories": [
           "game"
@@ -47159,22 +47159,22 @@
       "id": "game",
       "name": "Game",
       "measures": {
-        "fuzzy_match_percent": 99.9945,
+        "fuzzy_match_percent": 99.9946,
         "total_code": "1131320",
-        "matched_code": "508444",
-        "matched_code_percent": 44.9425,
+        "matched_code": "520836",
+        "matched_code_percent": 46.0379,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 4358,
-        "matched_functions": 2609,
-        "matched_functions_percent": 59.8669,
-        "complete_code": "164580",
-        "complete_code_percent": 14.5476,
+        "matched_functions": 2660,
+        "matched_functions_percent": 61.0372,
+        "complete_code": "181392",
+        "complete_code_percent": 16.0337,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 409,
-        "complete_units": 208
+        "complete_units": 234
       }
     }
   ]
