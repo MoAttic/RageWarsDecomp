@@ -1,9 +1,16 @@
 #include "Common/runtime_declarations.h"
 #include "../../Include/libgultra.h"
+#include <Pr/rcp.h>
 
 /* aisetnextbuf.c */
-/* Queues an audio buffer for the AI DMA, backing the address up 0x2000 bytes after a buffer that ended on an 8 KiB boundary, returning -1 when __osAiDeviceBusy reports the interface busy and zero after writing the physical address from osVirtualToPhysical and the length to the AI registers (libultra osAiSetNextBuffer). Adapted from __osSiRawReadIo with the argument checks replaced by the boundary flag byte g_audioDmaBoundaryWorkaroundFlag read through its array declaration, the busy test by __osAiDeviceBusy, and the uncached read by two AI register writes. */
 
+/**
+ * Queues an audio buffer for the next audio interface DMA.
+ * @param bufPtr the samples to play
+ * @param size the buffer length in bytes
+ * @return 0 once queued, -1 if the interface is busy
+ * @note A buffer that follows one ending on an 8 KiB boundary is queued from 0x2000 bytes earlier.
+ */
 s32 osAiSetNextBuffer(void *bufPtr, u32 size) {
     char *bptr = bufPtr;
 
@@ -18,8 +25,8 @@ s32 osAiSetNextBuffer(void *bufPtr, u32 size) {
     if (__osAiDeviceBusy() != 0) {
         return -1;
     }
-    *(volatile u32 *)0xA4500000 = osVirtualToPhysical(bptr);
-    *(volatile u32 *)0xA4500004 = size;
+    IO_WRITE(AI_DRAM_ADDR_REG, osVirtualToPhysical(bptr));
+    IO_WRITE(AI_LEN_REG, size);
     return 0;
 }
 

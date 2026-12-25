@@ -1,7 +1,12 @@
+#include <Pr/rcp.h>
 
 #if defined(VERSION_US_REV1)
-/** Read the PI status register at 0xA4600010. */
+
+/**
+ * Reads the parallel interface status register.
+ * @return the value of PI_STATUS_REG
+ */
 unsigned int osPiGetStatus(void) {
-    return *(volatile unsigned int *)0xA4600010;
+    return IO_READ(PI_STATUS_REG);
 }
 #endif

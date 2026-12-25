@@ -1,5 +1,9 @@
+#include <Pr/rcp.h>
 
-/** Report whether either low bit of the VI current register is set. */
+/**
+ * Reports whether the serial interface has a DMA or an IO read in progress.
+ * @return non zero while SI_STATUS_REG has either busy bit set
+ */
 int __osSiDeviceBusy(void) {
-    return (*(volatile unsigned int *)0xA4800018 & 3) != 0;
+    return (IO_READ(SI_STATUS_REG) & (SI_STATUS_DMA_BUSY | SI_STATUS_RD_BUSY)) != 0;
 }

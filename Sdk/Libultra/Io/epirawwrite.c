@@ -1,43 +1,50 @@
 #include "Common/cache_allocateresource.h"
 #include "Ui/XFiles/x_plus.h"
+#include <Pr/rcp.h>
 
 extern OSPiHandle *g_peripheralDomainHandles[];
 
-/** Update changed PI timing registers, then write through the uncached transfer address. */
+/**
+ * Writes one word to a device through its handle, loading its timings if the domain changed.
+ * @param handle the device handle
+ * @param deviceOffset offset from the base address of the device
+ * @param wordValue the word to write
+ * @return 0
+ */
 s32 osEPiRawWriteIo(OSPiHandle *handle, u32 deviceOffset, u32 wordValue) {
     OSPiHandle *previous;
     s32 index;
 
-    while (*(volatile u32 *)0xA4600010 & 3) {
+    while (IO_READ(PI_STATUS_REG) & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY)) {
     }
     index = handle->domain;
     previous = g_peripheralDomainHandles[index];
     if (previous != handle) {
         if (index == 0) {
             if (previous->latency != handle->latency) {
-                *(volatile u32 *)0xA4600014 = handle->latency;
+                IO_WRITE(PI_BSD_DOM1_LAT_REG, handle->latency);
             }
             if (previous->pageSize != handle->pageSize) {
-                *(volatile u32 *)0xA460001C = handle->pageSize;
+                IO_WRITE(PI_BSD_DOM1_PGS_REG, handle->pageSize);
             }
             if (previous->relDuration != handle->relDuration) {
-                *(volatile u32 *)0xA4600020 = handle->relDuration;
+                IO_WRITE(PI_BSD_DOM1_RLS_REG, handle->relDuration);
             }
             if (previous->pulse != handle->pulse) {
-                *(volatile u32 *)0xA4600018 = handle->pulse;
+                IO_WRITE(PI_BSD_DOM1_PWD_REG, handle->pulse);
             }
         } else {
             if (previous->latency != handle->latency) {
-                *(volatile u32 *)0xA4600024 = handle->latency;
+                IO_WRITE(PI_BSD_DOM2_LAT_REG, handle->latency);
             }
             if (previous->pageSize != handle->pageSize) {
-                *(volatile u32 *)0xA460002C = handle->pageSize;
+                IO_WRITE(PI_BSD_DOM2_PGS_REG, handle->pageSize);
             }
             if (previous->relDuration != handle->relDuration) {
-                *(volatile u32 *)0xA4600030 = handle->relDuration;
+                IO_WRITE(PI_BSD_DOM2_RLS_REG, handle->relDuration);
             }
             if (previous->pulse != handle->pulse) {
-                *(volatile u32 *)0xA4600028 = handle->pulse;
+                IO_WRITE(PI_BSD_DOM2_PWD_REG, handle->pulse);
             }
         }
         g_peripheralDomainHandles[index] = handle;
@@ -46,11 +53,10 @@ s32 osEPiRawWriteIo(OSPiHandle *handle, u32 deviceOffset, u32 wordValue) {
     return 0;
 }
 
-
-
-
-
-
+/**
+ * Builds the parallel interface handle of the disk drive and programs its domain timings.
+ * @return the disk handle, linked into the handle list
+ */
 OSPiHandle *osLeoDiskInit(void) {
     OSPiHandle *state;
     struct OSPiHandle_s *handle;
@@ -66,10 +72,10 @@ OSPiHandle *osLeoDiskInit(void) {
     state->pageSize = 6;
     state->relDuration = 2;
     state->domain = 1;
-    *(volatile u32 *)0xA4600024 = 3;
-    *(volatile u32 *)0xA4600028 = 6;
-    *(volatile u32 *)0xA460002C = 6;
-    *(volatile u32 *)0xA4600030 = 2;
+    IO_WRITE(PI_BSD_DOM2_LAT_REG, 3);
+    IO_WRITE(PI_BSD_DOM2_PWD_REG, 6);
+    IO_WRITE(PI_BSD_DOM2_PGS_REG, 6);
+    IO_WRITE(PI_BSD_DOM2_RLS_REG, 2);
     state->speed = 0;
     handle = (void *)state;
     XPlus_FillMemory(&handle->transferInfo, 0, sizeof(handle->transferInfo));

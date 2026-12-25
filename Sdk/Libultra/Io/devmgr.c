@@ -7,7 +7,12 @@
 #include "../../Include/Libultra.h"
 #include <Pr/os_internal_reg.h>
 #include "Ui/XFiles/x_plus.h"
+#include <Pr/rcp.h>
 
+/**
+ * Builds the parallel interface handle of the game cartridge.
+ * @return the cartridge handle, set up once and linked into the handle list
+ */
 OSPiHandle *osCartRomInit(void)
 {
     u32 domain = 0;
@@ -58,7 +63,10 @@ typedef struct PiManager {
 extern s32 osEPiRawWriteIo(OSPiHandle *, u32, u32);
 extern s32 osEPiRawReadIo(OSPiHandle *, u32, u32 *);
 
-/* The PI manager thread: serves DMA and 64DD disk requests from the command queue for ever. */
+/**
+ * Serves DMA and disk drive requests from the command queue for ever.
+ * @param argument the PiManager that holds the queues and DMA routines
+ */
 void __osDevMgrMain(void *argument) {
     PiManager *manager = argument;
     PiRequest *request = 0;
@@ -100,7 +108,7 @@ void __osDevMgrMain(void *argument) {
                         osEPiRawWriteIo(request->handle, 0x05000510, handle->transferInfo.bmCtlShadow | 0x01000000);
                     }
                     block->errStatus = 4;
-                    *(volatile u32 *)0xA4600010 = 2;
+                    IO_WRITE(PI_STATUS_REG, PI_CLR_INTR);
                     __osSetGlobalIntMask(0x100C01);
                 }
                 osSendMesg(request->replyQueue, request, 0);

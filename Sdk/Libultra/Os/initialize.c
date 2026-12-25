@@ -4,15 +4,15 @@
 #include "../../Include/Libultra.h"
 #include "Engine/Virtual/virtual_region_and_pager_operations.h"
 #include "Ui/XFiles/x_plus.h"
+#include <Pr/rcp.h>
 
 /* Drafted from ultralib src/os/initialize.c (before 2.0J, _FINALROM): the clock
    rate comes from the ROM header through osPiRawReadIo. */
 
-
-
-
-
-
+/**
+ * Brings up the CPU, the PIF, the exception vectors and the system clock rates.
+ * @note The clock rate is read from the cartridge header word at offset 4.
+ */
 void osInitialize(void)
 {
     u32 pifdata;
@@ -28,12 +28,12 @@ void osInitialize(void)
     while (__osSiRawWriteIo(0x1FC007FC, pifdata | 8)) {
         ;
     }
-    *(QuadN64EngDrawNumericWidgetChildren *)0x80000000 = *g_osExceptionPreamble;
-    *(QuadN64EngDrawNumericWidgetChildren *)0x80000080 = *g_osExceptionPreamble;
-    *(QuadN64EngDrawNumericWidgetChildren *)0x80000100 = *g_osExceptionPreamble;
-    *(QuadN64EngDrawNumericWidgetChildren *)0x80000180 = *g_osExceptionPreamble;
-    osWritebackDCache((void *)0x80000000, 0x80000180 - 0x80000000 + sizeof(QuadN64EngDrawNumericWidgetChildren));
-    osInvalICache((void *)0x80000000, 0x80000180 - 0x80000000 + sizeof(QuadN64EngDrawNumericWidgetChildren));
+    *(QuadN64EngDrawNumericWidgetChildren *)UT_VEC = *g_osExceptionPreamble;
+    *(QuadN64EngDrawNumericWidgetChildren *)XUT_VEC = *g_osExceptionPreamble;
+    *(QuadN64EngDrawNumericWidgetChildren *)ECC_VEC = *g_osExceptionPreamble;
+    *(QuadN64EngDrawNumericWidgetChildren *)E_VEC = *g_osExceptionPreamble;
+    osWritebackDCache((void *)UT_VEC, E_VEC - UT_VEC + sizeof(QuadN64EngDrawNumericWidgetChildren));
+    osInvalICache((void *)UT_VEC, E_VEC - UT_VEC + sizeof(QuadN64EngDrawNumericWidgetChildren));
     Vhandler_MapBootstrapAddressRange();
     osPiRawReadIo(4, &clock);
     clock &= ~0xf;
@@ -56,7 +56,12 @@ void osInitialize(void)
     }
 }
 
-
+/**
+ * Reads one word from a serial interface device address.
+ * @param deviceAddress word aligned physical address
+ * @param data receives the word
+ * @return 0 once read, -1 if the interface is busy
+ */
 int __osSiRawReadIo(u32 deviceAddress, u32 *data) {
     if (deviceAddress & 3) {
         __assert(g_serialDmaAssertionCondition, &s_sirawreadText, 0x33);
@@ -71,6 +76,12 @@ int __osSiRawReadIo(u32 deviceAddress, u32 *data) {
     return 0;
 }
 
+/**
+ * Writes one word to a serial interface device address.
+ * @param deviceAddress word aligned physical address
+ * @param data the word to write
+ * @return 0 once written, -1 if the interface is busy
+ */
 int __osSiRawWriteIo(u32 deviceAddress, u32 data) {
     if (deviceAddress & 3) {
         __assert(&g_audioAssertionConditionText, &g_audioAssertionSourceText, 0x34);

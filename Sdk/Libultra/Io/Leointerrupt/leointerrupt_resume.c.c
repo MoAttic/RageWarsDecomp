@@ -1,50 +1,65 @@
 #include "../../../Include/thread_queue.h"
 #include "Common/packed_callback_symbols.h"
-#include "../../../Include/Libultra/Io/leointerrupt_resume.h"
+#include "types.h"
+#include "Common/runtime_declarations.h"
+#include "Common/ctx.h"
+#include <Pr/rcp.h>
+
+/* Disk drive buffer manager control register and the bit that resets the manager. */
+#define LEO_BM_CTL          0x05000510
+#define LEO_BM_CTL_RESET    0x10000000
 
 /* leointerrupt_resume.c */
+/**
+ * Resets the disk buffer manager after a transfer error and resumes the event.
+ * @behavior Toggles the reset bit of LEO_BM_CTL, wakes the PI event queue, clears the PI interrupt and unmasks it.
+ */
 void __osLeoAbnormalResume(void) {
-    DiskTransferInfo *diskTransferInfo;
+    __OSTranxInfo *transferInfo;
     u32 status;
 
-    status = *(volatile u32 *)0xA4600010;
-    diskTransferInfo = (DiskTransferInfo *)(g_currentDiskPeripheralHandle + 0x14);
-    while (status & 3) {
-        status = *(volatile u32 *)0xA4600010;
+    status = IO_READ(PI_STATUS_REG);
+    transferInfo = &((OSPiHandle *)g_currentDiskPeripheralHandle)->transferInfo;
+    while (status & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY)) {
+        status = IO_READ(PI_STATUS_REG);
     }
-    *(volatile u32 *)0xA5000510 = diskTransferInfo->bmControl | 0x10000000;
-    status = *(volatile u32 *)0xA4600010;
-    while (status & 3) {
-        status = *(volatile u32 *)0xA4600010;
+    IO_WRITE(LEO_BM_CTL, transferInfo->bmCtlShadow | LEO_BM_CTL_RESET);
+    status = IO_READ(PI_STATUS_REG);
+    while (status & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY)) {
+        status = IO_READ(PI_STATUS_REG);
     }
-    *(volatile u32 *)0xA5000510 = diskTransferInfo->bmControl;
+    IO_WRITE(LEO_BM_CTL, transferInfo->bmCtlShadow);
     __osLeoResume();
     {
-        volatile u32 *statusAddr = (volatile u32 *)0xA4600010;
+        volatile u32 *statusAddr = (volatile u32 *)PHYS_TO_K1(PI_STATUS_REG);
         s32 mask = 0x100401;
         s32 *flagsAddr = &__OSGlobalIntMask;
         s32 flags = *flagsAddr;
 
-        *statusAddr = 2;
+        *statusAddr = PI_CLR_INTR;
         *flagsAddr = flags | mask;
     }
 }
 
+/**
+ * Delivers the pending PI event message.
+ * @behavior Appends the registered message to the PI event queue if it has room and wakes one waiting thread.
+ */
 void __osLeoResume(void) {
     OSMesgQueue *node;
-    s32 validCountValue;
-    s32 v1;
-    s32 v0;
-    s32 rem;
+    s32 validCount;
+    s32 capacity;
+    s32 position;
+    s32 slot;
 
     node = g_piInterruptManager.cur;
     if (node != 0) {
-        validCountValue = node->validCount;
-        v1 = node->msgCount;
-        if (validCountValue < v1) {
-            v0 = node->first + validCountValue;
-            rem = v0 % v1;
-            node->msg[rem] = g_piInterruptManager.message;
+        validCount = node->validCount;
+        capacity = node->msgCount;
+        if (validCount < capacity) {
+            position = node->first + validCount;
+            slot = position % capacity;
+            node->msg[slot] = g_piInterruptManager.message;
             node->validCount = node->validCount + 1;
             if (node->mtqueue->next != 0) {
                 __osEnqueueThread(&__osRunQueue, __osPopThread(&node->mtqueue));

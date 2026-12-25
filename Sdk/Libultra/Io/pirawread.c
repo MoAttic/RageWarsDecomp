@@ -1,17 +1,23 @@
 #include "Common/runtime_declarations.h"
 #include "Common/alfxparam.h"
 #include "../../Include/Libultra.h"
+#include <Pr/rcp.h>
 
-/* pirawread.c */
+/**
+ * Reads one word from the cartridge once the parallel interface is idle.
+ * @param deviceOffset offset into the cartridge
+ * @param outputWord receives the word
+ * @return 0
+ */
 s32 osPiRawReadIo(s32 deviceOffset, s32 *outputWord) {
     u32 status;
 
     if (outputWord == 0) {
         __assert(&g_peripheralReadAssertText, s_pirawreadText, 0x3D);
     }
-    status = *(volatile u32 *)0xA4600010;
-    while (status & 3) {
-        status = *(volatile u32 *)0xA4600010;
+    status = IO_READ(PI_STATUS_REG);
+    while (status & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY)) {
+        status = IO_READ(PI_STATUS_REG);
     }
     *outputWord = *(s32 *)(g_cartridgeRomBaseAddress | deviceOffset | 0xA0000000);
     return 0;

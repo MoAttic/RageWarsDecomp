@@ -1,6 +1,10 @@
+#include <Pr/rcp.h>
 
-/** Read the SP status register. */
+/**
+ * Reads the signal processor status register.
+ * @return the value of SP_STATUS_REG
+ */
 unsigned int __osSpGetStatus(void) {
-    return *(volatile unsigned int *)0xA4040010;
+    return IO_READ(SP_STATUS_REG);
 }
 

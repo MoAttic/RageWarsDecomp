@@ -1,7 +1,10 @@
 #include "../../Include/libgultra.h"
+#include <Pr/rcp.h>
 
-/* Returns whether the audio interface status register at 0xA450000C has its top bit (FIFO full)
-   set. */
+/**
+ * Reports whether the audio interface DMA queue is full.
+ * @return 1 if AI_STATUS_REG has its FIFO full bit set, else 0
+ */
 s32 __osAiDeviceBusy(void) {
-    return *(volatile s32 *) 0xA450000C >> 31 != 0;
+    return (s32)IO_READ(AI_STATUS_REG) >> 31 != 0;
 }

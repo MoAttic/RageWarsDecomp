@@ -1,8 +1,12 @@
+#include <Pr/rcp.h>
 
 /* 802B7488_9.CPP */
 
-/* dp.c */
+/**
+ * Reports whether the display processor DMA is busy.
+ * @return non zero while DPC_STATUS_REG has its DMA busy bit set
+ */
 int __osDpDeviceBusy(void) {
-    int flag = *(volatile int *)0xA410000C & 0x100;
+    int flag = IO_READ(DPC_STATUS_REG) & DPC_STATUS_DMA_BUSY;
     return flag != 0;
 }
