@@ -24,5 +24,4 @@ void List_MoveIntrusiveToHead(void *list, s32 nodeToMove);
 /* Appends node at the tail and returns the new count. */
 
 
-struct HeapArenaBlockList;
 #endif

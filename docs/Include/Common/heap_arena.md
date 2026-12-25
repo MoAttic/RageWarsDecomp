@@ -20,30 +20,6 @@ Behavior:
 
 - A node with none of flags 0x702 that was unused for five frames MAY be evicted.
 
-### struct HeapArenaBlock
-
-```c
-struct HeapArenaBlock
-```
-
-Block header in a heap arena.
-
-Behavior:
-
-- Precedes each allocation; it holds the free list links, the address order links and the two sizes.
-
-### struct HeapArenaBlockList
-
-```c
-struct HeapArenaBlockList
-```
-
-A heap record as the free and query calls see it.
-
-Behavior:
-
-- Holds the byte range of the heap and the two ends of its free list.
-
 ### struct CacheHashEntry
 
 ```c

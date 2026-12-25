@@ -119,6 +119,7 @@ typedef struct PAKNameWidget {
 /**
  * The pak screen state of one user.
  * @behavior Tracks which panel state a user is in, along with that user's widgets, selection and pak marker, and drives what the panel shows.
+ * @note pad0B10 is only touched when the whole record is cleared; what it holds is unknown.
  */
 typedef struct PAKInterfacePlayer {
     s32 m_State; /* panel state that drives what the panel shows */
@@ -208,10 +209,6 @@ typedef struct PAKInterfaceScreen {
 } PAKInterfaceScreen;
 #define PAKINTERFACE_MAX_USERS PAK_USERS
 extern struct PAKInterfaceScreen *g_pakInterfaceScreen;
-extern s32 PAKInterface_OnInitialUpdate(s32 a, s32 b, s32 c, s32 d);
-extern s32 PAKInterface_OnDestroy(s32 a, s32 b, s32 c, s32 d);
-extern s32 PAKInterface_OnButtonUp(s32 a, s32 b, s32 c, s32 d);
-extern s32 PAKInterface_OnRight(s32 a, s32 b, s32 c, s32 d);
 extern struct PAKGlobalPlayer g_pakGlobalPlayers[PAK_USERS];
 /* Per-global-player update flags, 150 bytes apart: the active flag at +0, the pending flag at +25. */
 #define PAK_UPDATE_INFO_SIZE 150
@@ -223,6 +220,8 @@ extern u8 g_pakUpdateInfo[PAK_USERS][PAK_UPDATE_INFO_SIZE];
 /**
  * The update flags of a list entry.
  * @behavior Exposes the active, pending and start pressed flags that the pak update code tests for each entry.
+ * @note The pad members are bytes of the 150-byte entry that the pak screen code never reads; their contents are
+ *   unknown.
  */
 typedef struct PAKUpdateInfo {
     u8 m_Active; /* non-zero while the entry is in use */
@@ -260,11 +259,8 @@ extern s32 PAK_GetNoteInfo(s32 anUser, s32 anNote, s32 *apState, char *apName, u
 extern s32 IsJapName(char *apName, s32 anLength);
 extern char *x_sprintf(char *apDst, const char *apFormat, ...);
 extern void *SM_DLFindObjectByID(void *apList, u16 anId);
-extern s32 PAKInterface_CalcSaveGameSize(void);
-extern void PAKInterface_ScrollManagementList(s32 anUser, s32 anDirection);
 extern s32 PAKInterface_FindEmptyGlobalSlot(void);
 extern void PAKInterface_InitGlobalSlot(s32 anFlag, s32 anSlot);
-extern s32 PAKInterface_FindEmptyMiddleSlot(void);
 extern s32 PAK_GetPagesFree(s32 anUser, s32 *apPages);
 extern s32 PAK_GetNotesFree(s32 anUser, s32 *apNotes);
 extern s32 PAK_PagesForBytes(s32 anBytes);
@@ -272,8 +268,6 @@ extern s32 Chksum(void *apData, s32 anSize, s32 anSeed);
 extern void *memset(void *apDst, s32 anValue, u32 anSize);
 extern void CPersistentPlayerData_Initialize(struct PAKGlobalPlayer *apPlayer);
 extern void PAKInterface_RefreshMiddleList(s32 anUser);
-extern void PAKInterface_InitPlayerMode(s32 anUser);
-extern void PAKInterface_RefreshMiddleNamesForCopy(s32 anUser);
 struct WidgetLayout;
 /* The screen manager's widget of one user, from the screen's user list. */
 extern struct WidgetLayout *PAKInterface_GetUserObject(void *apUserList, s32 anUser);
@@ -286,6 +280,7 @@ extern void PAKInterface_SetControlOwner(void *apUserList, s32 anUser, s32 anFla
 /**
  * The setup bytes of a player being created.
  * @behavior Holds the settings a new player starts with, and a quick play name entry copies part of them into its record.
+ * @note pad0 is not read by the pak screens; its contents are unknown.
  */
 typedef struct PAKPlayerSetup {
     u8 pad0[121]; /* not read by the pak screens */
@@ -295,6 +290,8 @@ typedef char PAKPlayerSetupSizeCheck[(sizeof(PAKPlayerSetup) == 131) ? 1 : -1];
 /**
  * Engine application globals the pak screen reads.
  * @behavior Gives access to the frontend mode, player setup and language fields that decide how the pak screen behaves.
+ * @note pad0, pad1 and pad2 cover application state the pak screens never read; only the named members are
+ *   established here.
  */
 typedef struct EngineApp {
     u8 pad0[ENGINE_APP_FRONTEND_MODE_OFFSET]; /* not read by the pak screens */
@@ -313,9 +310,6 @@ extern s32 PAK_DeleteNote(s32 anUser, s32 anNote);
 extern s32 PAK_FindFirstAvailableExt(s32 anUser, s32 *apExt);
 extern s32 PAK_WriteNote(s32 anUser, s32 anSize, void *apData, char *apName, s32 *apExt, char *apGameCode);
 extern s32 PAK_ReadNote(s32 anUser, s32 anNote, void *apData, s32 anSize);
-extern s32 PAKInterface_CheckForRoomOnPak(s32 anUser, s32 *apResult);
-extern void PAKInterface_PrepareSaveBlockForSave(s32 anUser);
-extern void PAKInterface_PrepareDataAfterLoad(s32 anUser);
 extern struct PAKUserWidget *PAKInterface_AddListItem(void *apList, u16 anStringId);
 
 
@@ -323,19 +317,13 @@ extern char s_pakAssertNextMode[];
 extern char s_pakAssertScreenMode[];
 extern char s_pakAssertCheckStatus[];
 extern s32 PAK_CheckStatus(s32 anUser);
-extern s32 PAKInterface_LoadGame(s32 anUser, s32 anNote);
-extern s32 PAKInterface_FindEmptyPlayerDataSlot(s32 anUser);
-extern s32 PAKInterface_IsPlayerDataListEmpty(s32 anUser);
-extern s32 PAKInterface_ValidatePAKAgainstGlobal(s32 anUser);
 extern s32 RandomSwapWord(void);
 extern void SM_DLSetDisabled(struct PAKUserWidget *apObject, s32 anDisabled);
 extern void SM_DLSetVisible(struct PAKUserWidget *apObject, s32 anVisible);
 extern s32 SM_DLIsDisabled(struct PAKUserWidget *apObject);
 extern void SMMU_SwitchUserControlFocusByObject(void *apUserList, s32 anUser, struct PAKUserWidget *apObject);
 extern struct PAKUserWidget *SMMU_GetActiveControl(void *apUserList, s32 anUser);
-extern s32 PAKInterface_GetGlobalPlayerByMarker(s32 anMarker, s32 anSlot);
 extern s32 ControllerConnected(s32 anController);
-extern s32 PAKInterface_AddPlayerToMiddle(s32 anUser, s32 anSlot);
 extern char s_pakAssertSlotObject[];
 extern char s_pakAssertListObject[];
 extern char s_pakAssertListObjectType[];

@@ -770,8 +770,6 @@ Page: [group](../Include/Common/group.md)
 Page: [heap_arena](../Include/Common/heap_arena.md)
 
 - [heap_arena struct CacheEvictionEntry](../Include/Common/heap_arena.md#struct-cacheevictionentry): A cache node as the eviction search reads it.
-- [heap_arena struct HeapArenaBlock](../Include/Common/heap_arena.md#struct-heaparenablock): Block header in a heap arena.
-- [heap_arena struct HeapArenaBlockList](../Include/Common/heap_arena.md#struct-heaparenablocklist): A heap record as the free and query calls see it.
 - [heap_arena struct CacheHashEntry](../Include/Common/heap_arena.md#struct-cachehashentry): Hash chain entry of the resource cache.
 - [heap_arena struct HeapAllocationBlock](../Include/Common/heap_arena.md#struct-heapallocationblock): Block header of the first-fit heap followed by its payload.
 

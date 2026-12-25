@@ -51,7 +51,7 @@ void Vhandler_InitializePagerEuroExtended(void) {
         g_resourcePager.entries[i].team = 0xFF;
         g_resourcePager.entries[i].slot = 0xFF;
     }
-    g_resourcePager.fBF4 = 0;
+    g_resourcePager.tail = 0;
     g_resourcePager.head = 0;
     for (i = 0; i < 24; i++) {
         g_resourcePager.slots[i].chain.next = 0;

@@ -80,6 +80,8 @@ Behavior:
 
 - Tracks which panel state a user is in, along with that user's widgets, selection and pak marker, and drives what the panel shows.
 
+Note: pad0B10 is only touched when the whole record is cleared; what it holds is unknown.
+
 ### struct PAKSlotState
 
 ```c
@@ -140,6 +142,8 @@ Behavior:
 
 - Exposes the active, pending and start pressed flags that the pak update code tests for each entry.
 
+Note: The pad members are bytes of the 150-byte entry that the pak screen code never reads; their contents are unknown.
+
 ### struct PAKPlayerSetup
 
 ```c
@@ -152,6 +156,8 @@ Behavior:
 
 - Holds the settings a new player starts with, and a quick play name entry copies part of them into its record.
 
+Note: pad0 is not read by the pak screens; its contents are unknown.
+
 ### struct EngineApp
 
 ```c
@@ -163,6 +169,8 @@ Engine application globals the pak screen reads.
 Behavior:
 
 - Gives access to the frontend mode, player setup and language fields that decide how the pak screen behaves.
+
+Note: pad0, pad1 and pad2 cover application state the pak screens never read; only the named members are established here.
 
 ### struct PAKDialogHandler
 

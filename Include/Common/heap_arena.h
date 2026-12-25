@@ -36,45 +36,6 @@ struct EntryList;
 struct CacheHashEntry;
 typedef struct CacheHashEntry CacheHashEntry;
 
-struct HeapArenaBlock;
-/**
- * Block header in a heap arena.
- * @behavior Precedes each allocation; it holds the free list links, the address order links and the two sizes.
- */
-struct HeapArenaBlock {
-    /** Previous block of the free list. */
-    struct HeapArenaBlock *prev;
-    /** Next block of the free list. */
-    struct HeapArenaBlock *next;
-    /** Block below this one in memory. */
-    struct HeapArenaBlock *prev_phys;
-    /** Block above this one in memory. */
-    struct HeapArenaBlock *next_phys;
-    /** Used bytes counted from the header, where the free span starts. */
-    s32 offset;
-    /** Free bytes after the used part. */
-    s32 size;
-} __attribute__((aligned(16)));
-
-struct HeapArenaBlock;
-typedef struct HeapArenaBlock HeapArenaBlock;
-
-struct HeapArenaBlockList;
-/**
- * A heap record as the free and query calls see it.
- * @behavior Holds the byte range of the heap and the two ends of its free list.
- */
-struct HeapArenaBlockList {
-    /** First byte of the heap range. */
-    char *start;
-    /** End of the heap range. */
-    char *end;
-    /** First block of the free list. */
-    struct HeapArenaBlock *head;
-    /** Last block of the free list. */
-    struct HeapArenaBlock *tail;
-};
-
 struct CacheHashEntry;
 /**
  * Hash chain entry of the resource cache.
@@ -123,7 +84,6 @@ struct CacheEvictionEntry;
 typedef struct CacheEvictionEntry CacheEvictionEntry;
 
 
-struct HeapArenaBlock;
 struct HeapArena_Heap;
 
 
@@ -137,8 +97,6 @@ struct HeapAllocationBlock;
 struct HeapFreeBlockList;
 
 
-struct HeapArenaBlockList;
-typedef struct HeapArenaBlockList HeapArenaBlockList;
 
 
 

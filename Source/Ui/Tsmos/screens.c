@@ -1,3 +1,4 @@
+#include "Ui/Tsmos/screens.h"
 #include "Ui/Tsmos/Screens/pakinterfacescreen.h"
 #include "Ui/Tsmos/Screens/scenariosetupscreen.h"
 #include "Ui/ui_address_symbols.h"
