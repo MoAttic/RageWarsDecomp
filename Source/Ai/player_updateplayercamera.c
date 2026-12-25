@@ -25,6 +25,7 @@
 #include "Ai/Player/playerai_updateaimandlockmarker.h"
 #include "Ai/Player/player_updateplayereffectlights.h"
 #include "Camera/camera.h"
+#include "Engine/contpad.h"
 #include "Cteamselect/cteamselect_updateteamwheel.h"
 #include "Engine/gregion.h"
 #include "Gobjinst/gameobject_loadmodel.h"
@@ -676,12 +677,12 @@ void Player_UpdateHealthRegeneration(Player *player) {
             player->health;
         return;
     }
-    regenValue = (*(struct Body * *)&player->definition)->speed;
+    regenValue = ((Character *)player->definition)->regeneration;
     if (g_frontendScreenStatus.settings.local == 0) return;
     if (regenValue < g_movementHealthRegenerationSpeedThreshold) return;
     currentValue = player->health;
     if (currentValue == 0.0f) return;
-    if (player->ctrl->flag != 0 && g_frontendScreenStatus.modes.tag != 0) return;
+    if (player->profile->bonus != 0 && g_frontendScreenStatus.modes.tag != 0) return;
     regenValue = currentValue + (s32)(regenValue * g_movementHealthRegenerationSpeedScale) * (g_frameElapsedTime * g_movementHealthRegenerationTuning.first);
     player->health = RW_MIN_LT(regenValue, Player_GetMaxHealth(player));
 }
@@ -717,7 +718,7 @@ struct CCollisionInfo2_t;
 void Player_UpdateBodyMovementAndActions(Player *player)
 {
   CVector3 prev;
-  struct Shared_Input saved;
+  struct ControllerInput saved;
   CVector3 diff;
   struct Shared_Placed found;
   struct Shared_Scratch scratch;
@@ -766,7 +767,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
   f32 goal;
   f32 change;
   WeaponInfo *slotInfo;
-  struct Shared_Effect *effect;
+  PlayerHudEffect *effect;
   f32 lo;
   struct RegionSet *under;
   s32 slot;
@@ -822,8 +823,8 @@ void Player_UpdateBodyMovementAndActions(Player *player)
   SoundElement_SetMusicGainScalingEnabled(enable);
   if (g_frontendScreenStatus.settings.local == 0)
   {
-    if ((!((g_playerAlternateActionModifierEnabled != 0) && ((*(Shared_Input *)&player->tuning).held & 0x20)))
-            && ((*(Shared_Input *)&player->tuning).pressed & 0x800))
+    if ((!((g_playerAlternateActionModifierEnabled != 0) && ((*(ControllerInput *)&player->tuning).buttons & 0x20)))
+            && ((*(ControllerInput *)&player->tuning).pressedButtons & 0x800))
     {
       if (player->toggleState != 0)
       {
@@ -836,8 +837,8 @@ void Player_UpdateBodyMovementAndActions(Player *player)
     }
     if ((((g_frontendScreenStatus.settings.local == 0) && (!((player->weaponWheel.m_QuickSelect != 0)
             && (player->weaponWheel.m_Mode != 0)))) && (!((g_playerAlternateActionModifierEnabled != 0)
-            && ((*(Shared_Input *)&player->tuning).held & 0x20))))
-            && ((*(Shared_Input *)&player->tuning).pressed & 0x200))
+            && ((*(ControllerInput *)&player->tuning).buttons & 0x20))))
+            && ((*(ControllerInput *)&player->tuning).pressedButtons & 0x200))
     {
       slotInfo = (WeaponInfo *)g_weaponInfoByType[player->weapon];
       next770 = slotInfo->alternate;
@@ -892,7 +893,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
     }
     player->damageCooldown = left;
   }
-  saved = (*(Shared_Input *)&player->tuning);
+  saved = (*(ControllerInput *)&player->tuning);
   for (remaining = g_frameElapsedTime; remaining > 0.0f;)
   {
     remaining = 0.0f;
@@ -961,12 +962,12 @@ void Player_UpdateBodyMovementAndActions(Player *player)
               || (player->chargeEnabled == 0)) || ((g_gameSettings.counters.m_bFragTagOn != 0)
               && (player->profile->bonus != 0)))
       {
-        effect = &player->effect;
+        effect = &player->hud;
         player->chargeEnabled = 0;
-        cur = effect->state;
+        cur = effect->flags;
         if ((cur != 0) && (cur != 3))
         {
-          effect->state = 3;
+          effect->flags = 3;
         }
       }
       if ((player->health != 0) && (player->chargeEnabled != 0))
@@ -975,7 +976,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
         player->chargeEnabled = 1;
       }
       player->chargeBlendTarget = target;
-      Playerai_EmptyWeaponEffectHook(&player->effect, player);
+      Playerai_EmptyWeaponEffectHook(&player->hud, player);
       Graphu64_EaseValueToward(&player->chargeBlend, target, 0.5f);
       if ((target == 0.0f) && (player->chargeBlend < 0.01f))
       {
@@ -1090,7 +1091,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
       }
       player->eyeOffset += step;
     }
-    rise = ((((*(struct Shared_Body * *)&player->definition)->ceiling - player->cameraOffset) - player->crouchDepth)
+    rise = (((((Character *)player->definition)->height - player->cameraOffset) - player->crouchDepth)
         - player->eyeOffset) - player->heightDelta;
     if (rise > 0.0f)
     {
@@ -1223,13 +1224,13 @@ void Player_UpdateBodyMovementAndActions(Player *player)
       }
     }
 
-    (*(Shared_Input *)&player->tuning).pressed = 0;
-    (*(Shared_Input *)&player->tuning).reservedWord = 0;
-    (*(Shared_Input *)&player->tuning).reservedWord1 = 0;
-    (*(Shared_Input *)&player->tuning).reservedWord2 = 0;
+    (*(ControllerInput *)&player->tuning).pressedButtons = 0;
+    (*(ControllerInput *)&player->tuning).history[0] = 0;
+    (*(ControllerInput *)&player->tuning).history[1] = 0;
+    (*(ControllerInput *)&player->tuning).buttonState = 0;
   }
 
-  (*(Shared_Input *)&player->tuning) = saved;
+  (*(ControllerInput *)&player->tuning) = saved;
   {
     f32 fade = player->timeScale;
     g_frameElapsedTime = scale;
@@ -1276,7 +1277,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
       }
       else
       {
-        sound = g_characterModelIds[(*(struct Shared_Body * *)&player->definition)->kind];
+        sound = g_characterModelIds[((Character *)player->definition)->header.character];
         player->playerId = player->profile->variant;
       }
     }
@@ -1321,11 +1322,11 @@ void Player_UpdateBodyMovementAndActions(Player *player)
   {
     Gobjinst_UpdateActorGroundRotation(actor);
   }
-  (*(Shared_Emitter *)&player->actorParts[1]).pos = player->pos;
-  (*(Shared_Emitter *)&player->actorParts[1]).model = player->model14;
-  (*(Shared_Emitter *)&player->actorParts[1]).reservedFloat = player->emitterFloat;
-  (*(Shared_Emitter *)&player->actorParts[1]).yaw = player->heading;
-  (*(Shared_Emitter *)&player->actorParts[1]).rotation = (*(Shared_Quad *)&player->orientation);
+  player->actorParts[1].position0 = player->pos;
+  player->actorParts[1].modelIds = (u16 *)player->model14;
+  player->actorParts[1].floorHeight = player->emitterFloat;
+  player->actorParts[1].yaw = player->heading;
+  player->actorParts[1].rotation = player->orientation;
   player->requestedPosition = player->pos;
   if ((g_gameSettings.flags & 8) || ((g_gameSettings.counters.enabled != 0) && (player->profile->enabled != 0)))
   {
@@ -1400,7 +1401,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
     }
     player->glow = left;
   }
-  ((LevelActor *)(*(Shared_Input *)&player->tuning).shadow)->position0 = player->pos;
+  ((LevelActor *)(*(ControllerInput *)&player->tuning).controller)->position0 = player->pos;
   if ((player->computer != 0) && (g_gameSettings.counters.transitionActive == 0))
   {
     offset = 23;
@@ -1413,7 +1414,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
       offset = 23;
     }
   }
-  ((void (*)(void *, void *, s32, s32))Scene_ChangeInstanceModel)(&g_world, &(*(Shared_Emitter *)&player->actorParts[1]),
+  ((void (*)(void *, void *, s32, s32))Scene_ChangeInstanceModel)(&g_world, &player->actorParts[1],
       ((WeaponInfo *)g_weaponInfoByType[player->selectedAction])->model + offset,
       player->actorParts[1].animationTable->defaultAnimation);
   if (!(player->actorParts[0].flags & 0x400))
@@ -1568,12 +1569,12 @@ s32 Player_SetPlayerState(Player *player, void *stateContext, s32 state) {
     player->flags660 = player->sequenceFlags;
     player->pose = state;
     player->actorParts[0].flags &= ~0x800000;
-    enter = player->states13B4[state].enter;
+    enter = player->states[state].enter;
     if (enter != 0) {
         enter(player, stateContext);
     }
-    player->sequenceFlags = player->states13B4[player->pose].timer;
-    parameter = player->states13B4[player->pose].parameter;
+    player->sequenceFlags = player->states[player->pose].sequenceFlags;
+    parameter = player->states[player->pose].animation;
     if (parameter != 0) {
         player->animation = parameter;
     }
@@ -2294,7 +2295,7 @@ block_31:
     player->previousPosition.z = (f32) (player->previousPosition.z + ((v38.z + v48.z) * player->movementTimeScale));
     if (body->position1.y < 0.0f) {
         Graphu64_AddVec3(&v58, &v38, &v48);
-        body->position1.y = (f32) (body->position1.y -(player->actionDefinitions[player->pose].physics->gravity * (Gu_Sqrtf((v58.x * v58.x) + (v58.y * v58.y) + (v58.z * v58.z)) / (movementProfile->speedLimit * 4.0f)) * player->movementTimeScale));
+        body->position1.y = (f32) (body->position1.y -(player->states[player->pose].physics->gravity * (Gu_Sqrtf((v58.x * v58.x) + (v58.y * v58.y) + (v58.z * v58.z)) / (movementProfile->speedLimit * 4.0f)) * player->movementTimeScale));
     }
     Graphu64_EaseValueToward(&player->lean, ((player->lateralSpeed * 1.8f) + (player->steer * 16.0f)) * 0.01745329424738884f, 0.04f);
     if (boostApplied != 0) {
@@ -2344,8 +2345,8 @@ void Player_UpdateWeaponSwayAndBob(Player *player, LevelActor *camera) {
             player->bobSpeed = player->bobStrength = 0.0f;
         }
         phase = player->poseTimer * player->bobSpeed * 0.017453294f;
-        if ((*(struct Model * *)&player->definition) != 0) {
-            height = (*(struct Model * *)&player->definition)->height * 0.9f;
+        if (player->definition != 0) {
+            height = ((Character *)player->definition)->height * 0.9f;
         } else {
             height = 82.94399261f;
         }

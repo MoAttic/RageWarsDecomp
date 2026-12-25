@@ -32,18 +32,6 @@ Behavior:
 
 - The search MUST compare the second byte of each action entry.
 
-### struct WeaponAnimationState
-
-```c
-struct WeaponAnimationState
-```
-
-A player controller as the barrel spin updates see it.
-
-Behavior:
-
-- Spin updates MUST set the feedback rate.
-
 ### struct MarkerNode
 
 ```c

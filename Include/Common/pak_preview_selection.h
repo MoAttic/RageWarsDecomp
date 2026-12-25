@@ -12,12 +12,12 @@
 struct PakPreview;
 
 
-struct PakMenuSlot;
+struct ControllerProfile;
 
 struct PakPreview;
 
 
-struct PlayerSavedProfileOwner;
+struct Player;
 
 struct Shared_PakMenu;
 

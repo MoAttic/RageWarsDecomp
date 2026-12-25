@@ -2055,13 +2055,13 @@ void Nav_SelectAvailableWeapon(WeaponSelectBrain *brain, s32 *ammo) {
     }
     holding = count = 0;
     for (i = count; i < 8; i++) {
-        weapon = (*(struct Model * *)&brain->brain.player->definition)->slots[i];
+        weapon = ((Character *)brain->brain.player->definition)->loadout[i];
         weapon -= 1219;
         if (weapon < 0 || ammo[i] == 0 || Playerai_PlayerHasAmmoForWeapon(brain->brain.player, weapon) == 0) {
             continue;
         }
         if ((u32)weapon >= 2) {
-            switch (brain->brain.player->record->difficulty) {
+            switch (brain->brain.player->profile->difficulty) {
             case 1:
                 goto second;
             case 0:
@@ -2069,7 +2069,7 @@ void Nav_SelectAvailableWeapon(WeaponSelectBrain *brain, s32 *ammo) {
             case 2:
                 goto add;
             default:
-                brain->brain.player->record->difficulty = 0;
+                brain->brain.player->profile->difficulty = 0;
                 break;
             }
             if (*((WeaponInfo *)g_weaponInfoByType[weapon])->weaponClass == 1) {

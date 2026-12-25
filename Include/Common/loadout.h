@@ -47,7 +47,8 @@ extern void Playerai_UpdateHeldWeaponPose(void *player);
 extern float g_playerNearestLiveDistanceLimit;
 
 
-extern void Playerai_StopActiveEffect(struct Shared_Effect *effect);
+struct PlayerHudEffect;
+extern void Playerai_StopActiveEffect(struct PlayerHudEffect *effect);
 
 
 extern void Playerai_SetAllPlayerTimeScales(char *object, f32 timeScale);

@@ -213,7 +213,7 @@
   - [shared_optionsscreen](Include/Common/shared_optionsscreen.md): 4 types, 0 functions
   - [shared_particleinstance](Include/Common/shared_particleinstance.md): 15 types, 0 functions
   - [shared_scratch](Include/Common/shared_scratch.md): 1 type, 0 functions
-  - [sharedplayer](Include/Common/sharedplayer.md): 29 types, 0 functions
+  - [sharedplayer](Include/Common/sharedplayer.md): 9 types, 0 functions
   - [sky_layers](Include/Common/sky_layers.md): 3 types, 0 functions
   - [small_records](Include/Common/small_records.md): 17 types, 0 functions
   - [snapshot_actor](Include/Common/snapshot_actor.md): 3 types, 0 functions
@@ -233,7 +233,7 @@
   - [vector](Include/Common/vector.md): 1 type, 0 functions
   - [vector4f](Include/Common/vector4f.md): 10 types, 0 functions
   - [virtual_pager](Include/Common/virtual_pager.md): 7 types, 0 functions
-  - [weapon_marker_and_profile_views](Include/Common/weapon_marker_and_profile_views.md): 5 types, 0 functions
+  - [weapon_marker_and_profile_views](Include/Common/weapon_marker_and_profile_views.md): 4 types, 0 functions
   - [weapon_unlock_presets](Include/Common/weapon_unlock_presets.md): 2 types, 0 functions
   - [widget_tree](Include/Common/widget_tree.md): 11 types, 0 functions
   - [world](Include/Common/world.md): 9 types, 0 functions

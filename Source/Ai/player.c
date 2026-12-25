@@ -1926,7 +1926,7 @@ void Playerai_DrawAmmoCounters(Player *player, GameplayCamera *view) {
  */
 static inline s32 try_jump_Player_UpdateFlyMode(Player *player, Player *body) {
     if (player->chargeEnabled == 0 && !(11.25f < player->jumpDelay) && !(body->movementFlags & 0xC0000)
-        && ((*(struct Model * *)&body->definition)->flags & 2) && (player->actionFlags & 0x10) && player->cooldown <= 0.0f) {
+        && (((Character *)body->definition)->header.flags & 2) && (player->actionFlags & 0x10) && player->cooldown <= 0.0f) {
         Player_SetPlayerState(player, body, 5);
         return 1;
     }
@@ -2172,7 +2172,7 @@ void Playerai_UpdateWalkingMovement(void *playerContext, void *bodyContext) {
     }
     if ((player->chargeEnabled == 0)
             && !(player->jumpDelay > g_playerWalkingJumpDelayLimit) && !(body->movementFlags & 0xC0000)
-            && ((*(struct Model * *)&body->definition)->flags & 2) && (player->actionFlags & 0x10)
+            && (((Character *)body->definition)->header.flags & 2) && (player->actionFlags & 0x10)
             && (player->cooldown <= 0.0f)) { Player_SetPlayerState(player, body, 5); jumpStarted = 1; } else jumpStarted = 0;
     if (jumpStarted == 0) {
         if ((player->stick == 0.0f) && (player->lateralSpeed == 0.0f)) {
@@ -2295,7 +2295,7 @@ forward:
  */
 static inline s32 try_jump_Player_UpdateWadingState(Player *player, Player *body) {
     if (player->chargeEnabled == 0 && !(11.25f < player->jumpDelay) && !(body->movementFlags & 0xC0000)
-        && ((*(struct Model * *)&body->definition)->flags & 2) && (player->actionFlags & 0x10) && player->cooldown <= 0.0f) {
+        && (((Character *)body->definition)->header.flags & 2) && (player->actionFlags & 0x10) && player->cooldown <= 0.0f) {
         Player_SetPlayerState(player, body, 5);
         return 1;
     }
@@ -2499,7 +2499,7 @@ void Player_UpdateSwimmingState(Player *player, Player *body) {
     Graphu64_EaseValueToward(&player->pitchOffset, targetPitch * g_playerClimbPitchScale, 0.0625f);
     if ((player->chargeEnabled == 0)
             && !(player->jumpDelay > g_playerClimbJumpDelayLimit)
-            && !(body->movementFlags & 0xC0000) && ((*(struct Model * *)&body->definition)->flags & 2)
+            && !(body->movementFlags & 0xC0000) && (((Character *)body->definition)->header.flags & 2)
             && (player->actionFlags & 0x10)
             && (player->cooldown <= 0.0f)) { Player_SetPlayerState(player, body, 5); jumpStarted = 1; } else jumpStarted = 0;
     if (jumpStarted != 0) {
@@ -2667,20 +2667,20 @@ void Playerai_ResetPlayerAfterDeath(Player *player, Player *body) {
                 break;
             }
         }
-        if (g_gameSettings.counters.enabled != 0 && player->controls->team == 0 && player->controls->active != 0) {
+        if (g_gameSettings.counters.enabled != 0 && player->profile->enabled == 0 && player->profile->active != 0) {
             active = 0;
             out = 0;
             leader = 0;
             for (i = 0; i < 8; i++) {
                 other = Playerai_GetPlayerByIndex(&g_playerViewRenderContext, i);
                 if (other != 0) {
-                    if (other->controls->active != 0) {
+                    if (other->profile->active != 0) {
                         active++;
                         if (other->health == 0) {
                             out++;
                         }
                     }
-                    if (other->controls->mode == 14) {
+                    if (other->profile->character == 14) {
                         leader = other;
                     }
                 }
@@ -2689,7 +2689,7 @@ void Playerai_ResetPlayerAfterDeath(Player *player, Player *body) {
                 if (g_gameSettings.counters.m_nTalsetLives == 2 && leader->health == 0) {
                     for (i = 0; i < 8; i++) {
                         other = Playerai_GetPlayerByIndex(&g_playerViewRenderContext, i);
-                        if (other != 0 && other->controls->active != 0) {
+                        if (other != 0 && other->profile->active != 0) {
                             Player_PlacePlayerForRound(other);
                         }
                     }
@@ -2733,7 +2733,7 @@ void Playerai_TryStartPlayerSequence(Player *playerActor, void *bodyActor, s32 s
     if (playerActor->model14 != 0) {
         resource = Scene_GetModelRecordByIndexPointer(&g_world, (u16 *)playerActor->model14);
         if (resource != 0) {
-            resource_flags = ((struct Character *)(resource))->resourceFlagBits;
+            resource_flags = ((Character *)(resource))->resourceFlagBits;
         }
     }
 
@@ -2783,9 +2783,9 @@ void Playerai_TryStartPlayerSequence(Player *playerActor, void *bodyActor, s32 s
 
     resource = Scene_FindActorDefinition(&g_world, -1, 3141);
     if (resource != 0) {
-        playerActor->scale.x = ((struct Character *)(resource))->scaleX;
-        playerActor->scale.y = ((struct Character *)(resource))->scaleY;
-        playerActor->scale.z = ((struct Character *)(resource))->scaleZ;
+        playerActor->scale.x = ((Character *)(resource))->scaleX;
+        playerActor->scale.y = ((Character *)(resource))->scaleY;
+        playerActor->scale.z = ((Character *)(resource))->scaleZ;
     }
 }
 
@@ -2855,7 +2855,7 @@ void Playerai_UpdateTravelSequence(Player *player, void *body) {
  */
 void Playerai_UpdateMountedMovement(Player *player, Player *body) {
     Matrix rotation;
-    struct Mount *mount;
+    LevelActor *mount;
     CVector3 *offset;
     SharedMovement *movement;
     f32 wave, yaw, unit, forward, side, bump, result, force, absolute, sway, rawForward, rawSide, time;
@@ -2874,7 +2874,7 @@ void Playerai_UpdateMountedMovement(Player *player, Player *body) {
     Player_UpdateViewAngles(player, body, &g_playerRideViewAngleParameters);
     offset = 0;
     if (player->buttonHistory[1]&8) {
-        Actor_RequestActorState(mount, &mount->animation, 46);
+        Actor_RequestActorState(mount, &mount->behaviorFlags, 46);
         player->rideLiftTimer = g_playerRideDefaultLift;
         player->stick = g_playerRideInitialSpeedHalf+g_playerRideInitialSpeedHalf;
     }
@@ -2894,7 +2894,7 @@ void Playerai_UpdateMountedMovement(Player *player, Player *body) {
     player->rideBumpDistance = result;
     if (g_playerRideBumpThreshold<result) {
         player->rideBumpDistance = result-g_playerRideBumpThreshold;
-        if (mount->animationId != 46) {
+        if (mount->animationMarker != 46) {
             player->stick *= g_playerRideSpeedDamping;
             player->lateralSpeed *= g_playerRideSpeedDamping;
         }
@@ -2944,7 +2944,7 @@ void Playerai_UpdateMountedMovement(Player *player, Player *body) {
 void Playerai_UpdateHazardDamage(Player *player) {
     Slot hit;
     GameplayCamera *view;
-    Held *owner;
+    Player *owner;
     f32 alpha;
     s32 level;
 
@@ -2958,12 +2958,12 @@ void Playerai_UpdateHazardDamage(Player *player) {
     player->actorParts[0].holdTime -= g_frameElapsedTime;
     if (player->actorParts[0].holdTime <= 0.0f || player->health == 0) {
         owner = 0;
-        if (player->held->type == 1 && (player->held->flags & 0x300000)) {
+        if (player->held->kind == 1 && (player->held->actorParts[0].flags & 0x300000)) {
             owner = player->held;
         }
         player->actorParts[0].flags &= ~0x800000;
         Player_SetPlayerState(player, player, 2);
-        if (owner->options & 0x200) {
+        if (owner->flags & 0x200) {
             Barrel_FillDamagePacket(&hit, player->held, 0x30200, 25.599998f, 128, 0);
         } else {
             Barrel_FillDamagePacket(&hit, player->held, 17920, 25.599998f, 128, 0);
@@ -3334,9 +3334,9 @@ void Playerai_ApplyStun(Player *player, f32 amount) {
     if (amount != 0.0f && !(75.0f <= player->cooldown) && !(player->damageCooldown > 0.0f)
         && !((counters = &g_gameSettings.counters)->enabled != 0
 #if defined(VERSION_DE) || defined(VERSION_EU_X)
-            && player->controls->team != 0
+            && player->profile->enabled != 0
 #endif
-            && player->controls->mode == 11 && counters->m_nBastilleShield > 0)
+            && player->profile->character == 11 && counters->m_nBastilleShield > 0)
         && !(player->reactionFlags & 0x8000)) {
         stun = player->cooldown + amount * 15.0f;
         if (75.0f < stun) {
@@ -3410,7 +3410,7 @@ s32 Playerai_FindHighestScoringPlayerIndex(struct CPlayerPool_t *game) {
                 continue;
             }
             stats = (char *)((struct Player *)(player))->profile;
-            switch (((struct Record *)(stats))->team) {
+            switch (((AiProfile *)(stats))->team) {
             case 0xFF:
                 return 0;
             case 0:
@@ -4271,10 +4271,10 @@ void Playerai_SetTrackedRecordValue(PlayerHudEffect *record, int newValue) {
  * @behavior Changes state to 3 when it is neither 0 nor already 3.
  * @param effect Effect to stop.
  */
-void Playerai_StopActiveEffect(Shared_Effect *effect) {
-    s32 effectState = effect->state;
+void Playerai_StopActiveEffect(PlayerHudEffect *effect) {
+    s32 effectState = effect->flags;
     if (effectState != 0 && effectState != 3) {
-        effect->state = 3;
+        effect->flags = 3;
     }
 }
 

@@ -8,7 +8,7 @@ extern const char g_volumePositiveStepPaddedFormat[];
 extern const char g_volumeNegativeStepPaddedFormat[];
 extern const char g_musicPreviewValueFormat_de[];
 
-struct Shared_Effect;
+struct ControllerProfile;
 struct OptionsPakAdjustPackedButtonOption;
 /**
  * The head of the saved game options, up to the gamma word a packed button row adjusts.
@@ -102,5 +102,5 @@ extern u8 *g_speechVolumeMinimumLabel;
 extern u8 *g_speechVolumeMaximumLabel;
 extern u8 *g_speechVolumeNeutralLabel;
 
-s32 Control_IsStartPressed(struct Shared_Effect *);
+s32 Control_IsStartPressed(struct ControllerProfile *);
 #endif

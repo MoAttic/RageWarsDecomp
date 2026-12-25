@@ -149,6 +149,8 @@ typedef struct AiProfile {
     u8 difficulty; /* 0x93 */
     /** Nonzero while the profile is enabled. @behavior Character drawing MUST read it. */
     u8 enabled; /* 0x94: Geometry_DrawCharacterEffectParts */
+    /** Nonzero while the player takes part. @behavior Target selection MUST test it. */
+    u8 active; /* 0x95 */
 } AiProfile;
 
 
@@ -250,18 +252,10 @@ struct Player {
     union { /* 0x5D8 */
         /** Saved profile of the player. @behavior MUST be non null during a match. */
         struct AiProfile * profile;
-        /** Profile seen as its control settings. @behavior MUST alias profile. */
-        struct Controls * controls;
-        /** Profile seen as its flag byte. @behavior MUST alias profile. */
-        struct Ctrl * ctrl;
         /** Profile seen by the profile menu. @behavior MUST alias profile. */
         struct Shared_Profile * profile5D8;
         /** Profile seen as a saved profile. @behavior MUST alias profile. */
         struct Profile * profile5D8B;
-        /** Profile seen as a match record. @behavior MUST alias profile. */
-        struct Record * record;
-        /** Profile seen as a settings block. @behavior MUST alias profile. */
-        struct Settings * settings;
         /** Profile seen as player options. @behavior MUST alias profile. */
         struct PlayerOptions * options;
         /** Profile seen as a match settings record. @behavior MUST alias profile. */
@@ -280,8 +274,6 @@ struct Player {
         struct MatrixF * transformOwner;
         /** Camera seen as a message target. @behavior MUST alias camera. */
         char * messages;
-        /** Camera seen by rider code. @behavior MUST alias camera. */
-        struct Rider * rider;
         /** Camera seen as storage for shake calls. @behavior MUST alias camera. */
         char * storage;
         /** Camera seen as a view. @behavior MUST alias camera. */
@@ -373,7 +365,7 @@ struct Player {
         /** Controller record of the player. @behavior Controller code MUST read it. */
         void *weaponAnimation;
         /** Controller record seen as a Controller. @behavior MUST alias weaponAnimation. */
-        struct Controller * controller698;
+        struct ControllerProfile * controller698;
         /** Controller record seen as an emitter. @behavior MUST alias weaponAnimation. */
         char * emitter;
         /** Controller record seen as a title string. @behavior MUST alias weaponAnimation. */
@@ -570,7 +562,7 @@ struct Player {
         /** Nonzero while the player is mounted. @behavior Drawing MUST test it. */
         s32 controllerEnabled;
         /** Mount the player rides. @behavior MAY be null. */
-        struct Mount * mount;
+        struct LevelActor * mount;
     };
     /** Kind of the mount. @behavior Kind 310 MUST apply the seat offset. */
     s32 kind810; /* +0x810 */
@@ -613,8 +605,6 @@ struct Player {
     union { /* 0x878 */
         /** HUD model effect. @behavior The reset MUST apply the defaults. */
         PlayerHudEffect hud;
-        /** The HUD effect seen as a state record. @behavior MUST alias hud. */
-        Shared_Effect effect;
     };
     /** Weapon barrel menu. @behavior The wheel update MUST own it. */
     CBarrel weaponWheel; /* +0x938: weapon barrel menu */
@@ -750,12 +740,8 @@ struct Player {
     union { /* 0x13B4 */
         /** Action animation table. @behavior MUST alias actionDefinitions. */
         void *animationTable;
-        /** Movement mode records. @behavior MUST be indexed by pose. */
-        struct Mode * actionDefinitions;
         /** State table seen as shared state info. @behavior MUST alias actionDefinitions. */
         struct Shared_StateInfo * states;
-        /** State table seen as state info. @behavior MUST alias actionDefinitions. */
-        struct StateInfo * states13B4;
     };
     /** Nonzero after the weapon changed. @behavior The switch MUST set it. */
     s32 weaponChanged; /* +0x13B8: Weaponai_ApplyWeaponSwitch */
@@ -777,8 +763,8 @@ struct Player {
     union { /* 0x13D8 */
         /** Actor that owns a reaction. @behavior A respawn MUST clear it. */
         void *reactionOwner;
-        /** Held actor view of reactionOwner. @behavior MUST alias reactionOwner. */
-        struct Held * held;
+        /** Player holding this one in a reaction. @behavior MUST alias reactionOwner. */
+        struct Player * held;
     };
     s32 reservedWord13DC; /* +0x13DC: cleared on respawn */
     union { /* +0x13E0: Player_StartSourceEffect; a special pickup clears the expiry kind */
@@ -898,28 +884,15 @@ typedef struct CCameraText_t {
 
 
 
-struct Body;
 struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
 struct Profile;
 struct PlayerOptions;
-struct Record;
-struct Rider;
-struct Settings;
 struct Shared_PlayerSettingsRecord;
-struct Shared_Body;
 struct Shared_Hud;
 struct Shared_Model;
 struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
-struct StateInfo;
 struct TeamInfo;
 struct GameplayCamera;
 

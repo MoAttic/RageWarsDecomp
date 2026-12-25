@@ -6,7 +6,6 @@
 struct ButtonRemap;
 struct ControllerInput;
 struct Player;
-struct Shared_Input;
 struct ControllerProfile;
 
 /* One entry of the controller button remap table g_controllerButtonRemap: a controller
@@ -52,5 +51,5 @@ extern struct ButtonRemap g_controllerButtonRemap[];
 extern void ContPad_BuildControllerState(struct ControllerInput *input, struct Player *player);
 extern void ContPad_InitControllerInput(struct ControllerInput *input, s32 attributes);
 extern s32 ContPad_SwapButtonPairs(s32);
-void ContPad_ClearControllerInput(struct Shared_Input *object);
+void ContPad_ClearControllerInput(struct ControllerInput *object);
 #endif

@@ -1641,33 +1641,13 @@ Page: [sharedplayer](../Include/Common/sharedplayer.md)
 
 - [sharedplayer struct Box](../Include/Common/sharedplayer.md#struct-box): No docblock yet.
 - [sharedplayer struct MemoryUsageStats](../Include/Common/sharedplayer.md#struct-memoryusagestats): No docblock yet.
-- [sharedplayer struct Settings](../Include/Common/sharedplayer.md#struct-settings): No docblock yet.
-- [sharedplayer struct Held](../Include/Common/sharedplayer.md#struct-held): No docblock yet.
-- [sharedplayer struct Model](../Include/Common/sharedplayer.md#struct-model): No docblock yet.
 - [sharedplayer struct Shared_Quad](../Include/Common/sharedplayer.md#struct-shared_quad): No docblock yet.
-- [sharedplayer struct Mount](../Include/Common/sharedplayer.md#struct-mount): No docblock yet.
-- [sharedplayer struct Rider](../Include/Common/sharedplayer.md#struct-rider): No docblock yet.
 - [sharedplayer struct Profile](../Include/Common/sharedplayer.md#struct-profile): No docblock yet.
 - [sharedplayer struct Matrix](../Include/Common/sharedplayer.md#struct-matrix): No docblock yet.
-- [sharedplayer struct Controls](../Include/Common/sharedplayer.md#struct-controls): No docblock yet.
-- [sharedplayer struct Shared_Emitter](../Include/Common/sharedplayer.md#struct-shared_emitter): No docblock yet.
-- [sharedplayer struct Shared_Effect](../Include/Common/sharedplayer.md#struct-shared_effect): No docblock yet.
-- [sharedplayer struct Record](../Include/Common/sharedplayer.md#struct-record): No docblock yet.
-- [sharedplayer struct Shared_Body](../Include/Common/sharedplayer.md#struct-shared_body): No docblock yet.
-- [sharedplayer struct Shared_Input](../Include/Common/sharedplayer.md#struct-shared_input): No docblock yet.
 - [sharedplayer struct Shared_Slot](../Include/Common/sharedplayer.md#struct-shared_slot): No docblock yet.
-- [sharedplayer struct Body](../Include/Common/sharedplayer.md#struct-body): No docblock yet.
-- [sharedplayer struct Controller](../Include/Common/sharedplayer.md#struct-controller): No docblock yet.
-- [sharedplayer struct Ctrl](../Include/Common/sharedplayer.md#struct-ctrl): No docblock yet.
 - [sharedplayer struct PlayerActionPhysics](../Include/Common/sharedplayer.md#struct-playeractionphysics): No docblock yet.
-- [sharedplayer struct Mode](../Include/Common/sharedplayer.md#struct-mode): No docblock yet.
-- [sharedplayer struct StateInfo](../Include/Common/sharedplayer.md#struct-stateinfo): No docblock yet.
 - [sharedplayer struct Character](../Include/Common/sharedplayer.md#struct-character): No docblock yet.
-- [sharedplayer struct PakStatusProfile](../Include/Common/sharedplayer.md#struct-pakstatusprofile): No docblock yet.
-- [sharedplayer struct ActorEmitterSource](../Include/Common/sharedplayer.md#struct-actoremittersource): No docblock yet.
-- [sharedplayer struct PakMenuSlot](../Include/Common/sharedplayer.md#struct-pakmenuslot): No docblock yet.
 - [sharedplayer struct Saved](../Include/Common/sharedplayer.md#struct-saved): No docblock yet.
-- [sharedplayer struct PlayerSavedProfileOwner](../Include/Common/sharedplayer.md#struct-playersavedprofileowner): No docblock yet.
 
 ## Include/Common/sky_layers.h
 
@@ -1851,7 +1831,6 @@ Page: [weapon_marker_and_profile_views](../Include/Common/weapon_marker_and_prof
 
 - [weapon_marker_and_profile_views struct WeaponMarkerActorContext](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponmarkeractorcontext): A weapon actor as the per frame weapon update sees it.
 - [weapon_marker_and_profile_views struct ObjectWeaponsNextAvailableWeapon](../Include/Common/weapon_marker_and_profile_views.md#struct-objectweaponsnextavailableweapon): A player as the replacement weapon search sees it.
-- [weapon_marker_and_profile_views struct WeaponAnimationState](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponanimationstate): A player controller as the barrel spin updates see it.
 - [weapon_marker_and_profile_views struct MarkerNode](../Include/Common/weapon_marker_and_profile_views.md#struct-markernode): A player as the red marker drawing sees it through the actor link.
 - [weapon_marker_and_profile_views struct MarkerActor](../Include/Common/weapon_marker_and_profile_views.md#struct-markeractor): An actor as the red marker drawing receives it.
 

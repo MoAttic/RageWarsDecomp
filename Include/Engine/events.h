@@ -42,7 +42,7 @@ typedef struct Shield Shield;
 
 
 struct Shield;
-struct ActorEmitterSource;
+struct LevelActor;
 struct BoxContactActor;
 struct ContextEventsStartActorEmitter;
 struct Filter;
@@ -78,31 +78,21 @@ extern float k_damageSpecialScale;
 
 struct Player;
 
-struct Body;
 
 struct Character;
 
-struct Controller;
 
-struct Controls;
 
-struct Ctrl;
 
-struct Held;
 
-struct Mode;
 
-struct Model;
 
-struct Mount;
 
 struct Profile;
 
 struct Record;
 
-struct Settings;
 
-struct Shared_Body;
 
 struct Shared_Hud;
 
@@ -114,7 +104,6 @@ struct Shared_StateInfo;
 
 struct Shared_Voice;
 
-struct StateInfo;
 
 struct TeamInfo;
 
@@ -239,7 +228,7 @@ extern void Events_SetActorLoopingSound(void *sourceActor, struct LevelActor *ob
 extern void Events_StopActorLoopingSound(void *sourceActor, struct LevelActor *object, s32 third, struct IntPair pair);
 extern void Events_DeactivateActor(struct LevelActor *object, s32 second, s32 third, struct IntPair pair);
 extern void Events_ApplyFlag400RadialKnockback(s32 source, s32 target, s32 kind, Triple position, struct IntPair params);
-extern void Events_StartActorEmitter(struct ActorEmitterSource *sourceActor, struct ContextEventsStartActorEmitter *targetContext, s32 eventKind, Triple emitterPosition, struct ParamsEventsStartActorEmitter emitterParams);
+extern void Events_StartActorEmitter(struct LevelActor *sourceActor, struct ContextEventsStartActorEmitter *targetContext, s32 eventKind, Triple emitterPosition, struct ParamsEventsStartActorEmitter emitterParams);
 extern void Events_SpawnFilteredActorEffect(void *actor, struct Filter *filter, s32 unusedEventKind, Triple position, struct IntPair effectParams);
 extern void Events_StartEnabledCameraEmitter(s32 sourceActor, s32 targetActor, s32 eventKind, Triple t, Vec4s v);
 extern void Events_StartDisabledCameraEmitter(s32 sourceActor, s32 targetActor, s32 eventKind, Triple t, Vec4s v);

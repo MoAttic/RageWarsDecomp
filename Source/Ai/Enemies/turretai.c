@@ -22,7 +22,7 @@
  * @param matrix Receives the 4x4 matrix.
  * @param rider Rider whose aim direction is used.
  */
-static inline void alignment_from_rider(f32 *matrix, Rider *rider) {
+static inline void alignment_from_rider(f32 *matrix, struct TurretSetupState *rider) {
     CQuatern q;
     CVector3 aim;
     aim.x = rider->aim.x;
@@ -79,9 +79,9 @@ CQuatern CVector3_GetDirectionRotation2(CVector3 *dir) {
  * @param owner Turret whose transform is written; its navigationTrack MUST be valid.
  * @param rider Rider giving aim direction and heading.
  * @bug With no rotation node (m_RotNode -1) the quaternion takes its sine from owner->heading and its cosine from
- *    rider->heading.
+ *    rider->ai.startYaw.
  */
-void Turret_CalcOrientMtx(struct Owner *owner, Rider *rider) {
+void Turret_CalcOrientMtx(struct Owner *owner, struct TurretSetupState *rider) {
     CQuatern rotation;
     CQuatern combined;
     f32 model[16];
@@ -103,12 +103,12 @@ void Turret_CalcOrientMtx(struct Owner *owner, Rider *rider) {
         rotation.z = 0.0f;
         rotation.w = Math_Cosf(owner->heading * angleScale);
     } else {
-        g_turretAimSine = Gu_Sinf(rider->heading * k_turretHeadingSineScale);
+        g_turretAimSine = Gu_Sinf(rider->ai.startYaw * k_turretHeadingSineScale);
     }
     rotation.x = 0.0f;
     rotation.z = 0.0f;
     rotation.y = g_turretAimSine;
-    rotation.w = Math_Cosf(rider->heading * k_turretHeadingCosineScale);
+    rotation.w = Math_Cosf(rider->ai.startYaw * k_turretHeadingCosineScale);
     MultiplyQuaternions(&combined, &rotation, &owner->orientation);
     MatrixFromQuaternion(&combined, model);
     ScaleMatrixLocal(model, owner->scale.x, owner->scale.y, owner->scale.z);
@@ -148,15 +148,15 @@ unsigned int g_turretUpDirectionLinkerFill[2] = {
  * Slides the turret along its track segment, either shuttling end to end or following a target.
  * @behavior The step limit is length over the length of (radius, rise). Mode 1 eases rider->change toward plus or
  *    minus the limit and reverses past 0 or 1. Mode 2 with a target and nonzero segment angle aims for the target's
- *    local z over radius (else 0), step clamped to the limit. The throttle is clamped to 0..1 and rider->frame is
- *    set to the interpolation from rider->base to the segment end. Other modes only reposition.
+ *    local z over radius (else 0), step clamped to the limit. The throttle is clamped to 0..1 and &rider->ai.desiredPosition is
+ *    set to the interpolation from rider->ai.startPosition to the segment end. Other modes only reposition.
  * @param owner Turret whose track segment is read.
  * @param rider Rider state updated.
  * @param mode 0 hold, 1 shuttle, 2 follow.
  * @param target Player followed in mode 2, may be NULL.
  * @hazard Mode 2 divides by the segment radius without a zero check.
  */
-void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, Player *target) {
+void Turret_Move(struct Owner *owner, struct TurretSetupState *rider, s32 mode, Player *target) {
     CTurretIntelligence *segment;
     f32 throttle;
     f32 limit;
@@ -168,7 +168,7 @@ void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, Player *target) {
     f32 matrix[16];
 
     segment = &((struct NavigationTrack *)owner->track)->segment;
-    throttle = rider->throttle;
+    throttle = rider->ai.moveTime;
     if (segment->m_HorizDist != 0.0f || segment->m_VertDist != 0.0f) {
         limit = segment->m_MoveSpeed / Gu_Sqrtf(segment->m_HorizDist * segment->m_HorizDist + segment->m_VertDist * segment->m_VertDist);
     } else {
@@ -179,25 +179,25 @@ void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, Player *target) {
         break;
     case 1:
         step = limit;
-        if (rider->direction == mode) {
+        if (rider->ai.action == mode) {
             step = -step;
         }
         rider->change = Graphu64_ApproachValue(rider->change, step, 0.25f);
         throttle += rider->change;
-        if (rider->direction == 0) {
+        if (rider->ai.action == 0) {
             if (throttle > 1.0f) {
                 rider->change = 0.0f;
-                rider->direction = mode;
+                rider->ai.action = mode;
             }
         } else if (throttle < 0.0f) {
             rider->change = 0.0f;
-            rider->direction = 0;
+            rider->ai.action = 0;
         }
         break;
     case 2:
         if (target != 0) {
             if (segment->m_HorizDir != 0.0f) {
-                Graphu64_SubtractVectors(&offset, &target->pos, &rider->base);
+                Graphu64_SubtractVectors(&offset, &target->pos, &rider->ai.startPosition);
                 BuildYawMatrix(matrix, -segment->m_HorizDir);
                 Graphu64_TransformPoint(matrix, &offset, &local);
                 goal = local.z / segment->m_HorizDist;
@@ -220,25 +220,25 @@ void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, Player *target) {
     } else if (throttle < 0.0f) {
         throttle = 0.0f;
     }
-    rider->throttle = throttle;
-    position = rider->base;
+    rider->ai.moveTime = throttle;
+    position = rider->ai.startPosition;
     position.x += segment->m_HorizDist * Gu_Sinf(segment->m_HorizDir);
     position.y += segment->m_VertDist;
     position.z += segment->m_HorizDist * Math_Cosf(segment->m_HorizDir);
-    Graphu64_InterpolateVector(rider->frame, throttle, &rider->base, &position);
+    Graphu64_InterpolateVector(&rider->ai.desiredPosition, throttle, &rider->ai.startPosition, &position);
 }
 
 /**
  * Picks the nearest visible enemy player within the turret segment's range.
  * @behavior Walks g_transientPlayerList, skipping the turret's linked player, players with no health and, in team
  *    games, that player's teammates. A candidate needs a clear or self-hitting sweep between half heights. Stores
- *    the winner in rider->target and result->target with result->m_XZDistFrom, or NULL in both targets.
+ *    the winner in ((Player *)rider->ai.sightTarget) and result->target with result->m_XZDistFrom, or NULL in both targets.
  * @param player The turret viewed as a player record; its definition holds the track.
  * @param rider Rider that receives the target.
  * @param result Receives target and distance; distance is not written without a target.
  * @hazard In team games the linked player pointer is dereferenced without a NULL check.
  */
-void AI_DynTurretGetTargetInfo(Player *player, Rider *rider, BarrelTargetInfo *result) {
+void AI_DynTurretGetTargetInfo(Player *player, struct TurretSetupState *rider, BarrelTargetInfo *result) {
     f32 nearest;
     Player *best;
     CTurretIntelligence *segment;
@@ -264,7 +264,7 @@ void AI_DynTurretGetTargetInfo(Player *player, Rider *rider, BarrelTargetInfo *r
                 if (player->actorParts[0].controller != other && other->health != 0) {
                     enemy = 1;
                     if (g_gameSettings.counters.teams != 0) {
-                        enemy = ((Player *)player->actorParts[0].controller)->record->team != other->record->team;
+                        enemy = ((Player *)player->actorParts[0].controller)->profile->team != other->profile->team;
                     }
                 }
                 if (enemy) {
@@ -291,12 +291,12 @@ void AI_DynTurretGetTargetInfo(Player *player, Rider *rider, BarrelTargetInfo *r
         } while (other != 0);
     }
     if (best != 0) {
-        rider->target = best;
+        rider->ai.sightTarget = (LevelActor *)best;
         result->m_XZDistFrom = Gu_Sqrtf(nearest);
         result->target = (LevelActor *)best;
     } else {
         result->target = 0;
-        rider->target = 0;
+        rider->ai.sightTarget = (LevelActor *)0;
     }
 }
 
@@ -349,7 +349,7 @@ struct Owner;
  * @behavior Object 1035 uses Barrel_UpdateTrackGoals, 1036 AI_DynTurretGetTargetInfo. For a target within
  *    m_SightRadius it computes elevation and heading error in the mount's frame at half heights, clamps the turn
  *    when limit is under 2 pi and calls Turret_Move with the visible motion type; otherwise it turns back to
- *    rider->heading and level with the other type. It starts looping sound 3135 while
+ *    rider->ai.startYaw and level with the other type. It starts looping sound 3135 while
  *    turning and stops it when settled, applies Barrel_ApplyClampedTurn and eases rider->speed (the elevation)
  *    toward the target value.
  * @param actor Turret actor.
@@ -357,7 +357,7 @@ struct Owner;
  * @return 1 when the target is within range and half of m_FireAngle on either side, otherwise 0.
  * @hazard For other object ids the target distance is read without having been set here.
  */
-s32 Turret_TrackTarget(NavActor *actor, Rider *riderState) {
+s32 Turret_TrackTarget(NavActor *actor, struct TurretSetupState *riderState) {
     NavWork work;
     Player *target;
     f32 heightScale;
@@ -374,7 +374,7 @@ s32 Turret_TrackTarget(NavActor *actor, Rider *riderState) {
 
     inFireCone = 0;
     turret = &(*(struct NavigationTrack * *)&actor->player.definition)->segment;
-    work.heading = actor->player.heading - riderState->heading;
+    work.heading = actor->player.heading - riderState->ai.startYaw;
     Graphu64_WrapPeriodicValue(&work.heading);
     actorKind = actor->player.objectId;
     switch (actorKind) {                              /* irregular */
@@ -385,7 +385,7 @@ s32 Turret_TrackTarget(NavActor *actor, Rider *riderState) {
         AI_DynTurretGetTargetInfo(&actor->player, riderState, &work.result.targetInfo);
         break;
     }
-    target = riderState->target;
+    target = ((Player *)riderState->ai.sightTarget);
     if ((target != NULL) && (work.result.targetInfo.m_XZDistFrom <= turret->m_SightRadius)) {
         heightScale = k_turretAimHeightScale;
         work.origin.v = actor->player.pos;
@@ -804,7 +804,7 @@ int AI_DynTurretOpposingPlayer(Player *self, int trackerState, Player *target) {
     if (linked == target || target->health == 0) {
         return 0;
     }
-    if (g_gameSettings.counters.teams != 0) { if (linked->record->team == target->record->team) { return 0; } } return 1;
+    if (g_gameSettings.counters.teams != 0) { if (linked->profile->team == target->profile->team) { return 0; } } return 1;
 }
 
 /**
@@ -816,7 +816,7 @@ int AI_DynTurretOpposingPlayer(Player *self, int trackerState, Player *target) {
  * @param other Target player.
  * @return 1 when nothing or other is hit, otherwise 0.
  */
-s32 AI_DynTurretCanSeePlayer(Player *player, Rider *rider, Player *other) {
+s32 AI_DynTurretCanSeePlayer(Player *player, struct TurretSetupState *rider, Player *other) {
     CVector3 from;
     CVector3 to;
     f32 lift;

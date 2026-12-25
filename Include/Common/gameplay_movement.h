@@ -34,8 +34,12 @@ struct Shared_StateInfo {
     void (*enter)(void *, void *);
     /** Frame handler. @behavior MUST run each frame in the state, unless null. */
     void (*update)(void *, void *);
-    /** Flag word of the state. @behavior Movement MAY change its bits. */
-    s32 *flags;
+    union {
+        /** Flag word of the state. @behavior Movement MAY change its bits. */
+        s32 *flags;
+        /** Flag word seen as the action physics it starts. @behavior MUST alias flags. */
+        struct PlayerActionPhysics *physics;
+    };
     /** Sequence flags of the state. @behavior MUST be loaded when the state is entered. */
     s32 sequenceFlags;
     /** Animation of the state. @behavior Zero MUST keep the current animation. */

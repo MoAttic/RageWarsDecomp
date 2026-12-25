@@ -8,7 +8,7 @@ typedef struct MultiplayerAvailabilityItem MultiplayerAvailabilityItem;
 
 struct Arg1Struct;
 struct ControllerPakDialogContext;
-struct PakMenuSlot;
+struct ControllerProfile;
 
 /**
  * Menu whose player and fade values drive the item availability icons.

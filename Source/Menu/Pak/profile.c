@@ -17,14 +17,14 @@
 /**
  * Returns the controller channel that the pak menu currently operates on.
  * @param record Pak menu. When no scanned channel is in use, record and record->owner MUST be valid.
- * @return g_introSelectedItem when g_pakUseScannedChannel is nonzero, otherwise record->owner->controllerPort.
+ * @return g_introSelectedItem when g_pakUseScannedChannel is nonzero, otherwise record->owner->port.
  * @behavior Reads g_pakUseScannedChannel and g_introSelectedItem; changes nothing.
  */
 static inline s32 Pak_GetMenuChannel_profile(struct Shared_PakMenu *record) {
     if (g_pakUseScannedChannel != 0) {
         return g_introSelectedItem;
     }
-    return record->owner->controllerPort;
+    return record->owner->port;
 }
 
 /**
@@ -695,7 +695,7 @@ s32 Pak_SelectOperationDescription(struct MenuBuildEntry *field) {
  * @param field Row whose text is set. MUST be valid.
  * @param pThis Pak menu. When g_pakUseScannedChannel is zero, it and its owner MUST be valid.
  * @return Always 0.
- * @behavior The channel is g_introSelectedItem if g_pakUseScannedChannel is set, else the owner's controllerPort.
+ * @behavior The channel is g_introSelectedItem if g_pakUseScannedChannel is set, else the owner's port.
  * With g_pakAlternateNameSelected set, shows g_pakAlternateChannelLabelTexts; otherwise selects the channel label
  * and writes channel + 1 over the last two characters of its line for g_gameSettings.language.
  * @note The number is written into the shared label text in place.
@@ -707,7 +707,7 @@ s32 Pak_FormatOperationChannelLabel(struct Field *field, Shared_PakMenu *pThis) 
     if (g_pakUseScannedChannel != 0) {
         value = g_introSelectedItem;
     } else {
-        value = pThis->owner->controllerPort;
+        value = pThis->owner->port;
     }
     if (g_pakAlternateNameSelected != 0) {
         field->text = g_pakAlternateChannelLabelTexts;
@@ -728,7 +728,7 @@ s32 Pak_FormatOperationChannelLabel(struct Field *field, Shared_PakMenu *pThis) 
  * @param field Row whose text is set. MUST be valid.
  * @param holder Pak menu. When g_pakUseScannedChannel is zero, it and its owner MUST be valid.
  * @return Always 0.
- * @behavior The channel is g_introSelectedItem if g_pakUseScannedChannel is set, else the owner's controllerPort.
+ * @behavior The channel is g_introSelectedItem if g_pakUseScannedChannel is set, else the owner's port.
  * With g_pakAlternateNameSelected set, shows g_pakAlternateChannelLabelTexts; otherwise selects the channel label
  * and writes channel + 1 over the last two characters of its line.
  * @note The number is written into the shared label text in place.
@@ -745,7 +745,7 @@ s32 Pak_FormatOperationChannelLabel(LayeredText *field, struct Shared_PakMenu *h
     if (g_pakUseScannedChannel != 0) {
         value = g_introSelectedItem;
     } else {
-        value = holder->owner->controllerPort;
+        value = holder->owner->port;
     }
     if (g_pakAlternateNameSelected != 0) {
         field->text = g_pakAlternateChannelLabelTexts;

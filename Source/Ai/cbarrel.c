@@ -465,8 +465,8 @@ void Cbarrel_ResolveTrackGoal(LevelActor *actor, Tracker *tracker, s32 boost, Ba
             kind = 7;
         } else if (g_world.visibilityEnabled != 0) {
             kind = 0;
-        } else if (((target->flags & 0x300000) && ((Controller *)target->controller)->owner == actor &&
-                    ((Controller *)target->controller)->state == 2) ||
+        } else if (((target->flags & 0x300000) && ((Player *)target->controller)->controllerOwner == actor &&
+                    ((Player *)target->controller)->controllerMode == 2) ||
                    ((actor->renderFlags & 2) && actor->type != 202)) {
             kind = 1;
         } else {
@@ -594,8 +594,8 @@ static inline s32 Barrel_ClassifyAnchorTarget(LevelActor *self, Tracker *ctx, Le
         return 7;
     }
     if (g_world.visibilityEnabled == 0) {
-        if ((target->flags & 0x300000) && ((Controller *)target->controller)->owner == self
-            && ((Controller *)target->controller)->state == 2) {
+        if ((target->flags & 0x300000) && ((Player *)target->controller)->controllerOwner == self
+            && ((Player *)target->controller)->controllerMode == 2) {
             return 1;
         }
         if ((self->renderFlags & 2) && self->type != 202) {
@@ -813,7 +813,7 @@ s32 Barrel_GetFacingSide(LevelActor *self, void *trackerState, LevelActor *targe
     CVector3 forward;
     CVector3 from;
     CVector3 to;
-    struct Controller *controller;
+    Player *controller;
     f32 low;
     f32 high;
     f32 angle;
@@ -823,10 +823,10 @@ s32 Barrel_GetFacingSide(LevelActor *self, void *trackerState, LevelActor *targe
     }
     if (target->flags & 0x300000) {
         controller = target->controller;
-        if (Player_HasAmmoForMode(controller, controller->currentWeapon) <= 0) {
+        if (Player_HasAmmoForMode(controller, controller->selectedAction) <= 0) {
             return 0;
         }
-        if (!(controller->buttons & 0x2000)) {
+        if (!(controller->inputFlags & 0x2000)) {
             return 0;
         }
     } else {

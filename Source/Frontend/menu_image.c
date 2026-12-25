@@ -15,7 +15,7 @@
  */
 void Frontend_ResetEquipmentFromCharacter(void) {
     Shared_PlayerSettingsRecord *record;
-    struct Model *model;
+    struct Character *model;
     s32 id;
     s32 i;
     s32 player;
@@ -28,7 +28,7 @@ void Frontend_ResetEquipmentFromCharacter(void) {
         if (record->enabled == 1) {
             model = Scene_FindActorDefinition(&g_world, 11, record->character);
             for (i = 0; i < 8; i++) {
-                id = model->slots[i];
+                id = model->loadout[i];
                 if (id >= 1219) {
                     record->weapons[id - 1219] = 1;
                 }

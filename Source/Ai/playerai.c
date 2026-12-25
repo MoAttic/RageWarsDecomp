@@ -791,7 +791,7 @@ void Player_DrawPlayerBodyAndWeapon(LevelActor *actor, s32 animationContext, Dra
         if (player->computer) g_menuModelFillColor[3] = 70.0f;
         else g_menuModelFillColor[3] = (u8)player->camera->fadeState;
         g_menuModelFillColor[4] = 128.0f;
-        { CGameStatus *counters = &g_gameSettings.counters; if (counters->m_bFragTagOn && player->record->fragTagEnabled) actor->team = (u8)counters->m_nFragTagSkin;
+        { CGameStatus *counters = &g_gameSettings.counters; if (counters->m_bFragTagOn && player->profile->bonus) actor->team = (u8)counters->m_nFragTagSkin;
         else actor->team = (u8)actor->definition->first; }
         Geometry_DrawActorModelParts(context->model, player, actor->animationMatrices, 1,
                        &actor->lighting[g_lightingBufferIndex], 0, actor->renderPass);
@@ -799,7 +799,7 @@ void Player_DrawPlayerBodyAndWeapon(LevelActor *actor, s32 animationContext, Dra
         if (temporaryFlag) player->flags &= ~0x8000;
         if ((u32)(player->state - 17) < 2) return;
     if (player->state == 15) return;
-    if (player->record->fragTagEnabled && g_frontendScreenStatus.modes.tag) return;
+    if (player->profile->bonus && g_frontendScreenStatus.modes.tag) return;
     if (player->health == 0) return;
     if (player->objectId == g_fragTagModelId) return;
     if (player->flags & 0x20) return;
@@ -809,14 +809,14 @@ void Player_DrawPlayerBodyAndWeapon(LevelActor *actor, s32 animationContext, Dra
         goto weapon;
     } else {
         if (g_frontendScreenStatus.settings.local) {
-            if (player->record->fragTagEnabled && g_frontendScreenStatus.modes.tag && player->health == 0) return;
+            if (player->profile->bonus && g_frontendScreenStatus.modes.tag && player->health == 0) return;
             if (g_frontendScreenStatus.settings.local && (player->overkill || player->objectId == g_playerDeathEffectModelIds[0]) &&
                 player->health == 0) return;
         }
         if (player->flags & 0x20) Player_DrawTintedPlayer(actor, animationContext, context);
         else {
             { CGameStatus *counters = &g_gameSettings.counters;
-            if (counters->m_bFragTagOn && player->record->fragTagEnabled) actor->team = (u8)counters->m_nFragTagSkin;
+            if (counters->m_bFragTagOn && player->profile->bonus) actor->team = (u8)counters->m_nFragTagSkin;
             else actor->team = (u8)actor->definition->first; }
             Geometry_DrawActorModelParts(context->model, player, actor->animationMatrices, 1,
                            &actor->lighting[g_lightingBufferIndex], 0, actor->renderPass);
@@ -829,7 +829,7 @@ void Player_DrawPlayerBodyAndWeapon(LevelActor *actor, s32 animationContext, Dra
     }
     if ((u32)(player->state - 17) < 2) return;
     if (player->state == 15) return;
-    if (player->record->fragTagEnabled && g_frontendScreenStatus.modes.tag) return;
+    if (player->profile->bonus && g_frontendScreenStatus.modes.tag) return;
     if (player->health == 0) return;
     if (player->objectId == g_fragTagModelId) return;
     if (player->flags & 0x20) return;
@@ -2135,12 +2135,12 @@ void Playerai_UpdateRoundLimits(PlayerWorldActorTables *world) {
             special = 0;
             for (i = 0; i < 8; i++) {
                 player = player_at(world, i);
-                if (player != 0 && player->record->display != 0) {
+                if (player != 0 && player->profile->enabled != 0) {
                     active++;
                     if (player->health == 0) {
                         out++;
                     }
-                    if (player->record->characterId == 14) {
+                    if (player->profile->character == 14) {
                         special = 1;
                     }
                 }
@@ -2322,7 +2322,7 @@ void Playerai_DrawPlayerModelsForCamera(Shared_MenuData *game, s32 view) {
     match = g_gameSession.match.rules;
     team = -1;
     if (match->teams != 0 || match->teamRule != 0) {
-        team = ((struct Player *) Gsky_FindScreenMessage(view))->record->team;
+        team = ((struct Player *) Gsky_FindScreenMessage(view))->profile->team;
     }
     Geometry_BeginModelBatch();
     for (player = game->transientPlayers; player != 0; player = ((Player *)(player))->next) {
@@ -2347,7 +2347,7 @@ void Playerai_DrawPlayerModelsForCamera(Shared_MenuData *game, s32 view) {
                 (char *)&((Player *)player)->actorParts[1].behaviorFlags);
         }
         if ((g_gameSession.match.rules->teams != 0 || g_gameSession.match.rules->teamRule != 0)
-            && ((struct Record *) ((Player *) player)->profile)->team == team && Gsky_FindScreenMessage(view) != player) {
+            && ((AiProfile *) ((Player *) player)->profile)->team == team && Gsky_FindScreenMessage(view) != player) {
             Playerai_DrawAimMarker(player);
         }
     }

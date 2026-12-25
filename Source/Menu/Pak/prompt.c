@@ -42,13 +42,13 @@ s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuPakConfirmProfileOrDeleteNot
 
     s32 ch;
     Player *player;
-    PakStatusProfile *profile;
+    AiProfile *profile;
     s32 i;
 
     if (g_pakUseScannedChannel != 0) {
         ch = g_introSelectedItem;
     } else {
-        ch = menu->slot->controllerPort;
+        ch = menu->slot->port;
     }
     if (Snapshot_CheckStatusPrompt(menu, ch, 0) != 0) {
         g_pakMenuPromptAccepted = 1;
@@ -58,11 +58,11 @@ s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuPakConfirmProfileOrDeleteNot
         player = Playerai_FindPlayerByController(&g_playerViewRenderContext, menu->slot);
         menu->player = player;
         profile = player->profile5D8B;
-        profile->flags = g_controllerPakPreviewProfileFlags[0];
-        profile->words[0] = g_pakControllerRecord.values[0];
-        profile->words[1] = g_pakProfileSavedFirstWord[0];
-        profile->words[2] = g_pakProfileSavedSecondWord[0];
-        profile->words[3] = g_pakProfileSavedThirdWord[0];
+        profile->character = g_controllerPakPreviewProfileFlags[0];
+        profile->roundTotals[0] = g_pakControllerRecord.values[0];
+        profile->roundTotals[1] = g_pakProfileSavedFirstWord[0];
+        profile->roundTotals[2] = g_pakProfileSavedSecondWord[0];
+        profile->roundTotals[3] = g_pakProfileSavedThirdWord[0];
         for (i = 0; i < 8; i++) {
             profile->name[i] = g_controllerPakPreviewProfileName[i];
         }
@@ -108,7 +108,7 @@ s32 Pak_ClosePromptByKind(void *owner, PakPromptContext *menu) {
             if (g_pakUseScannedChannel != 0) {
                 ch = g_introSelectedItem;
             } else {
-                ch = menu->slot->controllerPort;
+                ch = menu->slot->port;
             }
             Control_DisableControllerPak(ch);
             Scene_SetSelection(&g_world, menu->player->model, 2);
@@ -120,7 +120,7 @@ s32 Pak_ClosePromptByKind(void *owner, PakPromptContext *menu) {
     if (g_pakUseScannedChannel != 0) {
         ch = g_introSelectedItem;
     } else {
-        ch = menu->slot->controllerPort;
+        ch = menu->slot->port;
     }
     if (g_controllerPakPromptKind == 5) {
         Control_DisableControllerPak(ch);
@@ -177,7 +177,7 @@ s32 Pak_ConfirmPendingOperation(void *owner, PakPromptContext *menu, void *arg) 
             if (g_pakUseScannedChannel != 0) {
                 ch = g_introSelectedItem;
             } else {
-                ch = menu->slot->controllerPort;
+                ch = menu->slot->port;
             }
             if (Snapshot_CheckStatusPrompt(menu, ch, 1) != 0) {
                 g_pakMenuPromptAccepted = 1;
@@ -195,7 +195,7 @@ s32 Pak_ConfirmPendingOperation(void *owner, PakPromptContext *menu, void *arg) 
             if (g_pakUseScannedChannel != 0) {
                 ch = g_introSelectedItem;
             } else {
-                ch = menu->slot->controllerPort;
+                ch = menu->slot->port;
             }
             if (Snapshot_CheckStatusPrompt(menu, ch, 1) != 0) {
                 g_pakMenuPromptAccepted = 1;
@@ -213,7 +213,7 @@ s32 Pak_ConfirmPendingOperation(void *owner, PakPromptContext *menu, void *arg) 
             if (g_pakUseScannedChannel != 0) {
                 ch = g_introSelectedItem;
             } else {
-                ch = menu->slot->controllerPort;
+                ch = menu->slot->port;
             }
             if (Snapshot_CheckStatusPrompt(menu, ch, 1) != 0) {
                 g_pakMenuPromptAccepted = 1;

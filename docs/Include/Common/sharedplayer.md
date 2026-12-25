@@ -32,42 +32,6 @@ Behavior:
 
 - Single integer counter reporting a memory usage value.
 
-### struct Settings
-
-```c
-struct Settings
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of the settings block exposing the two option flags at offsets 0x78 and 0x80.
-
-### struct Held
-
-```c
-struct Held
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a held actor exposing its type byte, flag word at 0x100 and option word at 0x122C.
-
-### struct Model
-
-```c
-struct Model
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a model definition exposing its class, flag word, eight slot entries and weapon height.
-
 ### struct Shared_Quad
 
 ```c
@@ -79,30 +43,6 @@ No docblock yet.
 Behavior:
 
 - Four-word value read either as integer transport words or as quaternion float coefficients.
-
-### struct Mount
-
-```c
-struct Mount
-```
-
-No docblock yet.
-
-Behavior:
-
-- Holds a mount's embedded animation record and its current animation selector.
-
-### struct Rider
-
-```c
-struct Rider
-```
-
-No docblock yet.
-
-Behavior:
-
-- Rider state with facing direction, frame record, throttle, target player, heading, base position, speed, change value and aim direction.
 
 ### struct Profile
 
@@ -128,78 +68,6 @@ Behavior:
 
 - Sixteen-float transform matrix stored as a flat array.
 
-### struct Controls
-
-```c
-struct Controls
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a player control record exposing the control mode, team and active flag.
-
-### struct Shared_Emitter
-
-```c
-struct Shared_Emitter
-```
-
-No docblock yet.
-
-Behavior:
-
-- Emitter record with a world position, owning model pointer, quaternion rotation and yaw angle.
-
-### struct Shared_Effect
-
-```c
-struct Shared_Effect
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of an effect record exposing its state word at offset 0xB4.
-
-### struct Record
-
-```c
-struct Record
-```
-
-No docblock yet.
-
-Behavior:
-
-- Per-player match record exposing character id, frag tag enable, team, difficulty and display fields.
-
-### struct Shared_Body
-
-```c
-struct Shared_Body
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a physics body exposing its kind code and ceiling height.
-
-### struct Shared_Input
-
-```c
-struct Shared_Input
-```
-
-No docblock yet.
-
-Behavior:
-
-- Input record with transport words, a shadow pointer and the held and pressed button masks.
-
 ### struct Shared_Slot
 
 ```c
@@ -211,42 +79,6 @@ No docblock yet.
 Behavior:
 
 - Powerup slot with an owned flag and an action id where -1 marks the slot free.
-
-### struct Body
-
-```c
-struct Body
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a body record exposing its speed value at offset 0x24.
-
-### struct Controller
-
-```c
-struct Controller
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player controller state with raw buttons, current weapon, button mask, state code and owning actor.
-
-### struct Ctrl
-
-```c
-struct Ctrl
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a control record exposing one flag byte at offset 0x8F.
 
 ### struct PlayerActionPhysics
 
@@ -260,30 +92,6 @@ Behavior:
 
 - Action-resource physics header carrying the player movement gravity, independent of allocated ribbon segments.
 
-### struct Mode
-
-```c
-struct Mode
-```
-
-No docblock yet.
-
-Behavior:
-
-- Movement mode record that points to the action physics used by the player.
-
-### struct StateInfo
-
-```c
-struct StateInfo
-```
-
-No docblock yet.
-
-Behavior:
-
-- State table entry with an enter callback, a timer and a state parameter.
-
 ### struct Character
 
 ```c
@@ -294,43 +102,7 @@ No docblock yet.
 
 Behavior:
 
-- Character definition record. Holds the resource flag bits, the model scale and the per ammo type maximum counts.
-
-### struct PakStatusProfile
-
-```c
-struct PakStatusProfile
-```
-
-No docblock yet.
-
-Behavior:
-
-- Controller Pak status profile with four word values, a flag byte and an eight byte name.
-
-### struct ActorEmitterSource
-
-```c
-struct ActorEmitterSource
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of an actor used as an emitter source exposing its kind byte and flag word.
-
-### struct PakMenuSlot
-
-```c
-struct PakMenuSlot
-```
-
-No docblock yet.
-
-Behavior:
-
-- Controller Pak menu slot with its controller port and the input flags used for selection.
+- Character definition record behind a player's definition pointer: the common actor header, health and AI tuning, the starting items, preferred weapon slots, collision height, model scale and ammo capacities.
 
 ### struct Saved
 
@@ -343,18 +115,6 @@ No docblock yet.
 Behavior:
 
 - Saved status record with four word values, a flag, eight bytes and a checksum over the preceding 20 bytes.
-
-### struct PlayerSavedProfileOwner
-
-```c
-struct PlayerSavedProfileOwner
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a player owning a saved Controller Pak status profile pointer at offset 0x5D8.
 
 ## Functions
 

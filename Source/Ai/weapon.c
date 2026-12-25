@@ -533,7 +533,7 @@ void Weapon_AdvanceSpinAndTriggerMode(Player *actor, WeaponFireState *attack) {
     f32 spinStep;
     f32 feedbackSpinStep;
     void *value;
-    Controller *controller;
+    ControllerProfile *controller;
 
     value = actor->actorParts[0].controller;
     attack->spinStep += (attack->spin * g_frameElapsedTime) * 2.0f;
@@ -544,12 +544,12 @@ void Weapon_AdvanceSpinAndTriggerMode(Player *actor, WeaponFireState *attack) {
               : g_weaponSpinFeedbackConstants[0] < (spinStep * g_weaponSpinPositiveFeedbackScale))) {
         feedbackSpinStep = attack->spin;
         if (feedbackSpinStep < 0.0f) {
-            controller->spinRate = (f32) (-feedbackSpinStep * g_weaponSpinFeedbackConstants[1]);
+            controller->effectPool.baseLevel = (f32) (-feedbackSpinStep * g_weaponSpinFeedbackConstants[1]);
         } else {
-            controller->spinRate = (f32) (feedbackSpinStep * g_weaponSpinPositiveOutputScale);
+            controller->effectPool.baseLevel = (f32) (feedbackSpinStep * g_weaponSpinPositiveOutputScale);
         }
     } else {
-        controller->spinRate = (f32) g_weaponSpinClampedFeedback;
+        controller->effectPool.baseLevel = (f32) g_weaponSpinClampedFeedback;
     }
 
     if (attack->triggerMode != 0) {
@@ -791,7 +791,7 @@ void Weapon_UpdateSpecialFireAndAmmo(void *weaponActor, void *attack) {
     value = g_weaponActionRecords[idx].action;
 
     if (((Player *)(actor))->cooldown <= 0.0f) {
-        if ((((struct Ctrl *) ((Player *) actor)->profile)->flag == 0 ||
+        if ((((Player *) actor)->profile->bonus == 0 ||
              g_gameSettings.counters.m_bFragTagOn == 0) &&
             (((Player *)(actor))->inputFlags & 0x4000)) {
             Player_ReleasePlayerParticleEmitters(actor);
@@ -865,7 +865,7 @@ void Weapon_EaseSpinAndUpdateFeedback(Player *actor, void *fireState) {
     f32 spinStep;
     f32 feedbackSpinStep;
     void *value;
-    Controller *controller;
+    ControllerProfile *controller;
 
     value = actor->actorParts[0].controller;
     if (((WeaponFireState *)(fireState))->variant == 5) {
@@ -880,13 +880,13 @@ void Weapon_EaseSpinAndUpdateFeedback(Player *actor, void *fireState) {
               : g_weaponEasedSpinFeedbackConstants[0] < (spinStep * g_weaponEasedSpinPositiveFeedbackScale))) {
         feedbackSpinStep = ((WeaponFireState *)(fireState))->spin;
         if (feedbackSpinStep < 0.0f) {
-            controller->spinRate = (f32) (-feedbackSpinStep * g_weaponEasedSpinFeedbackConstants[1]);
+            controller->effectPool.baseLevel = (f32) (-feedbackSpinStep * g_weaponEasedSpinFeedbackConstants[1]);
             return;
         }
-        controller->spinRate = (f32) (feedbackSpinStep * g_weaponEasedSpinPositiveOutputScale);
+        controller->effectPool.baseLevel = (f32) (feedbackSpinStep * g_weaponEasedSpinPositiveOutputScale);
         return;
     }
-    controller->spinRate = (f32) g_weaponEasedSpinClampedFeedback;
+    controller->effectPool.baseLevel = (f32) g_weaponEasedSpinClampedFeedback;
 }
 
 /**

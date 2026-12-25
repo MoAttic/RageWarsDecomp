@@ -1476,7 +1476,7 @@ void Results_FillTwoPlayerWeaponRows(void) {
  * @hazard The character definition lookup is not checked for null.
  */
 void Results_FillProfileWeaponRows(void) {
-    struct Model *model;
+    struct Character *model;
     s32 player;
     s32 id;
     s32 row;
@@ -1487,7 +1487,7 @@ void Results_FillProfileWeaponRows(void) {
     model = Scene_FindActorDefinition(&g_world, 11, g_gameSettings.playerSettings[player].character);
     row = 0;
     for (i = 0; i < 8; i++) {
-        id = model->slots[i];
+        id = model->loadout[i];
         if (id >= 1219) {
             id -= 1219;
             if (Player_HasProfileUnlockFlag(&g_localPlayerProfiles[player], id) == 1 && id != 0) {

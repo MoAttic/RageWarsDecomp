@@ -152,7 +152,7 @@ Returns: always 0.
 ### Frontend_DispatchProfileResetEvent
 
 ```c
-s32 Frontend_DispatchProfileResetEvent(Shared_Body *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
+s32 Frontend_DispatchProfileResetEvent(MenuWidget *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
 Routes a profile reset screen event to the first table handler that matches it.

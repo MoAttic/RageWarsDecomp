@@ -57,7 +57,7 @@ extern char *g_pakProfileGameNameFixed;
 
 extern s32 g_pakProbeRequested;
 
-struct PlayerSavedProfileOwner;
+struct Player;
 
 struct PakStatusPakSaveMenu;
 struct PakNotesMenu;

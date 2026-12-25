@@ -362,16 +362,16 @@ void Achieve_ApplyProfileWeaponUnlocks(struct Player *player) {
     s32 unlockAvailable;
     s32 i;
     struct Shared_PlayerSettingsRecord *profile;
-    struct Model *model;
+    struct Character *model;
     s32 profileByteOffset;
     profile = player->settingsRecord;
     if (profile->locked != 1) {
         i = 0;
         if (profile->enabled != 0) {
-            model = (struct Model *)player->definition;
+            model = (struct Character *)player->definition;
             profileByteOffset = (s8)profile->slot * 400;
                         do {
-                item = model->slots[i];
+                item = model->loadout[i];
                 if (item >= 1219) {
                     item = item - 1219;
                     unlockAvailable = Player_HasProfileUnlockFlag(profileByteOffset + g_localPlayerProfiles->name, item);

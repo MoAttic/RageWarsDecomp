@@ -153,7 +153,7 @@ struct EffectSlot;
 struct MenuWidget;
 struct ListScreenItem;
 struct MenuWidget;
-struct PakMenuSlot;
+struct ControllerProfile;
 struct PakNotesMenuItem;
 struct PatrolBot;
 struct PatrolPlayer;
@@ -3280,7 +3280,7 @@ struct SoundDescriptor {
     u16 flags; /* 0x06: pan and sound flags */
     s16 pitchPresetId;
     s16 preset; /* 0x0A */
-    s16 reservedHalf;
+    s16 envelopePresetId; /* 0x0C: -1 keeps no envelope preset */
     s8 pitch; /* 0x0E */
     s8 envelopeFlag;
     s16 yaw; /* 0x10 */
@@ -3497,7 +3497,7 @@ struct Piece {
     s32 relocatedOffset38;
 };
 struct PieceGroup;
-struct PakMenuSlot;
+struct ControllerProfile;
 struct EffectEventsSpawnAttachedEffect;
 struct HudCue;
 /**
@@ -3696,7 +3696,7 @@ struct PakNotesMenu {
     char pad0[0xC];
     struct PakNotesMenuItem *items;
     char pad10[0x10];
-    struct PakMenuSlot *owner;
+    struct ControllerProfile *owner;
 };
 struct PakStatusPakSaveMenu;
 /**
@@ -3707,7 +3707,7 @@ struct PakStatusPakSaveMenu {
     char *text;
     char pad18[4];
     struct Player *player;
-    struct PakMenuSlot *slot;
+    struct ControllerProfile *slot;
 };
 struct VoiceVolumeParameters;
 /**
@@ -3850,67 +3850,36 @@ struct Selection {
     s32 matches;
 };
 struct Record;
-struct Body;
 struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
 struct Profile;
 struct Record;
-struct Rider;
-struct Shared_Body;
+struct TurretSetupState;
 struct Shared_Hud;
 struct Shared_Model;
 struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
-struct StateInfo;
 struct GameplayCamera;
-struct Body;
 struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
 struct Profile;
 struct Record;
-struct Rider;
-struct Settings;
-struct Shared_Body;
+struct TurretSetupState;
 struct Shared_Hud;
 struct Shared_Model;
 struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
-struct StateInfo;
 struct TeamInfo;
 struct GameplayCamera;
-struct Body;
 struct Character;
-struct Controller;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
 struct Profile;
 struct Record;
-struct Rider;
-struct Settings;
-struct Shared_Body;
+struct TurretSetupState;
 struct Shared_Hud;
 struct Shared_Model;
 struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
-struct StateInfo;
 struct TeamInfo;
 struct GameplayCamera;
 struct Record;
@@ -4129,7 +4098,7 @@ struct TargetSelectionObj {
     char pad104[0x1D8 - 0x104];
     struct TargetSelectionObj *owner;
     char pad1DC[0x5D8 - 0x1DC];
-    struct Record *slot;
+    struct AiProfile *profile;
     char pad5DC[0x5E4 - 0x5DC];
     s32 active;
     char pad5E8[0x122C - 0x5E8];
@@ -4251,9 +4220,6 @@ struct SelectedLevelLabelItem {
 struct PlayerMenuResumeActor;
 struct ActorPakEnterPlayerOptions;
 struct Behaviour;
-struct Body;
-struct Controller;
-struct Ctrl;
 struct Descriptor;
 struct ActorActionDescriptor;
 struct Flagged;
@@ -4265,7 +4231,6 @@ struct CROMLevel_t;
 struct LinkTable;
 typedef struct LinkTable LinkTable;
 struct Messages;
-struct Mode;
 struct ObjMenuUpdatePakActionMenu;
 struct ProfileModeSelectionPlayer;
 struct OwnerPakBeginProfileLoad;
@@ -4277,7 +4242,6 @@ struct Shared_ParticleColors;
 struct Shared_ParticleDesc;
 struct Shared_ParticleFade;
 struct SourceWeaponApplyScaledSideYaw;
-struct StateInfo;
 struct TablePakUpdateDialogList;
 typedef struct TablePakUpdateDialogList TablePakUpdateDialogList;
 struct CROMSwoosh_t;

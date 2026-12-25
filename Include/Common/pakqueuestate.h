@@ -1,6 +1,6 @@
 #ifndef COMMON_PAKQUEUESTATE_H
 #define COMMON_PAKQUEUESTATE_H
-struct Shared_Effect;
+struct ControllerProfile;
 struct ControllerProfile;
 #ifndef COMMON_PAKQUEUESTATE_TYPES_H
 #define COMMON_PAKQUEUESTATE_TYPES_H
@@ -38,7 +38,7 @@ extern struct ControllerProfile g_combinedControllerProfile;
 
 extern void Control_RefreshControllerConnection(struct ControllerProfile *profile);
 
-extern int Control_IsStartButtonSet(struct Shared_Effect *effect);
+extern int Control_IsStartButtonSet(struct ControllerProfile *effect);
 
 
 
@@ -53,7 +53,7 @@ extern void Control_ReleasePakLock(void);
 
 
 
-extern int Control_IsButtonBSet(struct Shared_Effect *effect);
+extern int Control_IsButtonBSet(struct ControllerProfile *effect);
 
 extern float g_controllerRumbleUpdateInterval;
 

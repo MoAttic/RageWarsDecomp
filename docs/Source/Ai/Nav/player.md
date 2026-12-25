@@ -484,7 +484,7 @@ Places a stalled computer player again for the round once its stall counter pass
 
 Behavior:
 
-- The limit on resetState is 30, or 900 when g_gameSettings.counters.enabled is set and controls->mode is 12 or 15. Past it, resetState is zeroed and Player_PlacePlayerForRound is called. With counters enabled the call happens only for team 0 when controls->active is 0 or m_nTalsetLives is 3, and for other teams only in mode 12 or 15.
+- The limit on resetState is 30, or 900 when g_gameSettings.counters.enabled is set and the profile's character is 12 or 15. Past it, resetState is zeroed and Player_PlacePlayerForRound is called. With counters enabled the call happens for a profile with enabled clear only when its active byte is 0 or m_nTalsetLives is 3, and for any other profile only when its character is 12 or 15.
 
 Parameters:
 

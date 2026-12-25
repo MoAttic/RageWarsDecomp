@@ -172,7 +172,7 @@ s32 Pak_AdjustModelField(MenuBuildEntry *label, MenuBuildState *menu, s32 third,
     ModelEditRecord *record;
     s32 recordCount;
     fieldValue = 0;
-    if (Control_IsStartPressed((struct Shared_Effect *)menu->input) != 0) {
+    if (Control_IsStartPressed((struct ControllerProfile *)menu->input) != 0) {
         return Menu_TryCreateMenu(label, menu, third);
     }
     player = (Player *)menu->player;
@@ -1125,7 +1125,7 @@ s32 Pak_FormatSoundEffectsVolume(struct Field *field) {
  */
 s32 Pak_SelectMusicPreview(s32 unusedEvent, Shared_PakMenu *pThis) {
     s32 selection = g_menuMusicPreviewSelection;
-    if (pThis->owner->inputFlags & 0x20202) {
+    if (pThis->owner->buttons & 0x20202) {
         selection--;
         if (selection < 0) {
             selection = 22;
@@ -1133,7 +1133,7 @@ s32 Pak_SelectMusicPreview(s32 unusedEvent, Shared_PakMenu *pThis) {
             selection = 11;
         }
     }
-    if (pThis->owner->inputFlags & 0x4D101) {
+    if (pThis->owner->buttons & 0x4D101) {
         selection++;
         if (selection >= 23) {
             selection = 0;

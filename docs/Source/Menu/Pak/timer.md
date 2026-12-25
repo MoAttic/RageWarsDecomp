@@ -252,23 +252,23 @@ Behavior:
 ### Timer_CapturePlayerProfile
 
 ```c
-void Timer_CapturePlayerProfile(struct PlayerSavedProfileOwner *owner);
+void Timer_CapturePlayerProfile(struct Player *owner);
 ```
 
 Stages a player's saved profile settings in the controller record that a pak save writes.
 
 Behavior:
 
-- Copies the flag byte, the four halfwords and the eight name bytes into g_pakControllerRecord and zeroes its three reserved fields. The record's checksum is not updated.
+- Copies the flag byte, the four halfwords and the eight name bytes into g_pakControllerRecord and zeroes its bytes 9 to 11. The record's checksum is not updated.
 
 Parameters:
 
-- `owner`: Player whose settings are captured. owner and owner->settings MUST be valid.
+- `owner`: Player whose settings are captured. owner and owner->profile MUST be valid.
 
 ### Pak_ApplyStagedPlayerProfile
 
 ```c
-void Pak_ApplyStagedPlayerProfile(struct PlayerSavedProfileOwner *owner);
+void Pak_ApplyStagedPlayerProfile(struct Player *owner);
 ```
 
 Applies the profile settings held in the staged controller record to a player.
@@ -279,7 +279,7 @@ Behavior:
 
 Parameters:
 
-- `owner`: Player whose settings are overwritten. owner and owner->settings MUST be valid.
+- `owner`: Player whose settings are overwritten. owner and owner->profile MUST be valid.
 
 ### Pak_RestoreSavedSession
 

@@ -404,7 +404,7 @@ int Player_ResumePlayerFromMenu(int entry, MenuPlayerContext *player) {
     int team;
 
     if (sync->m_bFragTagOn != 0) {
-        team = player->player->record->fragTagEnabled;
+        team = player->player->profile->bonus;
         if (team == 1) {
             sync->m_FragTagMode = team;
         }

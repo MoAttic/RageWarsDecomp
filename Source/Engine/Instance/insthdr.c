@@ -160,10 +160,10 @@ void Insthdr_ResetInstanceRenderIndices(signed char *prop) {
 s32 Insthdr_GetSharedModelFlag20(void *actorStorage)
 {
     struct EffectOwnerObject *object = actorStorage;
-    struct Model *model;
+    ActorDefinitionHeader *model;
     s32 kind;
 
-    model = (struct Model *)object->owner;
+    model = (ActorDefinitionHeader *)object->owner;
     kind = model->kind;
     if ((kind == 1) || (kind == 4)) {
         do { return model->flags & 0x20; } while (0);
@@ -181,10 +181,10 @@ s32 Insthdr_GetSharedModelFlag20(void *actorStorage)
 s32 Insthdr_GetSharedModelFlag40(void *actorStorage)
 {
     struct EffectOwnerObject *object = actorStorage;
-    struct Model *model;
+    ActorDefinitionHeader *model;
     s32 kind;
 
-    model = (struct Model *)object->owner;
+    model = (ActorDefinitionHeader *)object->owner;
     kind = model->kind;
     if ((kind == 1) || (kind == 4)) {
         if (model) {
@@ -248,10 +248,10 @@ int Insthdr_GetModelPropertyFlag2(void *actorStorage) {
 s32 Insthdr_GetSharedModelFlag80(void *actorStorage)
 {
     struct EffectOwnerObject *object = actorStorage;
-    struct Model *model;
+    ActorDefinitionHeader *model;
     s32 kind;
 
-    model = (struct Model *)object->owner;
+    model = (ActorDefinitionHeader *)object->owner;
     kind = model->kind;
     if ((kind == 1) || (kind == 4)) {
         if (model) {
@@ -273,10 +273,10 @@ s32 Insthdr_GetSharedModelFlag80(void *actorStorage)
 s32 Insthdr_GetSharedModelFlag100(void *actorStorage)
 {
     struct EffectOwnerObject *object = actorStorage;
-    struct Model *model;
+    ActorDefinitionHeader *model;
     s32 kind;
 
-    model = (struct Model *)object->owner;
+    model = (ActorDefinitionHeader *)object->owner;
     kind = model->kind;
     if ((kind == 1) || (kind == 4)) {
         do { return model->flags & 0x100; } while (0);
@@ -315,10 +315,10 @@ int Insthdr_GetModelPropertyFlag200(void *actorStorage) {
 s32 Insthdr_HasActorTerritory(void *actorStorage)
 {
     struct EffectOwnerObject *object = actorStorage;
-    struct Model *model;
+    ActorDefinitionHeader *model;
     s32 kind;
 
-    model = (struct Model *)object->owner;
+    model = (ActorDefinitionHeader *)object->owner;
     kind = model->kind;
     if ((kind == 1) || (kind == 4)) {
         if (model) {

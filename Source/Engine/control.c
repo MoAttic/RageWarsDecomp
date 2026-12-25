@@ -433,11 +433,11 @@ Control_StopMotorDe
  * Tests whether START was newly pressed.
  *
  * @behavior Reads bit 0x1000 of the word at 0xB4, the pressed buttons of a controller profile.
- * @param object Controller profile viewed as Shared_Effect.
+ * @param object Controller profile of the player.
  * @return 1 when the bit is set, otherwise 0.
  */
-int Control_IsStartPressed(Shared_Effect *object) {
-    int flags = object->state & 0x1000;
+int Control_IsStartPressed(struct ControllerProfile *object) {
+    int flags = object->pressedButtons & 0x1000;
     return flags != 0;
 }
 
@@ -445,11 +445,11 @@ int Control_IsStartPressed(Shared_Effect *object) {
  * Tests the START press bit; same test as Control_IsStartPressed.
  *
  * @behavior Reads bit 0x1000 of the word at 0xB4, the pressed buttons of a controller profile.
- * @param effect Controller profile viewed as Shared_Effect.
+ * @param effect Controller profile of the player.
  * @return 1 when the bit is set, otherwise 0.
  */
-int Control_IsStartButtonSet(Shared_Effect *effect) {
-    int flag = effect->state & 0x1000;
+int Control_IsStartButtonSet(struct ControllerProfile *effect) {
+    int flag = effect->pressedButtons & 0x1000;
     return flag != 0;
 }
 
@@ -514,11 +514,11 @@ int Control_IsNavDown(ControllerProfile *controllerProfile) {
  * Tests the B press bit.
  *
  * @behavior Reads bit 0x4000 of the word at 0xB4, the pressed buttons of a controller profile.
- * @param effect Controller profile viewed as Shared_Effect.
+ * @param effect Controller profile of the player.
  * @return 1 when the bit is set, otherwise 0.
  */
-int Control_IsButtonBSet(Shared_Effect *effect) {
-    int flag = effect->state & 0x4000;
+int Control_IsButtonBSet(struct ControllerProfile *effect) {
+    int flag = effect->pressedButtons & 0x4000;
     return flag != 0;
 }
 

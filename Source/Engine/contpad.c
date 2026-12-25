@@ -201,7 +201,7 @@ void ContPad_BuildControllerState(ControllerInput *input, Player *player) {
  * @param attributes Address of the controller record the input will read.
  */
 void ContPad_InitControllerInput(struct ControllerInput *input, s32 attributes) {
-    ContPad_ClearControllerInput((struct Shared_Input *)input);
+    ContPad_ClearControllerInput(input);
     input->controller = (struct ControllerProfile *)attributes;
 }
 
@@ -211,20 +211,20 @@ void ContPad_InitControllerInput(struct ControllerInput *input, s32 attributes) 
  * @behavior Zeroes the four axes, the four shaped axes, the held and pressed button masks, both history words and the button state. The controller pointer stays as it was.
  * @param object Controller input record to clear.
  */
-void ContPad_ClearControllerInput(Shared_Input *object) {
-    object->word0 = 0;
-    object->word4 = 0;
-    object->word8 = 0;
-    object->wordC = 0;
-    object->word14 = 0;
-    object->word18 = 0;
-    object->word1C = 0;
-    object->word20 = 0;
-    object->held = 0;
-    object->pressed = 0;
-    object->reservedWord = 0;
-    object->reservedWord1 = 0;
-    object->reservedWord2 = 0;
+void ContPad_ClearControllerInput(ControllerInput *object) {
+    object->turn = 0;
+    object->pitch = 0;
+    object->strafe = 0;
+    object->forward = 0;
+    object->shapedTurn = 0;
+    object->shapedPitch = 0;
+    object->shapedStrafe = 0;
+    object->shapedForward = 0;
+    object->buttons = 0;
+    object->pressedButtons = 0;
+    object->history[0] = 0;
+    object->history[1] = 0;
+    object->buttonState = 0;
 }
 
 /**

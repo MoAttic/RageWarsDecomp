@@ -48,25 +48,14 @@ typedef struct Hook Hook;
 
 
 
-struct Body;
 struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
 struct Profile;
 struct Record;
-struct Settings;
-struct Shared_Body;
 struct Shared_Hud;
 struct Shared_Model;
 struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
-struct StateInfo;
 struct TeamInfo;
 struct GameplayCamera;
 

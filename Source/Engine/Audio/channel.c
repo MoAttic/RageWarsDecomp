@@ -1249,7 +1249,7 @@ void Audio_InitializeVoiceParameters(void *voiceRecord, void *desc, s32 extra) {
     Channel_InitializeVoicePitchMotion(voiceRecord, desc, extra);
     Channel_InitializeVoiceMix(voiceRecord, desc, extra);
     ((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->pan = 64;
-    index = ((struct Shared_Body *)(desc))->kind;
+    index = ((struct SoundDescriptor *)(desc))->envelopePresetId;
     if (index != -1) {
         record = Audio_GetMetadataSectionFiveEntry(((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->context, index);
         ((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->envelope = *(SoundEnvelope *)record;

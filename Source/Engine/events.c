@@ -1010,10 +1010,10 @@ have:
 }
 
 /**
- * Spawns the deflected-hit spark and event clips for an actor when a player has a rider.
+ * Spawns the deflected-hit spark and event clips for an actor when a player has a camera.
  *
- * @behavior Does nothing without target's rider. Otherwise it turns the mirrored direction into the view of the actor's player, spawns effect 233 on the actor above the position (size 3 for kind 5, else 1) and starts group 3 clips in the player's effect pool.
- * @param target Player whose rider gates the effect.
+ * @behavior Does nothing without target's camera. Otherwise it turns the mirrored direction into the view of the actor's player, spawns effect 233 on the actor above the position (size 3 for kind 5, else 1) and starts group 3 clips in the player's effect pool.
+ * @param target Player whose camera gates the effect.
  * @param actor Actor the effect is spawned on.
  * @param position Point of impact.
  * @param direction Direction of the hit.
@@ -1027,7 +1027,7 @@ void Events_SpawnRiderImpactEffect(Player *target, LevelActor *actor, Triple pos
     CQuatern rotation;
     s32 roomIndex;
 
-    if (target->rider == 0) {
+    if (target->camera == 0) {
         return;
     }
     player = (Player *)actor->controller;
@@ -1035,9 +1035,9 @@ void Events_SpawnRiderImpactEffect(Player *target, LevelActor *actor, Triple pos
     v.y = direction.y;
     v.z = direction.z;
     Player_TransformPointByViewOrOwnerMatrix(player, &v);
-    v.x -= player->rider->position.x;
-    v.y -= player->rider->position.y;
-    v.z -= player->rider->position.z;
+    v.x -= player->camera->position.x;
+    v.y -= player->camera->position.y;
+    v.z -= player->camera->position.z;
     rotation = Graphu64_BuildDirectionQuaternion(&v);
     InstHdr_CopyActorPositionAndModel(actor, *(CVector3 *)&position, &point, &roomIndex, 0, 1);
     point = position;
@@ -1370,10 +1370,10 @@ void Events_ApplyFlag400RadialKnockback(s32 source, s32 target, s32 kind, Triple
  * @param emitterPosition Event position.
  * @param emitterParams Clip group and the two values before scaling.
  */
-void Events_StartActorEmitter(ActorEmitterSource *sourceActor, ContextEventsStartActorEmitter *targetContext, s32 eventKind, Triple emitterPosition, ParamsEventsStartActorEmitter emitterParams) {
+void Events_StartActorEmitter(LevelActor *sourceActor, ContextEventsStartActorEmitter *targetContext, s32 eventKind, Triple emitterPosition, ParamsEventsStartActorEmitter emitterParams) {
     void *resource;
 
-    if ((sourceActor->actorKind == 1) && (sourceActor->flags & 0x300000)) {
+    if ((sourceActor->kind == 1) && (sourceActor->flags & 0x300000)) {
         resource = &((ControllerProfile *)targetContext->actor.player->weaponAnimation)->effectPool;
         emitterPosition.x = 0;
         emitterPosition.y = 0;

@@ -153,7 +153,7 @@ int SoundInfo_GetY(SoundDescriptor *object) {
  * @return The signed 16 bit value, sign-extended.
  */
 int SoundInfo_GetReservedHalf(void *soundDescriptor) {
-    return ((SoundDescriptor *)soundDescriptor)->reservedHalf;
+    return ((SoundDescriptor *)soundDescriptor)->envelopePresetId;
 }
 
 #if defined(VERSION_US)

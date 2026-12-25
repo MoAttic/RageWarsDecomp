@@ -21,7 +21,7 @@ No docblock yet.
 ### alignment_from_rider
 
 ```c
-static inline void alignment_from_rider(f32 *matrix, Rider *rider);
+static inline void alignment_from_rider(f32 *matrix, struct TurretSetupState *rider);
 ```
 
 Builds the matrix that tilts straight up onto the rider's aim direction.
@@ -56,10 +56,10 @@ Returns: The rotation quaternion.
 ### Turret_CalcOrientMtx
 
 ```c
-void Turret_CalcOrientMtx(struct Owner *owner, Rider *rider);
+void Turret_CalcOrientMtx(struct Owner *owner, struct TurretSetupState *rider);
 ```
 
-Original bug: With no rotation node (m_RotNode -1) the quaternion takes its sine from owner->heading and its cosine from rider->heading.
+Original bug: With no rotation node (m_RotNode -1) the quaternion takes its sine from owner->heading and its cosine from rider->ai.startYaw.
 
 Builds the turret's world matrix from its mounting direction, heading, scale and position.
 
@@ -75,7 +75,7 @@ Parameters:
 ### Turret_Move
 
 ```c
-void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, Player *target);
+void Turret_Move(struct Owner *owner, struct TurretSetupState *rider, s32 mode, Player *target);
 ```
 
 Pointer hazard: Mode 2 divides by the segment radius without a zero check.
@@ -84,7 +84,7 @@ Slides the turret along its track segment, either shuttling end to end or follow
 
 Behavior:
 
-- The step limit is length over the length of (radius, rise). Mode 1 eases rider->change toward plus or minus the limit and reverses past 0 or 1. Mode 2 with a target and nonzero segment angle aims for the target's local z over radius (else 0), step clamped to the limit. The throttle is clamped to 0..1 and rider->frame is set to the interpolation from rider->base to the segment end. Other modes only reposition.
+- The step limit is length over the length of (radius, rise). Mode 1 eases rider->change toward plus or minus the limit and reverses past 0 or 1. Mode 2 with a target and nonzero segment angle aims for the target's local z over radius (else 0), step clamped to the limit. The throttle is clamped to 0..1 and &rider->ai.desiredPosition is set to the interpolation from rider->ai.startPosition to the segment end. Other modes only reposition.
 
 Parameters:
 
@@ -96,7 +96,7 @@ Parameters:
 ### AI_DynTurretGetTargetInfo
 
 ```c
-void AI_DynTurretGetTargetInfo(Player *player, Rider *rider, BarrelTargetInfo *result);
+void AI_DynTurretGetTargetInfo(Player *player, struct TurretSetupState *rider, BarrelTargetInfo *result);
 ```
 
 Pointer hazard: In team games the linked player pointer is dereferenced without a NULL check.
@@ -105,7 +105,7 @@ Picks the nearest visible enemy player within the turret segment's range.
 
 Behavior:
 
-- Walks g_transientPlayerList, skipping the turret's linked player, players with no health and, in team games, that player's teammates. A candidate needs a clear or self-hitting sweep between half heights. Stores the winner in rider->target and result->target with result->m_XZDistFrom, or NULL in both targets.
+- Walks g_transientPlayerList, skipping the turret's linked player, players with no health and, in team games, that player's teammates. A candidate needs a clear or self-hitting sweep between half heights. Stores the winner in ((Player *)rider->ai.sightTarget) and result->target with result->m_XZDistFrom, or NULL in both targets.
 
 Parameters:
 
@@ -153,7 +153,7 @@ Parameters:
 ### Turret_TrackTarget
 
 ```c
-s32 Turret_TrackTarget(NavActor *actor, Rider *riderState);
+s32 Turret_TrackTarget(NavActor *actor, struct TurretSetupState *riderState);
 ```
 
 Pointer hazard: For other object ids the target distance is read without having been set here.
@@ -162,7 +162,7 @@ Runs one frame of turret aiming: chooses a target, turns and moves toward it and
 
 Behavior:
 
-- Object 1035 uses Barrel_UpdateTrackGoals, 1036 AI_DynTurretGetTargetInfo. For a target within m_SightRadius it computes elevation and heading error in the mount's frame at half heights, clamps the turn when limit is under 2 pi and calls Turret_Move with the visible motion type; otherwise it turns back to rider->heading and level with the other type. It starts looping sound 3135 while turning and stops it when settled, applies Barrel_ApplyClampedTurn and eases rider->speed (the elevation) toward the target value.
+- Object 1035 uses Barrel_UpdateTrackGoals, 1036 AI_DynTurretGetTargetInfo. For a target within m_SightRadius it computes elevation and heading error in the mount's frame at half heights, clamps the turn when limit is under 2 pi and calls Turret_Move with the visible motion type; otherwise it turns back to rider->ai.startYaw and level with the other type. It starts looping sound 3135 while turning and stops it when settled, applies Barrel_ApplyClampedTurn and eases rider->speed (the elevation) toward the target value.
 
 Parameters:
 
@@ -495,7 +495,7 @@ Returns: 1 when the candidate may be attacked, otherwise 0.
 ### AI_DynTurretCanSeePlayer
 
 ```c
-s32 AI_DynTurretCanSeePlayer(Player *player, Rider *rider, Player *other);
+s32 AI_DynTurretCanSeePlayer(Player *player, struct TurretSetupState *rider, Player *other);
 ```
 
 Tests whether the turret has a clear line to a player.

@@ -134,7 +134,7 @@ void Confirming_SetMenuControllerPakEnabled(void *menuStorage, s32 enabled) {
     s32 val;
     PlayerProfileMenuContext *menu = menuStorage;
 
-    val = menu->widget->controllerPort;
+    val = menu->widget->port;
     if (enabled != 0) {
         Control_EnableControllerPak(val);
     } else {

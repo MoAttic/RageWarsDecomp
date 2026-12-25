@@ -3,26 +3,14 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Menu/built_menu.h"
-struct Body;
 struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
-struct PakStatusProfile;
 struct Record;
-struct Rider;
-struct Settings;
-struct Shared_Body;
+struct TurretSetupState;
 struct Shared_Hud;
 struct Shared_Model;
 struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
-struct StateInfo;
 struct TeamInfo;
 struct GameplayCamera;
 

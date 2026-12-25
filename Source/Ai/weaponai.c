@@ -391,7 +391,7 @@ s32 Weaponai_CanStartFiring(void *owner, void *slot) {
     WeaponFireState *weaponSlot = (WeaponFireState *)slot;
     Player *player = ((Player *)owner)->actorParts[0].controller;
     if (weaponSlot->charge > 0.0f || !Player_HasAmmoForMode(player, player->selectedAction)) return 0;
-    if ((player->record->fragTagEnabled == 1 && g_gameSettings.counters.m_bFragTagOn != 0) || player->cooldown > 0.0f || player->locked != 0) return 0;
+    if ((player->profile->bonus == 1 && g_gameSettings.counters.m_bFragTagOn != 0) || player->cooldown > 0.0f || player->locked != 0) return 0;
     switch ((s16)(player->selectedAction - 1)) {
     case 10:
         if (player->inputFlags & 0x4000) return 0;
@@ -608,7 +608,7 @@ void Weapon_UpdateIdleWeaponSelection(LevelActor *levelActor, void *weaponFireSt
     }
     Playerai_EndHeldAlternateFire(actor);
     ((Player *)actor)->idleAnimationState = 0;
-    ((WeaponAnimationState *)((Player *)actor)->weaponAnimation)->controller.spinRate = 0;
+    ((ControllerProfile *)((Player *)actor)->weaponAnimation)->effectPool.baseLevel = 0;
     ((Dest *)weaponFireState)->fireCounter = 0;
 
     audio = &g_gameSettings.counters;
@@ -771,12 +771,12 @@ void Weaponai_UpdateSpinAndAlternateFire(Shared_Actor *actor, WeaponFireState *f
         if (!(fire->spin < 0.0f ? 1.0f < -fire->spin * 1.7904929f
                                                      : 1.0f < fire->spin * 1.7904929f)) {
             if (fire->spin < 0.0f) {
-                ((WeaponAnimationState *)(model))->controller.spinRate = -fire->spin * 1.7904929f;
+                ((ControllerProfile *)(model))->effectPool.baseLevel = -fire->spin * 1.7904929f;
             } else {
-                ((WeaponAnimationState *)(model))->controller.spinRate = fire->spin * 1.7904929f;
+                ((ControllerProfile *)(model))->effectPool.baseLevel = fire->spin * 1.7904929f;
             }
         } else {
-            ((WeaponAnimationState *)(model))->controller.spinRate = 1.0f;
+            ((ControllerProfile *)(model))->effectPool.baseLevel = 1.0f;
         }
         fire->spinStep = fire->spin * g_frameElapsedTime * 2.0f;
         fire->mode = 1;
@@ -934,12 +934,12 @@ void Weaponai_DecaySpinAndActivateEffect(Shared_Actor *actor, WeaponFireState *w
     if (!(weapon->spin < 0.0f ? 1.0f < -weapon->spin * 1.7904929f
                                                    : 1.0f < weapon->spin * 1.7904929f)) {
         if (weapon->spin < 0.0f) {
-            ((WeaponAnimationState *)(model))->controller.spinRate = -weapon->spin * 1.7904929f;
+            ((ControllerProfile *)(model))->effectPool.baseLevel = -weapon->spin * 1.7904929f;
         } else {
-            ((WeaponAnimationState *)(model))->controller.spinRate = weapon->spin * 1.7904929f;
+            ((ControllerProfile *)(model))->effectPool.baseLevel = weapon->spin * 1.7904929f;
         }
     } else {
-        ((WeaponAnimationState *)(model))->controller.spinRate = 1.0f;
+        ((ControllerProfile *)(model))->effectPool.baseLevel = 1.0f;
     }
     if ((((Player *)(player))->inputFlags & 0x4000) && can_fire_Weaponai_DecaySpinAndActivateEffect(player)
             && ((Player *)(player))->ammo[1] > 0) {
@@ -1170,13 +1170,13 @@ void Weaponai_SettleSpinToThirdTurn(Shared_Actor *actor, WeaponFireState *fireSt
               : g_weaponPositiveSpinSpeedLimit < (remainingSpin * g_weaponPositiveSpinSpeedScale))) {
         animationSpin = fireState->spin;
         if (animationSpin < 0.0f) {
-            ((WeaponAnimationState *)weaponAnimation)->controller.spinRate = (f32) (-animationSpin * g_weaponReverseAnimationSpinScale);
+            ((ControllerProfile *)weaponAnimation)->effectPool.baseLevel = (f32) (-animationSpin * g_weaponReverseAnimationSpinScale);
             return;
         }
-        ((WeaponAnimationState *)weaponAnimation)->controller.spinRate = (f32) (animationSpin * g_weaponForwardAnimationSpinScale);
+        ((ControllerProfile *)weaponAnimation)->effectPool.baseLevel = (f32) (animationSpin * g_weaponForwardAnimationSpinScale);
         return;
     }
-    ((WeaponAnimationState *)weaponAnimation)->controller.spinRate = (f32) g_weaponStoppedAnimationSpeed;
+    ((ControllerProfile *)weaponAnimation)->effectPool.baseLevel = (f32) g_weaponStoppedAnimationSpeed;
 }
 
 /* Runs a player's rapid-fire action: when the current action is not allowed a type 2 request drops to type 1
@@ -1885,7 +1885,7 @@ void Weaponai_UpdateAfterAmmoModeChange(LevelActor *levelActor, void *weaponSlot
     }
     Playerai_EndHeldAlternateFire(actor);
     ((Player *)actor)->idleAnimationState = 0;
-    ((WeaponAnimationState *)((Player *)actor)->weaponAnimation)->controller.spinRate = 0;
+    ((ControllerProfile *)((Player *)actor)->weaponAnimation)->effectPool.baseLevel = 0;
     ((Dest *)weaponSlot)->fireCounter = 0;
 
     audio = &g_gameSettings.counters;

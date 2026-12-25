@@ -127,9 +127,9 @@ void Nav_UpdateComputerPlayerStatus(Brain *brain) {
     if (brain->cooldown > 0) {
         brain->cooldown--;
     }
-    if (brain->player->record->display != 0) {
+    if (brain->player->profile->enabled != 0) {
         health = brain->player->health >> 8;
-        kind = brain->player->record->characterId;
+        kind = brain->player->profile->character;
         if (kind == 11) {
             maximum = 400;
         } else if (kind == 12) {
@@ -142,7 +142,7 @@ void Nav_UpdateComputerPlayerStatus(Brain *brain) {
             maximum = Player_GetMaxHealth(brain->player) >> 8;
         }
         meter = (f32)health / (f32)maximum * 100.0f;
-        if (brain->player->record->characterId == 14) {
+        if (brain->player->profile->character == 14) {
             if (meter == 0.0f) {
                 meter = (3 - g_gameSettings.counters.m_nTalsetLives) * 33;
             } else {
@@ -155,7 +155,7 @@ void Nav_UpdateComputerPlayerStatus(Brain *brain) {
         }
         tutorial = &g_gameSettings.counters;
         if (tutorial->enabled != 0) {
-            if (brain->player->record->characterId == 11) {
+            if (brain->player->profile->character == 11) {
                 OnScreen_SetFirstBarTarget((char *)&g_gameSession.hud, (f32)tutorial->m_nBastilleShield);
                 if (tutorial->m_nBastilleTimer > 0) {
                     tutorial->m_nBastilleTimer--;
@@ -169,7 +169,7 @@ void Nav_UpdateComputerPlayerStatus(Brain *brain) {
                     Player_SetPlayerState(brain->player, brain->player, 2);
                 }
             }
-            if (brain->player->record->display == 1) {
+            if (brain->player->profile->enabled == 1) {
                 OnScreen_SetFirstBarTarget((char *)&g_gameSession.hud, meter);
             } else {
                 OnScreen_SetSecondBarTarget((char *)&g_gameSession.hud, meter);
@@ -1130,20 +1130,20 @@ multiply:
 
 /**
  * Places a stalled computer player again for the round once its stall counter passes the limit.
- * @behavior The limit on resetState is 30, or 900 when g_gameSettings.counters.enabled is set and controls->mode
+ * @behavior The limit on resetState is 30, or 900 when g_gameSettings.counters.enabled is set and the profile's character
  *    is 12 or 15. Past it, resetState is zeroed and Player_PlacePlayerForRound is called. With counters enabled
- *    the call happens only for team 0 when controls->active is 0 or m_nTalsetLives is 3, and for other teams only
- *    in mode 12 or 15.
+ *    the call happens for a profile with enabled clear only when its active byte is 0 or m_nTalsetLives is 3,
+ *    and for any other profile only when its character is 12 or 15.
  * @param brain Address of the player pointer, such as a controller. brain and the player MUST be valid.
  */
 void Scaled_HandlePlayerTimeout(Player **brain) {
     s32 limit;
-    Controls *controls;
+    AiProfile *profile;
     CGameStatus *session;
     s8 mode;
 
     if (g_gameSettings.counters.enabled != 0) {
-        mode = (*brain)->controls->mode;
+        mode = (*brain)->profile->character;
         if (mode == 12 || mode == 15) {
             limit = 900;
         } else {
@@ -1158,13 +1158,13 @@ void Scaled_HandlePlayerTimeout(Player **brain) {
             (*brain)->resetState = 0;
         } while (0);
         if (session->enabled != 0) {
-            controls = (*brain)->controls;
-            if (controls->team == 0) {
-                if (controls->active == 0 || session->m_nTalsetLives == 3) {
+            profile = (*brain)->profile;
+            if (profile->enabled == 0) {
+                if (profile->active == 0 || session->m_nTalsetLives == 3) {
                     Player_PlacePlayerForRound(*brain);
                 }
             } else {
-                mode = controls->mode;
+                mode = profile->character;
                 if (mode == 12 || mode == 15) {
                     Player_PlacePlayerForRound(*brain);
                 }

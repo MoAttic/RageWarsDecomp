@@ -68,15 +68,6 @@ typedef struct WeaponMarkerActorContext WeaponMarkerActorContext;
 
 
 
-struct WeaponAnimationState;
-/**
- * A player controller as the barrel spin updates see it.
- * @behavior Spin updates MUST set the feedback rate.
- */
-struct WeaponAnimationState {
-    /** The controller. @behavior Its spin rate MUST follow the held weapon. */
-    Controller controller;
-};
 
 extern float g_alternateAmmoPlayerViewMessageDuration;
 
@@ -98,8 +89,6 @@ extern float g_weaponChargeSpinScale;
 
 extern int g_weaponHandMirrorZ;
 
-struct WeaponAnimationState;
-typedef struct WeaponAnimationState WeaponAnimationState;
 
 
 

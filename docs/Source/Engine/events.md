@@ -716,15 +716,15 @@ Returns: The damage multiplier, 0 beyond reach.
 void Events_SpawnRiderImpactEffect(Player *target, LevelActor *actor, Triple position, CVector3 direction, s32 kind);
 ```
 
-Spawns the deflected-hit spark and event clips for an actor when a player has a rider.
+Spawns the deflected-hit spark and event clips for an actor when a player has a camera.
 
 Behavior:
 
-- Does nothing without target's rider. Otherwise it turns the mirrored direction into the view of the actor's player, spawns effect 233 on the actor above the position (size 3 for kind 5, else 1) and starts group 3 clips in the player's effect pool.
+- Does nothing without target's camera. Otherwise it turns the mirrored direction into the view of the actor's player, spawns effect 233 on the actor above the position (size 3 for kind 5, else 1) and starts group 3 clips in the player's effect pool.
 
 Parameters:
 
-- `target`: Player whose rider gates the effect.
+- `target`: Player whose camera gates the effect.
 - `actor`: Actor the effect is spawned on.
 - `position`: Point of impact.
 - `direction`: Direction of the hit.
@@ -1111,7 +1111,7 @@ Parameters:
 ### Events_StartActorEmitter
 
 ```c
-void Events_StartActorEmitter(ActorEmitterSource *sourceActor, ContextEventsStartActorEmitter *targetContext, s32 eventKind, Triple emitterPosition, ParamsEventsStartActorEmitter emitterParams);
+void Events_StartActorEmitter(LevelActor *sourceActor, ContextEventsStartActorEmitter *targetContext, s32 eventKind, Triple emitterPosition, ParamsEventsStartActorEmitter emitterParams);
 ```
 
 Starts the event clips of a contact for a player's own effect pool or for the world.

@@ -134,7 +134,7 @@ extern f32 g_turretAimSine;
 
 extern float k_turretTurnAngleScale;
 
-struct Rider;
+struct TurretSetupState;
 
 extern void Libsn_InstallDebuggerExceptionHooks(void);
 extern int Libgultra_TrwGetSr(void);

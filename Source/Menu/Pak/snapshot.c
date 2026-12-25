@@ -201,7 +201,7 @@ void Snapshot_MarkSaveNotes(Shared_PakMenu *menu) {
     if (g_pakUseScannedChannel != 0) {
         ch = g_introSelectedItem;
     } else {
-        ch = menu->owner->controllerPort;
+        ch = menu->owner->port;
     }
     for (i = 0; i < 16; i++) {
         result = Note_ReadNoteInfo(ch, i, &exists, name, ext, &size, company, code);
@@ -288,7 +288,7 @@ s32 Snapshot_CheckStatusPrompt(MenuPakBeginProfileLoad *menu, s32 channel, s32 q
     if (g_pakSaveMenuActiveDe) {
         if (g_pakProfileLoadMode_de) {
             if (g_pakUseScannedChannel) slot = g_introSelectedItem;
-            else slot = menu->slot->controllerPort;
+            else slot = menu->slot->port;
             sel = pakPrompt_snapshotCheckstatusprompt(&slot);
         }
     } else if (g_pakProfileLoadActive) {
@@ -333,7 +333,7 @@ s32 Snapshot_CheckStatusPrompt(MenuPakBeginProfileLoad *menu, s32 channel, s32 q
 void Snapshot_BeginProfileSave(Shared_PakMenu *menu) {
     Player *owner = menu->player;
     Player *player;
-    PakStatusProfile *profile;
+    AiProfile *profile;
     s32 channel;
     char *prompt;
     s32 i;
@@ -345,7 +345,7 @@ void Snapshot_BeginProfileSave(Shared_PakMenu *menu) {
     g_pakNoteTitleSelector = 0;
     g_pakMenuPromptAccepted = 0;
     g_pakUseScannedChannel = 0;
-    channel = menu->slot->controllerPort;
+    channel = menu->slot->port;
     player = owner;
     prompt = pakPrompt_snapshotCheckstatusprompt(&channel);
     if (g_pakPlayerMessagePending) {
@@ -356,15 +356,15 @@ void Snapshot_BeginProfileSave(Shared_PakMenu *menu) {
     if (g_pakUseScannedChannel) {
         Note_ProbeStatus(g_introSelectedItem);
     } else {
-        Note_ProbeStatus(menu->slot->controllerPort);
+        Note_ProbeStatus(menu->slot->port);
     }
     if (!Note_GetStatus(channel)) {
-        profile = (PakStatusProfile *)player->profile;
-        g_controllerPakPreviewProfileFlags[0] = profile->flags;
-        g_pakControllerRecord.values[0] = profile->words[0];
-        g_pakProfileSavedFirstWord[0] = profile->words[1];
-        g_pakProfileSavedSecondWord[0] = profile->words[2];
-        g_pakProfileSavedThirdWord[0] = profile->words[3];
+        profile = player->profile;
+        g_controllerPakPreviewProfileFlags[0] = profile->character;
+        g_pakControllerRecord.values[0] = profile->roundTotals[0];
+        g_pakProfileSavedFirstWord[0] = profile->roundTotals[1];
+        g_pakProfileSavedSecondWord[0] = profile->roundTotals[2];
+        g_pakProfileSavedThirdWord[0] = profile->roundTotals[3];
         g_controllerPakPreviewProfilePadAfterFlags = 0;
         g_controllerPakPreviewProfilePadMiddle = 0;
         g_controllerPakPreviewProfilePadBeforeName = 0;
@@ -407,7 +407,7 @@ void Snapshot_BeginProfileLoad(Shared_PakMenu *menu) {
     g_pakMenuPromptAccepted = 0;
     g_pakUseScannedChannel = 0;
     menu->items[20].flags &= ~0x01000000;
-    ch = menu->slot->controllerPort;
+    ch = menu->slot->port;
     if (g_pakPlayerMessagePending != 0) {
         g_pakMenuPromptAccepted = 1;
         Menu_OpenDialog(MESSAGE_LIST_OF(menu->player->camera), g_pakStatusPromptAlternate, menu->player, menu->slot, 0);
@@ -635,7 +635,7 @@ void Snapshot_CheckControllerPak(Shared_PakMenu *menu) {
     error = Note_NeedsIdRepair(g_introSelectedItem);
     if (error == 0) {
         SetN64_CommitSessionInputs((intptr_t) &g_gameSession);
-        if ((menu->slot->inputFlags & 0x1000) && (g_pakStartButtonLatched == 0)) {
+        if ((menu->slot->buttons & 0x1000) && (g_pakStartButtonLatched == 0)) {
             g_pakRequestLatched = 1;
             g_pakStartButtonLatched = 1;
         }
@@ -732,7 +732,7 @@ static __inline__ void pakGetChannel_snapshotCheckeuropeansaveavailability(Share
     if (g_pakUseScannedChannel != 0) {
         *channel = g_introSelectedItem;
     } else {
-        *channel = menu->owner->controllerPort;
+        *channel = menu->owner->port;
     }
 }
 /**
@@ -774,7 +774,7 @@ void Snapshot_BeginSnapshotSave(Shared_PakMenu *menu) {
     if (g_pakUseScannedChannel) {
         Note_ProbeStatus(g_introSelectedItem);
     } else {
-        Note_ProbeStatus(menu->slot->controllerPort);
+        Note_ProbeStatus(menu->slot->port);
     }
     if (!Note_GetStatus(channel)) {
         Snapshot_CreateSaveSnapshot(player);
@@ -818,7 +818,7 @@ void Snapshot_BeginBlockLoad(Shared_PakMenu *menu)
   g_pakProfileLoadMode_de = 0;
   g_pakMenuPromptAccepted = 0;
   g_pakUseScannedChannel = 0;
-  ch = menu->slot->controllerPort;
+  ch = menu->slot->port;
   if (g_pakPlayerMessagePending != 0)
   {
     g_pakMenuPromptAccepted = 1;
@@ -826,7 +826,7 @@ void Snapshot_BeginBlockLoad(Shared_PakMenu *menu)
     return;
   }
   menu->items[20].flags &= ~0x01000000;
-  Note_ProbeStatus(menu->slot->controllerPort);
+  Note_ProbeStatus(menu->slot->port);
   statusValue = 0;
   if (Note_GetStatus(ch) == statusValue)
   {
@@ -866,7 +866,7 @@ static inline Player *pakRecordChannel_snapshotSavecontrollerrecord(Shared_PakMe
         *channel = g_introSelectedItem;
         return 0;
     }
-    *channel = menu->owner->controllerPort;
+    *channel = menu->owner->port;
     return menu->player;
 }
 
@@ -924,7 +924,7 @@ s32 Snapshot_SaveControllerRecord(s32 owner, struct Shared_PakMenu *menu, s32 un
             }
             if (insufficient != 0) {
                 Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, rw_pak_no_space_dialog(), player,
-                                (PakMenuSlot *)player->weaponAnimation, menu->dialogData);
+                                (ControllerProfile *)player->weaponAnimation, menu->dialogData);
                 return 0;
             }
         }
@@ -939,10 +939,10 @@ s32 Snapshot_SaveControllerRecord(s32 owner, struct Shared_PakMenu *menu, s32 un
     if (!attempted) return 1;
     if (status == 0) {
         Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, rw_pak_save_success_dialog(), player,
-                        (PakMenuSlot *)player->weaponAnimation, pakRecordChannelLabel_snapshotSavecontrollerrecord(channel));
+                        (ControllerProfile *)player->weaponAnimation, pakRecordChannelLabel_snapshotSavecontrollerrecord(channel));
     } else {
         Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, rw_pak_save_error_dialog(), player,
-                        (PakMenuSlot *)player->weaponAnimation, pakRecordChannelLabel_snapshotSavecontrollerrecord(channel));
+                        (ControllerProfile *)player->weaponAnimation, pakRecordChannelLabel_snapshotSavecontrollerrecord(channel));
     }
     return 1;
 }
@@ -1015,7 +1015,7 @@ s32 Snapshot_SaveSnapshotAndClose(void *owner, Shared_PakMenu *menu, void *event
             }
             if (showPrompt != 0) {
                 Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(), player,
-                                (PakMenuSlot *)player->weaponAnimation, menu->dialogData);
+                                (ControllerProfile *)player->weaponAnimation, menu->dialogData);
                 return 0;
             }
         }
@@ -1097,7 +1097,7 @@ s32 Snapshot_SelectNote(s32 *selection, Shared_PakMenu *menu) {
     if (g_pakUseScannedChannel != 0) {
         channel = g_introSelectedItem;
     } else {
-        channel = menu->slot->controllerPort;
+        channel = menu->slot->port;
     }
     if (Snapshot_CheckStatusPrompt(menu, channel, 0) != 0) {
         g_pakMenuPromptAccepted = 1;
@@ -1329,7 +1329,7 @@ static inline void pickChannel_snapshotHandlemenuaction(Shared_PakMenu *menu, s3
     if (g_pakUseScannedChannel != 0) {
         *ch = g_introSelectedItem;
     } else {
-        *ch = menu->owner->controllerPort;
+        *ch = menu->owner->port;
     }
 }
 
@@ -1405,7 +1405,7 @@ s32 Snapshot_UpdateNoteLabel(PakNoteTextEntry *entry, PakNotesMenu *menu) {
     if (g_pakUseScannedChannel != 0) {
         ch = g_introSelectedItem;
     } else {
-        ch = menu->owner->controllerPort;
+        ch = menu->owner->port;
     }
     result = Note_ReadNoteInfo(ch, index, &exists, name, ext, &size, companyCode, gameCode);
     if (exists != 0 && result == 0) {
@@ -1481,7 +1481,7 @@ s32 Snapshot_UpdateSpaceLabel(PakNoteTextEntry *entry, PakStatusPakSaveMenu *men
     if (g_pakUseScannedChannel != 0) {
         ch = g_introSelectedItem;
     } else {
-        ch = menu->slot->controllerPort;
+        ch = menu->slot->port;
     }
     digits = k_pakDigitsInitial;
     buffer = &digits;
@@ -1606,7 +1606,7 @@ s32 Snapshot_HandleMenuAction(s32 entry, Shared_PakMenu *menu, s32 unusedEvent)
         if (g_pakUseScannedChannel != 0) {
             c = g_introSelectedItem;
         } else {
-            c = menu->owner->controllerPort;
+            c = menu->owner->port;
         }
         ch = c;
         if (Snapshot_CheckStatusPrompt(menu, c, 0) != 0) {
@@ -1631,7 +1631,7 @@ static inline void getChannel_snapshotClosenotebrowser(PakNoteBrowserContext *me
     if (g_pakUseScannedChannel != 0) {
         *channel = g_introSelectedItem;
     } else {
-        *channel = menu->slot->controllerPort;
+        *channel = menu->slot->port;
     }
 }
 
@@ -1684,7 +1684,7 @@ s32 Snapshot_CloseNoteBrowser(void *entry, PakNoteBrowserContext *menu) {
         }
         if (g_pakSaveMenuActiveDe != 0) {
             g_pakMenuPromptAccepted = 1;
-            port = menu->slot->controllerPort;
+            port = menu->slot->port;
             player = menu->player;
             channel = port;
             target = player;
@@ -1748,7 +1748,7 @@ s32 Snapshot_RestoreSaveBlock(void *menuOwner, PakPromptContext *menu) {
     if (g_pakUseScannedChannel != 0) {
         channel = g_introSelectedItem;
     } else {
-        channel = menu->slot->controllerPort;
+        channel = menu->slot->port;
     }
     if (Snapshot_CheckStatusPrompt(menu, channel, 0) != 0) {
         g_pakMenuPromptAccepted = 1;

@@ -451,7 +451,7 @@ void Player_PlacePlayerForRound(Player *player) {
     scale = (g_playerCount >= 2) * 2;
     if (g_gameSettings.local != 0) {
         if (g_gameControllerMode == 1 && player->computer == 0) {
-            player->countdown = ((u8)Player_GetLevelProgress(&g_localPlayerProfiles[player->slot], player->record->characterId) >> 1) + 1;
+            player->countdown = ((u8)Player_GetLevelProgress(&g_localPlayerProfiles[player->slot], player->profile->character) >> 1) + 1;
         }
         if (g_gameControllerMode == 4 && player->computer == 0 && g_currentStagePreset != 0) {
             player->countdown = g_currentStagePreset->laps;

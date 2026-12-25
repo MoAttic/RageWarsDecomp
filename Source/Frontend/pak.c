@@ -15,7 +15,7 @@ static inline s32 Pak_GetMenuChannel(struct Shared_PakMenu *record) {
     if (g_pakUseScannedChannel != 0) {
         return g_introSelectedItem;
     }
-    return record->owner->controllerPort;
+    return record->owner->port;
 }
 
 /**
@@ -31,7 +31,7 @@ s32 Pak_OpenPakChannel(s32 entry, Shared_PakMenu *menu) {
     if (g_pakUseScannedChannel != 0) {
         channel = g_introSelectedItem;
     } else {
-        channel = menu->owner->controllerPort;
+        channel = menu->owner->port;
     }
     if (Snapshot_CheckStatusPrompt(menu, channel, 1) != 0) {
         g_pakMenuPromptAccepted = 1;
@@ -56,7 +56,7 @@ s32 Pak_OpenPakStatusPrompt(void *menuContext, Shared_PakMenu *menu) {
     if (g_pakUseScannedChannel != 0) {
         channel = g_introSelectedItem;
     } else {
-        channel = menu->owner->controllerPort;
+        channel = menu->owner->port;
     }
     g_pakMenuPromptAccepted = 1;
     if (Snapshot_CheckStatusPrompt(menu, channel, 1) != 0) {

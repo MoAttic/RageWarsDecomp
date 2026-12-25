@@ -65,7 +65,7 @@ void Player_DrawTintedPlayer(LevelActor *actor, s32 animationContext, struct Dra
             gDPSetRenderMode(g_displayListCursor++, 0xC4404B50, 0);
             Geometry_SetCombineMode(2);
             counters = &g_gameSettings.counters;
-            if (counters->m_bFragTagOn != 0 && player->record->fragTagEnabled != 0) {
+            if (counters->m_bFragTagOn != 0 && player->profile->bonus != 0) {
                 actor->team = (u8)counters->m_nFragTagSkin;
             } else {
                 actor->team = (u8)actor->definition->first;
@@ -215,7 +215,7 @@ static inline s32 max_ammo(Player *player, s32 type) {
         return 0;
     }
     if (g_gameSettings.controllerMode != 1) {
-        max = (*(struct Character * *)&player->definition)->caps[type];
+        max = ((Character *)player->definition)->caps[type];
     } else {
         max = g_baseAmmoCapacities[type];
         if (player->computer == 0) {
@@ -983,13 +983,13 @@ void Playerai_UpdateWeaponEffectBlend(void *player) {
     if (((Config *)(g_weaponInfoByType[((Player *)(player))->selectedAction]))->a <= 0
         || ((Player *)(player))->chargeEnabled == 0
         || (g_gameSettings.counters.m_bFragTagOn != 0
-                && ((struct Record *) ((Player *) player)->profile)->fragTagEnabled != 0)) {
+                && ((Player *) player)->profile->bonus != 0)) {
         do {
             ((Player *)(player))->chargeEnabled = 0;
-            state = ((Shared_Effect *)(effect))->state;
+            state = ((PlayerHudEffect *)(effect))->flags;
         } while (0);
         if (state != 0 && state != 3) {
-            ((Shared_Effect *)(effect))->state = 3;
+            ((PlayerHudEffect *)(effect))->flags = 3;
         }
     }
     if (((Player *)(player))->health != 0 && ((Player *)(player))->chargeEnabled != 0) {
@@ -1073,8 +1073,8 @@ void Playerai_UpdateTeamScore(TargetSelectionObj *scoringPlayer, TargetSelection
     s32 *losses;
 
     if (counters->teams != 0) {
-        teamA = scoringPlayer->slot->team;
-        teamB = otherPlayer->slot->team;
+        teamA = scoringPlayer->profile->team;
+        teamB = otherPlayer->profile->team;
         if (teamA >= 0) {
           if (teamA < 5) {
             off = teamA * 4;

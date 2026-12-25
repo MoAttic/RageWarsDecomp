@@ -2,6 +2,7 @@
 #define COMMON_SHAREDPLAYER_H
 struct LevelActor;
 #include "types.h"
+#include "Common/actor_definition.h"
 #include "Cache/cache_allocresourceblock.h"
 struct Player;
 struct Box;
@@ -10,9 +11,6 @@ typedef struct Box Box;
 #include "Common/vector.h"
 #include "Common/small_records.h"
 #include "Ai/Player/player_placeplayerforround.h"
-typedef struct Shared_Body Shared_Body;
-typedef struct Controls Controls;
-typedef struct Settings Settings;
 
 struct Box;
 /**
@@ -23,54 +21,12 @@ struct Box {
     CVector3 max;
 };
 
-struct Shared_Input;
-typedef struct Shared_Input Shared_Input;
-
 struct MemoryUsageStats;
 /**
  * @behavior Single integer counter reporting a memory usage value.
  */
 struct MemoryUsageStats {
     int value;
-};
-
-
-struct Settings;
-/**
- * @behavior Partial view of the settings block exposing the two option flags at offsets 0x78 and 0x80.
- */
-struct Settings {
-    char pad0[0x78];
-    s32 flag78;
-    s32 pad7C;
-    s32 flag80;
-};
-
-struct Held;
-/**
- * @behavior Partial view of a held actor exposing its type byte, flag word at 0x100 and option word at 0x122C.
- */
-struct Held {
-    u8 type;
-    char pad1[0x100 - 0x1];
-    s32 flags;
-    char pad104[0x122C - 0x104];
-    s32 options;
-};
-typedef struct Held Held;
-
-struct Model;
-/**
- * @behavior Partial view of a model definition exposing its class, flag word, eight slot entries and weapon height.
- */
-struct Model {
-    s32 kind; /* 0x00: definition class */
-    char pad4[0x10];
-    u32 flags; /* +0x14: Player_UpdateSwimmingState */
-    char pad18[0x34];
-    s32 slots[8];
-    char pad6C[0xF4 - 0x6C];
-    f32 height; /* 0xF4: weapon height source */
 };
 
 struct Shared_Quad;
@@ -80,46 +36,6 @@ struct Shared_Quad;
 struct Shared_Quad {
     union { s32 w[4]; f32 f[4]; }; /* Integer transport or quaternion coefficients. */
 };
-
-/**
- * @behavior Holds a mount's embedded animation record and its current animation selector.
- */
-struct Mount {
-    char pad0[0x170];
-    char animation[52];
-    s8 animationId;
-};
-
-struct Rider;
-/**
- * @behavior Rider state with facing direction, frame record, throttle, target player, heading, base position, speed, change value and aim direction.
- */
-struct Rider {
-    char pad0[0x37];
-    s8 direction;
-    char pad38[0x1C];
-    char frame[16];
-    f32 throttle;
-    char pad68[0x80 - 0x68];
-    struct Player *target;
-    char pad84[0x9C - 0x84];
-    f32 heading;
-    CVector3 base;
-    char padAC[0x124 - 0xAC];
-    f32 speed;
-    union {
-        CVector3 position;
-        struct {
-            f32 change;
-            char pad12C[0x130 - 0x12C];
-            CVector3 aim;
-        };
-    };
-};
-typedef struct Rider Rider;
-
-struct Shared_Effect;
-typedef struct Shared_Effect Shared_Effect;
 
 struct Shared_Slot;
 typedef struct Shared_Slot Shared_Slot;
@@ -132,43 +48,62 @@ struct Profile;
  * @behavior Saved player profile record holding name, progress, unlock and achievement flags, best times and per-slot level bits.
  */
 struct Profile {
-    union {
-        struct {
+    /** Profile name. @behavior MUST fit eight bytes. */
     u8 name[8];
+    /** Play time. @behavior Saving MUST keep it. */
     s32 time;
+    /** Owning controller slot. @behavior -1 MUST mean none. */
     s8 owner;
+    /** Player index using the profile. @behavior -1 MUST mean none. */
     s8 player;
+    /** Nonzero until the profile has been shown. @behavior Showing it MUST clear it. */
     s8 fresh; /* +0xE: cleared once the profile has been shown */
+    /** Save slot. @behavior MUST index the slot tables. */
     u8 slot;
+    /** Progress word. @behavior Progress updates MUST write it. */
     s32 progress; /* +0x10: Player_SetProfileProgress */
+    /** Third bonus count. @behavior Awards MUST raise it. */
     u8 bonus2;
+    /** First bonus count. @behavior Awards MUST raise it. */
     u8 bonus0;
+    /** Second bonus count. @behavior Awards MUST raise it. */
     u8 bonus1;
+    /** Profile count byte. @behavior Saving MUST keep it. */
     u8 count;
+    /** Completion count per level. @behavior Entries 0 to 10 MUST be levels, the rest bonuses 17 and 18. */
     u8 levelProgress[13]; /* +0x18: completion count for levels 0-10 and bonuses 17-18. */
+    /** Rank of the profile. @behavior Ranking MUST set it. */
     u8 rank;
+    /** Matches played per character. @behavior A finished match MUST add one. */
     u8 plays[36]; /* +0x26: per-character match count */
+    /** One bit per achievement. @behavior Awards MUST set it. */
     u8 achievementFlags[0x54 - 0x4A]; /* +0x4A: one bit per achievement */
+    /** One bit per character kind finished with. @behavior Finishing MUST set it. */
     u8 kindFlags[0x6C - 0x54]; /* +0x54: one bit per character kind finished with */
-    s32 totals[3]; /* +0x6C: initialized alongside statistics */
-    u8 resetByte; /* +0x78: explicitly cleared by Player_InitializeProfile */
-    u8 unlockFlags[4]; /* +0x79: Player_HasProfileUnlockFlag / Player_SetAchievementFlag2F */
-    u8 groupFlags; /* +0x7D: bits 0-2 for the level-count milestones */
-    u8 levelFlags[4][5]; /* +0x7E: one bit per level finished, per game mode 1-4 (Achieve_MarkLevelPlayed) */
-    char pad92[0x94 - 0x92];
-    s32 times[(0x124 - 0x94) / 4]; /* +0x94: best time per level */
-    u8 trackFlags; /* +0x124: Achieve_AwardMilestoneCompletion */
-    u8 slotLevels[20][5]; /* +0x125: one bit per level, per save slot */
-    u8 setting[5];
-    char pad18E[0x190 - 0x18E];
-        };
-        struct { char pad0[0x6C]; s32 wins, kills, deaths; } statistics;
+    union { /* +0x6C */
+        /** Career totals. @behavior Profile initialization MUST set them with the statistics. */
+        s32 totals[3];
+        /** Career wins, kills and deaths. @behavior MUST alias totals. */
+        struct { s32 wins, kills, deaths; } statistics;
     };
+    /** Byte cleared on initialization. @behavior Profile initialization MUST clear it. */
+    u8 resetByte; /* +0x78: explicitly cleared by Player_InitializeProfile */
+    /** Unlock bits. @behavior Unlock checks MUST read them. */
+    u8 unlockFlags[4]; /* +0x79: Player_HasProfileUnlockFlag / Player_SetAchievementFlag2F */
+    /** Bits 0 to 2 for the level count milestones. @behavior Milestones MUST set them. */
+    u8 groupFlags; /* +0x7D: bits 0-2 for the level-count milestones */
+    /** One bit per level finished per game mode 1 to 4. @behavior Finishing a level MUST set it. */
+    u8 levelFlags[4][5]; /* +0x7E: one bit per level finished, per game mode 1-4 (Achieve_MarkLevelPlayed) */
+    /** Best time per level. @behavior A better time MUST replace it. */
+    s32 times[(0x124 - 0x94) / 4]; /* +0x94: best time per level */
+    /** Track milestone bits. @behavior Milestone awards MUST set them. */
+    u8 trackFlags; /* +0x124: Achieve_AwardMilestoneCompletion */
+    /** One bit per level per save slot. @behavior Finishing MUST set it. */
+    u8 slotLevels[20][5]; /* +0x125: one bit per level, per save slot */
+    /** Saved control settings. @behavior Loading a profile MUST apply them. */
+    u8 setting[5];
 };
 typedef struct Profile Profile;
-
-struct Shared_Emitter;
-typedef struct Shared_Emitter Shared_Emitter;
 
 struct Matrix;
 /**
@@ -178,93 +113,12 @@ struct Matrix {
     f32 m[16];
 };
 
-struct Controls;
-/**
- * @behavior Partial view of a player control record exposing the control mode, team and active flag.
- */
-struct Controls {
-    char pad0[0x80];
-    s8 mode;
-    char pad81[0x94 - 0x81];
-    u8 team;
-    u8 active;
-};
-
 struct Shared_Quad;
 typedef struct Shared_Quad Shared_Quad;
 
-struct Shared_Emitter;
 struct Shared_Model;
-/**
- * @behavior Emitter record with a world position, owning model pointer, quaternion rotation and yaw angle.
- */
-struct Shared_Emitter {
-    char pad0[0x8];
-    CVector3 pos;
-    struct Shared_Model * model;
-    char pad18[0x28];
-    f32 reservedFloat;
-    char pad44[0x18];
-    Shared_Quad rotation;
-    f32 yaw;
-};
 
-struct Shared_Effect;
-/**
- * @behavior Partial view of an effect record exposing its state word at offset 0xB4.
- */
-struct Shared_Effect {
-    char pad0[0xB4];
-    s32 state;
-};
-
-struct Record;
-/**
- * @behavior Per-player match record exposing character id, frag tag enable, team, difficulty and display fields.
- */
-struct Record {
-    char pad0[0x80];
-    s8 characterId; /* Player_PlacePlayerForRound passes it to Player_GetLevelProgress_MatchGetresulttext */
-    char pad81[0x8F - 0x81];
-    u8 fragTagEnabled;
-    char pad90[0x92 - 0x90];
-    u8 team;
-    u8 difficulty;
-    u8 display;
-};
-
-struct Shared_Body;
-/**
- * @behavior Partial view of a physics body exposing its kind code and ceiling height.
- */
-struct Shared_Body {
-    char pad0[0xC];
-    s16 kind;
-    char padE[0xE6];
-    f32 ceiling;
-};
-
-struct Shared_Input;
 struct Shared_Shadow;
-/**
- * @behavior Input record with transport words, a shadow pointer and the held and pressed button masks.
- */
-struct Shared_Input {
-    s32 word0;
-    s32 word4;
-    s32 word8;
-    s32 wordC;
-    struct Shared_Shadow * shadow;
-    s32 word14;
-    s32 word18;
-    s32 word1C;
-    s32 word20;
-    s32 held;
-    s32 pressed;
-    s32 reservedWord;
-    s32 reservedWord1;
-    s32 reservedWord2;
-};
 
 struct Shared_Slot;
 /**
@@ -275,44 +129,6 @@ struct Shared_Slot {
     s8 action; /* Shared_Slot: -1 is free; 3 and 7 are mutually exclusive powerups. */
 };
 
-struct Body;
-/**
- * @behavior Partial view of a body record exposing its speed value at offset 0x24.
- */
-struct Body {
-    u8 pad[0x24];
-    f32 speed;
-};
-typedef struct Body Body;
-struct Controller;
-
-/**
- * @behavior Player controller state with raw buttons, current weapon, button mask, state code and owning actor.
- */
-struct Controller {
-    u8 pad0[0xB0];
-    s32 rawButtons;
-    u8 padB4[0x168 - 0xB4];
-    f32 spinRate; /* 0x168: the held weapon's barrel spin feedback rate */
-    u8 pad16C[0x62E - 0x16C];
-    s16 currentWeapon; /* 0x62E: CPlayerLoadSaveData_t m_CurrentWeapon */
-    u8 pad630[0x6AC - 0x630];
-    u32 buttons; /* 0x6AC: CPlayerContState_t m_dwButtons */
-    u8 pad6B0[0x788 - 0x6B0];
-    s32 state;
-    u8 pad78C[8];
-    struct LevelActor *owner;
-};
-typedef struct Controller Controller;
-struct Ctrl;
-/**
- * @behavior Partial view of a control record exposing one flag byte at offset 0x8F.
- */
-struct Ctrl {
-    u8 pad[0x8F];
-    u8 flag;
-};
-typedef struct Ctrl Ctrl;
 struct RibbonSegment;
 
 /**
@@ -322,147 +138,76 @@ struct PlayerActionPhysics {
     u8 header[8];
     f32 gravity; /* +0x8: vertical acceleration in player movement */
 };
-struct Mode;
+struct Profile;
 /**
- * @behavior Movement mode record that points to the action physics used by the player.
- */
-struct Mode {
-    char pad0[8];
-    struct PlayerActionPhysics *physics;
-    char padC[12];
-};
-typedef struct Mode Mode;
-struct StateInfo;
-/**
- * @behavior State table entry with an enter callback, a timer and a state parameter.
- */
-struct StateInfo {
-    void (*enter)(void *, void *);
-    s32 pad4;
-    s32 pad8;
-    s32 timer;
-    s32 parameter;
-    s32 pad14;
-};
-typedef struct StateInfo StateInfo;
-struct Body;
-/**
- * @behavior Character definition record. Holds the resource flag bits, the model scale and the per ammo type maximum counts.
+ * @behavior Character definition record behind a player's definition pointer: the common actor header, health and AI tuning, the starting items, preferred weapon slots, collision height, model scale and ammo capacities.
  */
 struct Character {
-    u8 reservedBytes0[0x44];
+    /** Common definition header. @behavior Its kind, character id and flags MUST describe a character. */
+    ActorDefinitionHeader header; /* 0x00 */
+    /** Starting health. @behavior Spawning MUST shift it into health units. */
+    s32 startHealth; /* 0x18 */
+    u8 pad1C[8];
+    /** Health regained over time. @behavior Regeneration MUST scale by it. */
+    f32 regeneration; /* 0x24 */
+    /** Aggression of a computer player. @behavior MUST be scaled by difficulty before use. */
+    f32 aggression; /* 0x28 */
+    /** Engagement of a computer player. @behavior MUST be scaled by difficulty before use. */
+    f32 engagement; /* 0x2C */
+    /** Attack range of a computer player. @behavior MUST be scaled by difficulty before use. */
+    f32 attackRange; /* 0x30 */
+    /** Character specific AI setting. @behavior MUST be scaled by difficulty before use. */
+    f32 characterSetting; /* 0x34 */
+    u8 pad38[0xC];
+    /** Resource flag bits. @behavior Resource loading MUST test them. */
     u32 resourceFlagBits; /* 0x44 */
-    u8 reservedBytes48[0xB4];
+    u8 pad48[4];
+    /** Item ids the character starts with. @behavior Ids from 1219 up MUST name weapons. */
+    s32 loadout[8]; /* 0x4C */
+    u8 pad6C[0x20];
+    /** Preferred weapon slots, three groups of eight. @behavior A negative entry MUST be skipped. */
+    s32 ammoGroups[3][8]; /* 0x8C */
+    u8 padEC[8];
+    /** Height of the character. @behavior View and ceiling checks MUST scale from it. */
+    f32 height; /* 0xF4 */
+    u8 padF8[4];
+    /** Model scale on x. @behavior Spawning MUST copy it to the actor. */
     f32 scaleX; /* 0xFC */
+    /** Model scale on y. @behavior Spawning MUST copy it to the actor. */
     f32 scaleY; /* 0x100 */
+    /** Model scale on z. @behavior Spawning MUST copy it to the actor. */
     f32 scaleZ; /* 0x104 */
-    s32 caps[4]; /* 0x108: per ammo type maximum */
+    /** Ammo capacity per ammo type. @behavior Pickups MUST NOT exceed it. */
+    s32 caps[4]; /* 0x108 */
 };
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
-struct Profile;
-struct Record;
-struct Rider;
-struct Settings;
-struct Shared_Body;
+typedef struct Character Character;
 struct Shared_Hud;
 struct Shared_Model;
 struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
-struct StateInfo;
 struct TeamInfo;
 struct GameplayCamera;
 
-
-struct PakStatusProfile;
-/**
- * @behavior Controller Pak status profile with four word values, a flag byte and an eight byte name.
- */
-struct PakStatusProfile {
-    u16 words[4];
-    char pad8[0x78];
-    u8 flags;
-    char pad81[3];
-    u8 name[8];
-};
-
-
-
-struct ActorEmitterSource;
-/**
- * @behavior Partial view of an actor used as an emitter source exposing its kind byte and flag word.
- */
-struct ActorEmitterSource {
-    u8 actorKind;
-    char pad0[0x100 - 0x0 - sizeof(u8)];
-    s32 flags;
-};
-
-struct ActorEmitterSource;
-typedef struct ActorEmitterSource ActorEmitterSource;
-
-
-
-struct Record;
-
-struct PakMenuSlot;
-/**
- * @behavior Controller Pak menu slot with its controller port and the input flags used for selection.
- */
-struct PakMenuSlot {
-    char pad0[0x4];
-    s8 controllerPort;
-    char pad05[0xB0 - 5];
-    s32 inputFlags; /* controller input flags used by Controller Pak selection */
-};
-
-
-struct PakMenuSlot;
-typedef struct PakMenuSlot PakMenuSlot;
-
-struct Record;
-
 extern float g_particleSimulationTimeScale;
-
-
-
-
-
-
-
 
 struct Saved;
 /**
  * @behavior Saved status record with four word values, a flag, eight bytes and a checksum over the preceding 20 bytes.
  */
 struct Saved {
+    /** Four status words. @behavior The checksum MUST cover them. */
     u16 values[4];
-    u8 flag;
-    u8 reserved[3];
-    u8 bytes[8];
-    u32 checksum; /* 0x14: checksum over the preceding 20 bytes. */
+    /** Flag byte of the record. @behavior The checksum MUST cover it. */
+    u8 flag; /* 0x08 */
+    /** Three bytes cleared when settings are staged; no reader is known. @behavior Capture MUST zero them. */
+    u8 clearedBytes[3]; /* 0x09 */
+    /** Eight payload bytes. @behavior The checksum MUST cover them. */
+    u8 bytes[8]; /* 0x0C */
+    /** Checksum of the record. @behavior MUST match the preceding 20 bytes. */
+    u32 checksum; /* 0x14 */
 };
-
-
-struct PlayerSavedProfileOwner;
-struct PakStatusProfile;
-/**
- * @behavior Partial view of a player owning a saved Controller Pak status profile pointer at offset 0x5D8.
- */
-struct PlayerSavedProfileOwner {
-    char pad[0x5D8];
-    struct PakStatusProfile *settings;
-};
-
 
 extern int g_pakStartButtonLatched;
 
-struct PakStatusProfile;
-typedef struct PakStatusProfile PakStatusProfile;
 #endif

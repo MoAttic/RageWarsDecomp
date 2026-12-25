@@ -1202,7 +1202,7 @@ Parameters:
 ### Playerai_StopActiveEffect
 
 ```c
-void Playerai_StopActiveEffect(Shared_Effect *effect);
+void Playerai_StopActiveEffect(PlayerHudEffect *effect);
 ```
 
 Asks a running effect to end.

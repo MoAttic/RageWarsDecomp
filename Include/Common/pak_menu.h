@@ -1,7 +1,7 @@
 #ifndef COMMON_PAK_MENU_H
 #define COMMON_PAK_MENU_H
 struct Shared_PakMenu;
-struct PakMenuSlot;
+struct ControllerProfile;
 struct Player;
 struct MenuBuildEntry;
 #include "Common/runtime_declarations.h"
@@ -33,9 +33,9 @@ typedef struct Shared_PakMenu {
     struct Player *player;
     union {
         /** Controller profile of the menu. @behavior MUST be valid while the menu is open. */
-        struct PakMenuSlot *owner;
+        struct ControllerProfile *owner;
         /** Same controller profile. @behavior MUST alias owner. */
-        struct PakMenuSlot *slot;
+        struct ControllerProfile *slot;
     };
     /** Extra word of the menu. @behavior Pak status prompts use it as a dialog. */
     void *dialogText;

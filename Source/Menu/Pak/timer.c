@@ -48,7 +48,7 @@
 static __inline__ void pakShow_timerCancelpendingoperation(MenuPakBeginProfileLoad *menu) {
     s32 channel;
     if (g_pakUseScannedChannel) channel = g_introSelectedItem;
-    else channel = menu->slot->controllerPort;
+    else channel = menu->slot->port;
     if (Snapshot_CheckStatusPrompt(menu, channel, 1)) {
         g_pakMenuPromptAccepted = 1;
         Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, menu->prompt, (s32)menu->player, (s32)menu->slot, 0);
@@ -89,7 +89,7 @@ static __inline__ void *menuPrompt_timerCancelpendingoperation(MenuPakBeginProfi
         prompt = 0;
         if (g_pakSaveMenuActiveDe) {
             if (g_pakProfileLoadMode_de) {
-                channel = menu->slot->controllerPort;
+                channel = menu->slot->port;
                 prompt = pakPrompt_timerCancelpendingoperation(&channel);
             }
         } else if (g_pakProfileLoadActive) {
@@ -117,7 +117,7 @@ s32 Timer_CancelPendingOperation(void *menuOwner, MenuPakBeginProfileLoad *menu)
     void *prompt;
     void *owner;
     Player *player;
-    PakMenuSlot *slot;
+    ControllerProfile *slot;
     switch (g_frontendResourceLoadStage) {
     case 4: pakShow_timerCancelpendingoperation(menu); return 1;
     case 3: pakShow_timerCancelpendingoperation(menu); return 1;
@@ -387,22 +387,22 @@ void Timer_ReleaseSaveBlocks(void) {
 
 /**
  * Stages a player's saved profile settings in the controller record that a pak save writes.
- * @param owner Player whose settings are captured. owner and owner->settings MUST be valid.
+ * @param owner Player whose settings are captured. owner and owner->profile MUST be valid.
  * @behavior Copies the flag byte, the four halfwords and the eight name bytes into g_pakControllerRecord and zeroes
- * its three reserved fields. The record's checksum is not updated.
+ * its bytes 9 to 11. The record's checksum is not updated.
  */
-void Timer_CapturePlayerProfile(struct PlayerSavedProfileOwner *owner) {
-    struct PakStatusProfile *settings = owner->settings;
+void Timer_CapturePlayerProfile(struct Player *owner) {
+    AiProfile *settings = owner->profile;
     s32 i;
 
-    g_pakControllerRecord.flag = settings->flags;
-    g_pakControllerRecord.values[0] = settings->words[0];
-    g_pakControllerRecord.values[1] = settings->words[1];
-    g_pakControllerRecord.values[2] = settings->words[2];
-    g_pakControllerRecord.values[3] = settings->words[3];
-    g_pakControllerRecord.reserved[0] = 0;
-    g_pakControllerRecord.reserved[1] = 0;
-    g_pakControllerRecord.reserved[2] = 0;
+    g_pakControllerRecord.flag = settings->character;
+    g_pakControllerRecord.values[0] = settings->roundTotals[0];
+    g_pakControllerRecord.values[1] = settings->roundTotals[1];
+    g_pakControllerRecord.values[2] = settings->roundTotals[2];
+    g_pakControllerRecord.values[3] = settings->roundTotals[3];
+    g_pakControllerRecord.clearedBytes[0] = 0;
+    g_pakControllerRecord.clearedBytes[1] = 0;
+    g_pakControllerRecord.clearedBytes[2] = 0;
     for (i = 0; i < 8; i++) {
         g_pakControllerRecord.bytes[i] = settings->name[i];
     }
@@ -410,19 +410,19 @@ void Timer_CapturePlayerProfile(struct PlayerSavedProfileOwner *owner) {
 
 /**
  * Applies the profile settings held in the staged controller record to a player.
- * @param owner Player whose settings are overwritten. owner and owner->settings MUST be valid.
+ * @param owner Player whose settings are overwritten. owner and owner->profile MUST be valid.
  * @behavior Copies the flag byte, four halfwords and eight name bytes from g_pakControllerRecord into
  * owner->settings. No checksum is verified here.
  */
-void Pak_ApplyStagedPlayerProfile(struct PlayerSavedProfileOwner *owner) {
-    struct PakStatusProfile *settings = owner->settings;
+void Pak_ApplyStagedPlayerProfile(struct Player *owner) {
+    AiProfile *settings = owner->profile;
     s32 i;
 
-    settings->flags = g_pakControllerRecord.flag;
-    settings->words[0] = g_pakControllerRecord.values[0];
-    settings->words[1] = g_pakControllerRecord.values[1];
-    settings->words[2] = g_pakControllerRecord.values[2];
-    settings->words[3] = g_pakControllerRecord.values[3];
+    settings->character = g_pakControllerRecord.flag;
+    settings->roundTotals[0] = g_pakControllerRecord.values[0];
+    settings->roundTotals[1] = g_pakControllerRecord.values[1];
+    settings->roundTotals[2] = g_pakControllerRecord.values[2];
+    settings->roundTotals[3] = g_pakControllerRecord.values[3];
     for (i = 0; i < 8; i++) {
         settings->name[i] = g_pakControllerRecord.bytes[i];
     }
@@ -467,7 +467,7 @@ s32 Pak_GetMenuChannel(struct Shared_PakMenu *record) {
     if (g_pakUseScannedChannel != 0) {
         return g_introSelectedItem;
     }
-    return record->owner->controllerPort;
+    return record->owner->port;
 }
 
 /**
@@ -481,7 +481,7 @@ static inline s32 Pak_GetMenuChannel_timerCheckmenupakchange(struct Shared_PakMe
     if (g_pakUseScannedChannel != 0) {
         return g_introSelectedItem;
     }
-    return record->owner->controllerPort;
+    return record->owner->port;
 }
 
 /**
@@ -516,7 +516,7 @@ static inline s32 Pak_GetMenuChannel_timerGetprompttext(struct Shared_PakMenu *r
     if (g_pakUseScannedChannel != 0) {
         return g_introSelectedItem;
     }
-    return record->owner->controllerPort;
+    return record->owner->port;
 }
 
 /**
@@ -601,7 +601,7 @@ s32 Timer_GetChannelAndResult(struct MenuBuildEntry *record, s32 *out) {
         value = g_introSelectedItem;
         result = 0;
     } else {
-        value = ((struct PakMenuSlot *)record->extra)->controllerPort;
+        value = ((struct ControllerProfile *)record->extra)->port;
         result = record->selection;
     }
     *out = value;
@@ -621,7 +621,7 @@ void Timer_ProbeMenuChannel(struct Shared_PakMenu *record) {
     if (g_pakUseScannedChannel != 0) {
         value = g_introSelectedItem;
     } else {
-        value = record->owner->controllerPort;
+        value = record->owner->port;
     }
     Note_ProbeStatus(value);
 }
@@ -696,7 +696,7 @@ static inline void Pak_GetPromptChannel_timerGetprompttext(struct Shared_PakMenu
     if (g_pakUseScannedChannel != 0) {
         *channel = g_introSelectedItem;
     } else {
-        *channel = menu->owner->controllerPort;
+        *channel = menu->owner->port;
     }
 }
 
@@ -876,7 +876,7 @@ s32 Timer_UpdateOwnerChannelLabel(struct Field *field, Shared_PakMenu *pThis) {
     if (g_pakUseScannedChannel != 0) {
         field->text = g_unlockedLevelResultLabel;
     } else {
-        value = pThis->owner->controllerPort;
+        value = pThis->owner->port;
         strings = g_pakOwnerChannelLabels;
         field->text = strings;
         text = strings[g_gameSettings.language];
@@ -904,7 +904,7 @@ s32 Timer_UpdateOwnerChannelLabel(LayeredText *field, struct Shared_PakMenu *hol
     if (g_pakUseScannedChannel != 0) {
         field->text = g_unlockedLevelResultLabel;
     } else {
-        value = holder->owner->controllerPort;
+        value = holder->owner->port;
         strings = (char **)g_pakOwnerChannelLabelFixed;
         field->text = strings;
         text = *strings;

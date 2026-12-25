@@ -191,11 +191,11 @@ s32 CMenuProfile_HasRoundProgress(void) {
  * sets its profile mode to 1 and clears the owner's playerStateDirty.
  */
 s32 CMenuProfile_ResetPlayerControllerProfile(s32 entry, PlayerProfileMenuContext *menu) {
-    PakMenuSlot **slot;
+    ControllerProfile **slot;
 
     g_gameSettings.counters.m_FragTagMode = 0;
     slot = &menu->widget;
-    Control_DisableControllerPak((*slot)->controllerPort);
+    Control_DisableControllerPak((*slot)->port);
     Control_ResetControllerPak(*slot);
     Control_SetProfileMode(*slot, 1);
     menu->owner->playerStateDirty = 0;
@@ -520,7 +520,7 @@ void CMenuProfile_EnableOwnerControllerPak(MenuBuildState *menuOwner) {
  * @behavior Enables the pak on the owner's controller port and clears g_pakPlayerMessagePending.
  */
 void CMenuProfile_EnableControllerPakAndClearState(struct Shared_PakMenu *pakMenu) {
-    Control_EnableControllerPak(pakMenu->owner->controllerPort);
+    Control_EnableControllerPak(pakMenu->owner->port);
     g_pakPlayerMessagePending = 0;
 }
 
@@ -575,7 +575,7 @@ s32 CMenuProfile_ProfileModeReturnZero(void) {
  */
 s32 CMenuProfile_UpdatePlayerAnimationChoice(void *previewWidget, MenuCMenuProfileUpdatePlayerAnimationChoice *menu, void *menuContext) {
     Player *player = menu->player;
-    struct AiProfile *settings = player->settings;
+    struct AiProfile *settings = player->profile;
 
     if (Control_IsAButtonPressed(menu->input) != 0) {
         Player_StartPlayerAnimation(player, settings->character);

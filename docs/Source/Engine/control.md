@@ -250,7 +250,7 @@ Note: The profile mode is left 0, and pakActive is not cleared when the second i
 ### Control_IsStartPressed
 
 ```c
-int Control_IsStartPressed(Shared_Effect *object);
+int Control_IsStartPressed(struct ControllerProfile *object);
 ```
 
 Tests whether START was newly pressed.
@@ -261,14 +261,14 @@ Behavior:
 
 Parameters:
 
-- `object`: Controller profile viewed as Shared_Effect.
+- `object`: Controller profile of the player.
 
 Returns: 1 when the bit is set, otherwise 0.
 
 ### Control_IsStartButtonSet
 
 ```c
-int Control_IsStartButtonSet(Shared_Effect *effect);
+int Control_IsStartButtonSet(struct ControllerProfile *effect);
 ```
 
 Tests the START press bit; same test as Control_IsStartPressed.
@@ -279,7 +279,7 @@ Behavior:
 
 Parameters:
 
-- `effect`: Controller profile viewed as Shared_Effect.
+- `effect`: Controller profile of the player.
 
 Returns: 1 when the bit is set, otherwise 0.
 
@@ -376,7 +376,7 @@ Returns: 1 or 0.
 ### Control_IsButtonBSet
 
 ```c
-int Control_IsButtonBSet(Shared_Effect *effect);
+int Control_IsButtonBSet(struct ControllerProfile *effect);
 ```
 
 Tests the B press bit.
@@ -387,7 +387,7 @@ Behavior:
 
 Parameters:
 
-- `effect`: Controller profile viewed as Shared_Effect.
+- `effect`: Controller profile of the player.
 
 Returns: 1 when the bit is set, otherwise 0.
 

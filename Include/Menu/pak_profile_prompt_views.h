@@ -1,6 +1,6 @@
 #ifndef MENU_PAK_PROFILE_PROMPT_VIEWS_H
 #define MENU_PAK_PROFILE_PROMPT_VIEWS_H
-struct PakMenuSlot;
+struct ControllerProfile;
 struct Player;
 struct Player;
 struct Player;
@@ -24,7 +24,7 @@ struct PakPromptContext {
     /** Player the menu belongs to. @behavior Handlers MUST act on this player. */
     struct Player *player;
     /** Controller of the menu. @behavior Its port MUST select the pak. */
-    struct PakMenuSlot *slot;
+    struct ControllerProfile *slot;
     /** Dialog to reopen after the action. @behavior It MAY be null. */
     char *prompt;
 };
@@ -43,7 +43,7 @@ struct PakNoteBrowserContext {
     /** Player the menu belongs to. @behavior Handlers MUST act on this player. */
     struct Player *player;
     /** Controller of the menu. @behavior Its port MUST select the pak. */
-    struct PakMenuSlot *slot;
+    struct ControllerProfile *slot;
 };
 typedef struct PakNoteBrowserContext PakNoteBrowserContext;
 /**
@@ -79,7 +79,7 @@ struct MenuPakBeginProfileLoad {
     /** Player the menu belongs to. @behavior Handlers MUST act on this player. */
     struct Player *player;
     /** Controller of the menu. @behavior Its port MUST select the pak. */
-    struct PakMenuSlot *slot;
+    struct ControllerProfile *slot;
     /** Dialog to reopen after the check. @behavior It MAY be null. */
     struct Dialog *prompt;
 };
@@ -97,7 +97,7 @@ struct MenuPakConfirmProfileOrDeleteNote {
     /** Player the menu belongs to. @behavior Handlers MUST act on this player. */
     struct Player *player;
     /** Controller of the menu. @behavior Its port MUST select the pak. */
-    struct PakMenuSlot *slot;
+    struct ControllerProfile *slot;
     /** Dialog to reopen after the action. @behavior It MAY be null. */
     char *prompt;
 };

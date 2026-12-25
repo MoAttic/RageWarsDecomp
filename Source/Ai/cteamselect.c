@@ -225,7 +225,7 @@ void TeamSelect_UpdateWeaponWheelInput(CBarrel *menu, void *player, s32 selectio
         held = 0;
     }
     if (g_gameSettings.counters.m_bFragTagOn != 0
-            && ((struct Record *) ((Player *) player)->profile)->fragTagEnabled == 1) {
+            && ((Player *) player)->profile->bonus == 1) {
         held = 0;
         menu->m_Mode = 3;
     }
@@ -660,9 +660,9 @@ void Cteamselect_UpdateTeamWheel(TeamMenu *menu, Player *player, void *selection
         TeamSelect_CloseTeamWheel(menu);
         return;
     }
-    held = player->controller698->rawButtons & 0x8000;
+    held = player->controller698->buttons & 0x8000;
     if (menu->state == 0 || menu->state == 3) {
-        if (g_gameSettings.counters.teams == 0 || player->record->team != 0xFF) {
+        if (g_gameSettings.counters.teams == 0 || player->profile->team != 0xFF) {
             goto run;
         }
         Cteamselect_InitTeamChoices((Shared_MenuItemList *)menu, held, player);
@@ -686,7 +686,7 @@ void Cteamselect_UpdateTeamWheel(TeamMenu *menu, Player *player, void *selection
             if (slot != menu->cursor) {
                 menu->cursor = slot;
             }
-            player->record->team = team;
+            player->profile->team = team;
         }
         menu->hover = slot;
     }
@@ -706,7 +706,7 @@ run:
         menu->state = 3;
         player->locked = 0;
         player->lockState = 0;
-        switch (player->record->team) {
+        switch (player->profile->team) {
         case 0:
 #ifdef VERSION_EU
             Camera_PostScreenMessage(&g_frontendScreenStatus, player->view,
@@ -907,7 +907,7 @@ void Cteamselect_InitTeamChoices(Shared_MenuItemList *list, s32 heldButtons, voi
  */
 s32 Cteamselect_TryConfirmTeamChoice(void *menu, void *player) {
     if (((((ControllerProfile *) (((struct Player *) player)->controller698))->buttons) & 0x8000)
-            && ((((struct Player *) player)->record->team) != 0xFF)) {
+            && ((((struct Player *) player)->profile->team) != 0xFF)) {
         (((struct Object6C *) menu)->value) = -1;
         return 1;
     }
@@ -932,7 +932,7 @@ void Cteamselect_UpdateTeamChoiceInput(char *menu, void *player) {
     state = *(s32 *)menu;
     if ((state == 0) || (state == 3)) {
         if ((g_gameSettings.counters.teams != 0) &&
-            (((struct Record *) ((Player *) player)->profile)->team == 0xFF)) {
+            (((AiProfile *) ((Player *) player)->profile)->team == 0xFF)) {
             Cteamselect_InitTeamChoices((void *)menu, flags, player);
             *(s32 *)menu = 1;
         } else {
@@ -955,7 +955,7 @@ void Cteamselect_UpdateTeamChoiceInput(char *menu, void *player) {
                 if (result != ((TeamMenu *)(menu))->cursor) {
                     ((TeamMenu *)(menu))->cursor = result;
                 }
-                ((struct Record *) ((Player *) player)->profile)->team = value;
+                ((AiProfile *) ((Player *) player)->profile)->team = value;
             } else {
                 return;
             }

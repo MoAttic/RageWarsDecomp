@@ -3,28 +3,18 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Menu/built_menu.h"
-struct PakMenuSlot;
+struct ControllerProfile;
 struct Player;
 
-struct Body;
 struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
 struct Profile;
 struct Record;
-struct Rider;
-struct Shared_Body;
+struct TurretSetupState;
 struct Shared_Hud;
 struct Shared_Model;
 struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
-struct StateInfo;
 struct TeamInfo;
 struct GameplayCamera;
 struct AiProfile;
@@ -69,7 +59,7 @@ struct PlayerProfileMenuContext {
     /** Player of the menu. @behavior Handlers MUST act on this player. */
     struct Player *owner;
     /** Controller of the menu. @behavior Its port MUST select the pak. */
-    struct PakMenuSlot *widget;
+    struct ControllerProfile *widget;
 };
 
 

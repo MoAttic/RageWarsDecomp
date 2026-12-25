@@ -86,7 +86,7 @@ s32 Initial_OpenMatchSetupMenu(void *owner, void *menuOwner, void *menuContext) 
  */
 void Initial_ProbeMenuControllerPak(struct Shared_PakMenu *menu)
 {
-    s32 kind = menu->owner->controllerPort;
+    s32 kind = menu->owner->port;
 
     Control_EnableControllerPak(kind);
     Note_ProbeStatus(kind);
@@ -100,7 +100,7 @@ void Initial_ProbeMenuControllerPak(struct Shared_PakMenu *menu)
 void Initial_EnableMenuControllerPak(void *menu) {
     ControllerPakDialogContext *item = menu;
 
-    Control_EnableControllerPak(((struct PakMenuSlot *)item->menu.input)->controllerPort);
+    Control_EnableControllerPak(((struct ControllerProfile *)item->menu.input)->port);
     g_pakPlayerMessagePending = 0;
 }
 
@@ -114,7 +114,7 @@ struct List;
  * @return Always 1.
  */
 s32 Initial_OpenDialogWithControllerPak(void *owner, ControllerPakDialogContext *dialog) {
-    Control_EnableControllerPak(((struct PakMenuSlot *)dialog->menu.input)->controllerPort);
+    Control_EnableControllerPak(((struct ControllerProfile *)dialog->menu.input)->port);
     Menu_OpenDialog(&g_matchEndingTeamWheelClose, &g_controllerPakEnabledDialogResource, dialog->menu.player, (s32) dialog->menu.input, 0);
     return 1;
 }

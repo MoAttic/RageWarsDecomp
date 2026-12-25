@@ -33,7 +33,7 @@ s32 CCollision_CopyProbePosition(struct LevelActor *unusedActor, CVector3 t, s32
  * @return The flags field of the model.
  */
 s32 CCollision_CopyPositionAndGetModelFlags(void *modelStorage, s32 unusedFlags, CVector3 t, s32 unusedRoom, s32 unusedRadius, void *outputStorage) {
-    struct Model *model = modelStorage;
+    ActorDefinitionHeader *model = modelStorage;
     CVector3 *output = outputStorage;
     Triple unused1;
     Triple unused2;

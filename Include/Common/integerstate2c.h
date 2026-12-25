@@ -125,7 +125,6 @@ extern void Portal_InitializeRandomActionSettings(void *object, void *settings);
 
 extern float g_difficultyEngagementScale;
 
-struct Controls;
 
 extern float g_portalEngagementScale;
 

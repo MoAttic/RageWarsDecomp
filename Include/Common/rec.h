@@ -46,7 +46,6 @@ struct Rec;
 
 
 
-struct Settings;
 
 union TriggeredPathActorPositionWords;
 typedef union TriggeredPathActorPositionWords TriggeredPathActorPositionWords;

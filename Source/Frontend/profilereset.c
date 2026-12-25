@@ -219,7 +219,7 @@ s32 ProfileReset_ReturnUnhandledEvent(void) {
  * @return the handler's result, or 0 when no row matches.
  * @note The EU build reads its event ids from g_profileResetEventIdsEu.
  */
-s32 Frontend_DispatchProfileResetEvent(Shared_Body *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2) {
+s32 Frontend_DispatchProfileResetEvent(MenuWidget *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2) {
     char *entry;
     s32 index;
     s32 wildcard;
@@ -236,7 +236,7 @@ s32 Frontend_DispatchProfileResetEvent(Shared_Body *widget, s32 eventId, s32 eve
 #else
             if (g_profileResetEventIds[index][0] == eventId) {
 #endif
-                actor_kind = widget->kind;
+                actor_kind = widget->resource;
                 table_kind = g_profileResetEventActorKinds[index][0];
                 if ((table_kind == actor_kind) || (table_kind == wildcard)) {
                     return (*(MenuEventHandler *)entry)(widget, eventId, eventData0, eventData1, eventData2);

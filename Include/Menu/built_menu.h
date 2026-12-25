@@ -45,7 +45,7 @@ struct Player;
 struct Binding;
 struct MessageList;
 struct ControllerProfile;
-struct PakMenuSlot;
+struct ControllerProfile;
 struct Dialog;
 typedef struct MenuBuildState MenuBuildState;
 typedef struct MenuBuildEntry MenuBuildEntry;

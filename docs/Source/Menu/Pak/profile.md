@@ -28,7 +28,7 @@ Parameters:
 
 - `record`: Pak menu. When no scanned channel is in use, record and record->owner MUST be valid.
 
-Returns: g_introSelectedItem when g_pakUseScannedChannel is nonzero, otherwise record->owner->controllerPort.
+Returns: g_introSelectedItem when g_pakUseScannedChannel is nonzero, otherwise record->owner->port.
 
 ### Pak_FormatPreviewFourDigitValue
 
@@ -509,7 +509,7 @@ Writes the label that names the controller channel of a pak operation (EU builds
 
 Behavior:
 
-- The channel is g_introSelectedItem if g_pakUseScannedChannel is set, else the owner's controllerPort. With g_pakAlternateNameSelected set, shows g_pakAlternateChannelLabelTexts; otherwise selects the channel label and writes channel + 1 over the last two characters of its line for g_gameSettings.language.
+- The channel is g_introSelectedItem if g_pakUseScannedChannel is set, else the owner's port. With g_pakAlternateNameSelected set, shows g_pakAlternateChannelLabelTexts; otherwise selects the channel label and writes channel + 1 over the last two characters of its line for g_gameSettings.language.
 
 Parameters:
 
@@ -530,7 +530,7 @@ Writes the label that names the controller channel of a pak operation (non-EU bu
 
 Behavior:
 
-- The channel is g_introSelectedItem if g_pakUseScannedChannel is set, else the owner's controllerPort. With g_pakAlternateNameSelected set, shows g_pakAlternateChannelLabelTexts; otherwise selects the channel label and writes channel + 1 over the last two characters of its line.
+- The channel is g_introSelectedItem if g_pakUseScannedChannel is set, else the owner's port. With g_pakAlternateNameSelected set, shows g_pakAlternateChannelLabelTexts; otherwise selects the channel label and writes channel + 1 over the last two characters of its line.
 
 Parameters:
 
