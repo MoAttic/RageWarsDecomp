@@ -254,15 +254,19 @@ typedef struct {
 /**
  * One bank of instruments in a bank file.
  * @behavior alBnkfNew turns the instrument offsets of the bank into pointers and sets flags so it is done once.
- * @note pad is the alignment byte before sampleRate; the SDK declares it and no code reads or writes it.
+ * @invariant sampleRate is word aligned, so one unused byte follows flags.
  */
 typedef struct ALBank_s {
-    s16                 instCount;      /* number of programs in this bank */
+    /** Number of programs in this bank. @behavior MUST bound the indices into instArray. */
+    s16                 instCount;
+    /** Patched flag. @behavior alBnkfNew MUST set it once the offsets are pointers. */
     u8                  flags;
-    u8                  pad;
-    s32                 sampleRate;     /* e.g. 44100, 22050, etc...       */
-    ALInstrument        *percussion;    /* default percussion for GM       */
-    ALInstrument        *instArray[1];  /* ARRAY of instruments            */
+    /** Sample rate in Hz, such as 44100 or 22050. @behavior Players MUST pitch the samples against it. */
+    s32                 sampleRate;
+    /** Default percussion instrument for General MIDI. @behavior MAY be null. */
+    ALInstrument        *percussion;
+    /** Instruments of the bank. @behavior MUST hold instCount entries. */
+    ALInstrument        *instArray[1];
 } ALBank;
 
 typedef struct {                /* Note: sizeof won't be correct        */

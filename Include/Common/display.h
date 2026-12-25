@@ -45,20 +45,35 @@ typedef struct Frame Frame;
  * @behavior Represents one 0x140-byte frame of the three-frame display ring, with its RSP tasks, completion message, color image and display lists.
  */
 struct Frame {
+    /** Bytes 0x000 to 0x013. @behavior Their content is unknown; no code reads or writes them by name. */
     char pad0[0x14];
-    CVector3 direction; /* 0x014: SetN64_SetFrameDirection */
-    OSScTask task; /* 0x020 */
-    OSScTask secondTask; /* 0x088 */
-    OSScMsg done; /* 0x0F0: type 2 */
-    void *colorImage; /* 0x110 */
-    Gfx *commands; /* 0x114 */
-    Gfx *secondCommands; /* 0x118 */
-    u32 commandBytes; /* 0x11C */
-    u32 secondCommandBytes; /* 0x120 */
-    u32 ticks; /* 0x124: retrace count when the frame was built */
-    s32 dual; /* 0x128: the frame also sends secondTask */
-    struct Frame *previous; /* 0x12C */
-    struct Frame *next; /* 0x130 */
+    /** Direction vector at 0x014. @behavior SetN64_SetFrameDirection MUST store it normalized. */
+    CVector3 direction;
+    /** Graphics task at 0x020. @behavior SetN64_SubmitFrameTasks MUST fill it before sending it. */
+    OSScTask task;
+    /** Second graphics task at 0x088. @behavior MUST be sent only when dual is set. */
+    OSScTask secondTask;
+    /** Completion message at 0x0F0. @behavior Its type MUST be 2, the scheduler's done message. */
+    OSScMsg done;
+    /** Color image at 0x110. @behavior The frame MUST draw into it and the scheduler MUST swap to it. */
+    void *colorImage;
+    /** Primary display list at 0x114. @behavior MUST point to the command buffer of the current parity. */
+    Gfx *commands;
+    /** Second display list at 0x118. @behavior MUST point to the secondary buffer of the current parity. */
+    Gfx *secondCommands;
+    /** Byte length of commands at 0x11C. @behavior MUST be set before the task is submitted. */
+    u32 commandBytes;
+    /** Byte length of secondCommands at 0x120. @behavior MUST be set for a dual frame. */
+    u32 secondCommandBytes;
+    /** Frame timing ticks at 0x124. @behavior The scheduler MUST NOT swap the frame until that many retraces passed. */
+    u32 ticks;
+    /** Nonzero at 0x128 when the frame also sends secondTask. @behavior MUST select the task flags. */
+    s32 dual;
+    /** Previous ring frame at 0x12C. @behavior SetN64_InitFrameRing MUST link it. */
+    struct Frame *previous;
+    /** Next ring frame at 0x130. @behavior SetN64_InitFrameRing MUST link it. */
+    struct Frame *next;
+    /** Bytes 0x134 to 0x13F. @behavior Their content is unknown; no code reads or writes them by name. */
     char pad134[0xC];
 };
 typedef struct Display Display;
@@ -66,8 +81,10 @@ typedef struct Display Display;
  * @behavior Holds the ring of three display frames at the start of the game session, plus a pointer to the current frame.
  */
 struct Display {
+    /** The frame ring. @behavior Frames MUST be linked in order by previous and next. */
     Frame frames[3];
-    struct Frame *current; /* 0x3C0 */
+    /** Frame being built, at 0x3C0. @behavior SetN64_AdvanceDisplayFrame MUST move it along the ring. */
+    struct Frame *current;
 };
 /* g_currentRenderFrame is the session's ring.current (g_gameSession + 0x3C0 in every version). Code reads it as
  * g_gameSession.ring.current; this scalar name stays only where the ROM schedules the load as a plain scalar
