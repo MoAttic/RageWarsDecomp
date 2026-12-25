@@ -137,5 +137,5 @@ None.
 ## Related
 
 - Uses: [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [vector](vector.md), [types](../types.md)
-- Used By: [breakable_hits](breakable_hits.md), [obj](obj.md), [rec](rec.md), [gobjinst_layouts](../Engine/Instance/gobjinst_layouts.md), [gobjinst](../../Source/Engine/Instance/gobjinst.md), [events](../../Source/Engine/events.md)
+- Used By: [breakable_hits](breakable_hits.md), [obj](obj.md), [rec](rec.md), [gobjinst_layouts](../Engine/Instance/gobjinst_layouts.md), [camera](../../Source/Camera/camera.md), [gobjinst](../../Source/Engine/Instance/gobjinst.md), [events](../../Source/Engine/events.md)
 - Related Blobs: none
