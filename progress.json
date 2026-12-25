@@ -2,7 +2,7 @@
  "carts": [
   {
    "blobs": {
-    "decoded": 0,
+    "decoded": 6979102,
     "total": 6999420
    },
    "cartridge_id": "NUS-NRWE-0",
@@ -62,7 +62,7 @@
   },
   {
    "blobs": {
-    "decoded": 0,
+    "decoded": 6980934,
     "total": 7143276
    },
    "cartridge_id": "NUS-NRWE-1",
@@ -122,7 +122,7 @@
   },
   {
    "blobs": {
-    "decoded": 0,
+    "decoded": 6282875,
     "total": 6997008
    },
    "cartridge_id": "NUS-NRWP-0",
@@ -182,7 +182,7 @@
   },
   {
    "blobs": {
-    "decoded": 0,
+    "decoded": 6282875,
     "total": 7066336
    },
    "cartridge_id": "NUS-NRWX-0",
@@ -242,7 +242,7 @@
   },
   {
    "blobs": {
-    "decoded": 0,
+    "decoded": 6437483,
     "total": 7001904
    },
    "cartridge_id": "NUS-NRWD-0",
