@@ -1366,7 +1366,7 @@ Tests the surface flag of a particle.
 
 Behavior:
 
-- Returns bit 2 of the particle flags.
+- Returns bit 2 of the particle flags. The 16 byte local pad is never read and MUST stay, because removing it or the one in Particle_ReturnZero stops the ROM from matching.
 
 Parameters:
 
@@ -1384,7 +1384,7 @@ Stub predicate that always answers no.
 
 Behavior:
 
-- No side effects.
+- No side effects. The 16 byte local pad is never read and belongs to the matched stack frame.
 
 Returns: 0 always.
 

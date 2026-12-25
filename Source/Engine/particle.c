@@ -4773,7 +4773,8 @@ void Particle_DispatchParticleContactEvents(Shared_Particle *particle) {
 /**
  * Tests the surface flag of a particle.
  *
- * @behavior Returns bit 2 of the particle flags.
+ * @behavior Returns bit 2 of the particle flags. The 16 byte local pad is never read and MUST stay, because removing it
+ *    or the one in Particle_ReturnZero stops the ROM from matching.
  * @param particle Particle to test.
  * @return 1 when the flag is set, otherwise 0.
  */
@@ -4785,7 +4786,7 @@ int Particle_HasSurfaceFlag(Shared_Particle *particle) {
 /**
  * Stub predicate that always answers no.
  *
- * @behavior No side effects.
+ * @behavior No side effects. The 16 byte local pad is never read and belongs to the matched stack frame.
  * @return 0 always.
  */
 int Particle_ReturnZero(void) {
