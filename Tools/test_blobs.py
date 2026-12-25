@@ -577,7 +577,8 @@ class CommandTest(unittest.TestCase):
         rom = make_image()
         code, rows, messages = self.run_in(rom, hashlib.sha1(rom).hexdigest())
         self.assertEqual(code, 0, messages)
-        self.assertTrue(all(set(r) == {"start", "end", "name", "kind"} and r["name"] and r["kind"] for r in rows))
+        self.assertTrue(all(set(r) == {"start", "end", "name", "kind", "exact"} and r["name"] and r["kind"] for r in rows))
+        self.assertTrue(all(r["exact"] is True for r in rows))
         self.assertEqual(rows, sorted(rows, key=lambda r: r["start"]))
 
     def test_a_wrong_dump_leaves_no_spans(self):

@@ -29,7 +29,7 @@ def owned_ranges(version: dict[str, Any]) -> list[tuple[int, int]]:
 
 
 def write(path: Path, ledger: Ledger) -> None:
-    rows = [{"start": s.start, "end": s.end, "name": s.name, "kind": s.kind} for s in sorted(ledger.spans)]
+    rows = [{"start": s.start, "end": s.end, "name": s.name, "kind": s.kind, "exact": True} for s in sorted(ledger.spans)]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(rows, indent=0) + "\n", encoding="utf-8")
 
