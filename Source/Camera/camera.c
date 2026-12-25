@@ -1,4 +1,8 @@
 #include "Common/obj.h"
+#include "Menu/pak.h"
+#include "Common/weapon_screen_message_operations.h"
+#include "Common/actorresourceheader.h"
+#include "Common/shared_menureply.h"
 #include "Camera/camera.h"
 #include "Game/builddirectionmatrix.h"
 #include "Common/player_sequence_state.h"
@@ -618,19 +622,14 @@ const float k_cinemaSequenceWindowConstants[3] = {
 
 struct CShakeAxis_t;
 
-int Cinema_IsSequenceInWindow(void);
-
-void Graphu64_MultiplyMatrices(f32 *, f32 *, f32 *);
 
 
 
 
 
 
-int Tsmos_IsFrontendActive(void);
-int Tsmos_GetMenuModelFlag(void);
 
-void Menu_UpdateDialogList(struct MessageList *list);
+
 
 typedef struct Lights CameraFrameLights;
 

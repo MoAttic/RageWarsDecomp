@@ -1,4 +1,5 @@
 #include "Render/material_color_and_fog_views.h"
+#include "Common/weapon_marker_and_profile_views.h"
 #include "Render/rangenode.h"
 #include "Textload/textload_readtextureanimationinfo.h"
 #include "Texture/textload_loadtextureframe.h"
@@ -318,8 +319,6 @@ void Geometry_DrawIntensityMask(void *matrix, s32 pass, u32 alpha) {
 
 #include "Engine/geometry_layouts.h"
 
-void Geometry_SetCombineMode(u32);
-s32 Geometry_SetModePreset(s32);
 
 /**
  * Sets all the graphics state a mesh material needs and reports whether the mesh should be drawn.
@@ -2179,50 +2178,50 @@ void Geometry_DrawModelResource(void **resource, void *matrix, s32 segment, void
  *
  * @behavior When the model or pass changes or 32 instances are queued, groups the queue and locks the new resource
  *    into the batch. Appends the instance with its matrix, lights and vertex base.
- * @param a Model resource handle.
- * @param b Model matrix or matrix array; MUST stay valid until the batch is flushed.
- * @param c Non-zero when b is bound to segment 1.
- * @param d Lighting block, may be null.
- * @param e Segment 2 base, or null for the model's section 0.
- * @param f Texture frame selector stored for the batch.
+ * @param model Model resource handle.
+ * @param matrix Model matrix or matrix array; MUST stay valid until the batch is flushed.
+ * @param segmented Non-zero when matrix is bound to segment 1.
+ * @param lights Lighting block, may be null.
+ * @param vertices Segment 2 base, or null for the model's section 0.
+ * @param textureFrame Texture frame selector stored for the batch.
  * @note With 256 resources already locked in the batch the instance is dropped.
  */
-void Geometry_QueueModelInstance(void **a, void *b, s32 c, void *d, void *e, s32 f) {
+void Geometry_QueueModelInstance(void **model, void *matrix, s32 segmented, void *lights, void *vertices, s32 textureFrame) {
     s32 instanceCount;
     void *vertexBase;
     QueuedModelInstance *queuedInstance;
     void *modelHeader;
-    s32 *countp;
+    s32 *resourceCountPointer;
     s32 count;
-    s32 *queueCountp;
+    s32 *queueCountPointer;
 
-    modelHeader = *a;
-    vertexBase = e;
+    modelHeader = *model;
+    vertexBase = vertices;
     if (vertexBase == 0) {
         vertexBase = SetN64_GetPackSection(modelHeader, 0);
     }
-    if ((g_modelBatchResource != (s32)a) || (g_modelBatchPass != f) || (g_modelInstanceQueueCount == 32)) {
+    if ((g_modelBatchResource != (s32)model) || (g_modelBatchPass != textureFrame) || (g_modelInstanceQueueCount == 32)) {
         Geometry_GroupModelInstances();
         if (g_modelBatchResourceCount != 256) {
-            Cache_LockResource(0, (s32)a);
-            countp = &g_modelBatchResourceCount;
-            count = *countp;
-            g_modelBatchResources[count] = (s32)a;
-            *countp = count + 1;
+            Cache_LockResource(0, (s32)model);
+            resourceCountPointer = &g_modelBatchResourceCount;
+            count = *resourceCountPointer;
+            g_modelBatchResources[count] = (s32)model;
+            *resourceCountPointer = count + 1;
             goto queueBatchInstance;
         }
     } else {
 queueBatchInstance:
-        g_modelBatchResource = (s32)a;
-        g_modelBatchPass = f;
-        queueCountp = &g_modelInstanceQueueCount;
-        instanceCount = *queueCountp;
+        g_modelBatchResource = (s32)model;
+        g_modelBatchPass = textureFrame;
+        queueCountPointer = &g_modelInstanceQueueCount;
+        instanceCount = *queueCountPointer;
         queuedInstance = &g_modelInstanceQueue[instanceCount];
         instanceCount += 1;
-        *queueCountp = instanceCount;
-        queuedInstance->matrix = b;
-        queuedInstance->segmented = c;
-        queuedInstance->lights = d;
+        *queueCountPointer = instanceCount;
+        queuedInstance->matrix = matrix;
+        queuedInstance->segmented = segmented;
+        queuedInstance->lights = lights;
         queuedInstance->vertices = vertexBase;
     }
 }

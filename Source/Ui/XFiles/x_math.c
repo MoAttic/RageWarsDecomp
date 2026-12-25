@@ -3260,11 +3260,11 @@ double k_decimalExponentScaleRadix = 10.0;
 double k_decimalPowerRadix = 10.0;
 double k_decimalOverflowExponentLimit = 0.0;
 
-/* ScaleDoubleExponent constants; the reference holds them at the fact addresses (v7). */
+/* ScaleDoubleExponent constants; the reference holds them at the fact addresses. */
 const f64 k_xmathScaleExponentOverflow = 1e999;
 const f64 k_xmathScaleExponentUnit = 1.0;
 const f64 k_xmathScaleExponentDenormalUnit = 1.0;
-/* US-rev1 angle wrap and plane intersection constants (v7). */
+/* US-rev1 angle wrap and plane intersection constants. */
 #if defined(VERSION_US_REV1)
 double k_xmathPositiveAnglePeriodDouble = 6.2831859588623047;
 f32 k_xmathPositiveAngleWrapConstants[2] = { 6.28318596f, 6.28318596f };

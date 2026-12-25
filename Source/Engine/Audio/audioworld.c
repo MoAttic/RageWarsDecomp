@@ -1,4 +1,5 @@
 #include "Engine/session.h"
+#include "Engine/Virtual/vhandler.h"
 #include "Engine/Audio/channel_layouts.h"
 #include "Engine/Audio/channel.h"
 #include "LIBC.H"
@@ -188,7 +189,6 @@ typedef struct AudioBankHeader {
     ALBankFile *bankFile;
 } AudioBankHeader;
 
-void *Vhandler_AllocateVirtualRegion(s32 byteCount, s32 arg1_unused, s32 allocationMode);
 
 /**
  * Enters a queue lock.

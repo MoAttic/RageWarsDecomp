@@ -418,18 +418,18 @@ applyAcceleration:
  * @note Wall and ground behaviors are cleared from age 30, so the particle no longer reacts to them.
  */
 void Particle_SteerHoming(Shared_Particle *particle) {
-    CVector3 v18;
-    CVector3 v28;
-    CVector3 v38;
-    CQuatern v48;
-    CVector3 v58;
-    CVector3 v68;
-    CQuatern q78;
-    CQuatern q88;
-    CQuatern q98;
-    Matrix mA8;
-    CVector3 vE8;
-    CVector3 vF8;
+    CVector3 targetPoint;
+    CVector3 desiredHeading;
+    CVector3 currentHeading;
+    CQuatern forwardBasis;
+    CVector3 aimPoint;
+    CVector3 toGoal;
+    CQuatern currentRotation;
+    CQuatern wantedRotation;
+    CQuatern blendedRotation;
+    Matrix blendedMatrix;
+    CVector3 impulse;
+    CVector3 accelerationDirection;
     CVector3 *direction;
     void *owner;
     f32 speed;
@@ -442,7 +442,7 @@ void Particle_SteerHoming(Shared_Particle *particle) {
     s32 loopSoundId;
     CVector3 *velocity;
     CLoopingSoundData *sound;
-    q78 = Graphu64_BuildDirectionQuaternion(&particle->direction);
+    currentRotation = Graphu64_BuildDirectionQuaternion(&particle->direction);
     speed = Gu_Sqrtf(particle->inst.velocity.x * particle->inst.velocity.x + particle->inst.velocity.y * particle->inst.velocity.y +
                              particle->inst.velocity.z * particle->inst.velocity.z);
     owner = ((LevelActor *)particle->owner)->controller;
@@ -463,12 +463,12 @@ create_sound:
         }
     }
     if (particle->target == 0) {
-        v58.x = 0;
-        v58.y = 0;
-        v58.z = g_homingParticleForwardZ;
-        Player_TransformPointByViewOrOwnerMatrix(owner, &v58);
-        Graphu64_SubtractVectors(&v68, &v58, &particle->inst.pos);
-        distance = Gu_Sqrtf(v68.x * v68.x + v68.y * v68.y + v68.z * v68.z);
+        aimPoint.x = 0;
+        aimPoint.y = 0;
+        aimPoint.z = g_homingParticleForwardZ;
+        Player_TransformPointByViewOrOwnerMatrix(owner, &aimPoint);
+        Graphu64_SubtractVectors(&toGoal, &aimPoint, &particle->inst.pos);
+        distance = Gu_Sqrtf(toGoal.x * toGoal.x + toGoal.y * toGoal.y + toGoal.z * toGoal.z);
         if (distance < g_homingParticleNearTargetDistance && particle->time > g_homingParticleNearTargetDelay) {
             Particle_DispatchActorContactEvents(particle);
             Particle_Release(g_actorParticleEffectSystem, particle);
@@ -476,19 +476,19 @@ create_sound:
             return;
         }
     } else {
-        v18 = particle->target->position0;
-        v18.y += Gobjinst_GetActorHeight((void *)particle->target) * g_homingParticleTargetHeightScale;
-        Graphu64_SubtractVectors(&v68, &v18, &particle->inst.pos);
+        targetPoint = particle->target->position0;
+        targetPoint.y += Gobjinst_GetActorHeight((void *)particle->target) * g_homingParticleTargetHeightScale;
+        Graphu64_SubtractVectors(&toGoal, &targetPoint, &particle->inst.pos);
     }
-    v28 = v68;
-    Graphu64_NormalizeVec3(&v28);
-    q88 = Graphu64_BuildDirectionQuaternion(&v28);
-    Graphu64_NormalizeQuaternion(&q88);
-    Graphu64_NormalizeQuaternion(&q78);
-    Graphu64_NormalizeVec3(&v28);
-    v38 = particle->direction;
-    Graphu64_NormalizeVec3(&v38);
-    angle = Graphu64_ArcCos(v28.x * v38.x + v28.y * v38.y + v28.z * v38.z);
+    desiredHeading = toGoal;
+    Graphu64_NormalizeVec3(&desiredHeading);
+    wantedRotation = Graphu64_BuildDirectionQuaternion(&desiredHeading);
+    Graphu64_NormalizeQuaternion(&wantedRotation);
+    Graphu64_NormalizeQuaternion(&currentRotation);
+    Graphu64_NormalizeVec3(&desiredHeading);
+    currentHeading = particle->direction;
+    Graphu64_NormalizeVec3(&currentHeading);
+    angle = Graphu64_ArcCos(desiredHeading.x * currentHeading.x + desiredHeading.y * currentHeading.y + desiredHeading.z * currentHeading.z);
     blendRate = 0.0f;
     if (!(particle->time < g_homingParticleTrackingDelay)) {
         blendRate = g_homingParticleAcquiredTurnRate;
@@ -496,13 +496,13 @@ create_sound:
             blendRate = g_homingParticleDefaultTurnRate;
         }
     }
-    Graphu64_InterpolateQuaternionWithLinearFallback(&q98, blendRate, &q78, &q88);
-    MatrixFromQuaternion(&q98, mA8.m);
+    Graphu64_InterpolateQuaternionWithLinearFallback(&blendedRotation, blendRate, &currentRotation, &wantedRotation);
+    MatrixFromQuaternion(&blendedRotation, blendedMatrix.m);
     direction = &particle->direction;
-    v48.x = 0;
-    v48.y = 0;
-    v48.z = g_homingParticleSteeringBasisZ;
-    Graphu64_TransformPoint(&mA8, &v48, direction);
+    forwardBasis.x = 0;
+    forwardBasis.y = 0;
+    forwardBasis.z = g_homingParticleSteeringBasisZ;
+    Graphu64_TransformPoint(&blendedMatrix, &forwardBasis, direction);
     velocity = &particle->inst.velocity;
     Graphu64_ScaleVector(velocity, direction, speed);
     if (particle->time >= g_homingParticleMotionStartTime) {
@@ -511,9 +511,9 @@ create_sound:
     }
     acceleration = Menu_ExpandFloatHighWord((s32)particle->desc->motion->acceleration);
     if (acceleration != 0.0f) {
-        vF8 = particle->direction;
-        makeImpulse(&vF8, acceleration, &vE8);
-        addImpulse(velocity, &vE8);
+        accelerationDirection = particle->direction;
+        makeImpulse(&accelerationDirection, acceleration, &impulse);
+        addImpulse(velocity, &impulse);
         newSpeed = Gu_Sqrtf(particle->inst.velocity.x * particle->inst.velocity.x + particle->inst.velocity.y * particle->inst.velocity.y +
                                   particle->inst.velocity.z * particle->inst.velocity.z);
         limit = Menu_ExpandFloatHighWord((s32)particle->desc->motion->speedLimit);
@@ -522,7 +522,7 @@ create_sound:
         } else {
             if (!(newSpeed < limit)) goto after_clamp;
         }
-        Graphu64_ScaleVector(velocity, &vF8, limit);
+        Graphu64_ScaleVector(velocity, &accelerationDirection, limit);
     after_clamp:;
     }
     Particle_UpdateSineMotion(particle, 1.0f);
@@ -1063,7 +1063,6 @@ void Particle_HitTarget(void *particle);
 void Particle_ApplyImpactResponse(Shared_Particle *particle);
 
 
-void Particle_SpawnInterpolatedTrail(Shared_Particle *actor);
 
 /**
  * Measures how far a particle is from the point of a player it can hit.
@@ -4910,7 +4909,6 @@ void Particle_StopSound(void *a) {
     }
 }
 
-void Particle_Release(EffectSystem *, Shared_Particle *);
 
 /**
  * Takes a particle from the free list and puts it on an effect list.

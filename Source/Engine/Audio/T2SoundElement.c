@@ -1,4 +1,5 @@
 #include "Common/game_session.h"
+#include "Engine/Audio/audioworld.h"
 #include "Engine/Audio/T2SoundElement.h"
 #include "Texture/sound_updateaudiocontext.h"
 #include "Engine/Audio/T2soundelement/sound_context_control.h"
@@ -232,7 +233,6 @@ void SoundElement_UpdateContext(void) {
 
 /* SOUND_CONTEXT_CONTROL.CPP */
 
-void Audio_SetClampedAudioLevel(struct GameAudioContext *obj, float value);
 
 /**
  * Chooses the ambient track sound that repeats at the listener, or turns it off.

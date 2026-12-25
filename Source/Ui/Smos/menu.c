@@ -1,4 +1,5 @@
 #include "Ui/Quag/N64_Eng.h"
+#include "Common/shared_menureply.h"
 #include "Common/widget_texture_retention.h"
 #include "Common/player_join_requests.h"
 #include "Frontend/widget_findwidgetatpoint.h"
@@ -65,7 +66,6 @@ static inline s32 send_event(s32 value, s32 event, s32 source, s32 amount, s32 c
 
 typedef s32 (*MenuEventCallback)(s32, s32, s32, s32);
 
-void SmXlate_SwitchScreen(s32);
 
 /**
  * Removes the top screen from the screen stack and releases what it loaded.
