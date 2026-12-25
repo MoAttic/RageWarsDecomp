@@ -291,14 +291,21 @@ ALMicroTime __CSPVoiceHandler(ALSeqPlayer *node)
     return seqp->nextDelta;
 }
 
-/** Dispatch the current object message and forward any resulting value. */
+/**
+ * Takes the next event of the compact sequence, applies it and posts the event that waits for the one after it.
+ *
+ * @behavior Does nothing without a sequence. MIDI and tempo events are applied first. While the player is playing,
+ *    a sequence reference event is posted after the next delta scaled by the microseconds per tick. An end event
+ *    stops the player. Any other event type asserts.
+ * @param rawPlayer the ALSeqPlayer that runs the compact sequence
+ */
 void __CSPHandleNextSeqEvent(void *rawPlayer) {
     ALSeqPlayer *sequencePlayer = rawPlayer;
     ALEvent message;
     ALEvent output;
-    s32 value1;
-    s32 value2;
-    s32 value3;
+    s32 midiDelta;
+    s32 metaDelta;
+    s32 loopDelta;
     ALCSeq *sequence;
     s32 value;
     sequence = sequencePlayer->target;
@@ -337,9 +344,9 @@ void __CSPHandleNextSeqEvent(void *rawPlayer) {
             __CSPHandleMIDIMsg(sequencePlayer, &message);
             if (sequencePlayer->state == 1) {
                 sequence = sequencePlayer->target;
-                if (sequence != 0 && (__alCSeqNextDelta(sequence, &value1) & 0xFF)) {
+                if (sequence != 0 && (__alCSeqNextDelta(sequence, &midiDelta) & 0xFF)) {
                     output.type = 0;
-                    value = value1;
+                    value = midiDelta;
                     goto send_value;
                 }
             }
@@ -348,9 +355,9 @@ void __CSPHandleNextSeqEvent(void *rawPlayer) {
             __CSPHandleMetaMsg(sequencePlayer, &message);
             if (sequencePlayer->state == 1) {
                 sequence = sequencePlayer->target;
-                if (sequence != 0 && (__alCSeqNextDelta(sequence, &value2) & 0xFF)) {
+                if (sequence != 0 && (__alCSeqNextDelta(sequence, &metaDelta) & 0xFF)) {
                     output.type = 0;
-                    value = value2;
+                    value = metaDelta;
                     goto send_value;
                 }
             }
@@ -365,9 +372,9 @@ void __CSPHandleNextSeqEvent(void *rawPlayer) {
         sw_message_19:
             if (sequencePlayer->state == 1) {
                 sequence = sequencePlayer->target;
-                if (sequence != 0 && (__alCSeqNextDelta(sequence, &value3) & 0xFF)) {
+                if (sequence != 0 && (__alCSeqNextDelta(sequence, &loopDelta) & 0xFF)) {
                     output.type = 0;
-                    value = value3;
+                    value = loopDelta;
 send_value:
                     alEvtqPostEvent(&sequencePlayer->evtq, &output,
                                   value * sequencePlayer->uspt);

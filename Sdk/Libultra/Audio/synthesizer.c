@@ -199,11 +199,24 @@ void __freeParam(void *parameterStorage) {
     head->drvr.paramList = parameterStorage;
 }
 
+/**
+ * Moves a physical voice from the list that holds it to the lame list.
+ *
+ * @behavior The voice waits there until the next audio frame returns it to the free list.
+ * @param synth address of the ALSynth4C driver
+ * @param listLink address of the list link of the physical voice
+ */
 void _freePVoice(s32 synth, s32 listLink) {
     alUnlink((ListLink *)listLink);
-    alLink(listLink, synth + 0x14);
+    alLink((ALLink *)listLink, (ALLink *)&((ALSynth4C *)synth)->pLameList);
 }
 
+/**
+ * Returns every voice on the lame list to the free list.
+ *
+ * @behavior Empties the lame list.
+ * @param synth the ALSynth4C driver
+ */
 void _collectPVoices(void *synth) {
     void *node;
 
@@ -211,7 +224,7 @@ void _collectPVoices(void *synth) {
     if (node != 0) {
         do {
             alUnlink(node);
-            alLink(node, (char *)synth + 4);
+            alLink((ALLink *)node, (ALLink *)&((ALSynth4C *)synth)->pFreeList);
             node = ((ALSynth4C *)synth)->pLameList.next;
         } while (node != 0);
     }

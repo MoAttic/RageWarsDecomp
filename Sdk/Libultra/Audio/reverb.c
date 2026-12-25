@@ -232,15 +232,26 @@ Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p)
     return ptr;
 }
 
+/**
+ * Appends the two audio commands that run the low pass filter over a delay line buffer in place.
+ *
+ * @behavior Writes a buffer setup, a coefficient table load and a pole filter command that uses the filter state,
+ *    then clears the first flag so later frames continue from that state.
+ * @param audioLowPassFilter the AudioLowPassFilter with coefficients, gain and state
+ * @param dmemBuffer DMEM address filtered in place
+ * @param sampleCount samples to filter
+ * @param awords command list position that receives the commands
+ * @return the command list position after the commands written
+ */
 void *_filterBuffer(void *audioLowPassFilter, s32 dmemBuffer, s32 sampleCount, void *awords) {
     AudioLowPassFilter *o = audioLowPassFilter;
     Awords *d = awords;
     void *ret;
-    s32 a1;
+    s32 bufferAddress;
 
-    a1 = dmemBuffer & 0xFFFF;
-    d[0].w0 = a1 | 0x08000000;
-    d[0].w1 = (a1 << 0x10) | ((sampleCount * 2) & 0xFFFF);
+    bufferAddress = dmemBuffer & 0xFFFF;
+    d[0].w0 = bufferAddress | 0x08000000;
+    d[0].w1 = (bufferAddress << 0x10) | ((sampleCount * 2) & 0xFFFF);
     d[1].w0 = 0x0B000020;
     d[1].w1 = osVirtualToPhysical((s32)&o->coefficients);
     {

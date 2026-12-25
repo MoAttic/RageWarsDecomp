@@ -815,21 +815,26 @@ void *__lookupSoundQuick(void *seqPlayer, s32 noteKey, s32 noteVelocity, s32 cha
 
 /* seqplayer_voice_channels.c */
 
-/* __vsVol, drafted from ultralib src/audio/seqplayer.c: combine a voice's tremolo, velocity and
-   envelope gain with its sound's sample volume, the player volume and the channel volume. */
-
+/**
+ * Combines the volume sources of a playing voice into the level handed to the synthesizer.
+ *
+ * @behavior Scales the tremolo, velocity and envelope gain by the sample, player and channel volumes.
+ * @param vs voice state of the playing note
+ * @param seqp sequence player that owns the voice
+ * @return the voice volume as a 16 bit level
+ */
 s16 __vsVol(ALVoiceState *vs, ALSeqPlayer *seqp)
 {
-    u32 t1, t2;
+    u32 noteLevel, mixLevel;
 
-    t1 = (vs->tremelo * vs->velocity * vs->envGain) >> 6;
-    t2 = (vs->sound->sampleVolume * seqp->vol *
+    noteLevel = (vs->tremelo * vs->velocity * vs->envGain) >> 6;
+    mixLevel = (vs->sound->sampleVolume * seqp->vol *
           seqp->chanState[vs->channel].vol) >> 14;
 
-    t1 *= t2;
-    t1 >>= 15;
+    noteLevel *= mixLevel;
+    noteLevel >>= 15;
 
-    return (s16)t1;
+    return (s16)noteLevel;
 }
 
 /** Clamp (record - currentTime) at a lower bound of 0x3E8 for negative results. */
