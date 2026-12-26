@@ -195,7 +195,7 @@ static inline s32 isReflectShield(Shield *shield) {
  * @return The sound id base.
  */
 static inline s32 soundBase(Player *player) {
-    return player->menuValue;
+    return (s32)player->controllerProfile;
 }
 
 /**
@@ -1049,7 +1049,7 @@ void Events_SpawnRiderImpactEffect(Player *target, LevelActor *actor, Triple pos
     point.x = 0;
     point.y = 0;
     point.z = 0;
-    CScene_StartEventClips(&g_world, &((ControllerProfile *)player->emitter)->effectPool, 3, *(Triple *)&point, *(&k_playerEventClipHeightAndAngle + 1), k_playerEventClipScale[0]);;
+    CScene_StartEventClips(&g_world, &(player->controllerProfile)->effectPool, 3, *(Triple *)&point, *(&k_playerEventClipHeightAndAngle + 1), k_playerEventClipScale[0]);;
 }
 
 /**
@@ -1374,7 +1374,7 @@ void Events_StartActorEmitter(LevelActor *sourceActor, ContextEventsStartActorEm
     void *resource;
 
     if ((sourceActor->kind == 1) && (sourceActor->flags & 0x300000)) {
-        resource = &((ControllerProfile *)targetContext->actor.player->weaponAnimation)->effectPool;
+        resource = &(targetContext->actor.player->controllerProfile)->effectPool;
         emitterPosition.x = 0;
         emitterPosition.y = 0;
         emitterPosition.z = 0;

@@ -250,14 +250,14 @@ void Snapshot_MarkSaveNotes(Shared_PakMenu *menu) {
  * @return The g_pakControllerPortPrompts entry for the port.
  * @behavior No side effects.
  */
-static __inline__ char *pakPrompt_snapshotCheckstatusprompt(s32 *channel) {
-    char *result;
+static __inline__ struct MenuBuildDefinition *pakPrompt_snapshotCheckstatusprompt(s32 *channel) {
+    struct MenuBuildDefinition *result;
     switch (*channel) {
     case 0:
-    default: result = g_pakControllerPortPrompts[0]; break;
-    case 1: result = g_pakControllerPortPrompts[1]; break;
-    case 2: result = g_pakControllerPortPrompts[2]; break;
-    case 3: result = g_pakControllerPortPrompts[3]; break;
+    default: result = &g_pakControllerPortPrompts[0]; break;
+    case 1: result = &g_pakControllerPortPrompts[1]; break;
+    case 2: result = &g_pakControllerPortPrompts[2]; break;
+    case 3: result = &g_pakControllerPortPrompts[3]; break;
     }
     return result;
 }
@@ -280,8 +280,8 @@ static __inline__ char *pakPrompt_snapshotCheckstatusprompt(s32 *channel) {
 s32 Snapshot_CheckStatusPrompt(MenuPakBeginProfileLoad *menu, s32 channel, s32 quiet)
 {
     s32 result, busy, slot;
-    char *prompt, *sel;
-    char *message;
+    struct MenuBuildDefinition *prompt, *sel;
+    struct MenuBuildDefinition *message;
     Note_ProbeStatus(channel);
     result = Note_GetStatus(channel);
     sel = 0;
@@ -335,7 +335,7 @@ void Snapshot_BeginProfileSave(Shared_PakMenu *menu) {
     Player *player;
     AiProfile *profile;
     s32 channel;
-    char *prompt;
+    struct MenuBuildDefinition *prompt;
     s32 i;
 
     g_pakSaveMenuActiveDe = 1;
@@ -350,7 +350,7 @@ void Snapshot_BeginProfileSave(Shared_PakMenu *menu) {
     prompt = pakPrompt_snapshotCheckstatusprompt(&channel);
     if (g_pakPlayerMessagePending) {
         g_pakMenuPromptAccepted = 1;
-        Menu_OpenDialog((char *)&((GameplayCamera *)menu->player->camera)->messageList, prompt, player, player->weaponAnimation, 0);
+        Menu_OpenDialog((char *)&((GameplayCamera *)menu->player->camera)->messageList, prompt, player, player->controllerProfile, 0);
         return;
     }
     if (g_pakUseScannedChannel) {
@@ -377,11 +377,11 @@ void Snapshot_BeginProfileSave(Shared_PakMenu *menu) {
     }
     g_pakMenuPromptAccepted = 1;
     if (Note_IsChannelReady(channel)) {
-        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, g_pakDialogDamagedPak, player, player->weaponAnimation, prompt);
+        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, g_pakDialogDamagedPak, player, player->controllerProfile, prompt);
     } else if (Note_NeedsIdRepair(channel)) {
-        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, g_pakDialogIdRepair_SnapshotCheckeuropeansaveavailability, player, player->weaponAnimation, g_playerMenuDialogRomResource);
+        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, g_pakDialogIdRepair_SnapshotCheckeuropeansaveavailability, player, player->controllerProfile, g_playerMenuDialogRomResource);
     } else {
-        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, g_pakChannelNotReadyDialog_SnapshotCheckstatusprompt, player, player->weaponAnimation, prompt);
+        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, g_pakChannelNotReadyDialog_SnapshotCheckstatusprompt, player, player->controllerProfile, prompt);
     }
 }
 #undef PAK_CODE
@@ -616,7 +616,7 @@ void Snapshot_CheckControllerPak(Shared_PakMenu *menu) {
     if (Control_AnyControllerConnected() == 0) {
         g_pakMenuPromptAccepted = 1;
         g_pakUsable = 0;
-        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, &PAK_DIALOG_NO_CONTROLLER, (s32)menu->player, (s32) menu->slot, 0);
+        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, PAK_DIALOG_NO_CONTROLLER, menu->player, menu->slot, 0);
         g_pakStartButtonLatched = 1;
         g_pakScanActive = 0;
         return;
@@ -626,7 +626,7 @@ void Snapshot_CheckControllerPak(Shared_PakMenu *menu) {
         if (g_introSelectedItem == -1) {
             g_pakMenuPromptAccepted = 1;
             g_pakUsable = 0;
-            Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, &PAK_DIALOG_NO_PAK, (s32)menu->player, (s32) menu->slot, 0);
+            Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, PAK_DIALOG_NO_PAK, menu->player, menu->slot, 0);
             g_pakScanActive = 0;
             g_pakStartButtonLatched = 1;
             return;
@@ -645,7 +645,7 @@ void Snapshot_CheckControllerPak(Shared_PakMenu *menu) {
             if (Note_GetStatus(g_introSelectedItem) == -2) {
                 g_pakMenuPromptAccepted = 1;
                 g_pakUsable = 0;
-                Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, &PAK_DIALOG_NO_PAK, (s32)menu->player, (s32) menu->slot, 0);
+                Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, PAK_DIALOG_NO_PAK, menu->player, menu->slot, 0);
                 g_pakScanActive = 0;
                 g_pakStartButtonLatched = 1;
                 return;
@@ -671,7 +671,7 @@ void Snapshot_CheckControllerPak(Shared_PakMenu *menu) {
             if (Note_GetStatus(g_introSelectedItem) == -2) {
                 g_pakMenuPromptAccepted = 1;
                 g_pakUsable = 0;
-                Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, &PAK_DIALOG_NO_PAK, (s32)menu->player, (s32) menu->slot, 0);
+                Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, PAK_DIALOG_NO_PAK, menu->player, menu->slot, 0);
                 g_pakScanActive = 0;
                 g_pakStartButtonLatched = 1;
                 return;
@@ -690,16 +690,16 @@ void Snapshot_CheckControllerPak(Shared_PakMenu *menu) {
                         if (freeBytes >= (s32)minBytes && freeBytes < (s32)maxBytes) {
                             g_pakMenuPromptAccepted = 1;
                             g_pakRequestLatched = 1;
-                            Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, &PAK_DIALOG_LOW_SPACE, (s32)menu->player, (s32) menu->slot, (intptr_t) &g_pakDialogPromptScannedChannel);
+                            Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, PAK_DIALOG_LOW_SPACE, menu->player, menu->slot, g_pakDialogPromptScannedChannel);
                         } else if (freeBytes < (s32)minBytes) {
                             g_pakMenuPromptAccepted = 1;
                             g_pakRequestLatched = 1;
-                            Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, &PAK_DIALOG_FULL, (s32)menu->player, (s32) menu->slot, (intptr_t) &g_pakDialogPromptScannedChannel);
+                            Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, PAK_DIALOG_FULL, menu->player, menu->slot, g_pakDialogPromptScannedChannel);
                         }
                     } else {
                         g_pakMenuPromptAccepted = 1;
                         g_pakRequestLatched = 1;
-                        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, &PAK_DIALOG_FULL, (s32)menu->player, (s32) menu->slot, (intptr_t) &g_pakDialogPromptScannedChannel);
+                        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, PAK_DIALOG_FULL, menu->player, menu->slot, g_pakDialogPromptScannedChannel);
                     }
                 }
             }
@@ -710,7 +710,7 @@ void Snapshot_CheckControllerPak(Shared_PakMenu *menu) {
     if (error != 0) {
         g_pakMenuPromptAccepted = 1;
         g_pakRequestLatched = 1;
-        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, &g_pakDialogIdRepair_SnapshotCheckeuropeansaveavailability, (s32)menu->player, (s32) menu->slot, (intptr_t) &g_pakDialogPromptScannedChannel);
+        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, g_pakDialogIdRepair_SnapshotCheckeuropeansaveavailability, menu->player, menu->slot, g_pakDialogPromptScannedChannel);
     }
     finish_availability:
 
@@ -784,9 +784,9 @@ void Snapshot_BeginSnapshotSave(Shared_PakMenu *menu) {
     }
     g_pakMenuPromptAccepted = 1;
     if (Note_IsChannelReady(channel)) {
-        Menu_OpenDialog((char *)&((GameplayCamera *)player->camera)->messageList, g_pakDialogDamagedPak, (s32)player, (s32)player->weaponAnimation, 1);
+        Menu_OpenDialog((char *)&((GameplayCamera *)player->camera)->messageList, g_pakDialogDamagedPak, player, player->controllerProfile, (void *)1);
     } else if (Note_NeedsIdRepair(channel)) {
-        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, &g_pakDialogIdRepair_SnapshotCheckeuropeansaveavailability, (s32)player, (s32)player->weaponAnimation, (s32)g_pakAlternateReadyDialogResource);
+        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, g_pakDialogIdRepair_SnapshotCheckeuropeansaveavailability, player, player->controllerProfile, g_pakAlternateReadyDialogResource);
     }
 }
 #undef Snapshot_CheckControllerPak
@@ -808,7 +808,7 @@ void Snapshot_BeginBlockLoad(Shared_PakMenu *menu)
 {
   Shared_PakMenu *activeMenu;
   int statusValue;
-  char *channelUnavailableDialog;
+  struct MenuBuildDefinition *channelUnavailableDialog;
   s32 ch;
   statusValue = 1;
   g_pakNoteTitleSelector = 2;
@@ -837,7 +837,7 @@ void Snapshot_BeginBlockLoad(Shared_PakMenu *menu)
   if (Note_IsChannelReady(ch) != statusValue)
   {
     channelUnavailableDialog = g_pakChannelReadyMessage_SnapshotCheckstatusprompt;
-    Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, channelUnavailableDialog, menu->player, menu->slot, 1);
+    Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, channelUnavailableDialog, menu->player, menu->slot, (void *)1);
   }
   else
   {
@@ -876,13 +876,13 @@ static inline Player *pakRecordChannel_snapshotSavecontrollerrecord(Shared_PakMe
  * @return The g_pakControllerPortPrompts entry for the port.
  * @behavior No side effects.
  */
-static inline char *pakRecordChannelLabel_snapshotSavecontrollerrecord(s32 channel) {
+static inline struct MenuBuildDefinition *pakRecordChannelLabel_snapshotSavecontrollerrecord(s32 channel) {
     switch (channel) {
     case 0:
-    default: return g_pakControllerPortPrompts[0];
-    case 1: return g_pakControllerPortPrompts[1];
-    case 2: return g_pakControllerPortPrompts[2];
-    case 3: return g_pakControllerPortPrompts[3];
+    default: return &g_pakControllerPortPrompts[0];
+    case 1: return &g_pakControllerPortPrompts[1];
+    case 2: return &g_pakControllerPortPrompts[2];
+    case 3: return &g_pakControllerPortPrompts[3];
     }
 }
 
@@ -924,7 +924,7 @@ s32 Snapshot_SaveControllerRecord(s32 owner, struct Shared_PakMenu *menu, s32 un
             }
             if (insufficient != 0) {
                 Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, rw_pak_no_space_dialog(), player,
-                                (ControllerProfile *)player->weaponAnimation, menu->dialogData);
+                                player->controllerProfile, menu->dialogData);
                 return 0;
             }
         }
@@ -939,10 +939,10 @@ s32 Snapshot_SaveControllerRecord(s32 owner, struct Shared_PakMenu *menu, s32 un
     if (!attempted) return 1;
     if (status == 0) {
         Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, rw_pak_save_success_dialog(), player,
-                        (ControllerProfile *)player->weaponAnimation, pakRecordChannelLabel_snapshotSavecontrollerrecord(channel));
+                        player->controllerProfile, pakRecordChannelLabel_snapshotSavecontrollerrecord(channel));
     } else {
         Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, rw_pak_save_error_dialog(), player,
-                        (ControllerProfile *)player->weaponAnimation, pakRecordChannelLabel_snapshotSavecontrollerrecord(channel));
+                        player->controllerProfile, pakRecordChannelLabel_snapshotSavecontrollerrecord(channel));
     }
     return 1;
 }
@@ -954,7 +954,7 @@ s32 Snapshot_SaveControllerRecord(s32 owner, struct Shared_PakMenu *menu, s32 un
  * @return The capacity dialog definition for this version.
  * @behavior No side effects.
  */
-static inline char *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void) { return (char *)&g_pakSnapshotCapacityPromptEu; }
+static inline struct MenuBuildDefinition *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void) { return g_pakSnapshotCapacityPromptEu; }
 #else
 #if defined(VERSION_US_REV1)
 /**
@@ -962,21 +962,21 @@ static inline char *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void)
  * @return The capacity dialog definition for this version.
  * @behavior No side effects.
  */
-static inline char *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void) { return g_pakSnapshotCapacityPromptEuX; }
+static inline struct MenuBuildDefinition *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void) { return g_pakSnapshotCapacityPromptEuX; }
 #elif defined(VERSION_US)
 /**
  * Supplies the US build dialog shown when a pak lacks room for a snapshot note.
  * @return The capacity dialog definition for this version.
  * @behavior No side effects.
  */
-static inline char *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void) { return (char *)&g_pakSnapshotCapacityPromptUsRevision; }
+static inline struct MenuBuildDefinition *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void) { return g_pakSnapshotCapacityPromptUsRevision; }
 #else
 /**
  * Supplies the DE build dialog shown when a pak lacks room for a snapshot note.
  * @return The capacity dialog definition for this version.
  * @behavior No side effects.
  */
-static inline char *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void) { return (char *)&g_pakSnapshotCapacityPromptDe; }
+static inline struct MenuBuildDefinition *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void) { return g_pakSnapshotCapacityPromptDe; }
 #endif
 #endif
 /**
@@ -1015,7 +1015,7 @@ s32 Snapshot_SaveSnapshotAndClose(void *owner, Shared_PakMenu *menu, void *event
             }
             if (showPrompt != 0) {
                 Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(), player,
-                                (ControllerProfile *)player->weaponAnimation, menu->dialogData);
+                                player->controllerProfile, menu->dialogData);
                 return 0;
             }
         }
@@ -1077,8 +1077,8 @@ s32 Snapshot_SelectNote(s32 *selection, Shared_PakMenu *menu) {
     s32 current;
     s32 allocationSize;
     u8 *text;
-    char *messageExtra;
-    struct Dialog *dialog;
+    struct MenuBuildDefinition *messageExtra;
+    struct MenuBuildDefinition *dialog;
     s32 result;
     s32 readError;
     s32 blockState;
@@ -1131,7 +1131,7 @@ s32 Snapshot_SelectNote(s32 *selection, Shared_PakMenu *menu) {
                 }
                 *rw_pak_loaded_profile() = g_pakControllerRecord;
                 g_controllerPakOverwriteNoteIndex = noteIndex;
-                Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, rw_pak_selected_profile_dialog(), (s32)menu->player, (s32)menu->slot, (s32)menu->dialogData);
+                Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, rw_pak_selected_profile_dialog(), menu->player, menu->slot, menu->dialogData);
                 return 1;
 profile_failed:
                 readError = 1;
@@ -1157,7 +1157,7 @@ profile_failed:
                         *(s32 *)&g_controllerPakSnapshotPayload->bytes[g_controllerPakSnapshotPayload->header.length - 4] &&
                     g_worldSnapshotNoteBytes == g_controllerPakSnapshotPayload->header.noteBytes) {
                     g_controllerPakOverwriteNoteIndex=noteIndex;
-                    Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, rw_pak_selected_block_dialog(), (s32)menu->player, (s32)menu->slot, (s32)menu->dialogData);
+                    Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, rw_pak_selected_block_dialog(), menu->player, menu->slot, menu->dialogData);
                     return 1;
                 }
                 blockState=0;
@@ -1201,7 +1201,7 @@ profile_failed:
                         i += 1;
                         text += 1;
                     } while (i < 4);
-                    Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, rw_pak_other_note_dialog(), (s32)menu->player, (s32)menu->slot, (s32)menu->dialogData);
+                    Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, rw_pak_other_note_dialog(), menu->player, menu->slot, menu->dialogData);
                         return 1;
                 }
             }
@@ -1224,7 +1224,7 @@ profile_failed:
                     goto finish_select_note;
                 }
                     *rw_pak_loaded_profile() =g_pakControllerRecord;
-                    Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, rw_pak_loaded_profile_dialog(), (s32)menu->player, (s32)menu->slot, 0);
+                    Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, rw_pak_loaded_profile_dialog(), menu->player, menu->slot, 0);
                     return 1;
                 }
             }
@@ -1253,7 +1253,7 @@ profile_failed:
                         if (length == expectedSize && Note_Crc32(g_controllerPakSnapshotPayload->bytes, length - 4, PAK_SNAPSHOT_CHECKSUM_SEED) ==
                         *(s32 *)&g_controllerPakSnapshotPayload->bytes[g_controllerPakSnapshotPayload->header.length - 4] &&
                     g_worldSnapshotNoteBytes == g_controllerPakSnapshotPayload->header.noteBytes) {
-                            Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, rw_pak_loaded_block_dialog(), (s32)menu->player, (s32)menu->slot, 0);
+                            Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, rw_pak_loaded_block_dialog(), menu->player, menu->slot, 0);
                         return 1;
                         }
                     }
@@ -1288,7 +1288,7 @@ show_error:
         else messageExtra = g_controllerPakReadyDialogResource;
         dialog = rw_pak_load_error_dialog();
         g_controllerPakSelectedNoteIndex = noteIndex;
-        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, dialog, (s32)menu->player, (s32)menu->slot, (s32)messageExtra);
+        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, dialog, menu->player, menu->slot, messageExtra);
         result = 1;
     }
     return result;
@@ -1647,7 +1647,7 @@ static inline void getChannel_snapshotClosenotebrowser(PakNoteBrowserContext *me
  */
 s32 Snapshot_CloseNoteBrowser(void *entry, PakNoteBrowserContext *menu) {
     s32 channel;
-    char *label;
+    struct MenuBuildDefinition *label;
     s8 port;
     Player *target;
     Player *player;
@@ -1679,7 +1679,7 @@ s32 Snapshot_CloseNoteBrowser(void *entry, PakNoteBrowserContext *menu) {
         if (g_pakProfileLoadActive != 0) {
             g_pakMenuPromptAccepted = 1;
             target = Playerai_FindPlayerByController(&g_playerViewRenderContext, menu->slot);
-            Menu_OpenDialog(MESSAGE_LIST_OF(target->storage), g_playerMenuDialogTable, target, target->title, channel);
+            Menu_OpenDialog(MESSAGE_LIST_OF(target->storage), g_playerMenuDialogTable, target, target->controllerProfile, (void *)channel);
             return 1;
         }
         if (g_pakSaveMenuActiveDe != 0) {
@@ -1691,26 +1691,26 @@ s32 Snapshot_CloseNoteBrowser(void *entry, PakNoteBrowserContext *menu) {
             switch (channel) {
             default:
             case 0:
-                label = g_pakControllerPortPrompts[0];
+                label = &g_pakControllerPortPrompts[0];
                 break;
             case 1:
-                label = g_pakControllerPortPrompts[1];
+                label = &g_pakControllerPortPrompts[1];
                 break;
             case 2:
-                label = g_pakControllerPortPrompts[2];
+                label = &g_pakControllerPortPrompts[2];
                 break;
             case 3:
-                label = g_pakControllerPortPrompts[3];
+                label = &g_pakControllerPortPrompts[3];
                 break;
             }
-            Menu_OpenDialog(MESSAGE_LIST_OF(target->storage), label, target, target->title, channel);
+            Menu_OpenDialog(MESSAGE_LIST_OF(target->storage), label, target, target->controllerProfile, (void *)channel);
             return 1;
         }
     } else {
         target = Playerai_FindPlayerByController(&g_playerViewRenderContext, menu->slot);
         if (g_pakProfileLoadActive != 0) {
             g_pakMenuPromptAccepted = 1;
-            Menu_OpenDialog(&((Shared_MenuData *)&g_playerViewRenderContext)->dialogOwner, g_controllerPakNotReadyDialogResource, target, target->title, channel);
+            Menu_OpenDialog(&((Shared_MenuData *)&g_playerViewRenderContext)->dialogOwner, g_controllerPakNotReadyDialogResource, target, target->controllerProfile, (void *)channel);
             return 1;
         }
         if (g_pakSaveMenuActiveDe != 0) {
@@ -1774,7 +1774,7 @@ s32 Snapshot_RestoreSaveBlock(void *menuOwner, PakPromptContext *menu) {
         /* The pre-fold s32 view stores at +0/+4 and addresses the dialog at 362 * 4. */
         g_gameStateBlock.busy = 0;
         ((s32 *)&g_gameStateBlock)[1] = 0;
-        Menu_OpenDialog(((char *)&g_gameStateBlock + 0x5A8), g_pakRestoreBlockPromptText, owner, owner->weaponAnimation, 0);
+        Menu_OpenDialog(((char *)&g_gameStateBlock + 0x5A8), g_pakRestoreBlockPromptText, owner, owner->controllerProfile, 0);
     } else if (Note_DeleteNote(channel, g_controllerPakOverwriteNoteIndex) == 0) {
         Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, g_pakNoteDeleteSucceededDialogResource, menu->player, menu->slot, menu->prompt);
     } else {

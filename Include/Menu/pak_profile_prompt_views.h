@@ -26,7 +26,7 @@ struct PakPromptContext {
     /** Controller of the menu. @behavior Its port MUST select the pak. */
     struct ControllerProfile *slot;
     /** Dialog to reopen after the action. @behavior It MAY be null. */
-    char *prompt;
+    struct MenuBuildDefinition *prompt;
 };
 typedef struct PakPromptContext PakPromptContext;
 /**
@@ -81,7 +81,7 @@ struct MenuPakBeginProfileLoad {
     /** Controller of the menu. @behavior Its port MUST select the pak. */
     struct ControllerProfile *slot;
     /** Dialog to reopen after the check. @behavior It MAY be null. */
-    struct Dialog *prompt;
+    struct MenuBuildDefinition *prompt;
 };
 /**
  * A live confirm profile or delete note menu.
@@ -99,7 +99,7 @@ struct MenuPakConfirmProfileOrDeleteNote {
     /** Controller of the menu. @behavior Its port MUST select the pak. */
     struct ControllerProfile *slot;
     /** Dialog to reopen after the action. @behavior It MAY be null. */
-    char *prompt;
+    struct MenuBuildDefinition *prompt;
 };
 /**
  * Four decimal digit characters.

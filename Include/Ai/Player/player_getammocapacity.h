@@ -9,7 +9,7 @@ s32 Playerai_CountLocalActivePlayers(struct Context *context);
 struct CVector3_t;
 void *Playerai_FindNearestLivePlayer(struct Context *context, struct CVector3_t position, void *excludedPlayer);
 void *Playerai_FindNearestPlayer(void *world, struct CVector3_t point);
-void *Playerai_FindPlayerByController(char *object, s32 controllerAddress);
+void *Playerai_FindPlayerByController(char *object, struct ControllerProfile *controller);
 struct AimPlayer;
 s32 Playerai_GetWeaponFireMode(struct AimPlayer *aimPlayer, s32 weaponId);
 extern s32 Player_GetMaxHealth(void *player);

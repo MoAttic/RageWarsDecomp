@@ -240,7 +240,7 @@ void Player_ResetPlayerForRound(void *actor, s32 character, s32 force_active) {
         ((Player *)actor)->scoreResetFlag = 0;
     }
     if (openFlag != 0) {
-        char *table;
+        struct MenuBuildDefinition *table;
         if (globals->local != 0) {
             ((Player *)actor)->profile->character = 0;
             ((Player *)actor)->state = 0;
@@ -252,7 +252,7 @@ void Player_ResetPlayerForRound(void *actor, s32 character, s32 force_active) {
         } else {
             table = g_roundStartDefaultDialogTable;
         }
-        Menu_OpenDialog((char *)&((Player *)actor)->camera->messageList, table, (void *)((Player *)actor), ((Player *)actor)->weaponAnimation, ((Player *)actor)->slot);
+        Menu_OpenDialog((char *)&((Player *)actor)->camera->messageList, table, ((Player *)actor), ((Player *)actor)->controllerProfile, (void *)((Player *)actor)->slot);
     }
     g_playerHitCounts[((Player *)actor)->slot] = 0;
     g_playerCountedShots[((Player *)actor)->slot] = 0;
@@ -292,7 +292,7 @@ void Player_InitActorHudState(Player *actor) {
     hud->scaleZ = 0.25f;
     hud->angle = 1.5707965f;
     ((Player *)actor)->deathCount = 0;
-    Control_SetProfileMode(((Player *)actor)->weaponAnimation, 1);
+    Control_SetProfileMode(((Player *)actor)->controllerProfile, 1);
     ((Player *)actor)->rangeTimer = 0;
     ((Player *)actor)->rangeNodes[0] = 0;
     ((Player *)actor)->rangeNodes[1] = 0;
@@ -386,7 +386,7 @@ void Player_ResetRespawnedPlayer(struct RespawnPlayer *player) {
     Playerai_ClearDamageTimers(player);
     player->record.movementFlags = 0;
     player->record.reserve = g_respawnPlayerInitialFade;
-    Control_SetProfileMode(player->record.weaponAnimation, 1);
+    Control_SetProfileMode(player->record.controllerProfile, 1);
     if (g_frontendScreenStatus.settings.local != 0) {
         Playerai_InitializePlayerHealth(&player->record);
     } else {

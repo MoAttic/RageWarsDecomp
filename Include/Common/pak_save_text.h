@@ -1,5 +1,6 @@
 #ifndef COMMON_PAK_SAVE_TEXT_H
 #define COMMON_PAK_SAVE_TEXT_H
+#include "Menu/built_menu.h"
 #include "Common/player_message_menu.h"
 #include "Common/note_state.h"
 #include "Common/runtime_declarations.h"
@@ -10,7 +11,7 @@ struct Shared_Game;
 /* Localized Controller Pak note metadata and result dialog resources. */
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 extern char *g_pakProfileGameNames[], *g_pakSnapshotGameNames[], *g_pakLegacySnapshotGameNames[];
-extern char g_pakNoSpaceDialogEu[], g_pakSaveSuccessDialogEu[], g_pakSaveErrorDialogEu[];
+extern struct MenuBuildDefinition g_pakNoSpaceDialogEu[], g_pakSaveSuccessDialogEu[], g_pakSaveErrorDialogEu[];
 /**
  * Returns the game name of the profile note, per language in the PAL builds.
  * @return The note game name.
@@ -28,19 +29,19 @@ static __inline__ struct Shared_Game *rw_pak_settings(void) { return &g_gameSett
  * Returns the dialog text shown when the Controller Pak has no space.
  * @return The dialog text.
  */
-static __inline__ char *rw_pak_no_space_dialog(void) { return g_pakNoSpaceDialogEu; }
+static __inline__ struct MenuBuildDefinition *rw_pak_no_space_dialog(void) { return g_pakNoSpaceDialogEu; }
 /**
  * Returns the dialog text shown after a successful save.
  * @return The dialog text.
  */
-static __inline__ char *rw_pak_save_success_dialog(void) { return g_pakSaveSuccessDialogEu; }
+static __inline__ struct MenuBuildDefinition *rw_pak_save_success_dialog(void) { return g_pakSaveSuccessDialogEu; }
 /**
  * Returns the dialog text shown after a failed save.
  * @return The dialog text.
  */
-static __inline__ char *rw_pak_save_error_dialog(void) { return g_pakSaveErrorDialogEu; }
+static __inline__ struct MenuBuildDefinition *rw_pak_save_error_dialog(void) { return g_pakSaveErrorDialogEu; }
 #else
-extern char g_pakNoSpaceDialog[], g_pakSaveSuccessDialog[], g_pakSaveErrorDialog[];
+extern struct MenuBuildDefinition g_pakNoSpaceDialog[], g_pakSaveSuccessDialog[], g_pakSaveErrorDialog[];
 /**
  * Returns the game name of the profile note, per language in the PAL builds.
  * @return The note game name.
@@ -68,16 +69,16 @@ static __inline__ struct PakNoteHeader *rw_pak_note_header(void) { return (struc
  * Returns the dialog text shown when the Controller Pak has no space.
  * @return The dialog text.
  */
-static __inline__ char *rw_pak_no_space_dialog(void) { return g_pakNoSpaceDialog; }
+static __inline__ struct MenuBuildDefinition *rw_pak_no_space_dialog(void) { return g_pakNoSpaceDialog; }
 /**
  * Returns the dialog text shown after a successful save.
  * @return The dialog text.
  */
-static __inline__ char *rw_pak_save_success_dialog(void) { return g_pakSaveSuccessDialog; }
+static __inline__ struct MenuBuildDefinition *rw_pak_save_success_dialog(void) { return g_pakSaveSuccessDialog; }
 /**
  * Returns the dialog text shown after a failed save.
  * @return The dialog text.
  */
-static __inline__ char *rw_pak_save_error_dialog(void) { return g_pakSaveErrorDialog; }
+static __inline__ struct MenuBuildDefinition *rw_pak_save_error_dialog(void) { return g_pakSaveErrorDialog; }
 #endif
 #endif

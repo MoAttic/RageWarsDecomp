@@ -82,9 +82,9 @@ s32 Pak_UpdateProfileActionLabel(struct MenuBuildEntry *field) {
  */
 int Pak_OpenProfileActionPrompt(int entry, MenuBuildState *item) {
     if (g_pakProfileLoaded != 0) {
-        Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakProfileActionDialogResource, item->player, (s32)item->input, 0);
+        Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakProfileActionDialogResource, item->player, item->input, 0);
     } else {
-        Menu_OpenDialog(&g_matchEndingTeamWheelClose, (struct MenuBuildDefinition *)item->extraArgument, item->player, (s32)item->input, 0);
+        Menu_OpenDialog(&g_matchEndingTeamWheelClose, item->extraArgument, item->player, item->input, 0);
     }
     return 1;
 }

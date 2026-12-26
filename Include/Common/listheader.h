@@ -83,28 +83,42 @@ extern void Lists_InitFromPool(struct ListHeader *lists, void *pool, s32 stride,
 
 
 
-struct Trigger;
 /**
- * @behavior Trigger record holding a mask, the actor, track argument, action and owner, a flag word with message state, and sound, table and entry bytes.
+ * The 20 byte trigger record of a level, also the record a solid face is stored in.
+ *
+ * @behavior Holds a mask, the actor, track argument, action and owner, a word with the message state and kind, and the sound, table, entry and level bit bytes.
  */
 struct Trigger {
+    /** Event mask. @behavior Dispatch MUST match events against it. */
     s32 mask;
+    /** Actor number. @behavior Handlers MUST address the actor by it. */
     u16 actor;
+    /** Argument of a track, music or sound action. @behavior Handlers MUST read it. */
     u16 trackArgument;
+    /** Action number. @behavior Dispatch MUST request a track for 2 or more. */
     u16 action;
+    /** Owner number. @behavior Dispatch MUST choose the primary callback for the active link sequence. */
     u16 owner;
+    /** Message and state word. @behavior The word MUST alias the three fields behind it. */
     union {
         s32 word;
         struct {
+            /** Message argument, or the lifetime of a timed trigger. */
             u16 messageArgument;
+            /** State bits. */
             u8 state;
+            /** Trigger kind, or the global flag number of a load time trigger; 0 for none. */
             u8 id;
         } bytes;
     } flags;
+    /** Message sound number. @behavior Dispatch MUST post its message when nonzero. */
     u8 sound;
+    /** Dispatch table number. @behavior Dispatch MUST choose its handlers by it. */
     u8 table;
+    /** Entry of the dispatch table. */
     u8 entry;
-    u8 pad13;
+    /** Bit index of the trigger in the level bit section. */
+    u8 bitIndex;
 };
 
 struct WeightedTable;

@@ -13,7 +13,7 @@ s32 Menu_AdjustValue(struct MenuBuildState *menu,s32 value,s32 step,s32 minimum,
 struct ParamsPakAllocateMenu;
 struct MenuBuildDefinition;
 struct MenuBuildState *Menu_AllocateMenu(struct MessageList *owner, struct ParamsPakAllocateMenu *params, struct MenuBuildDefinition *list);
-struct MenuBuildState *Menu_OpenDialog(void *parent, struct MenuBuildDefinition *list, s32 player, s32 controller, s32 d);
+struct MenuBuildState *Menu_OpenDialog(void *parent, struct MenuBuildDefinition *list, struct Player *player, struct ControllerProfile *controller, void *extraArgument);
 s32 Menu_TryCreateMenu(void *first, void *second, void *third);
 
 #endif

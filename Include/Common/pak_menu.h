@@ -26,7 +26,7 @@ typedef struct Shared_PakMenu {
     /** Number of entries. @behavior Entry indices MUST stay below it. */
     s32 count;
     /** Definition the menu was built from. @behavior Dialogs that follow a note action receive it. */
-    char *dialogData;
+    struct MenuBuildDefinition *dialogData;
     /** How the menu opened. @behavior Callbacks MUST NOT change it. */
     s32 openMode;
     /** Player that owns the menu. @behavior MAY be null. */
@@ -38,7 +38,7 @@ typedef struct Shared_PakMenu {
         struct ControllerProfile *slot;
     };
     /** Extra word of the menu. @behavior Pak status prompts use it as a dialog. */
-    void *dialogText;
+    struct MenuBuildDefinition *dialogText;
 } Shared_PakMenu;
 void Snapshot_MarkSaveNotes(struct Shared_PakMenu *menu);
 #endif

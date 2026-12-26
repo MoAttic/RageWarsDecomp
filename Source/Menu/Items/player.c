@@ -327,7 +327,7 @@ s32 Player_OpenPlayerDialog(void *entry, struct MenuBuildEntry *holder) {
 
     Player_GetPlayerIndex(&g_playerViewRenderContext, owner);
     Timer_ClearTimerFlag();
-    Menu_OpenDialog(&((Shared_MenuData *)&g_playerViewRenderContext)->dialogOwner, g_playerMenuDialogRomResource, owner, owner->menuValue, 0);
+    Menu_OpenDialog(&((Shared_MenuData *)&g_playerViewRenderContext)->dialogOwner, g_playerMenuDialogRomResource, owner, owner->controllerProfile, 0);
     return 1;
 }
 

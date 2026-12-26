@@ -11,7 +11,6 @@
 #include "Engine/trigger_links.h"
 #include "Actors/vertex_light_and_actor_views.h"
 
-struct WorldTrigger;
 struct SceneLightVolume;
 struct Trigger;
 /**
@@ -34,20 +33,6 @@ extern s32 Link_SumWorldSectionCounts(void);
 
 
 
-/* A trigger record as the sound triggers read it: six bytes of header, then the sound id (play) or the track/music resource id. */
-/**
- * Trigger record as the sound triggers read it.
- *
- * @behavior Skips a six byte header and holds the sound id, or the track or music resource id in the same
- *    field.
- */
-typedef struct LinkTriggerRecord {
-    u8 header[6];
-    union {
-        s16 soundId;
-        u16 resourceId;
-    };
-} LinkTriggerRecord;
 
 
 

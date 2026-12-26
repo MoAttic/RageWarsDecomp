@@ -186,7 +186,7 @@ void Playerai_HandlePlayerDeath(struct Player *player, void *attacker, s32 damag
     void *resetMessageActor;
     void *childActor;
 
-    Control_SetProfileMode(((struct Player *)player)->weaponAnimation, 0);
+    Control_SetProfileMode(((struct Player *)player)->controllerProfile, 0);
     if (((struct Player *)player)->pose == 39) {
         Player_SetPlayerState(player, attacker, 2);
     }
@@ -688,7 +688,7 @@ void Player_ApplyPlayerDamage(void *player, void *attacker, s32 amount, s32 dama
                 position.y = 0;
                 position.z = 0;
                 CScene_StartEventClips(&g_world,
-                    (s32)&((ControllerProfile *)((Player *)player)->weaponAnimation)->effectPool,
+                    (s32)&(((Player *)player)->controllerProfile)->effectPool,
                     17, position, g_playerHeightScalePair_us, strength);
             }
         }
@@ -1959,11 +1959,11 @@ void Player_UpdateFlyMode(void *player, void *bodyActor) {
     held = (&g_playerFlyYawInputScale)[1];
     Graphu64_EaseValueToward(&((LevelActor *)(bodyActor))->yaw,
                   ((LevelActor *)bodyActor)->yaw +
-                      (f32)((StickInput *)((Player *)player)->weaponAnimation)->profile.previousStickX * g_playerFlyYawInputScale,
+                      (f32)((StickInput *)((Player *)player)->controllerProfile)->profile.previousStickX * g_playerFlyYawInputScale,
                   held);
     Graphu64_EaseValueToward(&((Player *)(player))->pitchOffset,
                   ((Player *)player)->pitchOffset +
-                      (f32)-((StickInput *)((Player *)player)->weaponAnimation)->profile.previousStickY * g_playerFlyPitchInputScale,
+                      (f32)-((StickInput *)((Player *)player)->controllerProfile)->profile.previousStickY * g_playerFlyPitchInputScale,
                   held);
 
     value = ((Player *)player)->forward;
@@ -2654,16 +2654,16 @@ void Playerai_ResetPlayerAfterDeath(Player *player, Player *body) {
         if (player->computer == 0) {
             switch (player->slot) {
             case 0:
-                Menu_OpenDialog(&player->view5DC->messageList, g_playerDeathDialogs[0], player, player->weaponAnimation, 0);
+                Menu_OpenDialog(&player->view5DC->messageList, &g_playerDeathDialogs[0], player, player->controllerProfile, 0);
                 break;
             case 1:
-                Menu_OpenDialog(&player->view5DC->messageList, g_playerDeathDialogs[1], player, player->weaponAnimation, 0);
+                Menu_OpenDialog(&player->view5DC->messageList, &g_playerDeathDialogs[1], player, player->controllerProfile, 0);
                 break;
             case 2:
-                Menu_OpenDialog(&player->view5DC->messageList, g_playerDeathDialogs[2], player, player->weaponAnimation, 0);
+                Menu_OpenDialog(&player->view5DC->messageList, &g_playerDeathDialogs[2], player, player->controllerProfile, 0);
                 break;
             case 3:
-                Menu_OpenDialog(&player->view5DC->messageList, g_playerDeathDialogs[3], player, player->weaponAnimation, 0);
+                Menu_OpenDialog(&player->view5DC->messageList, &g_playerDeathDialogs[3], player, player->controllerProfile, 0);
                 break;
             }
         }
@@ -2701,9 +2701,9 @@ void Playerai_ResetPlayerAfterDeath(Player *player, Player *body) {
         }
     } else if (player->view5DC != 0) {
         if (player->respawnHealth != 0) {
-            Menu_OpenDialog(&player->view5DC->messageList, &g_playerRespawnCountDialog_de, player, player->weaponAnimation, 0);
+            Menu_OpenDialog(&player->view5DC->messageList, g_playerRespawnCountDialog_de, player, player->controllerProfile, 0);
         } else {
-            Menu_OpenDialog(&player->view5DC->messageList, &g_playerRespawnDialog, player, player->weaponAnimation, 0);
+            Menu_OpenDialog(&player->view5DC->messageList, g_playerRespawnDialog, player, player->controllerProfile, 0);
         }
     }
 }
@@ -3179,7 +3179,7 @@ void Player_UpdateWorldPlayers(struct WorldWeaponsUpdateWorldPlayers *world) {
         for (player = ((Shared_MenuData *)world)->transientPlayers; player != 0; player = player->next) {
             if (Cinema_IsSequenceActive() != 0 && (player->actionFlags & 0x8000)) {
                 Cinema_RequestSequenceFade();
-            } else if (Control_IsStartPressed(player->weaponAnimation) != 0) {
+            } else if (Control_IsStartPressed(player->controllerProfile) != 0) {
                 if (Cinema_IsSequenceActive() != 0 || Cinema_HasSequenceResource() != 0) {
                     Cinema_RequestSequenceFade();
                 } else if (Tsmos_IsFrontendActive() == 0 && Menu_CountLiveNodes(&g_matchEndingTeamWheelClose) == 0 && player->health != 0
@@ -4020,17 +4020,17 @@ s32 Player_GetPlayerIndex(void *world, unsigned int playerAddress)
 
 /**
  * Finds the player that owns a given controller.
- * @behavior Compares each listed player's weaponAnimation pointer with the address.
+ * @behavior Compares each listed player's controller with the given one.
  * @param object Round with the player list.
- * @param controllerAddress Controller address to match.
+ * @param controller Controller to match.
  * @return The player, or NULL.
  */
-void *Playerai_FindPlayerByController(char *object, s32 controllerAddress) {
+void *Playerai_FindPlayerByController(char *object, struct ControllerProfile *controller) {
     Round *round = (Round *)object;
     Player *record = (Player *)((Shared_MenuData *)round)->transientPlayers;
     if (record != 0) {
         do {
-            if ((s32)record->weaponAnimation == controllerAddress) {
+            if (record->controllerProfile == controller) {
                 return record;
             }
             record = record->next;
@@ -4202,14 +4202,14 @@ void *Playerai_FindPlayerWithMarker(char *object) {
  * Stops all rumble on every player's controller.
  * @behavior For each player frees the controller's rumble pool nodes and clears its `pakAmount`.
  * @param object Context with the player list head.
- * @hazard Each player's weaponAnimation controller pointer is used without a NULL check.
+ * @hazard Each player's controller pointer is used without a NULL check.
  */
 void Playerai_ResetPlayerControllers(struct Context *object) {
     Player *record = (void *)object->head;
     if (record != 0) {
         do {
-            Rumble_FreeAllPoolNodes(&((ControllerProfile *)record->weaponAnimation)->effectPool);
-            ((ControllerProfile *)record->weaponAnimation)->pakAmount = 0;
+            Rumble_FreeAllPoolNodes(&(record->controllerProfile)->effectPool);
+            (record->controllerProfile)->pakAmount = 0;
             record = record->next;
         } while (record != 0);
     }

@@ -360,18 +360,8 @@ struct Player {
     struct CDLight_t *rangeNodes[3]; /* 0x67C: created by Gdynlight_AllocateLightNode */
     /** Leading controller input words: the four stick axes. @behavior Controller state building MUST treat the block as a ControllerInput. */
     u8 tuning[16]; /* 0x688 */
-    union { /* 0x698 */
-        /** Controller record of the player. @behavior Controller code MUST read it. */
-        void *weaponAnimation;
-        /** Controller record seen as a Controller. @behavior MUST alias weaponAnimation. */
-        struct ControllerProfile * controller698;
-        /** Controller record seen as an emitter. @behavior MUST alias weaponAnimation. */
-        char * emitter;
-        /** Controller record seen as a title string. @behavior MUST alias weaponAnimation. */
-        char * title;
-        /** Word view of the controller record, used as a sound base. @behavior MUST alias weaponAnimation. */
-        s32 menuValue;
-    };
+    /** Controller record of the player. @behavior Controller code MUST read it. */
+    struct ControllerProfile *controllerProfile; /* 0x698 */
     /** Shaped turn input. @behavior Movement MUST read it. */
     f32 steer; /* 0x69C */
     /** Shaped pitch input. @behavior View updates MUST read it. */

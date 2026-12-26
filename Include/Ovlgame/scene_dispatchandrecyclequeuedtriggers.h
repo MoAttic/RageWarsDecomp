@@ -13,7 +13,6 @@ typedef struct ParticleEffectRelocationFrame ParticleEffectRelocationFrame;
 typedef struct Ent Ent;
 typedef struct SceneFrameItemBank SceneFrameItemBank;
 typedef struct Level Level;
-struct ItemOvlSceneDispatchSelectedEntityKinds;
 struct SceneTriggerQueueOwner;
 
 /**

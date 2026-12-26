@@ -1221,7 +1221,7 @@ void Player_PlacePlayerAtSpawnPoint(struct Player *player, s32 model, s32 scale,
     struct Node75 *floor;
     s32 cell;
     Player_ReleaseObjectHandles(player);
-    Control_SetProfileMode(((Player *)player)->weaponAnimation, 0);
+    Control_SetProfileMode(((Player *)player)->controllerProfile, 0);
     world = &g_world;
     if (reset) {
         ((Player *)player)->reservedWord864 = 0;

@@ -1044,13 +1044,13 @@ block_122:
 /* Native resident constant storage; absolute access symbols retain their addresses. */
 
 /**
- * Dispatches an entity's trigger when the current level enables it.
+ * Dispatches a trigger when the current level enables it.
  *
- * @behavior Does nothing when the entity's bit in the level's trigger bit section is clear, or when the entity names a global flag byte that is set. Otherwise calls Link_DispatchTrigger.
+ * @behavior Does nothing when the trigger's bit in the level's trigger bit section is clear, or when the trigger names a global flag byte that is set. Otherwise calls Link_DispatchTrigger.
  * @param world World that holds the bit sections and level.
- * @param entity Entity with its bit index and global flag number.
+ * @param trigger Trigger with its bit index and global flag number.
  */
-void Scene_DispatchEnabledEntityTrigger(Shared_World *world, Entity *entity) {
+void Scene_DispatchEnabledEntityTrigger(Shared_World *world, Trigger *trigger) {
     s32 index;
     s32 level;
     void *mask;
@@ -1059,7 +1059,7 @@ void Scene_DispatchEnabledEntityTrigger(Shared_World *world, Entity *entity) {
     s32 flag;
     s32 bit;
 
-    index = entity->index;
+    index = trigger->bitIndex;
     level = world->level;
     mask = SetN64_GetPackSection(SetN64_GetPackSection(SetN64_GetPackSection(world->bitSections, 0), level), 2);
     SetN64_GetPackSection(mask, 0);
@@ -1067,15 +1067,15 @@ void Scene_DispatchEnabledEntityTrigger(Shared_World *world, Entity *entity) {
     bits = SetN64_GetPackSection(mask, 1);
     bit = 1 << (index & 7);
     if (bits[index / 8] & bit) {
-        if (entity->flag != 0) {
-            flag = entity->flag;
+        if (trigger->flags.bytes.id != 0) {
+            flag = trigger->flags.bytes.id;
             flags = SetN64_GetPackSection(g_world.bitSections, 1);
             SetN64_GetPackSection(flags, 0);
             if (((unsigned char *)SetN64_GetPackSection(flags, 1))[flag] != 0) {
                 return;
             }
         }
-        Link_DispatchTrigger(entity);
+        Link_DispatchTrigger(trigger);
     }
 }
 
@@ -3231,7 +3231,7 @@ void Scene_SetTriggerBitForLevel(Shared_World *worldState, s32 index, s32 trigge
  * @param trigger Trigger record that holds the bit index.
  * @param triggerIndex Nonzero sets the bit, zero clears it; despite the name it is not an index.
  */
-void Scene_SetTriggerStateBit(void *world, void *trigger, s32 triggerIndex) {
+void Scene_SetTriggerStateBit(void *world, Trigger *trigger, s32 triggerIndex) {
     s32 bitIndex;
     void *levelResources;
     s32 levelIndex;
@@ -3242,7 +3242,7 @@ void Scene_SetTriggerStateBit(void *world, void *trigger, s32 triggerIndex) {
     s32 idx;
     s32 clearBitIndex;
 
-    bitIndex = ((struct TriggerStateBitDescriptor *)trigger)->bitIndex;
+    bitIndex = trigger->bitIndex;
     levelResources = ((Shared_World *)(world))->bitSections;
     levelIndex = ((Shared_World *)(world))->level;
     table = SetN64_GetPackSection(SetN64_GetPackSection(SetN64_GetPackSection(levelResources, 0), levelIndex), 2);
@@ -3269,12 +3269,12 @@ void Scene_SetTriggerStateBit(void *world, void *trigger, s32 triggerIndex) {
 /**
  * Tests the current level's bit of a trigger.
  *
- * @behavior Reads the bit at the trigger's visibility group in section 2.
+ * @behavior Reads the bit at the trigger's bit index in section 2.
  * @param world World with the bit sections and level.
  * @param trigger World trigger.
  * @return 1 when set, otherwise 0.
  */
-s32 Scene_TestTriggerStateBit(Shared_World *world, WorldTrigger *trigger) {
+s32 Scene_TestTriggerStateBit(Shared_World *world, Trigger *trigger) {
     s32 bitIndex;
     void *levelResources;
     s32 levelIndex;
@@ -3282,7 +3282,7 @@ s32 Scene_TestTriggerStateBit(Shared_World *world, WorldTrigger *trigger) {
     u8 *stateBits;
     s32 mask;
 
-    bitIndex = (trigger)->visibilityGroup;
+    bitIndex = trigger->bitIndex;
     levelResources = world->bitSections;
     levelIndex = world->level;
     table = SetN64_GetPackSection(SetN64_GetPackSection(SetN64_GetPackSection(levelResources, 0), levelIndex), 2);
@@ -3636,15 +3636,15 @@ void Scene_FindActorTriggerRange(Shared_World *world, LevelActor *levelActor, Tr
 void Scene_ActivateTriggersOfKind(Shared_World *world, s32 triggerKind) {
     s32 primaryRemaining;
     s32 alternateRemaining;
-    WorldTrigger *trigger;
-    WorldTrigger *alternateTrigger;
+    Trigger *trigger;
+    Trigger *alternateTrigger;
 
     primaryRemaining = world->recordCount;
     trigger = world->recordArray;
     primaryRemaining -= 1;
     if (primaryRemaining != -1) {
         do {
-            if (trigger->kind == triggerKind) {
+            if (trigger->flags.bytes.id == triggerKind) {
                 Link_ActivateTrigger(trigger);
             }
             primaryRemaining -= 1;
@@ -3656,7 +3656,7 @@ void Scene_ActivateTriggersOfKind(Shared_World *world, s32 triggerKind) {
     alternateRemaining -= 1;
     if (alternateRemaining != -1) {
         do {
-            if (alternateTrigger->kind == triggerKind) {
+            if (alternateTrigger->flags.bytes.id == triggerKind) {
                 Link_ActivateTrigger(alternateTrigger);
             }
             alternateRemaining -= 1;
@@ -3675,21 +3675,21 @@ void Scene_ActivateTriggersOfKind(Shared_World *world, s32 triggerKind) {
  */
 s32 Scene_TestTriggerKindFlags(Shared_World *object, s32 type) {
     s32 index;
-    WorldTrigger *record;
+    Trigger *record;
     u8 *flags;
 
     index = (object)->recordCount;
     record = (object)->recordArray;
     index--;
     if (index != -1) {
-        flags = &record->flags;
+        flags = &record->flags.bytes.state;
         do {
             if (flags[1] == type &&
                 (*flags & 0x40) == 0) {
                 return 0;
             }
             index--;
-            flags += sizeof(WorldTrigger);
+            flags += sizeof(Trigger);
         } while (index != -1);
     }
 
@@ -3698,8 +3698,8 @@ s32 Scene_TestTriggerKindFlags(Shared_World *object, s32 type) {
     index--;
     if (index != -1) {
         do {
-            if (record->kind == type &&
-                (record->flags & 0x40) == 0) {
+            if (record->flags.bytes.id == type &&
+                (record->flags.bytes.state & 0x40) == 0) {
                 return 0;
             }
             index--;
@@ -3720,8 +3720,8 @@ s32 Scene_TestTriggerKindFlags(Shared_World *object, s32 type) {
  * @param triggerKind Trigger kind.
  */
 void Scene_DispatchSecondaryTriggersOfKind(Shared_World *world, s32 triggerKind) {
-    WorldTrigger *trigger;
-    WorldTrigger *edgeTrigger;
+    Trigger *trigger;
+    Trigger *edgeTrigger;
     s32 remainingFaces;
     s32 remainingEdges;
 
@@ -3730,7 +3730,7 @@ void Scene_DispatchSecondaryTriggersOfKind(Shared_World *world, s32 triggerKind)
     remainingFaces -= 1;
     if (remainingFaces != -1) {
         do {
-            if (trigger->kind == triggerKind) {
+            if (trigger->flags.bytes.id == triggerKind) {
                 Link_DispatchTriggerExit(trigger);
             }
             remainingFaces -= 1;
@@ -3743,7 +3743,7 @@ void Scene_DispatchSecondaryTriggersOfKind(Shared_World *world, s32 triggerKind)
     remainingEdges -= 1;
     if (remainingEdges != -1) {
         do {
-            if (edgeTrigger->kind == triggerKind) {
+            if (edgeTrigger->flags.bytes.id == triggerKind) {
                 Link_DispatchTriggerExit(edgeTrigger);
             }
             remainingEdges -= 1;
@@ -3760,7 +3760,7 @@ void Scene_DispatchSecondaryTriggersOfKind(Shared_World *world, s32 triggerKind)
  * @param trigger Trigger to time; its lifetime is the high half of a float.
  * @return Trigger flags bit 2.
  */
-s32 Scene_QueueTriggerTimer(Shared_World *world, WorldTrigger *trigger) {
+s32 Scene_QueueTriggerTimer(Shared_World *world, Trigger *trigger) {
     CActiveLink *rec;
     f32 val;
     s32 flag;
@@ -3775,9 +3775,9 @@ s32 Scene_QueueTriggerTimer(Shared_World *world, WorldTrigger *trigger) {
         Link_DispatchTrigger((rec)->object);
         (rec)->object = trigger;
     }
-    val = recordValue((s32) trigger->lifetime);
+    val = recordValue((s32) trigger->flags.bytes.messageArgument);
     (rec)->remaining = val;
-    flag = trigger->flags & 2;
+    flag = trigger->flags.bytes.state & 2;
     if (flag != 0) {
         (rec)->remaining = val * g_triggerTimerFrameScale;
     }
@@ -3793,7 +3793,7 @@ s32 Scene_QueueTriggerTimer(Shared_World *world, WorldTrigger *trigger) {
 void Scene_UpdateTriggerTimers(Shared_World *world) {
     CActiveLink *node;
     void *next;
-    WorldTrigger *object;
+    Trigger *object;
     s32 remove;
     s32 expired;
     f32 zero;
@@ -3807,7 +3807,7 @@ void Scene_UpdateTriggerTimers(Shared_World *world) {
             object = (node)->object;
             next = (node)->next;
             expired = remove;
-            if ((object)->flags & 2) {
+            if (object->flags.bytes.state & 2) {
                 value = (node)->remaining - g_frameElapsedTime;
                 (node)->remaining = value;
                 if (value <= zero) {

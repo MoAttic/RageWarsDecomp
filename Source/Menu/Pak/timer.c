@@ -51,9 +51,9 @@ static __inline__ void pakShow_timerCancelpendingoperation(MenuPakBeginProfileLo
     else channel = menu->slot->port;
     if (Snapshot_CheckStatusPrompt(menu, channel, 1)) {
         g_pakMenuPromptAccepted = 1;
-        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, menu->prompt, (s32)menu->player, (s32)menu->slot, 0);
+        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, menu->prompt, menu->player, menu->slot, 0);
     } else {
-        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, menu->prompt, (s32)menu->player, (s32)menu->slot, 0);
+        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, menu->prompt, menu->player, menu->slot, 0);
     }
 }
 
@@ -63,14 +63,14 @@ static __inline__ void pakShow_timerCancelpendingoperation(MenuPakBeginProfileLo
  * @return g_pakControllerPortPrompts entry 1, 2 or 3 for that port, otherwise entry 0.
  * @behavior Reads the port and the prompt table only.
  */
-static __inline__ void *pakPrompt_timerCancelpendingoperation(s32 *channel) {
-    char *result;
+static __inline__ struct MenuBuildDefinition *pakPrompt_timerCancelpendingoperation(s32 *channel) {
+    struct MenuBuildDefinition *result;
     switch (*channel) {
     case 0:
-    default: result = g_pakControllerPortPrompts[0]; break;
-    case 1: result = g_pakControllerPortPrompts[1]; break;
-    case 2: result = g_pakControllerPortPrompts[2]; break;
-    case 3: result = g_pakControllerPortPrompts[3]; break;
+    default: result = &g_pakControllerPortPrompts[0]; break;
+    case 1: result = &g_pakControllerPortPrompts[1]; break;
+    case 2: result = &g_pakControllerPortPrompts[2]; break;
+    case 3: result = &g_pakControllerPortPrompts[3]; break;
     }
     return result;
 }
@@ -85,7 +85,7 @@ static __inline__ void *pakPrompt_timerCancelpendingoperation(s32 *channel) {
  */
 static __inline__ void *menuPrompt_timerCancelpendingoperation(MenuPakBeginProfileLoad *menu) {
     s32 channel;
-    void *prompt;
+    struct MenuBuildDefinition *prompt;
         prompt = 0;
         if (g_pakSaveMenuActiveDe) {
             if (g_pakProfileLoadMode_de) {
@@ -134,11 +134,11 @@ s32 Timer_CancelPendingOperation(void *menuOwner, MenuPakBeginProfileLoad *menu)
         if (!prompt) prompt = menu->prompt;
         if (menu->player) owner = (char *)&((GameplayCamera *)menu->player->camera)->messageList;
         else owner = &g_playerViewRenderContext.dialogOwner;
-        Menu_OpenDialog(owner, prompt, (s32)menu->player, (s32)menu->slot, 0);
+        Menu_OpenDialog(owner, prompt, menu->player, menu->slot, 0);
         return 1;
     default: return 1;
     }
-    Menu_OpenDialog(owner, prompt, (s32)player, (s32)slot, 0);
+    Menu_OpenDialog(owner, prompt, player, slot, 0);
     return 1;
 }
 
@@ -672,17 +672,17 @@ s32 Timer_FindNoteByGameName(void *callerContext, void *rightString, s32 index, 
  * @return g_pakControllerPortPrompts[kind], or entry 0 for any other value.
  * @behavior Reads the prompt table only.
  */
-char *Timer_GetPromptByKind(int promptOwner, int kind) {
+struct MenuBuildDefinition *Timer_GetPromptByKind(int promptOwner, int kind) {
     switch (kind) {
     case 0:
     default:
-        return g_pakControllerPortPrompts[0];
+        return &g_pakControllerPortPrompts[0];
     case 1:
-        return g_pakControllerPortPrompts[1];
+        return &g_pakControllerPortPrompts[1];
     case 2:
-        return g_pakControllerPortPrompts[2];
+        return &g_pakControllerPortPrompts[2];
     case 3:
-        return g_pakControllerPortPrompts[3];
+        return &g_pakControllerPortPrompts[3];
     }
 }
 
@@ -706,21 +706,21 @@ static inline void Pak_GetPromptChannel_timerGetprompttext(struct Shared_PakMenu
  * @return g_pakControllerPortPrompts entry 1, 2 or 3 for that port, otherwise entry 0.
  * @behavior Reads the prompt table only.
  */
-static inline char *Pak_GetChannelPrompt_timerGetprompttext(s32 channel) {
-    char *prompt;
+static inline struct MenuBuildDefinition *Pak_GetChannelPrompt_timerGetprompttext(s32 channel) {
+    struct MenuBuildDefinition *prompt;
     switch (channel) {
     case 0:
     default:
-        prompt = g_pakControllerPortPrompts[0];
+        prompt = &g_pakControllerPortPrompts[0];
         break;
     case 1:
-        prompt = g_pakControllerPortPrompts[1];
+        prompt = &g_pakControllerPortPrompts[1];
         break;
     case 2:
-        prompt = g_pakControllerPortPrompts[2];
+        prompt = &g_pakControllerPortPrompts[2];
         break;
     case 3:
-        prompt = g_pakControllerPortPrompts[3];
+        prompt = &g_pakControllerPortPrompts[3];
         break;
     }
     return prompt;
@@ -734,9 +734,9 @@ static inline char *Pak_GetChannelPrompt_timerGetprompttext(s32 channel) {
  * g_pakDialogPromptScannedChannel with a scanned channel, else null.
  * @behavior Reads the mode flags only; the pak itself is not accessed.
  */
-char *Timer_GetPromptText(struct Shared_PakMenu *menu) {
+struct MenuBuildDefinition *Timer_GetPromptText(struct Shared_PakMenu *menu) {
     s32 channel;
-    char *text;
+    struct MenuBuildDefinition *text;
 
     text = 0;
     if (g_pakSaveMenuActiveDe != 0) {
@@ -1153,9 +1153,9 @@ s32 Timer_UpdateAlternateActionLabel(struct MenuBuildEntry *field) {
 s32 Timer_OpenSelectedPrompt(void *owner, struct MenuBuildState *record) {
     do {
         if (g_pakAlternateOptionEnabled != 0) {
-            Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_controllerPakReadyDialogResource, record->player, (s32)record->input, 0);
+            Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_controllerPakReadyDialogResource, record->player, record->input, 0);
         } else {
-            Menu_OpenDialog(&g_matchEndingTeamWheelClose, (struct MenuBuildDefinition *)record->extraArgument, record->player, (s32)record->input, 0);
+            Menu_OpenDialog(&g_matchEndingTeamWheelClose, record->extraArgument, record->player, record->input, 0);
         }
     } while (0);
     return 1;

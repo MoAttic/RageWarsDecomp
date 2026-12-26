@@ -282,7 +282,7 @@ void Scene_UnpackVisibilityGeometry(Shared_World *world, void ***handle) {
     s32 i;
     s32 n;
     s32 count;
-    WorldTrigger *face;
+    Trigger *face;
     if (Ppdecom_UnpackResource(handle, 0) != 0) {
         node = **handle;
         l0 = SetN64_GetPackSection(node, 0);
@@ -291,11 +291,11 @@ void Scene_UnpackVisibilityGeometry(Shared_World *world, void ***handle) {
         l3 = SetN64_GetPackSection(node, 3);
         count = l0->second;
         world->recordIndex = (u32 *)&((ResidentDataChunk *)(l0))->data[0];
-        world->recordArray = (WorldTrigger *)&((ResidentDataChunk *)(l1))->data[0];
+        world->recordArray = (Trigger *)&((ResidentDataChunk *)(l1))->data[0];
         world->recordCount = count;
         count = l2->second;
         world->alternateRecordIndex = (u32 *)&((ResidentDataChunk *)(l2))->data[0];
-        world->alternateRecordArray = (WorldTrigger *)&((ResidentDataChunk *)(l3))->data[0];
+        world->alternateRecordArray = (Trigger *)&((ResidentDataChunk *)(l3))->data[0];
         world->alternateRecordCount = count;
         List_InitializeIntrusive(&world->activeTriggerTimers, 0, 4);
         List_InitializeIntrusive(&world->freeTriggerTimers, 0, 4);
@@ -305,21 +305,21 @@ void Scene_UnpackVisibilityGeometry(Shared_World *world, void ***handle) {
         n = world->recordCount;
         for (i = 0; i < n; i++) {
             face = &world->recordArray[i];
-            if (face->kind != 0) {
-                face->flags &= 0xFE;
+            if (face->flags.bytes.id != 0) {
+                face->flags.bytes.state &= 0xFE;
             }
-            if (groupHas(world, face->visibilityGroup)) {
-                face->flags |= 0xF0;
+            if (groupHas(world, face->bitIndex)) {
+                face->flags.bytes.state |= 0xF0;
             }
         }
         n = world->alternateRecordCount;
         for (i = 0; i < n; i++) {
             face = &world->alternateRecordArray[i];
-            if (face->kind != 0) {
-                face->flags &= 0xFE;
+            if (face->flags.bytes.id != 0) {
+                face->flags.bytes.state &= 0xFE;
             }
-            if (groupHas(world, face->visibilityGroup)) {
-                face->flags |= 0xF0;
+            if (groupHas(world, face->bitIndex)) {
+                face->flags.bytes.state |= 0xF0;
             }
         }
     }
@@ -966,9 +966,9 @@ void Scene_UpdatePendingObjects(Shared_World *pendingWorld) {
  s32 i,n;
  Cinema_ClearPlaybackFlag();
  n=pendingWorld->recordCount;
- for(i=0;i<n;i++) Scene_DispatchEnabledEntityTrigger(pendingWorld,(s32)pendingWorld->recordArray+i*20);
+ for(i=0;i<n;i++) Scene_DispatchEnabledEntityTrigger(pendingWorld,pendingWorld->recordArray+i);
  n=pendingWorld->alternateRecordCount;
- for(i=0;i<n;i++) Scene_DispatchEnabledEntityTrigger(pendingWorld,(s32)pendingWorld->alternateRecordArray+i*20);
+ for(i=0;i<n;i++) Scene_DispatchEnabledEntityTrigger(pendingWorld,pendingWorld->alternateRecordArray+i);
  Cinema_SetPlaybackFlag();
 }
 
@@ -980,21 +980,21 @@ void Scene_UpdatePendingObjects(Shared_World *pendingWorld) {
 void Scene_DispatchSelectedEntityKinds(Level *level) {
     s32 i;
     s32 n;
-    ItemOvlSceneDispatchSelectedEntityKinds *item;
+    Trigger *item;
 
     Cinema_ClearPlaybackFlag();
     n = level->world.recordCount;
     for (i = 0; i < n; i++) {
-        item = (ItemOvlSceneDispatchSelectedEntityKinds *)&level->world.recordArray[i];
-        if (item->trigger.active == 1 || item->trigger.active == 4 || item->trigger.active == 2 || item->trigger.active == 10) {
-            Scene_DispatchEnabledEntityTrigger(&level->world, (void *)item);
+        item = &level->world.recordArray[i];
+        if (item->table == 1 || item->table == 4 || item->table == 2 || item->table == 10) {
+            Scene_DispatchEnabledEntityTrigger(&level->world, item);
         }
     }
     n = level->world.alternateRecordCount;
     for (i = 0; i < n; i++) {
-        item = (ItemOvlSceneDispatchSelectedEntityKinds *)&level->world.alternateRecordArray[i];
-        if (item->trigger.active == 1 || item->trigger.active == 4 || item->trigger.active == 2 || item->trigger.active == 10) {
-            Scene_DispatchEnabledEntityTrigger(&level->world, (void *)item);
+        item = &level->world.alternateRecordArray[i];
+        if (item->table == 1 || item->table == 4 || item->table == 2 || item->table == 10) {
+            Scene_DispatchEnabledEntityTrigger(&level->world, item);
         }
     }
     Cinema_SetPlaybackFlag();

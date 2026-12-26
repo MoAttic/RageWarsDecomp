@@ -4116,7 +4116,7 @@ void Particle_HandlePlayerContact(Shared_Particle *particle, Player *player) {
                       (s32)&((Player *)player)->pos, -1);
         Playerai_StartDamageTimer(player, 30.0f, 3.0f,
                      (particle)->owner, 0);
-        CScene_StartEventClips(&g_world, &((ControllerProfile *)((Player *)player)->weaponAnimation)->effectPool, 20, *(Triple *)&scratch, g_particleOwnerImpactRadiusAndStrength[1], g_particleOwnerImpactDuration);;
+        CScene_StartEventClips(&g_world, &(((Player *)player)->controllerProfile)->effectPool, 20, *(Triple *)&scratch, g_particleOwnerImpactRadiusAndStrength[1], g_particleOwnerImpactDuration);;
         ((Player *)player)->glow = g_particleOwnerImpactGlow;
     }
 

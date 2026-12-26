@@ -81,11 +81,11 @@ struct StyledMenuTextPanel {
     /** How the menu opens. @behavior Drawing MUST NOT change it. */
     s32 openMode;
     /** Player the menu belongs to. @behavior Drawing MUST NOT change it. */
-    s32 player;
+    struct Player *player;
     /** Controller of the menu. @behavior Drawing MUST NOT read input. */
     struct ControllerProfile *input;
     /** Extra argument of the menu. @behavior Drawing MAY ignore it. */
-    s32 extraArgument;
+    void *extraArgument;
     /** Open and close state. @behavior Drawing MUST NOT change it. */
     s16 state;
     /** Slot of the owning list. @behavior Drawing MUST NOT change it. */
@@ -190,11 +190,11 @@ struct PakMenuVirtualNode {
     /** How the menu opens. @behavior Dispatch MUST NOT change it. */
     s32 openMode;
     /** Player the menu belongs to. @behavior Dispatch MUST NOT change it. */
-    s32 player;
+    struct Player *player;
     /** Controller of the menu. @behavior Dispatch MUST NOT read input. */
     struct ControllerProfile *input;
     /** Extra argument of the menu. @behavior Dispatch MAY ignore it. */
-    s32 extraArgument;
+    void *extraArgument;
     /** Open and close state. @behavior Dispatch MUST NOT change it. */
     s16 state;
     /** Slot of the owning list. @behavior Dispatch MUST NOT change it. */

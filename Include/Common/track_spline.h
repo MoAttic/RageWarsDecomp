@@ -10,7 +10,6 @@
 
 struct SplineSource;
 struct Pack;
-struct TriggerStateBitDescriptor;
 
 
 
@@ -33,21 +32,7 @@ typedef struct TrackOverlayIdEntry TrackOverlayIdEntry;
 struct ScreenRectangle;
 extern void Track_DrawTrackOverlay(struct ScreenRectangle *rectangle);
 
-struct TriggerStateBitDescriptor;
-typedef struct TriggerStateBitDescriptor TriggerStateBitDescriptor;
 
-struct TriggerStateBitDescriptor;
-/**
- * @behavior Trigger descriptor with flags, kind, subkind and the index of the persistent trigger state bit.
- */
-struct TriggerStateBitDescriptor {
-    char pad0[0xE];
-    u8 flags;
-    char padF[2];
-    u8 kind;
-    u8 subkind;
-    u8 bitIndex; /* 0x13: persistent trigger bit */
-};
 
 
 

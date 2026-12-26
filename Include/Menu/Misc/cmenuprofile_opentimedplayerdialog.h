@@ -21,9 +21,9 @@ typedef struct Arg1Struct {
     /** How the menu opens. @behavior The builder MUST set it. */
     s32 openMode;
     /** Player of the menu. @behavior MUST be passed to the dialog. */
-    s32 player;
+    struct Player *player;
     /** Controller of the menu, as a word. @behavior MUST be passed to the dialog. */
-    s32 controller;
+    struct ControllerProfile *controller;
 } Arg1Struct;
 
 /**

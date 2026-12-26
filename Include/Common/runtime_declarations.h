@@ -1,3 +1,4 @@
+#include "Menu/built_menu.h"
 #include "Data/rom_callback_word.h"
 #include "Common/resident_event_handler.h"
 #ifndef COMMON_RUNTIME_DECLARATIONS_H
@@ -178,7 +179,7 @@ extern s32 g_hudScoreMoverScript[];
 
 extern s32 *g_frontendResourceChromaKeys;
 
-extern char g_playerRespawnCountDialog_de;
+extern struct MenuBuildDefinition g_playerRespawnCountDialog_de[];
 
 extern s32 g_frontendWidgetStateChanged;
 
@@ -206,7 +207,7 @@ extern char g_menuOptionUnlimitedAmmoDisabledText[];
 extern struct MarkerItemMenuRestoreBootMemory s_systembootdoneText;
 
 
-extern char g_pakChannelReadyMessage_SnapshotCheckstatusprompt[];
+extern struct MenuBuildDefinition g_pakChannelReadyMessage_SnapshotCheckstatusprompt[];
 
 
 extern s32 g_gameOptionsActorKinds[][3];
@@ -344,7 +345,7 @@ extern s32 g_stdioResourceCloseRomEntry;
 
 extern s32 g_alternatePlayerSettingsEventActorKinds[][3];
 
-extern char g_pakAlternateReadyDialogResource[];
+extern struct MenuBuildDefinition g_pakAlternateReadyDialogResource[];
 
 extern char g_sceneUnpackRequestSpare[];
 
@@ -567,7 +568,7 @@ extern char g_menuOptionPenAndInkModeEnabledText[];
 #include "Ai/player_symbols.h"
 #include "Constants/setup_updatenamecursor_data.h"
 
-extern char g_playerMenuDialogRomResource[];
+extern struct MenuBuildDefinition g_playerMenuDialogRomResource[];
 
 extern s32 g_sourceColorIndex;
 
@@ -613,7 +614,7 @@ extern ResidentEventHandlerEntry g_smpEventHandlerTables[];
 
 extern const char g_pakChannelDigitFormat[];
 
-extern char g_pakChannelNotReadyDialog_SnapshotCheckstatusprompt[];
+extern struct MenuBuildDefinition g_pakChannelNotReadyDialog_SnapshotCheckstatusprompt[];
 
 
 extern s32 g_motionTrackDecodeTranslation;
@@ -681,7 +682,7 @@ extern const double g_cosinePiLow;
 
 extern int g_frontendImageRecordValues[];
 
-extern char g_pakControllerPortPrompts[4][0x24];
+extern struct MenuBuildDefinition g_pakControllerPortPrompts[4];
 
 extern short g_ammoClassIconIds[];
 
@@ -883,7 +884,7 @@ extern char g_menuOptionFrootyStripesDisabledText[];
 extern float g_scaledMatrixHomogeneousScale;
 
 
-extern char g_controllerPakNotReadyDialogResource[];
+extern struct MenuBuildDefinition g_controllerPakNotReadyDialogResource[];
 
 extern u16 g_trialCatalogueStageIdLowHalves[];
 
@@ -1021,7 +1022,7 @@ extern s32 g_compactOptionsEventKinds[][3];
 
 extern char g_playerFloatMovementParameters;
 
-extern char g_pakSnapshotCapacityPromptEuX[];
+extern struct MenuBuildDefinition g_pakSnapshotCapacityPromptEuX[];
 
 
 extern int g_textureCacheResource;
@@ -1116,7 +1117,7 @@ extern char g_pakStatusPrimaryLabel[];
 extern const f64 g_audioFrexpZero;
 
 
-extern char g_playerDeathDialogs[4][0x24];
+extern struct MenuBuildDefinition g_playerDeathDialogs[4];
 
 // Packed low address of Playerai_UpdateStoredRunEndPlayer; it owns no data.
 extern void addrLow_Playerai_UpdateStoredRunEndPlayer(void);
@@ -1141,7 +1142,7 @@ extern s32 g_titleButtonColumnEventIds[][3];
 
 extern s64 g_schedulerRdpTaskStartTime;
 
-extern s32 g_pakSnapshotNoControllerPromptUsRevision;
+extern struct MenuBuildDefinition g_pakSnapshotNoControllerPromptUsRevision[];
 
 extern s32 g_artsendTextureViewerPaletteTable;
 
@@ -1164,7 +1165,7 @@ extern s32 g_pakAlternateNameSelected;
 
 extern s32 g_destinationPixelOffset;
 
-extern s32 g_pakSnapshotNoPakPromptUsRevision;
+extern struct MenuBuildDefinition g_pakSnapshotNoPakPromptUsRevision[];
 
 extern const double g_compressedMarkerDivisionUnsignedBias;
 
@@ -1190,7 +1191,7 @@ extern void *g_matchOptionLabelSlots[];
 
 extern char __osThreadTail[];
 
-extern char g_pakNoteIdRepairFailedDialogResource[];
+extern struct MenuBuildDefinition g_pakNoteIdRepairFailedDialogResource[];
 
 extern char g_sceneResourceRequestSpareDe[];
 
@@ -1247,7 +1248,7 @@ extern s32 g_soundOptionsEventIds[][3];
 
 extern char g_pagerWorkerRomEntry[];
 
-extern char g_pakNoteIdRepairSucceededDialogResource[];
+extern struct MenuBuildDefinition g_pakNoteIdRepairSucceededDialogResource[];
 
 extern unsigned int g_texturePaletteOverrideEnabled;
 
@@ -1471,7 +1472,7 @@ extern const float g_sinePositiveRoundingBias;
 extern char g_spawnActorDispatchTable[];
 
 
-extern s32 g_pakSnapshotLowSpacePromptUsRevision;
+extern struct MenuBuildDefinition g_pakSnapshotLowSpacePromptUsRevision[];
 
 extern u8 DEBUG_LINK_RECEIVE_STATUS_BYTE;
 
@@ -1621,7 +1622,7 @@ extern s32 g_profilePrimaryMenuResource;
 
 extern s32 g_soundSliderEventKinds[][3];
 
-extern char g_pakStatusPromptAlternate[];
+extern struct MenuBuildDefinition g_pakStatusPromptAlternate[];
 
 extern s32 g_artsendTextureViewerReservedWord;
 
@@ -1842,7 +1843,7 @@ extern unsigned char g_controllerPakStatusBytes[];
 
 extern u8 g_imageLowBoostNibbleRemap[];
 
-extern char g_pakChannelFallbackDialogText;
+extern struct MenuBuildDefinition g_pakChannelFallbackDialogText[];
 
 extern char g_textureVariationBypassEnabledLabels[];
 
@@ -2000,7 +2001,7 @@ extern int g_frontendMenuModelFlag;
 
 extern char g_weaponSelectQuickText[];
 
-extern char g_playerRespawnDialog;
+extern struct MenuBuildDefinition g_playerRespawnDialog[];
 
 extern s16 DEBUG_LINK_TRANSFER_REGISTER;
 

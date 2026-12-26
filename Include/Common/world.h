@@ -48,21 +48,7 @@ struct ResourceBitGrid {
 #include "Engine/map.h"
 #include "Common/shared_particleinstance.h"
 struct Shared_Pickup;
-struct WorldTrigger;
-/**
- * @behavior World trigger record with coordinates, lifetime, flags, kind, state, mode and the visibility group bit index.
- */
-struct WorldTrigger {
-    u32 coordinates[3];
-    u16 lifetime;
-    u8 flags;
-    u8 kind; /* 0: plain solid face; nonzero: trigger kind, Scene_UnpackVisibilityGeometry clears flags bit 0 */
-    u8 state;
-    u8 active;
-    u8 mode;
-    u8 visibilityGroup; /* bit index in the level's state bitmap (Shared_World.bitSections) */
-};
-typedef struct WorldTrigger WorldTrigger;
+struct Trigger;
 struct LevelActor;
 /**
  * @behavior Scene grid configuration record with an x and z origin, an x and z cell size and column and row counts.
@@ -108,7 +94,7 @@ typedef struct CActiveLink CActiveLink;
 struct CActiveLink {
     struct CActiveLink *prev;
     struct CActiveLink *next;
-    struct WorldTrigger *object;
+    struct Trigger *object;
     f32 remaining;
 };
 /**
@@ -214,8 +200,8 @@ typedef struct Shared_World {
     s32 alternateRecordCount; /* 0x11C4 */
     u32 * recordIndex; /* 0x11C8 */
     u32 * alternateRecordIndex; /* 0x11CC */
-    struct WorldTrigger * recordArray; /* 0x11D0 */
-    struct WorldTrigger * alternateRecordArray; /* 0x11D4 */
+    struct Trigger * recordArray; /* 0x11D0 */
+    struct Trigger * alternateRecordArray; /* 0x11D4 */
     IntrusiveList activeTriggerTimers; /* 0x11D8: Scene_QueueTriggerTimer, Scene_UpdateTriggerTimers */
     IntrusiveList freeTriggerTimers; /* 0x11EC */
     CActiveLink triggerTimers[48]; /* 0x1200: filed into freeTriggerTimers by Scene_UnpackVisibilityGeometry */

@@ -38,7 +38,7 @@ s32 Pak_OpenPakChannel(s32 entry, Shared_PakMenu *menu) {
         Menu_OpenDialog(&g_matchEndingTeamWheelClose, menu->dialogText, menu->player, menu->owner, 0);
         return 1;
     }
-    Menu_OpenDialog(&g_matchEndingTeamWheelClose, &g_pakChannelFallbackDialogText, menu->player, menu->owner, menu->dialogText);
+    Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakChannelFallbackDialogText, menu->player, menu->owner, menu->dialogText);
     return 1;
 }
 
@@ -94,7 +94,7 @@ s32 Pak_CancelPakAction(s32 entry, MenuBuildState *action) {
         } else {
             dialogOwner = &g_matchEndingTeamWheelClose;
         }
-        Menu_OpenDialog(dialogOwner, (void *)action->extraArgument, (void *)action->player, (void *)action->input, 0);
+        Menu_OpenDialog(dialogOwner, action->extraArgument, action->player, action->input, 0);
     }
     return 1;
 }

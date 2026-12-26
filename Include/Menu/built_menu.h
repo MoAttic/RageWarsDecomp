@@ -46,7 +46,6 @@ struct Binding;
 struct MessageList;
 struct ControllerProfile;
 struct ControllerProfile;
-struct Dialog;
 typedef struct MenuBuildState MenuBuildState;
 typedef struct MenuBuildEntry MenuBuildEntry;
 /**
@@ -193,12 +192,14 @@ struct MenuBuildState {
     s32 count;
     /** Definition the menu was built from. @behavior Callbacks MAY read it. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens, and the player it belongs to. @behavior The builder MUST store both. */
-    s32 openMode, player;
+    /** How the menu opens. @behavior The builder MUST store it. */
+    s32 openMode;
+    /** Player the menu belongs to. @behavior It MAY be null. */
+    struct Player *player;
     /** Controller that drives the menu. @behavior Closing MUST clear its button state. */
     struct ControllerProfile *input;
-    /** Extra word given to the menu. @behavior Handlers MAY read it. */
-    s32 extraArgument;
+    /** Value given to the menu for its handlers, usually the dialog to open next. @behavior Handlers MAY read it. */
+    void *extraArgument;
     /** Open and close state. @behavior The update MUST advance it. */
     s16 state;
     /** Rotation slot of the owning list. @behavior MUST be taken from the list at creation. */

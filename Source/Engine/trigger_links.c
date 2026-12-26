@@ -135,17 +135,17 @@ void Link_ActivateTrigger(Trigger *trigger) {
 /**
  * Marks a trigger entered and runs its enter or exit handler.
  *
- * @behavior Sets flag 0x20 on the trigger. When its table byte (active) is 1, dispatches a stack copy with entry (mode) 2 and sound byte (state) 0.
- * @param trigger Trigger record, viewed as a WorldTrigger.
+ * @behavior Sets flag 0x20 on the trigger. When its table byte is 1, dispatches a stack copy with entry 2 and sound byte 0.
+ * @param trigger Trigger record.
  */
-void Link_DispatchTriggerExit(WorldTrigger *trigger) {
-    WorldTrigger copy;
+void Link_DispatchTriggerExit(Trigger *trigger) {
+    Trigger copy;
 
-    trigger->flags |= 0x20;
-    if (trigger->active == 1) {
+    trigger->flags.bytes.state |= 0x20;
+    if (trigger->table == 1) {
         copy = *trigger;
-        copy.mode = 2;
-        copy.state = 0;
+        copy.entry = 2;
+        copy.sound = 0;
         Link_DispatchTrigger(&copy);
     }
 }
@@ -260,8 +260,8 @@ void Link_DeactivateActorState(struct LevelActor *actor, s32 *stateFlags) {
  * @param triggerEvent Platform motion state, not used.
  * @param trigger Trigger record.
  */
-void Link_PlayTriggerSoundCallback(int platform, int triggerEvent, LinkTriggerRecord *trigger) {
-    SoundElement_PlayFlatSound(trigger->soundId);
+void Link_PlayTriggerSoundCallback(int platform, int triggerEvent, Trigger *trigger) {
+    SoundElement_PlayFlatSound((s16)trigger->trackArgument);
 }
 
 /**
@@ -270,8 +270,8 @@ void Link_PlayTriggerSoundCallback(int platform, int triggerEvent, LinkTriggerRe
  * @behavior Passes the trigger's track argument to SoundElement_SetMusicPlaybackEnabled; 0 fades the music out.
  * @param trigger Trigger record.
  */
-void Link_SelectTriggerMusic(struct LinkTriggerRecord *trigger) {
-    SoundElement_SetMusicPlaybackEnabled((s32) (((struct Trigger *) ((s8 *) trigger))->trackArgument));
+void Link_SelectTriggerMusic(Trigger *trigger) {
+    SoundElement_SetMusicPlaybackEnabled((s32) (trigger->trackArgument));
 }
 
 /**
@@ -280,8 +280,8 @@ void Link_SelectTriggerMusic(struct LinkTriggerRecord *trigger) {
  * @behavior Plays the trigger's sound id as a non-positional sound.
  * @param trigger Trigger record.
  */
-void Link_PlayTriggerSound(LinkTriggerRecord *trigger) {
-    SoundElement_PlayFlatSound(trigger->soundId);
+void Link_PlayTriggerSound(Trigger *trigger) {
+    SoundElement_PlayFlatSound((s16)trigger->trackArgument);
 }
 
 /**
@@ -292,9 +292,8 @@ void Link_PlayTriggerSound(LinkTriggerRecord *trigger) {
  * @param triggerEvent Platform motion state, not used.
  * @param trigger Trigger record.
  */
-void Link_SetTriggerTrackCallback(int platform, int triggerEvent, struct LinkTriggerRecord *trigger) {
-    Trigger *triggerRecord = trigger;
-    SoundElement_SetTrackAndPeriodicPlayback(triggerRecord->trackArgument);
+void Link_SetTriggerTrackCallback(int platform, int triggerEvent, Trigger *trigger) {
+    SoundElement_SetTrackAndPeriodicPlayback(trigger->trackArgument);
 }
 
 /**
@@ -303,8 +302,8 @@ void Link_SetTriggerTrackCallback(int platform, int triggerEvent, struct LinkTri
  * @behavior Passes the trigger's track argument to SoundElement_SetTrackAndPeriodicPlayback.
  * @param trigger Trigger record.
  */
-void Link_SetTriggerTrack(struct LinkTriggerRecord *trigger) {
-    SoundElement_SetTrackAndPeriodicPlayback((((struct Trigger *) ((s8 *) trigger))->trackArgument));
+void Link_SetTriggerTrack(Trigger *trigger) {
+    SoundElement_SetTrackAndPeriodicPlayback((trigger->trackArgument));
 }
 
 /**

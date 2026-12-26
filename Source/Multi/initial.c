@@ -13,7 +13,6 @@
 #include "Engine/Audio/T2SoundElement.h"
 
 struct ParamsPakAllocateMenu;
-struct Dialog;
 
 void Timer_ClearTimerFlag(void);
 
@@ -115,7 +114,7 @@ struct List;
  */
 s32 Initial_OpenDialogWithControllerPak(void *owner, ControllerPakDialogContext *dialog) {
     Control_EnableControllerPak(((struct ControllerProfile *)dialog->menu.input)->port);
-    Menu_OpenDialog(&g_matchEndingTeamWheelClose, &g_controllerPakEnabledDialogResource, dialog->menu.player, (s32) dialog->menu.input, 0);
+    Menu_OpenDialog(&g_matchEndingTeamWheelClose, &g_controllerPakEnabledDialogResource, dialog->menu.player, dialog->menu.input, 0);
     return 1;
 }
 
@@ -128,7 +127,7 @@ s32 Initial_OpenDialogWithControllerPak(void *owner, ControllerPakDialogContext 
  */
 s32 Initial_OpenDialogAfterTimerReset(void *owner, Arg1Struct *dialog) {
     Timer_ClearTimerFlag();
-    Menu_OpenDialog(&g_matchEndingTeamWheelClose, &g_controllerPakReadyDialogResource, dialog->player, dialog->controller, 0);
+    Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_controllerPakReadyDialogResource, dialog->player, dialog->controller, 0);
     return 1;
 }
 
@@ -167,7 +166,6 @@ s32 Initial_RequestTransitionWithPakDisabled(void *owner, MenuBuildState *dialog
 
 
 struct ParamsPakAllocateMenu;
-struct Dialog;
 
 /* Calls Menu_AllocateMenu with the third argument, the second argument and the resource g_initialDialogBottomRowResource,
    and returns one. */

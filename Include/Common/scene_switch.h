@@ -62,7 +62,6 @@ typedef struct SceneModelIdTable SceneModelIdTable;
 
 struct Shared_World;
 
-struct Entity;
 
 
 struct SceneSwitchDescriptor;
@@ -111,7 +110,6 @@ struct SceneSwitchDescriptor;
 
 
 
-struct Entity;
 
 
 

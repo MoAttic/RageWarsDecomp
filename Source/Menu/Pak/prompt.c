@@ -23,7 +23,7 @@
 #include "Control/control.h"
 
 /* Value of menu->prompt while the pak ready dialog is still awaiting its confirmation (a marker, not a text pointer). */
-#define PAK_PROMPT_PENDING ((char *)1)
+#define PAK_PROMPT_PENDING ((struct MenuBuildDefinition *)1)
 
 struct GameSession;
 
@@ -152,7 +152,7 @@ s32 Pak_ClosePromptByKind(void *owner, PakPromptContext *menu) {
         if (menu->prompt != 0) {
             Menu_OpenDialog(menu->prompt != g_playerMenuDialogRomResource && menu->player != 0 ?
                               MESSAGE_LIST_OF(menu->player->camera) :&g_matchEndingTeamWheelClose,
-                          menu->prompt, menu->player, menu->slot, ch);
+                          menu->prompt, menu->player, menu->slot, (void *)ch);
         }
     }
     return 1;

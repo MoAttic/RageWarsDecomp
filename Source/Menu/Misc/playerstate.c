@@ -283,7 +283,7 @@ s32 CMenuProfile_OpenPrimaryPlayerDialog(void *entry, PlayerDialogMenuContext *m
     selectionPlayer = menuContext->selectionPlayer;
     selectionPlayer->alternateDialogFlag = 0;
     selectionPlayer->player.profile->character = 0;
-    Menu_OpenDialog((char *)&selectionPlayer->player.camera->messageList, &g_playerMenuDialogTable, selectionPlayer, selectionPlayer->player.menuValue, selectionPlayer->player.slot);
+    Menu_OpenDialog((char *)&selectionPlayer->player.camera->messageList, g_playerMenuDialogTable, &selectionPlayer->player, selectionPlayer->player.controllerProfile, (void *)selectionPlayer->player.slot);
     return 1;
 }
 
@@ -301,7 +301,7 @@ s32 CMenuProfile_OpenAlternatePlayerDialog(void *entry, PlayerDialogMenuContext 
     selectionPlayer = menuContext->selectionPlayer;
     selectionPlayer->alternateDialogFlag = 1;
     selectionPlayer->player.profile->character = 0;
-    Menu_OpenDialog((char *)&selectionPlayer->player.camera->messageList, &g_playerMenuDialogTable, selectionPlayer, selectionPlayer->player.menuValue, selectionPlayer->player.slot);
+    Menu_OpenDialog((char *)&selectionPlayer->player.camera->messageList, g_playerMenuDialogTable, &selectionPlayer->player, selectionPlayer->player.controllerProfile, (void *)selectionPlayer->player.slot);
     return 1;
 }
 
@@ -544,12 +544,12 @@ s32 CMenuProfile_HasProfileRoundProgress(void) {
  * g_pakProfileActionDialogResource on g_matchEndingTeamWheelClose.
  */
 s32 CMenuProfile_OpenTimedPlayerDialog(void *entry, Arg1Struct *menuContext) {
-    s32 val1C;
+    struct Player *player;
 
-    val1C = menuContext->player;
+    player = menuContext->player;
     Timer_ClearTimerFlag();
     ((s32 (*)(s32))SoundElement_StopAudioExceptKey)(-1);
-    Menu_OpenDialog(&g_matchEndingTeamWheelClose, &g_pakProfileActionDialogResource, val1C, menuContext->controller, 0);
+    Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakProfileActionDialogResource, player, menuContext->controller, 0);
     return 1;
 }
 

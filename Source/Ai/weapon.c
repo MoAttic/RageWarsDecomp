@@ -526,7 +526,7 @@ void Weapon_PlayStartupCue9E2(void *weaponActor) {
 /**
  * Advances the weapon spin, drives the controller record's spin rate and resolves a latched trigger.
  * @behavior Adds twice spin times frame time to spinStep and writes a rate proportional to the spin magnitude,
- * or a clamp value past the limit, to the owner's controller698 record. With triggerMode set, sets mode 2 and
+ * or a clamp value past the limit, to the owner's controller record. With triggerMode set, sets mode 2 and
  * tries the firing state; on success sets mode 1 and stops the secondary sound.
  * @param actor Weapon actor whose controller is the player.
  * @param attack Weapon fire state.
@@ -540,7 +540,7 @@ void Weapon_AdvanceSpinAndTriggerMode(Player *actor, WeaponFireState *attack) {
     value = actor->actorParts[0].controller;
     attack->spinStep += (attack->spin * g_frameElapsedTime) * 2.0f;
     spinStep = attack->spin;
-    controller = ((Player *)(value))->controller698;
+    controller = ((Player *)(value))->controllerProfile;
     if (!(spinStep < 0.0f
               ? g_weaponSpinNegativeFeedbackLimit < (-spinStep * *(&g_spinWeaponChargeRateScale + 1))
               : g_weaponSpinFeedbackConstants[0] < (spinStep * g_weaponSpinPositiveFeedbackScale))) {
@@ -859,7 +859,7 @@ void Weapon_UpdateAlternateTriggerCompletion(LevelActor *actor, WeaponFireState 
  * Eases the weapon spin toward its variant's target and drives the controller record's spin rate from it.
  * @behavior Variant 5 eases spin toward g_weaponEasedSpinSpinTarget times its scale, others toward 0, at rate
  * 0.4. Writes a rate proportional to the spin magnitude, or a clamp value past the limit, to the owner's
- * controller698 record.
+ * controller record.
  * @param actor Weapon actor whose controller is the player.
  * @param fireState Weapon fire state.
  */
@@ -876,7 +876,7 @@ void Weapon_EaseSpinAndUpdateFeedback(Player *actor, void *fireState) {
         Graphu64_EaseValueToward(&((WeaponFireState *)fireState)->spin, 0.0f, 0.4f);
     }
     spinStep = ((WeaponFireState *)(fireState))->spin;
-    controller = ((Player *)(value))->controller698;
+    controller = ((Player *)(value))->controllerProfile;
     if (!(spinStep < 0.0f
               ? g_weaponEasedSpinNegativeFeedbackLimit < (-spinStep * g_weaponEasedSpinNegativeFeedbackScale)
               : g_weaponEasedSpinFeedbackConstants[0] < (spinStep * g_weaponEasedSpinPositiveFeedbackScale))) {

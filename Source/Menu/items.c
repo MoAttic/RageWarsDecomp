@@ -137,7 +137,7 @@ void Items_InvokeHandlerAndClearItemState(struct MenuBuildState *object) {
  * @behavior Allocates 472 bytes plus 40 per entry, plus 1152 per entry of type 3, from the resource cache; calls
  * Menu_InitializeMenu, links it into owner and advances owner->rotation modulo 4.
  */
-void *Items_CreateMenu(struct MessageList *owner, struct Dialog *list, s32 a, s32 b, s32 c, s32 d) {
+void *Items_CreateMenu(struct MessageList *owner, MenuBuildDefinition *list, s32 a, struct Player *b, struct ControllerProfile *c, void *d) {
     s32 size = list->count * 40 + 472;
     s32 i;
     struct CacheResourceNode *block;
@@ -145,7 +145,7 @@ void *Items_CreateMenu(struct MessageList *owner, struct Dialog *list, s32 a, s3
 
     for (i = 0; i < list->count; i++) {
         s32 extra = 0;
-        if (list->entries[i].type == 3) {
+        if (list->items[i].type == 3) {
             extra = 1152;
         }
         size += extra;

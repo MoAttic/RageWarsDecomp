@@ -6,7 +6,6 @@
 #include "Common/world.h"
 #include "Common/scene_switch.h"
 #include "Common/worldsortentry.h"
-typedef struct Entity Entity;
 struct CacheResourceNode;
 /**
  * Grid of floor cells.
@@ -34,37 +33,6 @@ typedef struct FloorPolygonTable {
     /** First polygon. @behavior MUST be followed by the remaining polygons. */
     Node75 polygons[1];
 } FloorPolygonTable;
-/**
- * A 20 byte load time trigger record, laid out like Trigger with its last byte in use.
- *
- * @behavior Scene_DispatchEnabledEntityTrigger reads its level bit index and global flag number.
- */
-struct Entity {
-    /** Trigger mask. @behavior Link_DispatchTrigger MUST receive it unchanged. */
-    s32 mask;
-    /** Actor number. @behavior The dispatch MUST leave it unchanged. */
-    u16 actor;
-    /** Argument of a track action. @behavior The dispatch MUST leave it unchanged. */
-    u16 trackArgument;
-    /** Action number. @behavior The dispatch MUST leave it unchanged. */
-    u16 action;
-    /** Owner number. @behavior The dispatch MUST leave it unchanged. */
-    u16 owner;
-    /** Argument of a message. @behavior The dispatch MUST leave it unchanged. */
-    u16 messageArgument;
-    /** Message state byte. @behavior The dispatch MUST leave it unchanged. */
-    u8 state;
-    /** Global flag number that disables the trigger. @behavior Zero MUST mean no flag. */
-    unsigned char flag;
-    /** Message sound byte. @behavior Link_DispatchTrigger MUST read it. */
-    u8 sound;
-    /** Dispatch table number. @behavior Link_DispatchTrigger MUST choose its handler by it. */
-    u8 table;
-    /** Entry byte of the table. @behavior The dispatch MUST leave it unchanged. */
-    u8 entry;
-    /** Bit index of the trigger in the level bit section. @behavior A clear bit MUST suppress the trigger. */
-    unsigned char index;
-};
 /**
  * One axis of the floor grid.
  *

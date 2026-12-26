@@ -1,4 +1,5 @@
 #include "Common/output.h"
+#include "Common/listheader.h"
 #include "Common/packed_callback_symbols.h"
 #include "Common/texture_request.h"
 #include "Menu/track_tables.h"
@@ -911,7 +912,7 @@ s32 Track_HasNoTrackRequestItems(void) {
     s32 found;
     s32 *track;
     Triple *refs;
-    TriggerStateBitDescriptor *item;
+    Trigger *item;
     s32 i;
     s32 n;
     s32 hit;
@@ -924,24 +925,24 @@ s32 Track_HasNoTrackRequestItems(void) {
     for (i = 0; i < n; i++) {
         tables = &g_world;
         if (refs[i].y == 0) {
-            item = &((TriggerStateBitDescriptor *)tables->recordArray)[refs[i].z];
+            item = &tables->recordArray[refs[i].z];
         } else {
-            item = &((TriggerStateBitDescriptor *)tables->alternateRecordArray)[refs[i].z];
+            item = &tables->alternateRecordArray[refs[i].z];
         }
         hit = 0;
-        switch (item->kind) {
+        switch (item->table) {
             case 1:
-                if (item->subkind == 5) {
+                if (item->entry == 5) {
                     hit = 1;
                 }
                 break;
             case 9:
-                if (item->subkind == 4) {
+                if (item->entry == 4) {
                     hit = 1;
                 }
                 break;
             case 10:
-                if (item->subkind == 3) {
+                if (item->entry == 3) {
                     hit = 1;
                 }
                 break;

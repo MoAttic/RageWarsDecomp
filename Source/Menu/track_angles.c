@@ -1,4 +1,5 @@
 #include "Menu/teammenu.h"
+#include "Common/listheader.h"
 #include "Ai/player_symbols.h"
 #include "Engine/trigger_links.h"
 #include "Track/track_drawtrackoverlay.h"
@@ -27,7 +28,7 @@ void Menu_ProcessTrackItemEvents(void) {
     s32 *track;
     TrackTimedItemEvent *entry;
     Shared_World *tables;
-    TriggerStateBitDescriptor *item;
+    Trigger *item;
     s32 n;
     s32 i;
     s32 hit;
@@ -58,24 +59,24 @@ void Menu_ProcessTrackItemEvents(void) {
             continue;
         }
         if (entry[i].side == 0) {
-            item = &((TriggerStateBitDescriptor *)tables->recordArray)[entry[i].index];
+            item = &tables->recordArray[entry[i].index];
         } else {
-            item = &((TriggerStateBitDescriptor *)tables->alternateRecordArray)[entry[i].index];
+            item = &tables->alternateRecordArray[entry[i].index];
         }
         hit = 0;
-        switch (item->kind) {
+        switch (item->table) {
             case 1:
-                if (item->subkind == 5) {
+                if (item->entry == 5) {
                     hit = 1;
                 }
                 break;
             case 9:
-                if (item->subkind == 4) {
+                if (item->entry == 4) {
                     hit = 1;
                 }
                 break;
             case 10:
-                if (item->subkind == 3) {
+                if (item->entry == 3) {
                     hit = 1;
                 }
                 break;
@@ -90,7 +91,7 @@ void Menu_ProcessTrackItemEvents(void) {
             Link_ActivateTrigger(item);
         }
         entry[i].time = -20000.0f;
-        item->flags = (item->flags | 1) & 0xEF;
+        item->flags.bytes.state = (item->flags.bytes.state | 1) & 0xEF;
         Scene_SetTriggerStateBit(&g_world, item, 0);
     }
 }

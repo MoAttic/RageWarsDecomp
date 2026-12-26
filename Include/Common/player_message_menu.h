@@ -1,11 +1,12 @@
 #ifndef COMMON_PLAYER_MESSAGE_MENU_H
 #define COMMON_PLAYER_MESSAGE_MENU_H
+#include "Menu/built_menu.h"
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Menu/pak_profile_prompt_views.h"
 extern s32 g_pakScanActive;
 
-extern char g_pakNoteDeleteSucceededDialogResource[];
+extern struct MenuBuildDefinition g_pakNoteDeleteSucceededDialogResource[];
 
 extern char *g_pakRankScoreTitles[12];
 
@@ -45,7 +46,7 @@ extern s32 g_pakNoteSelectProbesNote;
 
 extern int g_controllerPakOverwriteNoteIndex;
 
-extern char g_pakNoteDeleteFailedDialogResource[];
+extern struct MenuBuildDefinition g_pakNoteDeleteFailedDialogResource[];
 
 extern s32 g_introSelectedItem;
 

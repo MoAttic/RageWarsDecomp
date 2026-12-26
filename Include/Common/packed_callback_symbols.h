@@ -196,6 +196,7 @@ extern char addrLow_Menu_ApplySoundSliders[];
 extern char g_Menu_BeginSelectionMenuExitPackedAddress[];
 extern char g_Menu_CancelScrollingChoiceScreenPackedAddress_de[];
 extern char addrLow_Menu_CancelPakActionMenu[];
+#include "Menu/built_menu.h"
 #include "Data/Ovl1J/g_frontendupdateslidergeometryencodedwords_frontendupdateslidergeometry.h"
 extern char addrLow_Menu_CancelSoundSliderPopup[];
 extern char g_Menu_CancelTitleButtonScreenPackedAddress_de[];
@@ -808,7 +809,7 @@ extern s32 g_frontendViewportWidth;
 
 extern const char g_audioSeqplayerText[18];
 
-extern unsigned char g_controllerPakReadyDialogResource[];
+extern struct MenuBuildDefinition g_controllerPakReadyDialogResource[];
 
 
 
@@ -818,9 +819,9 @@ extern u8 g_languageIndex;
 
 extern u8 *g_pakDefaultPreviewTypeLabel;
 
-extern char g_pakDialogPromptScannedChannel[];
+extern struct MenuBuildDefinition g_pakDialogPromptScannedChannel[];
 
-extern char g_pakProfileActionDialogResource[];
+extern struct MenuBuildDefinition g_pakProfileActionDialogResource[];
 
 extern s32 g_textLineHeight;
 

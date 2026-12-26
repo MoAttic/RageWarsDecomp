@@ -1,5 +1,6 @@
 #ifndef OVLGAME_ADDRESS_SYMBOLS_H
 #define OVLGAME_ADDRESS_SYMBOLS_H
+#include "Menu/built_menu.h"
 #include "Menu/Items/Option/option_symbols.h"
 #include "Ai/player_symbols.h"
 #include "Ai/devices_symbols.h"
@@ -58,7 +59,7 @@ extern s32 g_hudUpperPanelMoverScript;
 extern s32 g_hudLowerPanelMoverScript;
 extern u8 g_gameControllerMode;
 extern f32 g_respawnPlayerInitialPartScale;
-extern char g_roundStartModeSpecificDialogTable[], g_playerMenuDialogTable[], g_roundStartDefaultDialogTable[];
+extern struct MenuBuildDefinition g_roundStartModeSpecificDialogTable[], g_playerMenuDialogTable[], g_roundStartDefaultDialogTable[];
 extern u8 g_savedPlayerModelLighting[];
 extern u8 g_savedSecondaryMenuByteOptions[];
 extern u8 g_sceneLightDirection[];

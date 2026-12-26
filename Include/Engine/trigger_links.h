@@ -7,7 +7,6 @@
 #include "Common/world.h"
 #include "Engine/link.h"
 struct LevelActor;
-struct LinkTriggerRecord;
 struct Player;
 struct LevelActor;
 extern void Link_DispatchTrigger(Trigger *trigger);
@@ -15,7 +14,7 @@ extern void Link_DispatchActorLinks(struct LevelActor *actor, s32 event, void *c
 struct Node75;
 extern void Link_DispatchObjectLinks(struct Node75 *region, s32 event, void *actor);
 extern void Link_ActivateTrigger(Trigger *trigger);
-extern void Link_DispatchTriggerExit(WorldTrigger *trigger);
+extern void Link_DispatchTriggerExit(Trigger *trigger);
 extern void Link_ClearActorFlagMask(struct LevelActor *object);
 extern void Link_SetActorFlagMask(LevelActor *actor);
 extern void Link_RequestOwnerTrack(s32 owner, s32 triggerEvent, s32 trackId);
@@ -24,11 +23,11 @@ struct ActorMotionState;
 extern void Link_CaptureActorTransform(struct LevelActor *actor, struct ActorMotionState *transform);
 extern void Link_DispatchTriggerAudio(s32 actorAddress, s32 event, Trigger *trigger);
 extern void Link_DeactivateActorState(struct LevelActor *actor, s32 *stateFlags);
-extern void Link_PlayTriggerSoundCallback(int platform, int triggerEvent, struct LinkTriggerRecord *trigger);
-extern void Link_SelectTriggerMusic(struct LinkTriggerRecord *trigger);
-extern void Link_PlayTriggerSound(struct LinkTriggerRecord *trigger);
-extern void Link_SetTriggerTrackCallback(int platform, int triggerEvent, struct LinkTriggerRecord *trigger);
-extern void Link_SetTriggerTrack(struct LinkTriggerRecord *trigger);
+extern void Link_PlayTriggerSoundCallback(int platform, int triggerEvent, Trigger *trigger);
+extern void Link_SelectTriggerMusic(Trigger *trigger);
+extern void Link_PlayTriggerSound(Trigger *trigger);
+extern void Link_SetTriggerTrackCallback(int platform, int triggerEvent, Trigger *trigger);
+extern void Link_SetTriggerTrack(Trigger *trigger);
 extern void Link_ClearActorStateBit(struct LevelActor *actor);
 extern void Link_SetActorStateBit(LevelActor *object);
 extern void Link_DispatchMatchingTriggers(Trigger *triggers, s32 count, s32 require, s32 enter, s32 exclude, s32 group, struct Player *arg);

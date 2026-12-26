@@ -32,11 +32,11 @@ typedef struct MenuOptionFade {
     /** How the menu opens. @behavior The builder MUST set it. */
     s32 openMode;
     /** Player of the menu. @behavior Drawing MUST NOT change it. */
-    s32 player;
+    struct Player *player;
     /** Controller of the menu. @behavior Drawing MUST NOT read input. */
     struct ControllerProfile *input;
     /** Extra word of the menu. @behavior Drawing MAY ignore it. */
-    s32 extraArgument;
+    void *extraArgument;
     /** Open and close state. @behavior Drawing MUST NOT change it. */
     s16 state;
     /** Rotation slot of the owning list. @behavior Drawing MUST NOT change it. */
@@ -79,11 +79,11 @@ struct ParamsPakAllocateMenu {
     /** How the parent opened. @behavior The child MUST NOT copy it. */
     s32 openMode;
     /** Player of the new menu. @behavior MUST be stored on it. */
-    s32 b;
-    /** Controller of the new menu, as a word. @behavior MUST be stored on it. */
-    s32 c;
+    struct Player *b;
+    /** Controller of the new menu. @behavior MUST be stored on it. */
+    struct ControllerProfile *c;
     /** Extra word of the new menu. @behavior MUST be stored on it. */
-    s32 d;
+    void *d;
 };
 /**
  * A live menu as the source of a menu built from a template.
@@ -97,11 +97,11 @@ struct MenuTemplateParameters {
     /** Open mode of the source menu. @behavior MUST become the open mode of the new menu. */
     s32 a;
     /** Player of the new menu. @behavior MUST be stored on it. */
-    s32 b;
-    /** Controller of the new menu, as a word. @behavior MUST be stored on it. */
-    s32 c;
+    struct Player *b;
+    /** Controller of the new menu. @behavior MUST be stored on it. */
+    struct ControllerProfile *c;
     /** Extra word of the new menu. @behavior MUST be stored on it. */
-    s32 d;
+    void *d;
 };
 /**
  * Font settings of a menu text style, with its kind, cell size, scale, shadow offset and six colour entries.
@@ -184,13 +184,13 @@ struct MenuCreationParameters {
     /** Definition the menu was built from. @behavior Handlers MAY read it. */
     struct MenuBuildDefinition *definition;
     /** Dialog the new menu is built from. @behavior A null dialog MUST create nothing. */
-    struct Dialog *list;
+    struct MenuBuildDefinition *list;
     /** Player of the new menu. @behavior MUST be stored on it. */
-    s32 b;
-    /** Controller of the new menu, as a word. @behavior MUST be stored on it. */
-    s32 c;
+    struct Player *b;
+    /** Controller of the new menu. @behavior MUST be stored on it. */
+    struct ControllerProfile *c;
     /** Extra word of the new menu. @behavior MUST be stored on it. */
-    s32 d;
+    void *d;
 };
 typedef struct TextBoundsData TextBoundsData;
 /**

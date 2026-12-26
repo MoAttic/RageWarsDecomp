@@ -156,7 +156,7 @@ void TeamSelect_DrawWeaponWheel(CBarrel *menu, s32 unusedView, s32 viewPlayer) {
 
 /**
  * Converts the analog stick position into one of eight wheel directions.
- * @behavior Reads x and y through controller698. A squared magnitude below 3600 is dead zone. When both axes are
+ * @behavior Reads x and y through the controller record. A squared magnitude below 3600 is dead zone. When both axes are
  *    nonzero and their magnitudes differ by less than 46 the result is a diagonal; otherwise the larger axis wins.
  * @param player Player whose stick is read. MUST have a controller.
  * @return -1 in the dead zone, else 0 to 7 clockwise: 0 up (positive y), 2 right, 4 down, 6 left.
@@ -165,7 +165,7 @@ s32 TeamSelect_GetEightWayStickSlot(Player *player) {
     StickInput *controller;
     s8 x;
     s8 y;
-    controller = (StickInput *)player->controller698;
+    controller = (StickInput *)player->controllerProfile;
     x = controller->profile.previousStickX;
     y = controller->profile.previousStickY;
     if (x * x + y * y < 3600) {
@@ -220,7 +220,7 @@ void TeamSelect_UpdateWeaponWheelInput(CBarrel *menu, void *player, s32 selectio
     s16 weapon;
     s16 alternate;
 
-    held = ((ControllerProfile *) ((Player *) player)->weaponAnimation)->buttons & 0x8000;
+    held = (((Player *) player)->controllerProfile)->buttons & 0x8000;
     if (Playerai_IsRoundEndState(player) != 0) {
         held = 0;
     }
@@ -301,8 +301,8 @@ void TeamSelect_UpdateDraftPanel(CBarrel *wheel, Player *player, s32 selectionCo
     wheel->m_QuickSelect = player->profile->weaponWheelMode == 1;
     if (player->state == 14) {
         if (!player->actorParts[1].animationMarker) return;
-        if (((struct ControllerProfile *)player->weaponAnimation)->buttons & 0x8000) player->weapon = Weapon_PickRandomArmedWeapon(player);
-    } else if ((((struct ControllerProfile *)player->weaponAnimation)->history[0] & 0x8000) && player->profile->weaponWheelMode) {
+        if ((player->controllerProfile)->buttons & 0x8000) player->weapon = Weapon_PickRandomArmedWeapon(player);
+    } else if (((player->controllerProfile)->history[0] & 0x8000) && player->profile->weaponWheelMode) {
         player->weapon = Weaponai_NextAvailableWeapon(player);
     } else if (player->profile->weaponWheelMode != 1 || (player->weaponWheel.m_DisplaySlot != -1 && wheel->m_DisplaySlot != 8)) {
         TeamSelect_UpdateWeaponWheelInput(wheel, player, selectionContext);
@@ -609,7 +609,7 @@ void Cteamselect_DrawTeamIcons(struct TeamMenu *menu, TeamMenuIcon *items, s32 c
  */
 s32 Cteamselect_GetFourWayStickSlot(void *object) {
     StickPlayer *player = object;
-    StickInput *input = (StickInput *)player->record.weaponAnimation;
+    StickInput *input = (StickInput *)player->record.controllerProfile;
     s8 x = input->profile.previousStickX;
     s8 y = input->profile.previousStickY;
     if (x*x + y*y < 3600) return -1;
@@ -660,7 +660,7 @@ void Cteamselect_UpdateTeamWheel(TeamMenu *menu, Player *player, void *selection
         TeamSelect_CloseTeamWheel(menu);
         return;
     }
-    held = player->controller698->buttons & 0x8000;
+    held = player->controllerProfile->buttons & 0x8000;
     if (menu->state == 0 || menu->state == 3) {
         if (g_gameSettings.counters.teams == 0 || player->profile->team != 0xFF) {
             goto run;
@@ -906,7 +906,7 @@ void Cteamselect_InitTeamChoices(Shared_MenuItemList *list, s32 heldButtons, voi
  * @return 1 when confirmed, otherwise 0.
  */
 s32 Cteamselect_TryConfirmTeamChoice(void *menu, void *player) {
-    if (((((ControllerProfile *) (((struct Player *) player)->controller698))->buttons) & 0x8000)
+    if (((((((struct Player *) player)->controllerProfile))->buttons) & 0x8000)
             && ((((struct Player *) player)->profile->team) != 0xFF)) {
         (((struct Object6C *) menu)->value) = -1;
         return 1;
@@ -928,7 +928,7 @@ void Cteamselect_UpdateTeamChoiceInput(char *menu, void *player) {
     s32 result;
     s32 value;
     char *entry;
-    flags = ((ControllerProfile *) ((Player *) player)->weaponAnimation)->buttons & 0x8000;
+    flags = (((Player *) player)->controllerProfile)->buttons & 0x8000;
     state = *(s32 *)menu;
     if ((state == 0) || (state == 3)) {
         if ((g_gameSettings.counters.teams != 0) &&
