@@ -30,6 +30,6 @@ Returns: 0.
 
 ## Related
 
-- Uses: [world](../../Include/Common/world.md)
+- Uses: [Include/Common/level](../../Include/Common/level.md), [world](../../Include/Common/world.md)
 - Used By: none
 - Related Blobs: none

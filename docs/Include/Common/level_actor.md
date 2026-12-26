@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](lens_flare.md) | [Up](../../Home.md) | [Next](level_goal.md)
+[Prev](level.md) | [Up](../../Home.md) | [Next](level_goal.md)
 
 # level_actor
 

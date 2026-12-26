@@ -125,6 +125,7 @@
   - [label](Include/Common/label.md): 1 type, 0 functions
   - [legacy_collision_actor](Include/Common/legacy_collision_actor.md): 4 types, 0 functions
   - [lens_flare](Include/Common/lens_flare.md): 3 types, 0 functions
+  - [level](Include/Common/level.md): 1 type, 0 functions
   - [level_actor](Include/Common/level_actor.md): 1 type, 0 functions
   - [level_goal](Include/Common/level_goal.md): 1 type, 0 functions
   - [level_input](Include/Common/level_input.md): 1 type, 0 functions
@@ -359,7 +360,7 @@
   - [ovlgame_initializeplayerpool](Include/Ovlgame/ovlgame_initializeplayerpool.md): 2 types, 0 functions
   - [player_layouts](Include/Ovlgame/player_layouts.md): 1 type, 0 functions
   - [render_buffer_resources](Include/Ovlgame/render_buffer_resources.md): 1 type, 0 functions
-  - [scene_dispatchandrecyclequeuedtriggers](Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md): 6 types, 1 function
+  - [scene_dispatchandrecyclequeuedtriggers](Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md): 5 types, 1 function
 - Pakinterfacescreen
   - [ovl1_j](Include/Pakinterfacescreen/ovl1_j.md): 1 type, 0 functions
 - Pickup

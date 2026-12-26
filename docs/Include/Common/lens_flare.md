@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](legacy_collision_actor.md) | [Up](../../Home.md) | [Next](level_actor.md)
+[Prev](legacy_collision_actor.md) | [Up](../../Home.md) | [Next](level.md)
 
 # lens_flare
 

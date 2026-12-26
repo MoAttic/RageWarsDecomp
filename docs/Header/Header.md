@@ -823,6 +823,12 @@ Page: [lens_flare](../Include/Common/lens_flare.md)
 - [lens_flare struct FlareAlphas](../Include/Common/lens_flare.md#struct-flarealphas): No docblock yet.
 - [lens_flare struct FlareColors](../Include/Common/lens_flare.md#struct-flarecolors): No docblock yet.
 
+## Include/Common/level.h
+
+Page: [Include/Common/level](../Include/Common/level.md)
+
+- [Include/Common/level struct Level](../Include/Common/level.md#struct-level): World record whose trigger tables are dispatched.
+
 ## Include/Common/level_actor.h
 
 Page: [level_actor](../Include/Common/level_actor.md)
@@ -3053,7 +3059,6 @@ Page: [render_buffer_resources](../Include/Ovlgame/render_buffer_resources.md)
 
 Page: [scene_dispatchandrecyclequeuedtriggers](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md)
 
-- [scene_dispatchandrecyclequeuedtriggers struct Level](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#struct-level): World record whose trigger tables are dispatched.
 - [scene_dispatchandrecyclequeuedtriggers struct SceneFrameItemBank](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#struct-sceneframeitembank): Bank of frame item references.
 - [scene_dispatchandrecyclequeuedtriggers struct Ent](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#struct-ent): Actor definition record scaled after unpacking.
 - [scene_dispatchandrecyclequeuedtriggers struct ParticleEffectRelocationFrame](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#struct-particleeffectrelocationframe): Point set of a route whose frames carry item references.
