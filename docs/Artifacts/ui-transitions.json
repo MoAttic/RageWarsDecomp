@@ -786,5 +786,660 @@
   "quitConfirm": 31,
   "nextMatch": 32,
   "leavePrompt": 33
- }
+ },
+ "stateTable": [
+  {
+   "screen_id": "title, 24",
+   "menu_type": "page",
+   "entry_curve_id": "fade_linear",
+   "exit_curve_id": "cut",
+   "stationary_fx": "press_start",
+   "sweep_to_black_frames": "0",
+   "evidence": "measured",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "main_menu, 3",
+   "menu_type": "pane",
+   "entry_curve_id": "main_in",
+   "exit_curve_id": "main_out",
+   "stationary_fx": "scan, band, flicker",
+   "sweep_to_black_frames": "0",
+   "evidence": "both",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "options, 4",
+   "menu_type": "pane",
+   "entry_curve_id": "spring_in",
+   "exit_curve_id": "rows_out",
+   "stationary_fx": "scan, flicker",
+   "sweep_to_black_frames": "0",
+   "evidence": "both",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "controller, 5",
+   "menu_type": "pane",
+   "entry_curve_id": "spring_in",
+   "exit_curve_id": "rows_out",
+   "stationary_fx": "scan, flicker",
+   "sweep_to_black_frames": "0",
+   "evidence": "both",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "volume, 6",
+   "menu_type": "pane",
+   "entry_curve_id": "spring_in",
+   "exit_curve_id": "rows_out",
+   "stationary_fx": "scan, flicker",
+   "sweep_to_black_frames": "0",
+   "evidence": "both",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "trials_menu, 9",
+   "menu_type": "pane",
+   "entry_curve_id": "pane_open",
+   "exit_curve_id": "pane_close",
+   "stationary_fx": "band, flicker",
+   "sweep_to_black_frames": "0",
+   "evidence": "source",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "player_count, 26",
+   "menu_type": "pane",
+   "entry_curve_id": "pane_open",
+   "exit_curve_id": "pane_close",
+   "stationary_fx": "band, flicker",
+   "sweep_to_black_frames": "0",
+   "evidence": "source",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "pak_root, 27",
+   "menu_type": "pane",
+   "entry_curve_id": "calm_in",
+   "exit_curve_id": "rows_out",
+   "stationary_fx": "scan, band, flicker",
+   "sweep_to_black_frames": "0",
+   "evidence": "both",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "extra_options, 28",
+   "menu_type": "pane",
+   "entry_curve_id": "pane_open",
+   "exit_curve_id": "pane_close",
+   "stationary_fx": "flicker",
+   "sweep_to_black_frames": "0",
+   "evidence": "source",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "trials_continue, 30",
+   "menu_type": "pane",
+   "entry_curve_id": "pane_open",
+   "exit_curve_id": "pane_close",
+   "stationary_fx": "band, flicker",
+   "sweep_to_black_frames": "0",
+   "evidence": "source",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "character, 7",
+   "menu_type": "doors",
+   "entry_curve_id": "door_in",
+   "exit_curve_id": "door_out",
+   "stationary_fx": "scan, bay, cursor_slow",
+   "sweep_to_black_frames": "0",
+   "evidence": "both",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "weapon, 8",
+   "menu_type": "doors",
+   "entry_curve_id": "door_in",
+   "exit_curve_id": "door_out",
+   "stationary_fx": "scan, bay",
+   "sweep_to_black_frames": "0",
+   "evidence": "both",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "trials_tree, 10",
+   "menu_type": "doors",
+   "entry_curve_id": "door_in",
+   "exit_curve_id": "door_out, wipe",
+   "stationary_fx": "scan, bay, cursor_fast",
+   "sweep_to_black_frames": "37",
+   "evidence": "both",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "two_player_trials, 15",
+   "menu_type": "doors",
+   "entry_curve_id": "door_in",
+   "exit_curve_id": "door_out, wipe",
+   "stationary_fx": "cursor_fast",
+   "sweep_to_black_frames": "not filmed",
+   "evidence": "source",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "statistics, 16",
+   "menu_type": "doors",
+   "entry_curve_id": "door_in",
+   "exit_curve_id": "door_out",
+   "stationary_fx": "cursor_slow",
+   "sweep_to_black_frames": "0",
+   "evidence": "source",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "pak_page, 19",
+   "menu_type": "doors",
+   "entry_curve_id": "door_in",
+   "exit_curve_id": "door_out",
+   "stationary_fx": "scan, cursor_fast",
+   "sweep_to_black_frames": "0",
+   "evidence": "both",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "arena, 20",
+   "menu_type": "doors",
+   "entry_curve_id": "door_in",
+   "exit_curve_id": "door_out",
+   "stationary_fx": "scan, bay, cursor_slow",
+   "sweep_to_black_frames": "0",
+   "evidence": "both",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "match_options, 21",
+   "menu_type": "doors, held",
+   "entry_curve_id": "cut",
+   "exit_curve_id": "cut",
+   "stationary_fx": "scan",
+   "sweep_to_black_frames": "0",
+   "evidence": "measured",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "rumble_notice, 25",
+   "menu_type": "doors, held",
+   "entry_curve_id": "cut",
+   "exit_curve_id": "wipe",
+   "stationary_fx": "scan",
+   "sweep_to_black_frames": "22",
+   "evidence": "both",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "pause, 1",
+   "menu_type": "overlay",
+   "entry_curve_id": "cut",
+   "exit_curve_id": "dim_cut",
+   "stationary_fx": "none",
+   "sweep_to_black_frames": "0",
+   "evidence": "measured",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "pause_options, 22",
+   "menu_type": "doors",
+   "entry_curve_id": "wipe, black_hold, cut",
+   "exit_curve_id": "dim_cut",
+   "stationary_fx": "scan",
+   "sweep_to_black_frames": "20 on entry",
+   "evidence": "both",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "quit_confirm, 31",
+   "menu_type": "overlay",
+   "entry_curve_id": "cut",
+   "exit_curve_id": "wipe",
+   "stationary_fx": "none",
+   "sweep_to_black_frames": "not filmed",
+   "evidence": "source",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "next_match, 32",
+   "menu_type": "overlay",
+   "entry_curve_id": "cut",
+   "exit_curve_id": "wipe",
+   "stationary_fx": "none",
+   "sweep_to_black_frames": "not filmed",
+   "evidence": "source",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "leave_prompt, 33",
+   "menu_type": "overlay",
+   "entry_curve_id": "cut",
+   "exit_curve_id": "cut",
+   "stationary_fx": "none",
+   "sweep_to_black_frames": "0",
+   "evidence": "source",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "match_results, 17",
+   "menu_type": "page",
+   "entry_curve_id": "wipe, black_hold, cut",
+   "exit_curve_id": "wipe",
+   "stationary_fx": "not filmed",
+   "sweep_to_black_frames": "not filmed",
+   "evidence": "source",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "trial_results, 18",
+   "menu_type": "page",
+   "entry_curve_id": "wipe, black_hold, cut",
+   "exit_curve_id": "wipe",
+   "stationary_fx": "reward_fade",
+   "sweep_to_black_frames": "not filmed",
+   "evidence": "source",
+   "step_hz": 30
+  },
+  {
+   "screen_id": "team_select, level_intro",
+   "menu_type": "overlay",
+   "entry_curve_id": "fade_linear",
+   "exit_curve_id": "fade_linear",
+   "stationary_fx": "none",
+   "sweep_to_black_frames": "0",
+   "evidence": "measured",
+   "step_hz": 30
+  }
+ ],
+ "appearanceOrder": [
+  {
+   "screen_id": "panes, entry",
+   "element_group": "glass, scanlines, rows, cursor",
+   "first_visible_tick": "0",
+   "alpha_steps": "100",
+   "curve_id": "rows_in",
+   "overshoot_factor": "1.2",
+   "scissor_or_clip_rule": "scale about picture centre"
+  },
+  {
+   "screen_id": "main_menu, pak_root, entry",
+   "element_group": "glass",
+   "first_visible_tick": "0",
+   "alpha_steps": "100",
+   "curve_id": "main_in, calm_in",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "own rect"
+  },
+  {
+   "screen_id": "panes, rest",
+   "element_group": "band",
+   "first_visible_tick": "6",
+   "alpha_steps": "100",
+   "curve_id": "band",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "pane rect"
+  },
+  {
+   "screen_id": "panes, exit",
+   "element_group": "glass, rows, cursor",
+   "first_visible_tick": "0",
+   "alpha_steps": "100",
+   "curve_id": "rows_out",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "gone after tick 4"
+  },
+  {
+   "screen_id": "panes, exit",
+   "element_group": "bare backdrop",
+   "first_visible_tick": "5",
+   "alpha_steps": "100",
+   "curve_id": "none",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "whole picture"
+  },
+  {
+   "screen_id": "door screens, entry",
+   "element_group": "doors",
+   "first_visible_tick": "0",
+   "alpha_steps": "100",
+   "curve_id": "door_in",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "screen edge"
+  },
+  {
+   "screen_id": "door screens, entry",
+   "element_group": "glass between doors",
+   "first_visible_tick": "2",
+   "alpha_steps": "100",
+   "curve_id": "none",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "between doors"
+  },
+  {
+   "screen_id": "door screens, entry",
+   "element_group": "title",
+   "first_visible_tick": "3",
+   "alpha_steps": "burst of 4 flashes",
+   "curve_id": "flicker",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "title rect"
+  },
+  {
+   "screen_id": "door screens, exit",
+   "element_group": "title, cursor",
+   "first_visible_tick": "hidden before tick 0",
+   "alpha_steps": "0",
+   "curve_id": "none",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "none"
+  },
+  {
+   "screen_id": "door screens, exit",
+   "element_group": "doors",
+   "first_visible_tick": "0",
+   "alpha_steps": "100",
+   "curve_id": "door_out",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "screen edge"
+  },
+  {
+   "screen_id": "character",
+   "element_group": "portraits, cursor",
+   "first_visible_tick": "9.5, 10.5, 12, 13",
+   "alpha_steps": "25, 50, 75, 100",
+   "curve_id": "fade4",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "grid cells"
+  },
+  {
+   "screen_id": "character",
+   "element_group": "fighter bay",
+   "first_visible_tick": "13",
+   "alpha_steps": "100",
+   "curve_id": "none",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "bay"
+  },
+  {
+   "screen_id": "statistics",
+   "element_group": "award grid cells",
+   "first_visible_tick": "after the title burst",
+   "alpha_steps": "27, 54, 81, 110 of 255",
+   "curve_id": "fade4",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "grid cells"
+  },
+  {
+   "screen_id": "statistics",
+   "element_group": "award grid backing",
+   "first_visible_tick": "after the title burst",
+   "alpha_steps": "25, 50, 75, 100 of 255",
+   "curve_id": "fade4",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "grid rect"
+  },
+  {
+   "screen_id": "statistics",
+   "element_group": "cursor frame",
+   "first_visible_tick": "after the grid",
+   "alpha_steps": "220 of 255",
+   "curve_id": "cursor_slow",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "2 pixels outside the cell"
+  },
+  {
+   "screen_id": "trials_tree",
+   "element_group": "tree art",
+   "first_visible_tick": "2",
+   "alpha_steps": "100",
+   "curve_id": "none",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "between doors"
+  },
+  {
+   "screen_id": "trials_tree",
+   "element_group": "portrait",
+   "first_visible_tick": "14",
+   "alpha_steps": "100",
+   "curve_id": "none",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "bay"
+  },
+  {
+   "screen_id": "arena, entry",
+   "element_group": "catalogue",
+   "first_visible_tick": "after the title burst",
+   "alpha_steps": "22, 46, 65 of 255",
+   "curve_id": "fade3",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "catalogue rect"
+  },
+  {
+   "screen_id": "arena to match_options",
+   "element_group": "catalogue",
+   "first_visible_tick": "0",
+   "alpha_steps": "32, 16, 8 of 255",
+   "curve_id": "fade3",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "catalogue rect"
+  },
+  {
+   "screen_id": "pak_page",
+   "element_group": "side parts",
+   "first_visible_tick": "0",
+   "alpha_steps": "100",
+   "curve_id": "door_in",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "screen edge"
+  },
+  {
+   "screen_id": "pak_page",
+   "element_group": "player panels",
+   "first_visible_tick": "after the title burst",
+   "alpha_steps": "150 of 255",
+   "curve_id": "none",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "own column"
+  },
+  {
+   "screen_id": "match_results, trial_results",
+   "element_group": "page",
+   "first_visible_tick": "after wipe and black_hold",
+   "alpha_steps": "100",
+   "curve_id": "cut",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "none"
+  },
+  {
+   "screen_id": "trial_results",
+   "element_group": "reward model",
+   "first_visible_tick": "first rest update",
+   "alpha_steps": "10 to 150 of 255",
+   "curve_id": "reward_fade",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "preview rect"
+  },
+  {
+   "screen_id": "pause_options",
+   "element_group": "page",
+   "first_visible_tick": "0",
+   "alpha_steps": "100",
+   "curve_id": "cut",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "none"
+  },
+  {
+   "screen_id": "pause_options",
+   "element_group": "arena bay",
+   "first_visible_tick": "2",
+   "alpha_steps": "100",
+   "curve_id": "cut",
+   "overshoot_factor": "1.0",
+   "scissor_or_clip_rule": "bay"
+  }
+ ],
+ "curveTable": [
+  {
+   "curve_id": "rows_in, spring_in",
+   "samples or closed form": ".667/.063, 1/.063, 1/.385, 1/.714, 1/1.2, 1/1",
+   "duration_ticks": "6",
+   "hold_frames": "2",
+   "evidence": "measured"
+  },
+  {
+   "curve_id": "rows_out",
+   "samples or closed form": "1/.667, 1/.333, 1/.046, .667/.046, .333/.046, then 2 bare",
+   "duration_ticks": "5 and 2",
+   "hold_frames": "2",
+   "evidence": "measured"
+  },
+  {
+   "curve_id": "calm_in",
+   "samples or closed form": "rows_in with height capped at 1",
+   "duration_ticks": "6",
+   "hold_frames": "2",
+   "evidence": "measured"
+  },
+  {
+   "curve_id": "main_in, main_out",
+   "samples or closed form": "rects in the JSON file",
+   "duration_ticks": "6 and 5",
+   "hold_frames": "2",
+   "evidence": "measured"
+  },
+  {
+   "curve_id": "pane_open",
+   "samples or closed form": "width +1/3 from 0 to 1, then height +1/3 from .05 to 1.2, then 1",
+   "duration_ticks": "7",
+   "hold_frames": "1 update",
+   "evidence": "source"
+  },
+  {
+   "curve_id": "pane_close",
+   "samples or closed form": "height -1/3 from 1 to .05, then width -1/3 to 0",
+   "duration_ticks": "6",
+   "hold_frames": "1 update",
+   "evidence": "source"
+  },
+  {
+   "curve_id": "door_in",
+   "samples or closed form": "outward offset 19.1, 9.6, 0 percent of width",
+   "duration_ticks": "3 drawn of 4",
+   "hold_frames": "2",
+   "evidence": "both"
+  },
+  {
+   "curve_id": "door_out",
+   "samples or closed form": "9.6, 19.1, 28.7, gone",
+   "duration_ticks": "4",
+   "hold_frames": "2",
+   "evidence": "both"
+  },
+  {
+   "curve_id": "wipe",
+   "samples or closed form": "13 images of one sprite",
+   "duration_ticks": "13",
+   "hold_frames": "1 update",
+   "evidence": "source"
+  },
+  {
+   "curve_id": "wipe, trials",
+   "samples or closed form": "brightness x frames: 98x3 94x4 82x4 54x4 51x4 35x5 24x4 13x7 9 3",
+   "duration_ticks": "37 frames",
+   "hold_frames": "listed",
+   "evidence": "measured"
+  },
+  {
+   "curve_id": "wipe, match",
+   "samples or closed form": "97 93x2 82x3 49x3 35x2 24x2 15x7 10 5",
+   "duration_ticks": "22 frames",
+   "hold_frames": "listed",
+   "evidence": "measured"
+  },
+  {
+   "curve_id": "black_hold",
+   "samples or closed form": "black for 20 updates when the screen mode changes, plus load time",
+   "duration_ticks": "20",
+   "hold_frames": "1 update",
+   "evidence": "source"
+  },
+  {
+   "curve_id": "dim_cut",
+   "samples or closed form": "one step to 14 (resume) or 8 (quit), hold, black, next screen whole",
+   "duration_ticks": "varies",
+   "hold_frames": "loading",
+   "evidence": "measured"
+  },
+  {
+   "curve_id": "fade_linear",
+   "samples or closed form": "linear, 36 to 44 frames in, 27 to 37 frames out",
+   "duration_ticks": "18 to 22",
+   "hold_frames": "2",
+   "evidence": "measured"
+  },
+  {
+   "curve_id": "fade4",
+   "samples or closed form": "four equal alpha steps",
+   "duration_ticks": "4",
+   "hold_frames": "1 update",
+   "evidence": "both"
+  },
+  {
+   "curve_id": "fade3",
+   "samples or closed form": "alpha doubles on entry and halves on exit",
+   "duration_ticks": "3",
+   "hold_frames": "1 update",
+   "evidence": "source"
+  }
+ ],
+ "stationaryTable": [
+  {
+   "fx_id": "scan",
+   "parameters": "91.5 dark lines per picture height, contrast 22 to 26 percent RMS",
+   "evidence": "measured"
+  },
+  {
+   "fx_id": "band",
+   "parameters": "rising refresh band, see below",
+   "evidence": "both"
+  },
+  {
+   "fx_id": "flicker",
+   "parameters": "bursts of 1 to 5 flashes, see below",
+   "evidence": "both"
+  },
+  {
+   "fx_id": "press_start",
+   "parameters": "triangle wave, period 72 frames",
+   "evidence": "measured"
+  },
+  {
+   "fx_id": "cursor_slow",
+   "parameters": "alpha = base + swing x cos(ms / 300), period 1885 ms",
+   "evidence": "source"
+  },
+  {
+   "fx_id": "cursor_fast",
+   "parameters": "alpha = 150 + 100 x cos(ms / 200), period 1257 ms",
+   "evidence": "source"
+  },
+  {
+   "fx_id": "reward_fade",
+   "parameters": "alpha 10 to 150 by 2 per update, hold 150 updates, back by 2, next reward",
+   "evidence": "source"
+  },
+  {
+   "fx_id": "bay",
+   "parameters": "fighter and skull change every 2 frames, arena and trials preview every 4",
+   "evidence": "measured"
+  }
+ ]
 }

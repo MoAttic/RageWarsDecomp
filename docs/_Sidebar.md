@@ -716,6 +716,7 @@
   - [PointerWidthHazardsOverlaysTwo](Findings/PointerWidthHazardsOverlaysTwo.md)
   - [PointerWidthHazardsStrides](Findings/PointerWidthHazardsStrides.md)
   - [UiTransitionsAlgorithms](Findings/UiTransitionsAlgorithms.md)
+  - [UiTransitionsCurves](Findings/UiTransitionsCurves.md)
   - [UiTransitionsElements](Findings/UiTransitionsElements.md)
   - [UiTransitionsSpec](Findings/UiTransitionsSpec.md)
   - [UiTransitionsStationary](Findings/UiTransitionsStationary.md)

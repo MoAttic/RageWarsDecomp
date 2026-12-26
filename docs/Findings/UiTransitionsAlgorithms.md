@@ -1,5 +1,5 @@
 <!-- cakeunbake:nav:begin -->
-[Prev](PointerWidthHazardsStrides.md) | [Up](../Home.md) | [Next](UiTransitionsElements.md)
+[Prev](PointerWidthHazardsStrides.md) | [Up](../Home.md) | [Next](UiTransitionsCurves.md)
 <!-- cakeunbake:nav:end -->
 
 # UI Transitions Algorithms

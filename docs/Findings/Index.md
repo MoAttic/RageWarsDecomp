@@ -13,7 +13,8 @@ Hand authored findings of the reverse engineering work.
 ## Menu motion
 
 - [UiTransitionsSpec](UiTransitionsSpec): entry, exit and rest behaviour of every menu screen.
-- [UiTransitionsElements](UiTransitionsElements): element appearance order and motion curves.
+- [UiTransitionsElements](UiTransitionsElements): element appearance order.
+- [UiTransitionsCurves](UiTransitionsCurves): motion curves.
 - [UiTransitionsStationary](UiTransitionsStationary): refresh band, flicker, scanlines and pulses.
 - [UiTransitionsAlgorithms](UiTransitionsAlgorithms): C code for each motion.
 
