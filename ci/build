@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs the source lint, the generated page check and the wiki rules with the framework commit that the CI workflow pins.
+set -eu
+cd "$(dirname -- "$0")/.."
+work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
+pin=$(sed -n 's/.*git+\(https:[^@]*\)@\([0-9a-f]\{40\}\).*/\1 \2/p' .github/workflows/ci.yml)
+git init -q "$work" && git -C "$work" fetch -q --depth 1 $pin && git -C "$work" checkout -q FETCH_HEAD
+export PYTHONPATH="$work/src" PYTHONDONTWRITEBYTECODE=1
+python3 -m cakeunbake.cli --project . lint
+python3 -m cakeunbake.cli --project . spec --check
+python3 -c 'import sys; from pathlib import Path; from cakeunbake.guard import wiki; found = wiki.check(Path.cwd()); print(*found, sep="\n"); sys.exit(bool(found))'
