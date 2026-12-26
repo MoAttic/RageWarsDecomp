@@ -48,14 +48,6 @@ struct BarrelWordPair
 
 No docblock yet.
 
-### struct Location
-
-```c
-struct Location
-```
-
-No docblock yet.
-
 ### struct BarrelSequenceCursor
 
 ```c
@@ -834,6 +826,6 @@ Note: Despite their names, the two limit globals are passed as the sound volume.
 
 ## Related
 
-- Uses: [cbarrel_layouts](../../Include/Ai/cbarrel_layouts.md), [output](../../Include/Common/output.md), [route_chase_records](../../Include/Common/route_chase_records.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [sharedplayer](../../Include/Common/sharedplayer.md), [audio](../../Include/Engine/Audio/audio.md), [pak_load](../../Include/Menu/pak_load.md), [teammenu](../../Include/Menu/teammenu.md), [types](../../Include/types.md), [insthdr](../Engine/Instance/insthdr.md)
+- Uses: [cbarrel_layouts](../../Include/Ai/cbarrel_layouts.md), [output](../../Include/Common/output.md), [route_chase_records](../../Include/Common/route_chase_records.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [sharedplayer](../../Include/Common/sharedplayer.md), [audio](../../Include/Engine/Audio/audio.md), [pak_load](../../Include/Menu/pak_load.md), [teammenu](../../Include/Menu/teammenu.md), [Include/Render/movingai](../../Include/Render/movingai.md), [types](../../Include/types.md), [insthdr](../Engine/Instance/insthdr.md)
 - Used By: [turretai_layouts](../../Include/Ai/Enemies/turretai_layouts.md), [collision_ray](../../Include/Anim/collision_ray.md), [Source/Ai/player](player.md), [events](../Engine/events.md), [Source/Engine/scene](../Engine/scene.md)
 - Related Blobs: none

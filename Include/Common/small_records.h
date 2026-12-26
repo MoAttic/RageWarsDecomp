@@ -134,11 +134,6 @@ struct Triple {
 };
 typedef struct Triple Triple;
 /**
- * @behavior Approach target holding a world position and the room it lies in.
- */
-typedef struct { CVector3 pos; s32 room; } ApproachLocation;
-
-/**
  * @behavior View of a record whose only field is a single float value.
  */
 struct ScalarFloat {

@@ -806,7 +806,7 @@ struct Cursor;
  * @note Angle interpolation toward the point's degrees values does not wrap the difference.
  */
 void Triggered_AdvancePathMotion(LevelActor *actor, PathMotionInterpolationState *pathState) {
-    Triple initial;
+    CVector3 initial;
     CVector3 vec0;
     CVector3 vec1;
     f32 advancedBlend;
@@ -870,9 +870,9 @@ void Triggered_AdvancePathMotion(LevelActor *actor, PathMotionInterpolationState
             }
         }
         if (segmentNode == targetNode) {
-            Graphu64_SubtractVectors(&vec1, segmentNode, &actor->position0);
+            Graphu64_SubtractVectors(&vec1, &segmentNode->pos, &actor->position0);
         } else {
-            Graphu64_SubtractVectors(&vec1, targetNode, segmentNode);
+            Graphu64_SubtractVectors(&vec1, &targetNode->pos, &segmentNode->pos);
         }
         Graphu64_NormalizeVec3(&vec1);
         ;

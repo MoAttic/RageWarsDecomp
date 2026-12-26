@@ -14,6 +14,7 @@ struct Player;
 struct Brain;
 struct NavigationSearchNode;
 struct RouteChaseActor;
+struct PathMotionWaypoint;
 struct ActorRec;
 struct CloseAttackActor;
 struct LevelActor;
@@ -65,7 +66,7 @@ void Player_ResetPlayerForRound(void *, s32, s32);
 struct Player;
 struct TransientPlayerDamagePacket;
 void Playerai_CreditDamageSource(struct Player *damagedPlayer, struct TransientPlayerDamagePacket *damagePacket);
-void *Playerai_GetRouteCursorNextPoint(struct Cursor *);
+struct PathMotionWaypoint *Playerai_GetRouteCursorNextPoint(struct Cursor *);
 /* Takes a PackedFloatRange by value; one caller passes the packed word. */
 f32 Rumble_SamplePackedFloatRange();
 void Triggered_PositionPlatformRider(struct LevelActor *, struct ActorMotionState *);

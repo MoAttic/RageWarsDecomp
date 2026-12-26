@@ -1,4 +1,5 @@
 #include "Common/output.h"
+#include "Render/movingai.h"
 #include "Game/game.h"
 #include "Ai/Player/player_getammocapacity.h"
 #include "Cbarrel/barrel_spawnflaggedeffects.h"
@@ -31,12 +32,6 @@ typedef struct CAIMovementInfo {
 typedef struct BarrelWordPair {
     int words[2];
 } BarrelWordPair;
-typedef struct Location {
-    CVector3 pos;
-    s32 room;
-    f32 heading; /* 0x10 */
-    u16 flags; /* 0x14 */
-} Location;
 typedef struct BarrelSequenceCursor {
     void *base;
     u16 *cur;
@@ -180,7 +175,7 @@ s32 Cbarrel_UpdateTrackerAim(LevelActor *actor, Plan *tracker, LevelActor *candi
     s32 resolvedRoom;
     s32 targetKind;
     s32 unusedAimState;
-    ApproachLocation *approachLocation;
+    PathMotionWaypoint *routePoint;
     Player *runtime;
 
     if (tracker->aimTargetFlag == 0) {
@@ -209,9 +204,9 @@ s32 Cbarrel_UpdateTrackerAim(LevelActor *actor, Plan *tracker, LevelActor *candi
         room = actor->region;
         break;
     case 4:
-        approachLocation = Playerai_GetRouteCursorPoint(&tracker->routeCursor);
-        pos = approachLocation->pos;
-        room = (struct Node75 *)approachLocation->room;
+        routePoint = Playerai_GetRouteCursorPoint(&tracker->routeCursor);
+        pos = routePoint->pos;
+        room = routePoint->room;
         break;
     case 3:
         pos = tracker->pos;
@@ -435,7 +430,7 @@ void Cbarrel_ResolveTrackGoal(LevelActor *actor, Tracker *tracker, s32 boost, Ba
     f32 gap;
     f32 angle;
     f32 reach;
-    Location *loc;
+    PathMotionWaypoint *loc;
     boost = 0; /* the shared tracker-callback slot (otherwise unread, as in Barrel_FillAnchorTargetInfo) holds the boost flag */
     if (actor->definition->kind != 1) {
         mode = -1;
@@ -500,10 +495,10 @@ void Cbarrel_ResolveTrackGoal(LevelActor *actor, Tracker *tracker, s32 boost, Ba
         gap = Gobjinst_GetActorRadius(actor);
         switch (kind) {
             case 4:
-                loc = (Location *)Playerai_GetRouteCursorPoint(&tracker->slot);
+                loc = Playerai_GetRouteCursorPoint(&tracker->slot);
                 pos = loc->pos;
                 gap = 0.0f;
-                room = (struct Node75 *)loc->room;
+                room = loc->room;
                 if (tracker->slot == 2 || tracker->slot == kind) {
                     boost = 1;
                 }
@@ -621,7 +616,7 @@ void Barrel_FillAnchorTargetInfo(LevelActor *actor, Tracker *tracker, s32 boostF
     f32 height;
     s32 kind;
     LevelActor *target;
-    Location *point;
+    PathMotionWaypoint *point;
     if ((tracker->team == g_world.kind1Cursor) && !(actor->definition->gate & 0x400) && (!(tracker->flags & 0x80000) || (tracker->lockedTarget != 0))) {
         tracker->anchor = Cbarrel_SelectCombatTarget(actor, tracker, 1, 0);
     }
@@ -639,10 +634,10 @@ void Barrel_FillAnchorTargetInfo(LevelActor *actor, Tracker *tracker, s32 boostF
     } else {
         switch (kind) {
             case 4:
-                point = (Location *)Playerai_GetRouteCursorPoint(&tracker->slot);
+                point = Playerai_GetRouteCursorPoint(&tracker->slot);
                 pos = point->pos;
-                if (point->flags & 1) {
-                    height = point->heading * 0.0174532942f - actor->yaw;
+                if (point->flags.half & 1) {
+                    height = point->headingDegrees * 0.0174532942f - actor->yaw;
                 } else {
                     height = Barrel_GetSignedAngleToPoint(actor, pos);
                 }

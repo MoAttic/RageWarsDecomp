@@ -2,10 +2,12 @@
 #define RENDER_MOVINGAI_H
 #include "Common/rec.h"
 #include "Common/sharedplayer.h"
+#include "Common/vector.h"
 typedef struct PathMotionWaypoint PathMotionWaypoint;
 typedef struct Rec Rec;
 typedef struct PathMotionInterpolationState PathMotionInterpolationState;
 struct GameplayCamera;
+struct Node75;
 /**
  * The motion state of a path follower with its path interpolation words laid over it.
  * @behavior Path motion keeps the next position in motion.carried, the path cursor in motion.routeMode, the two
@@ -40,13 +42,14 @@ struct Rec {
     f32 *offset; /**< Three component draw offset. */
 };
 /**
- * One waypoint of a path.
+ * One 0x38 byte record of section 1 of a platform route.
  * @behavior Path motion reads the waypoint's position, heading, flags, arrival radius, blend rate, target speed,
- * angles and pause from this record.
+ * angles and pause from this record. Route tracking reads its position, room, heading and flags, and the nearest
+ * frame search compares its position.
  */
 struct PathMotionWaypoint {
-    Triple pos; /**< World position. */
-    s32 room; /**< Room the point lies in. */
+    CVector3 pos; /**< World position. */
+    struct Node75 *room; /**< Ground polygon of the room the point lies in. */
     f32 headingDegrees; /**< Heading to face, in degrees. */
     WaypointFlags flags; /**< Which values the segment applies. */
     char pad18[0x4];
@@ -58,6 +61,17 @@ struct PathMotionWaypoint {
     f32 speedCurvePhase; /**< Phase of the speed easing curve. */
     f32 pauseDuration; /**< Time to wait at the point. */
 };
+typedef char PathMotionWaypointSizeCheck[(sizeof(struct PathMotionWaypoint) == 0x38) ? 1 : -1];
+/**
+ * Section 1 of a platform route.
+ *
+ * @behavior Holds the byte stride of one waypoint, the number of waypoints, and the first waypoint.
+ */
+typedef struct PathMotionWaypointSet {
+    s32 stride;
+    s32 count;
+    PathMotionWaypoint waypoints[1];
+} PathMotionWaypointSet;
 extern int MovingAI_GetDeviceHealth(void *ownerActor, struct Dest *deviceState);
 extern void MovingAI_DisableTriggerActor(struct Trigger *trigger);
 extern void MovingAI_InitializeMotionDispatch(struct LevelActor *actor, struct ActorMotionState *motionState);

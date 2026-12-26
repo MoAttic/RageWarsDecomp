@@ -188,18 +188,6 @@ Behavior:
 
 - Integer triple with x, y and z components.
 
-### struct ApproachLocation
-
-```c
-struct ApproachLocation
-```
-
-No docblock yet.
-
-Behavior:
-
-- Approach target holding a world position and the room it lies in.
-
 ### struct ScalarFloat
 
 ```c

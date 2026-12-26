@@ -2,8 +2,9 @@
 #define AI_PLAYERAI_PLAYERAI_PLAYERAI_H
 #include "types.h"
 #include "Common/small_records.h"
+struct PathMotionWaypoint;
 struct Cursor;
-extern ApproachLocation *Playerai_GetRouteCursorPoint(struct Cursor *cursor);
+extern struct PathMotionWaypoint *Playerai_GetRouteCursorPoint(struct Cursor *cursor);
 #include "types.h"
 #include "Common/small_records.h"
 

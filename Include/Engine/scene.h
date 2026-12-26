@@ -63,18 +63,6 @@ typedef struct FloorCell {
 } FloorCell;
 
 
-/**
- * Set of animation pose frames.
- *
- * @behavior Holds the byte stride of one frame, the number of frames, and the first frame.
- */
-typedef struct AnimationPoseFrameSet {
-    s32 stride;
-    s32 count;
-    AnimationPoseFrame frames[1];
-} AnimationPoseFrameSet;
-
-
 typedef struct Shared_SceneActorTables Shared_SceneActorTables;
 
 /**

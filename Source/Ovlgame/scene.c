@@ -290,11 +290,11 @@ void Scene_UnpackVisibilityGeometry(Shared_World *world, void ***handle) {
         l2 = SetN64_GetPackSection(node, 2);
         l3 = SetN64_GetPackSection(node, 3);
         count = l0->second;
-        world->recordIndex = (s32 *)&((ResidentDataChunk *)(l0))->data[0];
+        world->recordIndex = (u32 *)&((ResidentDataChunk *)(l0))->data[0];
         world->recordArray = (WorldTrigger *)&((ResidentDataChunk *)(l1))->data[0];
         world->recordCount = count;
         count = l2->second;
-        world->alternateRecordIndex = (s32 *)&((ResidentDataChunk *)(l2))->data[0];
+        world->alternateRecordIndex = (u32 *)&((ResidentDataChunk *)(l2))->data[0];
         world->alternateRecordArray = (WorldTrigger *)&((ResidentDataChunk *)(l3))->data[0];
         world->alternateRecordCount = count;
         List_InitializeIntrusive(&world->activeTriggerTimers, 0, 4);

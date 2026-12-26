@@ -20,18 +20,6 @@ Behavior:
 
 - The selection transition and its overlay read one entry per state.
 
-### struct AnimationPoseFrame
-
-```c
-struct AnimationPoseFrame
-```
-
-One 0x38 byte record of section 1 of a platform route.
-
-Behavior:
-
-- Scene_FindNearestRouteFrame picks the record whose position is nearest.
-
 ## Functions
 
 None.

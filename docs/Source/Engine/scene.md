@@ -32,18 +32,6 @@ Behavior:
 
 - Holds the x and z bounds of the cell and the number of floor polygons that lie inside them.
 
-### struct AnimationPoseFrameSet
-
-```c
-struct AnimationPoseFrameSet
-```
-
-Set of animation pose frames.
-
-Behavior:
-
-- Holds the byte stride of one frame, the number of frames, and the first frame.
-
 ### struct Shared_SceneActorTables
 
 ```c
@@ -1145,11 +1133,11 @@ Returns: The entry, or 0 when the id is not below the directory count.
 ### Scene_FindAlternateTriggerRange
 
 ```c
-s32 Scene_FindAlternateTriggerRange(Shared_World *world, u16 *triggerIds, s32 *firstIndex, s32 *lastIndex);
+s32 Scene_FindAlternateTriggerRange(Shared_World *world, u16 *triggerIds, Trigger **triggers, s32 *triggerCount);
 ```
 
 Pointer hazard: The first two arguments of the search are read in the same call that assigns them, so correctness depends on argument evaluation order.
-Pointer hazard: The order is unspecified in C: right-to-left evaluation (SN64, GCC x86_64) masks it, left-to-right (Clang AArch64) faults. Pointers also narrow to 32 bits. Both are kept to match the ROM; a native port MUST hoist the assignments and use guest-address conversion.
+Pointer hazard: The order is unspecified in C: right-to-left evaluation (SN64, GCC x86_64) masks it, left-to-right (Clang AArch64) faults. It is kept to match the ROM; a native port MUST hoist the assignments.
 
 Finds the alternate trigger records that belong to an id.
 
@@ -1161,19 +1149,19 @@ Parameters:
 
 - `world`: World with the alternate records.
 - `triggerIds`: Address of the 16-bit group id.
-- `firstIndex`: Receives the address of the first record, or 0.
-- `lastIndex`: Receives the record count, or 0.
+- `triggers`: Receives the first record, or 0.
+- `triggerCount`: Receives the record count, or 0.
 
 Returns: The record count, or 0.
 
 ### Scene_FindActorTriggerRange
 
 ```c
-void Scene_FindActorTriggerRange(Shared_World *world, LevelActor *levelActor, s32 *firstIndex, s32 *lastIndex);
+void Scene_FindActorTriggerRange(Shared_World *world, LevelActor *levelActor, Trigger **triggers, s32 *triggerCount);
 ```
 
 Pointer hazard: The first two arguments of the search are read in the same call that assigns them, so correctness depends on argument evaluation order.
-Pointer hazard: The order is unspecified in C: right-to-left evaluation (SN64, GCC x86_64) masks it, left-to-right (Clang AArch64) faults. Pointers also narrow to 32 bits. Both are kept to match the ROM; a native port MUST hoist the assignments and use guest-address conversion.
+Pointer hazard: The order is unspecified in C: right-to-left evaluation (SN64, GCC x86_64) masks it, left-to-right (Clang AArch64) faults. It is kept to match the ROM; a native port MUST hoist the assignments.
 
 Finds the trigger records attached to a level actor.
 
@@ -1185,10 +1173,10 @@ Parameters:
 
 - `world`: World with the actors and records.
 - `levelActor`: Actor to look up.
-- `firstIndex`: Receives the address of the first record, or 0.
-- `lastIndex`: Receives the record count, or 0.
+- `triggers`: Receives the first record, or 0.
+- `triggerCount`: Receives the record count, or 0.
 
-Note: For an actor flagged 0x80000 or outside the array only lastIndex is written.
+Note: For an actor flagged 0x80000 or outside the array only triggerCount is written.
 
 ### Scene_ActivateTriggersOfKind
 
@@ -1637,7 +1625,7 @@ Returns: The section address.
 ### Scene_GetPlatformRoutePoint
 
 ```c
-void *Scene_GetPlatformRoutePoint(Shared_World *world, s32 routeIndex, s32 pointIndex);
+PathMotionWaypoint *Scene_GetPlatformRoutePoint(Shared_World *world, s32 routeIndex, s32 pointIndex);
 ```
 
 Gets one point record of a platform route.
@@ -1816,7 +1804,7 @@ Returns: The index, or -1 for an actor flagged 0x80000 or outside the array.
 ### Scene_FindSelectedTriggerRange
 
 ```c
-void Scene_FindSelectedTriggerRange(Shared_World *world, s32 useAlternateRecords, s32 group, s32 *recordsOutput, s32 *countOutput);
+void Scene_FindSelectedTriggerRange(Shared_World *world, s32 useAlternateRecords, s32 group, Trigger **triggers, s32 *triggerCount);
 ```
 
 Finds a group's trigger records in the primary or alternate list.
@@ -1830,8 +1818,8 @@ Parameters:
 - `world`: World.
 - `useAlternateRecords`: Nonzero for the alternate list.
 - `group`: Group key.
-- `recordsOutput`: Receives the address of the first record, or 0.
-- `countOutput`: Receives the record count, or 0.
+- `triggers`: Receives the first record, or 0.
+- `triggerCount`: Receives the record count, or 0.
 
 ### Scene_UnlockActiveSectionResources
 
@@ -2299,6 +2287,6 @@ Returns: 0xFF when it qualifies, otherwise 0.
 
 ## Related
 
-- Uses: [farthest](../../Include/Ai/Nav/farthest.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [colorentry](../../Include/Common/colorentry.md), [hud_effects](../../Include/Common/hud_effects.md), [level_actor](../../Include/Common/level_actor.md), [level_goal](../../Include/Common/level_goal.md), [objb](../../Include/Common/objb.md), [player_join_requests](../../Include/Common/player_join_requests.md), [results_text](../../Include/Common/results_text.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [scene_switch](../../Include/Common/scene_switch.md), [sharedplayer](../../Include/Common/sharedplayer.md), [small_records](../../Include/Common/small_records.md), [track_spline](../../Include/Common/track_spline.md), [world](../../Include/Common/world.md), [character_preview](../../Include/Data/CharacterPreview/character_preview.md), [Include/Engine/cache](../../Include/Engine/cache.md), [frontend_address_symbols](../../Include/Frontend/frontend_address_symbols.md), [ovlgame_initializeplayerpool](../../Include/Ovlgame/ovlgame_initializeplayerpool.md), [scene_dispatchandrecyclequeuedtriggers](../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [sceneprimaryactors](../../Include/Scene/sceneprimaryactors.md), [simple_instance_record](../../Include/Scene/simple_instance_record.md), [engine_data_source](../../Include/System/engine_data_source.md), [types](../../Include/types.md), [cbarrel](../Ai/cbarrel.md), [link](link.md), [map](map.md), [Source/Engine/session](session.md)
+- Uses: [farthest](../../Include/Ai/Nav/farthest.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [colorentry](../../Include/Common/colorentry.md), [hud_effects](../../Include/Common/hud_effects.md), [level_actor](../../Include/Common/level_actor.md), [level_goal](../../Include/Common/level_goal.md), [objb](../../Include/Common/objb.md), [player_join_requests](../../Include/Common/player_join_requests.md), [results_text](../../Include/Common/results_text.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [scene_switch](../../Include/Common/scene_switch.md), [sharedplayer](../../Include/Common/sharedplayer.md), [small_records](../../Include/Common/small_records.md), [track_spline](../../Include/Common/track_spline.md), [world](../../Include/Common/world.md), [character_preview](../../Include/Data/CharacterPreview/character_preview.md), [Include/Engine/cache](../../Include/Engine/cache.md), [frontend_address_symbols](../../Include/Frontend/frontend_address_symbols.md), [ovlgame_initializeplayerpool](../../Include/Ovlgame/ovlgame_initializeplayerpool.md), [scene_dispatchandrecyclequeuedtriggers](../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [Include/Render/movingai](../../Include/Render/movingai.md), [sceneprimaryactors](../../Include/Scene/sceneprimaryactors.md), [simple_instance_record](../../Include/Scene/simple_instance_record.md), [engine_data_source](../../Include/System/engine_data_source.md), [types](../../Include/types.md), [cbarrel](../Ai/cbarrel.md), [link](link.md), [map](map.md), [Source/Engine/session](session.md)
 - Used By: [level_spawn](../../Include/Common/level_spawn.md), [player_controller_reset_views](../../Include/Render/player_controller_reset_views.md), [scene_updateanddrawworld](../../Include/Scene/scene_updateanddrawworld.md), [Source/Menu/Items/scene](../Menu/Items/scene.md), [Source/Ovlgame/scene](../Ovlgame/scene.md)
 - Related Blobs: none

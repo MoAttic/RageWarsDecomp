@@ -29,6 +29,7 @@
 #include "Weapons/playerai_applystun.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Engine/Scene/scene_findtrackedactors.h"
+#include "Render/movingai.h"
 #include "Common/pakqueuestate.h"
 #include "Common/sharedplayer.h"
 #include "Common/vector4f.h"
@@ -149,7 +150,7 @@ void Playerai_InitializeRouteCursor(RouteCursorState *cursorState, s32 initialSt
  * @return Pointer into the route's point table.
  * @hazard Neither the route index nor the frame is range checked.
  */
-ApproachLocation *Playerai_GetRouteCursorPoint(Cursor *cursor) {
+PathMotionWaypoint *Playerai_GetRouteCursorPoint(Cursor *cursor) {
     return Scene_GetPlatformRoutePoint(&g_world, cursor->clip, cursor->frame);
 }
 
@@ -161,7 +162,7 @@ ApproachLocation *Playerai_GetRouteCursorPoint(Cursor *cursor) {
  * @return Pointer into the route's point table.
  * @hazard Neither the route index nor the frame is range checked.
  */
-void *Playerai_GetRouteCursorNextPoint(Cursor *cursor) {
+PathMotionWaypoint *Playerai_GetRouteCursorNextPoint(Cursor *cursor) {
     return Scene_GetPlatformRoutePoint(&g_world, cursor->clip, cursor->previous);
 }
 

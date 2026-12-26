@@ -84,7 +84,7 @@ void Link_DispatchTrigger(Trigger *trigger) {
  * @param context Player that caused the event.
  */
 void Link_DispatchActorLinks(struct LevelActor *actor, s32 event, void *context) {
-    s32 triggers;
+    Trigger *triggers;
     s32 triggerCount;
 
     if (!(actor->weaponFlags & 0x80000)) {
@@ -102,10 +102,9 @@ void Link_DispatchActorLinks(struct LevelActor *actor, s32 event, void *context)
  * @param region Ground polygon whose first halfword is the trigger group id.
  * @param event Event mask.
  * @param actor Player that caused the event.
- * @hazard The trigger range travels as 32-bit guest pointers in s32 values; a native 64-bit host MUST pass them through guest handles.
  */
 void Link_DispatchObjectLinks(struct Node75 *region, s32 event, void *actor) {
-    s32 triggers;
+    Trigger *triggers;
     s32 triggerCount;
 
     if (region != 0) {

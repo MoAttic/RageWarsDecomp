@@ -212,8 +212,8 @@ typedef struct Shared_World {
     void *drawables[64]; /* 0x10C0 */
     s32 recordCount; /* 0x11C0 */
     s32 alternateRecordCount; /* 0x11C4 */
-    s32 * recordIndex; /* 0x11C8 */
-    s32 * alternateRecordIndex; /* 0x11CC */
+    u32 * recordIndex; /* 0x11C8 */
+    u32 * alternateRecordIndex; /* 0x11CC */
     struct WorldTrigger * recordArray; /* 0x11D0 */
     struct WorldTrigger * alternateRecordArray; /* 0x11D4 */
     IntrusiveList activeTriggerTimers; /* 0x11D8: Scene_QueueTriggerTimer, Scene_UpdateTriggerTimers */

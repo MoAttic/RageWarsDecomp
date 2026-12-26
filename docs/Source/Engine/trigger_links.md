@@ -58,8 +58,6 @@ Parameters:
 void Link_DispatchObjectLinks(struct Node75 *region, s32 event, void *actor);
 ```
 
-Pointer hazard: The trigger range travels as 32-bit guest pointers in s32 values; a native 64-bit host MUST pass them through guest handles.
-
 Dispatches an event to the triggers of an alternate trigger group.
 
 Behavior:

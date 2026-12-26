@@ -6,6 +6,7 @@
 #include "Common/scene_frame_and_effect_updates.h"
 #include "Menu/Items/Scene/scene_loadlevelresources.h"
 #include "Engine/scene.h"
+#include "Render/movingai.h"
 #include "Engine/scene_grid_and_geometry_operations.h"
 #include "Weapons/player_updatefragtagselection.h"
 #include "Voice/voice.h"
@@ -3545,31 +3546,30 @@ s32 Scene_GetIndexedModelResource(Shared_World *world, s32 type) {
  * @behavior Searches the alternate key list for the group and reports its 20-byte records.
  * @param world World with the alternate records.
  * @param triggerIds Address of the 16-bit group id.
- * @param firstIndex Receives the address of the first record, or 0.
- * @param lastIndex Receives the record count, or 0.
+ * @param triggers Receives the first record, or 0.
+ * @param triggerCount Receives the record count, or 0.
  * @return The record count, or 0.
  * @hazard The first two arguments of the search are read in the same call that assigns them, so correctness depends on argument evaluation order.
  * @hazard The order is unspecified in C: right-to-left evaluation (SN64, GCC x86_64) masks it, left-to-right
- *    (Clang AArch64) faults. Pointers also narrow to 32 bits. Both are kept to match the ROM; a native port MUST
- *    hoist the assignments and use guest-address conversion.
+ *    (Clang AArch64) faults. It is kept to match the ROM; a native port MUST hoist the assignments.
  */
-s32 Scene_FindAlternateTriggerRange(Shared_World *world, u16 *triggerIds, s32 *firstIndex, s32 *lastIndex) {
+s32 Scene_FindAlternateTriggerRange(Shared_World *world, u16 *triggerIds, Trigger **triggers, s32 *triggerCount) {
     s32 groupFirst;
     s32 groupLast;
     s32 matchCount;
-    s32 alternateRecordIndex;
+    u32 *alternateRecordIndex;
     s32 alternateRecordCount;
 
     matchCount = Defs_FindSortedGroupRange(alternateRecordIndex, alternateRecordCount, *triggerIds,
-        (alternateRecordIndex = (s32)(world)->alternateRecordIndex,
+        (alternateRecordIndex = (world)->alternateRecordIndex,
          alternateRecordCount = (world)->alternateRecordCount, &groupFirst), &groupLast);
     if (matchCount != 0) {
-        *firstIndex = (s32)(world)->alternateRecordArray + (groupFirst * 20);
+        *triggers = (Trigger *)(world)->alternateRecordArray + groupFirst;
         matchCount = (groupLast - groupFirst) + 1;
-        *lastIndex = matchCount;
+        *triggerCount = matchCount;
     } else {
-        *firstIndex = 0;
-        *lastIndex = 0;
+        *triggers = 0;
+        *triggerCount = 0;
     }
     return matchCount;
 }
@@ -3580,22 +3580,21 @@ s32 Scene_FindAlternateTriggerRange(Shared_World *world, u16 *triggerIds, s32 *f
  * @behavior Converts the actor to its array index and reports the records of that group in the primary list.
  * @param world World with the actors and records.
  * @param levelActor Actor to look up.
- * @param firstIndex Receives the address of the first record, or 0.
- * @param lastIndex Receives the record count, or 0.
- * @note For an actor flagged 0x80000 or outside the array only lastIndex is written.
+ * @param triggers Receives the first record, or 0.
+ * @param triggerCount Receives the record count, or 0.
+ * @note For an actor flagged 0x80000 or outside the array only triggerCount is written.
  * @hazard The first two arguments of the search are read in the same call that assigns them, so correctness depends on argument evaluation order.
  * @hazard The order is unspecified in C: right-to-left evaluation (SN64, GCC x86_64) masks it, left-to-right
- *    (Clang AArch64) faults. Pointers also narrow to 32 bits. Both are kept to match the ROM; a native port MUST
- *    hoist the assignments and use guest-address conversion.
+ *    (Clang AArch64) faults. It is kept to match the ROM; a native port MUST hoist the assignments.
  */
-void Scene_FindActorTriggerRange(Shared_World *world, LevelActor *levelActor, s32 *firstIndex, s32 *lastIndex) {
+void Scene_FindActorTriggerRange(Shared_World *world, LevelActor *levelActor, Trigger **triggers, s32 *triggerCount) {
     s32 groupFirst;
     s32 last;
     s32 index;
     u32 first;
     s32 lastOffset;
     s32 sortedGroupRangeResult;
-    s32 recordIndex;
+    u32 *recordIndex;
     s32 recordCount;
 
     if (!((levelActor)->flags & 0x80000)) {
@@ -3612,18 +3611,18 @@ void Scene_FindActorTriggerRange(Shared_World *world, LevelActor *levelActor, s3
         index = -1;
     }
     if (index == -1) {
-        *lastIndex = 0;
+        *triggerCount = 0;
         return;
     }
     sortedGroupRangeResult = Defs_FindSortedGroupRange(recordIndex, recordCount, index,
-        (recordIndex = (s32)(world)->recordIndex,
+        (recordIndex = (world)->recordIndex,
          recordCount = (world)->recordCount, &groupFirst), &last);
     if (sortedGroupRangeResult != 0) {
-        *firstIndex = (s32)(world)->recordArray + (groupFirst * 20);
-        *lastIndex = (last - groupFirst) + 1;
+        *triggers = (Trigger *)(world)->recordArray + groupFirst;
+        *triggerCount = (last - groupFirst) + 1;
     } else {
-        *firstIndex = 0;
-        *lastIndex = 0;
+        *triggers = 0;
+        *triggerCount = 0;
     }
 }
 
@@ -4432,7 +4431,7 @@ struct EffectSlotPool; struct Shared_World;
  * @param pointIndex Point index.
  * @return The point address.
  */
-void *Scene_GetPlatformRoutePoint(Shared_World *world, s32 routeIndex, s32 pointIndex) {
+PathMotionWaypoint *Scene_GetPlatformRoutePoint(Shared_World *world, s32 routeIndex, s32 pointIndex) {
     void *route;
     ResidentDataChunk *pointTable;
     s32 pointStride;
@@ -4440,7 +4439,7 @@ void *Scene_GetPlatformRoutePoint(Shared_World *world, s32 routeIndex, s32 point
     route = SetN64_GetPackSection(world->routeCount, routeIndex);
     pointTable = SetN64_GetPackSection(route, 1);
     pointStride = pointTable->width;
-    return pointTable->data + (pointIndex * pointStride);
+    return (PathMotionWaypoint *)(pointTable->data + (pointIndex * pointStride));
 }
 
 /**
@@ -4454,8 +4453,8 @@ void *Scene_GetPlatformRoutePoint(Shared_World *world, s32 routeIndex, s32 point
  */
 s32 Scene_FindNearestRouteFrame(Shared_World *worldPointer, s32 routeIndex, void *queryPosition) {
     CVector3 position;
-    AnimationPoseFrameSet *list;
-    AnimationPoseFrame *item;
+    PathMotionWaypointSet *list;
+    PathMotionWaypoint *item;
     f32 distSq;
     f32 bestDist;
     f32 bestIndex;
@@ -4467,10 +4466,10 @@ s32 Scene_FindNearestRouteFrame(Shared_World *worldPointer, s32 routeIndex, void
     index = 0;
     list = SetN64_GetPackSection(SetN64_GetPackSection(worldPointer->routeCount, routeIndex), 1);
     count = list->count;
-    item = list->frames;
+    item = list->waypoints;
     if (count > 0) {
         do {
-            Graphu64_SubtractVectors(&position, queryPosition, item);
+            Graphu64_SubtractVectors(&position, queryPosition, &item->pos);
             distSq = (position.x * position.x) +
                      (position.y * position.y) +
                      (position.z * position.z);
@@ -4696,34 +4695,34 @@ s32 Scene_GetLevelActorIndex(void *container, void *actorStorage) {
  * @param world World.
  * @param useAlternateRecords Nonzero for the alternate list.
  * @param group Group key.
- * @param recordsOutput Receives the address of the first record, or 0.
- * @param countOutput Receives the record count, or 0.
+ * @param triggers Receives the first record, or 0.
+ * @param triggerCount Receives the record count, or 0.
  */
-void Scene_FindSelectedTriggerRange(Shared_World *world, s32 useAlternateRecords, s32 group, s32 *recordsOutput, s32 *countOutput) {
+void Scene_FindSelectedTriggerRange(Shared_World *world, s32 useAlternateRecords, s32 group, Trigger **triggers, s32 *triggerCount) {
     s32 firstRecordIndex;
     s32 lastRecordIndex;
-    s32 recordIndex;
+    u32 *recordIndex;
     s32 recordCount;
     s32 offset;
 
     if (useAlternateRecords != 0) {
-        recordIndex = (s32)(world)->alternateRecordIndex;
+        recordIndex = (world)->alternateRecordIndex;
         recordCount = (world)->alternateRecordCount;
     } else {
-        recordIndex = (s32)(world)->recordIndex;
+        recordIndex = (world)->recordIndex;
         recordCount = (world)->recordCount;
     }
     if (Defs_FindSortedGroupRange(recordIndex, recordCount, group, &firstRecordIndex, &lastRecordIndex) != 0) {
         offset = firstRecordIndex * 20;
         if (useAlternateRecords != 0) {
-            *recordsOutput = (s32)(world)->alternateRecordArray + offset;
+            *triggers = (Trigger *)((u8 *)(world)->alternateRecordArray + offset);
         } else {
-            *recordsOutput = (s32)(world)->recordArray + offset;
+            *triggers = (Trigger *)((u8 *)(world)->recordArray + offset);
         }
-        *countOutput = (lastRecordIndex - firstRecordIndex) + 1;
+        *triggerCount = (lastRecordIndex - firstRecordIndex) + 1;
     } else {
-        *recordsOutput = 0;
-        *countOutput = 0;
+        *triggers = 0;
+        *triggerCount = 0;
     }
 }
 

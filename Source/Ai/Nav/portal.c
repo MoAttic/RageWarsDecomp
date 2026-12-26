@@ -5,6 +5,7 @@
 #include "Render/particle_spawninterpolatedtrail.h"
 #include "Ai/Nav/portal_linknavigationobjects.h"
 #include "Common/listheader.h"
+#include "Render/movingai.h"
 #include "Ai/Player/scaled_updatetargetpitch.h"
 #include "Ai/Nav/farthest.h"
 #include "Ai/Nav/Route/route.h"
@@ -729,7 +730,7 @@ void Portal_AssignPlatformEndpoints(CNavData *graph) {
                     route = Scene_GetPlatformRoute(&g_world, motion->ai.route);
                     if (route != 0) {
                         for (j = 0; j < route->count; j++) {
-                            position = Scene_GetPlatformRoutePoint(&g_world, motion->ai.route, j);
+                            position = &Scene_GetPlatformRoutePoint(&g_world, motion->ai.route, j)->pos;
                             distance = Graphu64_GetPointDistance(point, position);
                             if (distance < best || best == -1.0f) {
                                 chosen = platforms[i];

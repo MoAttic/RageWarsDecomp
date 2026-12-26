@@ -589,7 +589,6 @@ Page: [cheatcode](../Include/Common/cheatcode.md)
 Page: [colorentry](../Include/Common/colorentry.md)
 
 - [colorentry struct ColorEntry](../Include/Common/colorentry.md#struct-colorentry): A fade duration paired with a red, green and blue color.
-- [colorentry struct AnimationPoseFrame](../Include/Common/colorentry.md#struct-animationposeframe): One 0x38 byte record of section 1 of a platform route.
 
 ## Include/Common/compressed_sequence_and_event_views.h
 
@@ -1665,7 +1664,6 @@ Page: [small_records](../Include/Common/small_records.md)
 - [small_records struct WordOrFloat](../Include/Common/small_records.md#struct-wordorfloat): No docblock yet.
 - [small_records struct ALFilter_s14](../Include/Common/small_records.md#struct-alfilter_s14): No docblock yet.
 - [small_records struct Triple](../Include/Common/small_records.md#struct-triple): No docblock yet.
-- [small_records struct ApproachLocation](../Include/Common/small_records.md#struct-approachlocation): No docblock yet.
 - [small_records struct ScalarFloat](../Include/Common/small_records.md#struct-scalarfloat): No docblock yet.
 
 ## Include/Common/snapshot_actor.h
@@ -2434,7 +2432,6 @@ Page: [Source/Engine/scene](../Source/Engine/scene.md)
 
 - [Source/Engine/scene struct StridedTable](../Source/Engine/scene.md#struct-stridedtable): Table of fixed-size records.
 - [Source/Engine/scene struct FloorCell](../Source/Engine/scene.md#struct-floorcell): One cell of the floor grid.
-- [Source/Engine/scene struct AnimationPoseFrameSet](../Source/Engine/scene.md#struct-animationposeframeset): Set of animation pose frames.
 - [Source/Engine/scene struct Shared_SceneActorTables](../Source/Engine/scene.md#struct-shared_sceneactortables): Actor tables of a scene.
 
 ## Include/Engine/scene_emac_text.h
@@ -3132,7 +3129,8 @@ Page: [Include/Render/movingai](../Include/Render/movingai.md)
 
 - [Include/Render/movingai struct PathMotionInterpolationState](../Include/Render/movingai.md#struct-pathmotioninterpolationstate): The motion state of a path follower with its path interpolation words laid over it.
 - [Include/Render/movingai struct Rec](../Include/Render/movingai.md#struct-rec): The per actor draw context handed to a draw callback.
-- [Include/Render/movingai struct PathMotionWaypoint](../Include/Render/movingai.md#struct-pathmotionwaypoint): One waypoint of a path.
+- [Include/Render/movingai struct PathMotionWaypoint](../Include/Render/movingai.md#struct-pathmotionwaypoint): One 0x38 byte record of section 1 of a platform route.
+- [Include/Render/movingai struct PathMotionWaypointSet](../Include/Render/movingai.md#struct-pathmotionwaypointset): Section 1 of a platform route.
 
 ## Include/Render/particle_spawninterpolatedtrail.h
 

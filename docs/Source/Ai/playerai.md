@@ -61,7 +61,7 @@ Parameters:
 ### Playerai_GetRouteCursorPoint
 
 ```c
-ApproachLocation *Playerai_GetRouteCursorPoint(Cursor *cursor);
+PathMotionWaypoint *Playerai_GetRouteCursorPoint(Cursor *cursor);
 ```
 
 Pointer hazard: Neither the route index nor the frame is range checked.
@@ -81,7 +81,7 @@ Returns: Pointer into the route's point table.
 ### Playerai_GetRouteCursorNextPoint
 
 ```c
-void *Playerai_GetRouteCursorNextPoint(Cursor *cursor);
+PathMotionWaypoint *Playerai_GetRouteCursorNextPoint(Cursor *cursor);
 ```
 
 Pointer hazard: Neither the route index nor the frame is range checked.
@@ -687,6 +687,6 @@ Note: At squared distance at or below g_playerForceMarkerMaximumDistance the uns
 
 ## Related
 
-- Uses: [Include/Achieve/achieve](../../Include/Achieve/achieve.md), [Include/Ai/Nav/Patrol/patrol](../../Include/Ai/Nav/Patrol/patrol.md), [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [aiprofile](../../Include/Common/aiprofile.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [approachlocation](../../Include/Common/approachlocation.md), [gameplay_reactions](../../Include/Common/gameplay_reactions.md), [integerstate2c](../../Include/Common/integerstate2c.md), [menu_ui_providers](../../Include/Common/menu_ui_providers.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [player_score_table](../../Include/Common/player_score_table.md), [self](../../Include/Common/self.md), [shared_debugfield](../../Include/Common/shared_debugfield.md), [sharedplayer](../../Include/Common/sharedplayer.md), [vector4f](../../Include/Common/vector4f.md), [player_settings_text](../../Include/Menu/player_settings_text.md), [material_color_and_fog_views](../../Include/Render/material_color_and_fog_views.md), [rangenode](../../Include/Render/rangenode.md), [shared_reactioninteraction](../../Include/Render/shared_reactioninteraction.md), [weapon_switch_actions](../../Include/Weapons/weapon_switch_actions.md), [types](../../Include/types.md), [cteamselect](cteamselect.md), [player_updateplayercamera](player_updateplayercamera.md), [contpad](../Engine/contpad.md), [Source/Engine/session](../Engine/session.md), [pakinterfacescreen](../Ui/Tsmos/Screens/pakinterfacescreen.md)
+- Uses: [Include/Achieve/achieve](../../Include/Achieve/achieve.md), [Include/Ai/Nav/Patrol/patrol](../../Include/Ai/Nav/Patrol/patrol.md), [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [aiprofile](../../Include/Common/aiprofile.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [approachlocation](../../Include/Common/approachlocation.md), [gameplay_reactions](../../Include/Common/gameplay_reactions.md), [integerstate2c](../../Include/Common/integerstate2c.md), [menu_ui_providers](../../Include/Common/menu_ui_providers.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [player_score_table](../../Include/Common/player_score_table.md), [self](../../Include/Common/self.md), [shared_debugfield](../../Include/Common/shared_debugfield.md), [sharedplayer](../../Include/Common/sharedplayer.md), [vector4f](../../Include/Common/vector4f.md), [player_settings_text](../../Include/Menu/player_settings_text.md), [material_color_and_fog_views](../../Include/Render/material_color_and_fog_views.md), [Include/Render/movingai](../../Include/Render/movingai.md), [rangenode](../../Include/Render/rangenode.md), [shared_reactioninteraction](../../Include/Render/shared_reactioninteraction.md), [weapon_switch_actions](../../Include/Weapons/weapon_switch_actions.md), [types](../../Include/types.md), [cteamselect](cteamselect.md), [player_updateplayercamera](player_updateplayercamera.md), [contpad](../Engine/contpad.md), [Source/Engine/session](../Engine/session.md), [pakinterfacescreen](../Ui/Tsmos/Screens/pakinterfacescreen.md)
 - Used By: [Source/Ai/player](player.md)
 - Related Blobs: none
