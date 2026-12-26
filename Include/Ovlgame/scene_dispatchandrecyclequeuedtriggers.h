@@ -6,22 +6,13 @@
 #include "Common/note_state.h"
 #include "Common/actor_definition.h"
 #include "Common/world.h"
+#include "Common/level.h"
 typedef struct SceneTriggerQueueOwner SceneTriggerQueueOwner;
 typedef struct PieceGroup PieceGroup;
 typedef struct ParticleEffectRelocationFrame ParticleEffectRelocationFrame;
 typedef struct Ent Ent;
 typedef struct SceneFrameItemBank SceneFrameItemBank;
-typedef struct Level Level;
 struct SceneTriggerQueueOwner;
-
-/**
- * World record whose trigger tables are dispatched.
- * @behavior Both record arrays MUST be walked by their matching counts.
- */
-struct Level {
-    /** The world record. @behavior Both record arrays and their counts MUST be read from it. */
-    Shared_World world;
-};
 
 /**
  * Bank of frame item references.
