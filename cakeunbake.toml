@@ -29,7 +29,7 @@ docs_dir = "docs/Artifacts"
 "style.pad-access" = 0
 # Byte ranges in header structs whose fields are not recovered yet, including SDK records that no code reads.
 # Naming them without evidence would be a guess, so the count may only go down as fields are found.
-"structure.header-pad-struct" = 833
+"structure.header-pad-struct" = 622
 
 [[version]]
 name = "us"
