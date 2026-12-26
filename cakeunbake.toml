@@ -11,6 +11,7 @@ build = "build"
 image = "RageWars.z64"
 
 [report]
+blobs_decoded = true
 elf = "build/{version}/RageWars.elf"
 map = "build/{version}/RageWars.map"
 skip_objects = ["assets/"]

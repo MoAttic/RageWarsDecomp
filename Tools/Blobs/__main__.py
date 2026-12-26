@@ -14,6 +14,7 @@ import sys
 import tomllib
 from collections import Counter
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import Any
 
 from .audio import Samples
@@ -31,7 +32,15 @@ def owned_ranges(version: dict[str, Any]) -> list[tuple[int, int]]:
 def write(path: Path, ledger: Ledger) -> None:
     rows = [{"start": s.start, "end": s.end, "name": s.name, "kind": s.kind, "exact": True} for s in sorted(ledger.spans)]
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(rows, indent=0) + "\n", encoding="utf-8")
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as output:
+        pending = Path(output.name)
+        try:
+            with output:
+                json.dump(rows, output, indent=0)
+                output.write("\n")
+            pending.replace(path)
+        finally:
+            pending.unlink(missing_ok=True)
 
 
 def summary(name: str, ledger: Ledger) -> str:

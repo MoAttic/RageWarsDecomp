@@ -555,7 +555,8 @@ class CommandTest(unittest.TestCase):
     def run_in(self, rom, digest, argv=()):
         """The exit code, the spans written and the messages of a run on a project of one version."""
         with tempfile.TemporaryDirectory() as folder:
-            Path(folder, "dump.z64").write_bytes(rom)
+            if rom is not None:
+                Path(folder, "dump.z64").write_bytes(rom)
             Path(folder, "cakeunbake.toml").write_text(
                 f'[project]\nbuild = "build"\n[[version]]\nname = "v"\ndump = "dump.z64"\nhash = "{digest}"\n'
                 "[[version.segment]]\nrom = 0x1000\nend = 0x1100\n"
@@ -589,6 +590,11 @@ class CommandTest(unittest.TestCase):
 
     def test_an_unknown_version_is_refused(self):
         self.assertEqual(self.run_in(b"", "", ["w"])[0], 1)
+
+    def test_a_missing_dump_removes_previous_spans(self):
+        code, rows, messages = self.run_in(None, "")
+        self.assertEqual((code, rows), (1, None))
+        self.assertIn("dump.z64", messages)
 
 
 if __name__ == "__main__":

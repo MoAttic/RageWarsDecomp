@@ -82,7 +82,7 @@ def walk(ledger: Ledger, start: int, end: int, name: str, kind: str) -> None:
         _payload, again = rnc.read(data)
         tail = data[len(again) :]
         if len(tail) < 8 and not any(tail):  # the alignment of the directory child
-            again += tail
+            again += bytes(len(tail))
         ledger.credit(start, again, name, kind)
         ledger.skip(start + len(again), end, f"{name}.slack", "stale bytes after a stream")
         return

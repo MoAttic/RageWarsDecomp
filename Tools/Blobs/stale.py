@@ -22,7 +22,7 @@ from collections.abc import Iterable
 from itertools import pairwise
 
 from . import archive, audio, tree
-from .spans import BlobError, Ledger, uncovered
+from .spans import BlobError, Ledger, Span, need, uncovered
 
 CHILD_LIMIT = 0x1000  # more children than any directory of the game has
 CHUNK = 0x4000  # the length of a full code record of the object file
@@ -36,9 +36,10 @@ def free(ledger: Ledger, start: int, end: int) -> list[tuple[int, int]]:
 
 def adopt(ledger: Ledger, scratch: Ledger) -> None:
     """Take the spans a trial decode verified, less the bytes that were read before."""
+    need(ledger.rom is scratch.rom, "cannot transfer verified spans to a different image")
     for span in scratch.spans:
         for start, end in uncovered([(s.start, s.end) for s in ledger.spans], span.start, span.end):
-            ledger.credit(start, ledger.rom[start:end], span.name, span.kind)
+            ledger.spans.append(Span(start, end, span.name, span.kind))
 
 
 def archive_head(rom: bytes, at: int) -> dict[str, tuple[int, int]] | None:
@@ -71,7 +72,8 @@ def walk_archives(ledger: Ledger, low: int, high: int) -> None:
     for index, (at, sections) in enumerate(heads):
         stop = heads[index + 1][0] if index + 1 < len(heads) else high
         name = f"stale.menu.{at:x}"
-        ledger.credit(at, rom[at : at + archive.HEAD.size], f"{name}.directory", "stale-menu")
+        words = [word for first, last in sections.values() for word in (first, last - first)]
+        ledger.credit(at, archive.HEAD.pack(*words, 0xFFFFFFFF), f"{name}.directory", "stale-menu")
         first, last = sections["image"]
         pixels = sections["pixel"][1] - sections["pixel"][0]
         for record in range(at + first, min(at + last, stop) - archive.IMAGE.size + 1, archive.IMAGE.size):
@@ -212,5 +214,6 @@ def walk_sample_object(
             again = audio.encode_samples(audio.decode_samples(data, wave.book), wave.book)
         credit(start, again, name)
         pad = -(wave.start + wave.size) % 8
-        if end == wave.start + wave.size - first and not any(body[end : end + pad]):
-            credit(end, body[end : end + pad], name)
+        padding = bytes(min(pad, len(body) - end))
+        if end == wave.start + wave.size - first and body[end : end + pad] == padding:
+            credit(end, padding, name)

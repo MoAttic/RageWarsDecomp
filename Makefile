@@ -202,7 +202,8 @@ endif
 PYTHON ?= python3
 .PHONY: report blobs-decoded $(VERSIONS:%=blobs-decoded-%)
 blobs-decoded: $(VERSIONS:%=blobs-decoded-%)
-$(VERSIONS:%=blobs-decoded-%): blobs-decoded-%: $(LAYOUT_ROMS)/baserom.%.z64
+# The decoder checks the configured dump after removing any previous receipt.
+$(VERSIONS:%=blobs-decoded-%): blobs-decoded-%:
 	$(Q)$(PYTHON) -B -m Tools.Blobs $*
 report: check blobs-decoded
 	$(Q)$(CAKEUNBAKE) report
