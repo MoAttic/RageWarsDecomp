@@ -2904,12 +2904,6 @@ Page: [pak_prompt_lines](../Include/Menu/pak_prompt_lines.md)
 
 - [pak_prompt_lines enum PakPromptRow](../Include/Menu/pak_prompt_lines.md#enum-pakpromptrow): No docblock yet.
 
-## Include/Menu/pak_records.h
-
-Page: [pak_records](../Include/Menu/pak_records.md)
-
-- [pak_records struct EntryPakCreateMenuFromParameters](../Include/Menu/pak_records.md#struct-entrypakcreatemenufromparameters): One 0x24 byte menu item of a pak dialog, in menu item layout.
-
 ## Include/Menu/player_settings_text.h
 
 Page: [player_settings_text](../Include/Menu/player_settings_text.md)

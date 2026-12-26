@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](pak_records.md) | [Up](../../Home.md) | [Next](playersettings.md)
+[Prev](pak_prompt_lines.md) | [Up](../../Home.md) | [Next](playersettings.md)
 
 # player_settings_text
 

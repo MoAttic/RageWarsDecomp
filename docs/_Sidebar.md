@@ -322,7 +322,6 @@
     - [pak_preview_views](Include/Menu/pak_preview_views.md)
     - [pak_profile_prompt_views](Include/Menu/pak_profile_prompt_views.md)
     - [pak_prompt_lines](Include/Menu/pak_prompt_lines.md)
-    - [pak_records](Include/Menu/pak_records.md)
     - [player_settings_text](Include/Menu/player_settings_text.md)
     - [playersettings](Include/Menu/playersettings.md)
     - [scene_resource_preview_and_collision_views](Include/Menu/scene_resource_preview_and_collision_views.md)

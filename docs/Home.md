@@ -327,7 +327,6 @@
   - [pak_preview_views](Include/Menu/pak_preview_views.md): 1 type, 0 functions
   - [pak_profile_prompt_views](Include/Menu/pak_profile_prompt_views.md): 6 types, 0 functions
   - [pak_prompt_lines](Include/Menu/pak_prompt_lines.md): 1 type, 0 functions
-  - [pak_records](Include/Menu/pak_records.md): 1 type, 0 functions
   - [player_settings_text](Include/Menu/player_settings_text.md): 2 types, 0 functions
   - [playersettings](Include/Menu/playersettings.md): 5 types, 0 functions
   - [scene_resource_preview_and_collision_views](Include/Menu/scene_resource_preview_and_collision_views.md): 7 types, 0 functions

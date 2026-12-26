@@ -157,6 +157,6 @@ Behavior:
 
 ## Related
 
-- Uses: [bound](../../Include/Menu/bound.md), [pak_load](../../Include/Menu/pak_load.md), [pak_records](../../Include/Menu/pak_records.md), [material_color_and_fog_views](../../Include/Render/material_color_and_fog_views.md)
+- Uses: [bound](../../Include/Menu/bound.md), [pak_load](../../Include/Menu/pak_load.md), [material_color_and_fog_views](../../Include/Render/material_color_and_fog_views.md)
 - Used By: none
 - Related Blobs: none

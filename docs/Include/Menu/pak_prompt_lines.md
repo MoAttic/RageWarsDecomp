@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](pak_profile_prompt_views.md) | [Up](../../Home.md) | [Next](pak_records.md)
+[Prev](pak_profile_prompt_views.md) | [Up](../../Home.md) | [Next](player_settings_text.md)
 
 # pak_prompt_lines
 
