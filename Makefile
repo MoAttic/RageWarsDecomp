@@ -42,7 +42,7 @@ CPPFLAGS_gcc_2_8_1_sn64 := -P -undef -nostdinc -D_LANGUAGE_C -D__GNUC__=2 -D__ST
 WERROR_gcc_2_8_1_sn64 := -Werror-implicit-function-declaration
 CFLAGS_gcc_2_8_1_sn64 := -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mgp32 -mfp64 -mno-fix4300
 STAMPS := Tools/abumas/.stamp $(TOOLCHAIN_gcc_2_7_2_sn64) $(TOOLCHAIN_gcc_2_8_1_sn64)
-# The program of each toolchain in use. N64 runs a build pass of CakeUnbakeFramework.
+# The program of each toolchain in use. N64 runs a build pass of CakeUnbake.
 CAKEUNBAKE ?= cakeunbake
 N64 = $(CAKEUNBAKE) n64
 NOALIGN_START = $(firstword $(subst :, ,$(NOALIGN)))

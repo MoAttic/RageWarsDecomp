@@ -6,7 +6,7 @@
   "type": "decomp",
   "project": "RageWarsDecomp",
   "status": "complete",
-  "toolchain": "CakeUnbakeFramework",
+  "toolchain": "CakeUnbake",
   "approach": "Matching C decompilation of all five Nintendo 64 ROM releases using GCC 2.8.1 and abumas.",
   "original": [
     {
