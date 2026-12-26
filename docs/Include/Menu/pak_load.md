@@ -8,17 +8,7 @@ Source: `Include/Menu/pak_load.h`
 
 ## Data
 
-### struct Dialog
-
-```c
-struct Dialog
-```
-
-A pak dialog with its entry table, callbacks, position and value: the definition a menu is built from.
-
-Behavior:
-
-- The menu builder MUST create count entries from the table.
+None.
 
 ## Functions
 
@@ -109,7 +99,7 @@ Returns: The note status text.
 ### rw_pak_loaded_block_dialog
 
 ```c
-static __inline__ struct Dialog *rw_pak_loaded_block_dialog(void);
+static __inline__ struct MenuBuildDefinition *rw_pak_loaded_block_dialog(void);
 ```
 
 Returns the dialog shown when a block was loaded.
@@ -119,7 +109,7 @@ Returns: Pointer to the dialog.
 ### rw_pak_selected_block_dialog
 
 ```c
-static __inline__ struct Dialog *rw_pak_selected_block_dialog(void);
+static __inline__ struct MenuBuildDefinition *rw_pak_selected_block_dialog(void);
 ```
 
 Returns the dialog shown when a block was selected.
@@ -129,7 +119,7 @@ Returns: Pointer to the dialog.
 ### rw_pak_loaded_profile_dialog
 
 ```c
-static __inline__ struct Dialog *rw_pak_loaded_profile_dialog(void);
+static __inline__ struct MenuBuildDefinition *rw_pak_loaded_profile_dialog(void);
 ```
 
 Returns the dialog shown when a profile was loaded.
@@ -139,7 +129,7 @@ Returns: Pointer to the dialog.
 ### rw_pak_selected_profile_dialog
 
 ```c
-static __inline__ struct Dialog *rw_pak_selected_profile_dialog(void);
+static __inline__ struct MenuBuildDefinition *rw_pak_selected_profile_dialog(void);
 ```
 
 Returns the dialog shown when a profile was selected.
@@ -149,7 +139,7 @@ Returns: Pointer to the dialog.
 ### rw_pak_other_note_dialog
 
 ```c
-static __inline__ struct Dialog *rw_pak_other_note_dialog(void);
+static __inline__ struct MenuBuildDefinition *rw_pak_other_note_dialog(void);
 ```
 
 Returns the dialog shown for a note of another game.
@@ -159,7 +149,7 @@ Returns: Pointer to the dialog.
 ### rw_pak_load_error_dialog
 
 ```c
-static __inline__ struct Dialog *rw_pak_load_error_dialog(void);
+static __inline__ struct MenuBuildDefinition *rw_pak_load_error_dialog(void);
 ```
 
 Returns the dialog shown when loading failed.

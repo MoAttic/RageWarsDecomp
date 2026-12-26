@@ -823,12 +823,6 @@ Page: [lens_flare](../Include/Common/lens_flare.md)
 - [lens_flare struct FlareAlphas](../Include/Common/lens_flare.md#struct-flarealphas): No docblock yet.
 - [lens_flare struct FlareColors](../Include/Common/lens_flare.md#struct-flarecolors): No docblock yet.
 
-## Include/Common/level.h
-
-Page: [Include/Common/level](../Include/Common/level.md)
-
-- [Include/Common/level struct ItemOvlSceneDispatchSelectedEntityKinds](../Include/Common/level.md#struct-itemovlscenedispatchselectedentitykinds): World trigger whose activation code selects dispatch.
-
 ## Include/Common/level_actor.h
 
 Page: [level_actor](../Include/Common/level_actor.md)
@@ -874,7 +868,7 @@ Page: [listheader](../Include/Common/listheader.md)
 - [listheader struct ListHeader](../Include/Common/listheader.md#struct-listheader): No docblock yet.
 - [listheader struct Lists18](../Include/Common/listheader.md#struct-lists18): No docblock yet.
 - [listheader struct WeightedTable](../Include/Common/listheader.md#struct-weightedtable): No docblock yet.
-- [listheader struct Trigger](../Include/Common/listheader.md#struct-trigger): No docblock yet.
+- [listheader struct Trigger](../Include/Common/listheader.md#struct-trigger): The 20 byte trigger record of a level, also the record a solid face is stored in.
 
 ## Include/Common/listnode.h
 
@@ -1755,7 +1749,6 @@ Page: [timing_world](../Include/Common/timing_world.md)
 Page: [track_spline](../Include/Common/track_spline.md)
 
 - [track_spline struct TrackTimedItemEvent](../Include/Common/track_spline.md#struct-tracktimeditemevent): No docblock yet.
-- [track_spline struct TriggerStateBitDescriptor](../Include/Common/track_spline.md#struct-triggerstatebitdescriptor): No docblock yet.
 - [track_spline struct TrackOverlayNamedEntry](../Include/Common/track_spline.md#struct-trackoverlaynamedentry): No docblock yet.
 - [track_spline struct SplineNode](../Include/Common/track_spline.md#struct-splinenode): No docblock yet.
 - [track_spline struct Spline](../Include/Common/track_spline.md#struct-spline): No docblock yet.
@@ -1844,7 +1837,6 @@ Page: [world](../Include/Common/world.md)
 
 - [world struct BitReader](../Include/Common/world.md#struct-bitreader): No docblock yet.
 - [world struct ResourceBitGrid](../Include/Common/world.md#struct-resourcebitgrid): No docblock yet.
-- [world struct WorldTrigger](../Include/Common/world.md#struct-worldtrigger): No docblock yet.
 - [world struct SceneResourceSixWordRecord](../Include/Common/world.md#struct-sceneresourcesixwordrecord): No docblock yet.
 - [world struct WorldSectorExtent](../Include/Common/world.md#struct-worldsectorextent): No docblock yet.
 - [world struct WorldSector](../Include/Common/world.md#struct-worldsector): No docblock yet.
@@ -2403,7 +2395,6 @@ Page: [lighting](../Source/Engine/lighting.md)
 Page: [link](../Source/Engine/link.md)
 
 - [link struct LitModelObject](../Source/Engine/link.md#struct-litmodelobject): The model object of a lit model resource, a vertex count and the vertices that follow it.
-- [link struct LinkTriggerRecord](../Source/Engine/link.md#struct-linktriggerrecord): Trigger record as the sound triggers read it.
 
 ## Include/Engine/map.h
 
@@ -2883,7 +2874,6 @@ Page: [pak_load](../Include/Menu/pak_load.md)
 - [pak_load rw_pak_other_note_dialog](../Include/Menu/pak_load.md#rw_pak_other_note_dialog): Returns the dialog shown for a note of another game.
 - [pak_load rw_pak_load_error_dialog](../Include/Menu/pak_load.md#rw_pak_load_error_dialog): Returns the dialog shown when loading failed.
 - [pak_load rw_pak_loaded_profile](../Include/Menu/pak_load.md#rw_pak_loaded_profile): Returns the loaded profile record.
-- [pak_load struct Dialog](../Include/Menu/pak_load.md#struct-dialog): A pak dialog with its entry table, callbacks, position and value: the definition a menu is built from.
 
 ## Include/Menu/pak_preview_views.h
 
@@ -3198,7 +3188,6 @@ Page: [scene_updateanddrawworld](../Include/Scene/scene_updateanddrawworld.md)
 
 - [scene_updateanddrawworld struct FloorGrid](../Include/Scene/scene_updateanddrawworld.md#struct-floorgrid): Grid of floor cells.
 - [scene_updateanddrawworld struct FloorPolygonTable](../Include/Scene/scene_updateanddrawworld.md#struct-floorpolygontable): Counted polygon records in model resource section 2.
-- [scene_updateanddrawworld struct Entity](../Include/Scene/scene_updateanddrawworld.md#struct-entity): A 20 byte load time trigger record, laid out like Trigger with its last byte in use.
 - [scene_updateanddrawworld struct GridAxisSection](../Include/Scene/scene_updateanddrawworld.md#struct-gridaxissection): One axis of the floor grid.
 - [scene_updateanddrawworld struct WorldSectorExtentTable](../Include/Scene/scene_updateanddrawworld.md#struct-worldsectorextenttable): Table of world sector extents.
 - [scene_updateanddrawworld struct ScenePropSection](../Include/Scene/scene_updateanddrawworld.md#struct-scenepropsection): Section of scene props.

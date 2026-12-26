@@ -104,7 +104,7 @@ Parameters:
 ### Items_CreateMenu
 
 ```c
-void *Items_CreateMenu(struct MessageList *owner, struct Dialog *list, s32 a, s32 b, s32 c, s32 d);
+void *Items_CreateMenu(struct MessageList *owner, MenuBuildDefinition *list, s32 a, struct Player *b, struct ControllerProfile *c, void *d);
 ```
 
 Allocates a menu sized for a definition, initializes it and prepends it to a message list.

@@ -125,7 +125,6 @@
   - [label](Include/Common/label.md): 1 type, 0 functions
   - [legacy_collision_actor](Include/Common/legacy_collision_actor.md): 4 types, 0 functions
   - [lens_flare](Include/Common/lens_flare.md): 3 types, 0 functions
-  - [level](Include/Common/level.md): 1 type, 0 functions
   - [level_actor](Include/Common/level_actor.md): 1 type, 0 functions
   - [level_goal](Include/Common/level_goal.md): 1 type, 0 functions
   - [level_input](Include/Common/level_input.md): 1 type, 0 functions
@@ -227,7 +226,7 @@
   - [texture](Include/Common/texture.md): 1 type, 0 functions
   - [texture_request](Include/Common/texture_request.md): 0 types, 2 functions
   - [timing_world](Include/Common/timing_world.md): 2 types, 0 functions
-  - [track_spline](Include/Common/track_spline.md): 10 types, 0 functions
+  - [track_spline](Include/Common/track_spline.md): 9 types, 0 functions
   - [track_transform_keys](Include/Common/track_transform_keys.md): 3 types, 0 functions
   - [trigger_and_float_value_operations](Include/Common/trigger_and_float_value_operations.md): 0 types, 1 function
   - [vector](Include/Common/vector.md): 1 type, 0 functions
@@ -236,7 +235,7 @@
   - [weapon_marker_and_profile_views](Include/Common/weapon_marker_and_profile_views.md): 4 types, 0 functions
   - [weapon_unlock_presets](Include/Common/weapon_unlock_presets.md): 2 types, 0 functions
   - [widget_tree](Include/Common/widget_tree.md): 11 types, 0 functions
-  - [world](Include/Common/world.md): 9 types, 0 functions
+  - [world](Include/Common/world.md): 8 types, 0 functions
   - [worldsortentry](Include/Common/worldsortentry.md): 5 types, 0 functions
 - Data
   - [g_unlockgatedlistscreen](Include/Data/g_unlockgatedlistscreen.md): 1 type, 0 functions
@@ -323,7 +322,7 @@
   - [optioneditstate](Include/Menu/optioneditstate.md): 3 types, 0 functions
   - [options_types](Include/Menu/options_types.md): 1 type, 0 functions
   - [pak_directory_views](Include/Menu/pak_directory_views.md): 1 type, 0 functions
-  - [pak_load](Include/Menu/pak_load.md): 1 type, 13 functions
+  - [pak_load](Include/Menu/pak_load.md): 0 types, 13 functions
   - [pak_preview_views](Include/Menu/pak_preview_views.md): 1 type, 0 functions
   - [pak_profile_prompt_views](Include/Menu/pak_profile_prompt_views.md): 6 types, 0 functions
   - [pak_prompt_lines](Include/Menu/pak_prompt_lines.md): 1 type, 0 functions
@@ -383,7 +382,7 @@
 - Resmgr
   - [resmgr_string_memory](Include/Resmgr/resmgr_string_memory.md): 1 type, 0 functions
 - Scene
-  - [scene_updateanddrawworld](Include/Scene/scene_updateanddrawworld.md): 6 types, 0 functions
+  - [scene_updateanddrawworld](Include/Scene/scene_updateanddrawworld.md): 5 types, 0 functions
   - [sceneprimaryactors](Include/Scene/sceneprimaryactors.md): 1 type, 0 functions
   - [simple_instance_record](Include/Scene/simple_instance_record.md): 1 type, 0 functions
 - Sched
@@ -505,7 +504,7 @@
   - [graphics_math](Source/Engine/graphics_math.md): 1 type, 109 functions
   - [gregion](Source/Engine/gregion.md): 1 type, 31 functions
   - [lighting](Source/Engine/lighting.md): 11 types, 11 functions
-  - [link](Source/Engine/link.md): 2 types, 5 functions
+  - [link](Source/Engine/link.md): 1 type, 5 functions
   - [lists](Source/Engine/lists.md): 0 types, 13 functions
   - [map](Source/Engine/map.md): 1 type, 2 functions
   - [mattable](Source/Engine/mattable.md): 1 type, 2 functions

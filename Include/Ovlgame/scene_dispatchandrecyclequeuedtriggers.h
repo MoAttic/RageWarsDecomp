@@ -3,7 +3,6 @@
 #include "types.h"
 #include "Common/runtime_declarations.h"
 #include "Common/trigger_and_float_value_operations.h"
-#include "Common/level.h"
 #include "Common/note_state.h"
 #include "Common/actor_definition.h"
 #include "Common/world.h"

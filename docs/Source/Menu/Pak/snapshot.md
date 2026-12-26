@@ -65,7 +65,7 @@ Parameters:
 ### pakPrompt_snapshotCheckstatusprompt
 
 ```c
-static __inline__ char *pakPrompt_snapshotCheckstatusprompt(s32 *channel);
+static __inline__ struct MenuBuildDefinition *pakPrompt_snapshotCheckstatusprompt(s32 *channel);
 ```
 
 Picks the dialog definition that names a controller port.
@@ -305,7 +305,7 @@ Returns: The menu's player, or null in scan mode.
 ### pakRecordChannelLabel_snapshotSavecontrollerrecord
 
 ```c
-static inline char *pakRecordChannelLabel_snapshotSavecontrollerrecord(s32 channel);
+static inline struct MenuBuildDefinition *pakRecordChannelLabel_snapshotSavecontrollerrecord(s32 channel);
 ```
 
 Picks the dialog definition that names a controller port.
@@ -345,7 +345,7 @@ Note: A failed free-page query or extension search returns 1 with no dialog and 
 ### pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord
 
 ```c
-static inline char *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void);
+static inline struct MenuBuildDefinition *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void);
 ```
 
 Supplies the EU and EU X builds dialog shown when a pak lacks room for a snapshot note.

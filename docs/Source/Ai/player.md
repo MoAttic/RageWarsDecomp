@@ -1023,19 +1023,19 @@ Returns: The index of the record.
 ### Playerai_FindPlayerByController
 
 ```c
-void *Playerai_FindPlayerByController(char *object, s32 controllerAddress);
+void *Playerai_FindPlayerByController(char *object, struct ControllerProfile *controller);
 ```
 
 Finds the player that owns a given controller.
 
 Behavior:
 
-- Compares each listed player's weaponAnimation pointer with the address.
+- Compares each listed player's controller with the given one.
 
 Parameters:
 
 - `object`: Round with the player list.
-- `controllerAddress`: Controller address to match.
+- `controller`: Controller to match.
 
 Returns: The player, or NULL.
 
@@ -1135,7 +1135,7 @@ Returns: The player, or NULL.
 void Playerai_ResetPlayerControllers(struct Context *object);
 ```
 
-Pointer hazard: Each player's weaponAnimation controller pointer is used without a NULL check.
+Pointer hazard: Each player's controller pointer is used without a NULL check.
 
 Stops all rumble on every player's controller.
 

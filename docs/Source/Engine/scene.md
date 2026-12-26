@@ -198,19 +198,19 @@ Note: When the special actor scan ends with fewer than ten found, a random frag 
 ### Scene_DispatchEnabledEntityTrigger
 
 ```c
-void Scene_DispatchEnabledEntityTrigger(Shared_World *world, Entity *entity);
+void Scene_DispatchEnabledEntityTrigger(Shared_World *world, Trigger *trigger);
 ```
 
-Dispatches an entity's trigger when the current level enables it.
+Dispatches a trigger when the current level enables it.
 
 Behavior:
 
-- Does nothing when the entity's bit in the level's trigger bit section is clear, or when the entity names a global flag byte that is set. Otherwise calls Link_DispatchTrigger.
+- Does nothing when the trigger's bit in the level's trigger bit section is clear, or when the trigger names a global flag byte that is set. Otherwise calls Link_DispatchTrigger.
 
 Parameters:
 
 - `world`: World that holds the bit sections and level.
-- `entity`: Entity with its bit index and global flag number.
+- `trigger`: Trigger with its bit index and global flag number.
 
 ### Engine_TestInstanceBit
 
@@ -903,7 +903,7 @@ Parameters:
 ### Scene_SetTriggerStateBit
 
 ```c
-void Scene_SetTriggerStateBit(void *world, void *trigger, s32 triggerIndex);
+void Scene_SetTriggerStateBit(void *world, Trigger *trigger, s32 triggerIndex);
 ```
 
 Sets or clears the current level's bit of a trigger.
@@ -921,14 +921,14 @@ Parameters:
 ### Scene_TestTriggerStateBit
 
 ```c
-s32 Scene_TestTriggerStateBit(Shared_World *world, WorldTrigger *trigger);
+s32 Scene_TestTriggerStateBit(Shared_World *world, Trigger *trigger);
 ```
 
 Tests the current level's bit of a trigger.
 
 Behavior:
 
-- Reads the bit at the trigger's visibility group in section 2.
+- Reads the bit at the trigger's bit index in section 2.
 
 Parameters:
 
@@ -1234,7 +1234,7 @@ Parameters:
 ### Scene_QueueTriggerTimer
 
 ```c
-s32 Scene_QueueTriggerTimer(Shared_World *world, WorldTrigger *trigger);
+s32 Scene_QueueTriggerTimer(Shared_World *world, Trigger *trigger);
 ```
 
 Puts a trigger on a timer node.

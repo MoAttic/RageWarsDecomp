@@ -89,18 +89,18 @@ Parameters:
 ### Link_DispatchTriggerExit
 
 ```c
-void Link_DispatchTriggerExit(WorldTrigger *trigger);
+void Link_DispatchTriggerExit(Trigger *trigger);
 ```
 
 Marks a trigger entered and runs its enter or exit handler.
 
 Behavior:
 
-- Sets flag 0x20 on the trigger. When its table byte (active) is 1, dispatches a stack copy with entry (mode) 2 and sound byte (state) 0.
+- Sets flag 0x20 on the trigger. When its table byte is 1, dispatches a stack copy with entry 2 and sound byte 0.
 
 Parameters:
 
-- `trigger`: Trigger record, viewed as a WorldTrigger.
+- `trigger`: Trigger record.
 
 ### Link_ClearActorFlagMask
 
@@ -223,7 +223,7 @@ Parameters:
 ### Link_PlayTriggerSoundCallback
 
 ```c
-void Link_PlayTriggerSoundCallback(int platform, int triggerEvent, LinkTriggerRecord *trigger);
+void Link_PlayTriggerSoundCallback(int platform, int triggerEvent, Trigger *trigger);
 ```
 
 Trigger callback that plays the trigger's flat sound.
@@ -241,7 +241,7 @@ Parameters:
 ### Link_SelectTriggerMusic
 
 ```c
-void Link_SelectTriggerMusic(struct LinkTriggerRecord *trigger);
+void Link_SelectTriggerMusic(Trigger *trigger);
 ```
 
 Secondary trigger callback that toggles music from the trigger.
@@ -257,7 +257,7 @@ Parameters:
 ### Link_PlayTriggerSound
 
 ```c
-void Link_PlayTriggerSound(LinkTriggerRecord *trigger);
+void Link_PlayTriggerSound(Trigger *trigger);
 ```
 
 Secondary trigger callback that plays the trigger's flat sound.
@@ -273,7 +273,7 @@ Parameters:
 ### Link_SetTriggerTrackCallback
 
 ```c
-void Link_SetTriggerTrackCallback(int platform, int triggerEvent, struct LinkTriggerRecord *trigger);
+void Link_SetTriggerTrackCallback(int platform, int triggerEvent, Trigger *trigger);
 ```
 
 Trigger callback that starts a sound track with periodic playback.
@@ -291,7 +291,7 @@ Parameters:
 ### Link_SetTriggerTrack
 
 ```c
-void Link_SetTriggerTrack(struct LinkTriggerRecord *trigger);
+void Link_SetTriggerTrack(Trigger *trigger);
 ```
 
 Secondary trigger callback that starts a sound track with periodic playback.

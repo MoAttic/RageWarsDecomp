@@ -32,18 +32,6 @@ Behavior:
 
 - Floor lookups read the polygon records of the model through this table.
 
-### struct Entity
-
-```c
-struct Entity
-```
-
-A 20 byte load time trigger record, laid out like Trigger with its last byte in use.
-
-Behavior:
-
-- Scene_DispatchEnabledEntityTrigger reads its level bit index and global flag number.
-
 ### struct GridAxisSection
 
 ```c

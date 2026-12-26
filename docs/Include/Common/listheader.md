@@ -62,11 +62,11 @@ Behavior:
 struct Trigger
 ```
 
-No docblock yet.
+The 20 byte trigger record of a level, also the record a solid face is stored in.
 
 Behavior:
 
-- Trigger record holding a mask, the actor, track argument, action and owner, a flag word with message state, and sound, table and entry bytes.
+- Holds a mask, the actor, track argument, action and owner, a word with the message state and kind, and the sound, table, entry and level bit bytes.
 
 ## Functions
 
@@ -77,5 +77,5 @@ None.
 ## Related
 
 - Uses: [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [types](../types.md)
-- Used By: [actionai](../../Source/Ai/Devices/actionai.md), [actionhit](../../Source/Ai/Devices/actionhit.md), [devicecallback](../../Source/Ai/Devices/devicecallback.md), [Source/Ai/Devices/movingai](../../Source/Ai/Devices/movingai.md), [portal](../../Source/Ai/Nav/portal.md), [engine_link_unit_scale_floats](../../Source/Data/Engine/engine_link_unit_scale_floats.md), [g_miniguntext_words](../../Source/Data/Engine/g_miniguntext_words.md), [link](../../Source/Engine/link.md)
+- Used By: [actionai](../../Source/Ai/Devices/actionai.md), [actionhit](../../Source/Ai/Devices/actionhit.md), [devicecallback](../../Source/Ai/Devices/devicecallback.md), [Source/Ai/Devices/movingai](../../Source/Ai/Devices/movingai.md), [portal](../../Source/Ai/Nav/portal.md), [engine_link_unit_scale_floats](../../Source/Data/Engine/engine_link_unit_scale_floats.md), [g_miniguntext_words](../../Source/Data/Engine/g_miniguntext_words.md), [link](../../Source/Engine/link.md), [track](../../Source/Menu/track.md), [track_angles](../../Source/Menu/track_angles.md)
 - Related Blobs: none

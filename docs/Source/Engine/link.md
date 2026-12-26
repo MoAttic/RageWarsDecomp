@@ -20,18 +20,6 @@ Behavior:
 
 - Holds the vertices whose colors the light animation pulses and whose base colors are saved for it.
 
-### struct LinkTriggerRecord
-
-```c
-struct LinkTriggerRecord
-```
-
-Trigger record as the sound triggers read it.
-
-Behavior:
-
-- Skips a six byte header and holds the sound id, or the track or music resource id in the same field.
-
 ## Functions
 
 ### Link_GetLightAnimationOffset

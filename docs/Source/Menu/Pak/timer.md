@@ -31,7 +31,7 @@ Parameters:
 ### pakPrompt_timerCancelpendingoperation
 
 ```c
-static __inline__ void *pakPrompt_timerCancelpendingoperation(s32 *channel);
+static __inline__ struct MenuBuildDefinition *pakPrompt_timerCancelpendingoperation(s32 *channel);
 ```
 
 Selects the prompt text that names a controller port.
@@ -505,7 +505,7 @@ Returns: 1 when a note matches, otherwise 0.
 ### Timer_GetPromptByKind
 
 ```c
-char *Timer_GetPromptByKind(int promptOwner, int kind);
+struct MenuBuildDefinition *Timer_GetPromptByKind(int promptOwner, int kind);
 ```
 
 Gives the prompt text that names a controller port.
@@ -541,7 +541,7 @@ Parameters:
 ### Pak_GetChannelPrompt_timerGetprompttext
 
 ```c
-static inline char *Pak_GetChannelPrompt_timerGetprompttext(s32 channel);
+static inline struct MenuBuildDefinition *Pak_GetChannelPrompt_timerGetprompttext(s32 channel);
 ```
 
 Selects the prompt text that names a controller port.
@@ -559,7 +559,7 @@ Returns: g_pakControllerPortPrompts entry 1, 2 or 3 for that port, otherwise ent
 ### Timer_GetPromptText
 
 ```c
-char *Timer_GetPromptText(struct Shared_PakMenu *menu);
+struct MenuBuildDefinition *Timer_GetPromptText(struct Shared_PakMenu *menu);
 ```
 
 Picks the prompt text that belongs to the active pak menu mode.

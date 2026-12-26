@@ -204,7 +204,7 @@ Parameters:
 ### Menu_InitializeMenu
 
 ```c
-void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefinition *definition, s32 openMode, s32 player, struct ControllerProfile *input, s32 extraArgument, MessageList *owner);
+void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefinition *definition, s32 openMode, struct Player *player, struct ControllerProfile *input, void *extraArgument, MessageList *owner);
 ```
 
 Builds a menu in a preallocated block from its definition.
@@ -219,7 +219,7 @@ Parameters:
 - `allocation`: Cache node of the block, kept so the menu can be released.
 - `definition`: Menu definition; MUST NOT be null and SHOULD outlive the menu.
 - `openMode`: Value stored in openMode; menu creators use it to record the dialog to reopen.
-- `player`: Player index stored on the menu.
+- `player`: Player stored on the menu.
 - `input`: Controller profile that drives the menu. MUST NOT be null; its button words are cleared.
 - `extraArgument`: Value stored in extraArgument.
 - `owner`: Message list of the camera that shows the menu; MUST NOT be null.
@@ -626,7 +626,7 @@ Parameters:
 ### Menu_OpenDialog
 
 ```c
-MenuBuildState *Menu_OpenDialog(void *parent, MenuBuildDefinition *list, s32 player, s32 controller, s32 d);
+MenuBuildState *Menu_OpenDialog(void *parent, MenuBuildDefinition *list, struct Player *player, struct ControllerProfile *controller, void *extraArgument);
 ```
 
 Creates a menu from a definition and adds it to a message list.
@@ -639,9 +639,9 @@ Parameters:
 
 - `parent`: Message list that receives the menu; MUST NOT be null.
 - `list`: Menu definition; MUST NOT be null.
-- `player`: Player index stored on the menu.
+- `player`: Player stored on the menu.
 - `controller`: Address of the controller profile that drives the menu.
-- `d`: Stored as the menu's extraArgument.
+- `extraArgument`: Stored on the menu.
 
 Returns: The new menu, or null when the allocation fails.
 

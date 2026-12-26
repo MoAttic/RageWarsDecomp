@@ -30,6 +30,6 @@ Returns: 0.
 
 ## Related
 
-- Uses: [Include/Common/level](../../Include/Common/level.md)
+- Uses: none
 - Used By: none
 - Related Blobs: none

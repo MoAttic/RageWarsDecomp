@@ -20,18 +20,6 @@ Behavior:
 
 - Timed track item event with the event time, the side it applies to and an item index.
 
-### struct TriggerStateBitDescriptor
-
-```c
-struct TriggerStateBitDescriptor
-```
-
-No docblock yet.
-
-Behavior:
-
-- Trigger descriptor with flags, kind, subkind and the index of the persistent trigger state bit.
-
 ### struct TrackOverlayNamedEntry
 
 ```c

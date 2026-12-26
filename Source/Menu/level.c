@@ -1,6 +1,6 @@
 #include "Menu/menu.h"
 #include "Menu/menu_address_symbols.h"
-#include "Common/level.h"
+#include "Common/world.h"
 
 #if defined(VERSION_US_REV1)
 

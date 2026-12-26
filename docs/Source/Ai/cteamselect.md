@@ -139,7 +139,7 @@ Converts the analog stick position into one of eight wheel directions.
 
 Behavior:
 
-- Reads x and y through controller698. A squared magnitude below 3600 is dead zone. When both axes are nonzero and their magnitudes differ by less than 46 the result is a diagonal; otherwise the larger axis wins.
+- Reads x and y through the controller record. A squared magnitude below 3600 is dead zone. When both axes are nonzero and their magnitudes differ by less than 46 the result is a diagonal; otherwise the larger axis wins.
 
 Parameters:
 

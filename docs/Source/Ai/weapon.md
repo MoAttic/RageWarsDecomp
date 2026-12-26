@@ -373,7 +373,7 @@ Advances the weapon spin, drives the controller record's spin rate and resolves 
 
 Behavior:
 
-- Adds twice spin times frame time to spinStep and writes a rate proportional to the spin magnitude, or a clamp value past the limit, to the owner's controller698 record. With triggerMode set, sets mode 2 and tries the firing state; on success sets mode 1 and stops the secondary sound.
+- Adds twice spin times frame time to spinStep and writes a rate proportional to the spin magnitude, or a clamp value past the limit, to the owner's controller record. With triggerMode set, sets mode 2 and tries the firing state; on success sets mode 1 and stops the secondary sound.
 
 Parameters:
 
@@ -600,7 +600,7 @@ Eases the weapon spin toward its variant's target and drives the controller reco
 
 Behavior:
 
-- Variant 5 eases spin toward g_weaponEasedSpinSpinTarget times its scale, others toward 0, at rate 0.4. Writes a rate proportional to the spin magnitude, or a clamp value past the limit, to the owner's controller698 record.
+- Variant 5 eases spin toward g_weaponEasedSpinSpinTarget times its scale, others toward 0, at rate 0.4. Writes a rate proportional to the spin magnitude, or a clamp value past the limit, to the owner's controller record.
 
 Parameters:
 
