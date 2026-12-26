@@ -31,7 +31,6 @@ typedef struct ControllerButtonHistory {
 struct ControllerProfile {
     s32 connected; /* 0x00 */
     s8 port; /* 0x04 */
-    u8 padding005[3];
     s32 spatialX; /* 0x08: rumble listener position, as raw float bits */
     s32 spatialY;
     s32 spatialZ;

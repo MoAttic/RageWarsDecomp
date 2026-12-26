@@ -53,7 +53,6 @@ typedef struct ArchiveFontRecord {
     s16 lineHeight;
     s16 bitmapCount;
     s16 letterSpacing;
-    s16 reservedAfterSpacing;
     s32 glyphTableOffset;
     s32 bitmapSizesOffset;
     s32 reservedTrailer;

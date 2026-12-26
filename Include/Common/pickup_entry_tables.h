@@ -105,7 +105,6 @@ typedef struct HealthPickupDefinition {
     s16 id;
     s16 sound;
     s16 callback;
-    s16 reservedA;
     s32 amount;
     s32 limit;
     s32 (*apply)(void *actor, struct HealthPickupDefinition *definition);
@@ -130,7 +129,6 @@ typedef struct TargetedPickupDefinition {
     s16 id;
     s16 sound;
     s16 callback;
-    s16 reservedA;
     s32 (*apply)(void *actor, struct TargetedPickupDefinition *definition, s32 target);
 } TargetedPickupDefinition;
 
@@ -144,7 +142,6 @@ typedef struct PickupCallbackDefinition {
     s16 id;
     s16 sound;
     s16 callback;
-    s16 reservedA;
     s32 (*apply)(void *actor, struct PickupCallbackDefinition *definition);
 } PickupCallbackDefinition;
 

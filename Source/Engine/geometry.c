@@ -3538,7 +3538,7 @@ unsigned char g_materialIntensityMaskTexture[256] = {
 EngineGeometryState g_geometryPreviousModePresetBlock = {
     0xFFFFFFFF, -1, 1, 1, 1, 1, 1, 1, 1, 0x00010000, 0xC4000000, 0xC8000000, 0,
     { 255.0f, 255.0f, 255.0f, 255.0f, 255.0f },
-    { 0, 0, 0, 0 }, 0, 0, { 0, 0 }
+    { 0, 0, 0, 0 }, 0, 0
 };
 #endif
 

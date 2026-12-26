@@ -42,7 +42,7 @@ No docblock yet.
 
 Behavior:
 
-- The 0xCAC-byte game settings record that holds option bytes, unlocked levels, multiplayer rules, eight player slots and match counters.
+- The 0x688-byte game settings record that holds option bytes, unlocked levels, multiplayer rules, eight player slots and match counters.
 
 ## Functions
 

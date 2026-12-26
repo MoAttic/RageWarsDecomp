@@ -29,7 +29,6 @@ typedef struct SceneVisibilitySettings {
     u32 mask;
     u8 autoSlopePitch;
     u8 controllerMode;
-    u8 gammaAlignmentPadding[2];
     u32 lightingGamma;
     u16 packedOptions;
     u8 hudFade;
@@ -48,7 +47,6 @@ struct Shared_Game {
     u32 sceneMask; /* 0x08: bits tested against each actor definition */
     u8 autoSlopePitch;
     u8 controllerMode;
-    u8 gammaAlignmentPadding[2];
     u32 lightingGamma; /* 0x10 */
     u16 packedOptions; /* 0x14 */
     u8 hudFade;
@@ -77,13 +75,6 @@ struct Shared_Game {
             Shared_PlayerSettingsRecord defaults; /* +0x3A: the record a new player starts from */
             u8 firstPlayerCountersAndWeapons[0x148 - 0xD0];
             Shared_GameSlot slots[8];
-            u8 reservedBytes[0x34];
-            s32 fragTagEnabled;
-            u8 reservedBytes1[0x40];
-            s32 split;
-            u32 reservedElements[3];
-            s32 humanWon;
-            s32 threePlayerLayout;
         };
         struct {
             u8 padBeforePlayerSettings[0xB0];
@@ -99,7 +90,8 @@ struct Shared_Game {
             CGameStatus counters; /* +0x5D8 */
         };
     };
-    /* origin/legacy shared/game.h retains the complete 0xCAC-byte game record. */
+    /* No field lives here: other globals start at +0x690. The 0xCAC stride stays because
+     * Player_UpdatePlayerCamera reads (game - 1)->flags. */
     u8 padToRecordEnd[0xCAC - 0x688];
 };
 extern struct Shared_Game g_gameSettings;

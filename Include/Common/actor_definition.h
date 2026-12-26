@@ -16,7 +16,6 @@ typedef struct ActorDefinitionHeader {
     s8 second;
     u8 pad11;
     s8 send;
-    u8 pad13;
     s32 flags;
 } ActorDefinitionHeader;
 

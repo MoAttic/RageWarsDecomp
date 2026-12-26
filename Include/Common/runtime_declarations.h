@@ -2781,7 +2781,6 @@ struct Attachment {
     u16 type;
     char pad4[4];
     Triple offset;
-    char pad14[0];
     ResourceManagerState params;
 };
 struct SceneFrameItemBank;
@@ -2874,7 +2873,6 @@ struct Dest {
     s8 state;
     s8 old_state;
     s8 requestedState; /* 0x36 */
-    char pad37;
     u32 old_entry_flags;
     u32 entry_flags;
     s32 stateTimer; /* 0x40 */
@@ -2902,12 +2900,10 @@ struct Dest {
     s8 state_result;
     u8 count;
     s8 secondaryLevel; /* 0xCC */
-    u8 padCD[3];
     s32 clearedAfterLevels, reservedWordBeforeTail;
     u8 padBeforeSound[0x24];
     struct CLoopingSoundData_t *sound; /* 0xFC */
     u8 pending; /* 0x100 */
-    u8 pad101;
     s16 channel; /* 0x102 */
     u8 pad104[4];
     void *enter; /* 0x108 */
@@ -3636,7 +3632,6 @@ struct TextBoundsHandlers {
 struct TextBoundsText {
     s32 value;
     s16 mode;
-    s16 reserved;
     s32 flags;
     s16 x; /* 0x0C */
     s16 y; /* 0x0E */

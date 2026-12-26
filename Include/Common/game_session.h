@@ -19,7 +19,6 @@ struct GameSession {
     Shared_World world; /* +0x3C8; probe 20261019T014445806769Z call boundary */
     Hud hud; /* +0x1BCF8; probe 20261019T014445806769Z call boundary */
     CPlayerPool menu[1]; /* +0x25580, Player_ResetMenuPool_GameSession */
-    u8 reservedAfterMenu[4];
     /* g_matchEndingTeamWheelClose is this session's match state at +0x25B5C. Its
      * messages overlap the screen-message owner, and its settings overlap
      * local/arena. The pause word belongs to clockPaused only. */
@@ -37,7 +36,6 @@ struct GameSession {
             s32 target;
             u8 fastFade; /* +0x26DC0: SetN64_UpdateFadeTransition steps the fade by 0.5 instead of 0.1 */
             u8 phase; /* +0x26DC1: fade phase: 0 idle, 1 fading in, 2 fading out */
-            u8 reservedAfterPhase[2];
             f32 timer;
             s32 enabled;
             s32 reservedTransitionState;

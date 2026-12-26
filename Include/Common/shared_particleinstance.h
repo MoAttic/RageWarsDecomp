@@ -102,7 +102,6 @@ struct Shared_ParticleDesc {
     s16 steeringAngleLimit; /* 0x0E: signed ballistic steering limit */
     s16 playerContactRadius;
     u8 playerMask;
-    char pad13;
     s32 renderModel;
     struct Shared_ParticleEvents *events;
     struct CharacterScreenCell *offset;

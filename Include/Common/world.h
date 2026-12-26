@@ -225,7 +225,6 @@ typedef struct Shared_World {
     struct EffectSystem particles; /* +0x1B08, extent 0xFC6C */
     u8 unknownAfterParticles[4];
     EffectSlotPool effectSlots;
-    u8 reservedBytes9[4];
     struct CAnimPool sceneEffects; /* +0x15388, extent 0x5F28 */
     struct CROMLevel_t *levelInfo; /* 0x1B2B0 */
     s16 lightDirection[3]; /* +0x1B2B4: normalized by Scene_LoadSceneLight */

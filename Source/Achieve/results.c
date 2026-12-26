@@ -72,7 +72,7 @@ s32 Achieve_CreateResultsScreen(MenuWidget *menu) {
     game = &g_gameSettings;
     switch (game->controllerMode) {
     case 1:
-        if (game->humanWon == 1) {
+        if (game->counters.humanWon == 1) {
             Achieve_MarkLevelPlayed(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->player);
             ((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->rows[0].model = -1;
             if (g_currentStagePreset->recorded != 0) {
@@ -178,7 +178,7 @@ completion_reward_done:
         }
         break;
     case 4:
-        if (game->humanWon == 1) {
+        if (game->counters.humanWon == 1) {
             Achieve_MarkLevelPlayed(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->player);
             if (g_selectedLevelId == 35) {
                 item = Node_FindWidgetByResourceId(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->window, 639 + PREVIEW_ID_SHIFT);

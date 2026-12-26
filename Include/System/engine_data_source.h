@@ -107,7 +107,6 @@ typedef struct EngineGeometryState {
     u8 primitiveColorOverride[4];
     u8 primitiveAlphaOverrideEnabled;
     u8 primitiveAlphaOverride;
-    u8 alignmentPad[2];
 } EngineGeometryState;
 
 /**

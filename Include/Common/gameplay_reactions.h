@@ -55,7 +55,6 @@ struct Shared_ReactionActor {
             char pad1[3];
             /** Model index, which names the projectile type of an effect. */
             u16 type;
-            char pad6[2];
         };
         /** The classifying bytes as one record. */
         Shared_ReactionObjectKind objectKind;

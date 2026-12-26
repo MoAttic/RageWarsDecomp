@@ -485,7 +485,7 @@ void Player_UpdateRunEndPlayer(struct Player *player)
                 player->countdown--;
             }
             if (player->countdown == 0) {
-                g_playerViewRenderContext.game.humanWon = 0;
+                g_playerViewRenderContext.game.counters.humanWon = 0;
                 Playerai_EndRound(&g_playerViewRenderContext);
             }
         }

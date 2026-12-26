@@ -19,7 +19,6 @@ struct MenuListWidget {
     s16 widgetKind;
     s32 words_10[2];
     s16 itemExtent;
-    s16 reservedWord;
     s32 words_1C[4];
     s32 fields_2C[5];
     s32 reservedWord1;
@@ -58,7 +57,6 @@ struct MenuSliderWidget {
     s16 widgetKind;
     s32 words_10[2];
     s16 itemExtent;
-    s16 reservedWord2;
     s32 words_1C[4];
     s32 fields_2C[5];
     s32 reservedWord3;

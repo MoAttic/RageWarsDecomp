@@ -186,7 +186,6 @@ struct Player {
             u8 playerId; /* 0x03 */
             /** Model index of the body actor. @behavior MUST select the model in the level table. */
             s16 modelIndex; /* 0x04 */
-            u8 pad6[2];
             /** World position of the body. @behavior Movement MUST update it. */
             CVector3 pos; /* 0x08 */
             /** Ground polygon under the player. @behavior MAY be null. */

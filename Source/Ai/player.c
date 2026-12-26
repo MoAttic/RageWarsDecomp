@@ -2578,7 +2578,7 @@ block_25:
             player->stick *= g_playerClimbSpeedDamping;
             player->lateralSpeed *= g_playerClimbSpeedDamping;
             game = &g_gameSettings;
-            if ((game->local != 0) && ((player->profile->bonus != 1) || (game->fragTagEnabled == 0))) {
+            if ((game->local != 0) && ((player->profile->bonus != 1) || (game->counters.m_bFragTagOn == 0))) {
                 surfaceFlagsOrActorKind = player->movementFlags;
                 if (surfaceFlagsOrActorKind & 0x200) {
                     SoundElement_PlaySoundAtPosition(g_playerClimbStepSound, body->pos, 0, -1);
@@ -5187,7 +5187,7 @@ void Playerai_UpdateCharacterModel(void *actor) {
     base = &g_gameSettings;
     if (base->local == 0) {
         modelKind = 102;
-    } else if (base->fragTagEnabled != 0 && ((Player *)actor)->profile->bonus != 0) {
+    } else if (base->counters.m_bFragTagOn != 0 && ((Player *)actor)->profile->bonus != 0) {
         modelKind = g_fragTagModelId;
     } else {
         modelKind = g_characterModelIds[((LevelActor *)actor)->definition->character];

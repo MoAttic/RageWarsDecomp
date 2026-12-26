@@ -95,7 +95,6 @@ typedef struct RenderState {
     s32 target;
     u8 fastFade;
     u8 phase;
-    u8 reservedAfterPhase[2];
     f32 timer;
     s32 enabled, reservedTransitionState, transitionBlocked, clockPaused;
 } RenderState;

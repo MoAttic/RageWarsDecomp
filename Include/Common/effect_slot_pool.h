@@ -15,7 +15,6 @@ struct EffectSlot {
     s8 active;
     char pad1[3];
     s16 model;
-    char pad6[2];
     CVector3 position;
     struct Node75 *owner;
     struct ActorDefinitionHeader *definition;

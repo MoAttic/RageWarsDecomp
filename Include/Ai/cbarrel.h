@@ -66,7 +66,6 @@ typedef struct Tracker {
     u16 routeStart;
     /** Destination point of the route. @behavior Route updates MAY change it. */
     u16 routeDestination;
-    u8 padBeforeHomeYaw[2];
     /** Heading to return to. @behavior The home goal MUST turn toward it. */
     f32 homeYaw; /* 0x9C */
     /** Base position of the motion. @behavior Aiming MUST NOT change it. */

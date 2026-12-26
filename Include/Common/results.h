@@ -27,7 +27,6 @@ struct SceneEffect {
     struct SceneEffect *previous; /* +0x2E8 */
     struct SceneEffect *next; /* +0x2EC */
     s32 *ref; /* +0x2F0 */
-    u8 unknown2F4[4];
 };
 
 /**

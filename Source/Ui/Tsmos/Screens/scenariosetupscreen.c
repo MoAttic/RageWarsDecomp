@@ -1267,7 +1267,7 @@ s32 ScenarioSetup_OpenResultsScreen(void *root) {
         g_matchResultBadgeScreen->mode = 0;
         break;
     case 2:
-        if (game->humanWon == 1) {
+        if (game->counters.humanWon == 1) {
             g_matchResultBadgeScreen->mode = 0;
             Frontend_AwardResultMilestones();
             config = game->playerSettings;

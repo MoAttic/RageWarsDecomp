@@ -216,7 +216,7 @@ s32 Pickup_ApplyWeaponPickup(Player *player, MultiChannelItemEffect *pickup)
         changed = Player_AddAmmo(player, pickup->effect.argument, pickup->third);
         if (!changed) {
             Shared_Game *game = &g_gameSettings;
-            if (!(game->local && player->profile->bonus && game->fragTagEnabled)) return 0;
+            if (!(game->local && player->profile->bonus && game->counters.m_bFragTagOn)) return 0;
         }
     }
     if (g_frontendScreenStatus.settings.local) { if (!(((WeaponInfo *)g_weaponInfoByType[pickup->effect.index])->flags & 8)) return 0; }

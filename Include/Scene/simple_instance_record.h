@@ -16,6 +16,5 @@ typedef struct CROMSimpleInstance {
     u16 id;
     u16 variation;
     s8 rotY;
-    u8 pad;
 } CROMSimpleInstance;
 #endif

@@ -1119,7 +1119,7 @@ void Player_ResetPlayerWeapons(struct Player *player) {
     }
     game = &g_gameSettings;
     if (game->local == 1 && player->definition != 0) {
-        if (game->fragTagEnabled == 0 || player->profile->bonus == 0) {
+        if (game->counters.m_bFragTagOn == 0 || player->profile->bonus == 0) {
             for (j = 1; j < 22; j++) {
                 player->actions[j][0] = 0;
                 player->actions[j][1] = -1;

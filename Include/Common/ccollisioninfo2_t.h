@@ -10,7 +10,6 @@ typedef struct CCollisionInfo2_t {
     s8 InstanceBehavior;
     s8 WallBehavior;
     s8 GroundBehavior;
-    u8 unusedpad;
     f32 GravityAcceleration;
     f32 BounceReturnEnergy;
     f32 GroundFriction;
