@@ -10,6 +10,13 @@ Hand authored findings of the reverse engineering work.
 
 - [CollisionPolygonStructLayout](CollisionPolygonStructLayout): `CollisionBuildTriangle` and `Node75` stride and offset divergence under 64 bit pointers.
 
+## Menu motion
+
+- [UiTransitionsSpec](UiTransitionsSpec): entry, exit and rest behaviour of every menu screen.
+- [UiTransitionsElements](UiTransitionsElements): element appearance order and motion curves.
+- [UiTransitionsStationary](UiTransitionsStationary): refresh band, flicker, scanlines and pulses.
+- [UiTransitionsAlgorithms](UiTransitionsAlgorithms): C code for each motion.
+
 ## Pointer width hazards
 
 - [PointerWidthHazards](PointerWidthHazards): the full catalog, with the pattern groups and the entry fields.

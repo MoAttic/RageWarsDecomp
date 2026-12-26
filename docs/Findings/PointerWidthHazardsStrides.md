@@ -1,5 +1,5 @@
 <!-- cakeunbake:nav:begin -->
-[Prev](PointerWidthHazardsOverlaysTwo.md) | [Up](../Home.md) | Next
+[Prev](PointerWidthHazardsOverlaysTwo.md) | [Up](../Home.md) | [Next](UiTransitionsAlgorithms.md)
 <!-- cakeunbake:nav:end -->
 
 # Fixed strides and record sizes
