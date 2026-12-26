@@ -39,6 +39,15 @@ make check
 `make check` extracts the dumps into `asm/<version>/`, builds all five versions, and checks each
 output against its configured SHA-1.
 
+## Gate
+
+```sh
+sh ci/gate.sh
+```
+
+The full gate before a send. It runs the lint, the generated page check and the wiki rules first, then
+`make check` and the unit tests, so a change the cheap checks refuse ends before a ROM build.
+
 ## Report
 
 ```sh
