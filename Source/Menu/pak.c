@@ -1,6 +1,5 @@
 #include "Control/control.h"
 #include "Menu/menu_box.h"
-#include "Menu/pak_records.h"
 #include "Render/setn64_updatefadetransition.h"
 #include "Menu/Pak/menu_measuremenutext_symbols.h"
 #include "Menu/menu_drawanimatedmenusprite.h"

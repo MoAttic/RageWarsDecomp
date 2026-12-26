@@ -1,6 +1,5 @@
 #ifndef MENU_PAK_PROFILE_H
 #define MENU_PAK_PROFILE_H
-#include "Menu/pak_records.h"
 #include "types.h"
 #include "Frontend/frontend_address_symbols.h"
 #include "Menu/menu_item_views.h"

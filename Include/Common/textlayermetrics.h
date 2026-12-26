@@ -13,8 +13,6 @@ extern const char g_playerMenuValueFormat[];
 struct CMenu_t;
 typedef struct CMenu_t Node_Pak_CountLiveNodes;
 
-struct EntryPakCreateMenuFromParameters;
-
 struct StyledMenuTextPanel;
 typedef struct StyledMenuTextPanel StyledMenuTextPanel;
 

@@ -28,7 +28,6 @@
 #include "../../../Sdk/Include/Pfs/PLAYER_CONFIGUREANDPROBECONTROLLERPAK.H"
 #include "Menu/menu_event_handlers.h"
 #include "Menu/Pak/pak_menu_entries.h"
-#include "Menu/pak_records.h"
 #include "Ovlgame/menu_handlesessionoptionpage.h"
 
 /* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
