@@ -332,7 +332,7 @@ void Menu_SetFadeMeterDirection(struct Meter *timer, s32 mode) {
  * (rising) or 0 (falling), sets done, activates controller handling and still moves amount.
  */
 s32 Menu_AdvanceFadeMeter(struct Meter *meter, s32 step) {
-    struct ResourceSmpFlickerCreateFlickerWidget *bar;
+    struct MenuWidget *bar;
     s32 level;
     f32 value;
 
@@ -346,9 +346,9 @@ s32 Menu_AdvanceFadeMeter(struct Meter *meter, s32 step) {
                 } else {
                     level = (s32)(value - *(&k_menuFadeInConstants + 1)) | 0x80000000U;
                 }
-                bar->value = level;
+                bar->alpha = level;
             } else {
-                meter->bar->value = 0xFF;
+                meter->bar->alpha = 0xFF;
                 meter->done = 1;
                 Tsmos_ActivateControllerState();
             }
@@ -362,9 +362,9 @@ s32 Menu_AdvanceFadeMeter(struct Meter *meter, s32 step) {
                 } else {
                     level = (s32)(value - *(&k_menuFadeOutConstants + 1)) | 0x80000000U;
                 }
-                bar->value = level;
+                bar->alpha = level;
             } else {
-                meter->bar->value = 0;
+                meter->bar->alpha = 0;
                 meter->done = 1;
                 Tsmos_ActivateControllerState();
             }

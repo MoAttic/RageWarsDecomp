@@ -152,7 +152,6 @@ struct CacheEntry;
 struct Clip;
 struct EffectSlot;
 struct MenuWidget;
-struct ListScreenItem;
 struct MenuWidget;
 struct ControllerProfile;
 struct Record;
@@ -2408,9 +2407,6 @@ struct TrackOpacityKey;
 typedef struct TrackOpacityKey TrackOpacityKey;
 
 
-struct ListScreenItem;
-typedef struct ListScreenItem ListScreenItem;
-
 struct ListScreenModel;
 typedef struct ListScreenModel ListScreenModel;
 
@@ -2437,8 +2433,6 @@ typedef struct PickupGoalAvailabilityNode PickupGoalAvailabilityNode;
 
 struct ObjectItemsDrawActorWithRedMenuEffect;
 
-struct OptionsOpenItem;
-typedef struct OptionsOpenItem OptionsOpenItem;
 
 struct OptionsOpenScreen;
 typedef struct OptionsOpenScreen OptionsOpenScreen;
@@ -3058,18 +3052,6 @@ struct TrackOpacityKey {
     f32 value;
     f32 time;
 };
-struct ListScreenItem;
-/**
- * @behavior Partial list screen widget view that exposes its alpha, X position and width.
- */
-struct ListScreenItem {
-    char pad0[0x10];
-    u8 alpha;
-    char pad11[3];
-    s16 x;
-    char pad16[2];
-    s16 width;
-};
 struct ListScreenModel;
 /**
  * @behavior Opaque 192-byte model slot of the list screen.
@@ -3086,27 +3068,27 @@ struct ListScreenScreen {
     char pad4[0x8 - 0x4];
     ListScreenModel models[5];
     s32 list;
-    struct ListScreenItem *left;
+    struct MenuWidget *left;
     s32 leftCount;
-    struct ListScreenItem *right;
+    struct MenuWidget *right;
     s32 rightCount;
     s32 reservedWord;
     s32 countdown;
     s32 text3E4;
-    struct ListScreenItem *reservedPointer;
-    struct ListScreenItem *label;
-    struct ListScreenItem *reservedPointer1;
+    struct MenuWidget *reservedPointer;
+    struct MenuWidget *label;
+    struct MenuWidget *reservedPointer1;
     char text[0x434 - 0x3F4];
     s32 category;
     s32 selection;
-    struct ListScreenItem *item;
-    struct ListScreenItem *reservedPointer2;
-    struct ListScreenItem *reservedPointer3;
-    struct ListScreenItem *reservedPointer4;
-    struct ListScreenItem *reservedPointer5;
-    struct ListScreenItem *reservedPointer6;
-    struct ListScreenItem *reservedPointer7;
-    struct ListScreenItem *reservedPointer8;
+    struct MenuWidget *item;
+    struct MenuWidget *reservedPointer2;
+    struct MenuWidget *reservedPointer3;
+    struct MenuWidget *reservedPointer4;
+    struct MenuWidget *reservedPointer5;
+    struct MenuWidget *reservedPointer6;
+    struct MenuWidget *reservedPointer7;
+    struct MenuWidget *reservedPointer8;
     s32 reservedWord1;
     s32 reservedWord2;
     s32 reservedWord3;
@@ -3176,15 +3158,6 @@ struct PickupGoalAvailabilityNode {
 };
 
 struct ObjectItemsDrawActorWithRedMenuEffect;
-struct OptionsOpenItem;
-/**
- * @behavior Partial options menu item view that exposes its color halfword at offset 0x1A.
- */
-struct OptionsOpenItem {
-    char pad0[0x1A];
-    s16 color;
-};
-struct OptionsOpenItem;
 struct OptionsOpenScreen;
 /**
  * @behavior State of the options open screen that holds the title, list, window, four buttons, cursor item, mode and open and full flags.
@@ -3195,7 +3168,7 @@ struct OptionsOpenScreen {
     void *window;
     void *buttons[4];
     char pad1C[0x20 - 0x1C];
-    struct OptionsOpenItem *cursor;
+    struct MenuWidget *cursor;
     char pad24[0x28 - 0x24];
     s32 length;
     s32 mode;

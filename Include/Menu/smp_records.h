@@ -34,17 +34,6 @@ struct StateBlock {
 
 typedef struct StateBlock StateBlock;
 
-/**
- * Partial view of a flicker resource with its value byte at offset 0x10 and frame at 0x2C.
- * @behavior Gives flicker creation the value and frame that it copies into the new widget.
- */
-struct ResourceSmpFlickerCreateFlickerWidget {
-    char pad[0x10];
-    unsigned char value;
-    char pad11[0x1B];
-    signed int frame;
-};
 
-typedef struct ResourceSmpFlickerCreateFlickerWidget ResourceSmpFlickerCreateFlickerWidget;
 
 #endif

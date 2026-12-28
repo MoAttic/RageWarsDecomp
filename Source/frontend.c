@@ -529,7 +529,7 @@ Preview_DrawMenuModelItem_Setupresults
             }
         }
         if (((struct VersusResultsScreen *)g_setupScreen)->blinking == 1) {
-            alpha = ((struct VersusResultsScreen *)g_setupScreen)->banner->value;
+            alpha = ((struct VersusResultsScreen *)g_setupScreen)->banner->alpha;
             alpha -= 30;
             if (alpha <= 0) {
                 ((struct VersusResultsScreen *)g_setupScreen)->blinking = 0;
@@ -537,8 +537,8 @@ Preview_DrawMenuModelItem_Setupresults
                 Widget_SetWidgetFlag08(((struct VersusResultsScreen *)g_setupScreen)->banner, 0);
                 alpha = 0xFF;
             }
-            ((struct VersusResultsScreen *)g_setupScreen)->banner->value = alpha;
-            ((struct VersusResultsScreen *)g_setupScreen)->bannerShadow->value = alpha;
+            ((struct VersusResultsScreen *)g_setupScreen)->banner->alpha = alpha;
+            ((struct VersusResultsScreen *)g_setupScreen)->bannerShadow->alpha = alpha;
         }
     }
     return 0;

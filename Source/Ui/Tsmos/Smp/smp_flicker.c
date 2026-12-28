@@ -24,21 +24,21 @@ s32 SmpFlicker_UpdateFlicker(FlickerUpdateState *flicker) {
    widgetOwner->timer=timer;
    if(timer<=0 && Graphu64_NextRandom()%100<2) {
     widgetOwner->flickering=1;
-    widgetOwner->target->value=widgetOwner->entryValues[widgetOwner->entryIndex];
+    widgetOwner->target->alpha=widgetOwner->entryValues[widgetOwner->entryIndex];
     SoundElement_PlayFlatSound(3701);
    }
   } else {
-   flicker->target->value=flicker->restoreValue;
+   flicker->target->alpha=flicker->restoreValue;
    flicker->entryHoldCounts[flicker->entryIndex]--;
    entry=flicker->entryIndex;
    if(flicker->entryHoldCounts[entry]<=0 || entry+1>=flicker->entryCount) {
     next=entry+1; flicker->entryIndex=next;
     if(flicker->entryCount<=next) {
      SmpFlicker_InitFlicker(flicker,-1);
-     flicker->target->value=flicker->restoreValue;
+     flicker->target->alpha=flicker->restoreValue;
      flicker->timer=50;
     } else {
-     widgetOwner->target->value=widgetOwner->entryValues[next];
+     widgetOwner->target->alpha=widgetOwner->entryValues[next];
      SoundElement_PlayFlatSound(3701);
     }
    }
@@ -69,21 +69,21 @@ s32 SmpFlicker_UpdateFlicker(FlickerUpdateState *flicker) {
    widgetOwner->timer=timer;
    if(timer<=0 && Graphu64_NextRandom()%100<2) {
     widgetOwner->flickering=1;
-    widgetOwner->target->value=widgetOwner->entryValues[widgetOwner->entryIndex];
+    widgetOwner->target->alpha=widgetOwner->entryValues[widgetOwner->entryIndex];
     SoundElement_PlayFlatSound(3701);
    }
   } else {
-   flicker->target->value=flicker->restoreValue;
+   flicker->target->alpha=flicker->restoreValue;
    flicker->entryHoldCounts[flicker->entryIndex]--;
    entry=flicker->entryIndex;
    if(flicker->entryHoldCounts[entry]<=0 || entry+1>=flicker->entryCount) {
     next=entry+1; flicker->entryIndex=next;
     if(flicker->entryCount<=next) {
      SmpFlicker_InitFlicker(flicker,-1);
-     flicker->target->value=flicker->restoreValue;
+     flicker->target->alpha=flicker->restoreValue;
      flicker->timer=50;
     } else {
-     widgetOwner->target->value=widgetOwner->entryValues[next];
+     widgetOwner->target->alpha=widgetOwner->entryValues[next];
      SoundElement_PlayFlatSound(3701);
     }
    }
@@ -112,21 +112,21 @@ s32 SmpFlicker_UpdateFlicker(FlickerUpdateState *flicker) {
    widgetOwner->timer=timer;
    if(timer<=0 && Graphu64_NextRandom()%100<2) {
     widgetOwner->flickering=1;
-    widgetOwner->target->value=widgetOwner->entryValues[widgetOwner->entryIndex];
+    widgetOwner->target->alpha=widgetOwner->entryValues[widgetOwner->entryIndex];
     SoundElement_PlayFlatSound(3701);
    }
   } else {
-   flicker->target->value=flicker->restoreValue;
+   flicker->target->alpha=flicker->restoreValue;
    flicker->entryHoldCounts[flicker->entryIndex]--;
    entry=flicker->entryIndex;
    if(flicker->entryHoldCounts[entry]<=0 || entry+1>=flicker->entryCount) {
     next=entry+1; flicker->entryIndex=next;
     if(flicker->entryCount<=next) {
      SmpFlicker_InitFlicker(flicker,-1);
-     flicker->target->value=flicker->restoreValue;
+     flicker->target->alpha=flicker->restoreValue;
      flicker->timer=50;
     } else {
-     widgetOwner->target->value=widgetOwner->entryValues[next];
+     widgetOwner->target->alpha=widgetOwner->entryValues[next];
      SoundElement_PlayFlatSound(3701);
     }
    }
@@ -156,21 +156,21 @@ s32 SmpFlicker_UpdateFlicker(FlickerUpdateState *flicker) {
    widgetOwner->timer=timer;
    if(timer<=0 && Graphu64_NextRandom()%100<2) {
     widgetOwner->flickering=1;
-    widgetOwner->target->value=widgetOwner->entryValues[widgetOwner->entryIndex];
+    widgetOwner->target->alpha=widgetOwner->entryValues[widgetOwner->entryIndex];
     SoundElement_PlayFlatSound(3701);
    }
   } else {
-   flicker->target->value=flicker->restoreValue;
+   flicker->target->alpha=flicker->restoreValue;
    flicker->entryHoldCounts[flicker->entryIndex]--;
    entry=flicker->entryIndex;
    if(flicker->entryHoldCounts[entry]<=0 || entry+1>=flicker->entryCount) {
     next=entry+1; flicker->entryIndex=next;
     if(flicker->entryCount<=next) {
      SmpFlicker_InitFlicker(flicker,-1);
-     flicker->target->value=flicker->restoreValue;
+     flicker->target->alpha=flicker->restoreValue;
      flicker->timer=50;
     } else {
-     widgetOwner->target->value=widgetOwner->entryValues[next];
+     widgetOwner->target->alpha=widgetOwner->entryValues[next];
      SoundElement_PlayFlatSound(3701);
     }
    }
@@ -234,7 +234,7 @@ void SmpFlicker_RegisterFlickerClass(void) {
  */
 FlickerUpdateState *SmpFlicker_CreateFlickerWidget(s32 widgetResourceId, s32 ownerValue)
 {
-  ResourceSmpFlickerCreateFlickerWidget *resourceWidget;
+  MenuWidget *resourceWidget;
   FlickerUpdateState *flickerWidget;
   int kind;
   resourceWidget = Node_FindWidgetByResourceId(Node_GetScreenData(GetMenuScreenOwner()), widgetResourceId & 65535);
@@ -246,7 +246,7 @@ FlickerUpdateState *SmpFlicker_CreateFlickerWidget(s32 widgetResourceId, s32 own
   flickerWidget->restoreValue = ownerValue;
   flickerWidget->flags = 8;
   flickerWidget->id = kind;
-  flickerWidget->target->value = (u8)flickerWidget->restoreValue;
+  flickerWidget->target->alpha = (u8)flickerWidget->restoreValue;
   SmpFlicker_InitFlicker(flickerWidget, -1);
   SmpFlicker_EnableFlicker(flickerWidget);
   Node_InsertWidgetBefore(resourceWidget, flickerWidget);
@@ -270,11 +270,11 @@ void SmpFlicker_EnableFlicker(struct StateBlock *object) {
  * @param source Flicker controller.
  */
 void SmpFlicker_RestoreFlickerValue(struct FlickerUpdateState *source) {
-    struct ResourceSmpFlickerCreateFlickerWidget *target = source->target;
+    struct MenuWidget *target = source->target;
     u8 value = (u8)source->restoreValue;
 
     source->armed = 0;
-    target->value = value;
+    target->alpha = value;
 }
 
 /**
@@ -301,7 +301,7 @@ s32 SmpFlicker_IsFlickerIdle(struct FlickerUpdateState *object) {
 void SmpFlicker_StartFlicker(struct FlickerUpdateState *object, s32 count) {
     SmpFlicker_InitFlicker(object, count);
     object->flickering = 1;
-    object->target->value = object->entryValues[object->entryIndex];
+    object->target->alpha = object->entryValues[object->entryIndex];
 }
 
 /**

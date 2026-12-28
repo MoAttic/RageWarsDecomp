@@ -5,7 +5,6 @@
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
 
-struct ResourceSmpFlickerCreateFlickerWidget;
 
 struct ResultsOptionsScreen;
 struct MenuWidget;
@@ -117,24 +116,7 @@ struct PlayerSettingsOptionRow {
     s32 nextUnlockKey; /* +0x6C */
 };
 
-
-
-
-
-
-
-
-
-
 struct ResultsOptionsScreen;
-
-
-struct ResourceSmpFlickerCreateFlickerWidget;
-
-
-
-
-
 
 struct Pair;
 /**
@@ -159,14 +141,6 @@ struct Pair {
         } half;
     } c; /* +0x8 */
 };
-
-
-
-
-struct ResourceSmpFlickerCreateFlickerWidget;
-
-
-struct MenuMarker;
 
 struct MenuWidget;
 
@@ -195,8 +169,6 @@ struct ResultsOptionEntry {
 
 /* The 36 unlock nodes of the trial catalogue, one 28-byte entry each. */
 extern struct ResultsOptionEntry g_trialCatalogueStages[36];
-
-
 
 struct TableFrontendMarkLinkedTrialsAvailable;
 /**

@@ -418,24 +418,24 @@ struct {
 /* The hub spells the allocator, the window item lookup and the list builder; these helpers stay. */
 #if defined(VERSION_DE)
 #define ID(n) ((n) - 6)
-#define COLOR 134
+#define TITLE_HEIGHT 134
 #elif defined(VERSION_EU_X)
 /* EU-X numbers the same widgets in a different order. */
 #define ID(n) ((n) == 936 ? 940 : (n) == 937 ? 941 : (n) == 938 ? 942 : (n) == 940 ? 954 : \
                (n) == 941 ? 950 : (n) == 942 ? 951 : (n) == 943 ? 952 : (n) == 944 ? 953 : \
                (n) == 945 ? 947 : (n) == 946 ? 948 : (n) == 948 ? 944 : (n) == 949 ? 945 : \
                (n) == 950 ? 946 : 955)
-#define COLOR 134
+#define TITLE_HEIGHT 134
 #else
 #define ID(n) (n)
-#define COLOR 136
+#define TITLE_HEIGHT 136
 #endif
 /**
  * Builds the extra options screen: its state, the four option toggles seeded from the game flags, and the lock
  * state.
  * @param window Root widget of the screen; it MUST contain the screen's widgets.
  * @return Always 0.
- * @behavior Allocates 60 bytes into g_extraOptionsScreen (not freed here), recolours one title widget, creates the
+ * @behavior Allocates 60 bytes into g_extraOptionsScreen (not freed here), sets the height of one title widget, creates the
  * title fade widget, wraps two plain buttons, creates four two-entry list buttons selected from flag bits
  * 0x08000000, 0x10000000, 0x8 and 0x20000000 of g_gameSettings, creates a flicker widget, marks the option panel
  * open and calls Menu_RefreshExtraOptionLocks.
@@ -450,8 +450,7 @@ s32 Menu_OpenRuleToggleScreen(void *window) {
     g_extraOptionsScreen = screen;
     screen->window = window;
     screen->full = 0;
-    /* the hub's item type carries no color; this unit's options view names the byte at +0x1A */
-    ((OptionsOpenItem *) Node_FindWidgetByResourceId(window, ID(936)))->color = COLOR;
+    ((MenuWidget *) Node_FindWidgetByResourceId(window, ID(936)))->height = TITLE_HEIGHT;
     g_extraOptionsScreen->title = SmpFade_CreateFadeWidget(ID(936), ID(937));
     SmpButton_WrapButtonWidget(ID(950));
 
@@ -507,7 +506,7 @@ s32 Menu_OpenRuleToggleScreen(void *window) {
 #undef LABEL0
 #undef LABEL1
 #undef ID
-#undef COLOR
+#undef TITLE_HEIGHT
 
 /**
  * Leaves the credits scroller and returns to the option panel.

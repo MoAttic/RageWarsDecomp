@@ -76,7 +76,6 @@ extern struct FourPlayerResultsScreen *g_equipmentAndResultsScreen;
 
 
 
-struct ResourceSmpFlickerCreateFlickerWidget;
 
 struct ResultsPlayerPanel;
 struct FourPlayerResultsScreen;

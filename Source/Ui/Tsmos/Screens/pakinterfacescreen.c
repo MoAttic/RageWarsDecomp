@@ -44,7 +44,7 @@
  * @return Always 0.
  */
 s32 PAKInterface_MoveNameCursorBackward(s32 element, s32 eventId, s32 playerEntryId, s32 selectionPressed) {
-    struct ResourceSmpFlickerCreateFlickerWidget *sound;
+    struct MenuWidget *sound;
     struct PakMenuController *row;
     char *base;
     u8 *mark;
@@ -77,7 +77,7 @@ s32 PAKInterface_MoveNameCursorBackward(s32 element, s32 eventId, s32 playerEntr
         if (*mark == 0) {
             *mark = 65;
         }
-        sound->value = 0xFF;
+        sound->alpha = 0xFF;
         SoundElement_PlayFlatSound(3700);
     }
     return 0;
@@ -1794,7 +1794,7 @@ block_84:
  * @param phaseStep Amount added to each clock; the caller passes the value of its update event.
  */
 void PAKInterface_UpdatePlayerPanelAnimations(s32 phaseStep) {
-    ResourceSmpFlickerCreateFlickerWidget *animatedLabel;
+    MenuWidget *animatedLabel;
     f32 bobValue;
     s32 player;
 
@@ -1806,7 +1806,7 @@ void PAKInterface_UpdatePlayerPanelAnimations(s32 phaseStep) {
         case 12:
             animatedLabel = SmpOverlay_GetSlotValue(g_pakProfileScreenState->root, player);
             bobValue = (Math_Cosf((f32)player + ((f32)g_pakProfileScreenState->selected[player] * 0.005f)) * 100.0f) + 150.0f;
-            animatedLabel->value = bobValue;
+            animatedLabel->alpha = bobValue;
             switch (g_pakProfileScreenState->players[player].namePhase) {
             case 0:
                 g_pakProfileScreenState->players[player].nameTimer += 1;
@@ -1825,9 +1825,9 @@ void PAKInterface_UpdatePlayerPanelAnimations(s32 phaseStep) {
             }
             break;
         case 4:
-            animatedLabel = (ResourceSmpFlickerCreateFlickerWidget *)g_pakProfileScreenState->players[player].labels[g_pakProfileScreenState->players[player].slot - g_pakProfileScreenState->players[player].scroll];
+            animatedLabel = (MenuWidget *)g_pakProfileScreenState->players[player].labels[g_pakProfileScreenState->players[player].slot - g_pakProfileScreenState->players[player].scroll];
             bobValue = (Math_Cosf((f32)player + ((f32)g_pakProfileScreenState->selected[player] * 0.005f)) * 100.0f) + 150.0f;
-            animatedLabel->value = bobValue;
+            animatedLabel->alpha = bobValue;
             break;
         }
         g_pakProfileScreenState->selected[player] += phaseStep;

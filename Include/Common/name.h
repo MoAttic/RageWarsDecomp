@@ -18,7 +18,6 @@
 #endif
 
 struct MenuWidget;
-struct ResourceSmpFlickerCreateFlickerWidget;
 struct Name;
 /**
  * @behavior Holds one saved name entry with two flag bytes, a 20 byte code string and the display text.

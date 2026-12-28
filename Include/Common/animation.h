@@ -59,7 +59,7 @@ struct FlickerUpdateState {
     /** Index of the current entry (+0x74). */
     s32 entryIndex;
     /** Widget whose alpha flickers (+0x78). */
-    struct ResourceSmpFlickerCreateFlickerWidget *target;
+    struct MenuWidget *target;
     /** Ticks left before another burst may start (+0x7C). */
     s32 timer;
     /** Resting alpha of the target, 0 to 255 (+0x80). */
@@ -226,7 +226,6 @@ struct Triple;
 struct FrameSequence;
 
 
-struct ResourceSmpFlickerCreateFlickerWidget;
 struct Triple;
 
 extern struct FlickerUpdateState *SmpFlicker_CreateFlickerWidget(s32, s32);

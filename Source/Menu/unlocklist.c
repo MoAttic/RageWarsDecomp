@@ -53,7 +53,7 @@ s32 Menu_CreateUnlockGatedListScreen(void *window) {
 
     obj = Node_FindWidgetByResourceId(window, unlockRes_menuCreateunlockgatedlistscreen(312));
     g_unlockGatedListScreen->item = obj;
-    ((ListScreenItem *)obj)->alpha = 15;
+    ((MenuWidget *)obj)->alpha = 15;
 
     g_unlockGatedListScreen->scrollDelay = 3;
     g_unlockGatedListScreen->nextScreen = -1;
@@ -365,7 +365,7 @@ s32 Menu_DispatchSettingsTableEvent(MenuWidget *pThis, s32 event, s32 eventPaylo
  * @note Widget ids start at 972 (DE 966, EU-X 976).
  */
 s32 Menu_CreateTitleButtonScreen(void *list) {
-    struct ResourceSmpFlickerCreateFlickerWidget *item;
+    struct MenuWidget *item;
     g_titleButtonScreen = Cache_AllocateMemory(20);
 #if defined(VERSION_DE)
     ((struct MenuMenuCreateTitleButtonScreen *)g_titleButtonScreen)->title = SmpFade_CreateFadeWidget(966, 966 + 1);
@@ -381,7 +381,7 @@ s32 Menu_CreateTitleButtonScreen(void *list) {
     item = Node_FindWidgetByResourceId(list, 976 + 2);
 #endif
     ((struct MenuMenuCreateTitleButtonScreen *)g_titleButtonScreen)->item = item;
-    item->value = 15;
+    item->alpha = 15;
     ((struct MenuMenuCreateTitleButtonScreen *)g_titleButtonScreen)->count = 3;
     ((struct MenuMenuCreateTitleButtonScreen *)g_titleButtonScreen)->selection = -1;
     return 0;

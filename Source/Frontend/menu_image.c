@@ -62,7 +62,7 @@ s32 Frontend_CountActiveEquipmentPanels(void) {
  * @param column column to select, 0 to 5.
  */
 void Frontend_SelectEquipmentColumn(s32 player, s32 column) {
-    struct ResourceSmpFlickerCreateFlickerWidget *item;
+    struct MenuWidget *item;
 
     if (column != 5) {
         item = Node_FindWidgetByResourceId(g_equipmentAndResultsScreen->window, g_equipmentPrimaryWidgetIds[player][column].value);
@@ -70,7 +70,7 @@ void Frontend_SelectEquipmentColumn(s32 player, s32 column) {
     }
     item = Node_FindWidgetByResourceId(g_equipmentAndResultsScreen->window, g_equipmentSecondaryWidgetIds[player][column].value);
     Widget_SetWidgetFlag40(item, 1);
-    item->value = 150;
+    item->alpha = 150;
     g_equipmentAndResultsScreen->panels[player].selection = column;
     Equip_ShowEquipChoice(player, column, g_equipmentAndResultsScreen->panels[player].values[column]);
 }

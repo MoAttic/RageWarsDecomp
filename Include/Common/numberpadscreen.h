@@ -13,7 +13,6 @@ struct NumberPadScreen;
 struct NumberPadScreen;
 typedef struct NumberPadScreen NumberPadScreen;
 
-struct ResourceSmpFlickerCreateFlickerWidget;
 /**
  * A menu fade meter and the widget that draws it.
  * @behavior Each step MUST move the amount toward its end.
@@ -26,7 +25,7 @@ typedef struct Meter {
     /** Direction of the fade. @behavior MUST be nonzero while the amount falls. */
     s32 falling;
     /** Widget that draws the bar. @behavior SHOULD follow the amount. */
-    struct ResourceSmpFlickerCreateFlickerWidget *bar;
+    struct MenuWidget *bar;
 } Meter;
 
 extern float k_menuFadeOutConstants;

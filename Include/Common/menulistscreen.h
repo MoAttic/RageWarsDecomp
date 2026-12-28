@@ -26,7 +26,6 @@ struct StateMenuUpdateScrollingChoiceScreen {
 };
 
 struct MenuMenuCreateTitleButtonScreen;
-struct ResourceSmpFlickerCreateFlickerWidget;
 /**
  * State of the title button screen.
  * @behavior The screen MUST keep its widgets and choice here.
@@ -37,7 +36,7 @@ struct MenuMenuCreateTitleButtonScreen {
     /** Flicker widget of the screen. @behavior MUST be created with the screen. */
     void *button;
     /** Flickering item. @behavior MUST hold its item count value. */
-    struct ResourceSmpFlickerCreateFlickerWidget *item;
+    struct MenuWidget *item;
     /** Number of items. @behavior Selection MUST stay below it. */
     s32 count;
     /** Chosen item, or -1. @behavior MUST be -1 until a choice is made. */

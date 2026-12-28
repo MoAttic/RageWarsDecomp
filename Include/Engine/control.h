@@ -88,17 +88,6 @@ struct ControllerProfile;
 
 void Control_UpdateControllerInput(struct ControllerProfile *state, s8 x, s8 y, u32 buttons);
 
-/**
- * Marker widget of a menu.
- *
- * @behavior Holds the marker alpha and its x position.
- */
-typedef struct MenuMarker {
-    char pad[0x10];
-    u8 alpha;
-    char pad11[0x14 - 0x11];
-    s16 x;
-} MenuMarker;
 struct ScreenScenarioSetupSelectPreviousCatalogueCategory;
 /**
  * Scenario setup screen as the previous catalogue category step sees it.
@@ -110,9 +99,9 @@ struct ScreenScenarioSetupSelectPreviousCatalogueCategory {
     char view[0x434 - 0x308];
     s32 category;
     s32 selection;
-    struct MenuMarker *item;
+    struct MenuWidget *item;
     char pad440[0x448 - 0x440];
-    struct MenuMarker *marker;
+    struct MenuWidget *marker;
     char pad44C[0x45C - 0x44C];
     s32 word45C;
     char pad460[0x464 - 0x460];
@@ -124,7 +113,6 @@ extern void ScenarioSetup_ClearFlagBits(void);
 struct MenuWidget;
 
 
-struct ResourceSmpFlickerCreateFlickerWidget;
 struct VersusResultsScreen;
 /**
  * Versus results screen.
@@ -140,17 +128,15 @@ struct VersusResultsScreen {
     s32 winnerSlot;
     s32 winner;
     char pad43C[0x450 - 0x43C];
-    struct ResourceSmpFlickerCreateFlickerWidget *bannerShadow;
-    struct ResourceSmpFlickerCreateFlickerWidget *banner;
+    struct MenuWidget *bannerShadow;
+    struct MenuWidget *banner;
     char pad458[0x464 - 0x458];
     s32 frames;
     s32 blinkDelay;
     s32 blinking;
 };
 
-struct ResourceSmpFlickerCreateFlickerWidget;
 
-struct MenuMarker;
 struct ScreenScenarioSetupSelectPreviousCatalogueItem;
 /**
  * Scenario setup screen as the previous catalogue item step sees it.
@@ -162,10 +148,10 @@ struct ScreenScenarioSetupSelectPreviousCatalogueItem {
     char view[0x434 - 0x308];
     s32 category;
     s32 selection;
-    struct MenuMarker *item;
-    struct MenuMarker *left;
-    struct MenuMarker *right;
-    struct MenuMarker *marker;
+    struct MenuWidget *item;
+    struct MenuWidget *left;
+    struct MenuWidget *right;
+    struct MenuWidget *marker;
     char pad44C[0x45C - 0x44C];
     s32 word45C;
     char pad460[0x464 - 0x460];
@@ -190,7 +176,6 @@ extern struct Cup g_scenarioCupProgress;
 
 
 
-struct ResourceSmpFlickerCreateFlickerWidget;
 
 
 

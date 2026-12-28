@@ -84,12 +84,12 @@ s32 ScenarioSetup_UpdateSetupTransition(void *root, s32 unusedEventId, s32 phase
     s32 previousCountdown;
     s32 enabled;
     s32 clampedCountdown;
-    ListScreenItem *closeLeft;
-    ListScreenItem *closeRight;
-    ListScreenItem *openLeft;
-    ListScreenItem *openRight;
+    MenuWidget *closeLeft;
+    MenuWidget *closeRight;
+    MenuWidget *openLeft;
+    MenuWidget *openRight;
     void *flagWidget;
-    ListScreenItem *pulseWidget;
+    MenuWidget *pulseWidget;
     void *visibilityWidget;
 
     if (g_selectionMessageReply.ready == 1) {
@@ -177,7 +177,7 @@ block_7:
         SoundElement_PlayFlatSound(3704);
         break;
     case 8:
-        transitionStateOrAlpha = ((ListScreenItem *)Node_FindWidgetByResourceId(root, setupRes(790)))->alpha;
+        transitionStateOrAlpha = ((MenuWidget *)Node_FindWidgetByResourceId(root, setupRes(790)))->alpha;
         catalogueAlpha = transitionStateOrAlpha >> 1;
         ScenarioSetup_SetCatalogueAlpha(catalogueAlpha);
         if (catalogueAlpha < 10) {
@@ -187,7 +187,7 @@ block_7:
         }
         break;
     case 9:
-        catalogueAlpha = ((ListScreenItem *)Node_FindWidgetByResourceId(root, setupRes(790)))->alpha;
+        catalogueAlpha = ((MenuWidget *)Node_FindWidgetByResourceId(root, setupRes(790)))->alpha;
         catalogueAlpha = (catalogueAlpha + 1) * 2;
         if (catalogueAlpha >= 66) {
             catalogueAlpha = 65;
