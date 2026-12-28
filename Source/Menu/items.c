@@ -128,7 +128,7 @@ void Items_InvokeHandlerAndClearItemState(struct MenuBuildState *object) {
  * Allocates a menu sized for a definition, initializes it and prepends it to a message list.
  * @param owner Message list that will own the menu.
  * @param list Dialog definition giving the entry count and entry types.
- * @param a Open mode stored in the menu.
+ * @param returnDialog Dialog the menu returns to; MAY be null.
  * @param b Player value stored in the menu.
  * @param c Controller profile address stored as the menu's input.
  * @param d Extra argument stored in the menu.
@@ -136,7 +136,7 @@ void Items_InvokeHandlerAndClearItemState(struct MenuBuildState *object) {
  * @behavior Allocates 472 bytes plus 40 per entry, plus 1152 per entry of type 3, from the resource cache; calls
  * Menu_InitializeMenu, links it into owner and advances owner->rotation modulo 4.
  */
-void *Items_CreateMenu(struct MessageList *owner, MenuBuildDefinition *list, s32 a, struct Player *b, struct ControllerProfile *c, void *d) {
+void *Items_CreateMenu(struct MessageList *owner, MenuBuildDefinition *list, MenuBuildDefinition *returnDialog, struct Player *b, struct ControllerProfile *c, void *d) {
     s32 size = list->count * 40 + 472;
     s32 i;
     struct CacheResourceNode *block;
@@ -157,7 +157,7 @@ void *Items_CreateMenu(struct MessageList *owner, MenuBuildDefinition *list, s32
     if (first == 0) {
         return 0;
     }
-    Menu_InitializeMenu(first, (void **)block, list, a, b, c, d, owner);
+    Menu_InitializeMenu(first, (void **)block, list, returnDialog, b, c, d, owner);
     List_PrependIntrusive(owner, first);
     if (++owner->rotation >= 4) {
         owner->rotation = 0;

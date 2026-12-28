@@ -29,8 +29,8 @@ typedef struct MenuOptionFade {
     MenuBlockHead head;
     /** Definition the menu was built from. @behavior Handlers MAY read it. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior The builder MUST set it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior The builder MUST set it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player of the menu. @behavior Drawing MUST NOT change it. */
     struct Player *player;
     /** Controller of the menu. @behavior Drawing MUST NOT read input. */

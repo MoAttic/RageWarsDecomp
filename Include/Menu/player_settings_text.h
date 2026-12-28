@@ -54,8 +54,8 @@ typedef struct MenuPlayerContext {
     s32 count;
     /** Definition the menu was built from. @behavior Callbacks MAY read it. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior The menu builder MUST set it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior The menu builder MUST set it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Owner of the menu. @behavior MUST be stored when the menu is created. */
     union {
         /** Player the menu belongs to. @behavior MUST be checked for null where a menu can open without a player. */

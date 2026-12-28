@@ -27,8 +27,8 @@ typedef struct Shared_PakMenu {
     s32 count;
     /** Definition the menu was built from. @behavior Dialogs that follow a note action receive it. */
     struct MenuBuildDefinition *dialogData;
-    /** How the menu opened. @behavior Callbacks MUST NOT change it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior Callbacks MUST NOT change it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player that owns the menu. @behavior MAY be null. */
     struct Player *player;
     union {

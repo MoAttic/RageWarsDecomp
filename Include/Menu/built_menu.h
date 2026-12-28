@@ -118,8 +118,8 @@ typedef struct MenuBuildDefinition {
     MenuBuildHoldCallback hold;
     /** Position and kind of the menu. @behavior The menu MUST copy them. */
     s16 x, y, kind;
-    /** Value given to the menu. @behavior The menu MUST copy it. */
-    s32 value;
+    /** Dialog that menus opened from this word return to, or null. @behavior The opened menu MUST copy it. */
+    struct MenuBuildDefinition *returnDialog;
 } MenuBuildDefinition;
 /**
  * A live menu entry built from one item (0x28 bytes); `extra` points at its private block.
@@ -192,8 +192,8 @@ struct MenuBuildState {
     s32 count;
     /** Definition the menu was built from. @behavior Callbacks MAY read it. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior The builder MUST store it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior The builder MUST store it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player the menu belongs to. @behavior It MAY be null. */
     struct Player *player;
     /** Controller that drives the menu. @behavior Closing MUST clear its button state. */

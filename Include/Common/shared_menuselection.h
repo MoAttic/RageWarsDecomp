@@ -11,8 +11,8 @@ typedef struct Shared_MenuHandle {
     MenuBlockHead head;
     /** Definition the menu was built from. @behavior Handlers MAY read it. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior The builder MUST set it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior The builder MUST set it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player of the menu. @behavior Handlers MUST act on this player. */
     struct Player *owner;
     /** Controller of the menu. @behavior Its port MUST pick the label set. */
@@ -27,8 +27,8 @@ typedef struct Shared_MenuInput {
     MenuBlockHead head;
     /** Definition the menu was built from. @behavior Handlers MAY read it. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior The builder MUST set it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior The builder MUST set it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player of the menu. @behavior MUST NOT change during input. */
     s32 player;
     /** Controller of the menu, as a word. @behavior Input tests MUST receive it. */

@@ -29,8 +29,8 @@ struct MenuCMenuProfileUpdatePlayerAnimationChoice {
     MenuBlockHead head;
     /** Definition the menu was built from. @behavior Handlers MAY read it. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior The builder MUST set it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior The builder MUST set it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player the menu belongs to. @behavior Handlers MUST act on this player. */
     struct Player *player;
     /** Controller of the menu, as a word. @behavior Input tests MUST read it. */
@@ -54,8 +54,8 @@ struct PlayerProfileMenuContext {
     MenuBlockHead head;
     /** Definition the menu was built from. @behavior Handlers MAY read it. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior The builder MUST set it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior The builder MUST set it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player of the menu. @behavior Handlers MUST act on this player. */
     struct Player *owner;
     /** Controller of the menu. @behavior Its port MUST select the pak. */
@@ -73,8 +73,8 @@ struct GameSpeedMenuValue {
     MenuBlockHead head;
     /** Definition the menu was built from. @behavior Handlers MAY read it. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior The builder MUST set it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior The builder MUST set it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player of the menu. @behavior MUST NOT change while the menu is open. */
     s32 player;
     /** Controller of the menu, as a word. @behavior Input tests MUST read it. */
@@ -91,8 +91,8 @@ struct PlayerDialogMenuContext {
     MenuBlockHead head;
     /** Definition the menu was built from. @behavior Handlers MAY read it. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior The builder MUST set it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior The builder MUST set it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player that is selecting. @behavior MUST NOT be null. */
     struct Obj1C *selectionPlayer;
 };
@@ -123,8 +123,8 @@ struct ProfileModeMenuContext {
     MenuBlockHead head;
     /** Definition the menu was built from. @behavior Handlers MAY read it. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior The builder MUST set it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior The builder MUST set it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player that is selecting. @behavior Its profile MUST be valid. */
     struct Player *selectionPlayer;
 };

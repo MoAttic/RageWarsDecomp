@@ -19,8 +19,8 @@ struct NameSpinnerMenu {
     MenuBlockHead head;
     /** Definition the menu was built from. @behavior The name editors leave it unchanged. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior The name editors leave it unchanged. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior The name editors leave it unchanged. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player the menu belongs to. @behavior It selects the name entry and settings record that are edited. */
     union {
         /** The player as a word. @behavior It is the argument of the player index lookup. */

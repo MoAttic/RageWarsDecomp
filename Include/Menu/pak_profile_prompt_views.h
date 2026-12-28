@@ -19,8 +19,8 @@ struct PakPromptContext {
     MenuBlockHead head;
     /** Definition the menu was built from. @behavior Handlers MAY read it. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior The builder MUST set it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior The builder MUST set it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player the menu belongs to. @behavior Handlers MUST act on this player. */
     struct Player *player;
     /** Controller of the menu. @behavior Its port MUST select the pak. */
@@ -38,8 +38,8 @@ struct PakNoteBrowserContext {
     MenuBlockHead head;
     /** Definition the menu was built from. @behavior Handlers MAY read it. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior The builder MUST set it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior The builder MUST set it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player the menu belongs to. @behavior Handlers MUST act on this player. */
     struct Player *player;
     /** Controller of the menu. @behavior Its port MUST select the pak. */
@@ -74,8 +74,8 @@ struct MenuPakBeginProfileLoad {
     MenuBlockHead head;
     /** Definition the menu was built from. @behavior Handlers MAY read it. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior The builder MUST set it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior The builder MUST set it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player the menu belongs to. @behavior Handlers MUST act on this player. */
     struct Player *player;
     /** Controller of the menu. @behavior Its port MUST select the pak. */
@@ -92,8 +92,8 @@ struct MenuPakConfirmProfileOrDeleteNote {
     MenuBlockHead head;
     /** Definition the menu was built from. @behavior Handlers MAY read it. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior The builder MUST set it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior The builder MUST set it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player the menu belongs to. @behavior Handlers MUST act on this player. */
     struct Player *player;
     /** Controller of the menu. @behavior Its port MUST select the pak. */

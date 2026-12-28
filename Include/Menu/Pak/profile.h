@@ -33,7 +33,7 @@ extern u8 *g_packedButtonOptionZeroTextTableEu[];
 
 extern s32 g_controllerPakPromptKind;
 
-extern void Menu_InitializeMenu(struct MenuBuildState *menu, void **allocation, struct MenuBuildDefinition *definition, s32 openMode, struct Player *player, struct ControllerProfile *input, void *extraArgument, struct MessageList *owner);
+extern void Menu_InitializeMenu(struct MenuBuildState *menu, void **allocation, struct MenuBuildDefinition *definition, struct MenuBuildDefinition *returnDialog, struct Player *player, struct ControllerProfile *input, void *extraArgument, struct MessageList *owner);
 
 
 #if (defined(VERSION_US) || defined(VERSION_US_REV1))

@@ -76,8 +76,8 @@ struct StyledMenuTextPanel {
     s32 count;
     /** Definition the menu was built from. @behavior Drawing MAY read it. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior Drawing MUST NOT change it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior Drawing MUST NOT change it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player the menu belongs to. @behavior Drawing MUST NOT change it. */
     struct Player *player;
     /** Controller of the menu. @behavior Drawing MUST NOT read input. */
@@ -181,8 +181,8 @@ struct PakMenuVirtualNode {
     s32 count;
     /** Definition the menu was built from. @behavior Its draw callback MUST NOT be null. */
     struct MenuBuildDefinition *definition;
-    /** How the menu opens. @behavior Dispatch MUST NOT change it. */
-    s32 openMode;
+    /** Dialog to return to, or null. @behavior Dispatch MUST NOT change it. */
+    struct MenuBuildDefinition *returnDialog;
     /** Player the menu belongs to. @behavior Dispatch MUST NOT change it. */
     struct Player *player;
     /** Controller of the menu. @behavior Dispatch MUST NOT read input. */
