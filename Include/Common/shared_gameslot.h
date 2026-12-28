@@ -2,7 +2,7 @@
 #define COMMON_SHARED_GAMESLOT_H
 #include "Common/player_settings.h"
 #include "types.h"
-#include "Common/gameplay_settings.h"
+#include "MenuChoice/frontend_initplaymodemenu.h"
 #include "Common/rendercounters.h"
 struct Shared_Game;
 typedef struct Shared_Game Shared_Game;

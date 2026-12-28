@@ -74,4 +74,7 @@ typedef struct PlayerSettings {
     /** Nonzero while the player takes part. @behavior Target selection MUST test it. */
     u8 active; /* +0x95 */
 } PlayerSettings;
+
+/* The four per-player records of the match being set up. */
+extern PlayerSettings g_playerSettings[];
 #endif

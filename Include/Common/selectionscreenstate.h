@@ -1,7 +1,8 @@
 #ifndef COMMON_SELECTIONSCREENSTATE_H
 #define COMMON_SELECTIONSCREENSTATE_H
 #include "Frontend/frontend.h"
-#include "Common/gameplay_settings.h"
+#include "Common/player_settings.h"
+#include "MenuChoice/frontend_initplaymodemenu.h"
 #include "types.h"
 #include "Common/menu_overlay.h"
 #include "Common/sharedplayer.h"

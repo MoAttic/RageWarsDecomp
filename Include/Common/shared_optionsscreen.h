@@ -2,7 +2,7 @@
 #define COMMON_SHARED_OPTIONSSCREEN_H
 #include "Common/player_settings.h"
 #include "Common/session_state.h"
-#include "Common/gameplay_settings.h"
+#include "MenuChoice/frontend_initplaymodemenu.h"
 #include "Common/shared_gameslot.h"
 
 #include "Common/runtime_declarations.h"

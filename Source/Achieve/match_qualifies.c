@@ -1,6 +1,7 @@
 #include "Achieve/achieve_match_setup.h"
 #include "Common/aiprofile.h"
-#include "Common/gameplay_settings.h"
+#include "Common/player_settings.h"
+#include "MenuChoice/frontend_initplaymodemenu.h"
 
 
 /**

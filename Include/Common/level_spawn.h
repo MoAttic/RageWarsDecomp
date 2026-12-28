@@ -3,7 +3,8 @@
 #include "Common/level_actor.h"
 #include "Common/level_track.h"
 #include "Common/level_placement.h"
-#include "Common/gameplay_settings.h"
+#include "Common/player_settings.h"
+#include "MenuChoice/frontend_initplaymodemenu.h"
 #include "Engine/scene.h"
 #include "Common/level_input.h"
 struct Player;
