@@ -192,7 +192,7 @@ s32 Encoded_TextEntryReturnZero(void) {
  * @behavior Sets g_encodedCheatCharacterIndex to -1 and the blink timer to 0. Unless the text already holds 22
  * characters, shifts the tail right, stores the character, advances cursor and length and writes a NUL terminator.
  */
-s32 Encoded_InsertTextEntryCharacter(PakNoteTextEntry *textEntry) {
+s32 Encoded_InsertTextEntryCharacter(MenuBuildEntry *textEntry) {
     s32 index;
     s32 count;
 
@@ -210,9 +210,9 @@ s32 Encoded_InsertTextEntryCharacter(PakNoteTextEntry *textEntry) {
     }
     g_encodedTextEntryState.text[g_encodedTextEntryState.value] =
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        *textEntry->text[g_languageIndex];
+        *textEntry->strings[g_languageIndex];
 #else
-        **textEntry->text;
+        **textEntry->strings;
 #endif
     count = g_encodedTextEntryState.count + 1;
     g_encodedTextEntryState.value++;

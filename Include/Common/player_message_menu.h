@@ -18,8 +18,6 @@ extern s32 g_pakSaveMenuActiveDe;
 
 extern s32 g_pakRequestLatched;
 
-struct PakNoteTextEntry;
-
 extern char *g_pakSnapshotGameNameFixed;
 
 extern s32 g_pakProfileLoadMode_de;
@@ -38,14 +36,9 @@ extern s32 g_introSelectedItem;
 
 extern s32 g_pakNoteTitleSelector;
 
-struct PakNoteTextEntry;
-
 extern char *g_pakProfileGameNameFixed;
 
 extern s32 g_pakProbeRequested;
 
 struct Player;
-
-struct PakStatusPakSaveMenu;
-struct PakNotesMenu;
 #endif

@@ -43,43 +43,43 @@ s32 Menu_ToggleGameOptionBits(s32 entry, s32 optionMask) {
  * @behavior Stores in the label the name for g_encodedSelectedLevelIndex 0 to 10 (the levels, bosses and credits),
  * and g_unlockedLevelResultLabel for any other value.
  */
-s32 Menu_SetSelectedLevelLabel(SelectedLevelLabelItem *label) {
+s32 Menu_SetSelectedLevelLabel(MenuBuildEntry *label) {
     switch (g_encodedSelectedLevelIndex) {
     default:
-        label->value = &g_unlockedLevelResultLabel;
+        label->strings = (u8 **)&g_unlockedLevelResultLabel;
         break;
     case 0:
-        label->value = &g_selectedLevelPortOfAdiaLabel;
+        label->strings = &g_selectedLevelPortOfAdiaLabel;
         break;
     case 1:
-        label->value = &g_selectedLevelRiverOfSoulsLabel;
+        label->strings = &g_selectedLevelRiverOfSoulsLabel;
         break;
     case 2:
-        label->value = &g_selectedLevelDeathMarshesLabel;
+        label->strings = &g_selectedLevelDeathMarshesLabel;
         break;
     case 3:
-        label->value = &g_selectedLevelLairOfTheBlindOnesLabel;
+        label->strings = &g_selectedLevelLairOfTheBlindOnesLabel;
         break;
     case 4:
-        label->value = &g_selectedLevelHiveOfTheMantidsLabel;
+        label->strings = &g_selectedLevelHiveOfTheMantidsLabel;
         break;
     case 5:
-        label->value = &g_selectedLevelPrimagensLightshipLabel;
+        label->strings = &g_selectedLevelPrimagensLightshipLabel;
         break;
     case 6:
-        label->value = &g_selectedLevelBlindBossLabel;
+        label->strings = &g_selectedLevelBlindBossLabel;
         break;
     case 7:
-        label->value = &g_selectedLevelQueenBossLabel;
+        label->strings = &g_selectedLevelQueenBossLabel;
         break;
     case 8:
-        label->value = &g_selectedLevelMotherBossLabel;
+        label->strings = &g_selectedLevelMotherBossLabel;
         break;
     case 9:
-        label->value = &g_selectedLevelPrimagenBossLabel;
+        label->strings = &g_selectedLevelPrimagenBossLabel;
         break;
     case 10:
-        label->value = &g_selectedLevelCreditsLabel;
+        label->strings = &g_selectedLevelCreditsLabel;
         break;
     }
     return 0;

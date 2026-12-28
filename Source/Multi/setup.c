@@ -253,16 +253,16 @@ s32 Setup_UpdateNameCursor(void *owner, MenuBuildState *menu) {
  * @return Always 0.
  * @behavior The chosen character joins the name until it holds eight, and the cursor stops blinking.
  */
-s32 Setup_AppendNameCharacter(PakNoteTextEntry *textEntry, MenuRules *menuRules) {
+s32 Setup_AppendNameCharacter(MenuBuildEntry *textEntry, MenuRules *menuRules) {
  s32 value; s32 count; s32 index=Player_GetPlayerIndex(&g_playerViewRenderContext,menuRules->locked);
  g_multiplayerNameEntryStates[index].timer=0;
  if(g_multiplayerNameEntryStates[index].count == 8) return 0;
  {
  g_multiplayerNameEntryStates[index].text[g_multiplayerNameEntryStates[index].value]=
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
-     **textEntry->text;
+     **textEntry->strings;
 #elif defined(VERSION_EU) || defined(VERSION_EU_X)
-     *textEntry->text[g_playerViewRenderContext.object.language];
+     *textEntry->strings[g_playerViewRenderContext.object.language];
 #endif
  value=g_multiplayerNameEntryStates[index].value+1;
  count=g_multiplayerNameEntryStates[index].count+1;

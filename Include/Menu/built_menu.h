@@ -142,6 +142,8 @@ struct MenuBuildEntry {
         s32 resource;
         /** Text of a label entry. @behavior MUST point at a terminated string. */
         char *text;
+        /** String slot of a label, one pointer per language. @behavior Handlers MUST write within the string. */
+        u8 **strings;
         /** Control binding the entry edits. @behavior Binding rows MUST edit it in place. */
         struct Binding *binding;
         /** Text slot or table of a run time label. @behavior The text MUST be chosen from it. */

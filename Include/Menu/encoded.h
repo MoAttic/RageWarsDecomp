@@ -10,7 +10,7 @@ extern void Encoded_UpdateLevelSelectionAvailability(LevelSelectOwner *owner);
 extern void Encoded_DrawTextEntryCursor(void *menu, union SetupScreenModel *item, void *third, MenuBuildState *style);
 extern s32 Encoded_UpdateTextEntryCursor(void *entry, struct MenuBuildState *menu);
 extern s32 Encoded_TextEntryReturnZero(void);
-extern s32 Encoded_InsertTextEntryCharacter(struct PakNoteTextEntry *textEntry);
+extern s32 Encoded_InsertTextEntryCharacter(struct MenuBuildEntry *textEntry);
 extern s32 Encoded_DeletePreviousTextEntryCharacter(void);
 extern s32 Encoded_CheckEncodedText(u8 *input);
 extern s32 Encoded_SetTextEntryResultLabel(MenuBuildEntry *labelItem);

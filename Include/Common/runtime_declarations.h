@@ -155,7 +155,6 @@ struct MenuWidget;
 struct ListScreenItem;
 struct MenuWidget;
 struct ControllerProfile;
-struct PakNotesMenuItem;
 struct Record;
 struct ResourcePageMapping;
 struct Shared_AnimState;
@@ -2448,15 +2447,6 @@ typedef struct OptionsOpenScreen OptionsOpenScreen;
 
 struct SceneTriggerQueueOwner;
 
-struct PakNotesMenu;
-typedef struct PakNotesMenu PakNotesMenu;
-
-struct PakNotesMenuItem;
-
-
-struct PakStatusPakSaveMenu;
-typedef struct PakStatusPakSaveMenu PakStatusPakSaveMenu;
-
 struct VoiceVolumeParameters;
 typedef struct VoiceVolumeParameters VoiceVolumeParameters;
 
@@ -2614,10 +2604,6 @@ typedef union fu fu;
 
 
 struct QueuedModelInstance;
-
-
-struct SelectedLevelLabelItem;
-typedef struct SelectedLevelLabelItem SelectedLevelLabelItem;
 
 
 struct ALDelayAudioSetEffectParameter;
@@ -3227,30 +3213,8 @@ struct OptionsOpenScreen {
 struct MenuWidget;
 struct EntryOvlSceneDispatchAndRecycleQueuedTriggers;
 struct SceneTriggerQueueOwner;
-struct PakNotesMenuItem;
 #include "Common/pak_menu.h"
 #include "Common/shared_particleinstance.h"
-struct PakNotesMenu;
-/**
- * @behavior Controller Pak notes menu view that exposes the note item list and the owning Pak menu slot.
- */
-struct PakNotesMenu {
-    char pad0[0xC];
-    struct PakNotesMenuItem *items;
-    char pad10[0x10];
-    struct ControllerProfile *owner;
-};
-struct PakStatusPakSaveMenu;
-/**
- * @behavior Controller Pak save menu view that exposes the status text, the player and the Pak menu slot.
- */
-struct PakStatusPakSaveMenu {
-    char pad0[0x14];
-    char *text;
-    char pad18[4];
-    struct Player *player;
-    struct ControllerProfile *slot;
-};
 struct VoiceVolumeParameters;
 /**
  * @behavior Partial voice parameter block that exposes the pan value at offset 0x18.
@@ -3696,14 +3660,6 @@ union fu {
 };
 struct QueuedModelInstance;
 struct LevelActor;
-struct SelectedLevelLabelItem;
-/**
- * @behavior Label item view that exposes the pointer to the selected level value at offset 0x14.
- */
-struct SelectedLevelLabelItem {
-    u8 pad0[0x14];
-    s32 **value;
-};
 
 struct PlayerMenuResumeActor;
 struct ActorPakEnterPlayerOptions;

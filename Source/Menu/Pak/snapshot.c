@@ -1296,10 +1296,10 @@ show_error:
 #undef PAK_SNAPSHOT_CHECKSUM_SEED
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-#define ENTRY_TEXT(e) ((e)->text[g_languageIndex])
+#define ENTRY_TEXT(e) ((e)->strings[g_languageIndex])
 #define PAK_HEADER_376C g_pakSpaceLabelScannedLocalized_eu
 #else
-#define ENTRY_TEXT(e) (*(e)->text)
+#define ENTRY_TEXT(e) (*(e)->strings)
 #define PAK_HEADER_376C (&g_pakSpaceLabelScannedText)
 #endif
 
@@ -1368,8 +1368,8 @@ static inline s32 findNote_snapshotHandlemenuaction(s32 ch, s32 *found)
 
 /**
  * Per-frame text callback for a note row, showing the slot's name, extension and size in pages.
- * @param entry Row text entry; id minus 3 is the note slot and its text MUST have room for the columns written.
- * @param menu Pak notes menu; owner MUST be valid outside scan mode.
+ * @param entry Row text entry; index minus 3 is the note slot and its text MUST have room for the columns written.
+ * @param menu Pak notes menu; input MUST be valid outside scan mode.
  * @return Always 0.
  * @behavior Does nothing once g_pakMenuPromptAccepted is set. Otherwise it writes into the entry text from offset
  * 3: 16 name characters and, after one skipped column, 4 extension characters, then the size. Empty or unreadable
@@ -1378,7 +1378,7 @@ static inline s32 findNote_snapshotHandlemenuaction(s32 ch, s32 *found)
  * starts right after the extension.
  * @hazard The invalid character check reads 17 bytes of the 16-byte name buffer.
  */
-s32 Snapshot_UpdateNoteLabel(PakNoteTextEntry *entry, PakNotesMenu *menu) {
+s32 Snapshot_UpdateNoteLabel(MenuBuildEntry *entry, MenuBuildState *menu) {
     u8 name[16];
     u8 ext[8];
     char companyCode[8];
@@ -1398,14 +1398,14 @@ s32 Snapshot_UpdateNoteLabel(PakNoteTextEntry *entry, PakNotesMenu *menu) {
 #endif
 
     c = ' ';
-    index = entry->id - 3;
+    index = entry->index - 3;
     if (g_pakMenuPromptAccepted != 0) {
         return 0;
     }
     if (g_pakUseScannedChannel != 0) {
         ch = g_introSelectedItem;
     } else {
-        ch = menu->owner->port;
+        ch = menu->input->port;
     }
     result = Note_ReadNoteInfo(ch, index, &exists, name, ext, &size, companyCode, gameCode);
     if (exists != 0 && result == 0) {
@@ -1460,14 +1460,14 @@ s32 Snapshot_UpdateNoteLabel(PakNoteTextEntry *entry, PakNotesMenu *menu) {
 
 /**
  * Text callback that shows the chosen pak's free pages and the pages the pending operation needs.
- * @param entry Label entry; its text pointer is replaced for the current flow.
- * @param menu Pak save menu; slot MUST be valid outside scan mode.
+ * @param entry Label entry; its string slot is replaced for the current flow.
+ * @param menu Pak save menu; input MUST be valid outside scan mode.
  * @return Always 0.
  * @behavior Selects the label text for save, scan, load or idle. In save, scan and load flows, when the free-page
  * query succeeds, writes three digits of free pages at offset 14 and of required pages at offset 31 into the shared
  * label text. A profile save requires the pages of 24 bytes, all other cases the pages of a snapshot.
  */
-s32 Snapshot_UpdateSpaceLabel(PakNoteTextEntry *entry, PakStatusPakSaveMenu *menu) {
+s32 Snapshot_UpdateSpaceLabel(MenuBuildEntry *entry, MenuBuildState *menu) {
     Digits digits;
     s32 freeSpace;
     s32 ch;
@@ -1481,12 +1481,12 @@ s32 Snapshot_UpdateSpaceLabel(PakNoteTextEntry *entry, PakStatusPakSaveMenu *men
     if (g_pakUseScannedChannel != 0) {
         ch = g_introSelectedItem;
     } else {
-        ch = menu->slot->port;
+        ch = menu->input->port;
     }
     digits = k_pakDigitsInitial;
     buffer = &digits;
     if (g_pakSaveMenuActiveDe != 0) {
-        entry->text = &g_pakSpaceLabelText;
+        entry->strings = &g_pakSpaceLabelText;
         if (Note_GetFreePages(ch, &freeSpace) == 0) {
             if (g_pakProfileLoadMode_de) need=Note_BytesToPakPages(24); else need=spaceRequired_snapshotHandlemenuaction(g_worldSnapshotNoteBytes);
             text = ENTRY_TEXT(entry);
@@ -1507,7 +1507,7 @@ s32 Snapshot_UpdateSpaceLabel(PakNoteTextEntry *entry, PakStatusPakSaveMenu *men
     } else if (g_pakProfileLoadActive != 0) {
         header = &g_pakSpaceLabelText;
     show_space:
-        entry->text = header;
+        entry->strings = header;
         result = Note_GetFreePages(ch, &freeSpace);
         need = Note_BytesToPakPages(g_worldSnapshotNoteBytes + 1552);
         text = ENTRY_TEXT(entry);
@@ -1525,7 +1525,7 @@ s32 Snapshot_UpdateSpaceLabel(PakNoteTextEntry *entry, PakStatusPakSaveMenu *men
             text[1] = digits.c[2];
         }
     } else {
-        entry->text = &g_unlockedLevelResultLabel;
+        entry->strings = (u8 **)&g_unlockedLevelResultLabel;
     }
     return 0;
 }
@@ -1791,7 +1791,7 @@ s32 Snapshot_RestoreSaveBlock(void *menuOwner, MenuBuildState *menu) {
  * @behavior Picks one of 12 titles for scores below 50, 150, 300, 500, 800, 1300, 2000, 3000, 4500, 6500, 9999, or
  * from 9999 up, and overwrites the last 11 characters of the line with it.
  */
-s32 Snapshot_UpdateScoreTitle(PakNoteTextEntry *item) {
+s32 Snapshot_UpdateScoreTitle(MenuBuildEntry *item) {
     char *title;
     u8 *dest;
     s32 i;
@@ -1824,7 +1824,7 @@ s32 Snapshot_UpdateScoreTitle(PakNoteTextEntry *item) {
     } else if (score >= 9999) {
         title = g_pakRankScoreTitles[11];
     }
-    dest = *item->text;
+    dest = *item->strings;
     dest += Menu_CountLineChars(item) - 11;
     if (title != 0) {
         for (i = 0; i < 11; i++) {
