@@ -318,14 +318,10 @@ s32 SmpFrameAnim_DestroyController(void *allocation) {
 }
 
 #if defined(VERSION_US_REV1)
-SmpFrameControllerEventRecords g_smpFrameControllerEventRecords = {
-    3587,
-    30000,
-    (unsigned int)addrLow_SmpFrameAnim_DestroyController,
-    3592,
-    30000,
-    (unsigned int)addrLow_SmpFrameAnim_UpdateFrameSequence,
-    { 0x00000000, 0x00000000, 0x00000000 },
+EventHandlerRecord g_smpFrameControllerEventRecords[3] = {
+    { 3587, 30000, (void *)addrLow_SmpFrameAnim_DestroyController },
+    { 3592, 30000, (void *)addrLow_SmpFrameAnim_UpdateFrameSequence },
+    { 0, 0, 0 },
 };
 SmpControllerEventRecordTails g_smpControllerEventRecordTails = {
     { 199, 179, 181, 3587, 30000 },

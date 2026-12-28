@@ -39,13 +39,9 @@ RestPlayerDispatchPlayerSettingsEventDataVariant3 g_playerDispatchPlayerSettings
 #endif
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
-RestPlayerDispatchplayersettingseventPointerTable1Record g_dispatchPlayerSettingsEventHandlers = {
-    3591,
-    5,
-    (unsigned int)addrLow_Player_EmptySettingsEntryHook,
-    3592,
-    5,
-    (unsigned int)addrLow_Player_UpdatePlayerSettingsExit,
+EventHandlerRecord g_dispatchPlayerSettingsEventHandlers[2] = {
+    { 3591, 5, (void *)addrLow_Player_EmptySettingsEntryHook },
+    { 3592, 5, (void *)addrLow_Player_UpdatePlayerSettingsExit },
 };
 #endif
 
@@ -61,177 +57,163 @@ PlayerSettingsEventHandlersUsLayout g_playerSettingsEventHandlersUs = {
 
 #if !(defined(VERSION_US) || defined(VERSION_US_REV1))
 #if defined(VERSION_DE)
-RestAchieveCreateResultsScreenDataRecord g_achieveCreateResultsScreenData = {
-    3592,
-    18,
-    (unsigned int)addrLow_Achieve_UpdateResultSelectionMessage,
-    3591,
-    18,
-    (unsigned int)addrLow_Achieve_ResultScreenReturnZero,
-    3590,
-    18,
-    (unsigned int)addrLow_Achieve_CreateResultsScreen,
-    3587,
-    18,
-    (unsigned int)addrLow_CPlayerPreview_CloseSelectionMessageScreen,
-    2,
-    18,
-    (unsigned int)addrLow_Achieve_AcknowledgeResultsEvent,
-    1,
-    18,
-    (unsigned int)addrLow_Achieve_HandleResultsMenuChoice,
-    3594,
-    18,
-    (unsigned int)addrLow_Achieve_UpdateResultsScreen,
-    { 0, 0, 0, 0, 0xe07, 6 },
+struct {
+    EventHandlerRecord rows[8];
+    u32 staleWords[3];
+} g_achieveCreateResultsScreenData = {
+    {
+        { 3592, 18, (void *)addrLow_Achieve_UpdateResultSelectionMessage },
+        { 3591, 18, (void *)addrLow_Achieve_ResultScreenReturnZero },
+        { 3590, 18, (void *)addrLow_Achieve_CreateResultsScreen },
+        { 3587, 18, (void *)addrLow_CPlayerPreview_CloseSelectionMessageScreen },
+        { 2, 18, (void *)addrLow_Achieve_AcknowledgeResultsEvent },
+        { 1, 18, (void *)addrLow_Achieve_HandleResultsMenuChoice },
+        { 3594, 18, (void *)addrLow_Achieve_UpdateResultsScreen },
+        { 0, 0, 0 },
+    },
+    { 0, 0xe07, 6 },
 };
 #endif
 #if defined(VERSION_EU)
-RestAchieveCreateResultsScreenDataRecordVariant2 g_achieveCreateResultsScreenData = {
-    3592,
-    18,
-    0x00439B58,
-    3591,
-    18,
-    0x004399A8,
-    3590,
-    18,
-    0x00438880,
-    3587,
-    18,
-    0x00439978,
-    2,
-    18,
-    0x00439D30,
-    1,
-    18,
-    0x00439C68,
-    3594,
-    18,
-    0x004399B0,
-    { 0x00000000, 0x00000000, 0x00000000, 0x0002FFFF, 0x00200800, 0x7FFF4000 },
+struct {
+    EventHandlerRecord rows[8];
+    u32 staleWords[3];
+} g_achieveCreateResultsScreenData = {
+    {
+        { 3592, 18, (void *)addrLow_Achieve_UpdateResultSelectionMessage },
+        { 3591, 18, (void *)addrLow_Achieve_ResultScreenReturnZero },
+        { 3590, 18, (void *)addrLow_Achieve_CreateResultsScreen },
+        { 3587, 18, (void *)addrLow_CPlayerPreview_CloseSelectionMessageScreen },
+        { 2, 18, (void *)addrLow_Achieve_AcknowledgeResultsEvent },
+        { 1, 18, (void *)addrLow_Achieve_HandleResultsMenuChoice },
+        { 3594, 18, (void *)addrLow_Achieve_UpdateResultsScreen },
+        { 0, 0, 0 },
+    },
+    { 0x0002FFFF, 0x00200800, 0x7FFF4000 },
 };
 #endif
 #if defined(VERSION_EU_X)
-RestAchieveCreateResultsScreenDataRecordVariant3 g_achieveCreateResultsScreenData = {
-    3592,
-    18,
-    0x00439C88,
-    3591,
-    18,
-    0x00439AD8,
-    3590,
-    18,
-    0x004389B0,
-    3587,
-    18,
-    0x00439AA8,
-    2,
-    18,
-    0x00439E60,
-    1,
-    18,
-    0x00439D98,
-    3594,
-    18,
-    0x00439AE0,
-    { 0x00000000, 0x00000000, 0x00000000, 0x8C6A0008, 0xACC80000, 0xACC90004 },
+struct {
+    EventHandlerRecord rows[8];
+    u32 staleWords[3];
+} g_achieveCreateResultsScreenData = {
+    {
+        { 3592, 18, (void *)addrLow_Achieve_UpdateResultSelectionMessage },
+        { 3591, 18, (void *)addrLow_Achieve_ResultScreenReturnZero },
+        { 3590, 18, (void *)addrLow_Achieve_CreateResultsScreen },
+        { 3587, 18, (void *)addrLow_CPlayerPreview_CloseSelectionMessageScreen },
+        { 2, 18, (void *)addrLow_Achieve_AcknowledgeResultsEvent },
+        { 1, 18, (void *)addrLow_Achieve_HandleResultsMenuChoice },
+        { 3594, 18, (void *)addrLow_Achieve_UpdateResultsScreen },
+        { 0, 0, 0 },
+    },
+    { 0x8C6A0008, 0xACC80000, 0xACC90004 },
 };
 #endif
 #endif
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
-RestAchieveCreateresultsscreenPointerTable1Record g_achieveResultsScreenCallbackRecords = {
-    3592,
-    18,
-    PACKED_CALLBACK_LOW(Achieve_UpdateResultSelectionMessage),
-    3591,
-    18,
-    PACKED_CALLBACK_LOW(Achieve_ResultScreenReturnZero),
+EventHandlerRecord g_achieveResultsScreenCallbackRecords[2] = {
+    { 3592, 18, (void *)PACKED_CALLBACK_LOW(Achieve_UpdateResultSelectionMessage) },
+    { 3591, 18, (void *)PACKED_CALLBACK_LOW(Achieve_ResultScreenReturnZero) },
 };
 #endif
 
 #if defined(VERSION_US)
-RestAchieveCreateresultsscreenPointerTableTailUsRecord g_AchieveCreateresultsscreenPointerTableTailUs = {
-    3590,
-    18,
-    0x00437C30,
-    3587,
-    18,
-    0x00438C84,
-    2,
-    18,
-    0x0043903C,
-    1,
-    18,
-    0x00438F74,
-    3594,
-    18,
-    0x00438CBC,
-    { 0x00000000, 0x00000000, 0x00000000, 0x4E452E48, 0x1CE8002B, 0x433A5C50 },
+struct {
+    EventHandlerRecord rows[6];
+    u32 staleWords[3];
+} g_AchieveCreateresultsscreenPointerTableTailUs = {
+    {
+        { 3590, 18, (void *)addrLow_Achieve_CreateResultsScreen },
+        { 3587, 18, (void *)addrLow_CPlayerPreview_CloseSelectionMessageScreen },
+        { 2, 18, (void *)addrLow_Achieve_AcknowledgeResultsEvent },
+        { 1, 18, (void *)addrLow_Achieve_HandleResultsMenuChoice },
+        { 3594, 18, (void *)addrLow_Achieve_UpdateResultsScreen },
+        { 0, 0, 0 },
+    },
+    { 0x4E452E48, 0x1CE8002B, 0x433A5C50 },
 };
 #endif
 
 #if !(defined(VERSION_US) || defined(VERSION_US_REV1))
 #if defined(VERSION_DE)
-RestMenuCreateSoundOptionsScreenData g_menuCreateSoundOptionsScreenData = { { { 3591, 6, (void *)addrLow_Menu_SoundOptionsReturnZero },
-         { 3592, 6, (void *)addrLow_Menu_UpdateSoundOptionsScreen }, { 3590, 6, (void *)addrLow_Menu_CreateSoundOptionsScreen },
-         { 3587, 6, (void *)addrLow_Menu_FreeSoundOptionsScreen }, { 2, 6, (void *)addrLow_Menu_CancelSoundOptionsScreen },
-         { 1, 6, (void *)addrLow_Menu_ConfirmSoundOptionsScreen }, { 0, 0, 0 } }, { { 3591, 13, (void *)addrLow_Menu_SoundSliderReturnZero },
-         { 3592, 13, (void *)addrLow_Menu_ApplySoundSliders }, { 3590, 13, (void *)addrLow_Menu_CreateSoundSliders },
-         { 3587, 13, (void *)addrLow_Menu_FreeSoundSliders }, { 2, 13, (void *)addrLow_Menu_CancelSoundSliderPopup },
-         { 1, 13, (void *)addrLow_Menu_ConfirmSoundSliderPopup }, { 0, 0, 0 } } };
+EventHandlerRecord g_menuCreateSoundOptionsScreenData[14] = {
+    { 3591, 6, (void *)addrLow_Menu_SoundOptionsReturnZero },
+    { 3592, 6, (void *)addrLow_Menu_UpdateSoundOptionsScreen },
+    { 3590, 6, (void *)addrLow_Menu_CreateSoundOptionsScreen },
+    { 3587, 6, (void *)addrLow_Menu_FreeSoundOptionsScreen },
+    { 2, 6, (void *)addrLow_Menu_CancelSoundOptionsScreen },
+    { 1, 6, (void *)addrLow_Menu_ConfirmSoundOptionsScreen },
+    { 0, 0, 0 },
+    { 3591, 13, (void *)addrLow_Menu_SoundSliderReturnZero },
+    { 3592, 13, (void *)addrLow_Menu_ApplySoundSliders },
+    { 3590, 13, (void *)addrLow_Menu_CreateSoundSliders },
+    { 3587, 13, (void *)addrLow_Menu_FreeSoundSliders },
+    { 2, 13, (void *)addrLow_Menu_CancelSoundSliderPopup },
+    { 1, 13, (void *)addrLow_Menu_ConfirmSoundSliderPopup },
+    { 0, 0, 0 },
+};
 #endif
 #if defined(VERSION_EU)
-RestMenuCreateSoundOptionsScreenDataVariant2 g_menuCreateSoundOptionsScreenData = { { { 3591, 6, (void *)addrLow_Menu_SoundOptionsReturnZero },
-         { 3592, 6, (void *)addrLow_Menu_UpdateSoundOptionsScreen }, { 3590, 6, (void *)PACKED_CALLBACK_LOW(Menu_CreateSoundOptionsScreen) },
-         { 3587, 6, (void *)PACKED_CALLBACK_LOW(Menu_FreeSoundOptionsScreen) }, { 2, 6, (void *)PACKED_CALLBACK_LOW(Menu_CancelSoundOptionsScreen) },
-         { 1, 6, (void *)PACKED_CALLBACK_LOW(Menu_ConfirmSoundOptionsScreen) }, { 0, 0, 0 }, { 3591, 13,
-             (void *)PACKED_CALLBACK_LOW(Menu_SoundSliderReturnZero) }, { 3592, 13, (void *)PACKED_CALLBACK_LOW(Menu_ApplySoundSliders) },
-         { 3590, 13, (void *)PACKED_CALLBACK_LOW(Menu_CreateSoundSliders) }, { 3587, 13, (void *)PACKED_CALLBACK_LOW(Menu_FreeSoundSliders) },
-         { 2, 13, (void *)PACKED_CALLBACK_LOW(Menu_CancelSoundSliderPopup) }, { 1, 13, (void *)PACKED_CALLBACK_LOW(Menu_ConfirmSoundSliderPopup) },
-         { 0, 0, 0 } } };
+EventHandlerRecord g_menuCreateSoundOptionsScreenData[14] = {
+    { 3591, 6, (void *)addrLow_Menu_SoundOptionsReturnZero },
+    { 3592, 6, (void *)addrLow_Menu_UpdateSoundOptionsScreen },
+    { 3590, 6, (void *)PACKED_CALLBACK_LOW(Menu_CreateSoundOptionsScreen) },
+    { 3587, 6, (void *)PACKED_CALLBACK_LOW(Menu_FreeSoundOptionsScreen) },
+    { 2, 6, (void *)PACKED_CALLBACK_LOW(Menu_CancelSoundOptionsScreen) },
+    { 1, 6, (void *)PACKED_CALLBACK_LOW(Menu_ConfirmSoundOptionsScreen) },
+    { 0, 0, 0 },
+    { 3591, 13, (void *)PACKED_CALLBACK_LOW(Menu_SoundSliderReturnZero) },
+    { 3592, 13, (void *)PACKED_CALLBACK_LOW(Menu_ApplySoundSliders) },
+    { 3590, 13, (void *)PACKED_CALLBACK_LOW(Menu_CreateSoundSliders) },
+    { 3587, 13, (void *)PACKED_CALLBACK_LOW(Menu_FreeSoundSliders) },
+    { 2, 13, (void *)PACKED_CALLBACK_LOW(Menu_CancelSoundSliderPopup) },
+    { 1, 13, (void *)PACKED_CALLBACK_LOW(Menu_ConfirmSoundSliderPopup) },
+    { 0, 0, 0 },
+};
 #endif
 #if defined(VERSION_EU_X)
-RestMenuCreateSoundOptionsScreenDataVariant3 g_menuCreateSoundOptionsScreenData = { { { 3591, 6, (void *)addrLow_Menu_SoundOptionsReturnZero },
-         { 3592, 6, (void *)addrLow_Menu_UpdateSoundOptionsScreen }, { 3590, 6, (void *)addrLow_Menu_CreateSoundOptionsScreen },
-         { 3587, 6, (void *)addrLow_Menu_FreeSoundOptionsScreen }, { 2, 6, (void *)addrLow_Menu_CancelSoundOptionsScreen },
-         { 1, 6, (void *)addrLow_Menu_ConfirmSoundOptionsScreen }, { 0, 0, 0 } }, { { 3591, 13, (void *)addrLow_Menu_SoundSliderReturnZero },
-         { 3592, 13, (void *)addrLow_Menu_ApplySoundSliders }, { 3590, 13, (void *)addrLow_Menu_CreateSoundSliders },
-         { 3587, 13, (void *)addrLow_Menu_FreeSoundSliders }, { 2, 13, (void *)addrLow_Menu_CancelSoundSliderPopup },
-         { 1, 13, (void *)addrLow_Menu_ConfirmSoundSliderPopup }, { 0, 0, 0 } } };
+EventHandlerRecord g_menuCreateSoundOptionsScreenData[14] = {
+    { 3591, 6, (void *)addrLow_Menu_SoundOptionsReturnZero },
+    { 3592, 6, (void *)addrLow_Menu_UpdateSoundOptionsScreen },
+    { 3590, 6, (void *)addrLow_Menu_CreateSoundOptionsScreen },
+    { 3587, 6, (void *)addrLow_Menu_FreeSoundOptionsScreen },
+    { 2, 6, (void *)addrLow_Menu_CancelSoundOptionsScreen },
+    { 1, 6, (void *)addrLow_Menu_ConfirmSoundOptionsScreen },
+    { 0, 0, 0 },
+    { 3591, 13, (void *)addrLow_Menu_SoundSliderReturnZero },
+    { 3592, 13, (void *)addrLow_Menu_ApplySoundSliders },
+    { 3590, 13, (void *)addrLow_Menu_CreateSoundSliders },
+    { 3587, 13, (void *)addrLow_Menu_FreeSoundSliders },
+    { 2, 13, (void *)addrLow_Menu_CancelSoundSliderPopup },
+    { 1, 13, (void *)addrLow_Menu_ConfirmSoundSliderPopup },
+    { 0, 0, 0 },
+};
 #endif
 #endif
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
-RestMenuCreatesoundoptionsscreenPointerTable1Record g_createSoundOptionsScreenEventHandlers = {
-    3591,
-    6,
-    PACKED_CALLBACK_LOW(Menu_SoundOptionsReturnZero),
-    3592,
-    6,
-    PACKED_CALLBACK_LOW(Menu_UpdateSoundOptionsScreen),
+EventHandlerRecord g_createSoundOptionsScreenEventHandlers[2] = {
+    { 3591, 6, (void *)PACKED_CALLBACK_LOW(Menu_SoundOptionsReturnZero) },
+    { 3592, 6, (void *)PACKED_CALLBACK_LOW(Menu_UpdateSoundOptionsScreen) },
 };
 #endif
 
 #if defined(VERSION_US)
-MenuCreatesoundoptionsscreenPointerWordsTailUsLayout g_MenuCreatesoundoptionsscreenPointerTableTailUs = {
-    {
-        { 3590, 6, (void *)addrLow_Menu_CreateSoundOptionsScreen },
-        { 3587, 6, (void *)addrLow_Menu_FreeSoundOptionsScreen },
-        { 2, 6, (void *)(PACKED_CALLBACK_LOW(Menu_UpdateSoundOptionsScreen) + 348) },
-        { 1, 6, (void *)(PACKED_CALLBACK_LOW(Menu_UpdateSoundOptionsScreen) + 272) },
-        { 0, 0, 0 },
-    },
-    {
-        { 3591, 13, (void *)addrLow_Menu_SoundSliderReturnZero },
-        { 3592, 13, (void *)addrLow_Menu_ApplySoundSliders },
-        { 3590, 13, (void *)addrLow_Menu_CreateSoundSliders },
-        { 3587, 13, (void *)addrLow_Menu_FreeSoundSliders },
-        { 2, 13, (void *)addrLow_Menu_CancelSoundSliderPopup },
-        { 1, 13, (void *)addrLow_Menu_ConfirmSoundSliderPopup },
-        { 0, 0, 0 },
-    }
+EventHandlerRecord g_MenuCreatesoundoptionsscreenPointerTableTailUs[12] = {
+    { 3590, 6, (void *)addrLow_Menu_CreateSoundOptionsScreen },
+    { 3587, 6, (void *)addrLow_Menu_FreeSoundOptionsScreen },
+    { 2, 6, (void *)(PACKED_CALLBACK_LOW(Menu_UpdateSoundOptionsScreen) + 348) },
+    { 1, 6, (void *)(PACKED_CALLBACK_LOW(Menu_UpdateSoundOptionsScreen) + 272) },
+    { 0, 0, 0 },
+    { 3591, 13, (void *)addrLow_Menu_SoundSliderReturnZero },
+    { 3592, 13, (void *)addrLow_Menu_ApplySoundSliders },
+    { 3590, 13, (void *)addrLow_Menu_CreateSoundSliders },
+    { 3587, 13, (void *)addrLow_Menu_FreeSoundSliders },
+    { 2, 13, (void *)addrLow_Menu_CancelSoundSliderPopup },
+    { 1, 13, (void *)addrLow_Menu_ConfirmSoundSliderPopup },
+    { 0, 0, 0 },
 };
 #endif
 
@@ -266,26 +248,14 @@ RestFrontendPulseProfileResetWidgetDataVariant2 g_frontendPulseProfileResetWidge
 #endif
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
-RestFrontendPulseprofileresetwidgetPointerTable1Record g_pulseProfileResetWidgetEventHandlers = {
-    3592,
-    24,
-    PACKED_CALLBACK_LOW(Frontend_PulseProfileResetWidget),
-    3590,
-    24,
-    (unsigned int)addrLow_Frontend_CreateProfileResetScreen,
-    3587,
-    24,
-    PACKED_CALLBACK_LOW(Frontend_FreeProfileResetScreen),
-    1,
-    24,
-    PACKED_CALLBACK_LOW(ProfileReset_ReturnUnhandledEvent),
-    2,
-    24,
-    PACKED_CALLBACK_LOW(Frontend_AcknowledgeProfileResetEvent),
-    10,
-    24,
-    PACKED_CALLBACK_LOW(Frontend_HandleProfileResetConfirm),
-    { 0x00000000, 0x00000000, 0x00000000 },
+EventHandlerRecord g_pulseProfileResetWidgetEventHandlers[7] = {
+    { 3592, 24, (void *)PACKED_CALLBACK_LOW(Frontend_PulseProfileResetWidget) },
+    { 3590, 24, (void *)addrLow_Frontend_CreateProfileResetScreen },
+    { 3587, 24, (void *)PACKED_CALLBACK_LOW(Frontend_FreeProfileResetScreen) },
+    { 1, 24, (void *)PACKED_CALLBACK_LOW(ProfileReset_ReturnUnhandledEvent) },
+    { 2, 24, (void *)PACKED_CALLBACK_LOW(Frontend_AcknowledgeProfileResetEvent) },
+    { 10, 24, (void *)PACKED_CALLBACK_LOW(Frontend_HandleProfileResetConfirm) },
+    { 0, 0, 0 },
 };
 #endif
 
@@ -719,46 +689,52 @@ struct {
 /* MENU_DISPATCHSETTINGSTABLEEVENT_DATA.CPP */
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 #if defined(VERSION_EU)
-RestMenuDispatchSettingsTableEventData g_menuDispatchSettingsTableEventData = { { { 3592, 9, (void *)addrLow_Menu_UpdateScrollingChoiceScreen },
-         { 3590, 9, (void *)addrLow_Menu_CreateUnlockGatedListScreen }, { 3591, 9, (void *)addrLow_Menu_WrapScrollingChoiceNodes },
-         { 3587, 9, (void *)addrLow_Menu_FreeScrollingChoiceScreen }, { 1, 9, (void *)addrLow_Menu_HandleScrollingChoice },
-         { 2, 9, (void *)addrLow_Menu_CancelScrollingChoiceScreen }, { 0, 0, 0 }, { 3592, 30, (void *)addrLow_Menu_UpdateTitleButtonScreen },
-         { 3590, 30, (void *)addrLow_Menu_CreateTitleButtonScreen }, { 3591, 30, (void *)addrLow_Menu_WrapTitleButtonScreenNodes },
-         { 3587, 30, (void *)addrLow_Menu_FreeTitleButtonScreen }, { 1, 30, (void *)addrLow_Menu_HandleTitleButtonChoice },
-         { 2, 30, (void *)addrLow_Menu_CancelTitleButtonScreen }, { 0, 0, 0 } } };
+EventHandlerRecord g_menuDispatchSettingsTableEventData[14] = {
+    { 3592, 9, (void *)addrLow_Menu_UpdateScrollingChoiceScreen },
+    { 3590, 9, (void *)addrLow_Menu_CreateUnlockGatedListScreen },
+    { 3591, 9, (void *)addrLow_Menu_WrapScrollingChoiceNodes },
+    { 3587, 9, (void *)addrLow_Menu_FreeScrollingChoiceScreen },
+    { 1, 9, (void *)addrLow_Menu_HandleScrollingChoice },
+    { 2, 9, (void *)addrLow_Menu_CancelScrollingChoiceScreen },
+    { 0, 0, 0 },
+    { 3592, 30, (void *)addrLow_Menu_UpdateTitleButtonScreen },
+    { 3590, 30, (void *)addrLow_Menu_CreateTitleButtonScreen },
+    { 3591, 30, (void *)addrLow_Menu_WrapTitleButtonScreenNodes },
+    { 3587, 30, (void *)addrLow_Menu_FreeTitleButtonScreen },
+    { 1, 30, (void *)addrLow_Menu_HandleTitleButtonChoice },
+    { 2, 30, (void *)addrLow_Menu_CancelTitleButtonScreen },
+    { 0, 0, 0 },
+};
 #endif
 #if defined(VERSION_EU_X)
-RestMenuDispatchSettingsTableEventDataVariant2 g_menuDispatchSettingsTableEventData = { { { 3592, 9, (void *)addrLow_Menu_UpdateScrollingChoiceScreen },
-         { 3590, 9, (void *)addrLow_Menu_CreateUnlockGatedListScreen }, { 3591, 9, (void *)addrLow_Menu_WrapScrollingChoiceNodes },
-         { 3587, 9, (void *)addrLow_Menu_FreeScrollingChoiceScreen }, { 1, 9, (void *)addrLow_Menu_HandleScrollingChoice },
-         { 2, 9, (void *)addrLow_Menu_CancelScrollingChoiceScreen }, { 0, 0, 0 } }, { { 3592, 30, (void *)addrLow_Menu_UpdateTitleButtonScreen },
-         { 3590, 30, (void *)addrLow_Menu_CreateTitleButtonScreen }, { 3591, 30, (void *)addrLow_Frontend_WrapNodePairGerman },
-         { 3587, 30, (void *)addrLow_Menu_FreeTitleButtonScreen }, { 1, 30, (void *)addrLow_Menu_HandleTitleButtonChoice },
-         { 2, 30, (void *)addrLow_Menu_CancelTitleButtonScreen }, { 0, 0, 0 } } };
+EventHandlerRecord g_menuDispatchSettingsTableEventData[14] = {
+    { 3592, 9, (void *)addrLow_Menu_UpdateScrollingChoiceScreen },
+    { 3590, 9, (void *)addrLow_Menu_CreateUnlockGatedListScreen },
+    { 3591, 9, (void *)addrLow_Menu_WrapScrollingChoiceNodes },
+    { 3587, 9, (void *)addrLow_Menu_FreeScrollingChoiceScreen },
+    { 1, 9, (void *)addrLow_Menu_HandleScrollingChoice },
+    { 2, 9, (void *)addrLow_Menu_CancelScrollingChoiceScreen },
+    { 0, 0, 0 },
+    { 3592, 30, (void *)addrLow_Menu_UpdateTitleButtonScreen },
+    { 3590, 30, (void *)addrLow_Menu_CreateTitleButtonScreen },
+    { 3591, 30, (void *)addrLow_Frontend_WrapNodePairGerman },
+    { 3587, 30, (void *)addrLow_Menu_FreeTitleButtonScreen },
+    { 1, 30, (void *)addrLow_Menu_HandleTitleButtonChoice },
+    { 2, 30, (void *)addrLow_Menu_CancelTitleButtonScreen },
+    { 0, 0, 0 },
+};
 #endif
 #endif
 
 #if defined(VERSION_US_REV1)
-RestMenuDispatchsettingstableeventPointerTable1Record g_dispatchSettingsTableEventHandlers = {
-    3592,
-    9,
-    PACKED_CALLBACK_LOW(Menu_UpdateScrollingChoiceScreen),
-    3590,
-    9,
-    PACKED_CALLBACK_LOW(Menu_CreateUnlockGatedListScreen),
-    3591,
-    9,
-    PACKED_CALLBACK_LOW(Menu_WrapScrollingChoiceNodes),
-    3587,
-    9,
-    PACKED_CALLBACK_LOW(Menu_FreeScrollingChoiceScreen),
-    1,
-    9,
-    PACKED_CALLBACK_LOW(Menu_HandleScrollingChoice),
-    2,
-    9,
-    PACKED_CALLBACK_LOW(Menu_CancelScrollingChoiceScreen),
-    { 0x00000000, 0x00000000, 0x00000000 },
+EventHandlerRecord g_dispatchSettingsTableEventHandlers[7] = {
+    { 3592, 9, (void *)PACKED_CALLBACK_LOW(Menu_UpdateScrollingChoiceScreen) },
+    { 3590, 9, (void *)PACKED_CALLBACK_LOW(Menu_CreateUnlockGatedListScreen) },
+    { 3591, 9, (void *)PACKED_CALLBACK_LOW(Menu_WrapScrollingChoiceNodes) },
+    { 3587, 9, (void *)PACKED_CALLBACK_LOW(Menu_FreeScrollingChoiceScreen) },
+    { 1, 9, (void *)PACKED_CALLBACK_LOW(Menu_HandleScrollingChoice) },
+    { 2, 9, (void *)PACKED_CALLBACK_LOW(Menu_CancelScrollingChoiceScreen) },
+    { 0, 0, 0 },
 };
 #endif
 
@@ -2477,48 +2453,24 @@ LoadoutAbilitiesItemsUsRev1Layout g_LoadoutAbilitiesItems = {
     { 177, 5003, 4 },
     &g_weaponLockedNoticeText[7],
 };
-RestFourPlayerResultsEventHandlersRecord g_fourPlayerResultsEventHandlers = {
-    3591,
-    8,
-    (unsigned int)addrLow_Player_StartFourPlayerResults,
-    3592,
-    8,
-    (unsigned int)addrLow_Player_UpdateFourPlayerResults,
-    3594,
-    8,
-    (unsigned int)addrLow_Player_DrawFourPlayerResults,
+EventHandlerRecord g_fourPlayerResultsEventHandlers[3] = {
+    { 3591, 8, (void *)addrLow_Player_StartFourPlayerResults },
+    { 3592, 8, (void *)addrLow_Player_UpdateFourPlayerResults },
+    { 3594, 8, (void *)addrLow_Player_DrawFourPlayerResults },
 };
-RestOvl1JDataRecord g_playerResultsCreateHandler = {
-    3590,
-    8,
-    (unsigned int)addrLow_Player_CreateFourPlayerResults,
+EventHandlerRecord g_playerResultsCreateHandler[1] = {
+    { 3590, 8, (void *)addrLow_Player_CreateFourPlayerResults },
 };
-RestEquipmentScreenEventHandlersRecord g_equipmentScreenEventHandlers = {
-    3587,
-    8,
-    (unsigned int)addrLow_Frontend_FreeEquipmentScreen,
-    10,
-    8,
-    (unsigned int)addrLow_Frontend_RestoreEquipmentSelections,
-    2,
-    8,
-    (unsigned int)addrLow_Frontend_CancelEquipmentSelection,
-    1,
-    8,
-    (unsigned int)addrLow_Frontend_ConfirmEquipmentSelection,
-    7,
-    30000,
-    (unsigned int)addrLow_Frontend_SelectPreviousEquipmentChoice,
-    5,
-    30000,
-    (unsigned int)addrLow_Frontend_SelectPreviousEquipmentColumn,
-    8,
-    30000,
-    (unsigned int)addrLow_Frontend_SelectNextEquipmentChoice,
-    6,
-    30000,
-    (unsigned int)addrLow_Frontend_SelectNextEquipmentColumn,
-    { 0x00000000, 0x00000000, 0x00000000 },
+EventHandlerRecord g_equipmentScreenEventHandlers[9] = {
+    { 3587, 8, (void *)addrLow_Frontend_FreeEquipmentScreen },
+    { 10, 8, (void *)addrLow_Frontend_RestoreEquipmentSelections },
+    { 2, 8, (void *)addrLow_Frontend_CancelEquipmentSelection },
+    { 1, 8, (void *)addrLow_Frontend_ConfirmEquipmentSelection },
+    { 7, 30000, (void *)addrLow_Frontend_SelectPreviousEquipmentChoice },
+    { 5, 30000, (void *)addrLow_Frontend_SelectPreviousEquipmentColumn },
+    { 8, 30000, (void *)addrLow_Frontend_SelectNextEquipmentChoice },
+    { 6, 30000, (void *)addrLow_Frontend_SelectNextEquipmentColumn },
+    { 0, 0, 0 },
 };
 char s_bigCheatActivatedText[20] = "big cheat activated";
 void * g_GfxGetnormalizedcounterData[1] = {
@@ -2620,20 +2572,20 @@ EquipmentAndResultsMenuRecords g_equipmentAndPlayerSettingsMenuDataEu = {
 #endif
 
 #if defined(VERSION_DE)
-RestMenuDispatchSettingsTableEventData g_menuDispatchSettingsTableEventData = { {
-        { 3592, 9, (void *)addrLow_Menu_UpdateScrollingChoiceScreen },
-        { 3590, 9, (void *)addrLow_Menu_CreateUnlockGatedListScreen },
-        { 3591, 9, (void *)addrLow_Menu_WrapScrollingChoiceNodes },
-        { 3587, 9, (void *)addrLow_Menu_FreeScrollingChoiceScreen },
-        { 1, 9, (void *)addrLow_Menu_HandleScrollingChoice },
-        { 2, 9, (void *)addrLow_Menu_CancelScrollingChoiceScreen },
-        { 0, 0, 0 },
-        { 3592, 30, (void *)addrLow_Menu_UpdateTitleButtonScreen },
-        { 3590, 30, (void *)addrLow_Menu_CreateTitleButtonScreen },
-        { 3591, 30, (void *)addrLow_Menu_WrapSettingsNodePair },
-        { 3587, 30, (void *)addrLow_Menu_FreeTitleButtonScreen },
-        { 1, 30, (void *)addrLow_Menu_HandleTitleButtonChoice },
-        { 2, 30, (void *)addrLow_Menu_CancelTitleButtonScreen },
-        { 0, 0, 0 }
-} };
+EventHandlerRecord g_menuDispatchSettingsTableEventData[14] = {
+    { 3592, 9, (void *)addrLow_Menu_UpdateScrollingChoiceScreen },
+    { 3590, 9, (void *)addrLow_Menu_CreateUnlockGatedListScreen },
+    { 3591, 9, (void *)addrLow_Menu_WrapScrollingChoiceNodes },
+    { 3587, 9, (void *)addrLow_Menu_FreeScrollingChoiceScreen },
+    { 1, 9, (void *)addrLow_Menu_HandleScrollingChoice },
+    { 2, 9, (void *)addrLow_Menu_CancelScrollingChoiceScreen },
+    { 0, 0, 0 },
+    { 3592, 30, (void *)addrLow_Menu_UpdateTitleButtonScreen },
+    { 3590, 30, (void *)addrLow_Menu_CreateTitleButtonScreen },
+    { 3591, 30, (void *)addrLow_Menu_WrapSettingsNodePair },
+    { 3587, 30, (void *)addrLow_Menu_FreeTitleButtonScreen },
+    { 1, 30, (void *)addrLow_Menu_HandleTitleButtonChoice },
+    { 2, 30, (void *)addrLow_Menu_CancelTitleButtonScreen },
+    { 0, 0, 0 },
+};
 #endif

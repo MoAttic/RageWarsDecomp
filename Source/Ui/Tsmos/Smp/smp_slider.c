@@ -304,32 +304,16 @@ s32 SmpSlider_HighlightSliderItems(struct MenuSliderWidget *menu) {
 }
 
 #if defined(VERSION_US_REV1)
-SmpSliderListEventRecords g_smpSliderListEventRecords = {
-    3591,
-    30000,
-    (unsigned int)g_SmpSlider_DimSliderItemsAddress,
-    15,
-    30000,
-    (unsigned int)addrLow_SmpSlider_HighlightSliderItems,
-    16,
-    30000,
-    (unsigned int)addrLow_SmpList_ResetEntryCommands,
-    8,
-    30000,
-    (unsigned int)addrLow_SmpList_HandleIncrementInput,
-    7,
-    30000,
-    (unsigned int)addrLow_SmpList_HandleDecrementInput,
-    3587,
-    30000,
-    (unsigned int)addrLow_SmpList_DestroyController,
-    11,
-    30000,
-    (unsigned int)addrLow_SmpList_HandleStopEvent,
-    3592,
-    30000,
-    (unsigned int)addrLow_SmpList_UpdateSliderMotion,
-    { 0x00000000, 0x00000000, 0x00000000 },
+EventHandlerRecord g_smpSliderListEventRecords[9] = {
+    { 3591, 30000, (void *)g_SmpSlider_DimSliderItemsAddress },
+    { 15, 30000, (void *)addrLow_SmpSlider_HighlightSliderItems },
+    { 16, 30000, (void *)addrLow_SmpList_ResetEntryCommands },
+    { 8, 30000, (void *)addrLow_SmpList_HandleIncrementInput },
+    { 7, 30000, (void *)addrLow_SmpList_HandleDecrementInput },
+    { 3587, 30000, (void *)addrLow_SmpList_DestroyController },
+    { 11, 30000, (void *)addrLow_SmpList_HandleStopEvent },
+    { 3592, 30000, (void *)addrLow_SmpList_UpdateSliderMotion },
+    { 0, 0, 0 },
 };
 
 /* Zero word after the list button event table; no instruction reads it. */

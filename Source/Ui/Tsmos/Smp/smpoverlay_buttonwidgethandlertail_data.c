@@ -32,25 +32,13 @@ s32 g_pakDialogProbeStateStorage[3] = {
 #endif
 
 #if defined(VERSION_US_REV1)
-RestPakDialogEventHandlerRecordsUsRecord g_pakDialogEventHandlerRecordsUs = {
-    3592,
-    29,
-    (unsigned int)g_SmpOverlay_TickPakDialogAddress,
-    3590,
-    29,
-    (unsigned int)g_SmpOverlay_CreatePakDialogAddress,
-    3587,
-    29,
-    (unsigned int)g_SmpOverlay_DestroyPakDialogAddress,
-    1,
-    29,
-    (unsigned int)g_SmpOverlay_HandlePakDialogChoiceAddress,
-    2,
-    29,
-    (unsigned int)g_SmpOverlay_ConsumePakDialogEventAddress,
-    10,
-    29,
-    (unsigned int)g_SmpOverlay_ReturnUnhandledPakDialogEventAddress,
-    { 0x00000000, 0x00000000, 0x00000000 },
+EventHandlerRecord g_pakDialogEventHandlerRecordsUs[7] = {
+    { 3592, 29, (void *)g_SmpOverlay_TickPakDialogAddress },
+    { 3590, 29, (void *)g_SmpOverlay_CreatePakDialogAddress },
+    { 3587, 29, (void *)g_SmpOverlay_DestroyPakDialogAddress },
+    { 1, 29, (void *)g_SmpOverlay_HandlePakDialogChoiceAddress },
+    { 2, 29, (void *)g_SmpOverlay_ConsumePakDialogEventAddress },
+    { 10, 29, (void *)g_SmpOverlay_ReturnUnhandledPakDialogEventAddress },
+    { 0, 0, 0 },
 };
 #endif

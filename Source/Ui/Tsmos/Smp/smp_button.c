@@ -464,49 +464,27 @@ int SmpButton_DestroyButtonController(void *object)
 }
 
 #if defined(VERSION_US_REV1)
-ListButtonEventHandlerRecords g_listButtonEventHandlerRecords = {
-    3591,
-    30000,
-    (unsigned int)g_SmpButton_DimListItemsAddress,
-    15,
-    30000,
-    (unsigned int)g_SmpButton_HighlightListItemsAddress,
-    16,
-    30000,
-    (unsigned int)g_SmpButton_DimListItemsWithSoundAddress,
-    8,
-    30000,
-    (unsigned int)g_SmpButton_SelectNextListEntryAddress,
-    7,
-    30000,
-    (unsigned int)g_SmpButton_SelectPreviousListEntryAddress,
-    3587,
-    30000,
-    (unsigned int)g_SmpButton_DestroyListControllerAddress,
-    { 0x00000000, 0x00000000, 0x00000000 },
+EventHandlerRecord g_listButtonEventHandlerRecords[7] = {
+    { 3591, 30000, (void *)g_SmpButton_DimListItemsAddress },
+    { 15, 30000, (void *)g_SmpButton_HighlightListItemsAddress },
+    { 16, 30000, (void *)g_SmpButton_DimListItemsWithSoundAddress },
+    { 8, 30000, (void *)g_SmpButton_SelectNextListEntryAddress },
+    { 7, 30000, (void *)g_SmpButton_SelectPreviousListEntryAddress },
+    { 3587, 30000, (void *)g_SmpButton_DestroyListControllerAddress },
+    { 0, 0, 0 },
 };
 #endif
 
 #if defined(VERSION_US_REV1)
-PakActionMenuUpdateEventRecord g_pakActionMenuUpdateEventRecord = {
-    3592,
-    27,
-    (unsigned int)addrLow_Menu_UpdatePakActionMenu,
+EventHandlerRecord g_pakActionMenuUpdateEventRecord[1] = {
+    { 3592, 27, (void *)addrLow_Menu_UpdatePakActionMenu },
 };
 
-RestButtonEventHandlerRecordsUsRev1Record g_smpButtonDimHighlightEventHandlers = {
-    3591,
-    30000,
-    (unsigned int)g_SmpButton_DimButtonItemsAddress,
-    15,
-    30000,
-    (unsigned int)g_SmpButton_HighlightButtonItemsAddress,
-    16,
-    30000,
-    (unsigned int)g_SmpButton_DimButtonItemsWithSoundAddress,
-    3587,
-    30000,
-    (unsigned int)g_SmpButton_DestroyButtonControllerAddress,
-    { 0x00000000, 0x00000000, 0x00000000 },
+EventHandlerRecord g_smpButtonDimHighlightEventHandlers[5] = {
+    { 3591, 30000, (void *)g_SmpButton_DimButtonItemsAddress },
+    { 15, 30000, (void *)g_SmpButton_HighlightButtonItemsAddress },
+    { 16, 30000, (void *)g_SmpButton_DimButtonItemsWithSoundAddress },
+    { 3587, 30000, (void *)g_SmpButton_DestroyButtonControllerAddress },
+    { 0, 0, 0 },
 };
 #endif
