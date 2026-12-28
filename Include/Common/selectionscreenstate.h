@@ -78,23 +78,6 @@ typedef struct SlotSelectionLayout SlotSelectionLayout;
 
 
 /**
- * @behavior Player record shown on the slot selection screen with match score counters, active flag, kind, name and rank.
- */
-struct SlotSelectionPlayerConfig {
-    s16 total, score, kills, selected, other;
-    s16 rewardStatistic; /* +0x0A: end-of-match reward statistic */
-    char padC[0x78 - 0xC];
-    u8 active;
-    char pad79[7];
-    s8 kind;
-    char pad81[3];
-    char name[13];
-    u8 out, rankPad, rank;
-    char tail[2];
-};
-typedef struct SlotSelectionPlayerConfig SlotSelectionPlayerConfig;
-
-/**
  * @behavior The 528-byte menu block at g_profileStatisticsScreen that Frontend_CreateSlotSelectionMenu allocates, with named widget slots, focus and active slot.
  */
 struct SlotSelectionMenuBlock {

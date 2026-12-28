@@ -303,7 +303,7 @@ s32 CScenarioSetup_OpenScenarioSetupScreen(void *window) {
     MenuWidget *item1, *item2, *item3, *item4, *item5, *item6, *item7, *item8;
     MenuWidget *opacityItem;
     f32 z;
-    Shared_PlayerSettingsRecord *record;
+    PlayerSettings *record;
     s32 i;
     s32 x;
     s32 id;
@@ -378,9 +378,9 @@ s32 CScenarioSetup_OpenScenarioSetupScreen(void *window) {
 
     for (i = 0; i < 8; i++) {
         record = &g_playerSettings[i];
-        if (record->locked == 1) {
+        if (record->computer == 1) {
             record->enabled = 0;
-            record->locked = 0;
+            record->computer = 0;
         }
     }
     Tsmos_SetMenuModelFlag(1);
@@ -561,7 +561,7 @@ Preview_DrawMenuModelItem_Setupresults
 void Stage_StartConfiguredMatch(void) {
     u8 *settings;
     u8 *config;
-    struct Shared_PlayerSettingsRecord *status;
+    PlayerSettings *status;
     s32 humans;
     s32 i;
     s32 first;
@@ -573,13 +573,13 @@ void Stage_StartConfiguredMatch(void) {
     humans = 0;
     settings = (u8 *)&g_gameSettings;
     for (i = 0; i < 8; i++) {
-        status = (struct Shared_PlayerSettingsRecord *)((u8 *)&((Shared_Game *)settings)->playerSettings[i]);
-        status->controlMode = 0;
+        status = (PlayerSettings *)((u8 *)&((Shared_Game *)settings)->playerSettings[i]);
+        status->bossKind = 0;
         status->active = 0;
-        if (status->locked == 0) {
-            ((AiProfile *)status)->team = 0xFF;
+        if (status->computer == 0) {
+            status->team = 0xFF;
         }
-        if (status->locked == 0 && status->enabled == 1) {
+        if (status->computer == 0 && status->enabled == 1) {
             humans++;
         }
     }
@@ -589,10 +589,10 @@ void Stage_StartConfiguredMatch(void) {
     g_currentStagePreset = 0;
     if (settings[13] != 0) {
         first = 0;
-        while (((struct Shared_PlayerSettingsRecord *)((u8 *)&((Shared_Game *)settings)->playerSettings[first]))->enabled == 0) {
+        while (((PlayerSettings *)((u8 *)&((Shared_Game *)settings)->playerSettings[first]))->enabled == 0) {
             first++;
         }
-        status = (struct Shared_PlayerSettingsRecord *)((u8 *)&((Shared_Game *)settings)->playerSettings[first]);
+        status = (PlayerSettings *)((u8 *)&((Shared_Game *)settings)->playerSettings[first]);
         switch (settings[13]) {
         case 1:
             g_currentStagePreset = Achieve_CopyPreset(g_selectedLevelId, 0, status->character);
@@ -625,19 +625,19 @@ void Stage_StartConfiguredMatch(void) {
         break;
     }
     for (i = 0; i < 4; i++) {
-        status = (struct Shared_PlayerSettingsRecord *)((u8 *)&((Shared_Game *)settings)->playerSettings[i]);
-        if (status->enabled == 1 && status->locked == 0) {
+        status = (PlayerSettings *)((u8 *)&((Shared_Game *)settings)->playerSettings[i]);
+        if (status->enabled == 1 && status->computer == 0) {
             XPlus_CopyString((char *)status->name, g_localPlayerProfiles[i].name);
             if (settings[13] != 0) {
-                ((AiProfile *)status)->team = 0;
+                status->team = 0;
             } else {
-                ((AiProfile *)status)->team = 0xFF;
+                status->team = 0xFF;
             }
-            ((AiProfile *)status)->controlMode = g_localPlayerProfiles[i].setting[0];
-            ((AiProfile *)status)->pitchMode = g_localPlayerProfiles[i].setting[1];
-            ((AiProfile *)status)->yawSensitivity = g_localPlayerProfiles[i].setting[2];
-            ((AiProfile *)status)->sensitivity = g_localPlayerProfiles[i].setting[3];
-            ((AiProfile *)status)->weaponWheelMode = g_localPlayerProfiles[i].setting[4];
+            status->controlType = g_localPlayerProfiles[i].setting[0];
+            status->lookSpring = g_localPlayerProfiles[i].setting[1];
+            status->horizAnalog = g_localPlayerProfiles[i].setting[2];
+            status->vertAnalog = g_localPlayerProfiles[i].setting[3];
+            status->weaponSelect = g_localPlayerProfiles[i].setting[4];
         }
     }
     config = (u8 *)&g_gameSettings;
@@ -653,7 +653,7 @@ void Stage_StartConfiguredMatch(void) {
 
 /* Places the computer opponents of the stage entry g_currentStagePreset: first frees the player settings
    records still marked joined and locked, then for each of the entry's seven opponent records with a
-   nonzero kind places it through Random_AddStageOpponent and, by kind, sets the returned slot's controlMode
+   nonzero kind places it through Random_AddStageOpponent and, by kind, sets the returned slot's bossKind
    and the match counters: kind 12 sets 2 with enabled, timer 100 and cooldown -1; 13 sets 1 with
    enabled; 16 sets 2; 14 sets 1 with enabled for the first such opponent and 0 afterwards; 15 sets 1
    with enabled and clears m_nTalsetLives; any other kind sets 0 and, once a kind 15 opponent was placed,
@@ -664,7 +664,7 @@ void Stage_StartConfiguredMatch(void) {
  */
 void Stage_PlaceStageOpponents(void) {
     CGameStatus *match;
-    Shared_PlayerSettingsRecord *player;
+    PlayerSettings *player;
     s32 boss;
     s32 escorted;
     s32 i;
@@ -677,9 +677,9 @@ void Stage_PlaceStageOpponents(void) {
     match = &g_gameSettings.counters;
     for (i = 0; i < 8; i++) {
         player = &g_gameSettings.playerSettings[i];
-        if (player->enabled == 1 && player->locked == player->enabled) {
+        if (player->enabled == 1 && player->computer == player->enabled) {
             player->enabled = 0;
-            player->locked = 0;
+            player->computer = 0;
         }
     }
     for (i = 0; i < 7; i++) {
@@ -692,27 +692,27 @@ void Stage_PlaceStageOpponents(void) {
         case 12:
             match->enabled = on;
             slot = Random_AddStageOpponent(g_currentStagePreset->opponents[i]);
-            (game->playerSettings + slot)->controlMode = 2;
+            (game->playerSettings + slot)->bossKind = 2;
             match->m_nBastilleShield = 100;
             match->m_nBastilleTimer = -1;
             break;
         case 13:
             match->enabled = on;
             slot = Random_AddStageOpponent(g_currentStagePreset->opponents[i]);
-            (game->playerSettings + slot)->controlMode = on;
+            (game->playerSettings + slot)->bossKind = on;
             break;
         case 16:
             slot = Random_AddStageOpponent(g_currentStagePreset->opponents[i]);
-            (game->playerSettings + slot)->controlMode = 2;
+            (game->playerSettings + slot)->bossKind = 2;
             break;
         case 14:
             slot = Random_AddStageOpponent(g_currentStagePreset->opponents[i]);
             if (boss == 0) {
                 boss = 1;
                 match->enabled = on;
-                (game->playerSettings + slot)->controlMode = on;
+                (game->playerSettings + slot)->bossKind = on;
             } else {
-                (game->playerSettings + slot)->controlMode = 0;
+                (game->playerSettings + slot)->bossKind = 0;
             }
             break;
         case 15:
@@ -720,11 +720,11 @@ void Stage_PlaceStageOpponents(void) {
             match->enabled = on;
             match->m_nTalsetLives = 0;
             slot = Random_AddStageOpponent(g_currentStagePreset->opponents[i]);
-            (game->playerSettings + slot)->controlMode = on;
+            (game->playerSettings + slot)->bossKind = on;
             break;
         default:
             slot = Random_AddStageOpponent(g_currentStagePreset->opponents[i]);
-            game->playerSettings[slot].controlMode = 0;
+            game->playerSettings[slot].bossKind = 0;
             if (escorted) {
                 game->playerSettings[slot].active = on;
             }

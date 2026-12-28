@@ -127,7 +127,7 @@ void Nav_UpdateComputerPlayerStatus(Brain *brain) {
     if (brain->cooldown > 0) {
         brain->cooldown--;
     }
-    if (brain->player->profile->enabled != 0) {
+    if (brain->player->profile->bossKind != 0) {
         health = brain->player->health >> 8;
         kind = brain->player->profile->character;
         if (kind == 11) {
@@ -169,7 +169,7 @@ void Nav_UpdateComputerPlayerStatus(Brain *brain) {
                     Player_SetPlayerState(brain->player, brain->player, 2);
                 }
             }
-            if (brain->player->profile->enabled == 1) {
+            if (brain->player->profile->bossKind == 1) {
                 OnScreen_SetFirstBarTarget((char *)&g_gameSession.hud, meter);
             } else {
                 OnScreen_SetSecondBarTarget((char *)&g_gameSession.hud, meter);
@@ -1138,7 +1138,7 @@ multiply:
  */
 void Scaled_HandlePlayerTimeout(Player **brain) {
     s32 limit;
-    AiProfile *profile;
+    PlayerSettings *profile;
     CGameStatus *session;
     s8 mode;
 
@@ -1159,7 +1159,7 @@ void Scaled_HandlePlayerTimeout(Player **brain) {
         } while (0);
         if (session->enabled != 0) {
             profile = (*brain)->profile;
-            if (profile->enabled == 0) {
+            if (profile->bossKind == 0) {
                 if (profile->active == 0 || session->m_nTalsetLives == 3) {
                     Player_PlacePlayerForRound(*brain);
                 }

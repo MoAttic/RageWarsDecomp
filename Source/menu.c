@@ -554,7 +554,7 @@ s32 Menu_OpenLocalizedGameOptions(void *node) {
         handle = Node_FindWidgetByResourceId(node, MENU_RESOURCE_ID(896));
         Widget_SetWidgetFlag100(handle, 1);
         for (i = 0; i < 8; i++) {
-            if (settings->playerSettings[i].enabled == 1 && settings->playerSettings[i].locked == 1) {
+            if (settings->playerSettings[i].enabled == 1 && settings->playerSettings[i].computer == 1) {
                 Widget_SetWidgetFlag100(handle, 0);
                 break;
             }
@@ -911,7 +911,7 @@ s32 Menu_FinishTabOptionsTransition(void *item, s32 eventId, s32 event) {
                 i = 0;
                 player = (u8 *)pause - (((char *)&((Shared_MenuData *)0)->pause - (char *)0) - ((char *)&((Shared_MenuData *)0)->game - (char *)0));
                 do {
-                    if (((Shared_Game *)player)->playerSettings[i].locked == 0 && ((Shared_Game *)player)->playerSettings[i].enabled == 1) {
+                    if (((Shared_Game *)player)->playerSettings[i].computer == 0 && ((Shared_Game *)player)->playerSettings[i].enabled == 1) {
                         humans++;
                     }
                     i++;

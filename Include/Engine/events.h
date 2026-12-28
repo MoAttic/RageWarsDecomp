@@ -98,7 +98,6 @@ struct Shared_Hud;
 
 struct Shared_Model;
 
-struct Shared_Profile;
 
 struct Shared_StateInfo;
 

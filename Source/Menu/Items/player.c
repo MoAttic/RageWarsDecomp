@@ -155,13 +155,13 @@ s32 Player_FormatPlayerPartnerStatus(MenuBuildEntry *item, MenuBuildState *owner
         Libc_FormatString(text, playerStatusText(0));
     } else if (player->partner != 0) {
         switch (player->partnerStatus) {
-        case 0: Libc_FormatString(text, playerStatusText(1), &((Shared_PlayerSettingsRecord *)player->partner->profile)->name); break;
-        case 1: Libc_FormatString(text, playerStatusText(2), &((Shared_PlayerSettingsRecord *)player->partner->profile)->name); break;
-        case 2: Libc_FormatString(text, playerStatusText(3), &((Shared_PlayerSettingsRecord *)player->partner->profile)->name); break;
-        case 3: Libc_FormatString(text, playerStatusText(4), &((Shared_PlayerSettingsRecord *)player->partner->profile)->name); break;
-        case 4: Libc_FormatString(text, playerStatusText(5), &((Shared_PlayerSettingsRecord *)player->partner->profile)->name); break;
-        case 5: Libc_FormatString(text, playerStatusText(6), &((Shared_PlayerSettingsRecord *)player->partner->profile)->name); break;
-        case 6: Libc_FormatString(text, playerStatusText(7), &((Shared_PlayerSettingsRecord *)player->partner->profile)->name); break;
+        case 0: Libc_FormatString(text, playerStatusText(1), &player->partner->profile->name); break;
+        case 1: Libc_FormatString(text, playerStatusText(2), &player->partner->profile->name); break;
+        case 2: Libc_FormatString(text, playerStatusText(3), &player->partner->profile->name); break;
+        case 3: Libc_FormatString(text, playerStatusText(4), &player->partner->profile->name); break;
+        case 4: Libc_FormatString(text, playerStatusText(5), &player->partner->profile->name); break;
+        case 5: Libc_FormatString(text, playerStatusText(6), &player->partner->profile->name); break;
+        case 6: Libc_FormatString(text, playerStatusText(7), &player->partner->profile->name); break;
         }
     } else {
         switch (player->partnerStatus) {

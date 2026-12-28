@@ -38,7 +38,7 @@ void ScenarioSetup_FillResultRows(void);
 void ScenarioSetup_HideResultCatalogueWidgets(void);
 void ScenarioSetup_InitResultModelPreview(void);
 void ScenarioSetup_SortResultsPlayers(void);
-static inline Shared_PlayerSettingsRecord *playerSettings(void);
+static inline PlayerSettings *playerSettings(void);
 
 #if !defined(VERSION_DE)
 void Tsmos_ActivateControllerState(void);
@@ -1230,7 +1230,7 @@ s32 ScenarioSetup_OpenResultsScreen(void *root) {
     MatchScoreScreen *screen;
     Shared_Game *game;
     Shared_Game *slot;
-    Shared_PlayerSettingsRecord *config;
+    PlayerSettings *config;
     s32 i, offset;
 
     g_matchResultBadgeScreen = (void *)Cache_AllocateMemory(816);
@@ -1263,7 +1263,7 @@ s32 ScenarioSetup_OpenResultsScreen(void *root) {
             Frontend_AwardResultMilestones();
             config = game->playerSettings;
             for (i = 0; i < 4; i++) {
-                if (config[i].enabled == 1 && config[i].locked == 0) Achieve_MarkLevelPlayed(i);
+                if (config[i].enabled == 1 && config[i].computer == 0) Achieve_MarkLevelPlayed(i);
             }
         } else g_matchResultBadgeScreen->mode = 1;
         break;
@@ -1342,7 +1342,7 @@ s32 ScenarioSetup_OpenResultsScreen(void *root) {
  */
 void ScenarioSetup_FillResultRows(void) {
     s32 row, player, attempts, percent;
-    SlotSelectionPlayerConfig *record;
+    PlayerSettings *record;
     MenuWidget *widget, *pending;
     char *name;
 
@@ -1356,7 +1356,7 @@ void ScenarioSetup_FillResultRows(void) {
         Widget_SetWidgetFlag08(widget, 1);
         widget->alpha = 150;
         pending = widget;
-        pending->value = g_characterPortraitRecords[Key_FindKeyIndex(record->kind)].portrait;
+        pending->value = g_characterPortraitRecords[Key_FindKeyIndex(record->character)].portrait;
 
         widget = Node_FindWidgetByResourceId(g_matchResultBadgeScreen->window, g_scenarioResultRowWidgetIds[row].ids[2]);
         Widget_SetWidgetFlag08(widget, 1);
@@ -1365,7 +1365,7 @@ void ScenarioSetup_FillResultRows(void) {
         widget = Node_FindWidgetByResourceId(g_matchResultBadgeScreen->window, g_scenarioResultRowWidgetIds[row].ids[4]);
         widget->alpha = 175;
         Widget_SetWidgetFlag08(widget, 1);
-        if (record->out == 0) {
+        if (record->computer == 0) {
             widget->text = g_localPlayerProfiles[player].name;
         } else {
             name = record->name;
@@ -1376,19 +1376,19 @@ void ScenarioSetup_FillResultRows(void) {
         widget = Node_FindWidgetByResourceId(g_matchResultBadgeScreen->window, g_scenarioResultRowWidgetIds[row].ids[6]);
         widget->alpha = 115;
         Widget_SetWidgetFlag08(widget, 1);
-        if (record->out == 0) widget->text = Match_UpdateRankText(player);
-        else widget->text = resultsRankText(record->rank);
+        if (record->computer == 0) widget->text = Match_UpdateRankText(player);
+        else widget->text = resultsRankText(record->difficulty);
 
         widget = Node_FindWidgetByResourceId(g_matchResultBadgeScreen->window, g_scenarioResultRowWidgetIds[row].ids[8]);
         widget->alpha = 175;
         Widget_SetWidgetFlag08(widget, 1);
-        XStdio_FormatBuffer(g_matchResultBadgeScreen->killText[row], resultsNumberFormat(), record->kills);
+        XStdio_FormatBuffer(g_matchResultBadgeScreen->killText[row], resultsNumberFormat(), record->score);
         widget->text = g_matchResultBadgeScreen->killText[row];
 
         widget = Node_FindWidgetByResourceId(g_matchResultBadgeScreen->window, g_scenarioResultRowWidgetIds[row].ids[10]);
         widget->alpha = 175;
         Widget_SetWidgetFlag08(widget, 1);
-        XStdio_FormatBuffer(g_matchResultBadgeScreen->scoreText[row], resultsNumberFormat(), record->score + record->total);
+        XStdio_FormatBuffer(g_matchResultBadgeScreen->scoreText[row], resultsNumberFormat(), record->totalDeaths + record->totalSuicide);
         *&widget->text = g_matchResultBadgeScreen->scoreText[row];
 
         if (g_currentResultMode.kind == 0) {
@@ -1415,10 +1415,10 @@ void ScenarioSetup_FillResultRows(void) {
             pending = widget;
             switch (g_currentResultMode.kind) {
             case 0:
-                XStdio_FormatBuffer(g_matchResultBadgeScreen->valueText[row], resultsNumberFormat(), record->other);
+                XStdio_FormatBuffer(g_matchResultBadgeScreen->valueText[row], resultsNumberFormat(), record->resultAlternate);
                 break;
             case 1:
-                XStdio_FormatBuffer(g_matchResultBadgeScreen->valueText[row], resultsNumberFormat(), record->selected);
+                XStdio_FormatBuffer(g_matchResultBadgeScreen->valueText[row], resultsNumberFormat(), record->resultScore);
                 break;
             default:
                 XStdio_FormatBuffer(g_matchResultBadgeScreen->valueText[row], resultsNumberFormat(), 0);
@@ -1433,7 +1433,7 @@ void ScenarioSetup_FillResultRows(void) {
         widget = Node_FindWidgetByResourceId(g_matchResultBadgeScreen->window, g_scenarioResultRowWidgetIds[row].ids[18]);
         Widget_SetWidgetFlag08(widget, 0);
         widget->alpha = 150;
-        if (record->out == 0) {
+        if (record->computer == 0) {
             if (g_matchResultBadgeScreen->icons[player][0] != -1) {
                 widget = Node_FindWidgetByResourceId(g_matchResultBadgeScreen->window, g_scenarioResultRowWidgetIds[row].ids[16]);
                 Widget_SetWidgetFlag08(widget, 1);
@@ -1486,7 +1486,7 @@ static inline s32 resultsTeamTotal(s32 group) {
  * @behavior No side effects.
  * @return the first player settings record.
  */
-static inline Shared_PlayerSettingsRecord *playerSettings(void) { return resultsGame()->playerSettings; }
+static inline PlayerSettings *playerSettings(void) { return resultsGame()->playerSettings; }
 
 /* Swap two sort entries through the caller's temp. */
 #define RESULTS_SWAP(x, y) do { temp = x; x = y; y = temp; } while (0)
@@ -1537,11 +1537,11 @@ void ScenarioSetup_SortResultsPlayers(void) {
         for (j = 0; j < g_matchResultBadgeScreen->count; j++) {
             for (k = 0; k < g_matchResultBadgeScreen->count - 1; k++) {
                 a = g_matchResultBadgeScreen->players[k];
-                leftTotal = resultsGame()->playerSettings[a].rank;
+                leftTotal = resultsGame()->playerSettings[a].team;
                 if (leftTotal >= 5) leftTotal = -1;
                 else leftTotal = resultsTeamTotal(leftTotal);
                 b = g_matchResultBadgeScreen->players[k + 1];
-                rightTotal = resultsGame()->playerSettings[b].rank;
+                rightTotal = resultsGame()->playerSettings[b].team;
                 if (rightTotal >= 5) nextTotal = -1;
                 else nextTotal = resultsTeamTotal(rightTotal);
                 if (leftTotal < nextTotal) {
@@ -1557,7 +1557,7 @@ void ScenarioSetup_SortResultsPlayers(void) {
                     b = g_matchResultBadgeScreen->players[k + 1];
                     leftKills = resultsGame()->playerSettings[a].score;
                     rightKills = resultsGame()->playerSettings[b].score;
-                    if (resultsGame()->playerSettings[a].rank == group && resultsGame()->playerSettings[b].rank == group) {
+                    if (resultsGame()->playerSettings[a].team == group && resultsGame()->playerSettings[b].team == group) {
                         switch (mode) {
                         case 1: leftScore = leftKills; rightScore = rightKills; break;
                         case 3: leftScore = resultsGame()->playerSettings[a].resultAlternate; rightScore = resultsGame()->playerSettings[b].resultAlternate; break;

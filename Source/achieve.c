@@ -305,16 +305,16 @@ s32 Achieve_AwardMilestoneCompletion(s32 profileIndex) {
  * Awards the all milestones achievement when a player holds every track flag.
  * @param player Index of the player.
  * @param award Receives 49 when the achievement was newly granted.
- * @behavior An enabled, unlocked player who has all four track flags and no achievement 49 yet gets it set and reported.
+ * @behavior An enabled human player who has all four track flags and no achievement 49 yet gets it set and reported.
  */
 void Achieve_AwardAllMilestoneAchievement(s32 player, s32 *award) {
-    Shared_PlayerSettingsRecord *record;
+    PlayerSettings *record;
     s32 all;
     s32 i;
 
     record = &g_playerSettings[player];
     all = 1;
-    if (record->enabled == 1 && record->locked == 0) {
+    if (record->enabled == 1 && record->computer == 0) {
         if (Defs_TestBit(g_localPlayerProfiles[player].achievementFlags, 49) == 0) {
             for (i = 0; i < 4; i++) {
                 if (all != 1) {
@@ -361,11 +361,11 @@ void Achieve_ApplyProfileWeaponUnlocks(struct Player *player) {
     s32 item;
     s32 unlockAvailable;
     s32 i;
-    struct Shared_PlayerSettingsRecord *profile;
+    PlayerSettings *profile;
     struct Character *model;
     s32 profileByteOffset;
-    profile = player->settingsRecord;
-    if (profile->locked != 1) {
+    profile = player->profile;
+    if (profile->computer != 1) {
         i = 0;
         if (profile->enabled != 0) {
             model = (struct Character *)player->definition;

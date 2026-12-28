@@ -112,17 +112,6 @@ struct Shared_Pickup {
 };
 
 
-typedef struct Shared_Profile Shared_Profile;
-/**
- * A player profile as the profile menu reads its quantity.
- * @behavior The menu MUST show the profile quantity.
- */
-struct Shared_Profile {
-    /** Profile bytes read through the full profile record. @behavior MUST precede the quantity. */
-    u8 pad0[0x83];
-    /** Selected quantity. @behavior MUST select the menu label. */
-    u8 quantity;
-};
 
 
 

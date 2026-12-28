@@ -10,7 +10,7 @@
 void Frontend_AccumulatePlayerStatistics(void) {
     s32 playerIndex;
     s32 accumulatedCount;
-    Shared_PlayerSettingsRecord *playerOptions;
+    PlayerSettings *playerOptions;
 
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         if (g_profileSlotIndices[playerIndex][0] >= 0) {

@@ -62,12 +62,10 @@ struct Profile;
 struct TurretSetupState;
 struct Shared_Hud;
 struct Shared_Model;
-struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct TeamInfo;
 struct GameplayCamera;
-struct AiProfile;
 
 extern u16 Pfs_SumBytes(u8 *bytes, s32 count);
 
@@ -83,7 +81,6 @@ struct Profile;
 struct TurretSetupState;
 struct Shared_Hud;
 struct Shared_Model;
-struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct TeamInfo;

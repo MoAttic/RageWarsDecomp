@@ -6,7 +6,7 @@
 #include "Common/player_score_table.h"
 #include "Menu/teammenu.h"
 #include "Menu/option_and_text_layer_views.h"
-struct AiProfile;
+#include "Common/player_settings.h"
 struct GameplayCamera;
 #include "Pr/ultratypes.h"
 #include "Pr/rcp.h"
@@ -93,67 +93,6 @@ typedef struct PlayerHudEffect {
 
 
 struct CDLight_t;
-/**
- * Saved player profile.
- * @behavior Saved profile of one player. Holds round totals and counts, control settings, character, name, round flags, team and difficulty.
- */
-typedef struct AiProfile {
-    /** Totals of the round. @behavior A round reset MUST clear them. */
-    s16 roundTotals[6]; /* +0x00: round-reset totals */
-    /** Per round counts, four rows of eight. @behavior A round reset MUST clear them. */
-    s16 roundCounts[4][8]; /* +0x0C */
-    /** Owned flag of each weapon id. @behavior The results weapon menu MUST read it. */
-    u8 weapons[22]; /* +0x4C: owned flag per weapon id */
-    /** Level at which each owned item is equipped. @behavior The results weapon menu MUST read it. */
-    u8 loadoutLevels[22]; /* +0x62: level at which each owned item is equipped */
-    /** First navigation reset flag. @behavior MUST be read together with sessionApplied to select a navigation reset. */
-    u8 loadFlagFirst; /* +0x78: together with loadFlagSecond, selects navigation reset */
-    /** Turn sensitivity. @behavior View angle updates MUST scale by it. */
-    u8 yawSensitivity; /* 0x79: Player_UpdateViewAngles */
-    /** Look sensitivity. @behavior Controller state building MUST apply it. */
-    u8 sensitivity; /* 0x7A: ContPad_BuildControllerState */
-    /** Control scheme. @behavior Controller state building MUST select the mapping by it. */
-    s8 controlMode; /* 0x7B */
-    /** Button remap choice. @behavior Controller state building MUST apply it. */
-    u8 remap; /* 0x7C */
-    /** Pitch control mode. @behavior MUST select how the stick drives the pitch. */
-    u8 pitchMode; /* 0x7D */
-    u8 pad7E;
-    /** Slot number of a joining player. @behavior Frontend mode choice MUST store it. */
-    u8 slot; /* +0x7F: slot number of a joining player */
-    /** Chosen character. @behavior Model and definition lookup MUST use it. */
-    s8 character; /* 0x80 */
-    /** Chosen costume. @behavior Character drawing MUST apply it. */
-    s8 variant; /* 0x81: Geometry_DrawCharacterEffectParts */
-    /** Weapon wheel input mode. @behavior The wheel MUST follow it. */
-    u8 weaponWheelMode; /* 0x82: weapon wheel input mode */
-    /** Controller selection of the profile menu. @behavior The menu MUST restore it. */
-    u8 menuSelection; /* +0x83: profile controller selection */
-    /** Player name. @behavior MUST be zero terminated within its nine bytes. */
-    char name[9]; /* +0x84: source-effect owner display name (unsure: one lane read 10 bytes, which overlaps roundFlags) */
-    /** Flags of the round. @behavior A round reset MUST clear them; the second MUST mark an ended round. */
-    u8 roundFlags[2]; /* 0x8D: cleared on round reset; [1] is also the round-ended flag */
-    /** Nonzero while the player carries the frag tag or flag. @behavior A round reset MUST clear it. */
-    u8 bonus; /* 0x8F: Geometry_DrawCharacterEffectParts, Player_UpdateRunEndPlayer */
-    union { /* 0x90: frag tag assigned flag */
-        /** Frag tag assignment state. @behavior A round reset MUST clear it. */
-        s8 state90;
-        /** Frag tag assigned flag, same byte as state90. @behavior MUST be set once the player has a tag. */
-        u8 assigned;
-    };
-    /** Profile unlocks applied this session. @behavior MUST also serve as the level load navigation reset flag. */
-    u8 sessionApplied; /* 0x91: profile unlocks applied this session; also the level-load navigation reset flag */
-    /** Team of the player. @behavior Team play targeting MUST read it. */
-    u8 team; /* 0x92: Target_UpdateTargetSelection (team play) */
-    /** Difficulty of a computer player. @behavior Navigation MUST read it. */
-    u8 difficulty; /* 0x93 */
-    /** Nonzero while the profile is enabled. @behavior Character drawing MUST read it. */
-    u8 enabled; /* 0x94: Geometry_DrawCharacterEffectParts */
-    /** Nonzero while the player takes part. @behavior Target selection MUST test it. */
-    u8 active; /* 0x95 */
-} AiProfile;
-
-
 /**
  * Resource load bookkeeping.
  * @behavior Load state of a resource. Holds the handle and two bookkeeping words that are cleared together on release.
@@ -248,18 +187,8 @@ struct Player {
     s32 actorState; /* +0x5D0 */
     /** Player slot. @behavior MUST index the slot tables. */
     s32 slot; /* 0x5D4 */
-    union { /* 0x5D8 */
-        /** Saved profile of the player. @behavior MUST be non null during a match. */
-        struct AiProfile * profile;
-        /** Profile seen by the profile menu. @behavior MUST alias profile. */
-        struct Shared_Profile * profile5D8;
-        /** Profile seen as a saved profile. @behavior MUST alias profile. */
-        struct Profile * profile5D8B;
-        /** Profile seen as player options. @behavior MUST alias profile. */
-        struct PlayerOptions * options;
-        /** Profile seen as a match settings record. @behavior MUST alias profile. */
-        struct Shared_PlayerSettingsRecord * settingsRecord;
-    };
+    /** Settings of the player. @behavior MUST be non null during a match. */
+    PlayerSettings *profile; /* 0x5D8 */
     union { /* 0x5DC: the camera following this player */
         /** Camera that follows the player. @behavior MAY be null. */
         struct GameplayCamera *camera;
@@ -875,11 +804,8 @@ typedef struct CCameraText_t {
 
 struct Character;
 struct Profile;
-struct PlayerOptions;
-struct Shared_PlayerSettingsRecord;
 struct Shared_Hud;
 struct Shared_Model;
-struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct TeamInfo;

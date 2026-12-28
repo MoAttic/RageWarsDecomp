@@ -144,7 +144,7 @@ s32 Options_OpenOptionsScreen(void *node) {
         handle = Node_FindWidgetByResourceId(node, 896);
         Widget_SetWidgetFlag100(handle, 1);
         for (i = 0; i < 8; i++) {
-            if (settings->playerSettings[i].enabled == 1 && settings->playerSettings[i].locked == 1) {
+            if (settings->playerSettings[i].enabled == 1 && settings->playerSettings[i].computer == 1) {
                 Widget_SetWidgetFlag100(handle, 0);
                 break;
             }

@@ -1,3 +1,4 @@
+#include "Common/player_settings.h"
 #include "Menu/built_menu.h"
 #include "Data/rom_callback_word.h"
 #include "Common/resident_event_handler.h"
@@ -3214,7 +3215,6 @@ struct Record;
 struct TurretSetupState;
 struct Shared_Hud;
 struct Shared_Model;
-struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct GameplayCamera;
@@ -3224,7 +3224,6 @@ struct Record;
 struct TurretSetupState;
 struct Shared_Hud;
 struct Shared_Model;
-struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct TeamInfo;
@@ -3235,7 +3234,6 @@ struct Record;
 struct TurretSetupState;
 struct Shared_Hud;
 struct Shared_Model;
-struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct TeamInfo;
@@ -3439,7 +3437,7 @@ struct TargetSelectionObj {
     char pad104[0x1D8 - 0x104];
     struct TargetSelectionObj *owner;
     char pad1DC[0x5D8 - 0x1DC];
-    struct AiProfile *profile;
+    PlayerSettings *profile;
     char pad5DC[0x5E4 - 0x5DC];
     s32 active;
     char pad5E8[0x122C - 0x5E8];

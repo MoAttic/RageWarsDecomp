@@ -234,7 +234,7 @@ void Menu_RefreshPlayerCharacterVariants(s32 player) {
  * @param choice Character id (widget resource id) the player picked.
  * @behavior Sets selection state 3 and a one frame flash, stores the id, marks the overlay slot locked, shows the
  * three option widgets and stops preview pose updates. If no player is in state 1 or 2, rewrites all eight
- * g_gameSettings roster entries from the locked players, saves the profile character in trial kind 1, and switches
+ * g_gameSettings roster entries from the computer players, saves the profile character in trial kind 1, and switches
  * to screen 10 (trial kind 1) or 8.
  * @bug The roster loop reads players[0] to players[7] although only four exist. Indices 4 to 7 read past the array,
  * and from 5 past the 4952 byte allocation; a stray value of 3 there would add a bogus roster entry.
@@ -243,7 +243,7 @@ void Menu_ApplySlotValueGfx(int player, int choice) {
     int i;
     int j;
     int count;
-    Shared_PlayerSettingsRecord *slot;
+    PlayerSettings *slot;
     int kind;
 
     g_characterSelectionMenu->players[player].selectionState = 3;
@@ -270,7 +270,7 @@ void Menu_ApplySlotValueGfx(int player, int choice) {
     for (i = 0; i < 8; i++) {
         slot[i].enabled = 0;
         if (g_characterSelectionMenu->players[i].selectionState == 3) {
-            slot[i].locked = 0;
+            slot[i].computer = 0;
             slot[i].enabled = 1;
             slot[i].slot = i;
             kind = Key_GetCharacterPreviewModel(g_characterSelectionMenu->players[i].kind);

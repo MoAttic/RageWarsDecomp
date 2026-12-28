@@ -35,7 +35,6 @@ struct Profile;
 struct Record;
 struct Shared_Hud;
 struct Shared_Model;
-struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct TeamInfo;

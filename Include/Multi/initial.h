@@ -15,12 +15,5 @@ extern s32 Initial_ReturnSuccess(void);
 extern void Initial_SelectInitialController(void *owner, struct MenuBuildState *menu);
 extern s32 Initial_RequestSessionTransition(void);
 
-/**
- * Player option record written by match setup.
- * @behavior Setup MUST mark the record of the controlling player.
- */
-struct Part {
-    AiProfile profile; /* loadFlagFirst is set */
-};
 
 #endif

@@ -9,7 +9,7 @@
 /* The default-name routine sits at different addresses in the PAL and non-PAL builds. */
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
-#define PLAYER_SET_DEFAULT_NAME(p) Items_CopyDefaultLocalizedPlayerName((Shared_PlayerSettingsRecord *)(p))
+#define PLAYER_SET_DEFAULT_NAME(p) Items_CopyDefaultLocalizedPlayerName((PlayerSettings *)(p))
 #else
 
 #define PLAYER_SET_DEFAULT_NAME(p) Items_SetDefaultPlayerName(p)
@@ -19,7 +19,7 @@
  * @param player Player options record to reset.
  * @param controller Controller index to keep.
  */
-static __inline__ void PlayerOptions_Reset(Shared_PlayerSettingsRecord *player, s8 controller) {
+static __inline__ void PlayerOptions_Reset(PlayerSettings *player, s8 controller) {
     player->enabled = 0;
     player->horizAnalog = 134;
     player->vertAnalog = 132;
@@ -32,7 +32,7 @@ static __inline__ void PlayerOptions_Reset(Shared_PlayerSettingsRecord *player, 
     player->weaponSelect = 0;
     player->handicap = 0;
     player->variant = 0;
-    player->controlMode = 0;
+    player->bossKind = 0;
     player->active = 0;
     PLAYER_SET_DEFAULT_NAME((u8 *)player);
 }

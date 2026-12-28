@@ -4817,7 +4817,7 @@ void PAKInterface_CopyActiveProfilesToPakSlots(s32 player) {
     globals = &g_gameSettings;
     for (i = 0; i < 4; i++) {
         if (g_profileSlotEnabledFlags[i * 400] == 0 && g_profileSlotIndices[i][0] == player &&
-            globals->playerSettings[i].enabled == 1 && globals->playerSettings[i].locked == 0) {
+            globals->playerSettings[i].enabled == 1 && globals->playerSettings[i].computer == 0) {
             XPlus_CopyBytes(g_pakProfileScreenState->players[player].slots[g_profileSlotResetFlags[i * 400]],
                           &g_localPlayerProfiles[i], size);
         }
@@ -4877,7 +4877,7 @@ void PAKInterface_LabelActiveProfileRows(s32 player) {
             break;
         }
         if (g_profileSlotEnabledFlags[i * 400] == 0 && g_profileSlotIndices[i][0] == player &&
-            globals->playerSettings[i].enabled == 1 && globals->playerSettings[i].locked == 0) {
+            globals->playerSettings[i].enabled == 1 && globals->playerSettings[i].computer == 0) {
             Node_FindWidgetByResourceId(g_pakProfileScreenState->players[player].menuWidget, id)->text = &g_localPlayerProfiles[i];
             row++;
         }
@@ -5340,7 +5340,7 @@ s32 Pak_ToggleTextChoice(void) {
 s32 Frontend_CreateProfileResetScreenEuropean(MenuWidget *tree) {
     s32 i;
     Shared_Game *settings;
-    Shared_PlayerSettingsRecord *record;
+    PlayerSettings *record;
     Shared_MenuObject *object;
 
     g_profileResetScreen = Cache_AllocateMemory(sizeof(*g_profileResetScreen));

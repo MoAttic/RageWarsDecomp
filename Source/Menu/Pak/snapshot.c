@@ -333,7 +333,7 @@ s32 Snapshot_CheckStatusPrompt(MenuBuildState *menu, s32 channel, s32 quiet)
 void Snapshot_BeginProfileSave(MenuBuildState *menu) {
     Player *owner = menu->player;
     Player *player;
-    AiProfile *profile;
+    PlayerSettings *profile;
     s32 channel;
     struct MenuBuildDefinition *prompt;
     s32 i;
@@ -361,10 +361,10 @@ void Snapshot_BeginProfileSave(MenuBuildState *menu) {
     if (!Note_GetStatus(channel)) {
         profile = player->profile;
         g_controllerPakPreviewProfileFlags[0] = profile->character;
-        g_pakControllerRecord.values[0] = profile->roundTotals[0];
-        g_pakProfileSavedFirstWord[0] = profile->roundTotals[1];
-        g_pakProfileSavedSecondWord[0] = profile->roundTotals[2];
-        g_pakProfileSavedThirdWord[0] = profile->roundTotals[3];
+        g_pakControllerRecord.values[0] = profile->totalSuicide;
+        g_pakProfileSavedFirstWord[0] = profile->totalDeaths;
+        g_pakProfileSavedSecondWord[0] = profile->score;
+        g_pakProfileSavedThirdWord[0] = profile->resultScore;
         g_controllerPakPreviewProfilePadAfterFlags = 0;
         g_controllerPakPreviewProfilePadMiddle = 0;
         g_controllerPakPreviewProfilePadBeforeName = 0;

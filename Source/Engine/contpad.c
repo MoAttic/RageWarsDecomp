@@ -5,13 +5,13 @@
 /**
  * Builds the player's analog axes and button masks from its controller.
  *
- * @behavior Copies the controller button masks, remapped through g_controllerButtonRemap when controlMode is 0 or 1 and remap is 1. For control mode 0 or 1 it sets turn, pitch, strafe and forward from the stick (1/80 per unit) and buttons; pitch steps scale with profile sensitivity, g_frameElapsedTime and chargeBlend damping, and mode 1 may recentre pitch through Graphu64_DecayToZero while moving. It then writes cubed turn and strafe and copies of pitch and forward.
- * @note The ROM keeps two pieces of dead source: a first per-mode table choice that the reset to NULL overrides, and a pitch-mode test whose two arms are the same. gcc deletes the dead stores and the merged branches, but their tests still load controlMode once more and keep the profile live in a saved register across Graphu64_DecayToZero.
+ * @behavior Copies the controller button masks, remapped through g_controllerButtonRemap when controlType is 0 or 1 and controlSide is 1. For control mode 0 or 1 it sets turn, pitch, strafe and forward from the stick (1/80 per unit) and buttons; pitch steps scale with profile sensitivity, g_frameElapsedTime and chargeBlend damping, and mode 1 may recentre pitch through Graphu64_DecayToZero while moving. It then writes cubed turn and strafe and copies of pitch and forward.
+ * @note The ROM keeps two pieces of dead source: a first per-mode table choice that the reset to NULL overrides, and a pitch-mode test whose two arms are the same. gcc deletes the dead stores and the merged branches, but their tests still load controlType once more and keep the profile live in a saved register across Graphu64_DecayToZero.
  * @param input Controller input record to update; its controller pointer MUST be set, and pitch carries over between calls.
  * @param player Player that supplies the profile, lock state and charge state.
  */
 void ContPad_BuildControllerState(ControllerInput *input, Player *player) {
-    AiProfile *profile;
+    PlayerSettings *profile;
     f32 forward;
     f32 sensitivity;
     f32 pitchStep;
@@ -38,10 +38,10 @@ void ContPad_BuildControllerState(ControllerInput *input, Player *player) {
     profile = player->profile;
     sensitivity = 1.0f - (player->chargeBlend * 0.99f);
     controller = input->controller;
-    pitchStep = (f32)profile->sensitivity * 0.0078125f - 1.0f;
+    pitchStep = (f32)profile->vertAnalog * 0.0078125f - 1.0f;
     pitchStep = pitchStep * 0.75f + 1.0f;
     pitchStep *= g_frameElapsedTime * (sensitivity * 0.1f);
-    switch (profile->controlMode) {
+    switch (profile->controlType) {
     case 0:
         remap = g_controllerButtonRemap;
         break;
@@ -50,8 +50,8 @@ void ContPad_BuildControllerState(ControllerInput *input, Player *player) {
         break;
     }
     remap = NULL;
-    if (profile->controlMode < 2) {
-        if (profile->controlMode >= 0 && profile->remap == 1) {
+    if (profile->controlType < 2) {
+        if (profile->controlType >= 0 && profile->controlSide == 1) {
             remap = g_controllerButtonRemap;
         }
     }
@@ -90,7 +90,7 @@ void ContPad_BuildControllerState(ControllerInput *input, Player *player) {
         input->history[1] = controller->history[1];
         input->buttonState = controller->buttonState;
     }
-    controlMode = profile->controlMode;
+    controlMode = profile->controlType;
     switch (controlMode) {
     case 0:
         strafeButtons = input->buttons;
@@ -110,7 +110,7 @@ void ContPad_BuildControllerState(ControllerInput *input, Player *player) {
         } else {
             input->forward = 0.0f;
         }
-        if (profile->pitchMode != 0) {
+        if (profile->lookSpring != 0) {
             input->pitch = controller->previousStickY * 0.0125f;
         } else if (player->locked == 0) {
             stickY = controller->previousStickY;
@@ -156,7 +156,7 @@ void ContPad_BuildControllerState(ControllerInput *input, Player *player) {
                     nextPitch = pitchLimit;
                 }
                 input->pitch = nextPitch;
-            } else if (profile->pitchMode != 0) {
+            } else if (profile->lookSpring != 0) {
                 forward = input->forward;
                 if (forward != 0.0f && player->chargeEnabled == 0) {
                     recenterStep = forward * (sensitivity * 0.1f);
@@ -184,7 +184,7 @@ void ContPad_BuildControllerState(ControllerInput *input, Player *player) {
     } else {
         input->shapedTurn = turn * turnSquared;
     }
-    if (profile->pitchMode != 0) {
+    if (profile->lookSpring != 0) {
         input->shapedForward = input->forward;
         input->shapedPitch = input->pitch;
     } else {

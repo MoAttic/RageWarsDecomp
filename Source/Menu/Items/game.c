@@ -34,7 +34,7 @@
  * outside 1 to 7 g_playerPartnerSuffixByLanguage. Slots 4 to 7 keep their name.
  * @hazard g_gameSettings.language is not range checked before indexing the tables.
  */
-void Items_CopyDefaultLocalizedPlayerName(Shared_PlayerSettingsRecord *record) {
+void Items_CopyDefaultLocalizedPlayerName(PlayerSettings *record) {
     s32 i;
     Shared_Game *game;
 
@@ -214,10 +214,10 @@ void Items_ResetGameOptions(Shared_Game *options) {
  * @param controller Controller index stored in the record; it also selects the default name (0 to 3 have their
  * own).
  * @behavior Sets active 0, horizAnalog 134, vertAnalog 132, controlSide 0, controlType 0, lookSpring 1, autoAim 0,
- * controller, and zeroes character, weaponSelect, handicap, characterSkin, isBoss and talsetPosse, then sets the
+ * controller, and zeroes character, weaponSelect, handicap, variant, bossKind and active, then sets the
  * default name.
  */
-void Items_ResetPlayerSettings(Shared_PlayerSettingsRecord *player, s8 controller) {
+void Items_ResetPlayerSettings(PlayerSettings *player, s8 controller) {
     PlayerOptions_Reset(player, controller);
 }
 
@@ -225,13 +225,13 @@ void Items_ResetPlayerSettings(Shared_PlayerSettingsRecord *player, s8 controlle
 
 /**
  * Gives a player settings record the default name of its controller slot (non-EU builds).
- * @param recordBytes Shared_PlayerSettingsRecord to rename, passed as bytes. MUST be valid; its slot byte is read
+ * @param recordBytes PlayerSettings to rename, passed as bytes. MUST be valid; its slot byte is read
  * as signed.
  * @behavior Copies the eight bytes of g_defaultPlayerNames[slot] into the record name for slots 1 to 3, and
  * g_defaultPlayerNames[0] for slot 0 or any value outside 1 to 7. Slots 4 to 7 keep their name.
  */
 void Items_SetDefaultPlayerName(u8 *recordBytes) {
-    Shared_PlayerSettingsRecord *record = (Shared_PlayerSettingsRecord *)recordBytes;
+    PlayerSettings *record = (PlayerSettings *)recordBytes;
     s32 i;
 
     switch ((s8)record->slot) {
@@ -282,10 +282,10 @@ void Items_ResetScreenModeFadeCooldown(void) {
  * @behavior Reads only.
  */
 char *Items_GetPlayerSettingsText(MenuBuildState *actor) {
-    char *name = g_playerPartnerNameFallback.text;
+    char *name = (char *)&g_playerPartnerNameFallback;
 
-    if (actor->player != 0 && actor->player->options != 0) {
-        name = actor->player->options->text;
+    if (actor->player != 0 && actor->player->profile != 0) {
+        name = (char *)actor->player->profile;
     }
     return name;
 }
@@ -352,10 +352,10 @@ s32 Items_SelectSceneMaskText(MenuBuildEntry *item) {
  * g_playerPartnerNameFallback when there is no player or record.
  */
 s32 Items_AdjustPlayerOptionControlType(void *first, MenuBuildState *holder) {
-    struct PlayerOptions *settings = &g_playerPartnerNameFallback;
+    PlayerSettings *settings = &g_playerPartnerNameFallback;
 
-    if (holder->player != 0 && holder->player->options != 0) {
-        settings = holder->player->options;
+    if (holder->player != 0 && holder->player->profile != 0) {
+        settings = holder->player->profile;
     }
     settings->controlType = Menu_AdjustValue(holder, settings->controlType, 1, 0, 1, 1);
     return 0;
@@ -371,10 +371,10 @@ s32 Items_AdjustPlayerOptionControlType(void *first, MenuBuildState *holder) {
  * Other values leave the text unchanged.
  */
 s32 Items_SelectPlayerOptionControlTypeText(struct MenuBuildEntry *field, MenuBuildState *holder) {
-    struct PlayerOptions *settings = &g_playerPartnerNameFallback;
+    PlayerSettings *settings = &g_playerPartnerNameFallback;
 
-    if (holder->player != 0 && holder->player->options != 0) {
-        settings = holder->player->options;
+    if (holder->player != 0 && holder->player->profile != 0) {
+        settings = holder->player->profile;
     }
     switch (settings->controlType) {
     case 0:
@@ -396,10 +396,10 @@ s32 Items_SelectPlayerOptionControlTypeText(struct MenuBuildEntry *field, MenuBu
  * g_playerPartnerNameFallback when there is no player or record.
  */
 s32 Items_AdjustPlayerOptionControlSide(void *first, MenuBuildState *holder) {
-    struct PlayerOptions *settings = &g_playerPartnerNameFallback;
+    PlayerSettings *settings = &g_playerPartnerNameFallback;
 
-    if (holder->player != 0 && holder->player->options != 0) {
-        settings = holder->player->options;
+    if (holder->player != 0 && holder->player->profile != 0) {
+        settings = holder->player->profile;
     }
     settings->controlSide = Menu_AdjustValue(holder, settings->controlSide, 1, 0, 1, 1);
     return 0;
@@ -416,10 +416,10 @@ s32 Items_AdjustPlayerOptionControlSide(void *first, MenuBuildState *holder) {
  */
 s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, MenuBuildState *holder) {
     s32 result = 0;
-    struct PlayerOptions *settings = &g_playerPartnerNameFallback;
+    PlayerSettings *settings = &g_playerPartnerNameFallback;
 
-    if (holder->player != 0 && holder->player->options != 0) {
-        settings = holder->player->options;
+    if (holder->player != 0 && holder->player->profile != 0) {
+        settings = holder->player->profile;
     }
     if (settings->controlSide != 0) {
         if (settings->controlSide == 1) {
@@ -440,10 +440,10 @@ s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, MenuBu
  * g_playerPartnerNameFallback when there is no player or record.
  */
 s32 Items_AdjustPlayerOptionLookSpring(void *first, MenuBuildState *holder) {
-    struct PlayerOptions *settings = &g_playerPartnerNameFallback;
+    PlayerSettings *settings = &g_playerPartnerNameFallback;
 
-    if (holder->player != 0 && holder->player->options != 0) {
-        settings = holder->player->options;
+    if (holder->player != 0 && holder->player->profile != 0) {
+        settings = holder->player->profile;
     }
     settings->lookSpring = Menu_AdjustValue(holder, settings->lookSpring, 1, 0, 1, 1);
     return 0;
@@ -459,10 +459,10 @@ s32 Items_AdjustPlayerOptionLookSpring(void *first, MenuBuildState *holder) {
  * leave the text unchanged.
  */
 s32 Items_SelectPlayerOptionLookSpringText(struct MenuBuildEntry *field, MenuBuildState *holder) {
-    struct PlayerOptions *settings = &g_playerPartnerNameFallback;
+    PlayerSettings *settings = &g_playerPartnerNameFallback;
 
-    if (holder->player != 0 && holder->player->options != 0) {
-        settings = holder->player->options;
+    if (holder->player != 0 && holder->player->profile != 0) {
+        settings = holder->player->profile;
     }
     switch (settings->lookSpring) {
     case 0:
@@ -484,10 +484,10 @@ s32 Items_SelectPlayerOptionLookSpringText(struct MenuBuildEntry *field, MenuBui
  * g_playerPartnerNameFallback when there is no player or record.
  */
 s32 Items_AdjustPlayerOptionAutoAim(void *first, MenuBuildState *holder) {
-    struct PlayerOptions *settings = &g_playerPartnerNameFallback;
+    PlayerSettings *settings = &g_playerPartnerNameFallback;
 
-    if (holder->player != 0 && holder->player->options != 0) {
-        settings = holder->player->options;
+    if (holder->player != 0 && holder->player->profile != 0) {
+        settings = holder->player->profile;
     }
     settings->autoAim = Menu_AdjustValue(holder, settings->autoAim, 1, 0, 1, 1);
     return 0;
@@ -503,10 +503,10 @@ s32 Items_AdjustPlayerOptionAutoAim(void *first, MenuBuildState *holder) {
  * the text unchanged.
  */
 s32 Items_SelectPlayerOptionAutoAimText(struct MenuBuildEntry *field, MenuBuildState *holder) {
-    struct PlayerOptions *settings = &g_playerPartnerNameFallback;
+    PlayerSettings *settings = &g_playerPartnerNameFallback;
 
-    if (holder->player != 0 && holder->player->options != 0) {
-        settings = holder->player->options;
+    if (holder->player != 0 && holder->player->profile != 0) {
+        settings = holder->player->profile;
     }
     switch (settings->autoAim) {
     case 0:
@@ -689,10 +689,10 @@ s32 Items_AdjustPackedGameOption(void *first, void *second) {
  * g_playerPartnerNameFallback when there is no player or record.
  */
 s32 Items_AdjustPlayerOptionStickHorizontal(void *first, MenuBuildState *holder) {
-    struct PlayerOptions *settings = &g_playerPartnerNameFallback;
+    PlayerSettings *settings = &g_playerPartnerNameFallback;
 
-    if (holder->player != 0 && holder->player->options != 0) {
-        settings = holder->player->options;
+    if (holder->player != 0 && holder->player->profile != 0) {
+        settings = holder->player->profile;
     }
     settings->horizAnalog = Menu_AdjustValue(holder, settings->horizAnalog, 8, 8, 248, 0);
     return 0;
@@ -710,12 +710,12 @@ s32 Items_AdjustPlayerOptionStickHorizontal(void *first, MenuBuildState *holder)
  * label.
  */
 s32 Items_FormatPlayerOptionStickHorizontalStep(struct MenuBuildEntry *field, MenuBuildState *holder) {
-    struct PlayerOptions *settings = &g_playerPartnerNameFallback;
+    PlayerSettings *settings = &g_playerPartnerNameFallback;
     s32 step;
     char *text;
 
-    if (holder->player != 0 && holder->player->options != 0) {
-        settings = holder->player->options;
+    if (holder->player != 0 && holder->player->profile != 0) {
+        settings = holder->player->profile;
     }
     step = (settings->horizAnalog - 128) / 8;
     if (step == 0) {
@@ -769,10 +769,10 @@ field->strings[g_gameSettings.language]
  * g_playerPartnerNameFallback when there is no player or record.
  */
 s32 Items_AdjustPlayerOptionStickVertical(void *first, MenuBuildState *holder) {
-    struct PlayerOptions *settings = &g_playerPartnerNameFallback;
+    PlayerSettings *settings = &g_playerPartnerNameFallback;
 
-    if (holder->player != 0 && holder->player->options != 0) {
-        settings = holder->player->options;
+    if (holder->player != 0 && holder->player->profile != 0) {
+        settings = holder->player->profile;
     }
     settings->vertAnalog = Menu_AdjustValue(holder, settings->vertAnalog, 8, 8, 248, 0);
     return 0;
@@ -790,12 +790,12 @@ s32 Items_AdjustPlayerOptionStickVertical(void *first, MenuBuildState *holder) {
  * label.
  */
 s32 Items_FormatPlayerOptionStickVerticalStep(struct MenuBuildEntry *field, MenuBuildState *holder) {
-    struct PlayerOptions *settings = &g_playerPartnerNameFallback;
+    PlayerSettings *settings = &g_playerPartnerNameFallback;
     s32 step;
     char *text;
 
-    if (holder->player != 0 && holder->player->options != 0) {
-        settings = holder->player->options;
+    if (holder->player != 0 && holder->player->profile != 0) {
+        settings = holder->player->profile;
     }
     step = (settings->vertAnalog - 128) / 8;
     if (step == 0) {
@@ -851,10 +851,10 @@ field->strings[g_gameSettings.language]
  */
 s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, MenuBuildState *holder) {
     s32 result = 0;
-    struct PlayerOptions *settings = &g_playerPartnerNameFallback;
+    PlayerSettings *settings = &g_playerPartnerNameFallback;
 
     if (holder->player != 0) {
-        settings = holder->player->options;
+        settings = holder->player->profile;
     }
     if (settings->weaponSelect == 1) {
         field->text = g_weaponSelectQuickText;
@@ -874,10 +874,10 @@ s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, MenuBuildSta
  * @hazard When there is a player, its options pointer is used without a null check.
  */
 s32 Items_ToggleQuickWeaponSelect(void *entry, MenuBuildState *holder) {
-    struct PlayerOptions *settings = &g_playerPartnerNameFallback;
+    PlayerSettings *settings = &g_playerPartnerNameFallback;
 
     if (holder->player != 0) {
-        settings = holder->player->options;
+        settings = holder->player->profile;
     }
     if (settings->weaponSelect == 1) {
         settings->weaponSelect = 0;

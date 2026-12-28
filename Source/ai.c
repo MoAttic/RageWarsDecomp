@@ -1200,17 +1200,17 @@ static inline void Player_ResetProfileSlotMetadata(s32 profileSlot) {
  * @behavior A slot starts as a fresh profile named by its number, using the control settings the player chose.
  */
 void Player_InitializeProfileSlot(s32 profileSlot) {
-    AiProfile *config;
+    PlayerSettings *config;
 
     Player_InitializeProfile(&g_localPlayerProfiles[profileSlot]);
     Player_ResetProfileSlotMetadata(profileSlot);
     XStdio_FormatBuffer(g_localPlayerProfiles[profileSlot].name, g_profileSlotNameFormat, profileSlot + 1);
-    config = (AiProfile *)((u8 *)g_playerSettings + profileSlot * sizeof(Shared_PlayerSettingsRecord));
-    g_localPlayerProfiles[profileSlot].setting[0] = config->controlMode;
-    g_localPlayerProfiles[profileSlot].setting[1] = config->pitchMode;
-    g_localPlayerProfiles[profileSlot].setting[2] = config->yawSensitivity;
-    g_localPlayerProfiles[profileSlot].setting[3] = config->sensitivity;
-    g_localPlayerProfiles[profileSlot].setting[4] = config->weaponWheelMode;
+    config = (PlayerSettings *)((u8 *)g_playerSettings + profileSlot * sizeof(PlayerSettings));
+    g_localPlayerProfiles[profileSlot].setting[0] = config->controlType;
+    g_localPlayerProfiles[profileSlot].setting[1] = config->lookSpring;
+    g_localPlayerProfiles[profileSlot].setting[2] = config->horizAnalog;
+    g_localPlayerProfiles[profileSlot].setting[3] = config->vertAnalog;
+    g_localPlayerProfiles[profileSlot].setting[4] = config->weaponSelect;
 }
 
 /**

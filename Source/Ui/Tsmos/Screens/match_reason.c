@@ -113,7 +113,7 @@ s32 Frontend_GetMatchEndReason(void) {
 
 /**
  * Awards the match achievements to each listed human player.
- * @behavior For each of the 8 result entries that names a player without the locked byte set, grants the newly
+ * @behavior For each of the 8 result entries that names a player without the computer byte set, grants the newly
  *     earned achievements, records up to two in the screen's icons row and updates the player's unlock tiers.
  */
 void Frontend_AwardResultAchievements(void)
@@ -121,7 +121,7 @@ void Frontend_AwardResultAchievements(void)
   s32 i;
   MatchScoreScreen *obj;
   int absentPlayer;
-  Shared_PlayerSettingsRecord *recs;
+  PlayerSettings *recs;
   for (i = 0; i < 8; i++)
   {
     s32 val;
@@ -133,7 +133,7 @@ void Frontend_AwardResultAchievements(void)
     {
       continue;
     }
-    if ((recs + val)->locked != 0)
+    if ((recs + val)->computer != 0)
     {
       continue;
     }
@@ -146,7 +146,7 @@ void Frontend_AwardResultAchievements(void)
 
 /**
  * Awards the stage milestone to each listed human player.
- * @behavior For each listed player without the locked byte set, awards the milestone, stores the result in the
+ * @behavior For each listed player without the computer byte set, awards the milestone, stores the result in the
  *     screen's selection, awards the all milestones achievement into the player's icons row and updates the unlock
  *     tiers.
  * @note Each player overwrites selection, so it holds the result of the last one processed, even when an earlier
@@ -155,7 +155,7 @@ void Frontend_AwardResultAchievements(void)
 void Frontend_AwardResultMilestones(void) {
     s32 id;
     s32 i;
-    Shared_PlayerSettingsRecord *record;
+    PlayerSettings *record;
 
     for (i = 0; i < 8; i += 1) {
         id = g_matchResultBadgeScreen->players[i];
@@ -163,7 +163,7 @@ void Frontend_AwardResultMilestones(void) {
             continue;
         }
         record = &g_playerSettings[id];
-        if (record->locked != 0) {
+        if (record->computer != 0) {
             continue;
         }
         g_matchResultBadgeScreen->selection = Achieve_AwardMilestoneCompletion(id);
@@ -207,7 +207,7 @@ void Frontend_DrawResultSelectionPreview(void) {
 void Frontend_ShowResultRankBadge(s32 player, s32 kind, unsigned short group) {
     MenuWidget *item;
     MenuWidget *parent;
-    Shared_PlayerSettingsRecord *record;
+    PlayerSettings *record;
     u32 rank;
     s32 id;
     s32 frame;
@@ -255,7 +255,7 @@ void Frontend_ShowResultRankBadge(s32 player, s32 kind, unsigned short group) {
     item = Node_FindWidgetByResourceId(parent, id);
     Widget_SetWidgetFlag08(item, 1);
     item->alpha = 150;
-    rank = record->rank;
+    rank = record->team;
     switch (rank) {
     case 0:
         frame = 99;

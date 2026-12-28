@@ -17,7 +17,7 @@ void Match_UpdateMatchCounters(s32 playerIndex, s32 counterIndex) {
     s32 eligible;
     s32 value;
     s32 result;
-    Shared_PlayerSettingsRecord *rec;
+    PlayerSettings *rec;
     Shared_Game *cfg;
     if (g_profileAchievementProgressRows[playerIndex][0] == 1) {
         return;
@@ -36,7 +36,7 @@ void Match_UpdateMatchCounters(s32 playerIndex, s32 counterIndex) {
         for (i = 0; i < 8; i++) {
             rec = &g_playerSettings[i];
             if (rec->enabled == 1) {
-                if (rec->locked != rec->enabled) {
+                if (rec->computer != rec->enabled) {
                     if (g_playerCountedShots[i] >= 76) {
                         count++;
                     }

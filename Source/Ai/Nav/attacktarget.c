@@ -85,7 +85,7 @@ s32 Nav_EvaluateAttackTarget(AiController *brain, s32 index) {
         }
         range = 2;
     }
-    if (g_gameSettings.counters.enabled && brain->player->profile->enabled && brain->player->profile->character == 12) accept = 1;
+    if (g_gameSettings.counters.enabled && brain->player->profile->bossKind && brain->player->profile->character == 12) accept = 1;
     if (accept) {
         if (g_gameSettings.counters.m_bFragTagOn && target->profile->bonus)
             brain->candidateDistances[index] = brain->candidateDistances[index] * 0.8f;

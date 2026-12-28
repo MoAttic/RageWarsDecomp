@@ -1,6 +1,7 @@
 #ifndef FRONTEND_PLAYER_MENU_RECORDS_H
 #define FRONTEND_PLAYER_MENU_RECORDS_H
 #include "types.h"
+#include "Common/player_settings.h"
 #include "Common/level_actor.h"
 #include "Common/vector.h"
 
@@ -101,29 +102,6 @@ struct PlayerRecord {
 typedef struct PlayerRecord PlayerRecord;
 
 /**
- * Head of a player profile up to its control mode.
- * @behavior The profile menu MUST choose its label from the mode.
- */
-struct RecordCMenuProfileUpdateProfileModeLabel {
-    /** Totals cleared each round. @behavior MUST be reset when a round starts. */
-    s16 roundTotals[6];
-    /** Per round counters. @behavior MUST be reset when a round starts. */
-    s16 roundCounts[4][8];
-    /** Owned flag for each weapon. @behavior MUST be nonzero for an owned weapon. */
-    u8 weapons[22];
-    /** Level at which each item is equipped. @behavior MUST match the owned weapons. */
-    u8 loadoutLevels[22];
-    /** First navigation reset flag. @behavior MAY request a navigation reset on load. */
-    u8 loadFlagFirst;
-    /** Horizontal look sensitivity. @behavior View updates MUST apply it. */
-    u8 yawSensitivity;
-    /** Stick sensitivity. @behavior Input building MUST apply it. */
-    u8 sensitivity;
-    /** Control mode. @behavior MUST select one of the profile mode labels. */
-    s8 mode;
-};
-
-/**
  * Head of a player record up to its profile pointer.
  * @behavior The profile menu MUST read the profile through this player.
  */
@@ -135,7 +113,7 @@ struct OwnerCMenuProfileUpdateProfileModeLabel {
     /** Player slot. @behavior MUST index the player tables. */
     s32 slot;
     /** Profile of the player. @behavior MUST NOT be null while the menu is open. */
-    struct RecordCMenuProfileUpdateProfileModeLabel *record;
+    PlayerSettings *record;
 };
 typedef struct OwnerCMenuProfileUpdateProfileModeLabel OwnerCMenuProfileUpdateProfileModeLabel;
 

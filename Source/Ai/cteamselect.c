@@ -298,13 +298,13 @@ void TeamSelect_UpdateDraftPanel(CBarrel *wheel, Player *player, s32 selectionCo
     if (((Player *)player)->teamWheel.state) return;
     if (player->cooldown > 0.0f) return;
     if (Cinema_IsSequenceActive()) return;
-    wheel->m_QuickSelect = player->profile->weaponWheelMode == 1;
+    wheel->m_QuickSelect = player->profile->weaponSelect == 1;
     if (player->state == 14) {
         if (!player->actorParts[1].animationMarker) return;
         if ((player->controllerProfile)->buttons & 0x8000) player->weapon = Weapon_PickRandomArmedWeapon(player);
-    } else if (((player->controllerProfile)->history[0] & 0x8000) && player->profile->weaponWheelMode) {
+    } else if (((player->controllerProfile)->history[0] & 0x8000) && player->profile->weaponSelect) {
         player->weapon = Weaponai_NextAvailableWeapon(player);
-    } else if (player->profile->weaponWheelMode != 1 || (player->weaponWheel.m_DisplaySlot != -1 && wheel->m_DisplaySlot != 8)) {
+    } else if (player->profile->weaponSelect != 1 || (player->weaponWheel.m_DisplaySlot != -1 && wheel->m_DisplaySlot != 8)) {
         TeamSelect_UpdateWeaponWheelInput(wheel, player, selectionContext);
     }
     if (player->weapon != player->selectedAction) {
@@ -932,7 +932,7 @@ void Cteamselect_UpdateTeamChoiceInput(char *menu, void *player) {
     state = *(s32 *)menu;
     if ((state == 0) || (state == 3)) {
         if ((g_gameSettings.counters.teams != 0) &&
-            (((AiProfile *) ((Player *) player)->profile)->team == 0xFF)) {
+            (((Player *) player)->profile->team == 0xFF)) {
             Cteamselect_InitTeamChoices((void *)menu, flags, player);
             *(s32 *)menu = 1;
         } else {
@@ -955,7 +955,7 @@ void Cteamselect_UpdateTeamChoiceInput(char *menu, void *player) {
                 if (result != ((TeamMenu *)(menu))->cursor) {
                     ((TeamMenu *)(menu))->cursor = result;
                 }
-                ((AiProfile *) ((Player *) player)->profile)->team = value;
+                ((Player *) player)->profile->team = value;
             } else {
                 return;
             }

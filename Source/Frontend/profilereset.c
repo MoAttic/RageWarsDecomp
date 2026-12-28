@@ -15,7 +15,7 @@
 s32 Frontend_CreateProfileResetScreenExtended(MenuWidget *tree) {
     s32 i;
     Shared_Game *settings;
-    Shared_PlayerSettingsRecord *record;
+    PlayerSettings *record;
     Shared_MenuObject *object;
 
     g_profileResetScreen = Cache_AllocateMemory(sizeof(*g_profileResetScreen));
@@ -59,7 +59,7 @@ s32 Frontend_CreateProfileResetScreenExtended(MenuWidget *tree) {
 s32 Frontend_CreateProfileResetScreen(MenuWidget *tree) {
     s32 i;
     Shared_Game *settings;
-    Shared_PlayerSettingsRecord *record;
+    PlayerSettings *record;
     Shared_MenuObject *object;
 
     g_profileResetScreen = Cache_AllocateMemory(sizeof(*g_profileResetScreen));
@@ -105,7 +105,7 @@ s32 Frontend_CreateProfileResetScreen(MenuWidget *tree) {
 s32 Frontend_CreateProfileResetScreenGerman(MenuWidget *tree) {
     s32 i;
     Shared_Game *settings;
-    Shared_PlayerSettingsRecord *record;
+    PlayerSettings *record;
     Shared_MenuObject *object;
 
     g_profileResetScreen = Cache_AllocateMemory(sizeof(*g_profileResetScreen));

@@ -280,7 +280,7 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
                     score = 0;
                 }
             } else {
-                score = player->record.profile->roundTotals[2];
+                score = player->record.profile->score;
             }
             if (score < -99) {
                 score = -99;
@@ -397,7 +397,7 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
                 }
             }
             if (hudRules()->m_bFragTagOn != 0) {
-                n = player->record.profile->roundTotals[3];
+                n = player->record.profile->resultScore;
                 if (player->record.hudMovers[10].handle != n) {
                     OnScreen_StartMoverScript(&player->record.hudMovers[10], &g_hudCountMoverScript);
                     if (player->record.hudMovers[10].handle == -1) {
@@ -424,7 +424,7 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
                         x -= 12.0f;
                     }
                     Onscrn_SetupSpriteMode(player->record.hudMovers[9].alpha);
-                    OnScreen_DrawSpriteNumber(player->record.profile->roundTotals[3], x + scaleX * 48.0f, y + scaleY * 20.0f, scaleX, scaleY, 1,
+                    OnScreen_DrawSpriteNumber(player->record.profile->resultScore, x + scaleX * 48.0f, y + scaleY * 20.0f, scaleX, scaleY, 1,
                                   0, 0);
                     if ((u32)player->record.hudMovers[10].state < 2) {
                         OnScreen_DrawSpriteResource(509, 0, x + scaleX * 8.0f, y + scaleY * 16.0f, scaleX, scaleY, 1);
@@ -1328,7 +1328,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
   player->actorParts[1].yaw = player->heading;
   player->actorParts[1].rotation = player->orientation;
   player->requestedPosition = player->pos;
-  if ((g_gameSettings.flags & 8) || ((g_gameSettings.counters.enabled != 0) && (player->profile->enabled != 0)))
+  if ((g_gameSettings.flags & 8) || ((g_gameSettings.counters.enabled != 0) && (player->profile->bossKind != 0)))
   {
     player->ammo[0] = Player_GetAmmoCapacity(player, 0, 0);
     player->ammo[1] = Player_GetAmmoCapacity(player, 1, 0);
@@ -2000,25 +2000,25 @@ typedef struct ViewTuning {
  */
 void Player_UpdateViewAngles(Player *player, Player *body, ViewTuning *tuning) {
     f32 sens, decay, damp, yawSens, yawValue, yawRate, pitchSens, pitchValue, pitchRate, input, value, yawDelta;
-    AiProfile *profile;
+    PlayerSettings *profile;
     struct RegionSet *surface;
     if (player->locked != 0 || 0.0f < player->cooldown) return;
     decay = player->chargeBlend * 0.99f;
     profile = player->profile;
-    sens = (f32)profile->yawSensitivity * 0.0078125f - 1.0f;
+    sens = (f32)profile->horizAnalog * 0.0078125f - 1.0f;
     yawSens = sens * 0.5f;
     damp = 1.0f - decay;
     yawValue = damp * tuning->yawRate;
     yawRate = yawSens + 0.875f;
     yawRate *= yawValue;
-    sens = (f32)profile->sensitivity * 0.0078125f - 1.0f;
+    sens = (f32)profile->vertAnalog * 0.0078125f - 1.0f;
     pitchSens = sens * 0.4f;
     pitchValue = damp * tuning->pitchRate * tuning->pitchScale;
     pitchRate = pitchSens + 0.6f;
     pitchRate *= pitchValue;
-    if (profile->controlMode != 0) {
-        if (profile->controlMode == 1) pitchRate = 0.5f;
-    } else if (profile->pitchMode == 0) pitchRate = 0.8f;
+    if (profile->controlType != 0) {
+        if (profile->controlType == 1) pitchRate = 0.5f;
+    } else if (profile->lookSpring == 0) pitchRate = 0.8f;
     surface = InstHdr_FindActorModelEntry(body);
     if (surface == 0 || (((RegionDamageWord *)&surface->deathHitPoints)->word & 0x6000) != 0x2000) {
         if (tuning->yawScale != 0.0f) {

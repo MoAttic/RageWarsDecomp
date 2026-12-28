@@ -282,7 +282,7 @@ s32 Frontend_CreatePakProfileScreen(void *screen) {
         for (i = 0; i < 4; i++) {
             globals = &g_gameSettings;
             if (g_localPlayerProfiles[i].fresh == 0 && g_localPlayerProfiles[i].player >= 0 && globals->playerSettings[i].enabled == 1 &&
-                globals->playerSettings[i].locked == 0) {
+                globals->playerSettings[i].computer == 0) {
                 g_pakProfileScreenState->players[g_localPlayerProfiles[i].player].back = 2;
                 g_pakProfileScreenState->players[g_localPlayerProfiles[i].player].state = 2;
                 g_pakProfileScreenState->players[g_localPlayerProfiles[i].player].next = 6;

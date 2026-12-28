@@ -25,7 +25,7 @@
  */
 s32 Items_HandleCharacterPreviewSelectionGerman(s32 widget, MenuBuildState *menuContext, s32 owner) {
     Player *rec = (Player *)menuContext->player;
-    AiProfile *slot = rec->profile;
+    PlayerSettings *slot = rec->profile;
     if (Control_IsAButtonPressed(menuContext->input) != 0) {
         Player_StartPlayerAnimation(rec, slot->character);
         SoundElement_PlayFlatSound(g_characterPreviewStyleSounds[rec->state][0]);

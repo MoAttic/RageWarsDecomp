@@ -28,12 +28,12 @@
  * controller index. Records that were already enabled are not cleared.
  */
 void CMenuProfile_ActivateFirstConfirmingPlayer(void) {
-    Shared_PlayerSettingsRecord *step;
-    Shared_PlayerSettingsRecord *settings;
+    PlayerSettings *step;
+    PlayerSettings *settings;
     s32 i;
     s32 active;
     i = 7;
-    step = (Shared_PlayerSettingsRecord *)&g_gameSettings + 7;
+    step = (PlayerSettings *)&g_gameSettings + 7;
     for (; i >= 0; i--) {
         ((Shared_Game *)step)->playerSettings[0].character = 0;
         step--;
@@ -97,7 +97,7 @@ loop_1:
             return 0;
         }
     }
-    rosterRecord += sizeof(Shared_PlayerSettingsRecord);
+    rosterRecord += sizeof(PlayerSettings);
     controllerIndex += 1;
     controllerOffset += 548;
     if (controllerIndex >= 4) {
@@ -225,7 +225,7 @@ s32 CMenuProfile_HasSavedRoundProgress(void) {
  * @param menuContext Menu whose player and profile MUST be valid; also
  * supplies the controller.
  * @return Always 0.
- * @behavior Left lowers and right or A raises the profile's menuSelection byte by 1, clamped to 0 to 10, and stores
+ * @behavior Left lowers and right or A raises the profile's handicap byte by 1, clamped to 0 to 10, and stores
  * it back.
  */
 s32 CMenuProfile_AdjustControllerSelection(void *menuItem, void *menuContext) {
@@ -234,7 +234,7 @@ s32 CMenuProfile_AdjustControllerSelection(void *menuItem, void *menuContext) {
     s32 result;
 
     p = (void *)((MenuBuildState *)menuContext)->player;
-    bytep = &p->profile->menuSelection;
+    bytep = &p->profile->handicap;
     result = Menu_AdjustValue(menuContext, *bytep, 1, 0, 10, 0);
     *bytep = (u8)result;
     return 0;
@@ -392,7 +392,7 @@ struct MenuBuildEntry;
  * the last two characters of that shared text.
  */
 s32 CMenuProfile_FormatProfileQuantityLabel(struct MenuBuildEntry *field, MenuBuildState *holder) {
-    s32 value = holder->player->profile5D8->quantity;
+    s32 value = holder->player->profile->handicap;
     char *text;
 
     if (value == 0) {
@@ -437,13 +437,13 @@ s32 CMenuProfile_FormatProfileQuantityLabel(struct MenuBuildEntry *field, MenuBu
  * @param menuItem Not used.
  * @param menuContext Menu whose selection player and profile options MUST be valid; also supplies the controller.
  * @return Always 0.
- * @behavior Steps controlMode with Menu_AdjustValue over 0 to 1 with wrapping and stores the result.
+ * @behavior Steps controlType with Menu_AdjustValue over 0 to 1 with wrapping and stores the result.
  */
 s32 CMenuProfile_ToggleProfileMode(void *menuItem, MenuBuildState *menuContext) {
-    AiProfile *profileOptions;
+    PlayerSettings *profileOptions;
 
     profileOptions = menuContext->player->profile;
-    profileOptions->controlMode = Menu_AdjustValue(menuContext, profileOptions->controlMode, 1, 0, 1, 1);
+    profileOptions->controlType = Menu_AdjustValue(menuContext, profileOptions->controlType, 1, 0, 1, 1);
     return 0;
 }
 
@@ -494,7 +494,7 @@ s32 CMenuProfile_OpenSecondaryProfileMenu(void *entry, void *menuOwner, void *me
  * modes leave it unchanged.
  */
 s32 CMenuProfile_UpdateProfileModeLabel(MenuBuildEntry *modeLabel, MenuBuildState *menu) {
-    switch (((struct OwnerCMenuProfileUpdateProfileModeLabel *)menu->player)->record->mode) {
+    switch (((struct OwnerCMenuProfileUpdateProfileModeLabel *)menu->player)->record->controlType) {
     case 0:
         modeLabel->resource = (s32)(&g_profileModeZeroLabel);
         break;
@@ -575,7 +575,7 @@ s32 CMenuProfile_ProfileModeReturnZero(void) {
  */
 s32 CMenuProfile_UpdatePlayerAnimationChoice(void *previewWidget, MenuBuildState *menu, void *menuContext) {
     Player *player = menu->player;
-    struct AiProfile *settings = player->profile;
+    PlayerSettings *settings = player->profile;
 
     if (Control_IsAButtonPressed(menu->input) != 0) {
         Player_StartPlayerAnimation(player, settings->character);

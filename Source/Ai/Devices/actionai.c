@@ -30,9 +30,9 @@
  * Runs the pickup and capture rules of the flag and frag tag action objects, then applies the pending state change.
  * @behavior Switches on `self->objectId`. 1614: if the marker carrier (profile `bonus` 1) is alive, `hit->ai.ownerTeam`
  * differs from `hit->ai.mode`, `m_FragTagFlipTimer` is 0 and `hit->taken` is 0, clears the carrier's `bonus`,
- * sets `state90`, `m_FragTagMode` and `taken` to 1 and plays sound 3597. 1619 to 1622: returns at once when
+ * sets `assigned`, `m_FragTagMode` and `taken` to 1 and plays sound 3597. 1619 to 1622: returns at once when
  * `ownerTeam` equals `ai.mode`, there is no carrier or the carrier is 122.88 units away or more (distance truncated
- * to an integer). Otherwise clears `bonus`, sets `state90`, increments `roundTotals` entry 4, calls
+ * to an integer). Otherwise clears `bonus`, sets `assigned`, increments `resultAlternate`, calls
  * Playerai_UpdateTeamScore with mode 3, clears `m_CTFMode` and `m_CTFPlayerWithFlag`, plays sound 742, 740, 744, 748
  * or 746 for team 0 to 4 and posts a message to every listed player that has a camera. Then, when
  * `hit->animationPlayed` is nonzero: clears actor flags 0x2000 and 0x100 if definition flag 2 is set, requests state 0
@@ -62,7 +62,7 @@ void Action_UpdateBreakableProximity(u8 *self, u8 *hit) {
             if (((CGameStatus *)table)->m_FragTagFlipTimer == 0 && ((ActorMotionState *)hit)->taken == 0) {
                 if (((Player *)player)->profile->bonus == 1) {
                     ((Player *)player)->profile->bonus = 0;
-                    ((Player *)player)->profile->state90 = 1;
+                    ((Player *)player)->profile->assigned = 1;
                     ((CGameStatus *)table)->m_FragTagMode = 1;
                     ((ActorMotionState *)hit)->taken = 1;
                     SoundElement_PlayFlatSound(3597);
@@ -87,8 +87,8 @@ void Action_UpdateBreakableProximity(u8 *self, u8 *hit) {
         distance = Gu_Sqrtf(playerOffset.x * playerOffset.x + playerOffset.y * playerOffset.y + playerOffset.z * playerOffset.z);
         if ((f32)(s32)distance < 122.88f) {
             ((Player *)player)->profile->bonus = 0;
-            ((Player *)player)->profile->state90 = 1;
-            ((u16 *)((Player *)player)->profile->roundTotals)[4] += 1;
+            ((Player *)player)->profile->assigned = 1;
+            ((Player *)player)->profile->resultAlternate += 1;
             Playerai_UpdateTeamScore(player, player, 3);
             table2 = (u8 *)&((Shared_MenuData *)&g_playerViewRenderContext)->game.counters;
             ((CGameStatus *)table2)->m_CTFMode = 0;

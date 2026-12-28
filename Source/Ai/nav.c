@@ -1966,7 +1966,7 @@ s32 Nav_SelectPlayerState(AiController *controller) {
         return 1;
     }
     healthThreshold = (s32)((1.0f - Scaled_GetScaledAggression(controller)) * 80.0f);
-    if (g_gameSettings.counters.enabled != 0 && controller->player->profile->enabled != 0) {
+    if (g_gameSettings.counters.enabled != 0 && controller->player->profile->bossKind != 0) {
         healthThreshold = 0;
     }
     if (Scaled_IsSeekingPickup(controller) == 0 && healthPercent < (f32)healthThreshold) {
@@ -2004,7 +2004,7 @@ s32 Nav_SelectPlayerState(AiController *controller) {
         Scaled_SetBehaviourState(controller, nextState);
         return 1;
     } else if (Scaled_MatchesBehaviorStateFilter(controller) == 0 && Scaled_IsSeekingPickup(controller) == 0 && controller->target != 0) {
-        if (controller->player->profile->enabled != 0) {
+        if (controller->player->profile->bossKind != 0) {
             if (controller->player->profile->character == 12) {
                 Scaled_SetBehaviourState(controller, 13);
                 return 1;
@@ -3605,7 +3605,7 @@ void Nav_UpdateRoamingWithJumps(LevelActor *actorContext) {
     if (((AiController *)(actor))->current == ((AiController *)(actor))->roamingGoal
         || !(((AiController *)(actor))->roamingGoal < g_navigationNodeCount)) {
         void *data = ((Player *)(*(void **) actor))->profile;
-        if (((AiProfile *)(data))->enabled && ((AiProfile *)(data))->character == 12) {
+        if (((PlayerSettings *)(data))->bossKind && ((PlayerSettings *)(data))->character == 12) {
             Nav_SelectFlaggedRoamingGoal(actor);
         } else {
             s32 global_count = g_navigationNodeCount;
@@ -3669,7 +3669,7 @@ void Nav_InitRoamingWithJumps(LevelActor *actorStorage)
     ((AiController *)(actor))->handlerIndex = 0;
     {
         void *data = ((Player *)(*(void **)actor))->profile;
-        if (((AiProfile *)(data))->enabled && ((AiProfile *)(data))->character == 12) {
+        if (((PlayerSettings *)(data))->bossKind && ((PlayerSettings *)(data))->character == 12) {
             Nav_SelectFlaggedRoamingGoal(actor);
         } else {
             s32 global_count = g_navigationNodeCount;

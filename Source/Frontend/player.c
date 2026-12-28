@@ -67,7 +67,7 @@ s32 Player_CreateFourPlayerResults(void *window) {
     MenuWidget *bar;
     s32 row;
     SetupModelVector scale;
-    Shared_PlayerSettingsRecord *config;
+    PlayerSettings *config;
 
     g_equipmentAndResultsScreen = Cache_AllocateMemory(sizeof(struct FourPlayerResultsScreen));
     g_equipmentAndResultsScreen->window = window;
@@ -80,7 +80,7 @@ s32 Player_CreateFourPlayerResults(void *window) {
     scale.value.y = g_fourPlayerBadgeScale;
     scale.value.z = g_fourPlayerBadgeScale;
     for (player = 0; player < 4; player++) {
-        Shared_PlayerSettingsRecord *config;
+        PlayerSettings *config;
         g_equipmentAndResultsScreen->panels[player].state = 0;
         g_equipmentAndResultsScreen->panels[player].selection = 5;
         bar = Node_FindWidgetByResourceId(g_equipmentAndResultsScreen->window, g_equipmentPanelWidgetIds[player][1].value);
@@ -158,7 +158,7 @@ s32 Player_StartFourPlayerResults(void) {
     s32 i;
     s32 baseAngle;
     s32 badgeOffset;
-    Shared_PlayerSettingsRecord *config;
+    PlayerSettings *config;
     Tsmos_SetMenuModelFlag(1);
     i = 0;
     badgeOffset = ((char *)&((struct FourPlayerResultsScreen *)0)->badges - (char *)0);

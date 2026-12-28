@@ -508,7 +508,7 @@ void Scene_BuildPlacedActors(Shared_World *world, struct CacheResourceNode **han
     LevelPlacedActorRecord *rec;
     LevelPlacedActorRecord *recWalk;
     LevelActor *objWalk;
-    SlotSelectionPlayerConfig *slot;
+    PlayerSettings *slot;
     s16 value;
     LevelActor *obj;
     LevelActor *other;
@@ -576,7 +576,7 @@ void Scene_BuildPlacedActors(Shared_World *world, struct CacheResourceNode **han
                     do {
                         player = &g_gamePlayerAndMenuState.entries[playerIndex];
                         if (nspawns != 0) {
-                            if (slot->kind == 12 && player->computer != 0 && world->level == 9) {
+                            if (slot->character == 12 && player->computer != 0 && world->level == 9) {
                                 Scene_FindPlacedObjectsByKey(world, 9, specialSet, &extra, 1);
                                 spawn = &extra;
                             } else {

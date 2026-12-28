@@ -42,7 +42,7 @@ s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuBuildState *menu) {
 
     s32 ch;
     Player *player;
-    AiProfile *profile;
+    PlayerSettings *profile;
     s32 i;
 
     if (g_pakUseScannedChannel != 0) {
@@ -57,12 +57,12 @@ s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuBuildState *menu) {
     if (g_pakProfileLoaded != 0) {
         player = Playerai_FindPlayerByController(&g_playerViewRenderContext, menu->input);
         menu->player = player;
-        profile = player->profile5D8B;
+        profile = player->profile;
         profile->character = g_controllerPakPreviewProfileFlags[0];
-        profile->roundTotals[0] = g_pakControllerRecord.values[0];
-        profile->roundTotals[1] = g_pakProfileSavedFirstWord[0];
-        profile->roundTotals[2] = g_pakProfileSavedSecondWord[0];
-        profile->roundTotals[3] = g_pakProfileSavedThirdWord[0];
+        profile->totalSuicide = g_pakControllerRecord.values[0];
+        profile->totalDeaths = g_pakProfileSavedFirstWord[0];
+        profile->score = g_pakProfileSavedSecondWord[0];
+        profile->resultScore = g_pakProfileSavedThirdWord[0];
         for (i = 0; i < 8; i++) {
             profile->name[i] = g_controllerPakPreviewProfileName[i];
         }

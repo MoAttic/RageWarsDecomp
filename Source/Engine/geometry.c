@@ -999,8 +999,8 @@ void Geometry_DrawActorModelParts(void **resource, struct Player *owner, void *m
     }
     settings = &g_gameSettings.counters;
     if (settings->enabled != 0) {
-        AiProfile *state = owner->profile;
-        if (state->character == 11 && state->enabled != 0) {
+        PlayerSettings *state = owner->profile;
+        if (state->character == 11 && state->bossKind != 0) {
             hide = 0 < settings->m_nBastilleShield;
         }
     }
@@ -1028,7 +1028,7 @@ void Geometry_DrawActorModelParts(void **resource, struct Player *owner, void *m
     parts = SetN64_GetPackSection(header, 2);
     count = parts->count;
     for (i = 0; i < count; i++) {
-        AiProfile *state;
+        PlayerSettings *state;
         part = SetN64_GetPackSection(parts, i);
         material = SetN64_GetPackSection(part, 0);
         if (i == 0) {
@@ -1710,8 +1710,8 @@ void Geometry_DrawCharacterEffectParts(void **resource, struct Player *owner, vo
     }
     settings = &g_gameSettings.counters;
     if (settings->enabled != 0) {
-        AiProfile *state = owner->profile;
-        if (state->character == 11 && state->enabled != 0) {
+        PlayerSettings *state = owner->profile;
+        if (state->character == 11 && state->bossKind != 0) {
             hide = 0 < settings->m_nBastilleShield;
         }
     }
@@ -1760,7 +1760,7 @@ void Geometry_DrawCharacterEffectParts(void **resource, struct Player *owner, vo
         parts = SetN64_GetPackSection(header, 2);
         count = *(s32 *)parts;
         for (i = 0; i < count; i++) {
-            AiProfile *state;
+            PlayerSettings *state;
             u32 bits;
             part = SetN64_GetPackSection(parts, i);
             material = SetN64_GetPackSection(part, 0);

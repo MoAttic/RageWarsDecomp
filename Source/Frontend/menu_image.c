@@ -14,7 +14,7 @@
  * @hazard Slot ids are not bounded above; one of 1241 or more writes past the weapon flags.
  */
 void Frontend_ResetEquipmentFromCharacter(void) {
-    Shared_PlayerSettingsRecord *record;
+    PlayerSettings *record;
     struct Character *model;
     s32 id;
     s32 i;

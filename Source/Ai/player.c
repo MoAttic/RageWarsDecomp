@@ -135,7 +135,7 @@ void Playerai_HandlePlayerDeath(struct Player *player, void *attacker, s32 damag
     struct Node75 *spawnProbeResult;
 
     s8 *settingsBase;
-    struct Shared_PlayerSettingsRecord *playerSettingsRecord;
+    PlayerSettings *playerSettingsRecord;
     s16 firstAmmoCount;
     s16 secondAmmoCount;
     s16 thirdAmmoCount;
@@ -199,13 +199,13 @@ void Playerai_HandlePlayerDeath(struct Player *player, void *attacker, s32 damag
     Particle_ReleaseOwnerListTwoEffects(&g_actorParticleEffectSystem, (s32)player);
     flow = &g_transientPlayerList.game.counters;
     if ((flow->enabled != 0)
-        && gameplayTransitionEnabled(player->profile->enabled)
+        && gameplayTransitionEnabled(player->profile->bossKind)
         && (i = 0, (((struct Player *)player)->profile->character == 14))) {
         flow->m_nTalsetLives = (s32) (flow->m_nTalsetLives + 1);
         playersGlobal = (struct Shared_GlobalPlayers *)&g_playerViewRenderContext;
         if (playersGlobal->count > 0) {
             settingsBase = (s8 *)&g_playerSettings;
-            playerSettingsRecord = (struct Shared_PlayerSettingsRecord *)settingsBase;
+            playerSettingsRecord = (PlayerSettings *)settingsBase;
             playerArrayOffset = 0;
 settings_loop:
             do {
@@ -403,7 +403,7 @@ case 7:
                     }
                 }
                 ((struct Player *)player)->profile->bonus = 0U;
-                ((struct Player *)player)->profile->state90 = 0;
+                ((struct Player *)player)->profile->assigned = 0;
             }
             childActor = g_transientPlayerList.actorList;
             if (childActor != 0) {
@@ -615,7 +615,7 @@ void Player_ApplyPlayerDamage(void *player, void *attacker, s32 amount, s32 dama
     if (state->enabled != 0 &&
 #endif
 #if defined(VERSION_DE) || defined(VERSION_EU_X)
-        ((struct Player *)player)->profile->enabled != 0 &&
+        ((struct Player *)player)->profile->bossKind != 0 &&
 #endif
         ((struct Player *)player)->profile->character == 11 && state->m_nBastilleShield > 0) {
         state->m_nBastilleShield -= amount >> 8;
@@ -739,7 +739,7 @@ void Playerai_ApplyProjectileStatus(void *playerObject, void *linkedActor, s32 s
     audio = &g_gameSettings.counters;
     if (audio->enabled != 0 &&
 #if defined(VERSION_DE) || defined(VERSION_EU_X)
-        actor->profile->enabled != 0 &&
+        actor->profile->bossKind != 0 &&
 #endif
         actor->profile->character == 11 &&
         audio->m_nBastilleShield > 0) {
@@ -1449,7 +1449,7 @@ block_15:
     (*(CVector3 *)&probeHigh).y += g_playerAimProbeRadius;
     if (lockedTarget == NULL) {
         aimResult.xyz = desired;
-        if ((player->player.options->autoAim != 0) && (allowFallbackLock != 0)) {
+        if ((player->player.profile->autoAim != 0) && (allowFallbackLock != 0)) {
             probeHigh = Playerai_ComputeAimRotation(player, &probeTarget, &probeLow.words);
             if (probeTarget != NULL) {
                 player->rotation = probeHigh;
@@ -2667,7 +2667,7 @@ void Playerai_ResetPlayerAfterDeath(Player *player, Player *body) {
                 break;
             }
         }
-        if (g_gameSettings.counters.enabled != 0 && player->profile->enabled == 0 && player->profile->active != 0) {
+        if (g_gameSettings.counters.enabled != 0 && player->profile->bossKind == 0 && player->profile->active != 0) {
             active = 0;
             out = 0;
             leader = 0;
@@ -3060,7 +3060,7 @@ static inline PlayerModelDefinition *findModel(s32 kind, s32 id) {
 static inline s32 startHealth(Player *player) {
     s32 health;
     s8 kind;
-    if (g_gameSettings.counters.enabled && player->profile->enabled != 0) {
+    if (g_gameSettings.counters.enabled && player->profile->bossKind != 0) {
         kind = player->profile->character;
         if (kind == 11) health = 0x19000;
         else if (kind == 12) health = 0x19000;
@@ -3334,7 +3334,7 @@ void Playerai_ApplyStun(Player *player, f32 amount) {
     if (amount != 0.0f && !(75.0f <= player->cooldown) && !(player->damageCooldown > 0.0f)
         && !((counters = &g_gameSettings.counters)->enabled != 0
 #if defined(VERSION_DE) || defined(VERSION_EU_X)
-            && player->profile->enabled != 0
+            && player->profile->bossKind != 0
 #endif
             && player->profile->character == 11 && counters->m_nBastilleShield > 0)
         && !(player->reactionFlags & 0x8000)) {
@@ -3410,23 +3410,23 @@ s32 Playerai_FindHighestScoringPlayerIndex(struct CPlayerPool_t *game) {
                 continue;
             }
             stats = (char *)((struct Player *)(player))->profile;
-            switch (((AiProfile *)(stats))->team) {
+            switch (((PlayerSettings *)(stats))->team) {
             case 0xFF:
                 return 0;
             case 0:
-                total0 += ((AiProfile *) stats)->roundCounts[3][other];
+                total0 += ((PlayerSettings *) stats)->whoIKilled[other];
                 break;
             case 1:
-                total1 += ((AiProfile *) stats)->roundCounts[3][other];
+                total1 += ((PlayerSettings *) stats)->whoIKilled[other];
                 break;
             case 2:
-                total2 += ((AiProfile *) stats)->roundCounts[3][other];
+                total2 += ((PlayerSettings *) stats)->whoIKilled[other];
                 break;
             case 3:
-                total3 += ((AiProfile *) stats)->roundCounts[3][other];
+                total3 += ((PlayerSettings *) stats)->whoIKilled[other];
                 break;
             case 4:
-                total4 += ((AiProfile *) stats)->roundCounts[3][other];
+                total4 += ((PlayerSettings *) stats)->whoIKilled[other];
                 break;
             }
         }
@@ -3493,9 +3493,9 @@ s32 Playerai_SelectCharacterSound(struct Player *player, s32 baseSoundId) {
         offset = 1000;
     } else {
         state = (char *)player->profile;
-        switch (((struct AiProfile *)(state))->character) {
+        switch (((PlayerSettings *)(state))->character) {
         default:
-            ((struct AiProfile *)(state))->character = 0;
+            ((PlayerSettings *)(state))->character = 0;
         case 0:
             offset = 0;
             break;
@@ -4181,16 +4181,16 @@ void Playerai_EndRound(void *roundContext) {
 
 /**
  * Finds the first player holding or assigned the frag tag marker.
- * @behavior Matches profile->bonus equal to 1 or profile->state90 equal to 1.
+ * @behavior Matches profile->bonus equal to 1 or profile->assigned equal to 1.
  * @param object Context with the player list head.
  * @return The player, or NULL.
  */
 void *Playerai_FindPlayerWithMarker(char *object) {
     Player *record = (void *)((struct Context *)object)->head;
     while (record != 0) {
-        AiProfile *nested = record->profile;
+        PlayerSettings *nested = record->profile;
         if (nested->bonus == 1 ||
-            (u8)nested->state90 == 1) {
+            (u8)nested->assigned == 1) {
             return record;
         }
         record = record->next;
@@ -4451,7 +4451,7 @@ s32 Player_GetMaxHealth(void *player) {
     s32 value;
     s8 type;
 
-    if (g_gameSettings.counters.enabled != 0 && ((Player *) healthPlayer)->profile->enabled != 0) {
+    if (g_gameSettings.counters.enabled != 0 && ((Player *) healthPlayer)->profile->bossKind != 0) {
         type = ((Player *) healthPlayer)->profile->character;
         if (type == 11) {
             value = 0x19000;
@@ -5625,14 +5625,14 @@ void Playerai_DrawHudSprite201(char *player, char *view) {
 
 /**
  * Clear the frag tag assignment byte of the player's profile.
- * @behavior Writes 0 to profile->state90.
+ * @behavior Writes 0 to profile->assigned.
  * @param actorObject Player record; MUST NOT be null and MUST have a profile.
  * @return The player's profile pointer.
  */
 void *Playerai_ResetProfileState(void *actorObject) {
     struct Player *player = actorObject;
-    AiProfile *profile = player->profile;
-    profile->state90 = 0;
+    PlayerSettings *profile = player->profile;
+    profile->assigned = 0;
     return profile;
 }
 
@@ -5671,7 +5671,7 @@ void Playerai_BuildEyeMarkerTransform(Player1680 *player) {
 
 /**
  * Find the Nth player whose frag tag assignment byte is clear.
- * @behavior Walks the world's player list, counting only players with profile->state90 equal to 0. Writes nothing.
+ * @behavior Walks the world's player list, counting only players with profile->assigned equal to 0. Writes nothing.
  * @param playerWorld World record that holds the player list.
  * @param eligiblePlayerIndex Zero based position among the eligible players; values of 8 or more find nothing.
  * @return The matching player, or null when the index is 8 or more or too few players are eligible.
@@ -5687,7 +5687,7 @@ void *Playerai_GetEligiblePlayerByIndex(void *playerWorld, u32 eligiblePlayerInd
         actor = ((Shared_MenuData *)world)->transientPlayers;
         if (actor != 0) {
             do {
-                if ((u8)actor->profile->state90 == 0) {
+                if ((u8)actor->profile->assigned == 0) {
                     if (eligibleOrdinal == (s32) eligiblePlayerIndex) {
                         return actor;
                     }
@@ -5702,16 +5702,16 @@ void *Playerai_GetEligiblePlayerByIndex(void *playerWorld, u32 eligiblePlayerInd
 
 /**
  * Release the frag tag assignment of every player that holds it.
- * @behavior Walks the world's player list and writes 0 to each profile->state90 that equals 1. Other values stay.
+ * @behavior Walks the world's player list and writes 0 to each profile->assigned that equals 1. Other values stay.
  * @param object World record that holds the player list.
  */
 void Playerai_ClearPlayerResetFlags(char *object) {
     struct PlayerWorldActorTables *world = (void *)object;
     Player *record = ((Shared_MenuData *)world)->transientPlayers;
     while (record != 0) {
-        AiProfile *nested = record->profile;
-        if ((u8)nested->state90 == 1) {
-            nested->state90 = 0;
+        PlayerSettings *nested = record->profile;
+        if ((u8)nested->assigned == 1) {
+            nested->assigned = 0;
         }
         record = record->next;
     }
@@ -5737,7 +5737,7 @@ void Playerai_ResetAllPlayerHealth(void *object) {
 
 /**
  * Count the players that are not yet assigned in the frag tag rotation.
- * @behavior Walks the world's player list and counts profiles with state90 equal to 0. Writes nothing.
+ * @behavior Walks the world's player list and counts profiles with assigned equal to 0. Writes nothing.
  * @param object World record that holds the player list.
  * @return Number of such players.
  */
@@ -5746,8 +5746,8 @@ s32 Playerai_CountEligiblePlayers(char *object) {
     Player *record = ((Shared_MenuData *)world)->transientPlayers;
     s32 count = 0;
     while (record != 0) {
-        AiProfile *nested = record->profile;
-        if ((u8)nested->state90 == 0) {
+        PlayerSettings *nested = record->profile;
+        if ((u8)nested->assigned == 0) {
             count += 1;
         }
         record = record->next;
@@ -6052,7 +6052,7 @@ void Player_BeginJump(Player *player, void *bodyActor) {
                       &((LevelActor *)bodyActor)->position1, &vector);
     }
 
-    state = ((AiProfile *)player->profile)->bonus;
+    state = player->profile->bonus;
     if (state == 1) {
         audio = &g_gameSettings.counters;
         if (audio->m_bFragTagOn != 0) {

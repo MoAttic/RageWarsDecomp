@@ -297,7 +297,7 @@ void Equip_ShowEquipChoice(s32 player, s32 category, s32 choice)
  */
 void Equip_LoadEquipmentSelections(s32 player) {
     struct LoadoutWeaponItem *source;
-    Shared_PlayerSettingsRecord *record;
+    PlayerSettings *record;
     s32 column;
     s32 count;
     s32 slot;
@@ -363,7 +363,7 @@ void Equip_LoadEquipmentSelections(s32 player) {
  * @behavior For each of the four players that is enabled and in mode 2, clears all 22 weapon flags and levels, marks the weapon of columns 0-4 owned at levels 1 to 5 by rising column, then marks weapon 0 owned at level 0.
  */
 void Equip_ApplySelectedPlayerLoadouts(void) {
-    Shared_PlayerSettingsRecord *record;
+    PlayerSettings *record;
     struct LoadoutWeaponItem *source;
     struct LoadoutWeaponItem *row;
     s32 level;

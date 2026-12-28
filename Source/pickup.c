@@ -329,7 +329,7 @@ s32 Pickup_ApplySpecialPickup(Player *recipient, SpecialPickupDefinition *pickup
     struct GamePlayerAndMenuState *menuGlobals;
     CGameStatus *loopMenuData;
     CGameStatus *commandMenuData;
-    AiProfile *playerOptions;
+    PlayerSettings *playerOptions;
 
     handled = 0;
     if (recipient->health > 0) {

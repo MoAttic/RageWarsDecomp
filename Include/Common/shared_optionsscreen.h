@@ -1,5 +1,6 @@
 #ifndef COMMON_SHARED_OPTIONSSCREEN_H
 #define COMMON_SHARED_OPTIONSSCREEN_H
+#include "Common/player_settings.h"
 #include "Common/session_state.h"
 #include "Common/gameplay_settings.h"
 #include "Common/shared_gameslot.h"
@@ -23,7 +24,7 @@ typedef struct Shared_MenuObject Shared_MenuObject;
  */
 struct Shared_MenuObject {
     u8 reservedBeforePlayerSettings[0x1310];
-    Shared_PlayerSettingsRecord playerSettings[8];
+    PlayerSettings playerSettings[8];
     u8 reservedWord;
     u8 language;
     u8 reservedTail[0x2E];

@@ -1,12 +1,12 @@
 #ifndef COMMON_GAMEPLAY_REACTIONS_H
 #define COMMON_GAMEPLAY_REACTIONS_H
+#include "Common/player_settings.h"
 #include "types.h"
 #include "Common/runtime_declarations.h"
 #include "Common/vector.h"
 #include "Render/shared_reactioninteraction.h"
 
 struct AiController;
-struct AiProfile;
 struct Shield;
 
 typedef struct Shared_ReactionActor Shared_ReactionActor;
@@ -128,7 +128,7 @@ struct Shared_ReactionPlayer {
     /** Player slot. */
     s32 profileIndex;
     /** Profile that holds the match statistics. */
-    struct AiProfile * statistics;
+    PlayerSettings * statistics;
     /** Actor that shows the reaction text. */
     void *owner; 
     char pad5E0[0x4];

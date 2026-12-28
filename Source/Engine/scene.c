@@ -577,7 +577,7 @@ void Scene_LoadLevelResources(Shared_World *table, s32 target, s32 allowTransiti
     void **skyLayersHandle;
     void **collisionHandle;
     void **gridBoundsHandle;
-    AiProfile *playerHudProfile;
+    PlayerSettings *playerHudProfile;
     void *unusedPointer8;
     void *unusedPointer9;
     void *group;
@@ -638,21 +638,21 @@ void Scene_LoadLevelResources(Shared_World *table, s32 target, s32 allowTransiti
         playerActor = Playerai_GetPlayerByIndex(&g_playerViewRenderContext, initializationIndex);
         if (playerActor != 0) {
             playerProfile = playerActor->profile;
-            if ((((AiProfile *)playerProfile)->loadFlagFirst == 1) && (((AiProfile *)playerProfile)->sessionApplied == 1)) {
+            if ((((PlayerSettings *)playerProfile)->enabled == 1) && (((PlayerSettings *)playerProfile)->computer == 1)) {
                 Nav_ResetPlayerState((s32 *)playerActor->controller);
             }
             gameStatus = &g_playerViewRenderContext.game.counters;
             if (gameStatus->enabled != 0) {
                 playerHudProfile = playerActor->profile;
-                statusBarKind = (((AiProfile *)(playerHudProfile))->enabled);
+                statusBarKind = (((PlayerSettings *)(playerHudProfile))->bossKind);
                 if (statusBarKind != 0) {
                     /* The player address supplies the enable word. The label word comes
                      * from the profile name address or the stored label for character 11.
                      * Each start sets the fill target to 100. */
                     if (statusBarKind == 1) {
-                        OnScreen_StartFirstStatusBar(&g_gameSession.hud, playerActor, &((AiProfile *)playerHudProfile)->name);
+                        OnScreen_StartFirstStatusBar(&g_gameSession.hud, playerActor, &((PlayerSettings *)playerHudProfile)->name);
                     } else if (statusBarKind == 2) {
-                        OnScreen_StartSecondStatusBar(&g_gameSession.hud, playerActor, &((AiProfile *)playerHudProfile)->name);
+                        OnScreen_StartSecondStatusBar(&g_gameSession.hud, playerActor, &((PlayerSettings *)playerHudProfile)->name);
                     }
                     if (playerActor->profile->character == 11) {
                         OnScreen_StartFirstStatusBar(&g_gameSession.hud, playerActor, g_firstStatusBarTarget);

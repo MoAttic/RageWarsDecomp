@@ -38,7 +38,7 @@ s32 Achieve_CreateResultsScreen(MenuWidget *menu) {
     char levelName[64];
     MenuWidget *item;
     StagePreset *preset;
-    SlotSelectionPlayerConfig *config;
+    PlayerSettings *config;
     Shared_Game *game;
     CGameStatus *counters;
     s32 achievement;
@@ -62,7 +62,7 @@ s32 Achieve_CreateResultsScreen(MenuWidget *menu) {
     config = g_playerSettings;
     ((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->player = 0;
     for (i = 0; i < 4; i++) {
-        if (config[i].active == 1) {
+        if (config[i].enabled == 1) {
             ((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->player = i;
             break;
         }
@@ -239,7 +239,7 @@ completion_reward_done:
  */
 void Achieve_UpdatePlayerPreviewStats(void) {
     MenuWidget *item, *lastItem;
-    SlotSelectionPlayerConfig *record;
+    PlayerSettings *record;
     s32 denominator;
     s32 player;
     s32 statIndex;
@@ -251,7 +251,7 @@ void Achieve_UpdatePlayerPreviewStats(void) {
     item = Node_FindWidgetByResourceId(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->window, (629 + PREVIEW_ID_SHIFT));
     Widget_SetWidgetFlag08(item, 1);
     item->alpha = 150;
-    item->value = g_characterPortraitRecords[Key_FindKeyIndex((s32) record->kind)].portrait;
+    item->value = g_characterPortraitRecords[Key_FindKeyIndex((s32) record->character)].portrait;
     item = Node_FindWidgetByResourceId(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->window, (630 + PREVIEW_ID_SHIFT));
     Widget_SetWidgetFlag08(item, 1);
     item->alpha = 175;
@@ -263,12 +263,12 @@ void Achieve_UpdatePlayerPreviewStats(void) {
     item = Node_FindWidgetByResourceId(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->window, (632 + PREVIEW_ID_SHIFT));
     Widget_SetWidgetFlag08(item, 1);
     item->alpha = 175;
-    XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->killsText, g_resultPreviewNumberFormat, record->kills);
+    XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->killsText, g_resultPreviewNumberFormat, record->score);
     item->text = ((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->killsText;
     item = Node_FindWidgetByResourceId(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->window, (633 + PREVIEW_ID_SHIFT));
     Widget_SetWidgetFlag08(item, 1);
     item->alpha = 175;
-    XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->scoreText, g_resultPreviewNumberFormat, record->score + record->total);
+    XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->scoreText, g_resultPreviewNumberFormat, record->totalDeaths + record->totalSuicide);
     item->text = ((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->scoreText;
     item = Node_FindWidgetByResourceId(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->window, (634 + PREVIEW_ID_SHIFT));
     Widget_SetWidgetFlag08(item, 1);
@@ -285,8 +285,8 @@ void Achieve_UpdatePlayerPreviewStats(void) {
     item->alpha = 175;
     lastItem=item;
     switch (g_currentResultMode.kind) {
-    case 0: XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->otherText, g_resultPreviewNumberFormat, record->other); break;
-    case 1: XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->otherText, g_resultPreviewNumberFormat, record->selected); break;
+    case 0: XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->otherText, g_resultPreviewNumberFormat, record->resultAlternate); break;
+    case 1: XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->otherText, g_resultPreviewNumberFormat, record->resultScore); break;
     default: XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->otherText, g_resultPreviewNumberFormat, 0); break;
     }
     lastItem->text = ((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->otherText;

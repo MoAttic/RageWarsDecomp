@@ -188,7 +188,7 @@ s32 Initial_RequestTransitionWithPakDisabled(void *owner, MenuBuildState *dialog
  */
 void Initial_SelectInitialController(void *owner, struct MenuBuildState *menu) {
     Shared_Game *globals;
-    struct Part *settings;
+    PlayerSettings *settings;
     struct ControllerProfile *profile;
     s32 i;
 
@@ -199,11 +199,11 @@ void Initial_SelectInitialController(void *owner, struct MenuBuildState *menu) {
         globals->playerSettings[i].enabled = 0;
     }
     i = 0;
-    settings = (struct Part *)&g_playerPartnerNameFallback;
+    settings = &g_playerPartnerNameFallback;
     for (; i < 4; i++) {
         profile = &g_controllerProfiles[i];
         if (Control_IsAButtonPressed(profile) != 0) {
-            settings->profile.loadFlagFirst = 1;
+            settings->enabled = 1;
             g_gameSettings.defaults.slot = i;
             menu->input = profile;
             break;

@@ -201,7 +201,6 @@ struct Character {
 typedef struct Character Character;
 struct Shared_Hud;
 struct Shared_Model;
-struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct TeamInfo;

@@ -99,19 +99,19 @@ unsigned int Control_IsAButtonPressed(struct ControllerProfile *profile);
  * @behavior All players start unconfirmed and the first controller that presses A becomes the confirming one.
  */
 void Confirming_SelectConfirmingController(struct MenuBuildEntry *menuOwner) {
-    Shared_PlayerSettingsRecord *settings;
-    Shared_PlayerSettingsRecord *step;
+    PlayerSettings *settings;
+    PlayerSettings *step;
     struct ControllerProfile *profile;
     s32 i;
 
     i = 7;
-    step = (Shared_PlayerSettingsRecord *)&g_gameSettings + 7;
+    step = (PlayerSettings *)&g_gameSettings + 7;
     for (; i >= 0; i--) {
         ((Shared_Game *)step)->playerSettings[0].enabled = 0;
         step--;
     }
     i = 0;
-    settings = (Shared_PlayerSettingsRecord *)&g_playerPartnerNameFallback;
+    settings = &g_playerPartnerNameFallback;
     for (; i < 4; i++) {
         profile = &g_controllerProfiles[i];
         if (Control_IsAButtonPressed(profile) != 0) {

@@ -853,15 +853,15 @@ s32 Results_CreateResultsOptionsScreen(MenuWidget *rootWidget) {
     g_trialCatalogueScreen->item155 = Node_FindWidgetByResourceId(rootWidget, resultsRes(341));
     g_trialCatalogueScreen->player = 0;
     for (i = 0; i < 4; i++) {
-        if (((Shared_PlayerSettingsRecord *)g_playerSettings)[i].enabled == 1) {
+        if (((PlayerSettings *)g_playerSettings)[i].enabled == 1) {
             g_trialCatalogueScreen->player = i;
             break;
         }
     }
     for (i = 0; i < 8; i++) {
-        if (((Shared_PlayerSettingsRecord *)g_playerSettings)[i].locked == 1) {
-            ((Shared_PlayerSettingsRecord *)g_playerSettings)[i].enabled = 0;
-            ((Shared_PlayerSettingsRecord *)g_playerSettings)[i].locked = 0;
+        if (((PlayerSettings *)g_playerSettings)[i].computer == 1) {
+            ((PlayerSettings *)g_playerSettings)[i].enabled = 0;
+            ((PlayerSettings *)g_playerSettings)[i].computer = 0;
         }
     }
     Results_LoadTrialCompletionFlags();
@@ -931,7 +931,7 @@ s32 Results_ShowResultsPlayerModels(void) {
     s32 row;
     s32 i;
     CVector3 scale;
-    Shared_PlayerSettingsRecord *status;
+    PlayerSettings *status;
     s32 statusOffset;
 
     Tsmos_SetMenuModelFlag(1);
@@ -943,7 +943,7 @@ s32 Results_ShowResultsPlayerModels(void) {
     previewOffset = 32;
     g_trialCatalogueScreen->controllerStateActivated = 0;
 next:
-    status = (Shared_PlayerSettingsRecord *)((char *)g_playerSettings + statusOffset);
+    status = (PlayerSettings *)((char *)g_playerSettings + statusOffset);
     if (status->enabled == 1) {
         shown++;
         row = Key_FindKeyIndex(status->character);
@@ -960,7 +960,7 @@ next:
         }
     }
     i++;
-    statusOffset += sizeof(Shared_PlayerSettingsRecord);
+    statusOffset += sizeof(PlayerSettings);
     if (i < 4) {
         goto next;
     }
@@ -1125,7 +1125,7 @@ void Results_RefreshTrialCharacterPreview(void) {
     s32 trialSelection;
     s32 portraitIndex;
     u8 kind;
-    Shared_PlayerSettingsRecord *entry;
+    PlayerSettings *entry;
     Shared_Game *settings = (Shared_Game *)&g_gameSettings;
     if (settings->controllerMode == 4) {
         trialSelection = g_trialCatalogueScreen->selection;
@@ -1511,7 +1511,7 @@ void Results_FillSelectedPlayerWeaponRows(void) {
 
     CTrialCatalogue_ShowTrialOptionChildren();
     count = 0;
-    base = g_trialCatalogueScreen->player * sizeof(Shared_PlayerSettingsRecord);
+    base = g_trialCatalogueScreen->player * sizeof(PlayerSettings);
     for (weapon = 0; weapon < 22; weapon++) {
         if (((Shared_Game *)(weapon + base + (u8 *)&g_gameSettings))->playerSettings[0].weapons[0] == 1) {
             if (weapon != 0) {

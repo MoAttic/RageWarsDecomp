@@ -65,7 +65,7 @@ s32 CCharacterSelection_OpenCharacterSelectionScreen(s32 screen)
   s32 i;
   s32 model;
   s32 row;
-  SlotSelectionPlayerConfig *config;
+  PlayerSettings *config;
   SlotSelectionWidget *item;
   s32 rest;
   g_characterSelectionMenu = Cache_AllocateMemory(4952);
@@ -129,7 +129,7 @@ s32 CCharacterSelection_OpenCharacterSelectionScreen(s32 screen)
   config = g_playerSettings;
   for (i = 0; i < 4; i++)
   {
-    if (config[i].active == 1)
+    if (config[i].enabled == 1)
     {
       Menu_ShowPlayerCharacterSelection(i);
     }
@@ -159,7 +159,7 @@ s32 Character_CreateSelectionMenuUs(void *screen)
   s32 i;
   s32 model;
   s32 row;
-  SlotSelectionPlayerConfig *config;
+  PlayerSettings *config;
   SlotSelectionWidget *item;
   s32 rest;
   g_characterSelectionMenu = Cache_AllocateMemory(4952);
@@ -223,7 +223,7 @@ s32 Character_CreateSelectionMenuUs(void *screen)
   config = g_playerSettings;
   for (i = 0; i < 4; i++)
   {
-    if (config[i].active == 1)
+    if (config[i].enabled == 1)
     {
       Menu_ShowPlayerCharacterSelection(i);
     }
@@ -253,7 +253,7 @@ s32 Character_CreateSelectionMenuEuropean(void *screen)
   s32 i;
   s32 model;
   s32 row;
-  SlotSelectionPlayerConfig *config;
+  PlayerSettings *config;
   SlotSelectionWidget *item;
   s32 rest;
   g_characterSelectionMenu = Cache_AllocateMemory(4952);
@@ -317,7 +317,7 @@ s32 Character_CreateSelectionMenuEuropean(void *screen)
   config = g_playerSettings;
   for (i = 0; i < 4; i++)
   {
-    if (config[i].active == 1)
+    if (config[i].enabled == 1)
     {
       Menu_ShowPlayerCharacterSelection(i);
     }
@@ -347,7 +347,7 @@ s32 Character_CreateSelectionMenuEuropeanX(void *screen)
   s32 i;
   s32 model;
   s32 row;
-  SlotSelectionPlayerConfig *config;
+  PlayerSettings *config;
   SlotSelectionWidget *item;
   s32 rest;
   g_characterSelectionMenu = Cache_AllocateMemory(4952);
@@ -411,7 +411,7 @@ s32 Character_CreateSelectionMenuEuropeanX(void *screen)
   config = g_playerSettings;
   for (i = 0; i < 4; i++)
   {
-    if (config[i].active == 1)
+    if (config[i].enabled == 1)
     {
       Menu_ShowPlayerCharacterSelection(i);
     }
@@ -441,7 +441,7 @@ s32 Character_CreateSelectionMenuGerman(void *screen)
   s32 i;
   s32 model;
   s32 row;
-  SlotSelectionPlayerConfig *config;
+  PlayerSettings *config;
   SlotSelectionWidget *item;
   s32 rest;
   g_characterSelectionMenu = Cache_AllocateMemory(4952);
@@ -505,7 +505,7 @@ s32 Character_CreateSelectionMenuGerman(void *screen)
   config = g_playerSettings;
   for (i = 0; i < 4; i++)
   {
-    if (config[i].active == 1)
+    if (config[i].enabled == 1)
     {
       Menu_ShowPlayerCharacterSelection(i);
     }

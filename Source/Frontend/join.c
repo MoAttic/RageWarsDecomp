@@ -192,15 +192,15 @@ void Join_UpdateJoinRequestDisplay(s32 index) {
 
 /**
  * Seats the used join requests as players in free settings slots, from slot 7 downwards.
- * @behavior For each of the three entries with an id, takes the next slot down that is not enabled, marks it locked and enabled and copies the character, tier, rank, variant and name into its player settings.
+ * @behavior For each of the three entries with an id, takes the next slot down that is not enabled, marks it computer and enabled and copies the character, difficulty, team, variant and name into its player settings.
  * @bug The free slot search stops at slot 0 without testing it, so when slots 1 to 7 are all enabled an enabled slot 0 is overwritten.
  */
 void Join_SeatJoinRequests(void) {
-    Shared_PlayerSettingsRecord *player;
+    PlayerSettings *player;
     s32 slot = 7;
     s32 i = 0;
     Shared_Game *g = &g_gameSettings;
-    Shared_PlayerSettingsRecord *settings = g->playerSettings;
+    PlayerSettings *settings = g->playerSettings;
     do {
         if (slot <= 0) return;
         if (g_joinRequestEntries[i].id >= 0) {
@@ -209,14 +209,14 @@ void Join_SeatJoinRequests(void) {
             }
             if (slot >= 0) {
                 player = &settings[slot];
-                player->locked = 1;
+                player->computer = 1;
                 player->enabled = 1;
                 player->slot = slot;
                 player->character = g_joinRequestEntries[i].id;
-                player->team = g_joinRequestEntries[i].variant;
-                player->rank = g_joinRequestEntries[i].rank;
+                player->difficulty = g_joinRequestEntries[i].variant;
+                player->team = g_joinRequestEntries[i].rank;
                 player->variant = g_joinRequestEntries[i].seatVariant;
-                XPlus_CopyString(player->name, (u8 *)g_joinRequestEntries[i].name);
+                XPlus_CopyString((u8 *)player->name, (u8 *)g_joinRequestEntries[i].name);
                 slot--;
             }
         }
@@ -464,7 +464,7 @@ s32 Join_CountOpenPlayerSlots(void) {
     s32 count;
     s32 i;
     s32 result;
-    struct Shared_PlayerSettingsRecord *players;
+    PlayerSettings *players;
 
     count = 0;
     players = g_playerSettings;
@@ -707,7 +707,7 @@ s32 Join_CycleJoinRequestRank(s32 element, s32 eventId, u32 eventData, s32 event
         Join_UpdateJoinRequestDisplay(g_courseOptionsScreen->selection);
         if (Menu_GetPreviousScreenOwner(0) == 22) {
             selectedRow = g_courseOptionsScreen->selection;
-            g_gameSettings.playerSettings[7 - selectedRow].rank = g_joinRequestRankBytes[selectedRow * sizeof(struct PlayerJoinRequestEntry)];
+            g_gameSettings.playerSettings[7 - selectedRow].team = g_joinRequestRankBytes[selectedRow * sizeof(struct PlayerJoinRequestEntry)];
         }
     }
     return 0;

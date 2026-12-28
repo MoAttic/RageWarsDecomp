@@ -226,7 +226,7 @@ s32 Frontend_UpdatePlayerCountScreen(void) {
  */
 int Frontend_ConfirmPlayerCount(void) {
     int i;
-    Shared_PlayerSettingsRecord *slot;
+    PlayerSettings *slot;
 
     MarkMenuEventHandled();
     ((SettingsScreenState *)g_playerCountScreen)->head.target = 7;

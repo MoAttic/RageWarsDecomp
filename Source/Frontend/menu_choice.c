@@ -71,9 +71,9 @@ s32 Frontend_InitPlayModeMenu(void *menu) {
     g_gameSettings.local = 1;
 
     for (i = 0; i < 8; i++) {
-        { Shared_PlayerSettingsRecord *entry = &g_gameSettings.playerSettings[i];
+        { PlayerSettings *entry = &g_gameSettings.playerSettings[i];
         entry->enabled = 0;
-        entry->locked = 0; }
+        entry->computer = 0; }
     }
     for (i = 0; i < 4; i++) {
         if (g_localPlayerProfiles[i].player >= 0 && g_profileSlotEnabledFlags[i * sizeof(Profile)] == 1) {
@@ -169,7 +169,7 @@ s32 Frontend_InitPlayModeMenu(void *menu) {
  * @note The controller mode 3 choice sets achievement flag 7 on 20 entries when it has to create the first profile slot.
  */
 s32 Frontend_ApplyModeChoice(void) {
-    Shared_PlayerSettingsRecord *status;
+    PlayerSettings *status;
     Shared_Game *settings;
 
     s32 i;

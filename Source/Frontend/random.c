@@ -19,7 +19,7 @@ s32 Random_AddStageOpponent(u8 *request) {
     s32 team;
     u8 *name;
     s32 result;
-    Shared_PlayerSettingsRecord *player;
+    PlayerSettings *player;
     Shared_Game *settings;
 
     for (i = 7; i > 0; i--) {
@@ -31,7 +31,7 @@ s32 Random_AddStageOpponent(u8 *request) {
     result = -1;
     if (i >= 0) {
         player = &g_gameSettings.playerSettings[i];
-        player->locked = 1;
+        player->computer = 1;
         player->enabled = 1;
         player->slot = i;
         kind = request[0] - 1;
@@ -42,15 +42,15 @@ s32 Random_AddStageOpponent(u8 *request) {
         }
         team = request[1];
         if (team == 3) {
-            player->team = Graphu64_NextRandom() % 3;
+            player->difficulty = Graphu64_NextRandom() % 3;
         } else {
-            player->team = team;
+            player->difficulty = team;
         }
-        if ((u8)player->team >= 3) {
-            player->team = 2;
+        if ((u8)player->difficulty >= 3) {
+            player->difficulty = 2;
         }
-        player->variant = (u8)player->team;
-        player->rank = request[2];
+        player->variant = (u8)player->difficulty;
+        player->team = request[2];
         switch (player->character) {
         case 15:
             name = joinName15();
@@ -59,10 +59,10 @@ s32 Random_AddStageOpponent(u8 *request) {
             name = joinName16();
             break;
         default:
-            name = joinTeamName((u8)player->team * 17 + Key_FindKeyIndex(player->character));
+            name = joinTeamName((u8)player->difficulty * 17 + Key_FindKeyIndex(player->character));
             break;
         }
-        XPlus_CopyString(player->name, name);
+        XPlus_CopyString((u8 *)player->name, name);
         result = i;
     }
     return result;
@@ -78,7 +78,7 @@ void Random_SetupRandomTeams(void) {
     LevelGoal *levelGoal;
     s32 i, firstIndex, secondIndex, swappedCharacter;
     s32 playerCount, unlockedCount;
-    Shared_PlayerSettingsRecord *player;
+    PlayerSettings *player;
     Shared_Game *game;
     characters[0] = 0;
     characters[1] = 3;
@@ -103,28 +103,28 @@ void Random_SetupRandomTeams(void) {
     game = &g_gameSettings;
     for (i = 0; i < 8; i++) {
         player = &game->playerSettings[i];
-        player->controlMode = 0;
+        player->bossKind = 0;
         player->active = 0;
         player->enabled = 0;
-        player->locked = 0;
+        player->computer = 0;
     }
     for (i = 0; i < unlockedCount; i++) {
         player = &game->playerSettings[4 + i];
         player->enabled = 1;
         player->character = characters[i];
-        player->locked = 0;
-        player->team = 2;
+        player->computer = 0;
+        player->difficulty = 2;
         player->variant = Graphu64_NextRandom() % 3;
-        XPlus_CopyString(player->name, joinTeamName((s8)player->variant * 17 + Key_FindKeyIndex(player->character)));
+        XPlus_CopyString((u8 *)player->name, joinTeamName((s8)player->variant * 17 + Key_FindKeyIndex(player->character)));
     }
     for (i = 0; i < playerCount - unlockedCount; i++) {
         player = &game->playerSettings[4 + unlockedCount + i];
         player->enabled = 1;
         player->character = characters[i + unlockedCount];
-        player->locked = 1;
-        player->team = 2;
+        player->computer = 1;
+        player->difficulty = 2;
         player->variant = Graphu64_NextRandom() % 3;
-        XPlus_CopyString(player->name, joinTeamName((s8)player->variant * 17 + Key_FindKeyIndex(player->character)));
+        XPlus_CopyString((u8 *)player->name, joinTeamName((s8)player->variant * 17 + Key_FindKeyIndex(player->character)));
     }
     for (i = 0; i < 8; i++) {
         player = &game->playerSettings[i];
@@ -346,7 +346,7 @@ s32 Random_GetStageTransitionResource(void) {
 static inline s32 characterAvailable(s32 character, s32 firstUniqueCharacter, s32 secondUniqueCharacter) {
     s32 available;
     s32 i;
-    Shared_PlayerSettingsRecord *players = g_playerSettings;
+    PlayerSettings *players = g_playerSettings;
     if (character == firstUniqueCharacter || character == secondUniqueCharacter) {
         for (available = 1, i = 0; i < 8; i++) {
             if (players[i].enabled && players[i].character == character) {

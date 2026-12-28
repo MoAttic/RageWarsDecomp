@@ -6,16 +6,16 @@
 /**
  * Copies the player's enabled option flags and values into the loadout option list.
  * @param p Player whose settings record and weapon slots are read and written.
- * @behavior The loadout takes the options a present, unlocked player has enabled.
+ * @behavior The loadout takes the options a present human player has enabled.
  */
 void Achieve_ApplyPlayerOptionOverrides(struct Player *p) {
     int i;
 
-    if (p->settingsRecord->locked != 1 && p->settingsRecord->enabled != 0) {
+    if (p->profile->computer != 1 && p->profile->enabled != 0) {
         for (i = 0; i < 22; i++) {
-            if (p->settingsRecord->weapons[i] == 1) {
-                p->actions[i][0] = p->settingsRecord->weapons[i];
-                p->actions[i][1] = p->settingsRecord->loadoutLevels[i];
+            if (p->profile->weapons[i] == 1) {
+                p->actions[i][0] = p->profile->weapons[i];
+                p->actions[i][1] = p->profile->loadoutLevels[i];
             }
         }
     }
@@ -28,13 +28,13 @@ void Achieve_ApplyPlayerOptionOverrides(struct Player *p) {
  */
 void Achieve_EnableLevelWeapons(WeaponPlayer *player) {
     Player *record = (Player *)player;
-    Shared_PlayerSettingsRecord *status = record->settingsRecord;
+    PlayerSettings *status = record->profile;
     s32 i;
     u16 *entries;
     s32 id;
     s32 active;
 
-    if (status->locked != 1 && status->enabled != 0) {
+    if (status->computer != 1 && status->enabled != 0) {
         void *table = Scene_GetBlLevelData(&g_world, g_selectedLevelId);
         i = 0;
         active = 1;
@@ -63,7 +63,7 @@ s32 Achieve_MatchQualifies(void) {
     s32 i;
     s32 count;
     s32 result;
-    Shared_PlayerSettingsRecord *slot;
+    PlayerSettings *slot;
 
     match = &g_gameSettings;
     if (match->laps <= 0 && match->players <= 0) {
@@ -73,7 +73,7 @@ s32 Achieve_MatchQualifies(void) {
     count = 0;
     for (i = 0; i < 8; i++) {
         slot = &g_gameSettings.playerSettings[i];
-        if (slot->enabled == 1 && slot->locked != slot->enabled && g_playerCountedShots[i] >= 76) {
+        if (slot->enabled == 1 && slot->computer != slot->enabled && g_playerCountedShots[i] >= 76) {
             count++;
         }
     }

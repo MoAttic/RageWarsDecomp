@@ -392,14 +392,14 @@ void Timer_ReleaseSaveBlocks(void) {
  * its bytes 9 to 11. The record's checksum is not updated.
  */
 void Timer_CapturePlayerProfile(struct Player *owner) {
-    AiProfile *settings = owner->profile;
+    PlayerSettings *settings = owner->profile;
     s32 i;
 
     g_pakControllerRecord.flag = settings->character;
-    g_pakControllerRecord.values[0] = settings->roundTotals[0];
-    g_pakControllerRecord.values[1] = settings->roundTotals[1];
-    g_pakControllerRecord.values[2] = settings->roundTotals[2];
-    g_pakControllerRecord.values[3] = settings->roundTotals[3];
+    g_pakControllerRecord.values[0] = settings->totalSuicide;
+    g_pakControllerRecord.values[1] = settings->totalDeaths;
+    g_pakControllerRecord.values[2] = settings->score;
+    g_pakControllerRecord.values[3] = settings->resultScore;
     g_pakControllerRecord.clearedBytes[0] = 0;
     g_pakControllerRecord.clearedBytes[1] = 0;
     g_pakControllerRecord.clearedBytes[2] = 0;
@@ -415,14 +415,14 @@ void Timer_CapturePlayerProfile(struct Player *owner) {
  * owner->settings. No checksum is verified here.
  */
 void Pak_ApplyStagedPlayerProfile(struct Player *owner) {
-    AiProfile *settings = owner->profile;
+    PlayerSettings *settings = owner->profile;
     s32 i;
 
     settings->character = g_pakControllerRecord.flag;
-    settings->roundTotals[0] = g_pakControllerRecord.values[0];
-    settings->roundTotals[1] = g_pakControllerRecord.values[1];
-    settings->roundTotals[2] = g_pakControllerRecord.values[2];
-    settings->roundTotals[3] = g_pakControllerRecord.values[3];
+    settings->totalSuicide = g_pakControllerRecord.values[0];
+    settings->totalDeaths = g_pakControllerRecord.values[1];
+    settings->score = g_pakControllerRecord.values[2];
+    settings->resultScore = g_pakControllerRecord.values[3];
     for (i = 0; i < 8; i++) {
         settings->name[i] = g_pakControllerRecord.bytes[i];
     }
