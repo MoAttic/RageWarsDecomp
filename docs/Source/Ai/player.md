@@ -1641,7 +1641,7 @@ Returns: Nonzero while alternate fire is held, otherwise 0.
 ### Player_ReleasePlayerParticleEmitters
 
 ```c
-void Player_ReleasePlayerParticleEmitters(s32 actor);
+void Player_ReleasePlayerParticleEmitters(void *actor);
 ```
 
 Ends the particle emitters that belong to an actor.
@@ -1652,7 +1652,7 @@ Behavior:
 
 Parameters:
 
-- `actor`: Address of the owning actor.
+- `actor`: Owning actor.
 
 ### buildForceMarkerTransform
 
