@@ -42,7 +42,7 @@ No docblock yet.
 
 Behavior:
 
-- Setup screen state with its window, five model preview records, widget lists, selection, category and pulse phase.
+- Setup screen state with its window, five model preview records, widget lists, selection, category and pulse phase. The versus results read the first four records as the player panels, the fifth as the tie preview, category as the winner slot and selection as the winner.
 
 ## Functions
 

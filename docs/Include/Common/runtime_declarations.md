@@ -320,30 +320,6 @@ Behavior:
 
 - Keyframe of a track opacity curve that holds an opacity value and its time.
 
-### struct ListScreenModel
-
-```c
-struct ListScreenModel
-```
-
-No docblock yet.
-
-Behavior:
-
-- Opaque 192-byte model slot of the list screen.
-
-### struct ListScreenScreen
-
-```c
-struct ListScreenScreen
-```
-
-No docblock yet.
-
-Behavior:
-
-- State of the list screen that holds five model slots, left and right item lists, a countdown, a category and the current selection.
-
 ### struct Variable
 
 ```c

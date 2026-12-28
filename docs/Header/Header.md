@@ -1470,8 +1470,6 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 - [runtime_declarations struct HudCue](../Include/Common/runtime_declarations.md#struct-hudcue): No docblock yet.
 - [runtime_declarations struct Init](../Include/Common/runtime_declarations.md#struct-init): No docblock yet.
 - [runtime_declarations struct TrackOpacityKey](../Include/Common/runtime_declarations.md#struct-trackopacitykey): No docblock yet.
-- [runtime_declarations struct ListScreenModel](../Include/Common/runtime_declarations.md#struct-listscreenmodel): No docblock yet.
-- [runtime_declarations struct ListScreenScreen](../Include/Common/runtime_declarations.md#struct-listscreenscreen): No docblock yet.
 - [runtime_declarations struct Variable](../Include/Common/runtime_declarations.md#struct-variable): No docblock yet.
 - [runtime_declarations struct ModelPreviewRow](../Include/Common/runtime_declarations.md#struct-modelpreviewrow): No docblock yet.
 - [runtime_declarations struct ModelPreviewScreen](../Include/Common/runtime_declarations.md#struct-modelpreviewscreen): No docblock yet.
@@ -2277,11 +2275,7 @@ Page: [control](../Source/Engine/control.md)
 - [control struct ControllerProfile](../Source/Engine/control.md#struct-controllerprofile): State of one controller.
 - [control struct ActorList](../Source/Engine/control.md#struct-actorlist): List of actors captured for a snapshot.
 - [control struct RandomCurve](../Source/Engine/control.md#struct-randomcurve): Curve that picks a random value.
-- [control struct ScreenScenarioSetupSelectPreviousCatalogueCategory](../Source/Engine/control.md#struct-screenscenariosetupselectpreviouscataloguecategory): Scenario setup screen as the previous catalogue category step sees it.
-- [control struct VersusResultsScreen](../Source/Engine/control.md#struct-versusresultsscreen): Versus results screen.
-- [control struct ScreenScenarioSetupSelectPreviousCatalogueItem](../Source/Engine/control.md#struct-screenscenariosetupselectpreviouscatalogueitem): Scenario setup screen as the previous catalogue item step sees it.
 - [control struct Cup](../Source/Engine/control.md#struct-cup): Progress through a cup.
-- [control struct ScreenScenarioSetupRefreshSelectedArenaLabel](../Source/Engine/control.md#struct-screenscenariosetuprefreshselectedarenalabel): Scenario setup screen as the arena label refresh sees it.
 - [control struct MenuRenderFill](../Source/Engine/control.md#struct-menurenderfill): Fill state of a menu element.
 
 ## Include/Engine/debug_value_labels.h

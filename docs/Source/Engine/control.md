@@ -56,42 +56,6 @@ Behavior:
 
 - Holds the curve type, its period and the minimum and maximum of the value. A type 1 curve chooses a new random value each period.
 
-### struct ScreenScenarioSetupSelectPreviousCatalogueCategory
-
-```c
-struct ScreenScenarioSetupSelectPreviousCatalogueCategory
-```
-
-Scenario setup screen as the previous catalogue category step sees it.
-
-Behavior:
-
-- Holds the screen view, the current category and selection, and the item and marker widgets of the catalogue.
-
-### struct VersusResultsScreen
-
-```c
-struct VersusResultsScreen
-```
-
-Versus results screen.
-
-Behavior:
-
-- Holds the four player panels, the tie area, the screen state, the winner slot and winner, the banner and its shadow, and the frame and blink counters of the banner.
-
-### struct ScreenScenarioSetupSelectPreviousCatalogueItem
-
-```c
-struct ScreenScenarioSetupSelectPreviousCatalogueItem
-```
-
-Scenario setup screen as the previous catalogue item step sees it.
-
-Behavior:
-
-- Holds the screen view, the current category and selection, and the item, left, right and marker widgets of the catalogue.
-
 ### struct Cup
 
 ```c
@@ -103,18 +67,6 @@ Progress through a cup.
 Behavior:
 
 - Holds the cup index, the number of stages and which of the four stages were played.
-
-### struct ScreenScenarioSetupRefreshSelectedArenaLabel
-
-```c
-struct ScreenScenarioSetupRefreshSelectedArenaLabel
-```
-
-Scenario setup screen as the arena label refresh sees it.
-
-Behavior:
-
-- Holds the window, the arena label and its text, the current category and selection, and the item and companion widgets of the selected arena.
 
 ### struct MenuRenderFill
 

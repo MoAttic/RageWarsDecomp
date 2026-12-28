@@ -436,7 +436,7 @@ Shows the two selection indicator widgets at full alpha.
 
 Behavior:
 
-- Sets both to alpha 255 and visible, and clears reservedWord3 of the setup screen.
+- Sets both to alpha 255 and visible, and clears the banner blink flag of the setup screen.
 
 ### ScenarioSetup_ClearFlagBits
 
