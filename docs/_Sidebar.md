@@ -191,7 +191,6 @@
     - [results](Include/Common/results.md)
     - [results_text](Include/Common/results_text.md)
     - [resultsoptionsscreen](Include/Common/resultsoptionsscreen.md)
-    - [rg](Include/Common/rg.md)
     - [round_session](Include/Common/round_session.md)
     - [round_state_variants](Include/Common/round_state_variants.md)
     - [route_chase_records](Include/Common/route_chase_records.md)
@@ -310,7 +309,6 @@
     - [levelselect_types](Include/Menu/levelselect_types.md)
     - [menu_advancefademeter](Include/Menu/menu_advancefademeter.md)
     - [menu_box](Include/Menu/menu_box.md)
-    - [menu_createmenufromparameters](Include/Menu/menu_createmenufromparameters.md)
     - [menu_item_views](Include/Menu/menu_item_views.md)
     - [option_and_text_layer_views](Include/Menu/option_and_text_layer_views.md)
     - [optioneditstate](Include/Menu/optioneditstate.md)
@@ -341,7 +339,6 @@
       - [save_snapshot](Include/Menu/Pak/save_snapshot.md)
       - [snapshot_payload](Include/Menu/Pak/snapshot_payload.md)
   - Multi
-    - [initial_layouts](Include/Multi/initial_layouts.md)
     - [player_slots](Include/Multi/player_slots.md)
     - [setup_setupnamespinner](Include/Multi/setup_setupnamespinner.md)
   - Ovlgame

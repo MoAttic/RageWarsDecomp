@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](results_text.md) | [Up](../../Home.md) | [Next](rg.md)
+[Prev](results_text.md) | [Up](../../Home.md) | [Next](round_session.md)
 
 # resultsoptionsscreen
 

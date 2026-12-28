@@ -8,18 +8,6 @@ Source: `Include/Common/textlayermetrics.h`
 
 ## Data
 
-### struct LayeredText
-
-```c
-struct LayeredText
-```
-
-A menu entry as the text formatting callbacks read it.
-
-Behavior:
-
-- Text callbacks MUST format into or repoint the message list of this entry.
-
 ### struct PreviewWidget
 
 ```c

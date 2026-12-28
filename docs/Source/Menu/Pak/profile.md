@@ -33,7 +33,7 @@ Returns: g_introSelectedItem when g_pakUseScannedChannel is nonzero, otherwise r
 ### Pak_FormatPreviewFourDigitValue
 
 ```c
-s32 Pak_FormatPreviewFourDigitValue(LayeredText *field);
+s32 Pak_FormatPreviewFourDigitValue(MenuBuildEntry *field);
 ```
 
 Pointer hazard: The line length is not checked. A line shorter than four characters makes the write start before the buffer.
@@ -502,7 +502,7 @@ Returns: Always 0.
 ### Pak_FormatOperationChannelLabel
 
 ```c
-s32 Pak_FormatOperationChannelLabel(struct Field *field, MenuBuildState *pThis);
+s32 Pak_FormatOperationChannelLabel(struct MenuBuildEntry *field, MenuBuildState *pThis);
 ```
 
 Writes the label that names the controller channel of a pak operation (EU builds).
@@ -523,7 +523,7 @@ Note: The number is written into the shared label text in place.
 ### Pak_FormatOperationChannelLabel
 
 ```c
-s32 Pak_FormatOperationChannelLabel(LayeredText *field, struct MenuBuildState *holder);
+s32 Pak_FormatOperationChannelLabel(MenuBuildEntry *field, struct MenuBuildState *holder);
 ```
 
 Writes the label that names the controller channel of a pak operation (non-EU builds).
@@ -545,6 +545,6 @@ Note: The number is written into the shared label text in place.
 
 ## Related
 
-- Uses: [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [pak_load](../../../Include/Menu/pak_load.md)
+- Uses: [pak_load](../../../Include/Menu/pak_load.md)
 - Used By: none
 - Related Blobs: none

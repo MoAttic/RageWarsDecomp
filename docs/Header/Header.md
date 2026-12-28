@@ -1408,12 +1408,6 @@ Page: [resultsoptionsscreen](../Include/Common/resultsoptionsscreen.md)
 - [resultsoptionsscreen struct ResultsOptionEntry](../Include/Common/resultsoptionsscreen.md#struct-resultsoptionentry): One 28 byte node of the trial catalogue, with its widget id and stage selection.
 - [resultsoptionsscreen struct TableFrontendMarkLinkedTrialsAvailable](../Include/Common/resultsoptionsscreen.md#struct-tablefrontendmarklinkedtrialsavailable): The head of a stage preset copy, seen as the record flag and the trials that finishing this one unlocks.
 
-## Include/Common/rg.h
-
-Page: [rg](../Include/Common/rg.md)
-
-- [rg struct MenuOptionLabel](../Include/Common/rg.md#struct-menuoptionlabel): A menu entry read for its flags and its text.
-
 ## Include/Common/round_session.h
 
 Page: [round_session](../Include/Common/round_session.md)
@@ -1510,10 +1504,7 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 - [runtime_declarations struct PlayerCountScreenState](../Include/Common/runtime_declarations.md#struct-playercountscreenstate): No docblock yet.
 - [runtime_declarations struct StyleNextState](../Include/Common/runtime_declarations.md#struct-stylenextstate): No docblock yet.
 - [runtime_declarations struct TargetSelectionObj](../Include/Common/runtime_declarations.md#struct-targetselectionobj): No docblock yet.
-- [runtime_declarations struct TextBoundsDescriptor](../Include/Common/runtime_declarations.md#struct-textboundsdescriptor): No docblock yet.
 - [runtime_declarations struct CItemInfo_t](../Include/Common/runtime_declarations.md#struct-citeminfo_t): No docblock yet.
-- [runtime_declarations struct TextBoundsHandlers](../Include/Common/runtime_declarations.md#struct-textboundshandlers): No docblock yet.
-- [runtime_declarations struct TextBoundsText](../Include/Common/runtime_declarations.md#struct-textboundstext): No docblock yet.
 - [runtime_declarations struct _Pft](../Include/Common/runtime_declarations.md#struct-_pft): No docblock yet.
 - [runtime_declarations struct du](../Include/Common/runtime_declarations.md#struct-du): No docblock yet.
 - [runtime_declarations struct fu](../Include/Common/runtime_declarations.md#struct-fu): No docblock yet.
@@ -1708,7 +1699,6 @@ Page: [struct_fade_meter_record](../Include/Common/struct_fade_meter_record.md)
 
 Page: [textlayermetrics](../Include/Common/textlayermetrics.md)
 
-- [textlayermetrics struct LayeredText](../Include/Common/textlayermetrics.md#struct-layeredtext): A menu entry as the text formatting callbacks read it.
 - [textlayermetrics struct PreviewWidget](../Include/Common/textlayermetrics.md#struct-previewwidget): The 0x188 byte actor definition a preview entry copies and places at the menu.
 - [textlayermetrics struct MenuCharacterPreviewState](../Include/Common/textlayermetrics.md#struct-menucharacterpreviewstate): Private block of a menu entry that shows a spinning model.
 
@@ -2786,12 +2776,6 @@ Page: [menu_box](../Include/Menu/menu_box.md)
 
 - [menu_box struct MenuBoxCorner](../Include/Menu/menu_box.md#struct-menuboxcorner): One corner of the unit box a menu frame is drawn from: x/y/z offsets and an RGB colour.
 
-## Include/Menu/menu_createmenufromparameters.h
-
-Page: [menu_createmenufromparameters](../Include/Menu/menu_createmenufromparameters.md)
-
-- [menu_createmenufromparameters struct Field](../Include/Menu/menu_createmenufromparameters.md#struct-field): A live menu entry whose text is chosen from a text slot.
-
 ## Include/Menu/menu_item_views.h
 
 Page: [menu_item_views](../Include/Menu/menu_item_views.md)
@@ -2804,7 +2788,6 @@ Page: [menu_item_views](../Include/Menu/menu_item_views.md)
 
 Page: [option_and_text_layer_views](../Include/Menu/option_and_text_layer_views.md)
 
-- [option_and_text_layer_views struct MenuOption](../Include/Menu/option_and_text_layer_views.md#struct-menuoption): A menu entry as the option sprite drawing reads it.
 - [option_and_text_layer_views struct TextLayerMetrics](../Include/Menu/option_and_text_layer_views.md#struct-textlayermetrics): The measured size of one text layer entry.
 - [option_and_text_layer_views struct CMenuFontInfo_t](../Include/Menu/option_and_text_layer_views.md#struct-cmenufontinfo_t): Font settings of a menu text style, with its kind, cell size, scale, shadow offset and six colour entries.
 - [option_and_text_layer_views struct Outer](../Include/Menu/option_and_text_layer_views.md#struct-outer): Partial view of an outer menu record whose rules pointer sits at offset 0x14.
@@ -2946,16 +2929,7 @@ Page: [widget_records](../Include/Menu/widget_records.md)
 
 Page: [initial](../Source/Multi/initial.md)
 
-- [initial struct HolderMultiIsPlayerItemAvailable](../Source/Multi/initial.md#struct-holdermultiisplayeritemavailable): Menu whose player and fade values drive the item availability icons.
-- [initial struct MultiplayerAvailabilityItem](../Source/Multi/initial.md#struct-multiplayeravailabilityitem): Menu whose third entry offers multiplayer.
-- [initial struct ControllerPakDialogContext](../Source/Multi/initial.md#struct-controllerpakdialogcontext): Menu that opens a Controller Pak dialog.
 - [initial struct Part](../Source/Multi/initial.md#struct-part): Player option record written by match setup.
-
-## Include/Multi/initial_layouts.h
-
-Page: [initial_layouts](../Include/Multi/initial_layouts.md)
-
-- [initial_layouts struct HolderMultiResetPlayerGameOverTimer](../Include/Multi/initial_layouts.md#struct-holdermultiresetplayergameovertimer): Game over menu whose second entry is hidden by the timer reset.
 
 ## Include/Multi/player_slots.h
 

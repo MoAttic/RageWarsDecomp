@@ -362,7 +362,7 @@ Returns: Always 0.
 ### Player_FormatPlayerResultScore
 
 ```c
-s32 Player_FormatPlayerResultScore(LayeredText *field, struct MenuRules *holder);
+s32 Player_FormatPlayerResultScore(MenuBuildEntry *field, struct MenuRules *holder);
 ```
 
 Writes a player's result score into the last four characters of a row's text (EU builds).
@@ -383,7 +383,7 @@ Note: Neither the player index nor the line length is checked.
 ### Player_FormatPlayerRewardScore
 
 ```c
-s32 Player_FormatPlayerRewardScore(LayeredText *field, struct MenuRules *holder);
+s32 Player_FormatPlayerRewardScore(MenuBuildEntry *field, struct MenuRules *holder);
 ```
 
 Writes a player's reward score into the last four characters of a row's text (EU builds).
@@ -404,7 +404,7 @@ Note: Neither the player index nor the line length is checked.
 ### Player_FormatPlayerRewardScore
 
 ```c
-s32 Player_FormatPlayerRewardScore(LayeredText *field, struct Holder *holder);
+s32 Player_FormatPlayerRewardScore(MenuBuildEntry *field, struct Holder *holder);
 ```
 
 Writes a player's reward score into the last four characters of a row's text.
@@ -425,7 +425,7 @@ Note: Neither the player index nor the line length is checked.
 ### Player_FormatPlayerResultHalfword
 
 ```c
-s32 Player_FormatPlayerResultHalfword(LayeredText *field, struct MenuRules *holder);
+s32 Player_FormatPlayerResultHalfword(MenuBuildEntry *field, struct MenuRules *holder);
 ```
 
 Writes the settings value at record offset 2 for a player into the last four characters of a row's text.
@@ -548,6 +548,6 @@ Note: The player index is used as the controller port number without a range che
 
 ## Related
 
-- Uses: [osviscale](../../../Include/Common/osviscale.md), [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md), [bound](../../../Include/Menu/bound.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [menu_handlesessionoptionpage](../../../Include/Ovlgame/menu_handlesessionoptionpage.md), [material_color_and_fog_views](../../../Include/Render/material_color_and_fog_views.md)
+- Uses: [osviscale](../../../Include/Common/osviscale.md), [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md), [bound](../../../Include/Menu/bound.md), [menu_handlesessionoptionpage](../../../Include/Ovlgame/menu_handlesessionoptionpage.md), [material_color_and_fog_views](../../../Include/Render/material_color_and_fog_views.md)
 - Used By: none
 - Related Blobs: none

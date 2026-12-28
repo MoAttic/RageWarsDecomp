@@ -31,7 +31,7 @@ Returns: 1 when the player holds the item, otherwise 0.
 ### Multi_DrawPlayerItemAvailability
 
 ```c
-void Multi_DrawPlayerItemAvailability(struct MenuBuildEntry *item, MenuOptionBox *box, s32 direction, struct HolderMultiIsPlayerItemAvailable *context);
+void Multi_DrawPlayerItemAvailability(struct MenuBuildEntry *item, MenuOptionBox *box, s32 direction, MenuBuildState *context);
 ```
 
 Draws an item icon of the player item list, bright when held and dimmed when not.
@@ -62,7 +62,7 @@ Behavior:
 ### Multi_IsPlayerItemAvailable
 
 ```c
-s32 Multi_IsPlayerItemAvailable(struct MenuBuildEntry *item, struct HolderMultiIsPlayerItemAvailable *holder);
+s32 Multi_IsPlayerItemAvailable(struct MenuBuildEntry *item, MenuBuildState *holder);
 ```
 
 Tests whether the menu player holds an item.

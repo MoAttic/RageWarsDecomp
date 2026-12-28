@@ -687,7 +687,7 @@ Note: No C code calls it or takes its address.
 ### Items_SelectOptionRowLabel
 
 ```c
-s32 Items_SelectOptionRowLabel(TextBoundsText *row);
+s32 Items_SelectOptionRowLabel(MenuBuildEntry *row);
 ```
 
 Points an option row at the enabled or disabled text that matches its option flag.
@@ -776,7 +776,7 @@ Parameters:
 ### Items_SelectToggleRowTextGerman
 
 ```c
-s32 Items_SelectToggleRowTextGerman(TextBoundsText *textRow);
+s32 Items_SelectToggleRowTextGerman(MenuBuildEntry *textRow);
 ```
 
 Points a weapon toggle row at the enabled or disabled text that matches its setting.
@@ -1426,6 +1426,6 @@ Returns: Always 0.
 
 ## Related
 
-- Uses: [pak_save_text](../../../../Include/Common/pak_save_text.md), [rg](../../../../Include/Common/rg.md), [sharedplayer](../../../../Include/Common/sharedplayer.md), [archivedata](../../../../Include/Frontend/archivedata.md), [Include/Frontend/frontend](../../../../Include/Frontend/frontend.md), [bound](../../../../Include/Menu/bound.md), [menu_item_views](../../../../Include/Menu/menu_item_views.md), [pak_load](../../../../Include/Menu/pak_load.md), [ovl1_j](../../../../Include/Pakinterfacescreen/ovl1_j.md), [material_color_and_fog_views](../../../../Include/Render/material_color_and_fog_views.md), [rangenode](../../../../Include/Render/rangenode.md), [resmgr_string_memory](../../../../Include/Resmgr/resmgr_string_memory.md), [data_overlay_sn_records](../../../../Include/data_overlay_sn_records.md), [types](../../../../Include/types.md)
+- Uses: [pak_save_text](../../../../Include/Common/pak_save_text.md), [sharedplayer](../../../../Include/Common/sharedplayer.md), [archivedata](../../../../Include/Frontend/archivedata.md), [Include/Frontend/frontend](../../../../Include/Frontend/frontend.md), [bound](../../../../Include/Menu/bound.md), [menu_item_views](../../../../Include/Menu/menu_item_views.md), [pak_load](../../../../Include/Menu/pak_load.md), [ovl1_j](../../../../Include/Pakinterfacescreen/ovl1_j.md), [material_color_and_fog_views](../../../../Include/Render/material_color_and_fog_views.md), [rangenode](../../../../Include/Render/rangenode.md), [resmgr_string_memory](../../../../Include/Resmgr/resmgr_string_memory.md), [data_overlay_sn_records](../../../../Include/data_overlay_sn_records.md), [types](../../../../Include/types.md)
 - Used By: [alsequenceplayer](../../../../Include/Common/alsequenceplayer.md), [match_settings](../../../../Include/Common/match_settings.md), [pak_save_text](../../../../Include/Common/pak_save_text.md), [weapon_switch_actions](../../../../Include/Weapons/weapon_switch_actions.md), [playerai](../../../Ai/playerai.md), [list](../../../Engine/Cache/list.md), [pakinterface_updatestartgroup](../pakinterface_updatestartgroup.md), [screens](../screens.md)
 - Related Blobs: none

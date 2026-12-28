@@ -196,12 +196,11 @@
   - [results](Include/Common/results.md): 3 types, 0 functions
   - [results_text](Include/Common/results_text.md): 0 types, 1 function
   - [resultsoptionsscreen](Include/Common/resultsoptionsscreen.md): 5 types, 0 functions
-  - [rg](Include/Common/rg.md): 1 type, 0 functions
   - [round_session](Include/Common/round_session.md): 1 type, 0 functions
   - [round_state_variants](Include/Common/round_state_variants.md): 0 types, 8 functions
   - [route_chase_records](Include/Common/route_chase_records.md): 2 types, 0 functions
   - [route_cursor](Include/Common/route_cursor.md): 1 type, 0 functions
-  - [runtime_declarations](Include/Common/runtime_declarations.md): 67 types, 0 functions
+  - [runtime_declarations](Include/Common/runtime_declarations.md): 64 types, 0 functions
   - [scene_switch](Include/Common/scene_switch.md): 4 types, 0 functions
   - [selectionscreenstate](Include/Common/selectionscreenstate.md): 6 types, 0 functions
   - [self](Include/Common/self.md): 5 types, 0 functions
@@ -221,7 +220,7 @@
   - [statepair](Include/Common/statepair.md): 1 type, 0 functions
   - [stream](Include/Common/stream.md): 1 type, 0 functions
   - [struct_fade_meter_record](Include/Common/struct_fade_meter_record.md): 1 type, 0 functions
-  - [textlayermetrics](Include/Common/textlayermetrics.md): 3 types, 0 functions
+  - [textlayermetrics](Include/Common/textlayermetrics.md): 2 types, 0 functions
   - [texture](Include/Common/texture.md): 1 type, 0 functions
   - [texture_request](Include/Common/texture_request.md): 0 types, 2 functions
   - [timing_world](Include/Common/timing_world.md): 2 types, 0 functions
@@ -315,9 +314,8 @@
   - [levelselect_types](Include/Menu/levelselect_types.md): 1 type, 0 functions
   - [menu_advancefademeter](Include/Menu/menu_advancefademeter.md): 2 types, 0 functions
   - [menu_box](Include/Menu/menu_box.md): 1 type, 0 functions
-  - [menu_createmenufromparameters](Include/Menu/menu_createmenufromparameters.md): 1 type, 0 functions
   - [menu_item_views](Include/Menu/menu_item_views.md): 3 types, 0 functions
-  - [option_and_text_layer_views](Include/Menu/option_and_text_layer_views.md): 8 types, 0 functions
+  - [option_and_text_layer_views](Include/Menu/option_and_text_layer_views.md): 7 types, 0 functions
   - [optioneditstate](Include/Menu/optioneditstate.md): 3 types, 0 functions
   - [options_types](Include/Menu/options_types.md): 1 type, 0 functions
   - [pak_directory_views](Include/Menu/pak_directory_views.md): 1 type, 0 functions
@@ -346,7 +344,6 @@
     - [save_snapshot](Include/Menu/Pak/save_snapshot.md): 4 types, 0 functions
     - [snapshot_payload](Include/Menu/Pak/snapshot_payload.md): 3 types, 0 functions
 - Multi
-  - [initial_layouts](Include/Multi/initial_layouts.md): 1 type, 0 functions
   - [player_slots](Include/Multi/player_slots.md): 2 types, 0 functions
   - [setup_setupnamespinner](Include/Multi/setup_setupnamespinner.md): 2 types, 0 functions
 - Ovlgame
@@ -649,7 +646,7 @@
     - [status](Source/Menu/Pak/status.md): 1 type, 2 functions
     - [timer](Source/Menu/Pak/timer.md): 0 types, 52 functions
 - Multi
-  - [initial](Source/Multi/initial.md): 4 types, 18 functions
+  - [initial](Source/Multi/initial.md): 1 type, 18 functions
   - [item](Source/Multi/item.md): 0 types, 5 functions
   - [setup](Source/Multi/setup.md): 0 types, 9 functions
   - [variable](Source/Multi/variable.md): 0 types, 2 functions

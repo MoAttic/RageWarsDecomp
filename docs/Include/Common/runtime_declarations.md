@@ -728,18 +728,6 @@ Behavior:
 
 - Actor view used for target selection that exposes position, flags, owner, slot record, active flag and status.
 
-### struct TextBoundsDescriptor
-
-```c
-struct TextBoundsDescriptor
-```
-
-No docblock yet.
-
-Behavior:
-
-- Text descriptor view that exposes the list context key pointer at offset 0x44.
-
 ### struct CItemInfo_t
 
 ```c
@@ -751,30 +739,6 @@ No docblock yet.
 Behavior:
 
 - Layout info of a text item that holds the entry index, size, X and Y scale and the left, right, top and bottom bounds.
-
-### struct TextBoundsHandlers
-
-```c
-struct TextBoundsHandlers
-```
-
-No docblock yet.
-
-Behavior:
-
-- Handler table of a text item that exposes the draw callback at offset 0x14.
-
-### struct TextBoundsText
-
-```c
-struct TextBoundsText
-```
-
-No docblock yet.
-
-Behavior:
-
-- Text item whose value, mode, flags, screen position, string pointer, handlers, spacing and descriptor are used to measure its bounds.
 
 ### struct _Pft
 

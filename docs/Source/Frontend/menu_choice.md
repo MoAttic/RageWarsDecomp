@@ -138,6 +138,6 @@ Returns: the handler's result, or zero when no row matches.
 
 ## Related
 
-- Uses: [rg](../../Include/Common/rg.md), [stagepreset](../../Include/Common/stagepreset.md), [widget_tree](../../Include/Common/widget_tree.md), [archivedata](../../Include/Frontend/archivedata.md), [playmodemenu_state](../../Include/Frontend/playmodemenu_state.md), [menu_advancefademeter](../../Include/Menu/menu_advancefademeter.md), [ovl1_j](../../Include/Pakinterfacescreen/ovl1_j.md), [types](../../Include/types.md)
+- Uses: [stagepreset](../../Include/Common/stagepreset.md), [widget_tree](../../Include/Common/widget_tree.md), [archivedata](../../Include/Frontend/archivedata.md), [playmodemenu_state](../../Include/Frontend/playmodemenu_state.md), [menu_advancefademeter](../../Include/Menu/menu_advancefademeter.md), [ovl1_j](../../Include/Pakinterfacescreen/ovl1_j.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

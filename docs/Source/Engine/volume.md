@@ -349,7 +349,7 @@ Note: Clamping at 255 then stepping down gives 247; the 248 fixup keeps the valu
 ### Pak_UpdateSpeechVolumeLabel
 
 ```c
-s32 Pak_UpdateSpeechVolumeLabel(LayeredText *field);
+s32 Pak_UpdateSpeechVolumeLabel(MenuBuildEntry *field);
 ```
 
 Shows the speech volume as a step relative to the middle setting.
@@ -386,7 +386,7 @@ Returns: 0 always.
 ### Pak_UpdateMusicVolumeLabel
 
 ```c
-s32 Pak_UpdateMusicVolumeLabel(LayeredText *field);
+s32 Pak_UpdateMusicVolumeLabel(MenuBuildEntry *field);
 ```
 
 Shows the music volume as a step relative to the middle setting.
@@ -423,7 +423,7 @@ Returns: 0 always.
 ### Pak_FormatSoundEffectsVolume
 
 ```c
-s32 Pak_FormatSoundEffectsVolume(struct Field *field);
+s32 Pak_FormatSoundEffectsVolume(struct MenuBuildEntry *field);
 ```
 
 Shows the sound effects volume as a step relative to the middle setting.
@@ -479,7 +479,7 @@ Returns: 0 always.
 ### Pak_FormatMusicPreview
 
 ```c
-s32 Pak_FormatMusicPreview(LayeredText *field);
+s32 Pak_FormatMusicPreview(MenuBuildEntry *field);
 ```
 
 Shows which music track is selected for preview.
@@ -835,7 +835,7 @@ Returns: 0 always.
 ### Pak_SyncPrimaryByteOption
 
 ```c
-s32 Pak_SyncPrimaryByteOption(struct Field *field, s32 index);
+s32 Pak_SyncPrimaryByteOption(struct MenuBuildEntry *field, s32 index);
 ```
 
 Keeps one ambient light channel and its debug menu row in step.
@@ -854,7 +854,7 @@ Returns: 0 always.
 ### Pak_SyncAmbientRed
 
 ```c
-s32 Pak_SyncAmbientRed(struct Field *field);
+s32 Pak_SyncAmbientRed(struct MenuBuildEntry *field);
 ```
 
 Keeps the ambient light red byte and its debug menu row in step.
@@ -872,7 +872,7 @@ Returns: 0 always.
 ### Pak_SyncAmbientGreen
 
 ```c
-s32 Pak_SyncAmbientGreen(struct Field *field);
+s32 Pak_SyncAmbientGreen(struct MenuBuildEntry *field);
 ```
 
 Keeps the ambient light green byte and its debug menu row in step.
@@ -890,7 +890,7 @@ Returns: 0 always.
 ### Pak_SyncAmbientBlue
 
 ```c
-s32 Pak_SyncAmbientBlue(struct Field *field);
+s32 Pak_SyncAmbientBlue(struct MenuBuildEntry *field);
 ```
 
 Keeps the ambient light blue byte and its debug menu row in step.
@@ -908,7 +908,7 @@ Returns: 0 always.
 ### Pak_SyncSecondaryByteOption
 
 ```c
-s32 Pak_SyncSecondaryByteOption(struct Field *field, s32 index);
+s32 Pak_SyncSecondaryByteOption(struct MenuBuildEntry *field, s32 index);
 ```
 
 Keeps one directional light channel and its debug menu row in step.
@@ -927,7 +927,7 @@ Returns: 0 always.
 ### Pak_SyncDirectionalRed
 
 ```c
-s32 Pak_SyncDirectionalRed(struct Field *field);
+s32 Pak_SyncDirectionalRed(struct MenuBuildEntry *field);
 ```
 
 Keeps the directional light red byte and its debug menu row in step.
@@ -945,7 +945,7 @@ Returns: 0 always.
 ### Pak_SyncDirectionalGreen
 
 ```c
-s32 Pak_SyncDirectionalGreen(struct Field *field);
+s32 Pak_SyncDirectionalGreen(struct MenuBuildEntry *field);
 ```
 
 Keeps the directional light green byte and its debug menu row in step.
@@ -963,7 +963,7 @@ Returns: 0 always.
 ### Pak_SyncDirectionalBlue
 
 ```c
-s32 Pak_SyncDirectionalBlue(struct Field *field);
+s32 Pak_SyncDirectionalBlue(struct MenuBuildEntry *field);
 ```
 
 Keeps the directional light blue byte and its debug menu row in step.
@@ -1077,6 +1077,6 @@ Returns: 1 always.
 
 ## Related
 
-- Uses: [gameplay_sound_table](../../Include/Common/gameplay_sound_table.md), [osviscale](../../Include/Common/osviscale.md), [texture_request](../../Include/Common/texture_request.md), [built_menu](../../Include/Menu/built_menu.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [pak_preview_views](../../Include/Menu/pak_preview_views.md), [menu_handlesessionoptionpage](../../Include/Ovlgame/menu_handlesessionoptionpage.md), [rangenode](../../Include/Render/rangenode.md), [cteamselect](../Ai/cteamselect.md), [Source/Engine/session](session.md)
+- Uses: [gameplay_sound_table](../../Include/Common/gameplay_sound_table.md), [osviscale](../../Include/Common/osviscale.md), [texture_request](../../Include/Common/texture_request.md), [built_menu](../../Include/Menu/built_menu.md), [pak_preview_views](../../Include/Menu/pak_preview_views.md), [menu_handlesessionoptionpage](../../Include/Ovlgame/menu_handlesessionoptionpage.md), [rangenode](../../Include/Render/rangenode.md), [cteamselect](../Ai/cteamselect.md), [Source/Engine/session](session.md)
 - Used By: none
 - Related Blobs: none

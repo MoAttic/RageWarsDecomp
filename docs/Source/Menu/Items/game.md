@@ -165,7 +165,7 @@ Returns: Always 0.
 ### Items_SelectPlayerOptionControlTypeText
 
 ```c
-s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, MenuBuildState *holder);
+s32 Items_SelectPlayerOptionControlTypeText(struct MenuBuildEntry *field, MenuBuildState *holder);
 ```
 
 Shows the current control type setting of the player that a menu row edits.
@@ -241,7 +241,7 @@ Returns: Always 0.
 ### Items_SelectPlayerOptionLookSpringText
 
 ```c
-s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, MenuBuildState *holder);
+s32 Items_SelectPlayerOptionLookSpringText(struct MenuBuildEntry *field, MenuBuildState *holder);
 ```
 
 Shows the current look spring setting of the player that a menu row edits.
@@ -279,7 +279,7 @@ Returns: Always 0.
 ### Items_SelectPlayerOptionAutoAimText
 
 ```c
-s32 Items_SelectPlayerOptionAutoAimText(struct Field *field, MenuBuildState *holder);
+s32 Items_SelectPlayerOptionAutoAimText(struct MenuBuildEntry *field, MenuBuildState *holder);
 ```
 
 Shows the current auto aim setting of the player that a menu row edits.
@@ -372,7 +372,7 @@ Returns: Always 0.
 ### Items_FormatPackedGameOption
 
 ```c
-s32 Items_FormatPackedGameOption(LayeredText *field);
+s32 Items_FormatPackedGameOption(MenuBuildEntry *field);
 ```
 
 Shows the packed game option as a label or as a number from 1 to 15 (EU builds).
@@ -430,7 +430,7 @@ Returns: Always 0.
 ### Items_FormatPlayerOptionStickHorizontalStep
 
 ```c
-s32 Items_FormatPlayerOptionStickHorizontalStep(struct Field *field, MenuBuildState *holder);
+s32 Items_FormatPlayerOptionStickHorizontalStep(struct MenuBuildEntry *field, MenuBuildState *holder);
 ```
 
 Shows the horizontal stick sensitivity of a player as a signed step from the middle value 128.
@@ -470,7 +470,7 @@ Returns: Always 0.
 ### Items_FormatPlayerOptionStickVerticalStep
 
 ```c
-s32 Items_FormatPlayerOptionStickVerticalStep(struct Field *field, MenuBuildState *holder);
+s32 Items_FormatPlayerOptionStickVerticalStep(struct MenuBuildEntry *field, MenuBuildState *holder);
 ```
 
 Shows the vertical stick sensitivity of a player as a signed step from the middle value 128.
@@ -582,6 +582,6 @@ Parameters:
 
 ## Related
 
-- Uses: [game_session](../../../Include/Common/game_session.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md), [built_menu](../../../Include/Menu/built_menu.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md)
+- Uses: [game_session](../../../Include/Common/game_session.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md), [built_menu](../../../Include/Menu/built_menu.md)
 - Used By: none
 - Related Blobs: none

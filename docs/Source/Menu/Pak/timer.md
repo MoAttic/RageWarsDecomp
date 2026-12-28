@@ -595,7 +595,7 @@ Returns: The first port whose status is not -2, or -1 when all four report -2. T
 ### Timer_UpdateManagerChannelLabel
 
 ```c
-s32 Timer_UpdateManagerChannelLabel(struct Field *field);
+s32 Timer_UpdateManagerChannelLabel(struct MenuBuildEntry *field);
 ```
 
 Sets the pak manager's channel label for the current mode, writing the scanned port number into it.
@@ -613,7 +613,7 @@ Returns: Always 0.
 ### Timer_UpdateOwnerChannelLabel
 
 ```c
-s32 Timer_UpdateOwnerChannelLabel(struct Field *field, MenuBuildState *pThis);
+s32 Timer_UpdateOwnerChannelLabel(struct MenuBuildEntry *field, MenuBuildState *pThis);
 ```
 
 Sets a pak menu's channel label, showing the owner's port number when no scanned channel is in use.
@@ -632,7 +632,7 @@ Returns: Always 0.
 ### Timer_UpdateOwnerChannelLabel
 
 ```c
-s32 Timer_UpdateOwnerChannelLabel(LayeredText *field, struct MenuBuildState *holder);
+s32 Timer_UpdateOwnerChannelLabel(MenuBuildEntry *field, struct MenuBuildState *holder);
 ```
 
 Sets a pak menu's channel label, showing the owner's port number when no scanned channel is in use.
@@ -651,7 +651,7 @@ Returns: Always 0.
 ### Timer_UpdateOperationChoiceLabel
 
 ```c
-s32 Timer_UpdateOperationChoiceLabel(struct Field *field, s16 *optionPtr);
+s32 Timer_UpdateOperationChoiceLabel(struct MenuBuildEntry *field, s16 *optionPtr);
 ```
 
 Sets the choice label that fits the pak operation mode and the selected option.
@@ -750,7 +750,7 @@ Returns: Always 0.
 ### Timer_FormatPreviewPageCount
 
 ```c
-s32 Timer_FormatPreviewPageCount(struct Field *field);
+s32 Timer_FormatPreviewPageCount(struct MenuBuildEntry *field);
 ```
 
 Pointer hazard: g_controllerPakSnapshotPayload MUST be loaded.
@@ -770,7 +770,7 @@ Returns: Always 0.
 ### Timer_FormatPreviewValue
 
 ```c
-s32 Timer_FormatPreviewValue(struct Field *field);
+s32 Timer_FormatPreviewValue(struct MenuBuildEntry *field);
 ```
 
 Pointer hazard: g_controllerPakSnapshotPayload MUST be loaded.
@@ -806,7 +806,7 @@ Note: The classifier has no side effects, so the call has no observable effect. 
 ### Timer_FormatPreviewDottedTriple
 
 ```c
-s32 Timer_FormatPreviewDottedTriple(struct Field *field);
+s32 Timer_FormatPreviewDottedTriple(struct MenuBuildEntry *field);
 ```
 
 Pointer hazard: g_controllerPakSnapshotPayload MUST be loaded.

@@ -59,7 +59,7 @@ Returns: 0.
 ### Menu_FormatLocalizedPakStatus
 
 ```c
-s32 Menu_FormatLocalizedPakStatus(struct Field *entry);
+s32 Menu_FormatLocalizedPakStatus(struct MenuBuildEntry *entry);
 ```
 
 Pointer hazard: The line MUST hold at least 11 characters, or the copy starts before it.
@@ -118,6 +118,6 @@ Returns: 0.
 
 ## Related
 
-- Uses: [built_menu](../../Include/Menu/built_menu.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [types](../../Include/types.md)
+- Uses: [built_menu](../../Include/Menu/built_menu.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

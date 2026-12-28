@@ -8,18 +8,6 @@ Source: `Include/Menu/option_and_text_layer_views.h`
 
 ## Data
 
-### struct MenuOption
-
-```c
-struct MenuOption
-```
-
-A menu entry as the option sprite drawing reads it.
-
-Behavior:
-
-- Gives option screens the flags and the resource shown for one option.
-
 ### struct TextLayerMetrics
 
 ```c

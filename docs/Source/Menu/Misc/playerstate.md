@@ -308,7 +308,7 @@ Returns: Always 0.
 ### CMenuProfile_FormatProfileQuantityLabel
 
 ```c
-s32 CMenuProfile_FormatProfileQuantityLabel(struct Field *field, MenuBuildState *holder);
+s32 CMenuProfile_FormatProfileQuantityLabel(struct MenuBuildEntry *field, MenuBuildState *holder);
 ```
 
 Row callback that selects the label for a profile quantity and writes the number into it.
@@ -524,6 +524,6 @@ Returns: 1 when A was newly pressed, otherwise 0.
 
 ## Related
 
-- Uses: [Include/Ai/Nav/Patrol/patrol](../../../Include/Ai/Nav/Patrol/patrol.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [shared_gameslot](../../../Include/Common/shared_gameslot.md), [cmenuprofile_opentimedplayerdialog](../../../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [player_settings_text](../../../Include/Menu/player_settings_text.md), [teammenu](../../../Include/Menu/teammenu.md), [scene_dispatchandrecyclequeuedtriggers](../../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [rangenode](../../../Include/Render/rangenode.md), [events](../../Engine/events.md)
+- Uses: [Include/Ai/Nav/Patrol/patrol](../../../Include/Ai/Nav/Patrol/patrol.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [shared_gameslot](../../../Include/Common/shared_gameslot.md), [cmenuprofile_opentimedplayerdialog](../../../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md), [player_settings_text](../../../Include/Menu/player_settings_text.md), [teammenu](../../../Include/Menu/teammenu.md), [scene_dispatchandrecyclequeuedtriggers](../../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [rangenode](../../../Include/Render/rangenode.md), [events](../../Engine/events.md)
 - Used By: none
 - Related Blobs: none

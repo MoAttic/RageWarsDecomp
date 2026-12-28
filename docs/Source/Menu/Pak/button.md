@@ -53,7 +53,7 @@ Returns: text + textLength - 4.
 ### Pak_FormatPackedButtonOption
 
 ```c
-s32 Pak_FormatPackedButtonOption(LayeredText *item);
+s32 Pak_FormatPackedButtonOption(MenuBuildEntry *item);
 ```
 
 Text callback that shows the lighting gamma setting as a step number, or an off label at step zero.
@@ -72,6 +72,6 @@ Returns: Always 0.
 
 ## Related
 
-- Uses: [runtime_declarations](../../../Include/Common/runtime_declarations.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md)
+- Uses: [runtime_declarations](../../../Include/Common/runtime_declarations.md)
 - Used By: none
 - Related Blobs: none

@@ -25,7 +25,7 @@ Behavior:
 ### textBoundsFont_menuMeasuremenutext
 
 ```c
-static __inline__ TextBoundsFont *textBoundsFont_menuMeasuremenutext(TextBoundsText *text);
+static __inline__ TextBoundsFont *textBoundsFont_menuMeasuremenutext(MenuBuildEntry *text);
 ```
 
 Selects the font record used to measure a text item, from its style bits and the current language.
@@ -43,7 +43,7 @@ Returns: Pointer into g_menuFontStyles at style 0 to 8 plus MENU_LANGUAGE * 9. N
 ### Menu_MeasureMenuText
 
 ```c
-void Menu_MeasureMenuText(TextBoundsText *text, CItemInfo *metrics);
+void Menu_MeasureMenuText(MenuBuildEntry *text, CItemInfo *metrics);
 ```
 
 Pointer hazard: If an image resource cannot be loaded, the image width and height keep whatever the metrics held on entry.
@@ -85,7 +85,7 @@ Parameters:
 ### Menu_DrawMenuOptionSprite
 
 ```c
-void Menu_DrawMenuOptionSprite(MenuOption *option, MenuOptionBox *box, s32 dir, MenuBuildState *fadeState);
+void Menu_DrawMenuOptionSprite(MenuBuildEntry *option, MenuOptionBox *box, s32 dir, MenuBuildState *fadeState);
 ```
 
 Draws the image of a menu item, or a plain translucent box where images are suppressed.
@@ -106,7 +106,7 @@ Note: The sprite alpha (fade * alpha * g_menuSpriteAlphaScale) is applied only w
 ### Menu_DrawLayeredMenuText
 
 ```c
-void Menu_DrawLayeredMenuText(LayeredText *source, MenuOptionBox *position, MenuOptionBox *bounds, int flags);
+void Menu_DrawLayeredMenuText(MenuBuildEntry *source, MenuOptionBox *position, MenuOptionBox *bounds, int flags);
 ```
 
 Draws a slider item: its label, then two copies of image resource 0, the second offset by the slider value.
@@ -284,7 +284,7 @@ Parameters:
 ### textBoundsFont_pakMenuEntries
 
 ```c
-static __inline__ TextBoundsFont *textBoundsFont_pakMenuEntries(TextBoundsText *text);
+static __inline__ TextBoundsFont *textBoundsFont_pakMenuEntries(MenuBuildEntry *text);
 ```
 
 Selects the font record for a text item's style bits, without the language offset.
@@ -302,7 +302,7 @@ Returns: Pointer to g_menuFontStyles entry 0 to 8; no bit or more than one style
 ### Menu_DrawMenuPanel
 
 ```c
-void Menu_DrawMenuPanel(MenuBuildState *menu, TextBoundsText *text, s32 relative);
+void Menu_DrawMenuPanel(MenuBuildState *menu, MenuBuildEntry *text, s32 relative);
 ```
 
 Draws a dark translucent band across the view behind a menu, at its bottom or at its top.
@@ -339,7 +339,7 @@ Returns: The new menu, or null when the dialog is null or the allocation fails.
 ### Menu_CountLineChars
 
 ```c
-int Menu_CountLineChars(LayeredText *item);
+int Menu_CountLineChars(MenuBuildEntry *item);
 ```
 
 Counts the characters in the first line of a menu item's text.
@@ -357,7 +357,7 @@ Returns: Number of bytes before the first newline or terminator, or 0 when the t
 ### Menu_DrawMenuItemLabel
 
 ```c
-void Menu_DrawMenuItemLabel(struct Field *object, s32 second, s32 third, s32 fourth);
+void Menu_DrawMenuItemLabel(struct MenuBuildEntry *object, s32 second, s32 third, s32 fourth);
 ```
 
 Draw callback for a menu item with a stored label.
@@ -376,7 +376,7 @@ Parameters:
 ### Menu_DrawLocalizedMenuItemText
 
 ```c
-void Menu_DrawLocalizedMenuItemText(struct Field *object, s32 second, s32 third, s32 fourth);
+void Menu_DrawLocalizedMenuItemText(struct MenuBuildEntry *object, s32 second, s32 third, s32 fourth);
 ```
 
 Draw callback for a menu item with per-language text; it does the same work as Menu_DrawMenuItemLabel.
@@ -414,7 +414,7 @@ Parameters:
 ### Menu_DrawDynamicMenuText
 
 ```c
-void Menu_DrawDynamicMenuText(LayeredText *object, s32 second, s32 third, s32 fourth);
+void Menu_DrawDynamicMenuText(MenuBuildEntry *object, s32 second, s32 third, s32 fourth);
 ```
 
 Draw callback for a menu item whose text is produced at run time.
@@ -948,6 +948,6 @@ Returns: Pointer into g_menuFontStyles at style 0 to 8 (0 when none or several b
 
 ## Related
 
-- Uses: [game_session](../../Include/Common/game_session.md), [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [bound](../../Include/Menu/bound.md), [menu_box](../../Include/Menu/menu_box.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [pak_load](../../Include/Menu/pak_load.md), [types](../../Include/types.md), [player_updateplayercamera](../Ai/player_updateplayercamera.md)
+- Uses: [game_session](../../Include/Common/game_session.md), [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [bound](../../Include/Menu/bound.md), [menu_box](../../Include/Menu/menu_box.md), [pak_load](../../Include/Menu/pak_load.md), [types](../../Include/types.md), [player_updateplayercamera](../Ai/player_updateplayercamera.md)
 - Used By: none
 - Related Blobs: none

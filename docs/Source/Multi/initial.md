@@ -8,42 +8,6 @@ Source: `Include/Multi/initial.h`, `Source/Multi/initial.c`
 
 ## Data
 
-### struct HolderMultiIsPlayerItemAvailable
-
-```c
-struct HolderMultiIsPlayerItemAvailable
-```
-
-Menu whose player and fade values drive the item availability icons.
-
-Behavior:
-
-- The menu player word MUST hold a player pointer.
-
-### struct MultiplayerAvailabilityItem
-
-```c
-struct MultiplayerAvailabilityItem
-```
-
-Menu whose third entry offers multiplayer.
-
-Behavior:
-
-- The cursor MUST leave the multiplayer entry when it becomes unavailable.
-
-### struct ControllerPakDialogContext
-
-```c
-struct ControllerPakDialogContext
-```
-
-Menu that opens a Controller Pak dialog.
-
-Behavior:
-
-- The input profile MUST name the port whose pak is used.
-
 ### struct Part
 
 ```c
@@ -131,7 +95,7 @@ Parameters:
 ### Initial_OpenDialogWithControllerPak
 
 ```c
-s32 Initial_OpenDialogWithControllerPak(void *owner, ControllerPakDialogContext *dialog);
+s32 Initial_OpenDialogWithControllerPak(void *owner, MenuBuildState *dialog);
 ```
 
 Enables the pak and opens the pak enabled dialog for the player.
@@ -205,7 +169,7 @@ Parameters:
 ### Initial_UpdateMultiplayerAvailability
 
 ```c
-s32 Initial_UpdateMultiplayerAvailability(void *owner, MultiplayerAvailabilityItem *item);
+s32 Initial_UpdateMultiplayerAvailability(void *owner, MenuBuildState *item);
 ```
 
 Offers or greys out multiplayer by the number of connected controllers.
@@ -372,7 +336,7 @@ Returns: Always 1.
 ### Initial_ResetPlayerGameOverTimer
 
 ```c
-void Initial_ResetPlayerGameOverTimer(HolderMultiResetPlayerGameOverTimer *holder);
+void Initial_ResetPlayerGameOverTimer(MenuBuildState *holder);
 ```
 
 Restarts the game over timer.
@@ -389,6 +353,6 @@ Parameters:
 
 ## Related
 
-- Uses: [aiprofile](../../Include/Common/aiprofile.md), [game_session](../../Include/Common/game_session.md), [osviscale](../../Include/Common/osviscale.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [player_item_inventory](../../Include/Common/player_item_inventory.md), [cmenuprofile_opentimedplayerdialog](../../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md), [built_menu](../../Include/Menu/built_menu.md), [player_settings_text](../../Include/Menu/player_settings_text.md), [initial_layouts](../../Include/Multi/initial_layouts.md)
+- Uses: [aiprofile](../../Include/Common/aiprofile.md), [game_session](../../Include/Common/game_session.md), [osviscale](../../Include/Common/osviscale.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [player_item_inventory](../../Include/Common/player_item_inventory.md), [cmenuprofile_opentimedplayerdialog](../../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md), [built_menu](../../Include/Menu/built_menu.md), [player_settings_text](../../Include/Menu/player_settings_text.md)
 - Used By: [item](item.md), [variable](variable.md), [Source/Ovlgame/player](../Ovlgame/player.md)
 - Related Blobs: none

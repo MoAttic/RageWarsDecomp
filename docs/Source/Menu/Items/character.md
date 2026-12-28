@@ -37,7 +37,7 @@ Note: The A test in the right choice remap can never be true, because A has alre
 ### Items_SelectToggleRowTextGerman
 
 ```c
-s32 Items_SelectToggleRowTextGerman(TextBoundsText *textRow);
+s32 Items_SelectToggleRowTextGerman(MenuBuildEntry *textRow);
 ```
 
 Shows the enabled or disabled label of a weapon toggle row (German build).
@@ -56,6 +56,6 @@ Returns: Always 0.
 
 ## Related
 
-- Uses: [rg](../../../Include/Common/rg.md), [built_menu](../../../Include/Menu/built_menu.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [teammenu](../../../Include/Menu/teammenu.md), [scene_dispatchandrecyclequeuedtriggers](../../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md)
+- Uses: [built_menu](../../../Include/Menu/built_menu.md), [teammenu](../../../Include/Menu/teammenu.md), [scene_dispatchandrecyclequeuedtriggers](../../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md)
 - Used By: none
 - Related Blobs: none

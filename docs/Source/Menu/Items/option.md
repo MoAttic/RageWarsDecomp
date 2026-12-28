@@ -15,7 +15,7 @@ None.
 ### Option_UpdateOptionInvincibilityItem
 
 ```c
-s32 Option_UpdateOptionInvincibilityItem(TextBoundsText *optionItem);
+s32 Option_UpdateOptionInvincibilityItem(MenuBuildEntry *optionItem);
 ```
 
 Keeps the invincibility row of the options menu in step with whether the option is available and whether it is on.
@@ -47,7 +47,7 @@ Returns: Always 0.
 ### Option_UpdateOptionInfiniteLivesItem
 
 ```c
-s32 Option_UpdateOptionInfiniteLivesItem(TextBoundsText *item);
+s32 Option_UpdateOptionInfiniteLivesItem(MenuBuildEntry *item);
 ```
 
 Keeps the infinite lives row of the options menu in step with whether the option is available and whether it is on.
@@ -65,7 +65,7 @@ Returns: Always 0.
 ### Option_RefreshOptionInfiniteLivesItem
 
 ```c
-s32 Option_RefreshOptionInfiniteLivesItem(struct MenuOptionLabel *optionItem);
+s32 Option_RefreshOptionInfiniteLivesItem(struct MenuBuildEntry *optionItem);
 ```
 
 Keeps the infinite lives row of the options menu in step with whether the option is available and whether it is on.
@@ -534,6 +534,6 @@ Returns: Always 0.
 
 ## Related
 
-- Uses: [rg](../../../Include/Common/rg.md)
+- Uses: none
 - Used By: none
 - Related Blobs: none

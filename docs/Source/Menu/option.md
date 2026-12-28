@@ -15,7 +15,7 @@ None.
 ### Menu_UpdateUnlockedOptionLabel
 
 ```c
-s32 Menu_UpdateUnlockedOptionLabel(struct MenuOptionLabel *label, s32 optionMask, s32 *enabledText, s32 *disabledText);
+s32 Menu_UpdateUnlockedOptionLabel(struct MenuBuildEntry *label, s32 optionMask, s32 *enabledText, s32 *disabledText);
 ```
 
 Refreshes the label of an option that has to be unlocked before it can be chosen.
@@ -92,6 +92,6 @@ Returns: 0.
 
 ## Related
 
-- Uses: [rg](../../Include/Common/rg.md), [built_menu](../../Include/Menu/built_menu.md), [types](../../Include/types.md)
+- Uses: [built_menu](../../Include/Menu/built_menu.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

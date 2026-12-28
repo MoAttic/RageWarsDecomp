@@ -280,6 +280,6 @@ Returns: 1000, 2000, 3000, 4000, 5000, 6000, 7401, 7501, 7601, 7602 or 8000 for 
 
 ## Related
 
-- Uses: [handle_unlocked_level_selection_body](../../Include/Menu/handle_unlocked_level_selection_body.md), [levelselect_types](../../Include/Menu/levelselect_types.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [menu_item_views](../../Include/Menu/menu_item_views.md), [rangenode](../../Include/Render/rangenode.md)
+- Uses: [handle_unlocked_level_selection_body](../../Include/Menu/handle_unlocked_level_selection_body.md), [levelselect_types](../../Include/Menu/levelselect_types.md), [menu_item_views](../../Include/Menu/menu_item_views.md), [rangenode](../../Include/Render/rangenode.md)
 - Used By: none
 - Related Blobs: none

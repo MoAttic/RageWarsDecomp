@@ -21,7 +21,7 @@ No docblock yet.
 ### Status_FormatRightAlignedPreviewName
 
 ```c
-s32 Status_FormatRightAlignedPreviewName(struct Field *item);
+s32 Status_FormatRightAlignedPreviewName(struct MenuBuildEntry *item);
 ```
 
 Text callback that shows the previewed profile name right aligned in an eight-character field.
@@ -41,7 +41,7 @@ Note: An all blank name makes the trimming loop read one byte before the name.
 ### Status_UpdateStatusText
 
 ```c
-s32 Status_UpdateStatusText(struct Field *item);
+s32 Status_UpdateStatusText(struct MenuBuildEntry *item);
 ```
 
 Text callback that shows the label of the previewed character type on the status screen.
@@ -60,6 +60,6 @@ Returns: Always 0.
 
 ## Related
 
-- Uses: [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [teammenu](../../../Include/Menu/teammenu.md)
+- Uses: [teammenu](../../../Include/Menu/teammenu.md)
 - Used By: none
 - Related Blobs: none
