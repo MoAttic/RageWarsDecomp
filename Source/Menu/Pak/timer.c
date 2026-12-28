@@ -801,17 +801,17 @@ s32 Timer_FindNextAvailableChannel(s32 currentChannel) {
  * the numbered label and overwrites the last character of its line, editing the string in place, with the port
  * number plus one. Without either, leaves the entry unchanged.
  */
-s32 Timer_UpdateManagerChannelLabel(struct Field *field) {
+s32 Timer_UpdateManagerChannelLabel(struct MenuBuildEntry *field) {
     char *text;
     s32 value;
 
     if (g_pakProfileLoadMode_de != 0 && g_pakSaveMenuActiveDe != 0) {
-        field->text = g_pakSaveMenuProfileChannelLabels;
+        field->table = g_pakSaveMenuProfileChannelLabels;
     } else if (g_pakProfileLoadMode_de == 0 && g_pakSaveMenuActiveDe != 0) {
-        field->text = g_pakSaveMenuSnapshotChannelLabels;
+        field->table = g_pakSaveMenuSnapshotChannelLabels;
     } else if (g_pakUseScannedChannel != 0) {
         value = g_introSelectedItem;
-        field->text = g_pakScannedChannelNumberLabels;
+        field->table = g_pakScannedChannelNumberLabels;
         text = g_pakScannedChannelNumberLabels[0];
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 1), g_pakChannelDigitFormat, value + 1);
     }
@@ -829,25 +829,25 @@ s32 Timer_UpdateManagerChannelLabel(struct Field *field) {
  * the numbered label and overwrites the last character of its current language string, in place, with the port
  * number plus one. Without either, leaves the entry unchanged.
  */
-s32 Timer_UpdateManagerChannelLabel(struct Field *field) {
+s32 Timer_UpdateManagerChannelLabel(struct MenuBuildEntry *field) {
     char **table;
     char *text;
     s32 value;
 
     if (g_pakProfileLoadMode_de != 0) {
         if (g_pakSaveMenuActiveDe != 0) {
-            field->text = g_pakSaveMenuProfileChannelLabels;
+            field->table = g_pakSaveMenuProfileChannelLabels;
             goto done;
         }
     } else if (g_pakSaveMenuActiveDe != 0) {
-        field->text = g_pakSaveMenuSnapshotChannelLabels;
+        field->table = g_pakSaveMenuSnapshotChannelLabels;
         goto done;
     }
     if (g_pakUseScannedChannel != 0) {
         do {
             table = g_pakScannedChannelNumberLabelsByLanguage;
         } while (0);
-        field->text = table;
+        field->table = table;
         value = g_introSelectedItem;
         text = table[g_languageIndex];
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 1), g_pakChannelNumberFormat, value + 1);
@@ -869,16 +869,16 @@ done:
  * g_pakOwnerChannelLabels, takes the entry for the game's language and overwrites the last character of the line
  * with the port number plus one, editing the string in place.
  */
-s32 Timer_UpdateOwnerChannelLabel(struct Field *field, MenuBuildState *pThis) {
+s32 Timer_UpdateOwnerChannelLabel(struct MenuBuildEntry *field, MenuBuildState *pThis) {
     char *text;
     char **strings;
     s32 value;
     if (g_pakUseScannedChannel != 0) {
-        field->text = g_unlockedLevelResultLabel;
+        field->table = g_unlockedLevelResultLabel;
     } else {
         value = pThis->input->port;
         strings = g_pakOwnerChannelLabels;
-        field->text = strings;
+        field->table = strings;
         text = strings[g_gameSettings.language];
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 1), g_pakChannelNumberFormat, value + 1);
     }
@@ -897,16 +897,16 @@ s32 Timer_UpdateOwnerChannelLabel(struct Field *field, MenuBuildState *pThis) {
  * g_pakOwnerChannelLabelFixed and overwrites the last character of the line with the port number plus one, editing
  * the string in place.
  */
-s32 Timer_UpdateOwnerChannelLabel(LayeredText *field, struct MenuBuildState *holder) {
+s32 Timer_UpdateOwnerChannelLabel(MenuBuildEntry *field, struct MenuBuildState *holder) {
     char *text;
     char **strings;
     s32 value;
     if (g_pakUseScannedChannel != 0) {
-        field->text = g_unlockedLevelResultLabel;
+        field->table = g_unlockedLevelResultLabel;
     } else {
         value = holder->input->port;
         strings = (char **)g_pakOwnerChannelLabelFixed;
-        field->text = strings;
+        field->table = strings;
         text = *strings;
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 1),
                         g_pakChannelDigitFormat, value + 1);
@@ -926,7 +926,7 @@ s32 Timer_UpdateOwnerChannelLabel(LayeredText *field, struct MenuBuildState *hol
  * label, 21 gives g_unlockedLevelResultLabel, others the profile or snapshot save label. Otherwise a scanned
  * channel gives the scanned label, and without one the text is left unchanged.
  */
-s32 Timer_UpdateOperationChoiceLabel(struct Field *field, s16 *optionPtr) {
+s32 Timer_UpdateOperationChoiceLabel(struct MenuBuildEntry *field, s16 *optionPtr) {
     s32 option;
     u32 rel;
 
@@ -934,28 +934,28 @@ s32 Timer_UpdateOperationChoiceLabel(struct Field *field, s16 *optionPtr) {
     rel = option - 3;
     if (g_pakProfileLoadActive != 0) {
         if (g_pakProfileLoadMode_de != 0) {
-            field->text = g_pakProfileLoadProfileChoiceLabels;
+            field->table = g_pakProfileLoadProfileChoiceLabels;
         } else {
-            field->text = g_pakProfileLoadSnapshotChoiceLabels;
+            field->table = g_pakProfileLoadSnapshotChoiceLabels;
         }
         goto done;
     }
     if (g_pakSaveMenuActiveDe != 0) {
         if (rel < 16) {
-            field->text = g_pakSaveMenuNoteSlotChoiceLabels;
+            field->table = g_pakSaveMenuNoteSlotChoiceLabels;
             return 0;
         }
         if (option == 21) {
-            field->text = g_unlockedLevelResultLabel;
+            field->table = g_unlockedLevelResultLabel;
         } else if (g_pakProfileLoadMode_de != 0) {
-            field->text = g_pakSaveMenuProfileChoiceLabels;
+            field->table = g_pakSaveMenuProfileChoiceLabels;
         } else {
-            field->text = g_pakSaveMenuSnapshotChoiceLabels;
+            field->table = g_pakSaveMenuSnapshotChoiceLabels;
         }
         goto done;
     }
     if (g_pakUseScannedChannel != 0) {
-        field->text = g_pakScannedChannelChoiceLabels;
+        field->table = g_pakScannedChannelChoiceLabels;
     }
 done:
     return 0;
@@ -1039,13 +1039,13 @@ int Timer_UpdatePreviewDepthLabel(MenuBuildEntry *out) {
  * the line, modifying the string in place.
  * @hazard g_controllerPakSnapshotPayload MUST be loaded.
  */
-s32 Timer_FormatPreviewPageCount(struct Field *field) {
+s32 Timer_FormatPreviewPageCount(struct MenuBuildEntry *field) {
     s32 value = g_controllerPakSnapshotPayload->preview.value >> 8;
     char *text =
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        field->text[g_languageIndex];
+        field->strings[g_languageIndex];
 #else
-        *field->text;
+        *field->strings;
 #endif
 
     Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 3), g_pakPaddedCountFormat, value);
@@ -1066,12 +1066,12 @@ s32 Timer_FormatPreviewPageCount(struct Field *field) {
  * place.
  * @hazard g_controllerPakSnapshotPayload MUST be loaded.
  */
-s32 Timer_FormatPreviewValue(struct Field *field) {
+s32 Timer_FormatPreviewValue(struct MenuBuildEntry *field) {
     s32 value = g_controllerPakSnapshotPayload->previewText.value;
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-    char *text = field->text[g_languageIndex];
+    char *text = field->strings[g_languageIndex];
 #else
-    char *text = *field->text;
+    char *text = *field->strings;
 #endif
 
     Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 2), PREVIEW_VALUE_FORMAT, value);
@@ -1106,16 +1106,16 @@ Pickup_ClassifyMenuCode
  * characters of the line, modifying the string in place.
  * @hazard g_controllerPakSnapshotPayload MUST be loaded.
  */
-s32 Timer_FormatPreviewDottedTriple(struct Field *field) {
+s32 Timer_FormatPreviewDottedTriple(struct MenuBuildEntry *field) {
     s32 x = g_controllerPakSnapshotPayload->preview.x;
     s32 y = g_controllerPakSnapshotPayload->preview.y;
     s32 z = g_controllerPakSnapshotPayload->preview.z;
     char *text =
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        field->text[g_languageIndex];
+        field->strings[g_languageIndex];
 #else
-        *field->text;
+        *field->strings;
 #endif
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)

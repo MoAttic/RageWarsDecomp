@@ -372,7 +372,7 @@ s32 CMenuProfile_UpdateGameSpeedLabel(Shared_DebugWidget *widget) {
     return 0;
 }
 
-struct Field;
+struct MenuBuildEntry;
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 #if defined(VERSION_EU_X)
@@ -391,39 +391,39 @@ struct Field;
  * selection index 1 to 3 picks a choice label and any other index the default, and the quantity is formatted into
  * the last two characters of that shared text.
  */
-s32 CMenuProfile_FormatProfileQuantityLabel(struct Field *field, MenuBuildState *holder) {
+s32 CMenuProfile_FormatProfileQuantityLabel(struct MenuBuildEntry *field, MenuBuildState *holder) {
     s32 value = holder->player->profile5D8->quantity;
     char *text;
 
     if (value == 0) {
-        field->text = g_profileQuantityZeroLabels;
+        field->table = g_profileQuantityZeroLabels;
     } else if (value == 10) {
-        field->text = g_profileHandicapMaxLabels;
+        field->table = g_profileHandicapMaxLabels;
     } else {
         switch (holder->input->port) {
         case 0:
         default:
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-            field->text = PROFILE_QUANTITY_DEFAULT_LABELS_EU;
+            field->table = PROFILE_QUANTITY_DEFAULT_LABELS_EU;
 #else
-            field->text = g_profileQuantityDefaultLabels;
+            field->table = g_profileQuantityDefaultLabels;
 #endif
             break;
         case 1:
-            field->text = g_profileQuantityChoiceLabels[0];
+            field->table = g_profileQuantityChoiceLabels[0];
             break;
         case 2:
-            field->text = g_profileQuantityChoiceLabels[1];
+            field->table = g_profileQuantityChoiceLabels[1];
             break;
         case 3:
-            field->text = g_profileQuantityChoiceLabels[2];
+            field->table = g_profileQuantityChoiceLabels[2];
             break;
         }
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        text = field->text[g_languageIndex];
+        text = field->strings[g_languageIndex];
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 2), g_profileAlternateQuantityFormat, value);
 #else
-        text = *field->text;
+        text = *field->strings;
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 2), g_profileQuantityFormat, value);
 #endif
     }

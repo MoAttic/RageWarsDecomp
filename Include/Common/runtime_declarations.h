@@ -165,7 +165,6 @@ struct Shared_PosePartTable;
 struct Shared_PoseWorld;
 struct StateEntry;
 struct StateFlags;
-struct TextBoundsText;
 extern s32 g_hudLivesMoverScript[];
 
 extern char g_systemBootMarker[16]; /* Boot-preserved byte range, distinct from the 15-byte marker text. */
@@ -2562,9 +2561,6 @@ typedef struct TargetSelectionObj TargetSelectionObj;
 
 struct TextBoundsData;
 
-struct TextBoundsDescriptor;
-typedef struct TextBoundsDescriptor TextBoundsDescriptor;
-
 struct TextBoundsFont;
 
 struct CItemInfo_t;
@@ -2572,9 +2568,6 @@ typedef struct CItemInfo_t CItemInfo;
 
 struct TextBoundsBox;
 
-
-struct TextBoundsText;
-typedef struct TextBoundsText TextBoundsText;
 
 struct TimerFrontendUpdateImageReleaseTimers;
 
@@ -3558,14 +3551,6 @@ struct TargetSelectionObj {
     s32 status;
 };
 struct TextBoundsData;
-struct TextBoundsDescriptor;
-/**
- * @behavior Text descriptor view that exposes the list context key pointer at offset 0x44.
- */
-struct TextBoundsDescriptor {
-    char pad0[0x44];
-    s8 * listContextKey;
-};
 struct TextBoundsFont;
 struct CItemInfo_t;
 /**
@@ -3583,30 +3568,6 @@ struct CItemInfo_t {
     s32 m_Bottom; /* 0x20 */
 };
 struct TextBoundsBox;
-struct TextBoundsText;
-/**
- * @behavior Handler table of a text item that exposes the draw callback at offset 0x14.
- */
-struct TextBoundsHandlers {
-    char pad0[0x14];
-    void (*draw)(struct TextBoundsText *, CItemInfo *, CItemInfo *, void *);
-};
-/**
- * @behavior Text item whose value, mode, flags, screen position, string pointer, handlers, spacing and descriptor are used to measure its bounds.
- */
-struct TextBoundsText {
-    s32 value;
-    s16 mode;
-    s32 flags;
-    s16 x; /* 0x0C */
-    s16 y; /* 0x0E */
-    s32 unusedAfterPosition;
-    void *text;
-    struct TextBoundsHandlers *handlers;
-    s32 spacing;
-    s32 unusedAfterSpacing;
-    struct TextBoundsDescriptor *descriptor; /* 0x24 */
-};
 struct VoicePitchChannelContext;
 struct ViewChannelUpdateVoicePitch;
 struct VoiceChannelUpdateVoicePan;

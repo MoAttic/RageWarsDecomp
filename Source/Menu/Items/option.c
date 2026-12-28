@@ -12,16 +12,16 @@
  * g_menuOptionInvincibilityEnabledText when bit 0x1 of g_gameSettingsOptionFlags is set, else at
  * g_menuOptionInvincibilityDisabledText.
  */
-s32 Option_UpdateOptionInvincibilityItem(TextBoundsText *optionItem) {
+s32 Option_UpdateOptionInvincibilityItem(MenuBuildEntry *optionItem) {
     if (g_menuOptionAvailabilityFlags & 1) {
         optionItem->flags |= 0x01000000;
     } else {
         optionItem->flags &= 0xFEFFFFFF;
     }
     if (g_gameSettingsOptionFlags & 1) {
-        optionItem->text = &g_menuOptionInvincibilityEnabledText;
+        optionItem->table = &g_menuOptionInvincibilityEnabledText;
     } else {
-        optionItem->text = &g_menuOptionInvincibilityDisabledText;
+        optionItem->table = &g_menuOptionInvincibilityDisabledText;
     }
     return 0;
 }
@@ -48,9 +48,9 @@ s32 Option_ToggleOptionInfiniteLives(void) {
  * g_menuOptionInfiniteLivesEnabledText when bit 0x2 of g_gameSettingsOptionFlags is set, else at
  * g_menuOptionInfiniteLivesDisabledText.
  */
-s32 Option_UpdateOptionInfiniteLivesItem(TextBoundsText *item) {
+s32 Option_UpdateOptionInfiniteLivesItem(MenuBuildEntry *item) {
     if (g_menuOptionAvailabilityFlags & 2) item->flags |= 0x01000000; else item->flags &= 0xFEFFFFFF;
-    if (g_gameSettingsOptionFlags & 2) item->text = &g_menuOptionInfiniteLivesEnabledText; else item->text = &g_menuOptionInfiniteLivesDisabledText;
+    if (g_gameSettingsOptionFlags & 2) item->table = &g_menuOptionInfiniteLivesEnabledText; else item->table = &g_menuOptionInfiniteLivesDisabledText;
     return 0;
 }
 #endif
@@ -68,16 +68,16 @@ s32 Option_UpdateOptionInfiniteLivesItem(TextBoundsText *item) {
  * g_menuOptionInfiniteLivesDisabledText.
  * @note Built only for US rev 1, in place of Option_UpdateOptionInfiniteLivesItem, and does the same work.
  */
-s32 Option_RefreshOptionInfiniteLivesItem(struct MenuOptionLabel *optionItem) {
+s32 Option_RefreshOptionInfiniteLivesItem(struct MenuBuildEntry *optionItem) {
     if (g_menuOptionAvailabilityFlags & 2) {
         optionItem->flags |= 0x01000000;
     } else {
         optionItem->flags &= 0xFEFFFFFF;
     }
     if (g_gameSettingsOptionFlags & 2) {
-        optionItem->text = &g_menuOptionInfiniteLivesEnabledText;
+        optionItem->table = &g_menuOptionInfiniteLivesEnabledText;
     } else {
-        optionItem->text = &g_menuOptionInfiniteLivesDisabledText;
+        optionItem->table = &g_menuOptionInfiniteLivesDisabledText;
     }
     return 0;
 }

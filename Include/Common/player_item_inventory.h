@@ -6,8 +6,6 @@
 #include "Frontend/player_menu_records.h"
 typedef struct Flagged Flagged;
 
-struct HolderMultiIsPlayerItemAvailable;
-
 struct Flagged;
 /**
  * The third entry of a built menu, counted from its first entry.
@@ -26,14 +24,6 @@ struct Flagged {
     u32 flags;
 };
 struct Flagged;
-struct MultiplayerAvailabilityItem;
-
-struct ControllerPakDialogContext;
-
-struct ControllerPakDialogContext;
-
-struct MultiplayerAvailabilityItem;
-
 extern const f32 g_playerItemAlphaScale[2];
 extern const f32 g_playerItemDisabledAlphaScale;
 

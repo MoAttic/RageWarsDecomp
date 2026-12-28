@@ -21,40 +21,6 @@ struct TextLayerMetrics;
 struct MenuCharacterPreviewState;
 typedef struct MenuCharacterPreviewState MenuCharacterPreviewState;
 
-struct LayeredText;
-typedef struct LayeredText LayeredText;
-
-struct LayeredText;
-/**
- * A menu entry as the text formatting callbacks read it.
- * @behavior Text callbacks MUST format into or repoint the message list of this entry.
- */
-struct LayeredText {
-    /** Index of the entry the text belongs to. @behavior Selection tests MUST compare it. */
-    int value;
-    /** Entry type. @behavior Drawing MUST treat type 3 as never highlighted. */
-    short mode;
-    /** Draw, alignment and style flags. @behavior Drawing MUST choose font and colour from them. */
-    int flags;
-    /** Horizontal position. @behavior Text callbacks MUST NOT change it. */
-    s16 x;
-    /** Vertical position. @behavior Text callbacks MUST NOT change it. */
-    s16 y;
-    /** Red, green, blue and alpha. @behavior Text callbacks MUST NOT change them. */
-    u8 color[4];
-    /** One message per language. @behavior Callbacks MUST edit or repoint the message of the current language. */
-    char **text;
-    /** Item definition of the entry. @behavior Text callbacks MUST NOT change it. */
-    struct MenuBuildItem *definition;
-    /** Selection value of the entry. @behavior Callbacks MAY keep their phase in it. */
-    int spacing;
-    /** Private block of the entry. @behavior Text callbacks MUST NOT change it. */
-    u8 *extra;
-    /** Menu that owns the entry. @behavior Text callbacks MUST NOT change it. */
-    struct MenuBuildState *menu;
-};
-
-
 struct CMenu_t;
 struct TablePakUpdateDialogList;
 struct CMenuFontInfo_t;

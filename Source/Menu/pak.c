@@ -43,7 +43,7 @@ float g_menuTextDefaultScale = 1.0f;
  * set selects style 0.
  * @behavior Reads only the item flags and MENU_LANGUAGE.
  */
-static __inline__ TextBoundsFont *textBoundsFont_menuMeasuremenutext(TextBoundsText *text) {
+static __inline__ TextBoundsFont *textBoundsFont_menuMeasuremenutext(MenuBuildEntry *text) {
     s32 style = 0;
     switch ((u32)text->flags & 0x3FE0) {
     case 32: style = 0; break;
@@ -81,8 +81,8 @@ static __inline__ TextBoundsFont *textBoundsFont_menuMeasuremenutext(TextBoundsT
  * @hazard If an image resource cannot be loaded, the image width and height keep whatever the metrics held on
  * entry.
  */
-void Menu_MeasureMenuText(TextBoundsText *text, CItemInfo *metrics) {
-    TextBoundsText part;
+void Menu_MeasureMenuText(MenuBuildEntry *text, CItemInfo *metrics) {
+    MenuBuildEntry part;
     CItemInfo first, second, third;
     GameplayCamera *data;
     TextBoundsFont *font;
@@ -91,27 +91,27 @@ void Menu_MeasureMenuText(TextBoundsText *text, CItemInfo *metrics) {
     s32 count, width;
     f32 size, w, boxW, boxH, sx, sy, x, y;
 
-    data = Menu_GetListContext(text->descriptor->listContextKey);
+    data = Menu_GetListContext((s8 *)text->menu->owner);
     metrics->m_ScaleY = g_menuTextDefaultScale;
     metrics->m_ScaleX = g_menuTextDefaultScale;
-    switch (text->mode) {
+    switch (text->type) {
     case 0:
     case 5:
         font = textBoundsFont_menuMeasuremenutext(text);
         if (font->kind == 0) {
             size = font->width;
-            if (text->mode == 5) {
+            if (text->type == 5) {
                 string = Menu_GetDynamicItemText(text);
             } else {
-                string = ((u8 **)text->text)[MENU_LANGUAGE];
+                string = text->strings[MENU_LANGUAGE];
             }
             w = Menu_MeasureLine(string, size, size);
         } else {
             count = 0;
-            if (text->mode == 5) {
+            if (text->type == 5) {
                 string = Menu_GetDynamicItemText(text);
             } else {
-                string = ((u8 **)text->text)[MENU_LANGUAGE];
+                string = text->strings[MENU_LANGUAGE];
             }
             while (string != 0 && *string != 0 && *string != '\n') {
                 string++;
@@ -140,7 +140,7 @@ void Menu_MeasureMenuText(TextBoundsText *text, CItemInfo *metrics) {
             metrics->width = 284;
             metrics->height = 222;
         } else {
-            OnScreen_GetImageDimensions((s32)text->text, 0, &metrics->width, &metrics->height);
+            OnScreen_GetImageDimensions(text->resource, 0, &metrics->width, &metrics->height);
         }
         if ((text->flags & 0x10000000) && (boxW = metrics->width) != 0.0f && (boxH = metrics->height) != 0.0f) {
             sx = data->viewWidth / boxW;
@@ -155,17 +155,17 @@ void Menu_MeasureMenuText(TextBoundsText *text, CItemInfo *metrics) {
     case 2:
         first = *metrics;
         part = *text;
-        part.mode = 0;
+        part.type = 0;
         Menu_MeasureMenuText(&part, &first);
         second = *metrics;
         part = *text;
-        part.mode = 1;
-        part.text = 0;
+        part.type = 1;
+        part.resource = 0;
         Menu_MeasureMenuText(&part, &second);
         third = *metrics;
         part = *text;
-        part.mode = 1;
-        part.text = 0;
+        part.type = 1;
+        part.resource = 0;
         Menu_MeasureMenuText(&part, &third);
         width = second.width + third.width;
         if (width < first.width) {
@@ -175,7 +175,7 @@ void Menu_MeasureMenuText(TextBoundsText *text, CItemInfo *metrics) {
         metrics->height = first.height + second.height + (third.height - second.height) / 2;
         break;
     case 3:
-        box = text->text;
+        box = text->table;
         metrics->width = box->width * data->viewWidth / g_hudReferenceViewportWidth;
         metrics->height = box->height * data->viewHeight / g_hudReferenceViewportHeight;
         break;
@@ -268,8 +268,8 @@ void Menu_DrawStyledMenuText(MenuBuildEntry *option, MenuBuildEntry *entry, s32 
         if (menu->shadowSuppressed != 0) {
             menu->shadowEnabled = 0;
         }
-        Menu_DrawMenuPanel(menu, (TextBoundsText *)option, 1);
-        Menu_DrawMenuPanel(menu, (TextBoundsText *)option, 0);
+        Menu_DrawMenuPanel(menu, option, 1);
+        Menu_DrawMenuPanel(menu, option, 0);
         shadowOffset = 0;
     }
     if (menu->shadowEnabled == 0) {
@@ -371,7 +371,7 @@ void Menu_DrawStyledMenuText(MenuBuildEntry *option, MenuBuildEntry *entry, s32 
  * @note The sprite alpha (fade * alpha * g_menuSpriteAlphaScale) is applied only when the render state changes to
  * 3, so consecutive sprites reuse the first item's alpha.
  */
-void Menu_DrawMenuOptionSprite(MenuOption *option, MenuOptionBox *box, s32 dir, MenuBuildState *fadeState) {
+void Menu_DrawMenuOptionSprite(MenuBuildEntry *option, MenuOptionBox *box, s32 dir, MenuBuildState *fadeState) {
     s32 boxAlpha;
     f32 right;
     f32 bottom;
@@ -430,25 +430,25 @@ const float k_menuDrawMenuOptionSpriteByteMax[1] = {
  * in, draws the second on the same line at value / 256 of the image width from the start, then draws the label
  * text (the current language on European builds). Writes the display list and moves position.
  */
-void Menu_DrawLayeredMenuText(LayeredText *source, MenuOptionBox *position, MenuOptionBox *bounds, int flags) {
-    LayeredText current;
+void Menu_DrawLayeredMenuText(MenuBuildEntry *source, MenuOptionBox *position, MenuOptionBox *bounds, int flags) {
+    MenuBuildEntry current;
     TextLayerMetrics first, second, third;
     int center;
-    LayeredText *draw;
+    MenuBuildEntry *draw;
     center = (bounds->left + bounds->right) / 2;
     current = *source;
-    current.mode = 0;
+    current.type = 0;
     Menu_MeasureMenuText(&current, &first);
     current = *source;
-    current.mode = 1;
-    current.text = 0;
+    current.type = 1;
+    current.resource = 0;
     Menu_MeasureMenuText(&current, &second);
     current = *source;
-    current.mode = 1;
-    current.text = 0;
+    current.type = 1;
+    current.resource = 0;
     Menu_MeasureMenuText(&current, &third);
     current = *source;
-    current.text = 0;
+    current.resource = 0;
     position->top += first.height;
     if (source->flags & 1) {
         position->left = center - (second.width + third.width) / 2;
@@ -456,8 +456,8 @@ void Menu_DrawLayeredMenuText(LayeredText *source, MenuOptionBox *position, Menu
     position->left += third.width / 2;
     Menu_DrawMenuOptionSprite(&current, position, bounds, flags);
     current = *source;
-    current.text = 0;
-    position->left += (source->spacing * second.width) / 256 - third.width / 2;
+    current.resource = 0;
+    position->left += (source->selection * second.width) / 256 - third.width / 2;
     position->top += second.height / 2 - third.height / 2;
     Menu_DrawMenuOptionSprite(&current, position, bounds, flags);
     current = *source;
@@ -465,7 +465,7 @@ void Menu_DrawLayeredMenuText(LayeredText *source, MenuOptionBox *position, Menu
         position->left = center - first.width / 2;
     }
     draw = &current;
-    Menu_DrawStyledMenuText(draw, position, bounds, flags, RW_LOCALIZED_TEXT(*draw->text, draw->text, draw->text, g_languageIndex), 0);
+    Menu_DrawStyledMenuText(draw, position, bounds, flags, RW_LOCALIZED_TEXT(*draw->strings, draw->strings, draw->strings, g_languageIndex), 0);
 }
 #endif
 
@@ -481,25 +481,25 @@ void Menu_DrawLayeredMenuText(LayeredText *source, MenuOptionBox *position, Menu
  * in, draws the second on the same line at value / 256 of the image width from the start, then draws the label
  * text (the current language on European builds). Writes the display list and moves position.
  */
-void Menu_DrawLayeredMenuText(LayeredText *source, MenuOptionBox *position, MenuOptionBox *bounds, int flags) {
-    LayeredText current;
+void Menu_DrawLayeredMenuText(MenuBuildEntry *source, MenuOptionBox *position, MenuOptionBox *bounds, int flags) {
+    MenuBuildEntry current;
     TextLayerMetrics first, second, third;
     int center;
-    LayeredText *draw;
+    MenuBuildEntry *draw;
     center = (bounds->left + bounds->right) / 2;
     current = *source;
-    current.mode = 0;
+    current.type = 0;
     Menu_MeasureMenuText(&current, &first);
     current = *source;
-    current.mode = 1;
-    current.text = 0;
+    current.type = 1;
+    current.resource = 0;
     Menu_MeasureMenuText(&current, &second);
     current = *source;
-    current.mode = 1;
-    current.text = 0;
+    current.type = 1;
+    current.resource = 0;
     Menu_MeasureMenuText(&current, &third);
     current = *source;
-    current.text = 0;
+    current.resource = 0;
     position->top += first.height;
     if (source->flags & 1) {
         position->left = center - (second.width + third.width) / 2;
@@ -507,8 +507,8 @@ void Menu_DrawLayeredMenuText(LayeredText *source, MenuOptionBox *position, Menu
     position->left += third.width / 2;
     Menu_DrawMenuOptionSprite(&current, position, bounds, flags);
     current = *source;
-    current.text = 0;
-    position->left += (source->spacing * second.width) / 256 - third.width / 2;
+    current.resource = 0;
+    position->left += (source->selection * second.width) / 256 - third.width / 2;
     position->top += second.height / 2 - third.height / 2;
     Menu_DrawMenuOptionSprite(&current, position, bounds, flags);
     current = *source;
@@ -516,7 +516,7 @@ void Menu_DrawLayeredMenuText(LayeredText *source, MenuOptionBox *position, Menu
         position->left = center - first.width / 2;
     }
     draw = &current;
-    Menu_DrawStyledMenuText(draw, position, bounds, flags, RW_LOCALIZED_TEXT(*draw->text, draw->text, draw->text, g_languageIndex), 0);
+    Menu_DrawStyledMenuText(draw, position, bounds, flags, RW_LOCALIZED_TEXT(*draw->strings, draw->strings, draw->strings, g_languageIndex), 0);
 }
 #endif
 
@@ -980,7 +980,7 @@ s32 Menu_UpdateMenuEntries(MenuBuildState *menu, void *context) {
 void Menu_DrawMenuEntries(struct MenuBuildState *menu, s8 *member) {
     CItemInfo bounds, metrics, placed;
     GameplayCamera *data;
-    TextBoundsText *entry;
+    MenuBuildEntry *entry;
     s32 i;
     f32 centerX, centerY, top, bottom, alpha;
 
@@ -996,7 +996,7 @@ void Menu_DrawMenuEntries(struct MenuBuildState *menu, s8 *member) {
     metrics.m_Top = 0;
     metrics.m_Bottom = 0;
     for (i = 0; i < menu->count; i++) {
-        entry = (TextBoundsText *)&menu->entries[i];
+        entry = &menu->entries[i];
         if (entry->flags & 0x800000) {
             if (entry->flags & 0x20000000) {
                 metrics.left = 1024;
@@ -1033,7 +1033,7 @@ void Menu_DrawMenuEntries(struct MenuBuildState *menu, s8 *member) {
     metrics.m_Bottom = 0;
     g_multiplayerItemRenderState = -1;
     for (i = 0; i < menu->count; i++) {
-        entry = (TextBoundsText *)&menu->entries[i];
+        entry = &menu->entries[i];
         if (entry->flags & 0x800000) {
             metrics.entryIndex = i;
             if (entry->flags & 0x20000000) {
@@ -1067,7 +1067,7 @@ void Menu_DrawMenuEntries(struct MenuBuildState *menu, s8 *member) {
                 placed.left = placed.right - metrics.width;
             }
             if (entry->flags & 0x800000) {
-                if (menu->selected == i && entry->mode != 3 && !(entry->flags & 8)) {
+                if (menu->selected == i && entry->type != 3 && !(entry->flags & 8)) {
                     top = placed.m_Top;
                     bottom = placed.m_Bottom;
                     /* Preserve the highlight extent calculation and its float rounding. */
@@ -1082,7 +1082,7 @@ void Menu_DrawMenuEntries(struct MenuBuildState *menu, s8 *member) {
                     }
                     g_multiplayerItemRenderState = -1;
                 }
-                entry->handlers->draw(entry, &placed, &bounds, menu);
+                ((void (*)(MenuBuildEntry *, CItemInfo *, CItemInfo *, MenuBuildState *))entry->definition->resourceCallback)(entry, &placed, &bounds, menu);
             }
         }
     }
@@ -1094,7 +1094,7 @@ void Menu_DrawMenuEntries(struct MenuBuildState *menu, s8 *member) {
  * @return Pointer to g_menuFontStyles entry 0 to 8; no bit or more than one style bit selects entry 0.
  * @behavior Reads only the item flags.
  */
-static __inline__ TextBoundsFont *textBoundsFont_pakMenuEntries(TextBoundsText *text) {
+static __inline__ TextBoundsFont *textBoundsFont_pakMenuEntries(MenuBuildEntry *text) {
     s32 style = 0;
     switch ((u32)text->flags & 0x3FE0) {
     case 32: style = 0; break;
@@ -1122,7 +1122,7 @@ static __inline__ TextBoundsFont *textBoundsFont_pakMenuEntries(TextBoundsText *
  * as the reference viewport, centred on the view plus menu->x, with a height of about 21.6 percent of the viewport
  * less 13 pixels (9 below 223 lines) and alpha menu->openA * 192. Writes the display list.
  */
-void Menu_DrawMenuPanel(MenuBuildState *menu, TextBoundsText *text, s32 relative) {
+void Menu_DrawMenuPanel(MenuBuildState *menu, MenuBuildEntry *text, s32 relative) {
     GameplayCamera *data = (GameplayCamera *)menu->context;
     TextBoundsFont *font = textBoundsFont_pakMenuEntries(text);
     CItemInfo panel;
@@ -1142,7 +1142,7 @@ void Menu_DrawMenuPanel(MenuBuildState *menu, TextBoundsText *text, s32 relative
     bounds.m_Top = 0;
     bounds.m_Bottom = 0;
     for (i = 0; i < menu->count; i++) {
-        Menu_MeasureMenuText((TextBoundsText *)&menu->entries[i], &bounds);
+        Menu_MeasureMenuText(&menu->entries[i], &bounds);
         panel.left = panel.left < bounds.left ? panel.left : bounds.left;
         panel.right = panel.right > bounds.right ? panel.right : bounds.right;
         panel.m_Top = panel.m_Top < bounds.m_Top ? panel.m_Top : bounds.m_Top;
@@ -1242,19 +1242,19 @@ void *Menu_CreateMenuFromParameters(struct MessageList *owner, MenuBuildState *s
  * @behavior Uses the run-time text for mode 5, otherwise the stored text (the current language entry on European
  * builds). Changes nothing itself.
  */
-int Menu_CountLineChars(LayeredText *item) {
+int Menu_CountLineChars(MenuBuildEntry *item) {
     u8 *p;
     int len;
 
     len = 0;
-    if (item->mode == 5) {
+    if (item->type == 5) {
         p = Menu_GetDynamicItemText(item);
     } else {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-p = item->text[g_languageIndex];
+p = item->strings[g_languageIndex];
 #else
-p = *item->text;
+p = *item->strings;
 #endif
 
     }
@@ -1274,12 +1274,12 @@ p = *item->text;
  * @behavior Draws the label (the current language entry on European builds, otherwise the first) with
  * Menu_DrawStyledMenuText.
  */
-void Menu_DrawMenuItemLabel(struct Field *object, s32 second, s32 third, s32 fourth) {
+void Menu_DrawMenuItemLabel(struct MenuBuildEntry *object, s32 second, s32 third, s32 fourth) {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-Menu_DrawStyledMenuText(object, second, third, fourth, object->text[g_languageIndex], 0);
+Menu_DrawStyledMenuText(object, second, third, fourth, object->strings[g_languageIndex], 0);
 #else
-Menu_DrawStyledMenuText(object, second, third, fourth, *object->text, 0);
+Menu_DrawStyledMenuText(object, second, third, fourth, *object->strings, 0);
 #endif
 
 }
@@ -1293,12 +1293,12 @@ Menu_DrawStyledMenuText(object, second, third, fourth, *object->text, 0);
  * @behavior Draws the text (the current language entry on European builds, otherwise the first) with
  * Menu_DrawStyledMenuText.
  */
-void Menu_DrawLocalizedMenuItemText(struct Field *object, s32 second, s32 third, s32 fourth) {
+void Menu_DrawLocalizedMenuItemText(struct MenuBuildEntry *object, s32 second, s32 third, s32 fourth) {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-Menu_DrawStyledMenuText(object, second, third, fourth, object->text[g_languageIndex], 0);
+Menu_DrawStyledMenuText(object, second, third, fourth, object->strings[g_languageIndex], 0);
 #else
-Menu_DrawStyledMenuText(object, second, third, fourth, *object->text, 0);
+Menu_DrawStyledMenuText(object, second, third, fourth, *object->strings, 0);
 #endif
 
 }
@@ -1327,7 +1327,7 @@ void Menu_DrawMenuCharacter(struct ObjectPakDrawMenuCharacter *object, s32 secon
  * @param fourth Menu block used as the style panel.
  * @behavior Fetches the item's run-time text and draws it with Menu_DrawStyledMenuText in forced tile mode 6.
  */
-void Menu_DrawDynamicMenuText(LayeredText *object, s32 second, s32 third, s32 fourth) {
+void Menu_DrawDynamicMenuText(MenuBuildEntry *object, s32 second, s32 third, s32 fourth) {
 #if defined(VERSION_DE)
     Menu_DrawStyledMenuText(object, second, third, fourth, Menu_GetDynamicItemText(object), 1);
 #else

@@ -8,12 +8,12 @@ extern int g_modelEditorApplyToAllRecords;
 #include "Common/shared_gameslot.h"
 #include "Menu/optioneditstate.h"
 #include "Multi/setup_setupnamespinner.h"
-struct Field;
+struct MenuBuildEntry;
 struct MenuBuildState;
 
 
 struct PlayerOptionsEntry;
-extern s32 Pak_FormatSoundEffectsVolume(struct Field *field);
+extern s32 Pak_FormatSoundEffectsVolume(struct MenuBuildEntry *field);
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 #else

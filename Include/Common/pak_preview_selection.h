@@ -24,7 +24,7 @@ struct MenuBuildState;
 
 
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
-s32 Timer_UpdateOwnerChannelLabel(struct LayeredText *field, struct MenuBuildState *holder);
+s32 Timer_UpdateOwnerChannelLabel(struct MenuBuildEntry *field, struct MenuBuildState *holder);
 #endif
 
 extern s32 Control_PeekPakChange(s32);

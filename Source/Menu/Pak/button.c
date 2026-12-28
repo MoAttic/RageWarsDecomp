@@ -42,7 +42,7 @@ static inline char *Button_StepNumberField_button(u8 *text, s32 textLength) {
  * zero label. Otherwise it selects the step label and formats the number over the last four characters of that
  * shared text.
  */
-s32 Pak_FormatPackedButtonOption(LayeredText *item) {
+s32 Pak_FormatPackedButtonOption(MenuBuildEntry *item) {
     u32 code;
     u8 *text;
     s32 length;
@@ -52,17 +52,17 @@ s32 Pak_FormatPackedButtonOption(LayeredText *item) {
     Cache_SetResourceActivityState((u32)Cache_GetResourceActivityState() + 2U);
     if (code == 0) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        item->text = g_packedButtonOptionZeroTextTableEu;
+        item->table = g_packedButtonOptionZeroTextTableEu;
 #else
-        item->text = &g_packedButtonOptionZeroText;
+        item->table = &g_packedButtonOptionZeroText;
 #endif
     } else {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        item->text = g_packedButtonOptionStepTextTableEu;
-        text = item->text[game->language];
+        item->table = g_packedButtonOptionStepTextTableEu;
+        text = item->strings[game->language];
 #else
-        item->text = &g_packedButtonOptionStepText;
-        text = *item->text;
+        item->table = &g_packedButtonOptionStepText;
+        text = *item->strings;
 #endif
         length = Menu_CountLineChars(item);
         Defs_FormatIntegerValue((char *)text + (length - 4), g_playerMenuStepFormatGerman, code);

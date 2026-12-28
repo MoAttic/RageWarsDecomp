@@ -5,8 +5,8 @@
 
 extern void Menu_InitMenuMessageList(void *object);
 extern void Menu_UpdateDialogList(MessageList *list);
-struct MenuOption;
+struct MenuBuildEntry;
 struct MenuOptionBox;
 struct MenuBuildState;
-extern void Menu_DrawMenuOptionSprite(struct MenuOption *option, struct MenuOptionBox *box, s32 dir, struct MenuBuildState *fadeState);
+extern void Menu_DrawMenuOptionSprite(struct MenuBuildEntry *option, struct MenuOptionBox *box, s32 dir, struct MenuBuildState *fadeState);
 #endif

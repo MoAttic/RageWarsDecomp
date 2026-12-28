@@ -201,7 +201,7 @@ s32 Pak_AdjustModelField(MenuBuildEntry *label, MenuBuildState *menu, s32 third,
                     break;
                 }
                 text = *(char **)label->table;
-                length=Menu_CountLineChars((struct LayeredText *)label);
+                length=Menu_CountLineChars((struct MenuBuildEntry *)label);
                 length-=6;
                 Libc_FormatString(text + length, &g_menuScaledLabelValueFormat, (s32) ((f32) fieldValue / displayDivisor));
                 if (g_modelEditorApplyToAllRecords != 0) {
@@ -889,32 +889,32 @@ s32 Pak_AdjustSpeechVolume(void *first, void *second) {
  * @param field Label field to update.
  * @return 0 always.
  */
-s32 Pak_UpdateSpeechVolumeLabel(LayeredText *field) {
+s32 Pak_UpdateSpeechVolumeLabel(MenuBuildEntry *field) {
     s32 step = (VOLUME_BYTE - 128) / 8;
     char *text;
 
     if (step == 0) {
-        field->text = &g_speechVolumeNeutralLabel;
+        field->table = &g_speechVolumeNeutralLabel;
     } else if (step == 15) {
-        field->text = &g_speechVolumeMaximumLabel;
+        field->table = &g_speechVolumeMaximumLabel;
     } else if (step == -16) {
-        field->text = &g_speechVolumeMinimumLabel;
+        field->table = &g_speechVolumeMinimumLabel;
     } else if (step > 0) {
-        field->text = (u8 **)&g_speechVolumeText;
+        field->table = &g_speechVolumeText;
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        text = field->text[g_gameSettings.language];
+        text = field->strings[g_gameSettings.language];
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_volumePositiveStepFormat, step);
 #else
-        text = *field->text;
+        text = *field->strings;
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_volumePositiveStepPaddedFormat, step);
 #endif
     } else {
-        field->text = (u8 **)&g_speechVolumeText;
+        field->table = &g_speechVolumeText;
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        text = field->text[g_gameSettings.language];
+        text = field->strings[g_gameSettings.language];
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_volumeNegativeStepFormat, step);
 #else
-        text = *field->text;
+        text = *field->strings;
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_volumeNegativeStepPaddedFormat, step);
 #endif
     }
@@ -967,46 +967,46 @@ s32 Pak_AdjustMusicVolume(void *entry, void *menu) {
  * @param field Label field to update.
  * @return 0 always.
  */
-s32 Pak_UpdateMusicVolumeLabel(LayeredText *field) {
+s32 Pak_UpdateMusicVolumeLabel(MenuBuildEntry *field) {
     s32 step = (VOLUME_BYTE - 128) / 8;
     char *text;
 
     if (step == 0) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        field->text = g_volumeZeroNeutralLabels;
+        field->table = g_volumeZeroNeutralLabels;
 #else
-        field->text = &g_volumeZeroNeutralLabelFixed;
+        field->table = &g_volumeZeroNeutralLabelFixed;
 #endif
     } else if (step == 15) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        field->text = g_volumeZeroMaximumLabels;
+        field->table = g_volumeZeroMaximumLabels;
 #else
-        field->text = &g_volumeZeroMaximumLabelFixed;
+        field->table = &g_volumeZeroMaximumLabelFixed;
 #endif
     } else if (step == -16) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        field->text = g_volumeZeroMinimumLabels;
+        field->table = g_volumeZeroMinimumLabels;
 #else
-        field->text = &g_volumeZeroMinimumLabelFixed;
+        field->table = &g_volumeZeroMinimumLabelFixed;
 #endif
     } else if (step > 0) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        field->text = g_volumeZeroValueLabels;
-        text = field->text[g_gameSettings.language];
+        field->table = g_volumeZeroValueLabels;
+        text = field->strings[g_gameSettings.language];
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_volumePositiveStepFormat, step);
 #else
-        field->text = (u8 **)&g_volumeZeroValueLabelFixed;
-        text = *field->text;
+        field->table = &g_volumeZeroValueLabelFixed;
+        text = *field->strings;
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_volumePositiveStepPaddedFormat, step);
 #endif
     } else {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        field->text = g_volumeZeroValueLabels;
-        text = field->text[g_gameSettings.language];
+        field->table = g_volumeZeroValueLabels;
+        text = field->strings[g_gameSettings.language];
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_volumeNegativeStepFormat, step);
 #else
-        field->text = (u8 **)&g_volumeZeroValueLabelFixed;
-        text = *field->text;
+        field->table = &g_volumeZeroValueLabelFixed;
+        text = *field->strings;
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_volumeNegativeStepPaddedFormat, step);
 #endif
     }
@@ -1054,23 +1054,23 @@ s32 Pak_AdjustSoundEffectsVolume(void *first, void *second) {
  * @param field Label field to update.
  * @return 0 always.
  */
-s32 Pak_FormatSoundEffectsVolume(struct Field *field) {
+s32 Pak_FormatSoundEffectsVolume(struct MenuBuildEntry *field) {
     s32 step = (g_gameSettings.volume[1] - 128) / 8;
     char *text;
 
     if (step == 0) {
-        field->text = g_soundEffectsVolumeNeutralLabel;
+        field->table = g_soundEffectsVolumeNeutralLabel;
     } else if (step == 15) {
-        field->text = g_soundEffectsVolumeMaximumLabel;
+        field->table = g_soundEffectsVolumeMaximumLabel;
     } else if (step == -16) {
-        field->text = g_soundEffectsVolumeMinimumLabel;
+        field->table = g_soundEffectsVolumeMinimumLabel;
     } else if (step > 0) {
-        field->text = g_sfxVolumeText;
-        text = field->text[g_gameSettings.language];
+        field->table = g_sfxVolumeText;
+        text = field->strings[g_gameSettings.language];
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_volumePositiveStepFormat, step);
     } else {
-        field->text = g_sfxVolumeText;
-        text = field->text[g_gameSettings.language];
+        field->table = g_sfxVolumeText;
+        text = field->strings[g_gameSettings.language];
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_volumeNegativeStepFormat, step);
     }
     return 0;
@@ -1086,23 +1086,23 @@ s32 Pak_FormatSoundEffectsVolume(struct Field *field) {
  * @param field Label field to update.
  * @return 0 always.
  */
-s32 Pak_FormatSoundEffectsVolume(struct Field *field) {
+s32 Pak_FormatSoundEffectsVolume(struct MenuBuildEntry *field) {
     s32 step = (g_gameSettings.volume[1] - 128) / 8;
     char *text;
 
     if (step == 0) {
-        field->text = &g_soundEffectsVolumeNeutralLabel;
+        field->table = &g_soundEffectsVolumeNeutralLabel;
     } else if (step == 15) {
-        field->text = &g_soundEffectsVolumeMaximumLabel;
+        field->table = &g_soundEffectsVolumeMaximumLabel;
     } else if (step == -16) {
-        field->text = &g_soundEffectsVolumeMinimumLabel;
+        field->table = &g_soundEffectsVolumeMinimumLabel;
     } else if (step > 0) {
-        field->text = &g_sfxVolumeText;
-        text = *field->text;
+        field->table = &g_sfxVolumeText;
+        text = *field->strings;
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_volumePositiveStepPaddedFormat, step);
     } else {
-        field->text = &g_sfxVolumeText;
-        text = *field->text;
+        field->table = &g_sfxVolumeText;
+        text = *field->strings;
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_volumeNegativeStepPaddedFormat, step);
     }
     return 0;
@@ -1202,14 +1202,14 @@ s32 Pak_SelectMusicPreview(s32 entry, struct MenuBuildEntry *menu) {
  * @param field Label field to update.
  * @return 0 always.
  */
-s32 Pak_FormatMusicPreview(LayeredText *field) {
+s32 Pak_FormatMusicPreview(MenuBuildEntry *field) {
     char *text;
     if (g_menuMusicPreviewSelection == 0) {
-        field->text = &g_musicPreviewFixedValueText;
+        field->table = &g_musicPreviewFixedValueText;
     } else {
-        field->text = VALUE_TEXT;
+        field->table = VALUE_TEXT;
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        text = field->text[g_gameSettings.language];
+        text = field->strings[g_gameSettings.language];
 #else
         text = (char *)*VALUE_TEXT;
 #endif
@@ -1582,16 +1582,16 @@ s32 Pak_UpdateChoiceText(struct MenuBuildEntry *field) {
  * @param index Color channel index.
  * @return 0 always.
  */
-s32 Pak_SyncPrimaryByteOption(struct Field *field, s32 index) {
-    char *text = *field->text;
+s32 Pak_SyncPrimaryByteOption(struct MenuBuildEntry *field, s32 index) {
+    char *text = *field->strings;
 
-    if (field->value == -1) {
-        field->value = g_playerModelLighting[0].ambient[index];
+    if (field->selection == -1) {
+        field->selection = g_playerModelLighting[0].ambient[index];
     } else {
-        g_playerModelLighting[0].ambient[index] = (u8)field->value;
+        g_playerModelLighting[0].ambient[index] = (u8)field->selection;
     }
     g_savedPlayerModelLighting[index] = g_playerModelLighting[0].ambient[index];
-    Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->value);
+    Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->selection);
     return 0;
 }
 /**
@@ -1602,16 +1602,16 @@ s32 Pak_SyncPrimaryByteOption(struct Field *field, s32 index) {
  * @param field Menu field whose value is -1 until first loaded.
  * @return 0 always.
  */
-s32 Pak_SyncAmbientRed(struct Field *field) {
-    char *text = *field->text;
+s32 Pak_SyncAmbientRed(struct MenuBuildEntry *field) {
+    char *text = *field->strings;
 
-    if (field->value == -1) {
-        field->value = g_playerModelLighting[0].ambient[0];
+    if (field->selection == -1) {
+        field->selection = g_playerModelLighting[0].ambient[0];
     } else {
-        g_playerModelLighting[0].ambient[0] = (u8)field->value;
+        g_playerModelLighting[0].ambient[0] = (u8)field->selection;
     }
     g_savedPlayerModelLighting[0] = g_playerModelLighting[0].ambient[0];
-    Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->value);
+    Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->selection);
     return 0;
 }
 /**
@@ -1622,16 +1622,16 @@ s32 Pak_SyncAmbientRed(struct Field *field) {
  * @param field Menu field whose value is -1 until first loaded.
  * @return 0 always.
  */
-s32 Pak_SyncAmbientGreen(struct Field *field) {
-    char *text = *field->text;
+s32 Pak_SyncAmbientGreen(struct MenuBuildEntry *field) {
+    char *text = *field->strings;
 
-    if (field->value == -1) {
-        field->value = g_playerModelLighting[0].ambient[1];
+    if (field->selection == -1) {
+        field->selection = g_playerModelLighting[0].ambient[1];
     } else {
-        g_playerModelLighting[0].ambient[1] = (u8)field->value;
+        g_playerModelLighting[0].ambient[1] = (u8)field->selection;
     }
     g_savedPlayerModelLighting[1] = g_playerModelLighting[0].ambient[1];
-    Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->value);
+    Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->selection);
     return 0;
 }
 /**
@@ -1642,16 +1642,16 @@ s32 Pak_SyncAmbientGreen(struct Field *field) {
  * @param field Menu field whose value is -1 until first loaded.
  * @return 0 always.
  */
-s32 Pak_SyncAmbientBlue(struct Field *field) {
-    char *text = *field->text;
+s32 Pak_SyncAmbientBlue(struct MenuBuildEntry *field) {
+    char *text = *field->strings;
 
-    if (field->value == -1) {
-        field->value = g_playerModelLighting[0].ambient[2];
+    if (field->selection == -1) {
+        field->selection = g_playerModelLighting[0].ambient[2];
     } else {
-        g_playerModelLighting[0].ambient[2] = (u8)field->value;
+        g_playerModelLighting[0].ambient[2] = (u8)field->selection;
     }
     g_savedPlayerModelLighting[2] = g_playerModelLighting[0].ambient[2];
-    Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->value);
+    Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->selection);
     return 0;
 }
 /**
@@ -1663,16 +1663,16 @@ s32 Pak_SyncAmbientBlue(struct Field *field) {
  * @param index Color channel index.
  * @return 0 always.
  */
-s32 Pak_SyncSecondaryByteOption(struct Field *field, s32 index) {
-    char *text = *field->text;
+s32 Pak_SyncSecondaryByteOption(struct MenuBuildEntry *field, s32 index) {
+    char *text = *field->strings;
 
-    if (field->value == -1) {
-        field->value = g_secondaryMenuByteOptions[index];
+    if (field->selection == -1) {
+        field->selection = g_secondaryMenuByteOptions[index];
     } else {
-        g_secondaryMenuByteOptions[index] = (u8)field->value;
+        g_secondaryMenuByteOptions[index] = (u8)field->selection;
     }
     g_savedSecondaryMenuByteOptions[index] = g_secondaryMenuByteOptions[index];
-    Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->value);
+    Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->selection);
     return 0;
 }
 /**
@@ -1683,16 +1683,16 @@ s32 Pak_SyncSecondaryByteOption(struct Field *field, s32 index) {
  * @param field Menu field whose value is -1 until first loaded.
  * @return 0 always.
  */
-s32 Pak_SyncDirectionalRed(struct Field *field) {
-    char *text = *field->text;
+s32 Pak_SyncDirectionalRed(struct MenuBuildEntry *field) {
+    char *text = *field->strings;
 
-    if (field->value == -1) {
-        field->value = g_secondaryMenuByteOptions[0];
+    if (field->selection == -1) {
+        field->selection = g_secondaryMenuByteOptions[0];
     } else {
-        g_secondaryMenuByteOptions[0] = (u8)field->value;
+        g_secondaryMenuByteOptions[0] = (u8)field->selection;
     }
     g_savedSecondaryMenuByteOptions[0] = g_secondaryMenuByteOptions[0];
-    Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->value);
+    Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->selection);
     return 0;
 }
 /**
@@ -1703,16 +1703,16 @@ s32 Pak_SyncDirectionalRed(struct Field *field) {
  * @param field Menu field whose value is -1 until first loaded.
  * @return 0 always.
  */
-s32 Pak_SyncDirectionalGreen(struct Field *field) {
-    char *text = *field->text;
+s32 Pak_SyncDirectionalGreen(struct MenuBuildEntry *field) {
+    char *text = *field->strings;
 
-    if (field->value == -1) {
-        field->value = g_secondaryMenuByteOptions[1];
+    if (field->selection == -1) {
+        field->selection = g_secondaryMenuByteOptions[1];
     } else {
-        g_secondaryMenuByteOptions[1] = (u8)field->value;
+        g_secondaryMenuByteOptions[1] = (u8)field->selection;
     }
     g_savedSecondaryMenuByteOptions[1] = g_secondaryMenuByteOptions[1];
-    Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->value);
+    Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->selection);
     return 0;
 }
 /**
@@ -1723,16 +1723,16 @@ s32 Pak_SyncDirectionalGreen(struct Field *field) {
  * @param field Menu field whose value is -1 until first loaded.
  * @return 0 always.
  */
-s32 Pak_SyncDirectionalBlue(struct Field *field) {
-    char *text = *field->text;
+s32 Pak_SyncDirectionalBlue(struct MenuBuildEntry *field) {
+    char *text = *field->strings;
 
-    if (field->value == -1) {
-        field->value = g_secondaryMenuByteOptions[2];
+    if (field->selection == -1) {
+        field->selection = g_secondaryMenuByteOptions[2];
     } else {
-        g_secondaryMenuByteOptions[2] = (u8)field->value;
+        g_secondaryMenuByteOptions[2] = (u8)field->selection;
     }
     g_savedSecondaryMenuByteOptions[2] = g_secondaryMenuByteOptions[2];
-    Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->value);
+    Libc_FormatString(text + (Menu_CountLineChars(field) - 3), s_menuByteOptionValueFormat, field->selection);
     return 0;
 }
 #endif

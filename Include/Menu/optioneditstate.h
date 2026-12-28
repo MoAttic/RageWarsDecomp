@@ -58,18 +58,18 @@ typedef struct OptionEditContext OptionEditContext;
 
 
 #if defined(VERSION_DE) || defined(VERSION_US_REV1)
-struct LayeredText;
-s32 Pak_UpdateMusicVolumeLabel(struct LayeredText *field);
+struct MenuBuildEntry;
+s32 Pak_UpdateMusicVolumeLabel(struct MenuBuildEntry *field);
 #endif
 
 
 #if defined(VERSION_DE) || defined(VERSION_US_REV1)
-s32 Pak_FormatMusicPreview(struct LayeredText *field);
+s32 Pak_FormatMusicPreview(struct MenuBuildEntry *field);
 #endif
 
 
 #if defined(VERSION_DE) || defined(VERSION_US_REV1)
-s32 Pak_UpdateSpeechVolumeLabel(struct LayeredText *field);
+s32 Pak_UpdateSpeechVolumeLabel(struct MenuBuildEntry *field);
 #endif
 
 extern u8 *g_volumeZeroMinimumLabelFixed;

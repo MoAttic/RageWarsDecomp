@@ -81,7 +81,7 @@ typedef struct MenuBuildItem {
     u8 red, green, blue, alpha;
     /** Resource or text of the item. @behavior The built entry MUST copy it. */
     s32 resource;
-    /** Encoded callback that supplies the resource. @behavior It MUST be decoded before it is called. */
+    /** Encoded draw callback of the built entry. @behavior Entry drawing MUST call it. */
     u32 resourceCallback; /* encoded cartridge callback */
     /** Per frame handler of the entry. @behavior It MAY be null. */
     MenuBuildItemCallback update;

@@ -470,11 +470,11 @@ s32 Player_SelectFragTagLabel(struct MenuBuildEntry *field) {
  * @behavior Finds the player index and formats that player's result score with g_playerMenuValueFormat, in place.
  * @note Neither the player index nor the line length is checked.
  */
-s32 Player_FormatPlayerResultScore(LayeredText *field, struct MenuRules *holder) {
+s32 Player_FormatPlayerResultScore(MenuBuildEntry *field, struct MenuRules *holder) {
     Shared_MenuData *players = &g_playerViewRenderContext;
     s32 player = Player_GetPlayerIndex(players, holder->locked);
     s32 value = g_playerResultScoreFields[player * 75];
-    char *text = field->text[players->game.language];
+    char *text = field->strings[players->game.language];
     Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_playerMenuValueFormat, value);
     return 0;
 }
@@ -490,7 +490,7 @@ s32 Player_FormatPlayerResultScore(LayeredText *field, struct MenuRules *holder)
  * @behavior Finds the player index and formats that player's resultScore with g_fmtDecPadLong, in place.
  * @note Neither the player index nor the line length is checked.
  */
-s32 Player_FormatPlayerResultScore(LayeredText *field, struct MenuRules *holder) {
+s32 Player_FormatPlayerResultScore(MenuBuildEntry *field, struct MenuRules *holder) {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
     Shared_MenuData *players = &g_playerViewRenderContext;
@@ -503,9 +503,9 @@ s32 Player_FormatPlayerResultScore(LayeredText *field, struct MenuRules *holder)
     char *text =
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        field->text[players->game.language];
+        field->strings[players->game.language];
 #else
-        *field->text;
+        *field->strings;
 #endif
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -529,11 +529,11 @@ s32 Player_FormatPlayerResultScore(LayeredText *field, struct MenuRules *holder)
  * @behavior Finds the player index and formats that player's reward score with g_playerMenuValueFormat, in place.
  * @note Neither the player index nor the line length is checked.
  */
-s32 Player_FormatPlayerRewardScore(LayeredText *field, struct MenuRules *holder) {
+s32 Player_FormatPlayerRewardScore(MenuBuildEntry *field, struct MenuRules *holder) {
     Shared_MenuData *players = &g_playerViewRenderContext;
     s32 player = Player_GetPlayerIndex(players, holder->locked);
     s32 value = g_playerRewardScoreFields[player * 75];
-    char *text = field->text[players->game.language];
+    char *text = field->strings[players->game.language];
     Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_playerMenuValueFormat, value);
     return 0;
 }
@@ -548,10 +548,10 @@ s32 Player_FormatPlayerRewardScore(LayeredText *field, struct MenuRules *holder)
  * @behavior Finds the player index and formats that player's score with g_fmtDecPadLong, in place.
  * @note Neither the player index nor the line length is checked.
  */
-s32 Player_FormatPlayerRewardScore(LayeredText *field, struct Holder *holder) {
+s32 Player_FormatPlayerRewardScore(MenuBuildEntry *field, struct Holder *holder) {
     s32 player = Player_GetPlayerIndex(&g_playerViewRenderContext, (u32)holder->owner);
     s32 value = g_gameSettings.playerSettings[player].score;
-    char *text = *field->text;
+    char *text = *field->strings;
 
     Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_fmtDecPadLong, value);
     return 0;
@@ -567,7 +567,7 @@ s32 Player_FormatPlayerRewardScore(LayeredText *field, struct Holder *holder) {
  * @behavior Finds the player index and formats that player's halfword, in place, zero padded to four digits.
  * @note Neither the player index nor the line length is checked.
  */
-s32 Player_FormatPlayerResultHalfword(LayeredText *field, struct MenuRules *holder) {
+s32 Player_FormatPlayerResultHalfword(MenuBuildEntry *field, struct MenuRules *holder) {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
     Shared_MenuData *players = &g_playerViewRenderContext;
@@ -580,9 +580,9 @@ s32 Player_FormatPlayerResultHalfword(LayeredText *field, struct MenuRules *hold
     char *text =
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        field->text[players->game.language];
+        field->strings[players->game.language];
 #else
-        *field->text;
+        *field->strings;
 #endif
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)

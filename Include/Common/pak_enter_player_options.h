@@ -44,7 +44,7 @@ struct PlayerNameTextEntry;
 
 struct NameEditMenuContext;
 
-struct Field;
+struct MenuBuildEntry;
 
 typedef u8 SavedPlayerName[24];
 extern u8 g_multiplayerSavedPlayerNames[];

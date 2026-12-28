@@ -434,7 +434,7 @@ s32 Items_AdjustPlayerOptionControlType(void *first, MenuBuildState *holder) {
  * or record, and shows g_playerOptionControlTypeExpertText for 0 or g_playerOptionControlTypeArcadeText for 1.
  * Other values leave the text unchanged.
  */
-s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, MenuBuildState *holder) {
+s32 Items_SelectPlayerOptionControlTypeText(struct MenuBuildEntry *field, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
     if (holder->player != 0 && holder->player->options != 0) {
@@ -442,10 +442,10 @@ s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, MenuBuildState 
     }
     switch (settings->controlType) {
     case 0:
-        field->text = &g_playerOptionControlTypeExpertText;
+        field->table = &g_playerOptionControlTypeExpertText;
         break;
     case 1:
-        field->text = &g_playerOptionControlTypeArcadeText;
+        field->table = &g_playerOptionControlTypeArcadeText;
         break;
     }
     return 0;
@@ -522,7 +522,7 @@ s32 Items_AdjustPlayerOptionLookSpring(void *first, MenuBuildState *holder) {
  * or record, and shows g_playerOptionLookSpringOffText for 0 or g_playerOptionLookSpringOnText for 1. Other values
  * leave the text unchanged.
  */
-s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, MenuBuildState *holder) {
+s32 Items_SelectPlayerOptionLookSpringText(struct MenuBuildEntry *field, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
     if (holder->player != 0 && holder->player->options != 0) {
@@ -530,10 +530,10 @@ s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, MenuBuildState *
     }
     switch (settings->lookSpring) {
     case 0:
-        field->text = &g_playerOptionLookSpringOffText;
+        field->table = &g_playerOptionLookSpringOffText;
         break;
     case 1:
-        field->text = &g_playerOptionLookSpringOnText;
+        field->table = &g_playerOptionLookSpringOnText;
         break;
     }
     return 0;
@@ -566,7 +566,7 @@ s32 Items_AdjustPlayerOptionAutoAim(void *first, MenuBuildState *holder) {
  * or record, and shows g_playerOptionAutoAimOffText for 0 or g_playerOptionAutoAimOnText for 1. Other values leave
  * the text unchanged.
  */
-s32 Items_SelectPlayerOptionAutoAimText(struct Field *field, MenuBuildState *holder) {
+s32 Items_SelectPlayerOptionAutoAimText(struct MenuBuildEntry *field, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
     if (holder->player != 0 && holder->player->options != 0) {
@@ -574,10 +574,10 @@ s32 Items_SelectPlayerOptionAutoAimText(struct Field *field, MenuBuildState *hol
     }
     switch (settings->autoAim) {
     case 0:
-        field->text = &g_playerOptionAutoAimOffText;
+        field->table = &g_playerOptionAutoAimOffText;
         break;
     case 1:
-        field->text = &g_playerOptionAutoAimOnText;
+        field->table = &g_playerOptionAutoAimOnText;
         break;
     }
     return 0;
@@ -675,17 +675,17 @@ s32 Items_SelectSplitScreenPreferenceText(MenuBuildEntry *textRow) {
  * characters of its line for g_gameSettings.language.
  * @note The number is written into the shared label text in place.
  */
-s32 Items_FormatPackedGameOption(LayeredText *field) {
+s32 Items_FormatPackedGameOption(MenuBuildEntry *field) {
     char *text;
     s32 value = g_gameSettings.packedOptions >> 4;
 
     if (value == 0) {
-        field->text = g_packedGameOptionZeroText;
+        field->table = g_packedGameOptionZeroText;
     } else if (value == 16) {
-        field->text = g_opacityOpaqueText;
+        field->table = g_opacityOpaqueText;
     } else {
-        field->text = &g_packedGameOptionValueText;
-        text = field->text[g_gameSettings.language];
+        field->table = &g_packedGameOptionValueText;
+        text = field->strings[g_gameSettings.language];
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 2), g_fmtDecPadShort, value);
     }
     return 0;
@@ -703,17 +703,17 @@ s32 Items_FormatPackedGameOption(LayeredText *field) {
  * characters of its line.
  * @note The number is written into the shared label text in place.
  */
-s32 Items_FormatPackedGameOption(LayeredText *field) {
+s32 Items_FormatPackedGameOption(MenuBuildEntry *field) {
     char *text;
     s32 value = g_gameSettings.packedOptions >> 4;
 
     if (value == 0) {
-        field->text = g_packedGameOptionZeroText;
+        field->table = g_packedGameOptionZeroText;
     } else if (value == 16) {
-        field->text = g_opacityOpaqueText;
+        field->table = g_opacityOpaqueText;
     } else {
-        field->text = &g_packedGameOptionValueText;
-        text = field->text[0];
+        field->table = &g_packedGameOptionValueText;
+        text = field->strings[0];
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 2), g_fmtDecPadShort, value);
     }
     return 0;
@@ -773,7 +773,7 @@ s32 Items_AdjustPlayerOptionStickHorizontal(void *first, MenuBuildState *holder)
  * @note The formatted number is written into the shared label text in place. Values 121 to 135 all show the normal
  * label.
  */
-s32 Items_FormatPlayerOptionStickHorizontalStep(struct Field *field, MenuBuildState *holder) {
+s32 Items_FormatPlayerOptionStickHorizontalStep(struct MenuBuildEntry *field, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
     s32 step;
     char *text;
@@ -783,36 +783,36 @@ s32 Items_FormatPlayerOptionStickHorizontalStep(struct Field *field, MenuBuildSt
     }
     step = (settings->horizAnalog - 128) / 8;
     if (step == 0) {
-        field->text = &g_playerOptionStickHorizontalNormalText;
+        field->table = &g_playerOptionStickHorizontalNormalText;
     } else if (step > 0) {
 #if defined(VERSION_EU)
-        field->text = g_playerOptionStickHorizontalStepText_eu;
+        field->table = g_playerOptionStickHorizontalStepText_eu;
 #elif defined(VERSION_EU_X)
-        field->text = &g_playerOptionStickHorizontalStepText_eu_x;
+        field->table = &g_playerOptionStickHorizontalStepText_eu_x;
 #else
-        field->text = &g_playerOptionStickHorizontalStepText;
+        field->table = &g_playerOptionStickHorizontalStepText;
 #endif
         text =
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-field->text[g_gameSettings.language]
+field->strings[g_gameSettings.language]
 #else
-*field->text
+*field->strings
 #endif
 ;
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_playerMenuStepFormatGerman, step);
     } else {
 #if defined(VERSION_EU)
-        field->text = g_playerOptionStickHorizontalStepText_eu;
+        field->table = g_playerOptionStickHorizontalStepText_eu;
 #elif defined(VERSION_EU_X)
-        field->text = &g_playerOptionStickHorizontalStepText_eu_x;
+        field->table = &g_playerOptionStickHorizontalStepText_eu_x;
 #else
-        field->text = &g_playerOptionStickHorizontalStepText;
+        field->table = &g_playerOptionStickHorizontalStepText;
 #endif
         text =
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-field->text[g_gameSettings.language]
+field->strings[g_gameSettings.language]
 #else
-*field->text
+*field->strings
 #endif
 ;
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -853,7 +853,7 @@ s32 Items_AdjustPlayerOptionStickVertical(void *first, MenuBuildState *holder) {
  * @note The formatted number is written into the shared label text in place. Values 121 to 135 all show the normal
  * label.
  */
-s32 Items_FormatPlayerOptionStickVerticalStep(struct Field *field, MenuBuildState *holder) {
+s32 Items_FormatPlayerOptionStickVerticalStep(struct MenuBuildEntry *field, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
     s32 step;
     char *text;
@@ -863,36 +863,36 @@ s32 Items_FormatPlayerOptionStickVerticalStep(struct Field *field, MenuBuildStat
     }
     step = (settings->vertAnalog - 128) / 8;
     if (step == 0) {
-        field->text = &g_playerOptionStickVerticalNormalText;
+        field->table = &g_playerOptionStickVerticalNormalText;
     } else if (step > 0) {
 #if defined(VERSION_EU)
-        field->text = g_playerOptionStickVerticalStepText_eu;
+        field->table = g_playerOptionStickVerticalStepText_eu;
 #elif defined(VERSION_EU_X)
-        field->text = &g_playerOptionStickVerticalStepText_eu_x;
+        field->table = &g_playerOptionStickVerticalStepText_eu_x;
 #else
-        field->text = &g_playerOptionStickVerticalStepText;
+        field->table = &g_playerOptionStickVerticalStepText;
 #endif
         text =
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-field->text[g_gameSettings.language]
+field->strings[g_gameSettings.language]
 #else
-*field->text
+*field->strings
 #endif
 ;
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_playerMenuStepFormatGerman, step);
     } else {
 #if defined(VERSION_EU)
-        field->text = g_playerOptionStickVerticalStepText_eu;
+        field->table = g_playerOptionStickVerticalStepText_eu;
 #elif defined(VERSION_EU_X)
-        field->text = &g_playerOptionStickVerticalStepText_eu_x;
+        field->table = &g_playerOptionStickVerticalStepText_eu_x;
 #else
-        field->text = &g_playerOptionStickVerticalStepText;
+        field->table = &g_playerOptionStickVerticalStepText;
 #endif
         text =
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-field->text[g_gameSettings.language]
+field->strings[g_gameSettings.language]
 #else
-*field->text
+*field->strings
 #endif
 ;
 #if defined(VERSION_EU) || defined(VERSION_EU_X)

@@ -6,7 +6,6 @@
 #include "Frontend/frontend.h"
 #include "Menu/Title/menu_dispatchtitlebuttoncolumnevent_symbols.h"
 #include "Pr/gbi.h"
-struct TextBoundsText;
 #if defined(VERSION_EU) || defined(VERSION_DE)
 extern char addrLow_CItemValue_BindItemValueField[];
 extern char addrLow_CMenuProfile_AdjustControllerSelection_Objectdata[];

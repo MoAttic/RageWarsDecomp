@@ -3,24 +3,6 @@
 #include "types.h"
 #include "Menu/built_menu.h"
 /**
- * A menu entry as the option sprite drawing reads it.
- * @behavior Gives option screens the flags and the resource shown for one option.
- */
-typedef struct MenuOption {
-    /** Position of the entry in the menu. @behavior MUST match its table row. */
-    s32 index;
-    /** Kind of the entry. @behavior MUST be copied from the item. */
-    s16 type;
-    /** Layout, style and behaviour bits. @behavior Drawing and input MUST honour them. */
-    s32 flags;
-    /** Position of the entry. @behavior Drawing MUST add the menu offset. */
-    s16 x, y;
-    /** Colour of the entry. @behavior Drawing MUST apply it. */
-    u8 red, green, blue, alpha;
-    /** Image resource of the option. @behavior The sprite MUST be drawn from it. */
-    s32 resource;
-} MenuOption;
-/**
  * The measured size of one text layer entry.
  * @behavior Reports the entry index, width and height that text layout measured for a layer.
  */

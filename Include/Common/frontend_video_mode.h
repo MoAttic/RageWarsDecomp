@@ -1,6 +1,6 @@
 #ifndef COMMON_FRONTEND_VIDEO_MODE_H
 #define COMMON_FRONTEND_VIDEO_MODE_H
-struct LayeredText;
+struct MenuBuildEntry;
 struct MenuBuildState;
 struct Player;
 struct Player;
@@ -95,6 +95,6 @@ typedef struct FrontendVideoDimensions FrontendVideoDimensions;
 
 
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
-s32 Pak_FormatOperationChannelLabel(struct LayeredText *field, struct MenuBuildState *holder);
+s32 Pak_FormatOperationChannelLabel(struct MenuBuildEntry *field, struct MenuBuildState *holder);
 #endif
 #endif

@@ -27,7 +27,7 @@ const float k_floatUnsignedBiasPair[2] = {
  * its trailing spaces.
  * @note An all blank name makes the trimming loop read one byte before the name.
  */
-s32 Status_FormatRightAlignedPreviewName(struct Field *item) {
+s32 Status_FormatRightAlignedPreviewName(struct MenuBuildEntry *item) {
     s8 *outputCursor;
     s8 *unusedTextCursor;
     s32 nameLength;
@@ -41,19 +41,19 @@ s32 Status_FormatRightAlignedPreviewName(struct Field *item) {
     nameLength = 8;
     if (g_pakUseDefaultPreviewLabels != 0) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        item->text = g_pakDefaultPreviewNameTexts_eu;
+        item->table = g_pakDefaultPreviewNameTexts_eu;
 #else
-        item->text = &g_pakDefaultPreviewNameText;
+        item->table = &g_pakDefaultPreviewNameText;
 #endif
     } else {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        item->text = g_pakPreviewNameTexts_eu;
+        item->table = g_pakPreviewNameTexts_eu;
 #else
-        item->text = &g_pakPreviewNameText;
+        item->table = &g_pakPreviewNameText;
 #endif
         nameTail = &g_controllerPakPreviewNameLastCharacter;
         while (*nameTail-- == 32 && nameLength != 0) nameLength--;
-        outputCursor = RW_LOCALIZED_TEXT(*item->text, item->text, item->text, g_languageIndex);
+        outputCursor = RW_LOCALIZED_TEXT(*item->strings, item->strings, item->strings, g_languageIndex);
         outputCursor = outputCursor + (Menu_CountLineChars(item) - 8);
         space = 32;
         clearIndex = 7;
@@ -89,14 +89,14 @@ typedef struct { s8 value; } PakModeByte;
  * overwrites its last 11 characters according to g_pakPreviewNoteType: 2 Campaigner, 3 Fireborn, 5 Adon, 14 Telset,
  * and the default text for any other value.
  */
-s32 Status_UpdateStatusText(struct Field *item) {
+s32 Status_UpdateStatusText(struct MenuBuildEntry *item) {
     char *src;
     char *dst;
     s32 i;
     if (g_pakUseDefaultPreviewLabels != 0) {
-        item->text = &g_pakDefaultPreviewTypeLabel;
+        item->table = &g_pakDefaultPreviewTypeLabel;
     } else {
-        item->text = &g_pakStatusLabelTemplate;
+        item->table = &g_pakStatusLabelTemplate;
         i = ((PakModeByte *)&g_pakPreviewNoteType)->value;
         switch (i) {
         case 0:
@@ -118,7 +118,7 @@ s32 Status_UpdateStatusText(struct Field *item) {
             src = g_pakStatusTelsetText;
             break;
         }
-        dst = *item->text;
+        dst = *item->strings;
         dst += Menu_CountLineChars(item) - 11;
         for (i = 0; i < 11; i++) {
             *dst++ = *src++;

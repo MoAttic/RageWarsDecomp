@@ -15,7 +15,6 @@
 void Timer_ClearTimerFlag(void);
 
 #include "Common/game_session.h"
-#include "Multi/initial_layouts.h"
 
 /**
  * Flips the multiplayer rule that belongs to a menu row.
@@ -95,9 +94,9 @@ void Initial_ProbeMenuControllerPak(struct MenuBuildState *menu)
  * @param menu controller pak dialog menu; its input MUST NOT be null
  */
 void Initial_EnableMenuControllerPak(void *menu) {
-    ControllerPakDialogContext *item = menu;
+    MenuBuildState *item = menu;
 
-    Control_EnableControllerPak(((struct ControllerProfile *)item->menu.input)->port);
+    Control_EnableControllerPak(((struct ControllerProfile *)item->input)->port);
     g_pakPlayerMessagePending = 0;
 }
 
@@ -110,9 +109,9 @@ struct List;
  * @param dialog menu holding the player index and input profile
  * @return Always 1.
  */
-s32 Initial_OpenDialogWithControllerPak(void *owner, ControllerPakDialogContext *dialog) {
-    Control_EnableControllerPak(((struct ControllerProfile *)dialog->menu.input)->port);
-    Menu_OpenDialog(&g_matchEndingTeamWheelClose, &g_controllerPakEnabledDialogResource, dialog->menu.player, dialog->menu.input, 0);
+s32 Initial_OpenDialogWithControllerPak(void *owner, MenuBuildState *dialog) {
+    Control_EnableControllerPak(((struct ControllerProfile *)dialog->input)->port);
+    Menu_OpenDialog(&g_matchEndingTeamWheelClose, &g_controllerPakEnabledDialogResource, dialog->player, dialog->input, 0);
     return 1;
 }
 
@@ -222,14 +221,14 @@ void Initial_SelectInitialController(void *owner, struct MenuBuildState *menu) {
  * @param item menu with at least three entries
  * @return Always 0.
  */
-s32 Initial_UpdateMultiplayerAvailability(void *owner, MultiplayerAvailabilityItem *item) {
+s32 Initial_UpdateMultiplayerAvailability(void *owner, MenuBuildState *item) {
     if (Control_CountConnectedControllers() < 2) {
-        item->menu.entries[2].flags &= 0xFEFFFFFF;
-        if (item->menu.selected == 2) {
-            item->menu.selected = 1;
+        item->entries[2].flags &= 0xFEFFFFFF;
+        if (item->selected == 2) {
+            item->selected = 1;
         }
     } else {
-        item->menu.entries[2].flags |= 0x01000000;
+        item->entries[2].flags |= 0x01000000;
     }
     return 0;
 }
@@ -354,9 +353,9 @@ s32 Initial_OpenInitialDialog(void *first, void *second, void *third) {
  * @behavior MUST set the game over timer to 120 and MUST clear bit 26 of the second entry flags.
  * @param holder game over menu with at least two entries
  */
-void Initial_ResetPlayerGameOverTimer(HolderMultiResetPlayerGameOverTimer *holder) {
+void Initial_ResetPlayerGameOverTimer(MenuBuildState *holder) {
     g_gameSettings.counters.m_GameOverTimer = 120.0f;
-    holder->menu.entries[1].flags &= 0xFBFFFFFF;
+    holder->entries[1].flags &= 0xFBFFFFFF;
 }
 #endif
 

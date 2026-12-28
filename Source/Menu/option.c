@@ -13,11 +13,11 @@
  * @behavior Sets row flag 0x01000000 if g_menuOptionAvailabilityFlags has a mask bit and clears it otherwise, then
  * picks the text from the mask bits of g_gameSettings.flags.
  */
-s32 Menu_UpdateUnlockedOptionLabel(struct MenuOptionLabel *label, s32 optionMask, s32 *enabledText, s32 *disabledText) {
+s32 Menu_UpdateUnlockedOptionLabel(struct MenuBuildEntry *label, s32 optionMask, s32 *enabledText, s32 *disabledText) {
     if (g_menuOptionAvailabilityFlags & optionMask) label->flags |= 0x01000000;
     else label->flags &= 0xFEFFFFFF;
-    if (g_gameSettings.flags & optionMask) label->text = enabledText;
-    else label->text = disabledText;
+    if (g_gameSettings.flags & optionMask) label->table = enabledText;
+    else label->table = disabledText;
     return 0;
 }
 

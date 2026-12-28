@@ -3,5 +3,5 @@
 #include "types.h"
 #include "Common/textlayermetrics.h"
 extern s32 Pak_AdjustPackedButtonOption(void *first, void *second);
-extern s32 Pak_FormatPackedButtonOption(LayeredText *item);
+extern s32 Pak_FormatPackedButtonOption(MenuBuildEntry *item);
 #endif

@@ -136,15 +136,15 @@ s32 Menu_FormatNoteTypeLabel(struct MenuBuildEntry *labelWidget) {
  * the text for g_pakPreviewNoteType (5, 3, 2, 14, or the default).
  * @hazard The line MUST hold at least 11 characters, or the copy starts before it.
  */
-s32 Menu_FormatLocalizedPakStatus(struct Field *entry) {
+s32 Menu_FormatLocalizedPakStatus(struct MenuBuildEntry *entry) {
     char *src;
     char *dst;
     s32 i;
 
     if (g_pakUseDefaultPreviewLabels != 0) {
-        entry->text = g_localizedPakStatusHeading;
+        entry->table = g_localizedPakStatusHeading;
     } else {
-        entry->text = g_localizedPakStatusLines;
+        entry->table = g_localizedPakStatusLines;
         i = ((PakModeByte *)&g_pakPreviewNoteType)->value;
         switch (i) {
         case 0:
@@ -166,7 +166,7 @@ s32 Menu_FormatLocalizedPakStatus(struct Field *entry) {
             src = g_pakStatusTelsetTexts[g_languageIndex];
             break;
         }
-        dst = entry->text[g_languageIndex];
+        dst = entry->strings[g_languageIndex];
         dst += Menu_CountLineChars(entry) - 11;
         for (i = 0; i < 11; i++) {
             *dst++ = *src++;

@@ -9,11 +9,10 @@ struct MenuBuildEntry;
 
 struct Player;
 
-struct MenuBuildEntry;
 
 struct MenuRules;
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
-s32 Player_FormatPlayerResultScore(struct LayeredText *field, struct MenuRules *holder);
+s32 Player_FormatPlayerResultScore(struct MenuBuildEntry *field, struct MenuRules *holder);
 #endif
 
 #endif

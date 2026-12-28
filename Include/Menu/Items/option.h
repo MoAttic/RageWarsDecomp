@@ -3,11 +3,10 @@
 #include "types.h"
 #include "Common/runtime_declarations.h"
 struct MenuBuildEntry;
-struct MenuOptionLabel;
-extern s32 Option_UpdateOptionInvincibilityItem(TextBoundsText *optionItem);
+extern s32 Option_UpdateOptionInvincibilityItem(struct MenuBuildEntry *optionItem);
 extern s32 Option_ToggleOptionInfiniteLives(void);
-extern s32 Option_UpdateOptionInfiniteLivesItem(TextBoundsText *item);
-extern s32 Option_RefreshOptionInfiniteLivesItem(struct MenuOptionLabel *optionItem);
+extern s32 Option_UpdateOptionInfiniteLivesItem(struct MenuBuildEntry *item);
+extern s32 Option_RefreshOptionInfiniteLivesItem(struct MenuBuildEntry *optionItem);
 extern s32 Option_ToggleOptionAllWeapons(void);
 extern s32 Option_UpdateOptionAllWeaponsItem(struct MenuBuildEntry *item);
 extern s32 Option_ToggleOptionUnlimitedAmmo(void);

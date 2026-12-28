@@ -37,15 +37,15 @@ static inline s32 Pak_GetMenuChannel_profile(struct MenuBuildState *record) {
  * @hazard The line length is not checked. A line shorter than four characters makes the write start before the
  * buffer.
  */
-s32 Pak_FormatPreviewFourDigitValue(LayeredText *field) {
+s32 Pak_FormatPreviewFourDigitValue(MenuBuildEntry *field) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
     s32 value = g_pakProfileRankScore;
-    char *text = field->text[g_languageIndex];
+    char *text = field->strings[g_languageIndex];
 
     Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_pakProfileValueFormat, value);
 #else
     s32 value = g_pakLoadedProfile.values[2];
-    char *text = *field->text;
+    char *text = *field->strings;
 
     Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 4), g_pakProfileRankScoreFormat, value);
 #endif
@@ -700,7 +700,7 @@ s32 Pak_SelectOperationDescription(struct MenuBuildEntry *field) {
  * and writes channel + 1 over the last two characters of its line for g_gameSettings.language.
  * @note The number is written into the shared label text in place.
  */
-s32 Pak_FormatOperationChannelLabel(struct Field *field, MenuBuildState *pThis) {
+s32 Pak_FormatOperationChannelLabel(struct MenuBuildEntry *field, MenuBuildState *pThis) {
     char *text;
     char **strings;
     s32 value;
@@ -710,10 +710,10 @@ s32 Pak_FormatOperationChannelLabel(struct Field *field, MenuBuildState *pThis) 
         value = pThis->input->port;
     }
     if (g_pakAlternateNameSelected != 0) {
-        field->text = g_pakAlternateChannelLabelTexts;
+        field->table = g_pakAlternateChannelLabelTexts;
     } else {
         strings = g_pakChannelLabelTexts_eu;
-        field->text = strings;
+        field->table = strings;
         text = strings[g_gameSettings.language];
         Defs_FormatIntegerValue(text + (Menu_CountLineChars(field) - 2), g_pakProfileChannelValueFormat, value + 1);
     }
@@ -733,7 +733,7 @@ s32 Pak_FormatOperationChannelLabel(struct Field *field, MenuBuildState *pThis) 
  * and writes channel + 1 over the last two characters of its line.
  * @note The number is written into the shared label text in place.
  */
-s32 Pak_FormatOperationChannelLabel(LayeredText *field, struct MenuBuildState *holder) {
+s32 Pak_FormatOperationChannelLabel(MenuBuildEntry *field, struct MenuBuildState *holder) {
     char *text;
     s32 value;
 
@@ -748,15 +748,15 @@ s32 Pak_FormatOperationChannelLabel(LayeredText *field, struct MenuBuildState *h
         value = holder->input->port;
     }
     if (g_pakAlternateNameSelected != 0) {
-        field->text = g_pakAlternateChannelLabelTexts;
+        field->table = g_pakAlternateChannelLabelTexts;
     } else {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
         table = ((u8 **)(void *)g_pakChannelLabelTexts_eu);
-        field->text = table;
+        field->table = table;
         text = (char *)table[g_languageIndex];
 #else
-        field->text = ((u8 **)(void *)&g_pakChannelLabelTexts);
+        field->table = ((u8 **)(void *)&g_pakChannelLabelTexts);
         text = ((char **)(void *)&g_pakChannelLabelTexts)[0];
 #endif
 

@@ -2185,63 +2185,63 @@ void PAKInterface_ReturnWithoutAction(void) {
  * @param row Option row; value selects the option and text is overwritten.
  * @return Always 0.
  */
-s32 Items_SelectOptionRowLabel(TextBoundsText *row) {
-    switch (row->value) {
+s32 Items_SelectOptionRowLabel(MenuBuildEntry *row) {
+    switch (row->index) {
     default:
     case 2:
         if (g_pakScreenOptionRowEnabledFlags[0]) {
-            row->text = g_europeanMenuToggleRowTexts[0][0];
+            row->table = g_europeanMenuToggleRowTexts[0][0];
         } else {
-            row->text = g_europeanMenuToggleRowTexts[0][1];
+            row->table = g_europeanMenuToggleRowTexts[0][1];
         }
         break;
     case 3:
         if (g_pakScreenOptionRowEnabledFlags[1]) {
-            row->text = g_europeanMenuToggleRowTexts[1][0];
+            row->table = g_europeanMenuToggleRowTexts[1][0];
         } else {
-            row->text = g_europeanMenuToggleRowTexts[1][1];
+            row->table = g_europeanMenuToggleRowTexts[1][1];
         }
         break;
     case 4:
         if (g_pakScreenOptionRowEnabledFlags[2]) {
-            row->text = g_europeanMenuToggleRowTexts[2][0];
+            row->table = g_europeanMenuToggleRowTexts[2][0];
         } else {
-            row->text = g_europeanMenuToggleRowTexts[2][1];
+            row->table = g_europeanMenuToggleRowTexts[2][1];
         }
         break;
     case 5:
         if (g_pakScreenOptionRowEnabledFlags[3]) {
-            row->text = g_europeanMenuToggleRowTexts[3][0];
+            row->table = g_europeanMenuToggleRowTexts[3][0];
         } else {
-            row->text = g_europeanMenuToggleRowTexts[3][1];
+            row->table = g_europeanMenuToggleRowTexts[3][1];
         }
         break;
     case 6:
         if (g_pakScreenOptionRowEnabledFlags[4]) {
-            row->text = g_europeanMenuToggleRowTexts[4][0];
+            row->table = g_europeanMenuToggleRowTexts[4][0];
         } else {
-            row->text = g_europeanMenuToggleRowTexts[4][1];
+            row->table = g_europeanMenuToggleRowTexts[4][1];
         }
         break;
     case 7:
         if (g_pakScreenOptionRowEnabledFlags[5]) {
-            row->text = g_europeanMenuToggleRowTexts[5][0];
+            row->table = g_europeanMenuToggleRowTexts[5][0];
         } else {
-            row->text = g_europeanMenuToggleRowTexts[5][1];
+            row->table = g_europeanMenuToggleRowTexts[5][1];
         }
         break;
     case 8:
         if (g_pakScreenOptionRowEnabledFlags[6]) {
-            row->text = g_europeanMenuToggleRowTexts[6][0];
+            row->table = g_europeanMenuToggleRowTexts[6][0];
         } else {
-            row->text = g_europeanMenuToggleRowTexts[6][1];
+            row->table = g_europeanMenuToggleRowTexts[6][1];
         }
         break;
     case 9:
         if (g_pakScreenOptionRowEnabledFlags[8]) {
-            row->text = g_europeanMenuToggleRowTexts[7][0];
+            row->table = g_europeanMenuToggleRowTexts[7][0];
         } else {
-            row->text = g_europeanMenuToggleRowTexts[7][1];
+            row->table = g_europeanMenuToggleRowTexts[7][1];
         }
         break;
     }
@@ -2412,66 +2412,66 @@ EventHandlerRecord g_alternatePlayerSettingsEventHandlerRecords[9] = {
  * @return Always 0.
  * @note Compiled only for VERSION_US.
  */
-s32 Items_SelectToggleRowTextGerman(TextBoundsText *textRow) {
+s32 Items_SelectToggleRowTextGerman(MenuBuildEntry *textRow) {
     s32 toggleRow;
 
-    toggleRow = textRow->value;
+    toggleRow = textRow->index;
     switch (toggleRow) {
     case 2:
     default:
         if (g_gameSettings.menuToggles[0] != 0) {
-            textRow->text = &g_menuToggleChargeDartRifleEnabledText;
+            textRow->table = &g_menuToggleChargeDartRifleEnabledText;
         } else {
-            textRow->text = &g_menuToggleChargeDartRifleDisabledText;
+            textRow->table = &g_menuToggleChargeDartRifleDisabledText;
         }
         break;
     case 3:
         if (g_gameSettings.menuToggles[1] != 0) {
-            textRow->text = &g_menuToggleFirestormEnabledText;
+            textRow->table = &g_menuToggleFirestormEnabledText;
         } else {
-            textRow->text = &g_menuToggleFirestormDisabledText;
+            textRow->table = &g_menuToggleFirestormDisabledText;
         }
         break;
     case 4:
         if (g_gameSettings.menuToggles[2] != 0) {
-            textRow->text = &g_menuToggleAssaultRifleEnabledText;
+            textRow->table = &g_menuToggleAssaultRifleEnabledText;
         } else {
-            textRow->text = &g_menuToggleAssaultRifleDisabledText;
+            textRow->table = &g_menuToggleAssaultRifleDisabledText;
         }
         break;
     case 5:
         if (g_gameSettings.menuToggles[3] != 0) {
-            textRow->text = &g_menuTogglePlasmaRifleEnabledText;
+            textRow->table = &g_menuTogglePlasmaRifleEnabledText;
         } else {
-            textRow->text = &g_menuTogglePlasmaRifleDisabledText;
+            textRow->table = &g_menuTogglePlasmaRifleDisabledText;
         }
         break;
     case 6:
         if (g_gameSettings.menuToggles[4] != 0) {
-            textRow->text = &g_menuToggleCerebralBoreEnabledText;
+            textRow->table = &g_menuToggleCerebralBoreEnabledText;
         } else {
-            textRow->text = &g_menuToggleCerebralBoreDisabledText;
+            textRow->table = &g_menuToggleCerebralBoreDisabledText;
         }
         break;
     case 7:
         if (g_gameSettings.menuToggles[5] != 0) {
-            textRow->text = &g_menuToggleGrenadeLauncherEnabledText;
+            textRow->table = &g_menuToggleGrenadeLauncherEnabledText;
         } else {
-            textRow->text = &g_menuToggleGrenadeLauncherDisabledText;
+            textRow->table = &g_menuToggleGrenadeLauncherDisabledText;
         }
         break;
     case 8:
         if (g_gameSettings.menuToggles[6] != 0) {
-            textRow->text = &g_menuToggleScorpionLauncherEnabledText;
+            textRow->table = &g_menuToggleScorpionLauncherEnabledText;
         } else {
-            textRow->text = &g_menuToggleScorpionLauncherDisabledText;
+            textRow->table = &g_menuToggleScorpionLauncherDisabledText;
         }
         break;
     case 9:
         if (g_gameSettings.menuToggles[8] != 0) {
-            textRow->text = &g_menuToggleTorpedoLauncherEnabledText;
+            textRow->table = &g_menuToggleTorpedoLauncherEnabledText;
         } else {
-            textRow->text = &g_menuToggleTorpedoLauncherDisabledText;
+            textRow->table = &g_menuToggleTorpedoLauncherDisabledText;
         }
         break;
     }
