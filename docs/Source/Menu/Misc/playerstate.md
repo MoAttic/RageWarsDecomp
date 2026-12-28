@@ -358,7 +358,7 @@ Behavior:
 Parameters:
 
 - `entry`: Not used.
-- `menuOwner`: Creation parameters (struct ParamsPakAllocateMenu *) for the new menu.
+- `menuOwner`: Parent menu (struct MenuBuildState *) of the new menu.
 - `menuContext`: Message list that will own the new menu.
 
 Returns: Always 1, even when allocation fails.
@@ -397,7 +397,7 @@ Behavior:
 Parameters:
 
 - `entry`: Not used.
-- `menuOwner`: Creation parameters (struct ParamsPakAllocateMenu *) for the new menu.
+- `menuOwner`: Parent menu (struct MenuBuildState *) of the new menu.
 - `menuContext`: Message list that will own the new menu.
 
 Returns: Always 1, even when allocation fails.

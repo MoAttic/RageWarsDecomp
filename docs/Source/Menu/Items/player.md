@@ -125,7 +125,7 @@ Behavior:
 Parameters:
 
 - `first`: Not used by the menu creation it is forwarded to.
-- `second`: Creation parameters (struct MenuCreationParameters *) for the new menu; read only when g_controllerReturnPending is nonzero.
+- `second`: Menu (struct MenuBuildState *) whose recorded dialog is opened; read only when g_controllerReturnPending is nonzero.
 - `third`: Message list (struct MessageList *) that will own the new menu; read only when g_controllerReturnPending is nonzero.
 
 Returns: Always 1, even when menu creation fails.

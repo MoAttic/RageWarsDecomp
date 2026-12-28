@@ -44,30 +44,6 @@ Behavior:
 
 - Reports the entry index, width and height that text layout measured for a layer.
 
-### struct ParamsPakAllocateMenu
-
-```c
-struct ParamsPakAllocateMenu
-```
-
-A live menu as the source of the four words of a child menu.
-
-Behavior:
-
-- Passes the parent definition, player, controller and extra word to a new menu.
-
-### struct MenuTemplateParameters
-
-```c
-struct MenuTemplateParameters
-```
-
-A live menu as the source of a menu built from a template.
-
-Behavior:
-
-- Passes the open mode, player, controller and extra word to a new menu.
-
 ### struct CMenuFontInfo_t
 
 ```c
@@ -115,18 +91,6 @@ A menu entry whose resource word ends in the character it shows.
 Behavior:
 
 - Tells the pak menu which character to draw.
-
-### struct MenuCreationParameters
-
-```c
-struct MenuCreationParameters
-```
-
-A live menu as the source of a menu made from a dialog.
-
-Behavior:
-
-- Passes the dialog, player, controller and extra word that a menu is created from.
 
 ### struct TextBoundsFont
 

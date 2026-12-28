@@ -320,10 +320,10 @@ Parameters:
 ### Menu_CreateMenuFromParameters
 
 ```c
-void *Menu_CreateMenuFromParameters(struct MessageList *owner, struct MenuCreationParameters *params);
+void *Menu_CreateMenuFromParameters(struct MessageList *owner, MenuBuildState *source);
 ```
 
-Opens the dialog recorded in a parameter block, typically a menu's way back to its parent.
+Opens the dialog recorded in a menu, typically a menu's way back to its parent.
 
 Behavior:
 
@@ -332,7 +332,7 @@ Behavior:
 Parameters:
 
 - `owner`: Message list that receives the menu; MUST NOT be null.
-- `params`: Block with the dialog at offset 0x18 and player, input and extra argument after it; MUST NOT be null.
+- `source`: Menu whose openMode holds the dialog and whose player, input and extra argument are passed on; MUST NOT be null.
 
 Returns: The new menu, or null when the dialog is null or the allocation fails.
 
@@ -519,12 +519,12 @@ Activate callback that opens the dialog a menu has recorded and reports whether 
 
 Behavior:
 
-- Calls Menu_CreateMenuFromParameters with the list and the block.
+- Calls Menu_CreateMenuFromParameters with the list and the menu.
 
 Parameters:
 
 - `first`: Not read.
-- `second`: Parameter block, normally the current menu.
+- `second`: Current menu, holding the recorded dialog.
 - `third`: Message list that receives the new menu.
 
 Returns: 1 when a menu was created (which closes the caller's menu), otherwise 0.
@@ -648,7 +648,7 @@ Returns: The new menu, or null when the allocation fails.
 ### Menu_CreateMenuFromTemplate
 
 ```c
-MenuBuildState *Menu_CreateMenuFromTemplate(struct MessageList *owner, struct MenuTemplateParameters *params, MenuBuildDefinition *list);
+MenuBuildState *Menu_CreateMenuFromTemplate(struct MessageList *owner, MenuBuildState *source, MenuBuildDefinition *list);
 ```
 
 Creates a menu that inherits open mode, player, controller and extra argument from another menu.
@@ -660,7 +660,7 @@ Behavior:
 Parameters:
 
 - `owner`: Message list that receives the menu; MUST NOT be null.
-- `params`: Block read at offsets 0x18 to 0x24 (normally the current menu); MUST NOT be null.
+- `source`: Menu whose open mode, player, input and extra argument are inherited; MUST NOT be null.
 - `list`: Menu definition; MUST NOT be null.
 
 Returns: The new menu, or null when the allocation fails.
@@ -668,7 +668,7 @@ Returns: The new menu, or null when the allocation fails.
 ### Menu_AllocateMenu
 
 ```c
-MenuBuildState *Menu_AllocateMenu(struct MessageList *owner, struct ParamsPakAllocateMenu *params, MenuBuildDefinition *list);
+MenuBuildState *Menu_AllocateMenu(struct MessageList *owner, MenuBuildState *source, MenuBuildDefinition *list);
 ```
 
 Creates a child menu that records the parent's definition as its open mode, so it can reopen the parent.
@@ -680,7 +680,7 @@ Behavior:
 Parameters:
 
 - `owner`: Message list that receives the menu; MUST NOT be null.
-- `params`: Block read at offsets 0x14 (definition), 0x1C (player), 0x20 (input) and 0x24 (extra argument), normally the parent menu.
+- `source`: Parent menu, whose definition, player, input and extra argument are read; MUST NOT be null.
 - `list`: Menu definition; MUST NOT be null.
 
 Returns: The new menu, or null when the allocation fails.

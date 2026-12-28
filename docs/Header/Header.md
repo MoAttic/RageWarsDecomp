@@ -2833,13 +2833,10 @@ Page: [option_and_text_layer_views](../Include/Menu/option_and_text_layer_views.
 - [option_and_text_layer_views struct MenuOption](../Include/Menu/option_and_text_layer_views.md#struct-menuoption): A menu entry as the option sprite drawing reads it.
 - [option_and_text_layer_views struct MenuOptionFade](../Include/Menu/option_and_text_layer_views.md#struct-menuoptionfade): A live menu block as the option sprite drawing reads its fade.
 - [option_and_text_layer_views struct TextLayerMetrics](../Include/Menu/option_and_text_layer_views.md#struct-textlayermetrics): The measured size of one text layer entry.
-- [option_and_text_layer_views struct ParamsPakAllocateMenu](../Include/Menu/option_and_text_layer_views.md#struct-paramspakallocatemenu): A live menu as the source of the four words of a child menu.
-- [option_and_text_layer_views struct MenuTemplateParameters](../Include/Menu/option_and_text_layer_views.md#struct-menutemplateparameters): A live menu as the source of a menu built from a template.
 - [option_and_text_layer_views struct CMenuFontInfo_t](../Include/Menu/option_and_text_layer_views.md#struct-cmenufontinfo_t): Font settings of a menu text style, with its kind, cell size, scale, shadow offset and six colour entries.
 - [option_and_text_layer_views struct Outer](../Include/Menu/option_and_text_layer_views.md#struct-outer): Partial view of an outer menu record whose rules pointer sits at offset 0x14.
 - [option_and_text_layer_views struct MenuCallbackListOwner](../Include/Menu/option_and_text_layer_views.md#struct-menucallbacklistowner): A message list viewed from its second word, the oldest menu.
 - [option_and_text_layer_views struct ObjectPakDrawMenuCharacter](../Include/Menu/option_and_text_layer_views.md#struct-objectpakdrawmenucharacter): A menu entry whose resource word ends in the character it shows.
-- [option_and_text_layer_views struct MenuCreationParameters](../Include/Menu/option_and_text_layer_views.md#struct-menucreationparameters): A live menu as the source of a menu made from a dialog.
 - [option_and_text_layer_views struct TextBoundsFont](../Include/Menu/option_and_text_layer_views.md#struct-textboundsfont): The font cell of a text bounds query, with its kind, width and height.
 - [option_and_text_layer_views struct TextBoundsBox](../Include/Menu/option_and_text_layer_views.md#struct-textboundsbox): Partial view of a text box whose width and height sit at offsets 0x24 and 0x28.
 
