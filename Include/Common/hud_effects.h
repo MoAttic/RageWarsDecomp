@@ -265,7 +265,7 @@ struct ProjectedMark {
     /** Placement of the mark quad. */
     ProjectedMarkTransform transform;
     /** Actor whose projected effect this is. */
-    s32 owner;
+    void *owner;
 };
 
 /**

@@ -2937,7 +2937,7 @@ struct EffectEventsSpawnAttachedEffect {
     char pad0[0x6C];
     f32 scale;
     char pad70[0x1D8 - 0x70];
-    s32 target;
+    void *target;
     char pad1DC[0x2A0 - 0x1DC];
     CVector3 offset;
     char pad2AC[0x11E8 - 0x2AC];

@@ -34,7 +34,7 @@ struct EffectDesc {
 
 extern struct SceneEffect *Animpool_SpawnDescribedSceneEffect(struct CAnimPool *scene, struct EffectDesc *desc);
 
-extern void *Animpool_AcquireSceneEffect(s32 effectPool, s32 *referenceCount);
+extern void *Animpool_AcquireSceneEffect(struct CAnimPool *pool, s32 *referenceCount);
 
 struct CROMObjectInfo;
 /**

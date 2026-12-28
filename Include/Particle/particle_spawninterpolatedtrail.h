@@ -11,7 +11,7 @@ struct Shared_Particle;
 struct Shared_ParticleDesc;
 
 extern void Particle_ReleaseFirstHandle(char *obj, unsigned char count);
-extern void *Particle_FindOwnerEntry(struct EffectSystem *effectSystem, s32, struct Shared_ParticleDesc *effectEntry);
+extern void *Particle_FindOwnerEntry(struct EffectSystem *effectSystem, void *ownerId, struct Shared_ParticleDesc *effectEntry);
 extern void Particle_InsertEntryGroup(struct EffectSystem *, struct Shared_Particle *);
 extern s32 Particle_RandomInclusiveCount(s32);
 extern void Particle_AdvanceRandomWhenNonzero(f32);

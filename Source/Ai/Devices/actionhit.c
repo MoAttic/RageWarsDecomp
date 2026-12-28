@@ -190,7 +190,7 @@ void Action_ActivateActorAndClearMotion(void *actor, ActorMotionState *motionSta
     Rumble_SetActorStateBit(flag, actor, 1);
     Link_DispatchActorLinks(actor, 0x4000, actor);
     motionState->ai.speed = 0;
-    Fx_RecycleOwnerParticles(&g_gameSession.hud.actors, (s32)actor);
+    Fx_RecycleOwnerParticles(&g_gameSession.hud.actors, actor);
     if (flag->mode != 4) {
         Events_DispatchCallback(actor, actor, 6,
                       ((LevelActor *)actor)->position0, local);
@@ -213,7 +213,7 @@ void Action_DeactivateBreakable(BreakableHitContext *breakableHitContext) {
     flag = &g_world;
     Rumble_SetActorStateBit(flag, breakableHitContext, 0);
     Link_DispatchActorLinks(breakableHitContext, 0x8000, breakableHitContext);
-    Fx_RecycleOwnerParticles(&g_gameSession.hud.actors, (s32)breakableHitContext);
+    Fx_RecycleOwnerParticles(&g_gameSession.hud.actors, breakableHitContext);
     if (flag->mode != 4) {
         Events_DispatchCallback(breakableHitContext, breakableHitContext, 7,
                       breakableHitContext->position, local);

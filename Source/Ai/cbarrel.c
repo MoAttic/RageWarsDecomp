@@ -972,13 +972,13 @@ void Barrel_SpawnActorEffect(void *actor, s32 kind, Triple input, s32 spawnFlags
     struct Node75 *actorField;
     CActor_t *typedActor;
     s32 mode;
-    s32 eventValue;
+    struct LevelActor *eventTarget;
     s32 value;
 
     typedActor = 0;
     mode = 1;
     InstHdr_CopyActorPositionAndModel(actor, *(CVector3 *)&input, (CVector3 *)&copiedInput, &actorField, 0, mode);
-    eventValue = 0;
+    eventTarget = 0;
 
     switch (((CActor_t *)actor)->actor.kind) {
     case 0:
@@ -992,7 +992,7 @@ void Barrel_SpawnActorEffect(void *actor, s32 kind, Triple input, s32 spawnFlags
         typedActor = actor;
         position = typedActor->actor.position1;
         rotation = Gobjinst_BuildActorAimQuaternion(typedActor);
-        eventValue = (s32)typedActor->actor.lockOn;
+        eventTarget = (struct LevelActor *)typedActor->actor.lockOn;
         if (Gobjinst_GetModelRenderMode(typedActor) == 5) {
             mode = 3;
         }
@@ -1004,7 +1004,7 @@ void Barrel_SpawnActorEffect(void *actor, s32 kind, Triple input, s32 spawnFlags
         break;
     }
 
-    Particle_SpawnEffectGroup((struct EffectSystem *)&g_actorParticleEffectSystem[0], actor, actor, 0, eventValue, kind,
+    Particle_SpawnEffectGroup((struct EffectSystem *)&g_actorParticleEffectSystem[0], actor, actor, 0, eventTarget, kind,
                   position, rotation, *(CVector3 *)&copiedInput, 0, -1, mode);
 
     if ((((CActor_t *)actor)->actor.kind == 1) && (typedActor->actor.type == 1036)) {

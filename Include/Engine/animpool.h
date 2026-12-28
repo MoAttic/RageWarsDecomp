@@ -7,7 +7,8 @@ struct SceneStreamPair;
 struct BitReader;
 extern struct SceneStreamPair g_cameraVolumeBoundsMinZ;
 struct CAnimPool;
-extern void Animpool_UpdateSceneEffects(struct CAnimPool *scene, s32 world);
+struct Shared_World;
+extern void Animpool_UpdateSceneEffects(struct CAnimPool *scene, struct Shared_World *world);
 
 #include "Engine/bit_reader.h"
 #endif

@@ -236,11 +236,11 @@ void MovingAI_SpawnConfiguredModelEffect(LevelActor *actor, ActorMotionState *ow
  * @param spawnColor Color (velocity) vector of the effect.
  * @param spawnOwner Owner word of the effect.
  * @param spawnId Effect model id.
- * @param spawnCount Value passed as the count argument; 0 spawns nothing.
+ * @param definition Actor definition of the effect; null spawns nothing.
  */
 void MovingAI_SpawnConfiguredSceneEffect(LevelActor *actor, ActorMotionState *spawnState, Triple spawnPosition, Triple spawnColor,
-                   struct Node75 *spawnOwner, s32 spawnId, s32 spawnCount) {
-    if (Animpool_SpawnSceneEffect(&g_sceneEffectPool, spawnId, 0, spawnCount,
+                   struct Node75 *spawnOwner, s32 spawnId, struct ActorDefinitionHeader *definition) {
+    if (Animpool_SpawnSceneEffect(&g_sceneEffectPool, spawnId, 0, definition,
                       spawnOwner, *(CVector3 *)&spawnPosition,
                       actor->yaw,
                       actor->position1, *(CVector3 *)&spawnColor,

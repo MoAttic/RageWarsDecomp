@@ -336,9 +336,7 @@ void DamageAI_ActivateActor(Obj5324 *actor, s32 *activationContext) {
             Barrel_SpawnActorEffect(actor, activationRecord->spawnEffectKind, actor->pos.t, 0);
         }
         Barrel_SpawnFlaggedEffects(actor, activationContext, 4, activationRecord->primaryEffectMask, activationRecord->secondaryEffectMask);
-        /* Fx_RecycleOwnerParticles unlinks the walker by the object's 32-bit identity;
-         * the registry holds those identities as s32. */
-        Fx_RecycleOwnerParticles(&g_gameSession.hud.actors, (s32)actor);
+        Fx_RecycleOwnerParticles(&g_gameSession.hud.actors, actor);
         if (pFlag->mode != mode) {
             goto block_10;
         }

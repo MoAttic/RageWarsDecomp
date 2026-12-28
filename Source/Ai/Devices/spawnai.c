@@ -230,12 +230,12 @@ static __inline__ void spawnSelected(LevelActor *object, SpawnDispatchOwner *own
  * @param position Spawn position.
  * @param velocity Passed as the effect's color vector.
  * @param type Effect model id.
- * @param entry Actor definition pointer, passed as the count argument.
+ * @param entry Actor definition of the effect.
  * @param world Passed as the effect owner word.
  */
 static __inline__ void spawnParticles(LevelActor *object, SpawnDispatchOwner *owner,
         CVector3 position, CVector3 velocity, s32 type, s32 *entry, struct Node75 *world) {
-    if (Animpool_SpawnSceneEffect(&g_sceneEffectPool, type, 0, (s32)entry, world, position,
+    if (Animpool_SpawnSceneEffect(&g_sceneEffectPool, type, 0, (struct ActorDefinitionHeader *)entry, world, position,
             object->yaw, object->position1, velocity, &owner->motion.animation)) {
         owner->motion.remainingCount--;
     }

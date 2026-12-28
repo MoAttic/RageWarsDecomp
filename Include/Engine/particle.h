@@ -11,7 +11,7 @@ struct EffectSystem;
 extern void Particle_RetireOwnedActors(struct EffectSystem *world, void *owner);
 #include "types.h"
 struct EffectSystem;
-extern void Particle_ReleaseOwnerEmitters(struct EffectSystem *world, s32 owner);
+extern void Particle_ReleaseOwnerEmitters(struct EffectSystem *world, void *owner);
 #include "types.h"
 struct EffectSystem;
 struct GameplayCamera;
@@ -184,7 +184,7 @@ extern void Particle_DrawGroundShadow(struct Shared_Particle *actor, struct Game
 extern u8 g_particleAttachmentModeFlags;
 struct Shared_Particle;
 void Particle_Update(struct Shared_Particle *particle);
-extern int Particle_GetEffectResource(void *particle);
+extern void *Particle_GetEffectResource(void *particle);
 #if defined(VERSION_US_REV1)
 extern struct MinigunTextLayout g_minigunText;
 #endif

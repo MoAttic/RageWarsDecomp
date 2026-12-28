@@ -6,6 +6,7 @@
 
 struct SceneEffect;
 struct Node75;
-extern struct SceneEffect * Animpool_SpawnSceneEffect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, struct Node75 *owner,CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
+struct ActorDefinitionHeader;
+extern struct SceneEffect * Animpool_SpawnSceneEffect(struct CAnimPool *scene, s32 id, s32 variant, struct ActorDefinitionHeader *definition, struct Node75 *owner,CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
 
 #endif

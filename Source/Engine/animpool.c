@@ -37,13 +37,13 @@ static inline SceneEffect *take_effect(struct CAnimPool *scene, s32 *ref) {
 /**
  * Spawns a scene effect from explicit values for the animation object path.
  *
- * @behavior Returns null when g_screenImageResourcesEnabled is 0, count is 0 or the id cannot be resolved. A
+ * @behavior Returns null when g_screenImageResourcesEnabled is 0, definition is null or the id cannot be resolved. A
  *    variant of -1 or 0 becomes the id's model id. Takes a pool node, initialises it as an actor and runs its type
  *    update.
  * @param scene Effect pool.
  * @param id Model index, or -1 to find it by the variant.
  * @param variant Model id.
- * @param count Number of effects asked for. Zero spawns nothing.
+ * @param definition Actor definition of the effect. Null spawns nothing.
  * @param owner Owner of the effect.
  * @param position World position.
  * @param scale Size of the effect.
@@ -52,13 +52,13 @@ static inline SceneEffect *take_effect(struct CAnimPool *scene, s32 *ref) {
  * @param ref Counter raised while the effect lives, or null.
  * @return The effect, or null when it was not spawned.
  */
-static inline SceneEffect *spawn_effect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, struct Node75 *owner, CVector3 position,
+static inline SceneEffect *spawn_effect(struct CAnimPool *scene, s32 id, s32 variant, struct ActorDefinitionHeader *definition, struct Node75 *owner, CVector3 position,
                                    f32 scale, CVector3 direction, CVector3 color, s32 *ref) {
     SceneEffect *effect;
     if (g_screenImageResourcesEnabled == 0) {
         return 0;
     }
-    if (count == 0) {
+    if (definition == 0) {
         return 0;
     }
     if (id == -1) {
@@ -74,7 +74,7 @@ static inline SceneEffect *spawn_effect(struct CAnimPool *scene, s32 id, s32 var
     if (effect == 0) {
         return 0;
     }
-    Gobjinst_InitializeActor(effect, id, variant, g_defaultCameraSurfaceType, count, -1, owner, scale, position, 0x80000, color, direction, 0);
+    Gobjinst_InitializeActor(effect, id, variant, g_defaultCameraSurfaceType, definition, -1, owner, scale, position, 0x80000, color, direction, 0);
     Gobjinst_DispatchActorTypeUpdate(effect);
     return effect;
 }
@@ -82,7 +82,7 @@ static inline SceneEffect *spawn_effect(struct CAnimPool *scene, s32 id, s32 var
  * Spawns the effect of an animation object variant.
  *
  * @behavior Resolves the variant's effect id and requests its pack directory entry and first record. Takes the
- *    effect count from the record, scales the color vector by the record's packed float factor, and spawns the
+ *    actor definition from the record, scales the color vector by the record's packed float factor, and spawns the
  *    effect. Both requested resources are unlocked afterwards.
  * @param scene Animation pool.
  * @param variant Model variant of the animation object.
@@ -102,7 +102,7 @@ SceneEffect *Animpool_SpawnAnimationObject(struct CAnimPool *scene, s32 variant,
     void **descriptor;
     void **resource;
     CROMObjectInfo *record;
-    s32 count;
+    struct ActorDefinitionHeader *definition;
     s32 size;
     s32 clip;
     effect = 0;
@@ -115,9 +115,9 @@ SceneEffect *Animpool_SpawnAnimationObject(struct CAnimPool *scene, s32 variant,
             resource = Cache_RequestResource(0, clip, clip, size, 0, 0, 0, &s_animObjectInfoText, 1);
             if (resource != 0) {
                 record = SetN64_GetPackSection(*resource, 0);
-                count = Scene_GetActorDefinition(&g_world, record->variation);
+                definition = Scene_GetActorDefinition(&g_world, record->variation);
                 Graphu64_ScaleVector(&color, &color, Menu_ExpandFloatHighWord(record->unitScale));
-                effect = spawn_effect(scene, id, variant, count, owner, position, scale, direction, color, ref);
+                effect = spawn_effect(scene, id, variant, definition, owner, position, scale, direction, color, ref);
                 Cache_UnlockResource(0, resource);
             }
             Cache_UnlockResource(0, descriptor);
@@ -158,13 +158,13 @@ static inline SceneEffect *take_effect_animpool_spawndescribedsceneeffect(struct
 /**
  * Spawns a scene effect for a description record.
  *
- * @behavior Returns null when g_screenImageResourcesEnabled is 0, count is 0 or the id cannot be resolved. A
+ * @behavior Returns null when g_screenImageResourcesEnabled is 0, definition is null or the id cannot be resolved. A
  *    variant of -1 or 0 becomes the id's model id. Takes a pool node, initialises it as an actor and runs its type
  *    update.
  * @param scene Effect pool.
  * @param id Model index, or -1 to find it by the variant.
  * @param variant Model id.
- * @param count Number of effects asked for. Zero spawns nothing.
+ * @param definition Actor definition of the effect. Null spawns nothing.
  * @param owner Owner of the effect.
  * @param position World position.
  * @param scale Size of the effect.
@@ -173,14 +173,14 @@ static inline SceneEffect *take_effect_animpool_spawndescribedsceneeffect(struct
  * @param ref Counter raised while the effect lives, or null.
  * @return The effect, or null when it was not spawned.
  */
-static inline SceneEffect *spawn_effect_animpool_spawndescribedsceneeffect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, struct Node75 *owner,CVector3 position,
+static inline SceneEffect *spawn_effect_animpool_spawndescribedsceneeffect(struct CAnimPool *scene, s32 id, s32 variant, struct ActorDefinitionHeader *definition, struct Node75 *owner,CVector3 position,
                                    f32 scale, CVector3 direction, CVector3 color, s32 *ref) {
     SceneEffect *effect;
 
     if (g_screenImageResourcesEnabled == 0) {
         return 0;
     }
-    if (count == 0) {
+    if (definition == 0) {
         return 0;
     }
     if (id == -1) {
@@ -196,7 +196,7 @@ static inline SceneEffect *spawn_effect_animpool_spawndescribedsceneeffect(struc
     if (effect == 0) {
         return 0;
     }
-    Gobjinst_InitializeActor(effect, id, variant, g_defaultCameraSurfaceType, count, -1, owner, scale, position, 0x80000, color, direction, 0);
+    Gobjinst_InitializeActor(effect, id, variant, g_defaultCameraSurfaceType, definition, -1, owner, scale, position, 0x80000, color, direction, 0);
     Gobjinst_DispatchActorTypeUpdate(effect);
     return effect;
 }
@@ -204,13 +204,13 @@ static inline SceneEffect *spawn_effect_animpool_spawndescribedsceneeffect(struc
 /**
  * Spawns the effect a description record asks for.
  *
- * @behavior Spawns the effect as Animpool_SpawnSceneEffect does, taking the id, variant, count, owner, position, scale, direction and color from the description and attaching no counted reference.
+ * @behavior Spawns the effect as Animpool_SpawnSceneEffect does, taking the id, variant, definition, owner, position, scale, direction and color from the description and attaching no counted reference.
  * @param scene Animation pool.
  * @param desc Effect description record; only read.
- * @return The effect, or 0 when resources are off, the count is 0, the id is unresolved or no node is free.
+ * @return The effect, or 0 when resources are off, the definition is null, the id is unresolved or no node is free.
  */
 SceneEffect *Animpool_SpawnDescribedSceneEffect(struct CAnimPool *scene, EffectDesc *desc) {
-    return spawn_effect_animpool_spawndescribedsceneeffect(scene, desc->actor.kind, desc->actor.type, (s32)desc->actor.definition, desc->actor.region,
+    return spawn_effect_animpool_spawndescribedsceneeffect(scene, desc->actor.kind, desc->actor.type, desc->actor.definition, desc->actor.region,
                         desc->actor.position0, desc->actor.yaw, desc->actor.position1, desc->actor.scale, 0);
 }
 
@@ -285,11 +285,11 @@ static inline s32 overlaps(SceneEffect *effect, f32 *max) {
 /**
  * Spawns an effect in a scene.
  *
- * @behavior Returns 0 when screen image resources are off or the count is 0. A missing effect id is resolved from the variant, and a default variant from the id. It takes a node from the free list, always when visibility is on and otherwise while fewer than three effects are active, then initialises it as an actor with the given vectors and starts it.
+ * @behavior Returns 0 when screen image resources are off or the definition is null. A missing effect id is resolved from the variant, and a default variant from the id. It takes a node from the free list, always when visibility is on and otherwise while fewer than three effects are active, then initialises it as an actor with the given vectors and starts it.
  * @param scene Animation pool.
  * @param id Effect model index, or -1 to resolve it from the variant.
  * @param variant Model variant, or -1 or 0 to take the default of the id.
- * @param count Number of effect instances, 0 spawns nothing.
+ * @param definition Actor definition of the effect, null spawns nothing.
  * @param owner Owner of the effect.
  * @param position Spawn position.
  * @param scale Effect scale.
@@ -298,11 +298,11 @@ static inline s32 overlaps(SceneEffect *effect, f32 *max) {
  * @param ref Counted reference attached to the effect, or 0.
  * @return The effect, or 0.
  */
-SceneEffect *Animpool_SpawnSceneEffect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, struct Node75 *owner,CVector3 position, f32 scale,
+SceneEffect *Animpool_SpawnSceneEffect(struct CAnimPool *scene, s32 id, s32 variant, struct ActorDefinitionHeader *definition, struct Node75 *owner,CVector3 position, f32 scale,
                       CVector3 direction, CVector3 color, s32 *ref) {
     SceneEffect *effect;
 
-    if (g_screenImageResourcesEnabled == 0 || count == 0) {
+    if (g_screenImageResourcesEnabled == 0 || definition == 0) {
         return 0;
     }
     if (id == -1) {
@@ -318,7 +318,7 @@ SceneEffect *Animpool_SpawnSceneEffect(struct CAnimPool *scene, s32 id, s32 vari
     if (effect == 0) {
         return 0;
     }
-    Gobjinst_InitializeActor(effect, id, variant, g_defaultCameraSurfaceType, count, -1, owner, scale, position, 0x80000, color, direction, 0);
+    Gobjinst_InitializeActor(effect, id, variant, g_defaultCameraSurfaceType, definition, -1, owner, scale, position, 0x80000, color, direction, 0);
     Gobjinst_DispatchActorTypeUpdate(effect);
     return effect;
 }
@@ -330,10 +330,10 @@ SceneEffect *Animpool_SpawnSceneEffect(struct CAnimPool *scene, s32 id, s32 vari
  *    clears its counted reference once it is inactive. Any other effect is marked inactive, loses actor flag 0x200,
  *    releases its reference and moves from the used list to the free list.
  * @param scene Animation pool holding the used list.
- * @param world Address of the world that receives the registered effects.
+ * @param world World that receives the registered effects.
  * @note A culled effect keeps its ref pointer until the node is taken again.
  */
-void Animpool_UpdateSceneEffects(struct CAnimPool *scene, s32 world) {
+void Animpool_UpdateSceneEffects(struct CAnimPool *scene, struct Shared_World *world) {
     SceneEffect *effect;
     SceneEffect *next;
     f32 *max;
@@ -373,13 +373,12 @@ void Animpool_UpdateSceneEffects(struct CAnimPool *scene, s32 world) {
  *
  * @behavior Fails while visibility is off and three or more effects are in use. Otherwise it moves the first free
  *    effect to the front of the used list and attaches the counted reference, which it increments.
- * @param effectPool Address of the animation pool.
+ * @param pool Animation pool.
  * @param referenceCount Counted reference to attach, or 0.
  * @return The effect, or 0 when none is available.
  * @note The caller MUST initialise the node's actor before the next scene effect update.
  */
-void *Animpool_AcquireSceneEffect(s32 effectPool, s32 *referenceCount) {
-    struct CAnimPool *pool = (struct CAnimPool *)effectPool;
+void *Animpool_AcquireSceneEffect(struct CAnimPool *pool, s32 *referenceCount) {
     SceneEffect *acquiredEffect;
 
     if ((g_world.visibilityEnabled != 0) || ((u32)pool->UsedList.count < 3)) {

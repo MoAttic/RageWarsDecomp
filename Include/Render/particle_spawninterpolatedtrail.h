@@ -28,7 +28,7 @@ struct RncHeader {
 typedef struct RncHeader RncHeader;
 struct EffectSystem;
 struct CVector3_t;
-void Particle_AverageOwnerEffectPositions(struct EffectSystem *effectSystem, s32 ownerId, CVector3 *averagePositionOut);
+void Particle_AverageOwnerEffectPositions(struct EffectSystem *effectSystem, void *ownerId, CVector3 *averagePositionOut);
 struct Shared_Particle;
 void Particle_UpdateMatrix(struct Shared_Particle *particle);
 struct LevelActor;

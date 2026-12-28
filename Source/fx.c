@@ -731,7 +731,7 @@ void Fx_AddParticleRibbonSamples(RibbonWorld *ribbonWorld, Shared_Particle *part
  * @param object Owner being detached.
  * @behavior Ribbons owned by the object release their reference counts and lose the owner so they can fade out.
  */
-void Fx_DetachEffectOwner(RibbonWorld *owner, int object) {
+void Fx_DetachEffectOwner(RibbonWorld *owner, void *object) {
     float minimumValue;
     u8 effectReferenceCount;
     u8 ribbonReferenceCount;
@@ -743,7 +743,7 @@ void Fx_DetachEffectOwner(RibbonWorld *owner, int object) {
     if (effect != 0) {
         do {
             attachedObject = ((struct RibbonActor *)effect)->object;
-            if ((int)attachedObject == object) {
+            if (attachedObject == object) {
                 if (attachedObject != 0) {
                     if (((struct RibbonActor *)effect)->flags & 1) {
                         effectReferenceCount = ((LevelActor *)attachedObject)->ribbonReferenceCount;
@@ -892,7 +892,7 @@ void Fx_AddTimedCallback(s32 ownerAddress, s32 callbackContextAddress, s32 callb
  * @return The mark, or 0 when the frame's mark limit was already used.
  * @behavior One mark per frame is placed, oriented to the normal and nudged off the surface, reusing the oldest mark when the free list is empty.
  */
-ProjectedMark *Fx_SpawnImpactMark(RibbonWorld *scene, CVector3 position, CVector3 normal, s32 surface, s32 owner) {
+ProjectedMark *Fx_SpawnImpactMark(RibbonWorld *scene, CVector3 position, CVector3 normal, s32 surface, void *owner) {
     f32 matrix[16];
     CQuatern rotation;
     ProjectedMark *node;
@@ -962,7 +962,7 @@ done:
  * @param ownerId Owner whose marks are freed.
  * @behavior Marks owned by the id move back to the free list from all ten surface cells.
  */
-void Fx_RecycleOwnerParticles(RibbonWorld *particlePool, s32 ownerId) {
+void Fx_RecycleOwnerParticles(RibbonWorld *particlePool, void *ownerId) {
     s32 count;
     s32 offset;
     void **slot;

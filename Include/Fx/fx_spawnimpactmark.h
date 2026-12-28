@@ -23,10 +23,10 @@ struct RibbonWorld;
 struct CVector3_t;
 struct ProjectedMark;
 struct RibbonWorld;
-struct ProjectedMark *Fx_SpawnImpactMark(struct RibbonWorld *scene, CVector3 position, CVector3 normal, s32 surface, s32 owner);
+struct ProjectedMark *Fx_SpawnImpactMark(struct RibbonWorld *scene, CVector3 position, CVector3 normal, s32 surface, void *owner);
 struct RibbonWorld;
 void Fx_UpdateAttachedEffects(struct RibbonWorld *owner);
 void Fx_UpdateTimedCallbacks(void *owner);
-extern void Fx_RecycleOwnerParticles(struct RibbonWorld *particlePool, s32 ownerId);
+extern void Fx_RecycleOwnerParticles(struct RibbonWorld *particlePool, void *ownerId);
 
 #endif

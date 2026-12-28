@@ -148,7 +148,7 @@ extern float g_particleQuadMatrixScale;
 
 
 
-extern void Fx_DetachEffectOwner(struct RibbonWorld *owner, int object);
+extern void Fx_DetachEffectOwner(struct RibbonWorld *owner, void *object);
 
 
 

@@ -144,7 +144,7 @@ void Playerai_HandlePlayerDeath(struct Player *player, void *attacker, s32 damag
     s16 unusedShort;
     void *resetMessageTarget;
     void *releaseMessageTarget;
-    s32 deathEffectFrame;
+    struct LevelActor *deathEffectTarget;
     void *spawnedAmmoPickup;
     s32 unusedDeathWord;
     s32 firstAmmoRandom;
@@ -196,7 +196,7 @@ void Playerai_HandlePlayerDeath(struct Player *player, void *attacker, s32 damag
     Playerai_ResetDamageTimers((s32)player);
     ((struct Player *)player)->cooldown = 0;
     ((struct Player *)player)->zoom = 0;
-    Particle_ReleaseOwnerListTwoEffects(&g_actorParticleEffectSystem, (s32)player);
+    Particle_ReleaseOwnerListTwoEffects(&g_actorParticleEffectSystem, player);
     flow = &g_transientPlayerList.game.counters;
     if ((flow->enabled != 0)
         && gameplayTransitionEnabled(player->profile->bossKind)
@@ -467,11 +467,11 @@ case 7:
             }
             motionVector.z = (f32) (motionRandomZ - ((signedMotionRandomZ >> 10) << 10)) - g_playerDeathMotionCenter;
             motionOutput = Gobjinst_BuildActorAimQuaternion((char *)player);
-            deathEffectFrame = ((struct Player *)player)->actorParts[0].lockOn;
+            deathEffectTarget = (struct LevelActor *)((struct Player *)player)->actorParts[0].lockOn;
             if (Gobjinst_GetModelRenderMode(player) == 5) {
                 deathEffectFlags = 3;
             }
-            Particle_SpawnEffectGroup(&g_actorParticleEffectSystem, player, player, 0, deathEffectFrame, 100, motionVector,
+            Particle_SpawnEffectGroup(&g_actorParticleEffectSystem, player, player, 0, deathEffectTarget, 100, motionVector,
                 motionOutput, spawnVector, 0, -1, deathEffectFlags);
         }
         if (state != -1) {
@@ -7207,7 +7207,7 @@ s32 Playerai_PlayerHasAmmoForWeapon(void *player, s32 requestedWeaponType) {
     sw_arg1_21:
         return 1;
     check_external:
-        return Particle_CountOwnerListOneEffects(&g_actorParticleEffectSystem[0], (s32)player);
+        return Particle_CountOwnerListOneEffects(&g_actorParticleEffectSystem[0], player);
     sw_arg1_default:
         return 0;
 

@@ -182,7 +182,7 @@ void Particle_SpawnChildEffect(Shared_Particle *actor, s32 model, s32 spawnMode,
         point = moved;
         g_collisionCurrentActor = &g_currentActorInstance;
     }
-    Particle_SpawnEffectGroup((struct EffectSystem *)&g_actorParticleEffectSystem[0], actor, actor->owner, (s32 *)actor->ownerId, (s32)actor->target, model,
+    Particle_SpawnEffectGroup((struct EffectSystem *)&g_actorParticleEffectSystem[0], actor, actor->owner, (s32 *)actor->ownerId, actor->target, model,
                   direction, rotation, point, 0, spawnMode, flags | (actor->flags & 0x200006));
 }
 
@@ -1441,7 +1441,7 @@ void Particle_HandleInitialMaterialContact(Shared_Particle *particle) {
             Particle_SpawnEffectGroup((struct EffectSystem *)&g_actorParticleEffectSystem[0], particle,
                           particle->owner,
                           (s32 *)particle->ownerId,
-                          (s32)particle->target, kind,
+                          particle->target, kind,
                           position, rotation, g_particlePrimaryContactPosition, 0,
                           g_particlePrimaryContactRoom,
                           (particle->flags & 0x200006) | 1);
@@ -1513,7 +1513,7 @@ void Particle_HandleTypedContact(Shared_Particle *particle) {
         Particle_SpawnEffectGroup((struct EffectSystem *)&g_actorParticleEffectSystem[0], particle,
                       particle->owner,
                       (s32 *)particle->ownerId,
-                      (s32)particle->target, kind,
+                      particle->target, kind,
                       position, rotation, g_particleTertiaryContactPosition, 0,
                       -5,
                       (particle->flags & 0x200006) | 1);
@@ -1578,7 +1578,7 @@ void Particle_HandleSelectedSurfaceContact(Shared_Particle *particle) {
         Particle_SpawnEffectGroup((struct EffectSystem *)&g_actorParticleEffectSystem[0], particle,
                       particle->owner,
                       (s32 *)particle->ownerId,
-                      (s32)particle->target, kind,
+                      particle->target, kind,
                       position, rotation, g_particleSecondaryContactPosition, 0,
                       -3,
                       (particle->flags & 0x200006) | 1);
@@ -1641,7 +1641,7 @@ void Particle_HandleMaterialContact(Shared_Particle *particle) {
         Particle_SpawnEffectGroup((struct EffectSystem *)&g_actorParticleEffectSystem[0], particle,
                       particle->owner,
                       (s32 *)particle->ownerId,
-                      (s32)particle->target, kind,
+                      particle->target, kind,
                       position, rotation, g_particleSecondaryContactPosition, 0,
                       -2,
                       (particle->flags & 0x200006) | 1);
@@ -3065,7 +3065,7 @@ static inline void effect_spawn_aim(Shared_Particle *effect, EffectTarget *aimTa
  * @return The number of particles spawned.
  * @bug With an aim point and spawn mode -8 the velocity uses a direction that this particle never set.
  */
-s32 Particle_SpawnEffectGroup(EffectSystem *sys, void *source, void *owner, s32 *refCount, s32 followTarget, s32 kind,
+s32 Particle_SpawnEffectGroup(EffectSystem *sys, void *source, void *owner, s32 *refCount, struct LevelActor *followTarget, s32 kind,
                   CVector3 inheritedVelocity, CQuatern rotation, CVector3 pos, CVector3 *aim, s32 requestedMode, s32 spawnFlags) {
     MatrixF mtx;
     CVector3 dir;
@@ -3304,7 +3304,7 @@ s32 Particle_SpawnEffectGroup(EffectSystem *sys, void *source, void *owner, s32 
                 if (refCount != 0) {
                     (*refCount)++;
                 }
-                effect->target = (LevelActor *)followTarget;
+                effect->target = followTarget;
                 effect->clearedOnSpawn = 0;
                 effect->flags = (effect->flags & ~0xE600) | (spawnFlags | extra);
                 bits = &effect->model;
@@ -3868,7 +3868,7 @@ void Particle_DrawRenderList(EffectSystem *world, GameplayCamera *view) {
  * @param world Effect system to search.
  * @param owner Owner address to match.
  */
-void Particle_ReleaseOwnerEmitters(EffectSystem *world, s32 owner)
+void Particle_ReleaseOwnerEmitters(EffectSystem *world, void *owner)
 {
   Shared_Particle *actor;
   Shared_Particle *next;
@@ -3884,7 +3884,7 @@ void Particle_ReleaseOwnerEmitters(EffectSystem *world, s32 owner)
   while (actor)
   {
     next = actor->next;
-    if (((actor->inst.type == 1054) && (actor->flags & 0x100)) && ((s32)actor->owner == owner))
+    if (((actor->inst.type == 1054) && (actor->flags & 0x100)) && (actor->owner == owner))
     {
       model = actor->desc;
       actor->flags &= ~0x100;
@@ -4191,7 +4191,7 @@ int Particle_GetLastSpawnedEffect(struct EffectSystem *effectSystem) {
  * @param effectSystem Effect system to search.
  * @param ownerAddress Owner address to match.
  */
-void Particle_ReleaseOwnerListOneEffects(struct EffectSystem *effectSystem, s32 ownerAddress) {
+void Particle_ReleaseOwnerListOneEffects(struct EffectSystem *effectSystem, void *ownerAddress) {
     s32 *referenceCount;
     s32 light;
     s32 flags;
@@ -4206,7 +4206,7 @@ void Particle_ReleaseOwnerListOneEffects(struct EffectSystem *effectSystem, s32 
             next = effect->next;
             if ((kind == 1054) || (kind == 1007)) {
                 flags = effect->flags;
-                if ((flags & 0x100) && (effect->owner == (void *)ownerAddress) && !(flags & 0x800)) {
+                if ((flags & 0x100) && (effect->owner == ownerAddress) && !(flags & 0x800)) {
                     Particle_FinishActorEffects(effect);
                     if (effect->ribbonReferenceCount != 0) {
                         Particle_UpdateMatrix(effect);
@@ -4243,7 +4243,7 @@ void Particle_ReleaseOwnerListOneEffects(struct EffectSystem *effectSystem, s32 
  * @param ownerAddress Owner address to match.
  * @return The number of effects found.
  */
-s32 Particle_CountOwnerListOneEffects(struct EffectSystem *effectSystem, s32 ownerAddress) {
+s32 Particle_CountOwnerListOneEffects(struct EffectSystem *effectSystem, void *ownerAddress) {
     Shared_Particle *record;
     s32 count;
     u16 v;
@@ -4253,7 +4253,7 @@ s32 Particle_CountOwnerListOneEffects(struct EffectSystem *effectSystem, s32 own
     if (record != 0) {
         do {
             v = record->inst.type;
-            if (((v == 1007) || (v == 1054)) && (record->owner == (void *)ownerAddress)) {
+            if (((v == 1007) || (v == 1054)) && (record->owner == ownerAddress)) {
                 count += 1;
             }
             record = record->next;
@@ -4271,7 +4271,7 @@ s32 Particle_CountOwnerListOneEffects(struct EffectSystem *effectSystem, s32 own
  * @param effectSystem Effect system to search.
  * @param ownerAddress Owner address to match.
  */
-void Particle_ReleaseOwnerListTwoEffects(struct EffectSystem *effectSystem, s32 ownerAddress) {
+void Particle_ReleaseOwnerListTwoEffects(struct EffectSystem *effectSystem, void *ownerAddress) {
     s32 *referenceCount;
     s32 light;
     s32 flags;
@@ -4285,7 +4285,7 @@ void Particle_ReleaseOwnerListTwoEffects(struct EffectSystem *effectSystem, s32 
             kind = effect->inst.type;
             next = effect->next;
             if (((kind == 1044) || (kind == 1069)) &&
-                (effect->owner == (void *)ownerAddress)) {
+                (effect->owner == ownerAddress)) {
                 flags = effect->flags;
                 if (flags & 0x100) {
                   if (!(flags & 0x800)) {
@@ -4322,13 +4322,13 @@ void Particle_ReleaseOwnerListTwoEffects(struct EffectSystem *effectSystem, s32 
 /**
  * Returns the owner of an effect particle.
  *
- * @behavior Returns the owner word of the particle.
+ * @behavior Returns the owner of the particle.
  * @param particle Effect particle.
- * @return The owner address.
+ * @return The owner, or null.
  */
-int Particle_GetEffectResource(void *particle) {
+void *Particle_GetEffectResource(void *particle) {
     Shared_Particle *actor = particle;
-    return (int)actor->owner;
+    return actor->owner;
 }
 
 /**
@@ -4405,7 +4405,7 @@ void Particle_SpawnAtSharedContactPoint(Shared_Particle *source, s32 kind) {
     Particle_SpawnEffectGroup((struct EffectSystem *)&g_actorParticleEffectSystem[0], source,
                   source->owner,
                   (s32 *)source->ownerId,
-                  (s32)source->target, kind,
+                  source->target, kind,
                   pos, q, *(CVector3 *)&g_particlePrimaryContactPosition, 0, *(s32 *)(&g_particlePrimaryContactPosition + 1),
                   (source->flags & 0x200006) | 1);
 }
@@ -4431,7 +4431,7 @@ void Particle_SpawnWithModeMinusThree(Shared_Particle *source, s32 kind) {
     Particle_SpawnEffectGroup((struct EffectSystem *)&g_actorParticleEffectSystem[0], source,
                   source->owner,
                   (s32 *)source->ownerId,
-                  (s32)source->target, kind,
+                  source->target, kind,
                   position, rotation, *(CVector3 *)&g_particleSecondaryContactPosition, 0, -3,
                   (source->flags & 0x200006) | 1);
 }
@@ -4457,7 +4457,7 @@ void Particle_SpawnWithModeMinusTwo(Shared_Particle *source, s32 kind) {
     Particle_SpawnEffectGroup((struct EffectSystem *)&g_actorParticleEffectSystem[0], source,
                   source->owner,
                   (s32 *)source->ownerId,
-                  (s32)source->target, kind,
+                  source->target, kind,
                   position, rotation, *(CVector3 *)&g_particleSecondaryContactPosition, 0, -2,
                   (source->flags & 0x200006) | 1);
 }
@@ -4483,7 +4483,7 @@ void Particle_SpawnWithModeMinusFive(Shared_Particle *source, s32 kind) {
     Particle_SpawnEffectGroup((struct EffectSystem *)&g_actorParticleEffectSystem[0], source,
                   source->owner,
                   (s32 *)source->ownerId,
-                  (s32)source->target, kind,
+                  source->target, kind,
                   position, rotation, *(CVector3 *)&g_particleTertiaryContactPosition, 0, -5,
                   (source->flags & 0x200006) | 1);
 }
@@ -4868,7 +4868,7 @@ void Particle_SpawnInterpolatedTrail(Shared_Particle *actor) {
                 if (hasTrailSegments) {
                         divisor = (f32) count + (&g_particleAveragePositionConstants)[1];
                         do {
-    do { Graphu64_ScaleVector(&step, &delta, (f32) i / divisor); Graphu64_AddVec3(&step, &step, &actor->prevPos); actor_2 = actor->inst.type; Particle_SpawnEffectGroup((struct EffectSystem *)system, actor, actor->owner, (s32 *)actor->ownerId, (s32)actor->target, actor_2, *(CVector3 *)&position, *(CQuatern *)&rotation, *(CVector3 *)&step, 0, -1, 0x20E001); i++; } while (0);
+    do { Graphu64_ScaleVector(&step, &delta, (f32) i / divisor); Graphu64_AddVec3(&step, &step, &actor->prevPos); actor_2 = actor->inst.type; Particle_SpawnEffectGroup((struct EffectSystem *)system, actor, actor->owner, (s32 *)actor->ownerId, actor->target, actor_2, *(CVector3 *)&position, *(CQuatern *)&rotation, *(CVector3 *)&step, 0, -1, 0x20E001); i++; } while (0);
                         } while (count >= i);
                 }
         }
@@ -5027,7 +5027,7 @@ void Particle_ReleaseFirstHandle(char *obj, unsigned char count) {
  * @return The matching particle, or null.
  * @bug The body has a null-description branch, but the description is dereferenced before it.
  */
-void *Particle_FindOwnerEntry(EffectSystem *effectSystem, s32 ownerId, Shared_ParticleDesc *effectEntry) {
+void *Particle_FindOwnerEntry(EffectSystem *effectSystem, void *ownerId, Shared_ParticleDesc *effectEntry) {
     void *record;
 
     record = effectEntry->fade->listIndex[effectSystem->lists].head;
@@ -5468,7 +5468,7 @@ void Particle_UpdateNearbyObjectFlags(int context,Shared_Particle **objects,int 
  * @param ownerId Owner to match.
  * @param averagePositionOut Receives the average position.
  */
-void Particle_AverageOwnerEffectPositions(EffectSystem *effectSystem, s32 ownerId, CVector3 *averagePositionOut) {
+void Particle_AverageOwnerEffectPositions(EffectSystem *effectSystem, void *ownerId, CVector3 *averagePositionOut) {
     f32 effectCountFloat;
     s32 count;
     u16 v;

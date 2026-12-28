@@ -747,8 +747,8 @@ block_134:
                                 }
                             }
 reaction_statistics_done:
-                            Particle_RetireOwnedActors(&g_actorParticleEffectSystem, (s32) damagedPlayer);
-                            Particle_ReleaseOwnerListOneEffects(&g_actorParticleEffectSystem, (s32) damagedPlayer);
+                            Particle_RetireOwnedActors(&g_actorParticleEffectSystem, damagedPlayer);
+                            Particle_ReleaseOwnerListOneEffects(&g_actorParticleEffectSystem, damagedPlayer);
                         }
                     }
                 }
