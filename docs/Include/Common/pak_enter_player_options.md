@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](packedmeshmaterial.md) | [Up](../../Home.md) | [Next](pak_menu.md)
+[Prev](packedmeshmaterial.md) | [Up](../../Home.md) | [Next](pak_player_panel.md)
 
 # pak_enter_player_options
 
@@ -29,5 +29,5 @@ None.
 ## Related
 
 - Uses: [aiprofile](aiprofile.md), [built_menu](../Menu/built_menu.md), [types](../types.md)
-- Used By: [pak_menu_entries](../Menu/Pak/pak_menu_entries.md), [setup_setupnamespinner](../Multi/setup_setupnamespinner.md)
+- Used By: [setup_setupnamespinner](../Multi/setup_setupnamespinner.md)
 - Related Blobs: none

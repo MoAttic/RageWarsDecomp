@@ -171,7 +171,6 @@
   - [packed](Include/Common/packed.md): 4 types, 0 functions
   - [packedmeshmaterial](Include/Common/packedmeshmaterial.md): 2 types, 0 functions
   - [pak_enter_player_options](Include/Common/pak_enter_player_options.md): 1 type, 0 functions
-  - [pak_menu](Include/Common/pak_menu.md): 1 type, 0 functions
   - [pak_player_panel](Include/Common/pak_player_panel.md): 1 type, 0 functions
   - [pak_profile_load](Include/Common/pak_profile_load.md): 2 types, 0 functions
   - [pak_save_text](Include/Common/pak_save_text.md): 1 type, 6 functions
@@ -209,7 +208,6 @@
   - [session_state](Include/Common/session_state.md): 4 types, 0 functions
   - [shared_debugfield](Include/Common/shared_debugfield.md): 2 types, 0 functions
   - [shared_gameslot](Include/Common/shared_gameslot.md): 3 types, 0 functions
-  - [shared_menuselection](Include/Common/shared_menuselection.md): 2 types, 0 functions
   - [shared_optionsscreen](Include/Common/shared_optionsscreen.md): 4 types, 0 functions
   - [shared_particleinstance](Include/Common/shared_particleinstance.md): 15 types, 0 functions
   - [shared_scratch](Include/Common/shared_scratch.md): 1 type, 0 functions
@@ -223,7 +221,7 @@
   - [statepair](Include/Common/statepair.md): 1 type, 0 functions
   - [stream](Include/Common/stream.md): 1 type, 0 functions
   - [struct_fade_meter_record](Include/Common/struct_fade_meter_record.md): 1 type, 0 functions
-  - [textlayermetrics](Include/Common/textlayermetrics.md): 5 types, 0 functions
+  - [textlayermetrics](Include/Common/textlayermetrics.md): 3 types, 0 functions
   - [texture](Include/Common/texture.md): 1 type, 0 functions
   - [texture_request](Include/Common/texture_request.md): 0 types, 2 functions
   - [timing_world](Include/Common/timing_world.md): 2 types, 0 functions
@@ -311,7 +309,7 @@
   - [shared_widgetide](Include/Math/shared_widgetide.md): 1 type, 1 function
 - Menu
   - [bound](Include/Menu/bound.md): 1 type, 0 functions
-  - [built_menu](Include/Menu/built_menu.md): 6 types, 0 functions
+  - [built_menu](Include/Menu/built_menu.md): 5 types, 0 functions
   - [handle_unlocked_level_selection_body](Include/Menu/handle_unlocked_level_selection_body.md): 0 types, 2 functions
   - [image_and_display_command_views](Include/Menu/image_and_display_command_views.md): 2 types, 0 functions
   - [levelselect_types](Include/Menu/levelselect_types.md): 1 type, 0 functions
@@ -319,16 +317,15 @@
   - [menu_box](Include/Menu/menu_box.md): 1 type, 0 functions
   - [menu_createmenufromparameters](Include/Menu/menu_createmenufromparameters.md): 1 type, 0 functions
   - [menu_item_views](Include/Menu/menu_item_views.md): 3 types, 0 functions
-  - [option_and_text_layer_views](Include/Menu/option_and_text_layer_views.md): 9 types, 0 functions
+  - [option_and_text_layer_views](Include/Menu/option_and_text_layer_views.md): 8 types, 0 functions
   - [optioneditstate](Include/Menu/optioneditstate.md): 3 types, 0 functions
   - [options_types](Include/Menu/options_types.md): 1 type, 0 functions
   - [pak_directory_views](Include/Menu/pak_directory_views.md): 1 type, 0 functions
   - [pak_load](Include/Menu/pak_load.md): 0 types, 13 functions
   - [pak_preview_views](Include/Menu/pak_preview_views.md): 1 type, 0 functions
-  - [pak_profile_prompt_views](Include/Menu/pak_profile_prompt_views.md): 6 types, 0 functions
+  - [pak_profile_prompt_views](Include/Menu/pak_profile_prompt_views.md): 2 types, 0 functions
   - [pak_prompt_lines](Include/Menu/pak_prompt_lines.md): 1 type, 0 functions
-  - [player_settings_text](Include/Menu/player_settings_text.md): 2 types, 0 functions
-  - [playersettings](Include/Menu/playersettings.md): 5 types, 0 functions
+  - [player_settings_text](Include/Menu/player_settings_text.md): 1 type, 0 functions
   - [scene_resource_preview_and_collision_views](Include/Menu/scene_resource_preview_and_collision_views.md): 7 types, 0 functions
   - [scroll](Include/Menu/scroll.md): 3 types, 0 functions
   - [smp_records](Include/Menu/smp_records.md): 4 types, 0 functions
@@ -344,15 +341,14 @@
     - Batch
       - [batch_symbols](Include/Menu/Items/Batch/batch_symbols.md): 1 type, 0 functions
   - Misc
-    - [cmenuprofile_opentimedplayerdialog](Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md): 2 types, 0 functions
+    - [cmenuprofile_opentimedplayerdialog](Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md): 1 type, 0 functions
   - Pak
-    - [pak_menu_entries](Include/Menu/Pak/pak_menu_entries.md): 1 type, 0 functions
     - [save_snapshot](Include/Menu/Pak/save_snapshot.md): 4 types, 0 functions
     - [snapshot_payload](Include/Menu/Pak/snapshot_payload.md): 3 types, 0 functions
 - Multi
   - [initial_layouts](Include/Multi/initial_layouts.md): 1 type, 0 functions
   - [player_slots](Include/Multi/player_slots.md): 2 types, 0 functions
-  - [setup_setupnamespinner](Include/Multi/setup_setupnamespinner.md): 3 types, 0 functions
+  - [setup_setupnamespinner](Include/Multi/setup_setupnamespinner.md): 2 types, 0 functions
 - Ovlgame
   - [menu_handlesessionoptionpage](Include/Ovlgame/menu_handlesessionoptionpage.md): 1 type, 0 functions
   - [ovlgame_initializedynamiclightpool](Include/Ovlgame/ovlgame_initializedynamiclightpool.md): 1 type, 0 functions

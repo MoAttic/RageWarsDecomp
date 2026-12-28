@@ -40,6 +40,6 @@ None.
 
 ## Related
 
-- Uses: [shared_menuselection](shared_menuselection.md), [types](../types.md)
+- Uses: [runtime_declarations](runtime_declarations.md), [built_menu](../Menu/built_menu.md), [types](../types.md)
 - Used By: [weapon_switch_actions](../Weapons/weapon_switch_actions.md), [playerai](../../Source/Ai/playerai.md)
 - Related Blobs: none

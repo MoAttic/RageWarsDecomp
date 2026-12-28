@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](pak_menu.md) | [Up](../../Home.md) | [Next](pak_profile_load.md)
+[Prev](pak_enter_player_options.md) | [Up](../../Home.md) | [Next](pak_profile_load.md)
 
 # pak_player_panel
 

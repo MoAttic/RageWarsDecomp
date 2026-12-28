@@ -20,18 +20,6 @@ Behavior:
 
 - Text callbacks MUST format into or repoint the message list of this entry.
 
-### struct StyledMenuTextPanel
-
-```c
-struct StyledMenuTextPanel
-```
-
-A live menu block as the text drawing code reads it.
-
-Behavior:
-
-- Text drawing MUST take selection, position, fade and shadow choices from this block.
-
 ### struct PreviewWidget
 
 ```c
@@ -55,18 +43,6 @@ Private block of a menu entry that shows a spinning model.
 Behavior:
 
 - Preview code MUST keep the definition copy, the actor and the height together.
-
-### struct PakMenuVirtualNode
-
-```c
-struct PakMenuVirtualNode
-```
-
-A live menu block as the list draw dispatcher walks it.
-
-Behavior:
-
-- Dispatch MUST call the draw callback of each menu, following the previous links.
 
 ## Functions
 

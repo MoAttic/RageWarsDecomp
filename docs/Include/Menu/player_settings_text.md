@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](pak_prompt_lines.md) | [Up](../../Home.md) | [Next](playersettings.md)
+[Prev](pak_prompt_lines.md) | [Up](../../Home.md) | [Next](scene_resource_preview_and_collision_views.md)
 
 # player_settings_text
 
@@ -19,18 +19,6 @@ A player's option record as the settings screens edit it: the record an owner ho
 Behavior:
 
 - Settings rows MUST edit this record through the player of the menu, or the fallback record when there is none.
-
-### struct MenuPlayerContext
-
-```c
-struct MenuPlayerContext
-```
-
-The head of a live menu block, up to the player the menu belongs to.
-
-Behavior:
-
-- Menu callbacks MUST reach the menu entries and the owning player through this layout.
 
 ## Functions
 

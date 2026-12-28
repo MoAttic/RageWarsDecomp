@@ -64,14 +64,14 @@ Note: The default branch of the image kind uses the reference viewport scale; fl
 ### Menu_DrawStyledMenuText
 
 ```c
-void Menu_DrawStyledMenuText(MenuBuildEntry *option, MenuBuildEntry *entry, s32 unusedDirection, StyledMenuTextPanel *menu, void *text, s32 forceTileMode);
+void Menu_DrawStyledMenuText(MenuBuildEntry *option, MenuBuildEntry *entry, s32 unusedDirection, MenuBuildState *menu, void *text, s32 forceTileMode);
 ```
 
 Draws one line of menu text in the style its flags select, brightened when selected and faded with its menu.
 
 Behavior:
 
-- Clears menu->shadowEnabled in video mode 13 (flag 0x40000000) or on a 4 MB console (negative flags with the local setting on), and draws both backing panels for flag 0x08000000 without a shadow. Sets up the text pipeline when g_multiplayerItemRenderState differs, and may set g_creditsTextDrawingEnabled. Colours are scaled by 1.25 if selected, else 0.9 with flag 0x01000000 or 0.25 without, then clamped to 255. Writes the text colours, the HUD shadow offsets and text scale, and queues the text with alpha menu->alpha * menu->fade * 255.
+- Clears menu->shadowEnabled in video mode 13 (flag 0x40000000) or on a 4 MB console (negative flags with the local setting on), and draws both backing panels for flag 0x08000000 without a shadow. Sets up the text pipeline when g_multiplayerItemRenderState differs, and may set g_creditsTextDrawingEnabled. Colours are scaled by 1.25 if selected, else 0.9 with flag 0x01000000 or 0.25 without, then clamped to 255. Writes the text colours, the HUD shadow offsets and text scale, and queues the text with alpha menu->openA * menu->openB * 255.
 
 Parameters:
 
@@ -85,14 +85,14 @@ Parameters:
 ### Menu_DrawMenuOptionSprite
 
 ```c
-void Menu_DrawMenuOptionSprite(MenuOption *option, MenuOptionBox *box, s32 dir, MenuOptionFade *fadeState);
+void Menu_DrawMenuOptionSprite(MenuOption *option, MenuOptionBox *box, s32 dir, MenuBuildState *fadeState);
 ```
 
 Draws the image of a menu item, or a plain translucent box where images are suppressed.
 
 Behavior:
 
-- In video mode 13 (flag 0x40000000) or on a 4 MB console (negative flags with the local setting on) it sets fadeState->highlighted, which makes later panel text drop its shadow, switches to fill mode and draws a black box of alpha 128, 192 or 255. Otherwise it sets up sprite drawing when the render state changes and draws image 0 of the resource at the box position with the box scale. Writes g_multiplayerItemRenderState and the display list.
+- In video mode 13 (flag 0x40000000) or on a 4 MB console (negative flags with the local setting on) it sets fadeState->shadowSuppressed, which makes later panel text drop its shadow, switches to fill mode and draws a black box of alpha 128, 192 or 255. Otherwise it sets up sprite drawing when the render state changes and draws image 0 of the resource at the box position with the box scale. Writes g_multiplayerItemRenderState and the display list.
 
 Parameters:
 
@@ -267,7 +267,7 @@ Note: A nonzero hold result jumps straight to state 4, skipping the openB fade. 
 ### Menu_DrawMenuEntries
 
 ```c
-void Menu_DrawMenuEntries(struct MenuStyle *menu, s8 *member);
+void Menu_DrawMenuEntries(struct MenuBuildState *menu, s8 *member);
 ```
 
 Lays out the visible entries of a menu around the camera view centre and draws each through its draw callback.
@@ -278,7 +278,7 @@ Behavior:
 
 Parameters:
 
-- `menu`: Menu block viewed as MenuStyle; MUST NOT be null.
+- `menu`: Menu block; MUST NOT be null.
 - `member`: Message list member of the camera that shows the menu.
 
 ### textBoundsFont_pakMenuEntries
@@ -302,14 +302,14 @@ Returns: Pointer to g_menuFontStyles entry 0 to 8; no bit or more than one style
 ### Menu_DrawMenuPanel
 
 ```c
-void Menu_DrawMenuPanel(StyledMenuTextPanel *menu, TextBoundsText *text, s32 relative);
+void Menu_DrawMenuPanel(MenuBuildState *menu, TextBoundsText *text, s32 relative);
 ```
 
 Draws a dark translucent band across the view behind a menu, at its bottom or at its top.
 
 Behavior:
 
-- Measures every entry and returns when the combined extent is negative. Otherwise it draws a box as wide as the reference viewport, centred on the view plus menu->x, with a height of about 21.6 percent of the viewport less 13 pixels (9 below 223 lines) and alpha menu->alpha * 192. Writes the display list.
+- Measures every entry and returns when the combined extent is negative. Otherwise it draws a box as wide as the reference viewport, centred on the view plus menu->x, with a height of about 21.6 percent of the viewport less 13 pixels (9 below 223 lines) and alpha menu->openA * 192. Writes the display list.
 
 Parameters:
 
@@ -948,6 +948,6 @@ Returns: Pointer into g_menuFontStyles at style 0 to 8 (0 when none or several b
 
 ## Related
 
-- Uses: [game_session](../../Include/Common/game_session.md), [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [pak_menu_entries](../../Include/Menu/Pak/pak_menu_entries.md), [bound](../../Include/Menu/bound.md), [menu_box](../../Include/Menu/menu_box.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [pak_load](../../Include/Menu/pak_load.md), [types](../../Include/types.md), [player_updateplayercamera](../Ai/player_updateplayercamera.md)
+- Uses: [game_session](../../Include/Common/game_session.md), [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [bound](../../Include/Menu/bound.md), [menu_box](../../Include/Menu/menu_box.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [pak_load](../../Include/Menu/pak_load.md), [types](../../Include/types.md), [player_updateplayercamera](../Ai/player_updateplayercamera.md)
 - Used By: none
 - Related Blobs: none

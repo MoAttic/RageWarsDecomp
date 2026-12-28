@@ -133,7 +133,7 @@ Returns: Always 1, even when menu creation fails.
 ### Player_FormatPlayerPartnerStatus
 
 ```c
-s32 Player_FormatPlayerPartnerStatus(MenuBuildEntry *item, MenuPlayerContext *owner);
+s32 Player_FormatPlayerPartnerStatus(MenuBuildEntry *item, MenuBuildState *owner);
 ```
 
 Writes a player's partner status line into a menu row, naming the partner when there is one.
@@ -248,7 +248,7 @@ Note: The player index computed by Player_GetPlayerIndex is discarded.
 ### Player_SetNestedItemFlag
 
 ```c
-s32 Player_SetNestedItemFlag(void *entry, MenuPlayerContext *root);
+s32 Player_SetNestedItemFlag(void *entry, MenuBuildState *root);
 ```
 
 Menu handler that raises the round-ended flag of the menu player's profile.
@@ -267,7 +267,7 @@ Returns: Always 1.
 ### Player_RespawnItemPlayer
 
 ```c
-s32 Player_RespawnItemPlayer(void *entry, MenuPlayerContext *menuState);
+s32 Player_RespawnItemPlayer(void *entry, MenuBuildState *menuState);
 ```
 
 Menu handler that puts the row's player back into the round.
@@ -286,7 +286,7 @@ Returns: Always 1.
 ### Player_DrawPulsingMenuSprite
 
 ```c
-void Player_DrawPulsingMenuSprite(MenuBuildEntry *spriteState, CItemInfo *caption, s32 unusedEventKind, MenuStyle *menuStyle);
+void Player_DrawPulsingMenuSprite(MenuBuildEntry *spriteState, CItemInfo *caption, s32 unusedEventKind, MenuBuildState *menuStyle);
 ```
 
 Row draw callback that draws a sprite whose alpha pulses as a triangle wave, placed relative to a caption.
@@ -305,7 +305,7 @@ Parameters:
 ### Player_ResumePlayerFromMenu
 
 ```c
-int Player_ResumePlayerFromMenu(int entry, MenuPlayerContext *player);
+int Player_ResumePlayerFromMenu(int entry, MenuBuildState *player);
 ```
 
 Menu handler that returns a player from the pause menu, or resets the match when the session option mode asks.
@@ -324,7 +324,7 @@ Returns: Always 1.
 ### Player_UpdatePlayerRespawnDelay
 
 ```c
-s32 Player_UpdatePlayerRespawnDelay(MenuPlayerContext *menuState);
+s32 Player_UpdatePlayerRespawnDelay(MenuBuildState *menuState);
 ```
 
 Counts frames for an inactive human player and respawns it once the delay has run out.
@@ -446,7 +446,7 @@ Note: Neither the player index nor the line length is checked.
 ### Player_FormatPlayerFirstHalfword
 
 ```c
-s32 Player_FormatPlayerFirstHalfword(Shared_DebugWidget *field, Shared_MenuHandle *holder);
+s32 Player_FormatPlayerFirstHalfword(Shared_DebugWidget *field, MenuBuildState *holder);
 ```
 
 Writes a player's suicide total into the last four characters of a row's text.
@@ -495,7 +495,7 @@ Parameters:
 ### Player_ConfigurePlayerMenuFlags
 
 ```c
-void Player_ConfigurePlayerMenuFlags(MenuPlayerContext *object);
+void Player_ConfigurePlayerMenuFlags(MenuBuildState *object);
 ```
 
 Sets which player menu entries are drawn and which are dimmed.
@@ -511,7 +511,7 @@ Parameters:
 ### Player_ConfigureAndProbeControllerPak
 
 ```c
-void Player_ConfigureAndProbeControllerPak(MenuPlayerContext *menuContext);
+void Player_ConfigureAndProbeControllerPak(MenuBuildState *menuContext);
 ```
 
 Sets up the controller pak menu entries, then enables and probes the pak of the selecting player.
@@ -529,7 +529,7 @@ Note: The player index is used as the controller port number without a range che
 ### Player_ConfigureControllerPakMenu
 
 ```c
-void Player_ConfigureControllerPakMenu(MenuPlayerContext *menuContext);
+void Player_ConfigureControllerPakMenu(MenuBuildState *menuContext);
 ```
 
 Enables the selecting player's controller pak and sets up the controller pak menu entries, without probing.
@@ -548,6 +548,6 @@ Note: The player index is used as the controller port number without a range che
 
 ## Related
 
-- Uses: [osviscale](../../../Include/Common/osviscale.md), [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md), [pak_menu_entries](../../../Include/Menu/Pak/pak_menu_entries.md), [bound](../../../Include/Menu/bound.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [menu_handlesessionoptionpage](../../../Include/Ovlgame/menu_handlesessionoptionpage.md), [material_color_and_fog_views](../../../Include/Render/material_color_and_fog_views.md)
+- Uses: [osviscale](../../../Include/Common/osviscale.md), [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md), [bound](../../../Include/Menu/bound.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [menu_handlesessionoptionpage](../../../Include/Ovlgame/menu_handlesessionoptionpage.md), [material_color_and_fog_views](../../../Include/Render/material_color_and_fog_views.md)
 - Used By: none
 - Related Blobs: none

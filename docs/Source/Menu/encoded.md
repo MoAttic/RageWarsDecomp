@@ -63,7 +63,7 @@ Parameters:
 ### Encoded_DrawTextEntryCursor
 
 ```c
-void Encoded_DrawTextEntryCursor(void *menu, SetupScreenModel *item, void *third, MenuStyle *style);
+void Encoded_DrawTextEntryCursor(void *menu, SetupScreenModel *item, void *third, MenuBuildState *style);
 ```
 
 Draws the code entry text with a blinking cursor bar at the insert position.
@@ -82,7 +82,7 @@ Parameters:
 ### Encoded_UpdateTextEntryCursor
 
 ```c
-s32 Encoded_UpdateTextEntryCursor(void *entry, NameSpinnerMenu *menu);
+s32 Encoded_UpdateTextEntryCursor(void *entry, MenuBuildState *menu);
 ```
 
 Advances the cursor blink and moves the cursor with left and right input.
@@ -280,6 +280,6 @@ Returns: 1000, 2000, 3000, 4000, 5000, 6000, 7401, 7501, 7601, 7602 or 8000 for 
 
 ## Related
 
-- Uses: [pak_menu_entries](../../Include/Menu/Pak/pak_menu_entries.md), [handle_unlocked_level_selection_body](../../Include/Menu/handle_unlocked_level_selection_body.md), [levelselect_types](../../Include/Menu/levelselect_types.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [menu_item_views](../../Include/Menu/menu_item_views.md), [rangenode](../../Include/Render/rangenode.md)
+- Uses: [handle_unlocked_level_selection_body](../../Include/Menu/handle_unlocked_level_selection_body.md), [levelselect_types](../../Include/Menu/levelselect_types.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [menu_item_views](../../Include/Menu/menu_item_views.md), [rangenode](../../Include/Render/rangenode.md)
 - Used By: none
 - Related Blobs: none

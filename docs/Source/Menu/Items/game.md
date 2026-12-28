@@ -96,7 +96,7 @@ Behavior:
 ### Items_GetPlayerSettingsText
 
 ```c
-char *Items_GetPlayerSettingsText(MenuPlayerContext *actor);
+char *Items_GetPlayerSettingsText(MenuBuildState *actor);
 ```
 
 Returns the name text of the player whose options a menu row edits.
@@ -146,7 +146,7 @@ Returns: Always 0.
 ### Items_AdjustPlayerOptionControlType
 
 ```c
-s32 Items_AdjustPlayerOptionControlType(void *first, MenuPlayerContext *holder);
+s32 Items_AdjustPlayerOptionControlType(void *first, MenuBuildState *holder);
 ```
 
 Toggles the control type setting of the player that a menu row edits, from controller input.
@@ -165,7 +165,7 @@ Returns: Always 0.
 ### Items_SelectPlayerOptionControlTypeText
 
 ```c
-s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, MenuPlayerContext *holder);
+s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, MenuBuildState *holder);
 ```
 
 Shows the current control type setting of the player that a menu row edits.
@@ -184,7 +184,7 @@ Returns: Always 0.
 ### Items_AdjustPlayerOptionControlSide
 
 ```c
-s32 Items_AdjustPlayerOptionControlSide(void *first, MenuPlayerContext *holder);
+s32 Items_AdjustPlayerOptionControlSide(void *first, MenuBuildState *holder);
 ```
 
 Toggles the control side setting of the player that a menu row edits, from controller input.
@@ -203,7 +203,7 @@ Returns: Always 0.
 ### Items_SelectPlayerOptionControlSideText
 
 ```c
-s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, MenuPlayerContext *holder);
+s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, MenuBuildState *holder);
 ```
 
 Shows the current control side setting of the player that a menu row edits.
@@ -222,7 +222,7 @@ Returns: Always 0.
 ### Items_AdjustPlayerOptionLookSpring
 
 ```c
-s32 Items_AdjustPlayerOptionLookSpring(void *first, MenuPlayerContext *holder);
+s32 Items_AdjustPlayerOptionLookSpring(void *first, MenuBuildState *holder);
 ```
 
 Toggles the look spring setting of the player that a menu row edits, from controller input.
@@ -241,7 +241,7 @@ Returns: Always 0.
 ### Items_SelectPlayerOptionLookSpringText
 
 ```c
-s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, MenuPlayerContext *holder);
+s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, MenuBuildState *holder);
 ```
 
 Shows the current look spring setting of the player that a menu row edits.
@@ -260,7 +260,7 @@ Returns: Always 0.
 ### Items_AdjustPlayerOptionAutoAim
 
 ```c
-s32 Items_AdjustPlayerOptionAutoAim(void *first, MenuPlayerContext *holder);
+s32 Items_AdjustPlayerOptionAutoAim(void *first, MenuBuildState *holder);
 ```
 
 Toggles the auto aim setting of the player that a menu row edits, from controller input.
@@ -279,7 +279,7 @@ Returns: Always 0.
 ### Items_SelectPlayerOptionAutoAimText
 
 ```c
-s32 Items_SelectPlayerOptionAutoAimText(struct Field *field, MenuPlayerContext *holder);
+s32 Items_SelectPlayerOptionAutoAimText(struct Field *field, MenuBuildState *holder);
 ```
 
 Shows the current auto aim setting of the player that a menu row edits.
@@ -411,7 +411,7 @@ Returns: Always 0.
 ### Items_AdjustPlayerOptionStickHorizontal
 
 ```c
-s32 Items_AdjustPlayerOptionStickHorizontal(void *first, MenuPlayerContext *holder);
+s32 Items_AdjustPlayerOptionStickHorizontal(void *first, MenuBuildState *holder);
 ```
 
 Steps the horizontal stick sensitivity of the player that a menu row edits.
@@ -430,7 +430,7 @@ Returns: Always 0.
 ### Items_FormatPlayerOptionStickHorizontalStep
 
 ```c
-s32 Items_FormatPlayerOptionStickHorizontalStep(struct Field *field, MenuPlayerContext *holder);
+s32 Items_FormatPlayerOptionStickHorizontalStep(struct Field *field, MenuBuildState *holder);
 ```
 
 Shows the horizontal stick sensitivity of a player as a signed step from the middle value 128.
@@ -451,7 +451,7 @@ Note: The formatted number is written into the shared label text in place. Value
 ### Items_AdjustPlayerOptionStickVertical
 
 ```c
-s32 Items_AdjustPlayerOptionStickVertical(void *first, MenuPlayerContext *holder);
+s32 Items_AdjustPlayerOptionStickVertical(void *first, MenuBuildState *holder);
 ```
 
 Steps the vertical stick sensitivity of the player that a menu row edits.
@@ -470,7 +470,7 @@ Returns: Always 0.
 ### Items_FormatPlayerOptionStickVerticalStep
 
 ```c
-s32 Items_FormatPlayerOptionStickVerticalStep(struct Field *field, MenuPlayerContext *holder);
+s32 Items_FormatPlayerOptionStickVerticalStep(struct Field *field, MenuBuildState *holder);
 ```
 
 Shows the vertical stick sensitivity of a player as a signed step from the middle value 128.
@@ -491,7 +491,7 @@ Note: The formatted number is written into the shared label text in place. Value
 ### Items_SelectQuickWeaponSelectText
 
 ```c
-s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, MenuPlayerContext *holder);
+s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, MenuBuildState *holder);
 ```
 
 Pointer hazard: When there is a player, its options pointer is used without a null check.
@@ -512,7 +512,7 @@ Returns: Always 0.
 ### Items_ToggleQuickWeaponSelect
 
 ```c
-s32 Items_ToggleQuickWeaponSelect(void *entry, MenuPlayerContext *holder);
+s32 Items_ToggleQuickWeaponSelect(void *entry, MenuBuildState *holder);
 ```
 
 Pointer hazard: When there is a player, its options pointer is used without a null check.

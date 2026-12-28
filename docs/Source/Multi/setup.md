@@ -15,7 +15,7 @@ None.
 ### Setup_LoadNameEditBuffer
 
 ```c
-void Setup_LoadNameEditBuffer(NameSpinnerMenu *menu);
+void Setup_LoadNameEditBuffer(MenuBuildState *menu);
 ```
 
 Highlights the player's model part for the menu, resets the spinner timer and loads the player's name into the name entry, dropping trailing blanks and the default name.
@@ -31,7 +31,7 @@ Parameters:
 ### Setup_SetupNameSpinner
 
 ```c
-void Setup_SetupNameSpinner(NameSpinnerMenu *menu);
+void Setup_SetupNameSpinner(MenuBuildState *menu);
 ```
 
 Highlights the player's model part for the menu, resets the spinner timer and loads the player's name into the name entry, dropping trailing blanks and the default name.
@@ -47,7 +47,7 @@ Parameters:
 ### Setup_UpdateNameCursor
 
 ```c
-s32 Setup_UpdateNameCursor(void *owner, NameSpinnerMenu *menu);
+s32 Setup_UpdateNameCursor(void *owner, MenuBuildState *menu);
 ```
 
 Advances the name cursor blink timer and moves the cursor left or right while the name entry row is selected.
@@ -105,7 +105,7 @@ Returns: 1 when the last pair compared is equal, otherwise 0.
 ### Setup_DrawNameCursor
 
 ```c
-void Setup_DrawNameCursor(void *menu, SetupScreenModel *item, void *third, NameSpinnerMenu *style);
+void Setup_DrawNameCursor(void *menu, SetupScreenModel *item, void *third, MenuBuildState *style);
 ```
 
 Draws the blinking name cursor bar under the selected character, then draws the item text.
@@ -124,7 +124,7 @@ Parameters:
 ### Setup_DeleteNameCharacter
 
 ```c
-s32 Setup_DeleteNameCharacter(s32 owner, NameSpinnerMenu *menuEntry);
+s32 Setup_DeleteNameCharacter(s32 owner, MenuBuildState *menuEntry);
 ```
 
 Deletes the last character of the player's name entry and resets its cursor timer.
@@ -143,7 +143,7 @@ Returns: Always 0.
 ### Setup_CommitPlayerName
 
 ```c
-s32 Setup_CommitPlayerName(s32 first, NameSpinnerMenu *second, s32 third);
+s32 Setup_CommitPlayerName(s32 first, MenuBuildState *second, s32 third);
 ```
 
 Copies the saved name into the player's settings with blanks for empty characters, restores the default name when empty, and creates the menu.

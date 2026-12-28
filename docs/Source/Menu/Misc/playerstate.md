@@ -151,7 +151,7 @@ Returns: 1 when the round, elapsed or state counter is nonzero, otherwise 0.
 ### CMenuProfile_ResetPlayerControllerProfile
 
 ```c
-s32 CMenuProfile_ResetPlayerControllerProfile(s32 entry, PlayerProfileMenuContext *menu);
+s32 CMenuProfile_ResetPlayerControllerProfile(s32 entry, MenuBuildState *menu);
 ```
 
 Menu handler that resets the controller pak state of the menu's controller.
@@ -196,7 +196,7 @@ Behavior:
 Parameters:
 
 - `menuItem`: Not used.
-- `menuContext`: Menu (PlayerProfileMenuContext view) whose owner player and profile MUST be valid; also supplies the controller.
+- `menuContext`: Menu whose player and profile MUST be valid; also supplies the controller.
 
 Returns: Always 0.
 
@@ -231,7 +231,7 @@ Returns: 1 when the round, elapsed or state counter is nonzero, otherwise 0.
 ### CMenuProfile_OpenPrimaryPlayerDialog
 
 ```c
-s32 CMenuProfile_OpenPrimaryPlayerDialog(void *entry, PlayerDialogMenuContext *menuContext);
+s32 CMenuProfile_OpenPrimaryPlayerDialog(void *entry, MenuBuildState *menuContext);
 ```
 
 Menu handler that opens the player dialog in its primary form.
@@ -250,7 +250,7 @@ Returns: Always 1.
 ### CMenuProfile_OpenAlternatePlayerDialog
 
 ```c
-s32 CMenuProfile_OpenAlternatePlayerDialog(void *entry, PlayerDialogMenuContext *menuContext);
+s32 CMenuProfile_OpenAlternatePlayerDialog(void *entry, MenuBuildState *menuContext);
 ```
 
 Menu handler that opens the player dialog in its alternate form.
@@ -269,7 +269,7 @@ Returns: Always 1.
 ### CMenuProfile_AdjustGameSpeedFactor
 
 ```c
-s32 CMenuProfile_AdjustGameSpeedFactor(void *menuItem, struct GameSpeedMenuValue *obj);
+s32 CMenuProfile_AdjustGameSpeedFactor(void *menuItem, struct MenuBuildState *obj);
 ```
 
 Original bug: When right or A is pressed a second Menu_AdjustValue call is made but its result is discarded, so the selection still moves by only one step.
@@ -308,7 +308,7 @@ Returns: Always 0.
 ### CMenuProfile_FormatProfileQuantityLabel
 
 ```c
-s32 CMenuProfile_FormatProfileQuantityLabel(struct Field *field, Shared_MenuHandle *holder);
+s32 CMenuProfile_FormatProfileQuantityLabel(struct Field *field, MenuBuildState *holder);
 ```
 
 Row callback that selects the label for a profile quantity and writes the number into it.
@@ -327,7 +327,7 @@ Returns: Always 0.
 ### CMenuProfile_ToggleProfileMode
 
 ```c
-s32 CMenuProfile_ToggleProfileMode(void *menuItem, ProfileModeMenuContext *menuContext);
+s32 CMenuProfile_ToggleProfileMode(void *menuItem, MenuBuildState *menuContext);
 ```
 
 Row callback that toggles the selecting player's profile mode between 0 and 1 from controller input.
@@ -366,7 +366,7 @@ Returns: Always 1, even when allocation fails.
 ### CMenuProfile_BindSelectedDebugField
 
 ```c
-s32 CMenuProfile_BindSelectedDebugField(Shared_DebugWidget *widget, Shared_MenuHandle *handle);
+s32 CMenuProfile_BindSelectedDebugField(Shared_DebugWidget *widget, MenuBuildState *handle);
 ```
 
 Row callback that points a widget at the resource for the current selection.
@@ -405,7 +405,7 @@ Returns: Always 1, even when allocation fails.
 ### CMenuProfile_UpdateProfileModeLabel
 
 ```c
-s32 CMenuProfile_UpdateProfileModeLabel(MenuBuildEntry *modeLabel, MenuPlayerContext *menu);
+s32 CMenuProfile_UpdateProfileModeLabel(MenuBuildEntry *modeLabel, MenuBuildState *menu);
 ```
 
 Row callback that labels a row from the owner's profile mode.
@@ -440,7 +440,7 @@ Parameters:
 ### CMenuProfile_EnableControllerPakAndClearState
 
 ```c
-void CMenuProfile_EnableControllerPakAndClearState(struct Shared_PakMenu *pakMenu);
+void CMenuProfile_EnableControllerPakAndClearState(struct MenuBuildState *pakMenu);
 ```
 
 Enables the controller pak of the pak menu's owner and drops any pending player message.
@@ -470,7 +470,7 @@ Returns: 1 when the round, elapsed or state counter is nonzero, otherwise 0.
 ### CMenuProfile_OpenTimedPlayerDialog
 
 ```c
-s32 CMenuProfile_OpenTimedPlayerDialog(void *entry, Arg1Struct *menuContext);
+s32 CMenuProfile_OpenTimedPlayerDialog(void *entry, MenuBuildState *menuContext);
 ```
 
 Menu handler that silences audio and opens the profile action dialog for the row's player.
@@ -503,7 +503,7 @@ Returns: Always 0.
 ### CMenuProfile_UpdatePlayerAnimationChoice
 
 ```c
-s32 CMenuProfile_UpdatePlayerAnimationChoice(void *previewWidget, MenuCMenuProfileUpdatePlayerAnimationChoice *menu, void *menuContext);
+s32 CMenuProfile_UpdatePlayerAnimationChoice(void *previewWidget, MenuBuildState *menu, void *menuContext);
 ```
 
 Row callback that browses the player's character with a preview, and confirms it with A.

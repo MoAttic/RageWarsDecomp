@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](playersettings.md) | [Up](../../Home.md) | [Next](scroll.md)
+[Prev](player_settings_text.md) | [Up](../../Home.md) | [Next](scroll.md)
 
 # scene_resource_preview_and_collision_views
 

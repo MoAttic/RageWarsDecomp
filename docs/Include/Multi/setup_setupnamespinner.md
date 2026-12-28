@@ -8,18 +8,6 @@ Source: `Include/Multi/setup_setupnamespinner.h`
 
 ## Data
 
-### struct NameSpinnerMenu
-
-```c
-struct NameSpinnerMenu
-```
-
-The front of a live menu block as the name entry callbacks use it, up to the second opening factor.
-
-Behavior:
-
-- The name editors read the cursor row, entries, player, input and fade of their menu through this record.
-
 ### struct PlayerOptionsEntry
 
 ```c

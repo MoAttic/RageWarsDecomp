@@ -441,7 +441,7 @@ Returns: 0 always.
 ### Pak_SelectMusicPreview
 
 ```c
-s32 Pak_SelectMusicPreview(s32 unusedEvent, Shared_PakMenu *pThis);
+s32 Pak_SelectMusicPreview(s32 unusedEvent, MenuBuildState *pThis);
 ```
 
 Menu row handler that steps through the music tracks and plays the one selected.
@@ -666,7 +666,7 @@ Behavior:
 ### Pak_RenderMenuEntryCallback
 
 ```c
-void Pak_RenderMenuEntryCallback(struct MenuStyle *menu, s8 *member);
+void Pak_RenderMenuEntryCallback(struct MenuBuildState *menu, s8 *member);
 ```
 
 Draw hook that renders a menu's rows.
@@ -1077,6 +1077,6 @@ Returns: 1 always.
 
 ## Related
 
-- Uses: [gameplay_sound_table](../../Include/Common/gameplay_sound_table.md), [osviscale](../../Include/Common/osviscale.md), [texture_request](../../Include/Common/texture_request.md), [pak_menu_entries](../../Include/Menu/Pak/pak_menu_entries.md), [built_menu](../../Include/Menu/built_menu.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [pak_preview_views](../../Include/Menu/pak_preview_views.md), [menu_handlesessionoptionpage](../../Include/Ovlgame/menu_handlesessionoptionpage.md), [rangenode](../../Include/Render/rangenode.md), [cteamselect](../Ai/cteamselect.md), [Source/Engine/session](session.md)
+- Uses: [gameplay_sound_table](../../Include/Common/gameplay_sound_table.md), [osviscale](../../Include/Common/osviscale.md), [texture_request](../../Include/Common/texture_request.md), [built_menu](../../Include/Menu/built_menu.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [pak_preview_views](../../Include/Menu/pak_preview_views.md), [menu_handlesessionoptionpage](../../Include/Ovlgame/menu_handlesessionoptionpage.md), [rangenode](../../Include/Render/rangenode.md), [cteamselect](../Ai/cteamselect.md), [Source/Engine/session](session.md)
 - Used By: none
 - Related Blobs: none

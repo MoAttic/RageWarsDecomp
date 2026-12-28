@@ -15,7 +15,7 @@ None.
 ### Pak_ConfirmProfileOrDeleteNote
 
 ```c
-s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuPakConfirmProfileOrDeleteNote *menu);
+s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuBuildState *menu);
 ```
 
 Pointer hazard: The player found for the controller is dereferenced without a null check.
@@ -36,7 +36,7 @@ Returns: Always 1.
 ### Pak_ClosePromptByKind
 
 ```c
-s32 Pak_ClosePromptByKind(void *owner, PakPromptContext *menu);
+s32 Pak_ClosePromptByKind(void *owner, MenuBuildState *menu);
 ```
 
 Dismisses the active pak prompt and continues whatever its kind (g_controllerPakPromptKind) was waiting on.
@@ -57,14 +57,14 @@ Note: Kind 3 opens nothing when its pak condition fails.
 ### Pak_ConfirmPendingOperation
 
 ```c
-s32 Pak_ConfirmPendingOperation(void *owner, PakPromptContext *menu, void *arg);
+s32 Pak_ConfirmPendingOperation(void *owner, MenuBuildState *menu, void *arg);
 ```
 
 Carries out the confirmed pak operation selected by g_frontendResourceLoadStage.
 
 Behavior:
 
-- Stage 0 repairs the pak ID area, 4 deletes the selected note, 3 deletes the overwrite note and then saves the snapshot, each after a quiet status check that reopens menu->prompt on failure; results open success or failure dialogs. Stages 1 and 2 request a probe in scan mode and reopen menu->prompt. Other stages do nothing.
+- Stage 0 repairs the pak ID area, 4 deletes the selected note, 3 deletes the overwrite note and then saves the snapshot, each after a quiet status check that reopens menu->extraArgument on failure; results open success or failure dialogs. Stages 1 and 2 request a probe in scan mode and reopen menu->extraArgument. Other stages do nothing.
 
 Parameters:
 

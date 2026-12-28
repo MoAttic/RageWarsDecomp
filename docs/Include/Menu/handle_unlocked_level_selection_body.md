@@ -30,7 +30,7 @@ Returns: The unlocked level index, or -1 when none is unlocked.
 ### Encoded_HandleUnlockedLevelSelection
 
 ```c
-s32 Encoded_HandleUnlockedLevelSelection(s32 levelId, struct Shared_MenuInput *pad);
+s32 Encoded_HandleUnlockedLevelSelection(s32 levelId, struct MenuBuildState *pad);
 ```
 
 Handles the unlocked level selection screen: on the A button starts the selected level or the final stage and returns 1, on left or right moves the selection to the neighbouring unlocked level.
@@ -50,6 +50,6 @@ Returns: 1 when a session was started, else 0.
 
 ## Related
 
-- Uses: [game_session](../Common/game_session.md), [runtime_declarations](../Common/runtime_declarations.md), [shared_menuselection](../Common/shared_menuselection.md)
+- Uses: [game_session](../Common/game_session.md), [runtime_declarations](../Common/runtime_declarations.md), [built_menu](built_menu.md), [types](../types.md)
 - Used By: [encoded](../../Source/Menu/encoded.md)
 - Related Blobs: none

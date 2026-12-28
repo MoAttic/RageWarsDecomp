@@ -15,7 +15,7 @@ None.
 ### Pak_GetMenuChannel_profile
 
 ```c
-static inline s32 Pak_GetMenuChannel_profile(struct Shared_PakMenu *record);
+static inline s32 Pak_GetMenuChannel_profile(struct MenuBuildState *record);
 ```
 
 Returns the controller channel that the pak menu currently operates on.
@@ -26,9 +26,9 @@ Behavior:
 
 Parameters:
 
-- `record`: Pak menu. When no scanned channel is in use, record and record->owner MUST be valid.
+- `record`: Pak menu. When no scanned channel is in use, record and record->input MUST be valid.
 
-Returns: g_introSelectedItem when g_pakUseScannedChannel is nonzero, otherwise record->owner->port.
+Returns: g_introSelectedItem when g_pakUseScannedChannel is nonzero, otherwise record->input->port.
 
 ### Pak_FormatPreviewFourDigitValue
 
@@ -424,7 +424,7 @@ Returns: Always 0.
 ### Pak_CheckOperationPakChange
 
 ```c
-s32 Pak_CheckOperationPakChange(struct Shared_PakMenu *record);
+s32 Pak_CheckOperationPakChange(struct MenuBuildState *record);
 ```
 
 Watches for a controller pak change while an operation prompt is open and reports when the prompt was handled.
@@ -435,7 +435,7 @@ Behavior:
 
 Parameters:
 
-- `record`: Pak menu. record->owner MUST be valid when g_pakUseScannedChannel is zero.
+- `record`: Pak menu. record->input MUST be valid when g_pakUseScannedChannel is zero.
 
 Returns: g_pakNamePromptAccepted: 1 once a status check has reported a problem, otherwise 0.
 
@@ -502,7 +502,7 @@ Returns: Always 0.
 ### Pak_FormatOperationChannelLabel
 
 ```c
-s32 Pak_FormatOperationChannelLabel(struct Field *field, Shared_PakMenu *pThis);
+s32 Pak_FormatOperationChannelLabel(struct Field *field, MenuBuildState *pThis);
 ```
 
 Writes the label that names the controller channel of a pak operation (EU builds).
@@ -523,7 +523,7 @@ Note: The number is written into the shared label text in place.
 ### Pak_FormatOperationChannelLabel
 
 ```c
-s32 Pak_FormatOperationChannelLabel(LayeredText *field, struct Shared_PakMenu *holder);
+s32 Pak_FormatOperationChannelLabel(LayeredText *field, struct MenuBuildState *holder);
 ```
 
 Writes the label that names the controller channel of a pak operation (non-EU builds).

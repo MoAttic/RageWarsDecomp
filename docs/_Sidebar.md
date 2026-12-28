@@ -166,7 +166,6 @@
     - [packed](Include/Common/packed.md)
     - [packedmeshmaterial](Include/Common/packedmeshmaterial.md)
     - [pak_enter_player_options](Include/Common/pak_enter_player_options.md)
-    - [pak_menu](Include/Common/pak_menu.md)
     - [pak_player_panel](Include/Common/pak_player_panel.md)
     - [pak_profile_load](Include/Common/pak_profile_load.md)
     - [pak_save_text](Include/Common/pak_save_text.md)
@@ -204,7 +203,6 @@
     - [session_state](Include/Common/session_state.md)
     - [shared_debugfield](Include/Common/shared_debugfield.md)
     - [shared_gameslot](Include/Common/shared_gameslot.md)
-    - [shared_menuselection](Include/Common/shared_menuselection.md)
     - [shared_optionsscreen](Include/Common/shared_optionsscreen.md)
     - [shared_particleinstance](Include/Common/shared_particleinstance.md)
     - [shared_scratch](Include/Common/shared_scratch.md)
@@ -323,7 +321,6 @@
     - [pak_profile_prompt_views](Include/Menu/pak_profile_prompt_views.md)
     - [pak_prompt_lines](Include/Menu/pak_prompt_lines.md)
     - [player_settings_text](Include/Menu/player_settings_text.md)
-    - [playersettings](Include/Menu/playersettings.md)
     - [scene_resource_preview_and_collision_views](Include/Menu/scene_resource_preview_and_collision_views.md)
     - [scroll](Include/Menu/scroll.md)
     - [smp_records](Include/Menu/smp_records.md)
@@ -341,7 +338,6 @@
     - Misc
       - [cmenuprofile_opentimedplayerdialog](Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md)
     - Pak
-      - [pak_menu_entries](Include/Menu/Pak/pak_menu_entries.md)
       - [save_snapshot](Include/Menu/Pak/save_snapshot.md)
       - [snapshot_payload](Include/Menu/Pak/snapshot_payload.md)
   - Multi

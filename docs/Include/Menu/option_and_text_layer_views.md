@@ -20,18 +20,6 @@ Behavior:
 
 - Gives option screens the flags and the resource shown for one option.
 
-### struct MenuOptionFade
-
-```c
-struct MenuOptionFade
-```
-
-A live menu block as the option sprite drawing reads its fade.
-
-Behavior:
-
-- Tells the drawing code how faded an option is and records that it was highlighted.
-
 ### struct TextLayerMetrics
 
 ```c

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](shared_menuselection.md) | [Up](../../Home.md) | [Next](shared_particleinstance.md)
+[Prev](shared_gameslot.md) | [Up](../../Home.md) | [Next](shared_particleinstance.md)
 
 # shared_optionsscreen
 

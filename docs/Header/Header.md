@@ -1208,12 +1208,6 @@ Page: [pak_enter_player_options](../Include/Common/pak_enter_player_options.md)
 
 - [pak_enter_player_options struct ActorPakEnterPlayerOptions](../Include/Common/pak_enter_player_options.md#struct-actorpakenterplayeroptions): The menu entries of the player options screen, read for the flags of entries 3 and 4.
 
-## Include/Common/pak_menu.h
-
-Page: [pak_menu](../Include/Common/pak_menu.md)
-
-- [pak_menu struct Shared_PakMenu](../Include/Common/pak_menu.md#struct-shared_pakmenu): The menu block of a Controller Pak screen as its callbacks see it.
-
 ## Include/Common/pak_player_panel.h
 
 Page: [pak_player_panel](../Include/Common/pak_player_panel.md)
@@ -1581,13 +1575,6 @@ Page: [shared_gameslot](../Include/Common/shared_gameslot.md)
 - [shared_gameslot struct SceneVisibilitySettings](../Include/Common/shared_gameslot.md#struct-scenevisibilitysettings): No docblock yet.
 - [shared_gameslot struct Shared_Game](../Include/Common/shared_gameslot.md#struct-shared_game): No docblock yet.
 
-## Include/Common/shared_menuselection.h
-
-Page: [shared_menuselection](../Include/Common/shared_menuselection.md)
-
-- [shared_menuselection struct Shared_MenuHandle](../Include/Common/shared_menuselection.md#struct-shared_menuhandle): A live menu that links the owning player to the controller that selects.
-- [shared_menuselection struct Shared_MenuInput](../Include/Common/shared_menuselection.md#struct-shared_menuinput): A live menu as input handlers read it.
-
 ## Include/Common/shared_optionsscreen.h
 
 Page: [shared_optionsscreen](../Include/Common/shared_optionsscreen.md)
@@ -1725,10 +1712,8 @@ Page: [struct_fade_meter_record](../Include/Common/struct_fade_meter_record.md)
 Page: [textlayermetrics](../Include/Common/textlayermetrics.md)
 
 - [textlayermetrics struct LayeredText](../Include/Common/textlayermetrics.md#struct-layeredtext): A menu entry as the text formatting callbacks read it.
-- [textlayermetrics struct StyledMenuTextPanel](../Include/Common/textlayermetrics.md#struct-styledmenutextpanel): A live menu block as the text drawing code reads it.
 - [textlayermetrics struct PreviewWidget](../Include/Common/textlayermetrics.md#struct-previewwidget): The 0x188 byte actor definition a preview entry copies and places at the menu.
 - [textlayermetrics struct MenuCharacterPreviewState](../Include/Common/textlayermetrics.md#struct-menucharacterpreviewstate): Private block of a menu entry that shows a spinning model.
-- [textlayermetrics struct PakMenuVirtualNode](../Include/Common/textlayermetrics.md#struct-pakmenuvirtualnode): A live menu block as the list draw dispatcher walks it.
 
 ## Include/Common/texture.h
 
@@ -2729,14 +2714,7 @@ Page: [game_and_player_options](../Include/Menu/Items/game_and_player_options.md
 
 Page: [cmenuprofile_opentimedplayerdialog](../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md)
 
-- [cmenuprofile_opentimedplayerdialog struct Arg1Struct](../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md#struct-arg1struct): A live menu as the timed player dialog reads it.
 - [cmenuprofile_opentimedplayerdialog struct Obj1C](../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md#struct-obj1c): A player record as the player dialog menus read it.
-
-## Include/Menu/Pak/pak_menu_entries.h
-
-Page: [pak_menu_entries](../Include/Menu/Pak/pak_menu_entries.md)
-
-- [pak_menu_entries struct MenuStyle](../Include/Menu/Pak/pak_menu_entries.md#struct-menustyle): The draw style menu item callbacks receive last: alpha and fade scale the item's intensity.
 
 ## Include/Menu/Pak/save_snapshot.h
 
@@ -2769,7 +2747,6 @@ Page: [built_menu](../Include/Menu/built_menu.md)
 - [built_menu struct MenuBuildItem](../Include/Menu/built_menu.md#struct-menubuilditem): One row of a menu definition's item table (0x24 bytes).
 - [built_menu struct MenuBuildDefinition](../Include/Menu/built_menu.md#struct-menubuilddefinition): The definition a menu is built from: its item table and count, an optional setup callback and its screen position.
 - [built_menu struct MenuBuildEntry](../Include/Menu/built_menu.md#struct-menubuildentry): A live menu entry built from one item (0x28 bytes); `extra` points at its private block.
-- [built_menu struct MenuBlockHead](../Include/Menu/built_menu.md#struct-menublockhead): The first 0x14 bytes shared by a live menu block and the parameter views of it.
 - [built_menu struct MenuBuildState](../Include/Menu/built_menu.md#struct-menubuildstate): The menu block: this header, then `count` entries, then the private blocks of the entries that need one.
 
 ## Include/Menu/course.h
@@ -2831,7 +2808,6 @@ Page: [menu_item_views](../Include/Menu/menu_item_views.md)
 Page: [option_and_text_layer_views](../Include/Menu/option_and_text_layer_views.md)
 
 - [option_and_text_layer_views struct MenuOption](../Include/Menu/option_and_text_layer_views.md#struct-menuoption): A menu entry as the option sprite drawing reads it.
-- [option_and_text_layer_views struct MenuOptionFade](../Include/Menu/option_and_text_layer_views.md#struct-menuoptionfade): A live menu block as the option sprite drawing reads its fade.
 - [option_and_text_layer_views struct TextLayerMetrics](../Include/Menu/option_and_text_layer_views.md#struct-textlayermetrics): The measured size of one text layer entry.
 - [option_and_text_layer_views struct CMenuFontInfo_t](../Include/Menu/option_and_text_layer_views.md#struct-cmenufontinfo_t): Font settings of a menu text style, with its kind, cell size, scale, shadow offset and six colour entries.
 - [option_and_text_layer_views struct Outer](../Include/Menu/option_and_text_layer_views.md#struct-outer): Partial view of an outer menu record whose rules pointer sits at offset 0x14.
@@ -2888,11 +2864,7 @@ Page: [pak_preview_views](../Include/Menu/pak_preview_views.md)
 
 Page: [pak_profile_prompt_views](../Include/Menu/pak_profile_prompt_views.md)
 
-- [pak_profile_prompt_views struct PakPromptContext](../Include/Menu/pak_profile_prompt_views.md#struct-pakpromptcontext): A live pak prompt menu, with its player, pak controller and follow up dialog.
-- [pak_profile_prompt_views struct PakNoteBrowserContext](../Include/Menu/pak_profile_prompt_views.md#struct-paknotebrowsercontext): A live pak note browser menu, with its player and pak controller.
 - [pak_profile_prompt_views struct PakNoteTextEntry](../Include/Menu/pak_profile_prompt_views.md#struct-paknotetextentry): A menu entry whose text is a table of per language strings.
-- [pak_profile_prompt_views struct MenuPakBeginProfileLoad](../Include/Menu/pak_profile_prompt_views.md#struct-menupakbeginprofileload): A live pak menu from its first profile load prompt onwards.
-- [pak_profile_prompt_views struct MenuPakConfirmProfileOrDeleteNote](../Include/Menu/pak_profile_prompt_views.md#struct-menupakconfirmprofileordeletenote): A live confirm profile or delete note menu.
 - [pak_profile_prompt_views struct Digits](../Include/Menu/pak_profile_prompt_views.md#struct-digits): Four decimal digit characters.
 
 ## Include/Menu/pak_prompt_lines.h
@@ -2906,17 +2878,6 @@ Page: [pak_prompt_lines](../Include/Menu/pak_prompt_lines.md)
 Page: [player_settings_text](../Include/Menu/player_settings_text.md)
 
 - [player_settings_text struct PlayerOptions](../Include/Menu/player_settings_text.md#struct-playeroptions): A player's option record as the settings screens edit it: the record an owner holds at 0x5D8, or the defaults g_playerPartnerNameFallback.
-- [player_settings_text struct MenuPlayerContext](../Include/Menu/player_settings_text.md#struct-menuplayercontext): The head of a live menu block, up to the player the menu belongs to.
-
-## Include/Menu/playersettings.h
-
-Page: [playersettings](../Include/Menu/playersettings.md)
-
-- [playersettings struct MenuCMenuProfileUpdatePlayerAnimationChoice](../Include/Menu/playersettings.md#struct-menucmenuprofileupdateplayeranimationchoice): A live profile menu as the animation choice row reads it.
-- [playersettings struct PlayerProfileMenuContext](../Include/Menu/playersettings.md#struct-playerprofilemenucontext): A live profile menu with its owning player and controller.
-- [playersettings struct GameSpeedMenuValue](../Include/Menu/playersettings.md#struct-gamespeedmenuvalue): A live game speed menu.
-- [playersettings struct PlayerDialogMenuContext](../Include/Menu/playersettings.md#struct-playerdialogmenucontext): A live dialog menu whose player word is the selecting player.
-- [playersettings struct ProfileModeMenuContext](../Include/Menu/playersettings.md#struct-profilemodemenucontext): A live profile mode menu.
 
 ## Include/Menu/scene_resource_preview_and_collision_views.h
 
@@ -3011,7 +2972,6 @@ Page: [player_slots](../Include/Multi/player_slots.md)
 
 Page: [setup_setupnamespinner](../Include/Multi/setup_setupnamespinner.md)
 
-- [setup_setupnamespinner struct NameSpinnerMenu](../Include/Multi/setup_setupnamespinner.md#struct-namespinnermenu): The front of a live menu block as the name entry callbacks use it, up to the second opening factor.
 - [setup_setupnamespinner struct PlayerOptionsEntry](../Include/Multi/setup_setupnamespinner.md#struct-playeroptionsentry): The front of the player options menu block: cursor, placement and entries.
 - [setup_setupnamespinner struct NameSpinnerEntry](../Include/Multi/setup_setupnamespinner.md#struct-namespinnerentry): Name entry state of one player.
 

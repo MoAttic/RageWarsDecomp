@@ -99,7 +99,7 @@ Returns: Always 1.
 ### Initial_ProbeMenuControllerPak
 
 ```c
-void Initial_ProbeMenuControllerPak(struct Shared_PakMenu *menu);
+void Initial_ProbeMenuControllerPak(struct MenuBuildState *menu);
 ```
 
 Enables the controller pak of the menu owner's port and probes it.
@@ -150,7 +150,7 @@ Returns: Always 1.
 ### Initial_OpenDialogAfterTimerReset
 
 ```c
-s32 Initial_OpenDialogAfterTimerReset(void *owner, Arg1Struct *dialog);
+s32 Initial_OpenDialogAfterTimerReset(void *owner, MenuBuildState *dialog);
 ```
 
 Clears the pak message timer flag and opens the pak ready dialog.

@@ -15,7 +15,7 @@ None.
 ### Pak_GetMenuChannel
 
 ```c
-static inline s32 Pak_GetMenuChannel(struct Shared_PakMenu *record);
+static inline s32 Pak_GetMenuChannel(struct MenuBuildState *record);
 ```
 
 Picks the controller channel a pak menu acts on.
@@ -33,7 +33,7 @@ Returns: the controller channel.
 ### Pak_OpenPakChannel
 
 ```c
-s32 Pak_OpenPakChannel(s32 entry, Shared_PakMenu *menu);
+s32 Pak_OpenPakChannel(s32 entry, MenuBuildState *menu);
 ```
 
 Checks the pak on the menu's channel and opens the dialog that follows from the result.
@@ -52,7 +52,7 @@ Returns: always 1.
 ### Pak_OpenPakStatusPrompt
 
 ```c
-s32 Pak_OpenPakStatusPrompt(void *menuContext, Shared_PakMenu *menu);
+s32 Pak_OpenPakStatusPrompt(void *menuContext, MenuBuildState *menu);
 ```
 
 Accepts the pak prompt and opens the menu's dialog for the pak on its channel.
@@ -108,7 +108,7 @@ Returns: always 0.
 ### Pak_CheckPakActionChange
 
 ```c
-s32 Pak_CheckPakActionChange(struct Shared_PakMenu *record);
+s32 Pak_CheckPakActionChange(struct MenuBuildState *record);
 ```
 
 Watches the menu's controller channel for a pak change and latches when the new pak raises a status problem.

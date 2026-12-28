@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](shared_debugfield.md) | [Up](../../Home.md) | [Next](shared_menuselection.md)
+[Prev](shared_debugfield.md) | [Up](../../Home.md) | [Next](shared_optionsscreen.md)
 
 # shared_gameslot
 

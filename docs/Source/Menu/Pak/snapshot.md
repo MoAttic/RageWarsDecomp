@@ -49,7 +49,7 @@ Returns: &g_gameSettings.
 ### Snapshot_MarkSaveNotes
 
 ```c
-void Snapshot_MarkSaveNotes(Shared_PakMenu *menu);
+void Snapshot_MarkSaveNotes(MenuBuildState *menu);
 ```
 
 Brightens the note rows of the pak browser that hold a save relevant to the current operation and dims all others.
@@ -83,7 +83,7 @@ Returns: The g_pakControllerPortPrompts entry for the port.
 ### Snapshot_CheckStatusPrompt
 
 ```c
-s32 Snapshot_CheckStatusPrompt(MenuPakBeginProfileLoad *menu, s32 channel, s32 quiet);
+s32 Snapshot_CheckStatusPrompt(MenuBuildState *menu, s32 channel, s32 quiet);
 ```
 
 Verifies that the pak on a port can be used for the current pak operation and raises the matching problem dialog when it cannot.
@@ -105,7 +105,7 @@ Note: A snapshot save (g_pakSaveMenuActiveDe set, g_pakProfileLoadMode_de clear)
 ### Snapshot_BeginProfileSave
 
 ```c
-void Snapshot_BeginProfileSave(Shared_PakMenu *menu);
+void Snapshot_BeginProfileSave(MenuBuildState *menu);
 ```
 
 Menu entry point for saving the player's profile to the Controller Pak in the player's own port.
@@ -121,7 +121,7 @@ Parameters:
 ### Snapshot_BeginProfileLoad
 
 ```c
-void Snapshot_BeginProfileLoad(Shared_PakMenu *menu);
+void Snapshot_BeginProfileLoad(MenuBuildState *menu);
 ```
 
 Menu entry point for loading a player profile from the Controller Pak in the player's own port.
@@ -200,7 +200,7 @@ Returns: The first port whose status is not -2, or -1 when all four report -2.
 ### Snapshot_CheckControllerPak
 
 ```c
-void Snapshot_CheckControllerPak(Shared_PakMenu *menu);
+void Snapshot_CheckControllerPak(MenuBuildState *menu);
 ```
 
 Runs the Controller Pak availability check: chooses a pak that already holds a game save or has room for one, and warns the player otherwise.
@@ -218,7 +218,7 @@ Note: Any error from the page or note count queries opens the ID repair dialog, 
 ### pakGetChannel_snapshotCheckeuropeansaveavailability
 
 ```c
-static __inline__ void pakGetChannel_snapshotCheckeuropeansaveavailability(Shared_PakMenu *menu, s32 *channel);
+static __inline__ void pakGetChannel_snapshotCheckeuropeansaveavailability(MenuBuildState *menu, s32 *channel);
 ```
 
 Selects the port a pak menu works on: the scanned port in scan mode, otherwise the menu owner's.
@@ -252,7 +252,7 @@ Parameters:
 ### Snapshot_BeginSnapshotSave
 
 ```c
-void Snapshot_BeginSnapshotSave(Shared_PakMenu *menu);
+void Snapshot_BeginSnapshotSave(MenuBuildState *menu);
 ```
 
 Menu entry point for saving a game snapshot to the Controller Pak.
@@ -270,7 +270,7 @@ Note: Any other failure, including a missing pak, opens no dialog here.
 ### Snapshot_BeginBlockLoad
 
 ```c
-void Snapshot_BeginBlockLoad(Shared_PakMenu *menu);
+void Snapshot_BeginBlockLoad(MenuBuildState *menu);
 ```
 
 Menu entry point for loading a saved game snapshot from the Controller Pak in the player's own port.
@@ -286,7 +286,7 @@ Parameters:
 ### pakRecordChannel_snapshotSavecontrollerrecord
 
 ```c
-static inline Player *pakRecordChannel_snapshotSavecontrollerrecord(Shared_PakMenu *menu, s32 *channel);
+static inline Player *pakRecordChannel_snapshotSavecontrollerrecord(MenuBuildState *menu, s32 *channel);
 ```
 
 Selects the save port and, outside scan mode, the player that owns the menu.
@@ -323,7 +323,7 @@ Returns: The g_pakControllerPortPrompts entry for the port.
 ### Snapshot_SaveControllerRecord
 
 ```c
-s32 Snapshot_SaveControllerRecord(s32 owner, struct Shared_PakMenu *menu, s32 unusedEvent);
+s32 Snapshot_SaveControllerRecord(s32 owner, struct MenuBuildState *menu, s32 unusedEvent);
 ```
 
 Writes the profile record to the selected pak as a 24-byte note, then drops the temporary pak buffers.
@@ -359,7 +359,7 @@ Returns: The capacity dialog definition for this version.
 ### Snapshot_SaveSnapshotAndClose
 
 ```c
-s32 Snapshot_SaveSnapshotAndClose(void *owner, Shared_PakMenu *menu, void *event);
+s32 Snapshot_SaveSnapshotAndClose(void *owner, MenuBuildState *menu, void *event);
 ```
 
 Original bug: The result of Note_SaveNote is ignored and no success or error dialog follows. A failed free-page query or extension search also returns 1 silently.
@@ -419,7 +419,7 @@ Returns: 1 when the header length equals expected, otherwise 0.
 ### Snapshot_SelectNote
 
 ```c
-s32 Snapshot_SelectNote(s32 *selection, Shared_PakMenu *menu);
+s32 Snapshot_SelectNote(s32 *selection, MenuBuildState *menu);
 ```
 
 Pointer hazard: A snapshot note smaller than the expected length is read into a smaller buffer, yet the checksum runs over the header's length.
@@ -460,7 +460,7 @@ Returns: Number of 256-byte pages, rounded up.
 ### pickChannel_snapshotHandlemenuaction
 
 ```c
-static inline void pickChannel_snapshotHandlemenuaction(Shared_PakMenu *menu, s32 *ch);
+static inline void pickChannel_snapshotHandlemenuaction(MenuBuildState *menu, s32 *ch);
 ```
 
 Selects the port a pak menu works on: the scanned port in scan mode, otherwise the menu owner's.
@@ -540,7 +540,7 @@ Returns: Always 0.
 ### Snapshot_HandleMenuAction
 
 ```c
-s32 Snapshot_HandleMenuAction(s32 entry, Shared_PakMenu *menu, s32 unusedEvent);
+s32 Snapshot_HandleMenuAction(s32 entry, MenuBuildState *menu, s32 unusedEvent);
 ```
 
 Confirm handler of the pak menu's action row: saves the profile or snapshot in save flows, or moves to the next pak in scan mode.
@@ -562,7 +562,7 @@ Note: Outside save and scan flows the initial status check uses port 0, not the 
 ### getChannel_snapshotClosenotebrowser
 
 ```c
-static inline void getChannel_snapshotClosenotebrowser(PakNoteBrowserContext *menu, s32 *channel);
+static inline void getChannel_snapshotClosenotebrowser(MenuBuildState *menu, s32 *channel);
 ```
 
 Selects the port of the note browser: the scanned port in scan mode, otherwise its controller's port.
@@ -579,7 +579,7 @@ Parameters:
 ### Snapshot_CloseNoteBrowser
 
 ```c
-s32 Snapshot_CloseNoteBrowser(void *entry, PakNoteBrowserContext *menu);
+s32 Snapshot_CloseNoteBrowser(void *entry, MenuBuildState *menu);
 ```
 
 Pointer hazard: The player found for the controller is dereferenced without a null check.
@@ -600,7 +600,7 @@ Returns: 1 when the flow was handled, 0 when no save or load flow is active outs
 ### Snapshot_RestoreSaveBlock
 
 ```c
-s32 Snapshot_RestoreSaveBlock(void *menuOwner, PakPromptContext *menu);
+s32 Snapshot_RestoreSaveBlock(void *menuOwner, MenuBuildState *menu);
 ```
 
 Pointer hazard: Restoring requires a payload already loaded and verified in g_controllerPakSnapshotPayload; it is not checked here.

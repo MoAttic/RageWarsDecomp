@@ -8,30 +8,6 @@ Source: `Include/Menu/pak_profile_prompt_views.h`
 
 ## Data
 
-### struct PakPromptContext
-
-```c
-struct PakPromptContext
-```
-
-A live pak prompt menu, with its player, pak controller and follow up dialog.
-
-Behavior:
-
-- Gives pak prompt handlers the player, controller and dialog that they act on.
-
-### struct PakNoteBrowserContext
-
-```c
-struct PakNoteBrowserContext
-```
-
-A live pak note browser menu, with its player and pak controller.
-
-Behavior:
-
-- Gives note browser handlers the player and controller whose notes they list.
-
 ### struct PakNoteTextEntry
 
 ```c
@@ -43,30 +19,6 @@ A menu entry whose text is a table of per language strings.
 Behavior:
 
 - Maps an entry to the strings the pak note screens show for it.
-
-### struct MenuPakBeginProfileLoad
-
-```c
-struct MenuPakBeginProfileLoad
-```
-
-A live pak menu from its first profile load prompt onwards.
-
-Behavior:
-
-- Gives the load handlers the player, controller and dialog of the profile being loaded.
-
-### struct MenuPakConfirmProfileOrDeleteNote
-
-```c
-struct MenuPakConfirmProfileOrDeleteNote
-```
-
-A live confirm profile or delete note menu.
-
-Behavior:
-
-- Gives the confirmation handlers the player, controller and dialog they act on.
 
 ### struct Digits
 
