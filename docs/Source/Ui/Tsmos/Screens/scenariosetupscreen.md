@@ -732,7 +732,7 @@ Returns: counts[group] in result mode kind 0, otherwise scores[group].
 ### playerSettings
 
 ```c
-static inline Shared_PlayerSettingsRecord *playerSettings(void);
+static inline PlayerSettings *playerSettings(void);
 ```
 
 Returns the player settings array of the game settings.

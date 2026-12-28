@@ -22,7 +22,7 @@ Copies the player's enabled option flags and values into the loadout option list
 
 Behavior:
 
-- The loadout takes the options a present, unlocked player has enabled.
+- The loadout takes the options a present human player has enabled.
 
 Parameters:
 
@@ -62,6 +62,6 @@ Returns: 1 when the match qualifies, otherwise 0.
 
 ## Related
 
-- Uses: [aiprofile](../../Include/Common/aiprofile.md), [gameplay_settings](../../Include/Common/gameplay_settings.md)
+- Uses: [aiprofile](../../Include/Common/aiprofile.md)
 - Used By: none
 - Related Blobs: none

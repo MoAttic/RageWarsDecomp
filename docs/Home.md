@@ -72,7 +72,7 @@
   - [actorrec](Include/Common/actorrec.md): 6 types, 0 functions
   - [actorresourceheader](Include/Common/actorresourceheader.md): 10 types, 0 functions
   - [ai_behaviour_types](Include/Common/ai_behaviour_types.md): 5 types, 0 functions
-  - [aiprofile](Include/Common/aiprofile.md): 7 types, 0 functions
+  - [aiprofile](Include/Common/aiprofile.md): 6 types, 0 functions
   - [alauxbus_s](Include/Common/alauxbus_s.md): 7 types, 0 functions
   - [alparam_s](Include/Common/alparam_s.md): 7 types, 0 functions
   - [alsequenceplayer](Include/Common/alsequenceplayer.md): 0 types, 1 function
@@ -112,9 +112,8 @@
   - [game_player_and_menu_state](Include/Common/game_player_and_menu_state.md): 1 type, 0 functions
   - [game_session](Include/Common/game_session.md): 1 type, 0 functions
   - [gameplay_camera](Include/Common/gameplay_camera.md): 11 types, 0 functions
-  - [gameplay_movement](Include/Common/gameplay_movement.md): 6 types, 1 function
+  - [gameplay_movement](Include/Common/gameplay_movement.md): 5 types, 1 function
   - [gameplay_reactions](Include/Common/gameplay_reactions.md): 5 types, 0 functions
-  - [gameplay_settings](Include/Common/gameplay_settings.md): 1 type, 0 functions
   - [gameplay_sound_table](Include/Common/gameplay_sound_table.md): 1 type, 3 functions
   - [gameplay_transition](Include/Common/gameplay_transition.md): 3 types, 0 functions
   - [geometry_blend_and_instance_views](Include/Common/geometry_blend_and_instance_views.md): 6 types, 0 functions
@@ -182,6 +181,7 @@
   - [player_join_requests](Include/Common/player_join_requests.md): 3 types, 0 functions
   - [player_pool_and_inode_cache_views](Include/Common/player_pool_and_inode_cache_views.md): 3 types, 0 functions
   - [player_score_table](Include/Common/player_score_table.md): 4 types, 0 functions
+  - [player_settings](Include/Common/player_settings.md): 1 type, 0 functions
   - [probe](Include/Common/probe.md): 5 types, 0 functions
   - [propgeometry](Include/Common/propgeometry.md): 4 types, 0 functions
   - [rec](Include/Common/rec.md): 7 types, 0 functions
@@ -202,7 +202,7 @@
   - [route_cursor](Include/Common/route_cursor.md): 1 type, 0 functions
   - [runtime_declarations](Include/Common/runtime_declarations.md): 58 types, 0 functions
   - [scene_switch](Include/Common/scene_switch.md): 4 types, 0 functions
-  - [selectionscreenstate](Include/Common/selectionscreenstate.md): 6 types, 0 functions
+  - [selectionscreenstate](Include/Common/selectionscreenstate.md): 5 types, 0 functions
   - [self](Include/Common/self.md): 5 types, 0 functions
   - [session_state](Include/Common/session_state.md): 2 types, 0 functions
   - [shared_debugfield](Include/Common/shared_debugfield.md): 2 types, 0 functions
@@ -280,7 +280,7 @@
   - [join_player_names](Include/Frontend/join_player_names.md): 1 type, 3 functions
   - [layout](Include/Frontend/layout.md): 5 types, 0 functions
   - [node_layouts](Include/Frontend/node_layouts.md): 5 types, 0 functions
-  - [player_menu_records](Include/Frontend/player_menu_records.md): 6 types, 0 functions
+  - [player_menu_records](Include/Frontend/player_menu_records.md): 5 types, 0 functions
   - [playmodemenu_state](Include/Frontend/playmodemenu_state.md): 1 type, 0 functions
   - [results_layouts](Include/Frontend/results_layouts.md): 1 type, 0 functions
   - [results_player_panels](Include/Frontend/results_player_panels.md): 2 types, 0 functions
@@ -322,7 +322,6 @@
   - [pak_preview_views](Include/Menu/pak_preview_views.md): 1 type, 0 functions
   - [pak_profile_prompt_views](Include/Menu/pak_profile_prompt_views.md): 1 type, 0 functions
   - [pak_prompt_lines](Include/Menu/pak_prompt_lines.md): 1 type, 0 functions
-  - [player_settings_text](Include/Menu/player_settings_text.md): 1 type, 0 functions
   - [scene_resource_preview_and_collision_views](Include/Menu/scene_resource_preview_and_collision_views.md): 7 types, 0 functions
   - [scroll](Include/Menu/scroll.md): 3 types, 0 functions
   - [smp_records](Include/Menu/smp_records.md): 3 types, 0 functions
@@ -644,7 +643,7 @@
     - [status](Source/Menu/Pak/status.md): 1 type, 2 functions
     - [timer](Source/Menu/Pak/timer.md): 0 types, 52 functions
 - Multi
-  - [initial](Source/Multi/initial.md): 1 type, 18 functions
+  - [initial](Source/Multi/initial.md): 0 types, 18 functions
   - [item](Source/Multi/item.md): 0 types, 5 functions
   - [setup](Source/Multi/setup.md): 0 types, 9 functions
   - [variable](Source/Multi/variable.md): 0 types, 2 functions

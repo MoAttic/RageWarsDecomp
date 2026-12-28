@@ -87,6 +87,6 @@ Parameters:
 
 ## Related
 
-- Uses: [pakqueuestate](../../Include/Common/pakqueuestate.md), [shared_gameslot](../../Include/Common/shared_gameslot.md), [built_menu](../../Include/Menu/built_menu.md), [player_settings_text](../../Include/Menu/player_settings_text.md)
+- Uses: [pakqueuestate](../../Include/Common/pakqueuestate.md), [shared_gameslot](../../Include/Common/shared_gameslot.md), [built_menu](../../Include/Menu/built_menu.md)
 - Used By: none
 - Related Blobs: none

@@ -333,7 +333,6 @@ Page: [ai_behaviour_types](../Include/Common/ai_behaviour_types.md)
 Page: [aiprofile](../Include/Common/aiprofile.md)
 
 - [aiprofile struct PlayerHudEffect](../Include/Common/aiprofile.md#struct-playerhudeffect): HUD model effect block of a player.
-- [aiprofile struct AiProfile](../Include/Common/aiprofile.md#struct-aiprofile): Saved player profile.
 - [aiprofile struct ResourceLoadState](../Include/Common/aiprofile.md#struct-resourceloadstate): Resource load bookkeeping.
 - [aiprofile struct Player](../Include/Common/aiprofile.md#struct-player): Player record of a match.
 - [aiprofile struct CCameraText_t](../Include/Common/aiprofile.md#struct-ccameratext_t): Camera text message node.
@@ -711,7 +710,6 @@ Page: [gameplay_movement](../Include/Common/gameplay_movement.md)
 - [gameplay_movement struct RegionDamageWord](../Include/Common/gameplay_movement.md#struct-regiondamageword): The death damage and second flag set of a level region, as one word.
 - [gameplay_movement struct Shared_PickupDef](../Include/Common/gameplay_movement.md#struct-shared_pickupdef): Definition of a placed warp entrance: the intelligence record head and its warp settings.
 - [gameplay_movement struct Shared_Pickup](../Include/Common/gameplay_movement.md#struct-shared_pickup): A placed warp entrance actor.
-- [gameplay_movement struct Shared_Profile](../Include/Common/gameplay_movement.md#struct-shared_profile): A player profile as the profile menu reads its quantity.
 - [gameplay_movement strideSound](../Include/Common/gameplay_movement.md#stridesound): Reads the sound value of a word table entry: the low half of the encoded word, sign extended.
 
 ## Include/Common/gameplay_reactions.h
@@ -723,12 +721,6 @@ Page: [gameplay_reactions](../Include/Common/gameplay_reactions.md)
 - [gameplay_reactions struct Shared_ReactionActor](../Include/Common/gameplay_reactions.md#struct-shared_reactionactor): Level actor as seen by damage and reaction code.
 - [gameplay_reactions struct Shared_ReactionPlayer](../Include/Common/gameplay_reactions.md#struct-shared_reactionplayer): Player record as seen by damage and reaction code.
 - [gameplay_reactions struct Shared_ReactionFlags](../Include/Common/gameplay_reactions.md#struct-shared_reactionflags): Attributes of a level model record.
-
-## Include/Common/gameplay_settings.h
-
-Page: [gameplay_settings](../Include/Common/gameplay_settings.md)
-
-- [gameplay_settings struct Shared_PlayerSettingsRecord](../Include/Common/gameplay_settings.md#struct-shared_playersettingsrecord): No docblock yet.
 
 ## Include/Common/gameplay_sound_table.h
 
@@ -1297,6 +1289,12 @@ Page: [player_score_table](../Include/Common/player_score_table.md)
 - [player_score_table struct Timer](../Include/Common/player_score_table.md#struct-timer): No docblock yet.
 - [player_score_table struct Context](../Include/Common/player_score_table.md#struct-context): No docblock yet.
 
+## Include/Common/player_settings.h
+
+Page: [player_settings](../Include/Common/player_settings.md)
+
+- [player_settings struct PlayerSettings](../Include/Common/player_settings.md#struct-playersettings): Settings and match statistics of one player.
+
 ## Include/Common/probe.h
 
 Page: [probe](../Include/Common/probe.md)
@@ -1519,7 +1517,6 @@ Page: [selectionscreenstate](../Include/Common/selectionscreenstate.md)
 - [selectionscreenstate struct SelectionScreenState](../Include/Common/selectionscreenstate.md#struct-selectionscreenstate): No docblock yet.
 - [selectionscreenstate struct SlotSelectionLayoutCell](../Include/Common/selectionscreenstate.md#struct-slotselectionlayoutcell): No docblock yet.
 - [selectionscreenstate struct SlotSelectionLayout](../Include/Common/selectionscreenstate.md#struct-slotselectionlayout): No docblock yet.
-- [selectionscreenstate struct SlotSelectionPlayerConfig](../Include/Common/selectionscreenstate.md#struct-slotselectionplayerconfig): No docblock yet.
 - [selectionscreenstate struct SlotSelectionMenuBlock](../Include/Common/selectionscreenstate.md#struct-slotselectionmenublock): No docblock yet.
 
 ## Include/Common/self.h
@@ -2510,7 +2507,6 @@ Page: [player_menu_records](../Include/Frontend/player_menu_records.md)
 - [player_menu_records struct ControllerInitStatusBytes](../Include/Frontend/player_menu_records.md#struct-controllerinitstatusbytes): Initialization status of one controller: id, team and slot.
 - [player_menu_records struct FrontendKeySlotEntry](../Include/Frontend/player_menu_records.md#struct-frontendkeyslotentry): One 0x70 byte character row seen from its unlock key.
 - [player_menu_records struct PlayerRecord](../Include/Frontend/player_menu_records.md#struct-playerrecord): A 400 byte stride over the saved player profiles.
-- [player_menu_records struct RecordCMenuProfileUpdateProfileModeLabel](../Include/Frontend/player_menu_records.md#struct-recordcmenuprofileupdateprofilemodelabel): Head of a player profile up to its control mode.
 - [player_menu_records struct OwnerCMenuProfileUpdateProfileModeLabel](../Include/Frontend/player_menu_records.md#struct-ownercmenuprofileupdateprofilemodelabel): Head of a player record up to its profile pointer.
 
 ## Include/Frontend/playmodemenu_state.h
@@ -2829,12 +2825,6 @@ Page: [pak_prompt_lines](../Include/Menu/pak_prompt_lines.md)
 
 - [pak_prompt_lines enum PakPromptRow](../Include/Menu/pak_prompt_lines.md#enum-pakpromptrow): No docblock yet.
 
-## Include/Menu/player_settings_text.h
-
-Page: [player_settings_text](../Include/Menu/player_settings_text.md)
-
-- [player_settings_text struct PlayerOptions](../Include/Menu/player_settings_text.md#struct-playeroptions): A player's option record as the settings screens edit it: the record an owner holds at 0x5D8, or the defaults g_playerPartnerNameFallback.
-
 ## Include/Menu/scene_resource_preview_and_collision_views.h
 
 Page: [scene_resource_preview_and_collision_views](../Include/Menu/scene_resource_preview_and_collision_views.md)
@@ -2900,12 +2890,6 @@ Page: [widget_records](../Include/Menu/widget_records.md)
 - [widget_records struct Header44](../Include/Menu/widget_records.md#struct-header44): The 0x2C byte header block that opens a widget.
 - [widget_records struct InstanceHdr](../Include/Menu/widget_records.md#struct-instancehdr): The five word instance header of a widget, readable as plain words or as two header words and a position.
 - [widget_records struct QuadN64EngDrawNumericWidgetChildren](../Include/Menu/widget_records.md#struct-quadn64engdrawnumericwidgetchildren): Four words that the numeric widget draw reads from its children.
-
-## Include/Multi/initial.h
-
-Page: [initial](../Source/Multi/initial.md)
-
-- [initial struct Part](../Source/Multi/initial.md#struct-part): Player option record written by match setup.
 
 ## Include/Multi/player_slots.h
 

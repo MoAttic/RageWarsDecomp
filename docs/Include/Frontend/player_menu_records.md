@@ -56,18 +56,6 @@ Behavior:
 
 - Indexing MUST step by one whole profile.
 
-### struct RecordCMenuProfileUpdateProfileModeLabel
-
-```c
-struct RecordCMenuProfileUpdateProfileModeLabel
-```
-
-Head of a player profile up to its control mode.
-
-Behavior:
-
-- The profile menu MUST choose its label from the mode.
-
 ### struct OwnerCMenuProfileUpdateProfileModeLabel
 
 ```c
@@ -88,6 +76,6 @@ None.
 
 ## Related
 
-- Uses: [level_actor](../Common/level_actor.md), [vector](../Common/vector.md), [types](../types.md)
+- Uses: [level_actor](../Common/level_actor.md), [player_settings](../Common/player_settings.md), [vector](../Common/vector.md), [types](../types.md)
 - Used By: [player_item_inventory](../Common/player_item_inventory.md), [runtime_declarations](../Common/runtime_declarations.md), [frontend_address_symbols](frontend_address_symbols.md)
 - Related Blobs: none

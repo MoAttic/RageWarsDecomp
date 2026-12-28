@@ -191,7 +191,7 @@ Row callback that steps the menu selection stored in the player's profile from c
 
 Behavior:
 
-- Left lowers and right or A raises the profile's menuSelection byte by 1, clamped to 0 to 10, and stores it back.
+- Left lowers and right or A raises the profile's handicap byte by 1, clamped to 0 to 10, and stores it back.
 
 Parameters:
 
@@ -334,7 +334,7 @@ Row callback that toggles the selecting player's profile mode between 0 and 1 fr
 
 Behavior:
 
-- Steps controlMode with Menu_AdjustValue over 0 to 1 with wrapping and stores the result.
+- Steps controlType with Menu_AdjustValue over 0 to 1 with wrapping and stores the result.
 
 Parameters:
 
@@ -524,6 +524,6 @@ Returns: 1 when A was newly pressed, otherwise 0.
 
 ## Related
 
-- Uses: [Include/Ai/Nav/Patrol/patrol](../../../Include/Ai/Nav/Patrol/patrol.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [shared_gameslot](../../../Include/Common/shared_gameslot.md), [cmenuprofile_opentimedplayerdialog](../../../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md), [player_settings_text](../../../Include/Menu/player_settings_text.md), [teammenu](../../../Include/Menu/teammenu.md), [scene_dispatchandrecyclequeuedtriggers](../../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [rangenode](../../../Include/Render/rangenode.md), [events](../../Engine/events.md)
+- Uses: [Include/Ai/Nav/Patrol/patrol](../../../Include/Ai/Nav/Patrol/patrol.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [shared_gameslot](../../../Include/Common/shared_gameslot.md), [cmenuprofile_opentimedplayerdialog](../../../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md), [teammenu](../../../Include/Menu/teammenu.md), [scene_dispatchandrecyclequeuedtriggers](../../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [rangenode](../../../Include/Render/rangenode.md), [events](../../Engine/events.md)
 - Used By: none
 - Related Blobs: none

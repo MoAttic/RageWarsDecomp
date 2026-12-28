@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](player_pool_and_inode_cache_views.md) | [Up](../../Home.md) | [Next](probe.md)
+[Prev](player_pool_and_inode_cache_views.md) | [Up](../../Home.md) | [Next](player_settings.md)
 
 # player_score_table
 

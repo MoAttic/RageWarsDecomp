@@ -92,7 +92,7 @@ Seats the used join requests as players in free settings slots, from slot 7 down
 
 Behavior:
 
-- For each of the three entries with an id, takes the next slot down that is not enabled, marks it locked and enabled and copies the character, tier, rank, variant and name into its player settings.
+- For each of the three entries with an id, takes the next slot down that is not enabled, marks it computer and enabled and copies the character, difficulty, team, variant and name into its player settings.
 
 ### entryScore
 

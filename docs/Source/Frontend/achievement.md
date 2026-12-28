@@ -31,7 +31,7 @@ Parameters:
 
 Note: Bits 0-35 need `plays[i]` >= 2. Bit 36: 15 kills, with qualification flag A in 1-5, or `counters.timeLimit` >= 0 and `laps` minus the whole part of timeLimit/900 at most 5. Bit 37: the same with 25 kills, flag A in 1-10 and a margin of 10.
 Note: With `laps` >= 10 and `players` >= 20: bit 38 needs zero kills, bit 43 a `rewardStatistic` of 10, bit 44 a zero `score` halfword. Bit 39 needs `total` >= 5. Bits 41 and 42 need over 1000 lifetime wins and deaths.
-Note: Bit 40 needs `players` >= 20 and each other of the first four players to be enabled, not `locked`, with at least 10 more kills than this player.
+Note: Bit 40 needs `players` >= 20 and each other of the first four players to be enabled, not `computer`, with at least 10 more kills than this player.
 Note: Unlocks after the second are still saved in the flags, only not reported.
 
 ---

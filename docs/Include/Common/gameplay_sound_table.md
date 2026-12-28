@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](gameplay_settings.md) | [Up](../../Home.md) | [Next](gameplay_transition.md)
+[Prev](gameplay_reactions.md) | [Up](../../Home.md) | [Next](gameplay_transition.md)
 
 # gameplay_sound_table
 

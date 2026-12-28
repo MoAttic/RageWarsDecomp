@@ -68,18 +68,6 @@ Behavior:
 
 - Its definition MUST be read as a warp entrance definition.
 
-### struct Shared_Profile
-
-```c
-struct Shared_Profile
-```
-
-A player profile as the profile menu reads its quantity.
-
-Behavior:
-
-- The menu MUST show the profile quantity.
-
 ## Functions
 
 ### strideSound

@@ -124,7 +124,7 @@ Awards the all milestones achievement when a player holds every track flag.
 
 Behavior:
 
-- An enabled, unlocked player who has all four track flags and no achievement 49 yet gets it set and reported.
+- An enabled human player who has all four track flags and no achievement 49 yet gets it set and reported.
 
 Parameters:
 

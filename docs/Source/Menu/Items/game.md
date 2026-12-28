@@ -15,7 +15,7 @@ None.
 ### Items_CopyDefaultLocalizedPlayerName
 
 ```c
-void Items_CopyDefaultLocalizedPlayerName(Shared_PlayerSettingsRecord *record);
+void Items_CopyDefaultLocalizedPlayerName(PlayerSettings *record);
 ```
 
 Pointer hazard: g_gameSettings.language is not range checked before indexing the tables.
@@ -49,14 +49,14 @@ Parameters:
 ### Items_ResetPlayerSettings
 
 ```c
-void Items_ResetPlayerSettings(Shared_PlayerSettingsRecord *player, s8 controller);
+void Items_ResetPlayerSettings(PlayerSettings *player, s8 controller);
 ```
 
 Restores one player's options to their defaults (out-of-line copy of PlayerOptions_Reset).
 
 Behavior:
 
-- Sets active 0, horizAnalog 134, vertAnalog 132, controlSide 0, controlType 0, lookSpring 1, autoAim 0, controller, and zeroes character, weaponSelect, handicap, characterSkin, isBoss and talsetPosse, then sets the default name.
+- Sets active 0, horizAnalog 134, vertAnalog 132, controlSide 0, controlType 0, lookSpring 1, autoAim 0, controller, and zeroes character, weaponSelect, handicap, variant, bossKind and active, then sets the default name.
 
 Parameters:
 
@@ -77,7 +77,7 @@ Behavior:
 
 Parameters:
 
-- `recordBytes`: Shared_PlayerSettingsRecord to rename, passed as bytes. MUST be valid; its slot byte is read as signed.
+- `recordBytes`: PlayerSettings to rename, passed as bytes. MUST be valid; its slot byte is read as signed.
 
 ### Items_ResetScreenModeFadeCooldown
 

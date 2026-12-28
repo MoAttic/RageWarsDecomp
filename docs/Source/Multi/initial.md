@@ -4,21 +4,11 @@
 
 # initial
 
-Source: `Include/Multi/initial.h`, `Source/Multi/initial.c`
+Source: `Source/Multi/initial.c`
 
 ## Data
 
-### struct Part
-
-```c
-struct Part
-```
-
-Player option record written by match setup.
-
-Behavior:
-
-- Setup MUST mark the record of the controlling player.
+None.
 
 ## Functions
 
@@ -353,6 +343,6 @@ Parameters:
 
 ## Related
 
-- Uses: [aiprofile](../../Include/Common/aiprofile.md), [game_session](../../Include/Common/game_session.md), [osviscale](../../Include/Common/osviscale.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [player_item_inventory](../../Include/Common/player_item_inventory.md), [cmenuprofile_opentimedplayerdialog](../../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md), [built_menu](../../Include/Menu/built_menu.md), [player_settings_text](../../Include/Menu/player_settings_text.md)
-- Used By: [item](item.md), [variable](variable.md), [Source/Ovlgame/player](../Ovlgame/player.md)
+- Uses: [game_session](../../Include/Common/game_session.md), [osviscale](../../Include/Common/osviscale.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [cmenuprofile_opentimedplayerdialog](../../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md)
+- Used By: none
 - Related Blobs: none

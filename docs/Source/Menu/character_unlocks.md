@@ -113,7 +113,7 @@ Locks in a player's character and, when nobody is still choosing, builds the mat
 
 Behavior:
 
-- Sets selection state 3 and a one frame flash, stores the id, marks the overlay slot locked, shows the three option widgets and stops preview pose updates. If no player is in state 1 or 2, rewrites all eight g_gameSettings roster entries from the locked players, saves the profile character in trial kind 1, and switches to screen 10 (trial kind 1) or 8.
+- Sets selection state 3 and a one frame flash, stores the id, marks the overlay slot locked, shows the three option widgets and stops preview pose updates. If no player is in state 1 or 2, rewrites all eight g_gameSettings roster entries from the computer players, saves the profile character in trial kind 1, and switches to screen 10 (trial kind 1) or 8.
 
 Parameters:
 

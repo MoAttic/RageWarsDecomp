@@ -1121,7 +1121,7 @@ Finds the first player holding or assigned the frag tag marker.
 
 Behavior:
 
-- Matches profile->bonus equal to 1 or profile->state90 equal to 1.
+- Matches profile->bonus equal to 1 or profile->assigned equal to 1.
 
 Parameters:
 
@@ -2241,7 +2241,7 @@ Clear the frag tag assignment byte of the player's profile.
 
 Behavior:
 
-- Writes 0 to profile->state90.
+- Writes 0 to profile->assigned.
 
 Parameters:
 
@@ -2293,7 +2293,7 @@ Find the Nth player whose frag tag assignment byte is clear.
 
 Behavior:
 
-- Walks the world's player list, counting only players with profile->state90 equal to 0. Writes nothing.
+- Walks the world's player list, counting only players with profile->assigned equal to 0. Writes nothing.
 
 Parameters:
 
@@ -2312,7 +2312,7 @@ Release the frag tag assignment of every player that holds it.
 
 Behavior:
 
-- Walks the world's player list and writes 0 to each profile->state90 that equals 1. Other values stay.
+- Walks the world's player list and writes 0 to each profile->assigned that equals 1. Other values stay.
 
 Parameters:
 
@@ -2344,7 +2344,7 @@ Count the players that are not yet assigned in the frag tag rotation.
 
 Behavior:
 
-- Walks the world's player list and counts profiles with state90 equal to 0. Writes nothing.
+- Walks the world's player list and counts profiles with assigned equal to 0. Writes nothing.
 
 Parameters:
 

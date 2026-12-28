@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](gameplay_movement.md) | [Up](../../Home.md) | [Next](gameplay_settings.md)
+[Prev](gameplay_movement.md) | [Up](../../Home.md) | [Next](gameplay_sound_table.md)
 
 # gameplay_reactions
 
@@ -76,6 +76,6 @@ None.
 
 ## Related
 
-- Uses: [runtime_declarations](runtime_declarations.md), [vector](vector.md), [shared_reactioninteraction](../Render/shared_reactioninteraction.md), [types](../types.md)
+- Uses: [player_settings](player_settings.md), [runtime_declarations](runtime_declarations.md), [vector](vector.md), [shared_reactioninteraction](../Render/shared_reactioninteraction.md), [types](../types.md)
 - Used By: [playerai_playerai](../Ai/Playerai/playerai_playerai.md), [playerai](../../Source/Ai/playerai.md)
 - Related Blobs: none

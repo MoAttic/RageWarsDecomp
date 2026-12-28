@@ -44,14 +44,14 @@ Builds the player's analog axes and button masks from its controller.
 
 Behavior:
 
-- Copies the controller button masks, remapped through g_controllerButtonRemap when controlMode is 0 or 1 and remap is 1. For control mode 0 or 1 it sets turn, pitch, strafe and forward from the stick (1/80 per unit) and buttons; pitch steps scale with profile sensitivity, g_frameElapsedTime and chargeBlend damping, and mode 1 may recentre pitch through Graphu64_DecayToZero while moving. It then writes cubed turn and strafe and copies of pitch and forward.
+- Copies the controller button masks, remapped through g_controllerButtonRemap when controlType is 0 or 1 and controlSide is 1. For control mode 0 or 1 it sets turn, pitch, strafe and forward from the stick (1/80 per unit) and buttons; pitch steps scale with profile sensitivity, g_frameElapsedTime and chargeBlend damping, and mode 1 may recentre pitch through Graphu64_DecayToZero while moving. It then writes cubed turn and strafe and copies of pitch and forward.
 
 Parameters:
 
 - `input`: Controller input record to update; its controller pointer MUST be set, and pitch carries over between calls.
 - `player`: Player that supplies the profile, lock state and charge state.
 
-Note: The ROM keeps two pieces of dead source: a first per-mode table choice that the reset to NULL overrides, and a pitch-mode test whose two arms are the same. gcc deletes the dead stores and the merged branches, but their tests still load controlMode once more and keep the profile live in a saved register across Graphu64_DecayToZero.
+Note: The ROM keeps two pieces of dead source: a first per-mode table choice that the reset to NULL overrides, and a pitch-mode test whose two arms are the same. gcc deletes the dead stores and the merged branches, but their tests still load controlType once more and keep the profile live in a saved register across Graphu64_DecayToZero.
 
 ### ContPad_InitControllerInput
 

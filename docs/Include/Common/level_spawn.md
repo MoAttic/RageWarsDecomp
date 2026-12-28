@@ -28,6 +28,6 @@ None.
 
 ## Related
 
-- Uses: [gameplay_settings](gameplay_settings.md), [level_actor](level_actor.md), [level_input](level_input.md), [level_placement](level_placement.md), [Source/Engine/scene](../../Source/Engine/scene.md)
+- Uses: [level_actor](level_actor.md), [level_input](level_input.md), [level_placement](level_placement.md), [Source/Engine/scene](../../Source/Engine/scene.md)
 - Used By: [Source/Ovlgame/scene](../../Source/Ovlgame/scene.md)
 - Related Blobs: none

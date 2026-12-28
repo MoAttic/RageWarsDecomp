@@ -64,6 +64,6 @@ None.
 
 ## Related
 
-- Uses: [gameplay_settings](gameplay_settings.md), [runtime_declarations](runtime_declarations.md), [session_state](session_state.md), [shared_gameslot](shared_gameslot.md), [sharedplayer](sharedplayer.md), [track_transform_keys](track_transform_keys.md), [options_types](../Menu/options_types.md), [types](../types.md)
+- Uses: [player_settings](player_settings.md), [runtime_declarations](runtime_declarations.md), [session_state](session_state.md), [shared_gameslot](shared_gameslot.md), [sharedplayer](sharedplayer.md), [track_transform_keys](track_transform_keys.md), [options_types](../Menu/options_types.md), [types](../types.md)
 - Used By: [pak_load](../Menu/pak_load.md)
 - Related Blobs: none
