@@ -8,18 +8,6 @@ Source: `Include/Menu/pak_profile_prompt_views.h`
 
 ## Data
 
-### struct PakNoteTextEntry
-
-```c
-struct PakNoteTextEntry
-```
-
-A menu entry whose text is a table of per language strings.
-
-Behavior:
-
-- Maps an entry to the strings the pak note screens show for it.
-
 ### struct Digits
 
 ```c

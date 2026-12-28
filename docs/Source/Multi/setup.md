@@ -66,7 +66,7 @@ Returns: Always 0.
 ### Setup_AppendNameCharacter
 
 ```c
-s32 Setup_AppendNameCharacter(PakNoteTextEntry *textEntry, MenuRules *menuRules);
+s32 Setup_AppendNameCharacter(MenuBuildEntry *textEntry, MenuRules *menuRules);
 ```
 
 Appends the selected character to the player's eight character name entry.

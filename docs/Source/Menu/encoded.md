@@ -115,7 +115,7 @@ Returns: always 0.
 ### Encoded_InsertTextEntryCharacter
 
 ```c
-s32 Encoded_InsertTextEntryCharacter(PakNoteTextEntry *textEntry);
+s32 Encoded_InsertTextEntryCharacter(MenuBuildEntry *textEntry);
 ```
 
 Inserts the character of the pressed key at the cursor.

@@ -452,30 +452,6 @@ Behavior:
 
 - State of the options open screen that holds the title, list, window, four buttons, cursor item, mode and open and full flags.
 
-### struct PakNotesMenu
-
-```c
-struct PakNotesMenu
-```
-
-No docblock yet.
-
-Behavior:
-
-- Controller Pak notes menu view that exposes the note item list and the owning Pak menu slot.
-
-### struct PakStatusPakSaveMenu
-
-```c
-struct PakStatusPakSaveMenu
-```
-
-No docblock yet.
-
-Behavior:
-
-- Controller Pak save menu view that exposes the status text, the player and the Pak menu slot.
-
 ### struct VoiceVolumeParameters
 
 ```c
@@ -835,18 +811,6 @@ No docblock yet.
 Behavior:
 
 - Overlay that reads a float as its raw 32-bit integer bits.
-
-### struct SelectedLevelLabelItem
-
-```c
-struct SelectedLevelLabelItem
-```
-
-No docblock yet.
-
-Behavior:
-
-- Label item view that exposes the pointer to the selected level value at offset 0x14.
 
 ## Functions
 

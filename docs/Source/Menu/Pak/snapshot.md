@@ -498,7 +498,7 @@ Returns: 1 when a slot has the snapshot game name, otherwise 0.
 ### Snapshot_UpdateNoteLabel
 
 ```c
-s32 Snapshot_UpdateNoteLabel(PakNoteTextEntry *entry, PakNotesMenu *menu);
+s32 Snapshot_UpdateNoteLabel(MenuBuildEntry *entry, MenuBuildState *menu);
 ```
 
 Original bug: The statement meant to skip two columns before the size adds 2 to the character instead, so the number starts right after the extension.
@@ -513,15 +513,15 @@ Behavior:
 
 Parameters:
 
-- `entry`: Row text entry; id minus 3 is the note slot and its text MUST have room for the columns written.
-- `menu`: Pak notes menu; owner MUST be valid outside scan mode.
+- `entry`: Row text entry; index minus 3 is the note slot and its text MUST have room for the columns written.
+- `menu`: Pak notes menu; input MUST be valid outside scan mode.
 
 Returns: Always 0.
 
 ### Snapshot_UpdateSpaceLabel
 
 ```c
-s32 Snapshot_UpdateSpaceLabel(PakNoteTextEntry *entry, PakStatusPakSaveMenu *menu);
+s32 Snapshot_UpdateSpaceLabel(MenuBuildEntry *entry, MenuBuildState *menu);
 ```
 
 Text callback that shows the chosen pak's free pages and the pages the pending operation needs.
@@ -532,8 +532,8 @@ Behavior:
 
 Parameters:
 
-- `entry`: Label entry; its text pointer is replaced for the current flow.
-- `menu`: Pak save menu; slot MUST be valid outside scan mode.
+- `entry`: Label entry; its string slot is replaced for the current flow.
+- `menu`: Pak save menu; input MUST be valid outside scan mode.
 
 Returns: Always 0.
 
@@ -621,7 +621,7 @@ Returns: Always 1.
 ### Snapshot_UpdateScoreTitle
 
 ```c
-s32 Snapshot_UpdateScoreTitle(PakNoteTextEntry *item);
+s32 Snapshot_UpdateScoreTitle(MenuBuildEntry *item);
 ```
 
 Text callback that writes the rank title matching g_pakProfileRankScore into the end of a text line.

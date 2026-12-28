@@ -1487,8 +1487,6 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 - [runtime_declarations struct PickupGoalAvailabilityNode](../Include/Common/runtime_declarations.md#struct-pickupgoalavailabilitynode): No docblock yet.
 - [runtime_declarations struct OptionsOpenItem](../Include/Common/runtime_declarations.md#struct-optionsopenitem): No docblock yet.
 - [runtime_declarations struct OptionsOpenScreen](../Include/Common/runtime_declarations.md#struct-optionsopenscreen): No docblock yet.
-- [runtime_declarations struct PakNotesMenu](../Include/Common/runtime_declarations.md#struct-paknotesmenu): No docblock yet.
-- [runtime_declarations struct PakStatusPakSaveMenu](../Include/Common/runtime_declarations.md#struct-pakstatuspaksavemenu): No docblock yet.
 - [runtime_declarations struct VoiceVolumeParameters](../Include/Common/runtime_declarations.md#struct-voicevolumeparameters): No docblock yet.
 - [runtime_declarations struct Plan](../Include/Common/runtime_declarations.md#struct-plan): No docblock yet.
 - [runtime_declarations struct PlayerList](../Include/Common/runtime_declarations.md#struct-playerlist): No docblock yet.
@@ -1519,7 +1517,6 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 - [runtime_declarations struct _Pft](../Include/Common/runtime_declarations.md#struct-_pft): No docblock yet.
 - [runtime_declarations struct du](../Include/Common/runtime_declarations.md#struct-du): No docblock yet.
 - [runtime_declarations struct fu](../Include/Common/runtime_declarations.md#struct-fu): No docblock yet.
-- [runtime_declarations struct SelectedLevelLabelItem](../Include/Common/runtime_declarations.md#struct-selectedlevellabelitem): No docblock yet.
 
 ## Include/Common/scene_switch.h
 
@@ -2864,7 +2861,6 @@ Page: [pak_preview_views](../Include/Menu/pak_preview_views.md)
 
 Page: [pak_profile_prompt_views](../Include/Menu/pak_profile_prompt_views.md)
 
-- [pak_profile_prompt_views struct PakNoteTextEntry](../Include/Menu/pak_profile_prompt_views.md#struct-paknotetextentry): A menu entry whose text is a table of per language strings.
 - [pak_profile_prompt_views struct Digits](../Include/Menu/pak_profile_prompt_views.md#struct-digits): Four decimal digit characters.
 
 ## Include/Menu/pak_prompt_lines.h

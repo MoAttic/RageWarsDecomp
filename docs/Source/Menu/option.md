@@ -55,7 +55,7 @@ Returns: 0.
 ### Menu_SetSelectedLevelLabel
 
 ```c
-s32 Menu_SetSelectedLevelLabel(SelectedLevelLabelItem *label);
+s32 Menu_SetSelectedLevelLabel(MenuBuildEntry *label);
 ```
 
 Sets a label to the name of the currently selected level.

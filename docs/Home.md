@@ -201,7 +201,7 @@
   - [round_state_variants](Include/Common/round_state_variants.md): 0 types, 8 functions
   - [route_chase_records](Include/Common/route_chase_records.md): 2 types, 0 functions
   - [route_cursor](Include/Common/route_cursor.md): 1 type, 0 functions
-  - [runtime_declarations](Include/Common/runtime_declarations.md): 70 types, 0 functions
+  - [runtime_declarations](Include/Common/runtime_declarations.md): 67 types, 0 functions
   - [scene_switch](Include/Common/scene_switch.md): 4 types, 0 functions
   - [selectionscreenstate](Include/Common/selectionscreenstate.md): 6 types, 0 functions
   - [self](Include/Common/self.md): 5 types, 0 functions
@@ -323,7 +323,7 @@
   - [pak_directory_views](Include/Menu/pak_directory_views.md): 1 type, 0 functions
   - [pak_load](Include/Menu/pak_load.md): 0 types, 13 functions
   - [pak_preview_views](Include/Menu/pak_preview_views.md): 1 type, 0 functions
-  - [pak_profile_prompt_views](Include/Menu/pak_profile_prompt_views.md): 2 types, 0 functions
+  - [pak_profile_prompt_views](Include/Menu/pak_profile_prompt_views.md): 1 type, 0 functions
   - [pak_prompt_lines](Include/Menu/pak_prompt_lines.md): 1 type, 0 functions
   - [player_settings_text](Include/Menu/player_settings_text.md): 1 type, 0 functions
   - [scene_resource_preview_and_collision_views](Include/Menu/scene_resource_preview_and_collision_views.md): 7 types, 0 functions
