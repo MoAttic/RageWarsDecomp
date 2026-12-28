@@ -336,9 +336,9 @@ s32 CScenarioSetup_OpenScenarioSetupScreen(void *window) {
     opacityItem = Node_FindWidgetByResourceId(window, ID_30A);
     opacityItem->alpha = 110;
     item3 = Node_FindWidgetByResourceId(window, ID_35D);
-    g_setupScreen->widget35D = item3;
+    g_setupScreen->marker = item3;
     item3->alpha = 65;
-    Widget_SetWidgetFlag08(g_setupScreen->widget35D, 0);
+    Widget_SetWidgetFlag08(g_setupScreen->marker, 0);
     g_setupScreen->text3E4 = SmpFlicker_CreateFlickerWidget(ID_303, 110);
     item4 = Node_FindWidgetByResourceId(window, ID_301);
     g_setupScreen->widget301 = item4;
@@ -352,29 +352,29 @@ s32 CScenarioSetup_OpenScenarioSetupScreen(void *window) {
     ScenarioSetup_LoadSetupArenaLabel();
     g_selectionMessageReply.ready = 0;
     g_selectionMessageReply.value = -1;
-    g_setupScreen->widget308 = Node_FindWidgetByResourceId(window, ID_308);
+    g_setupScreen->banner = Node_FindWidgetByResourceId(window, ID_308);
     opacityItem = Node_FindWidgetByResourceId(window, ID_309);
     opacityItem->alpha = 110;
-    g_setupScreen->reservedWord3 = 0;
+    g_setupScreen->blinking = 0;
     item5 = Node_FindWidgetByResourceId(window, ID_30B);
-    g_setupScreen->widget30B = item5;
+    g_setupScreen->leftArrow = item5;
     item5->alpha = 140;
-    Widget_SetWidgetFlag08(g_setupScreen->widget30B, 1);
+    Widget_SetWidgetFlag08(g_setupScreen->leftArrow, 1);
     item6 = Node_FindWidgetByResourceId(window, ID_30D);
-    g_setupScreen->widget30D = item6;
+    g_setupScreen->rightArrow = item6;
     item6->alpha = 140;
-    Widget_SetWidgetFlag08(g_setupScreen->widget30D, 0);
+    Widget_SetWidgetFlag08(g_setupScreen->rightArrow, 0);
     item7 = Node_FindWidgetByResourceId(window, ID_30C);
     g_setupScreen->widget30C = item7;
     item7->alpha = 0xFF;
-    g_setupScreen->widget2FE = Node_FindWidgetByResourceId(window, ID_2FE);
+    g_setupScreen->bannerShadow = Node_FindWidgetByResourceId(window, ID_2FE);
     item8 = Node_FindWidgetByResourceId(window, ID_300);
     g_setupScreen->widget300 = item8;
     Widget_SetWidgetFlag08(item8, 1);
     Tsmos_DeactivateControllerState();
     g_setupScreen->controllerActivated = 0;
-    g_setupScreen->reservedWord1 = 0;
-    g_setupScreen->reservedWord2 = -1;
+    g_setupScreen->frames = 0;
+    g_setupScreen->blinkDelay = -1;
 
     for (i = 0; i < 8; i++) {
         record = &g_playerSettings[i];
@@ -462,7 +462,7 @@ s32 Frontend_DrawSetupResultPanels(void *element, void *eventId, s32 event) {
     s32 i;
     s32 alpha;
 
-    if (event == 1 && (((struct VersusResultsScreen *)g_setupScreen)->state == 3 || ((struct VersusResultsScreen *)g_setupScreen)->state == 8 || ((struct VersusResultsScreen *)g_setupScreen)->state == 9)) {
+    if (event == 1 && (g_setupScreen->screenState == 3 || g_setupScreen->screenState == 8 || g_setupScreen->screenState == 9)) {
         /* Both stores are kept: the first writes the mode field of the same word as the fill-enabled flag. */
         ((struct MenuRenderFill *)&g_menuModelFillEnabled)->mode = 0;
         g_menuModelFillEnabled = 1;
@@ -481,7 +481,7 @@ Preview_DrawMenuModelItem
 #else
 Frontend_DrawResultModelPreviewDe
 #endif
-(((struct VersusResultsScreen *)g_setupScreen)->panels[i]);
+(g_setupScreen->models[i].record);
 #else
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US) || defined(VERSION_US_REV1)
@@ -489,11 +489,11 @@ Preview_DrawMenuModelItem
 #else
 Preview_DrawMenuModelItem_Setupresults
 #endif
-(((struct VersusResultsScreen *)g_setupScreen)->panels[i]);
+(g_setupScreen->models[i].record);
 #endif
             }
         }
-        if (((struct VersusResultsScreen *)g_setupScreen)->winner == 0) {
+        if (g_setupScreen->selection == 0) {
 #if defined(VERSION_DE)
 
 #if defined(VERSION_DE)
@@ -501,7 +501,7 @@ Preview_DrawMenuModelItem
 #else
 Frontend_DrawResultModelPreviewDe
 #endif
-(((struct VersusResultsScreen *)g_setupScreen)->tie);
+(g_setupScreen->models[4].record);
 #else
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US) || defined(VERSION_US_REV1)
@@ -509,36 +509,36 @@ Preview_DrawMenuModelItem
 #else
 Preview_DrawMenuModelItem_Setupresults
 #endif
-(((struct VersusResultsScreen *)g_setupScreen)->tie);
+(g_setupScreen->models[4].record);
 #endif
         }
         g_menuModelFillEnabled = 0;
         g_menuModelFillColor[3] = 255.0f;
     }
     if (event == 0 && GetMenuScreenOwner() != 25) {
-        if (((struct VersusResultsScreen *)g_setupScreen)->frames < 20) {
-            if (++((struct VersusResultsScreen *)g_setupScreen)->frames == 20 && ((struct VersusResultsScreen *)g_setupScreen)->winner > 0) {
-                Menu_SetOptionsSceneSelection(ScenarioSetup_ResolveArenaFromSelection(ScenarioSetup_CategoryToList(((struct VersusResultsScreen *)g_setupScreen)->winnerSlot), ((struct VersusResultsScreen *)g_setupScreen)->winner) + 601);
-                ((struct VersusResultsScreen *)g_setupScreen)->blinkDelay = 0;
+        if (g_setupScreen->frames < 20) {
+            if (++g_setupScreen->frames == 20 && g_setupScreen->selection > 0) {
+                Menu_SetOptionsSceneSelection(ScenarioSetup_ResolveArenaFromSelection(ScenarioSetup_CategoryToList(g_setupScreen->category), g_setupScreen->selection) + 601);
+                g_setupScreen->blinkDelay = 0;
             }
         }
-        if (((struct VersusResultsScreen *)g_setupScreen)->blinkDelay != -1) {
-            if (++((struct VersusResultsScreen *)g_setupScreen)->blinkDelay >= 6) {
-                ((struct VersusResultsScreen *)g_setupScreen)->blinking = 1;
-                ((struct VersusResultsScreen *)g_setupScreen)->blinkDelay = -1;
+        if (g_setupScreen->blinkDelay != -1) {
+            if (++g_setupScreen->blinkDelay >= 6) {
+                g_setupScreen->blinking = 1;
+                g_setupScreen->blinkDelay = -1;
             }
         }
-        if (((struct VersusResultsScreen *)g_setupScreen)->blinking == 1) {
-            alpha = ((struct VersusResultsScreen *)g_setupScreen)->banner->alpha;
+        if (g_setupScreen->blinking == 1) {
+            alpha = g_setupScreen->banner->alpha;
             alpha -= 30;
             if (alpha <= 0) {
-                ((struct VersusResultsScreen *)g_setupScreen)->blinking = 0;
-                Widget_SetWidgetFlag08(((struct VersusResultsScreen *)g_setupScreen)->bannerShadow, 0);
-                Widget_SetWidgetFlag08(((struct VersusResultsScreen *)g_setupScreen)->banner, 0);
+                g_setupScreen->blinking = 0;
+                Widget_SetWidgetFlag08(g_setupScreen->bannerShadow, 0);
+                Widget_SetWidgetFlag08(g_setupScreen->banner, 0);
                 alpha = 0xFF;
             }
-            ((struct VersusResultsScreen *)g_setupScreen)->banner->alpha = alpha;
-            ((struct VersusResultsScreen *)g_setupScreen)->bannerShadow->alpha = alpha;
+            g_setupScreen->banner->alpha = alpha;
+            g_setupScreen->bannerShadow->alpha = alpha;
         }
     }
     return 0;

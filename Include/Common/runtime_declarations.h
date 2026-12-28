@@ -2407,12 +2407,6 @@ struct TrackOpacityKey;
 typedef struct TrackOpacityKey TrackOpacityKey;
 
 
-struct ListScreenModel;
-typedef struct ListScreenModel ListScreenModel;
-
-struct ListScreenScreen;
-typedef struct ListScreenScreen ListScreenScreen;
-
 struct Loadout;
 
 
@@ -3051,49 +3045,6 @@ struct TrackOpacityKey {
     char pad0[0xC];
     f32 value;
     f32 time;
-};
-struct ListScreenModel;
-/**
- * @behavior Opaque 192-byte model slot of the list screen.
- */
-struct ListScreenModel {
-    char data[192];
-};
-struct ListScreenScreen;
-/**
- * @behavior State of the list screen that holds five model slots, left and right item lists, a countdown, a category and the current selection.
- */
-struct ListScreenScreen {
-    s32 window;
-    char pad4[0x8 - 0x4];
-    ListScreenModel models[5];
-    s32 list;
-    struct MenuWidget *left;
-    s32 leftCount;
-    struct MenuWidget *right;
-    s32 rightCount;
-    s32 reservedWord;
-    s32 countdown;
-    s32 text3E4;
-    struct MenuWidget *reservedPointer;
-    struct MenuWidget *label;
-    struct MenuWidget *reservedPointer1;
-    char text[0x434 - 0x3F4];
-    s32 category;
-    s32 selection;
-    struct MenuWidget *item;
-    struct MenuWidget *reservedPointer2;
-    struct MenuWidget *reservedPointer3;
-    struct MenuWidget *reservedPointer4;
-    struct MenuWidget *reservedPointer5;
-    struct MenuWidget *reservedPointer6;
-    struct MenuWidget *reservedPointer7;
-    struct MenuWidget *reservedPointer8;
-    s32 reservedWord1;
-    s32 reservedWord2;
-    s32 reservedWord3;
-    s32 reservedWord4;
-    s32 reservedWord5;
 };
 struct Variable;
 /**

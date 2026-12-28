@@ -23,6 +23,8 @@ typedef union SetupScreenModel {
 } SetupScreenModel;
 /**
  * @behavior Setup screen state with its window, five model preview records, widget lists, selection, category and pulse phase.
+ *     The versus results read the first four records as the player panels, the fifth as the tie preview, category as
+ *     the winner slot and selection as the winner.
  */
 typedef struct SetupScreen {
     void *window;
@@ -43,18 +45,18 @@ typedef struct SetupScreen {
     s32 category;
     s32 selection;
     struct MenuWidget *item;
-    struct MenuWidget *widget30B;
-    struct MenuWidget *widget30D;
-    struct MenuWidget *widget35D;
+    struct MenuWidget *leftArrow;
+    struct MenuWidget *rightArrow;
+    struct MenuWidget *marker;
     struct MenuWidget *widget30C;
-    struct MenuWidget *widget2FE;
-    struct MenuWidget *widget308;
+    struct MenuWidget *bannerShadow;
+    struct MenuWidget *banner;
     struct MenuWidget *widget300;
     s32 pulsePhase;
     s32 controllerActivated;
-    s32 reservedWord1;
-    s32 reservedWord2;
-    s32 reservedWord3;
+    s32 frames;
+    s32 blinkDelay;
+    s32 blinking;
 } SetupScreen;
 extern struct SetupScreen *g_setupScreen;
 /* The prior selection and pending-state words are one real two-word array. */

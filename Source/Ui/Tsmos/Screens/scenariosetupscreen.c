@@ -74,7 +74,7 @@ static inline s32 setupRes(s32 id) {
  * @return always 0.
  */
 s32 ScenarioSetup_UpdateSetupTransition(void *root, s32 unusedEventId, s32 phaseStep) {
-    ListScreenScreen *countdown;
+    SetupScreen *screen;
     f32 pulseAlpha;
     s32 updatedPulsePhase;
     s32 catalogueAlpha;
@@ -103,10 +103,10 @@ s32 ScenarioSetup_UpdateSetupTransition(void *root, s32 unusedEventId, s32 phase
         g_setupScreen->widget30C->alpha = 0xFF;
         g_setupScreen->screenState = 9;
         if (g_setupScreen->selection == 0) {
-            Widget_SetWidgetFlag08(g_setupScreen->widget30B, 1);
-            flagWidget = g_setupScreen->widget35D;
+            Widget_SetWidgetFlag08(g_setupScreen->leftArrow, 1);
+            flagWidget = g_setupScreen->marker;
         } else {
-            flagWidget = g_setupScreen->widget30D;
+            flagWidget = g_setupScreen->rightArrow;
         }
         Widget_SetWidgetFlag08(flagWidget, 1);
         Widget_SetWidgetFlag08(g_setupScreen->label, 1);
@@ -155,12 +155,12 @@ block_7:
         }
         break;
     case 4:
-        countdown = g_setupScreen;
-        previousCountdown = countdown->countdown;
+        screen = g_setupScreen;
+        previousCountdown = screen->stateCountdown;
         clampedCountdown = previousCountdown - 1 < 0 ? 0 : previousCountdown - 1 > previousCountdown ? previousCountdown : previousCountdown - 1;
-        countdown->countdown = clampedCountdown;
+        screen->stateCountdown = clampedCountdown;
 
-        if ((((ListScreenScreen *) g_setupScreen)->countdown <= 0) && (SmpFlicker_IsFlickerIdle(g_setupScreen->text3E4) != 0)) {
+        if ((g_setupScreen->stateCountdown <= 0) && (SmpFlicker_IsFlickerIdle(g_setupScreen->text3E4) != 0)) {
             SmpFlicker_RestoreFlickerValue(g_setupScreen->text3E4);
             ScenarioSetup_SetCatalogueAlpha(10);
             g_setupScreen->screenState = 9;
@@ -173,7 +173,7 @@ block_7:
         ScenarioSetup_SetCatalogueAlpha(0);
         g_setupScreen->screenState = 2;
         g_setupScreen->stateCountdown = 4;
-        Widget_SetWidgetFlag08(g_setupScreen->widget35D, 0);
+        Widget_SetWidgetFlag08(g_setupScreen->marker, 0);
         SoundElement_PlayFlatSound(3704);
         break;
     case 8:
@@ -196,7 +196,7 @@ block_7:
         ScenarioSetup_SetCatalogueAlpha(catalogueAlpha);
         enabled = 1;
         if (g_setupScreen->selection == 0) {
-            visibilityWidget = g_setupScreen->widget35D;
+            visibilityWidget = g_setupScreen->marker;
             Widget_SetWidgetFlag08(visibilityWidget, enabled);
         }
         break;
@@ -209,7 +209,7 @@ block_7:
             if (g_selectionMessageReply.value == -1) {
                 if (g_setupScreen->selection == 0) {
                     pulseAlpha = (Math_Cosf((f32) updatedPulsePhase * 0.0033333334f) * 100.0f) + 150.0f;
-                    pulseWidget = g_setupScreen->widget35D;
+                    pulseWidget = g_setupScreen->marker;
                     pulseWidget->alpha = (u8) (u32) pulseAlpha;
                 } else {
                     pulseAlpha = (Math_Cosf((f32) updatedPulsePhase * 0.0033333334f) * 100.0f) + 150.0f;
@@ -252,9 +252,9 @@ s32 ScenarioSetup_UpdateSetupTransitionDe(void *root, s32 eventKind, s32 delta) 
         g_setupScreen->widget30C->alpha = 0xFF;
         g_setupScreen->screenState = 9;
         if (g_setupScreen->selection == 0) {
-            Widget_SetWidgetFlag08(g_setupScreen->widget30B, 1);
-            item = g_setupScreen->widget35D;
-        } else item = g_setupScreen->widget30D;
+            Widget_SetWidgetFlag08(g_setupScreen->leftArrow, 1);
+            item = g_setupScreen->marker;
+        } else item = g_setupScreen->rightArrow;
         Widget_SetWidgetFlag08(item, 1);
         Widget_SetWidgetFlag08(g_setupScreen->label, 1);
         Widget_SetWidgetFlag08(g_setupScreen->widget310, 1);
@@ -306,7 +306,7 @@ s32 ScenarioSetup_UpdateSetupTransitionDe(void *root, s32 eventKind, s32 delta) 
         ScenarioSetup_SetCatalogueAlpha(0);
         g_setupScreen->screenState = 2;
         g_setupScreen->stateCountdown = 4;
-        Widget_SetWidgetFlag08(g_setupScreen->widget35D, 0);
+        Widget_SetWidgetFlag08(g_setupScreen->marker, 0);
         SoundElement_PlayFlatSound(3704);
         break;
     case 6: case 7: break;
@@ -325,7 +325,7 @@ s32 ScenarioSetup_UpdateSetupTransitionDe(void *root, s32 eventKind, s32 delta) 
         fade = (fade + 1) * 2;
         if (fade > 65) { fade = 65; g_setupScreen->screenState = 3; }
         ScenarioSetup_SetCatalogueAlpha(fade);
-        if (g_setupScreen->selection == 0) Widget_SetWidgetFlag08(g_setupScreen->widget35D, 1);
+        if (g_setupScreen->selection == 0) Widget_SetWidgetFlag08(g_setupScreen->marker, 1);
         break;
     }
     if (g_setupScreen->screenState == 3) {
@@ -333,7 +333,7 @@ s32 ScenarioSetup_UpdateSetupTransitionDe(void *root, s32 eventKind, s32 delta) 
         if (g_selectionMessageReply.value == -1) {
             if (g_setupScreen->selection == 0) {
                 alpha = Math_Cosf((f32)g_setupScreen->pulsePhase * 0.0033333334f) * 100.0f + 150.0f;
-                item = g_setupScreen->widget35D;
+                item = g_setupScreen->marker;
                 item->alpha = (u32)alpha;
             } else {
                 alpha = Math_Cosf((f32)g_setupScreen->pulsePhase * 0.0033333334f) * 100.0f + 150.0f;
@@ -501,11 +501,11 @@ void ScenarioSetup_StartSelectedScenario(void) {
     }
     Random_SetSelectedStage(category, list);
     Random_SetMenuChoiceResult(21);
-    Widget_SetWidgetFlag08(((struct ScreenScenarioSetupRefreshSelectedArenaLabel *)g_setupScreen)->widgetC, 0);
-    Widget_SetWidgetFlag08(((struct ScreenScenarioSetupRefreshSelectedArenaLabel *)g_setupScreen)->widgetE, 0);
-    Widget_SetWidgetFlag08(((struct ScreenScenarioSetupRefreshSelectedArenaLabel *)g_setupScreen)->widgetD, 0);
+    Widget_SetWidgetFlag08(g_setupScreen->leftArrow, 0);
+    Widget_SetWidgetFlag08(g_setupScreen->marker, 0);
+    Widget_SetWidgetFlag08(g_setupScreen->rightArrow, 0);
     Widget_SetWidgetFlag08(g_setupScreen->label, 0);
-    Widget_SetWidgetFlag08(((struct ScreenScenarioSetupRefreshSelectedArenaLabel *)g_setupScreen)->widgetB, 0);
+    Widget_SetWidgetFlag08(g_setupScreen->widget310, 0);
     ScenarioSetup_ClearFlagBits();
     if (g_setupScreen->selection == 0) {
         ScenarioSetup_SetCupCategory(category);
@@ -829,14 +829,14 @@ s32 ScenarioSetup_ReturnSetupEventZero(void) {
 
 /**
  * Shows the two selection indicator widgets at full alpha.
- * @behavior Sets both to alpha 255 and visible, and clears reservedWord3 of the setup screen.
+ * @behavior Sets both to alpha 255 and visible, and clears the banner blink flag of the setup screen.
  */
 void ScenarioSetup_ResetSelectionIndicators(void) {
-    g_setupScreen->widget308->alpha = 0xFF;
-    g_setupScreen->widget2FE->alpha = 0xFF;
-    Widget_SetWidgetFlag08(g_setupScreen->widget2FE, 1);
-    Widget_SetWidgetFlag08(g_setupScreen->widget308, 1);
-    g_setupScreen->reservedWord3 = 0;
+    g_setupScreen->banner->alpha = 0xFF;
+    g_setupScreen->bannerShadow->alpha = 0xFF;
+    Widget_SetWidgetFlag08(g_setupScreen->bannerShadow, 1);
+    Widget_SetWidgetFlag08(g_setupScreen->banner, 1);
+    g_setupScreen->blinking = 0;
 }
 
 /**
@@ -907,9 +907,9 @@ s32 ScenarioSetup_BeginSetupConfirmation(s32 element, s32 eventId, s32 eventPayl
     g_setupScreen->screenState = 8;
     ScenarioSetup_SetCatalogueAlpha(65);
 
-    Widget_SetWidgetFlag08(g_setupScreen->widget30B, 0);
-    Widget_SetWidgetFlag08(g_setupScreen->widget30D, 0);
-    Widget_SetWidgetFlag08(g_setupScreen->widget35D, 0);
+    Widget_SetWidgetFlag08(g_setupScreen->leftArrow, 0);
+    Widget_SetWidgetFlag08(g_setupScreen->rightArrow, 0);
+    Widget_SetWidgetFlag08(g_setupScreen->marker, 0);
     Widget_SetWidgetFlag08(g_setupScreen->label, 0);
     Widget_SetWidgetFlag08(g_setupScreen->widget310, 0);
 
@@ -919,7 +919,6 @@ s32 ScenarioSetup_BeginSetupConfirmation(s32 element, s32 eventId, s32 eventPayl
     return 0;
 }
 
-#define SCR4D4 ((struct ScreenScenarioSetupSelectPreviousCatalogueItem *)g_setupScreen)
 /**
  * Moves the arena selection one entry back within the category.
  * @behavior Always consumes the event. In category 0 entries 11 and above step upward, mirroring the second row.
@@ -939,19 +938,19 @@ s32 ScenarioSetup_SelectPreviousCatalogueItem(void *element, void *eventId, void
         return 0;
     }
     changed = 0;
-    if (SCR4D4->category != 0) {
-        if (SCR4D4->selection > 0) {
+    if (g_setupScreen->category != 0) {
+        if (g_setupScreen->selection > 0) {
             changed = 1;
-            SCR4D4->selection = SCR4D4->selection - 1;
+            g_setupScreen->selection = g_setupScreen->selection - 1;
         }
-    } else if (SCR4D4->selection >= 11) {
+    } else if (g_setupScreen->selection >= 11) {
         s32 next = ScenarioSetup_GetCategoryEntryCount(ScenarioSetup_CategoryToList(0));
-        if (SCR4D4->selection + 1 < next) {
+        if (g_setupScreen->selection + 1 < next) {
             changed = 1;
-            SCR4D4->selection = SCR4D4->selection + 1;
+            g_setupScreen->selection = g_setupScreen->selection + 1;
         }
-    } else if (SCR4D4->selection > 0) {
-        SCR4D4->selection = SCR4D4->selection - 1;
+    } else if (g_setupScreen->selection > 0) {
+        g_setupScreen->selection = g_setupScreen->selection - 1;
         changed = 1;
     }
     if (changed != 1) {
@@ -959,22 +958,20 @@ s32 ScenarioSetup_SelectPreviousCatalogueItem(void *element, void *eventId, void
     }
     SoundElement_PlayFlatSound(3709);
     ScenarioSetup_ResetSelectionIndicators();
-    SCR4D4->word45C = 0;
-    SCR4D4->word464 = 0;
-    SCR4D4->item->alpha = 65;
+    g_setupScreen->pulsePhase = 0;
+    g_setupScreen->frames = 0;
+    g_setupScreen->item->alpha = 65;
     ScenarioSetup_RefreshSelectedArenaLabel();
-    if (SCR4D4->selection != 0) {
+    if (g_setupScreen->selection != 0) {
         return 0;
     }
-    Widget_SetWidgetFlag08(SCR4D4->left, 1);
-    Widget_SetWidgetFlag08(SCR4D4->marker, 1);
-    SCR4D4->marker->x = SCR4D4->category * 34 + 124;
-    Widget_SetWidgetFlag08(SCR4D4->right, 0);
-    Model_SetPreviewModel(SCR4D4->view, SCR4D4->category + 3750);
+    Widget_SetWidgetFlag08(g_setupScreen->leftArrow, 1);
+    Widget_SetWidgetFlag08(g_setupScreen->marker, 1);
+    g_setupScreen->marker->x = g_setupScreen->category * 34 + 124;
+    Widget_SetWidgetFlag08(g_setupScreen->rightArrow, 0);
+    Model_SetPreviewModel(&g_setupScreen->models[4].initial, g_setupScreen->category + 3750);
     return 0;
 }
-
-#undef SCR4D4
 
 /**
  * Moves the arena selection one entry forward within the category.
@@ -1032,16 +1029,15 @@ moved:
     SoundElement_PlayFlatSound(3709);
     ScenarioSetup_ResetSelectionIndicators();
     g_setupScreen->pulsePhase = 0;
-    g_setupScreen->reservedWord1 = 0;
+    g_setupScreen->frames = 0;
     g_setupScreen->item->alpha = 65;
     ScenarioSetup_RefreshSelectedArenaLabel();
-    Widget_SetWidgetFlag08(g_setupScreen->widget30B, 0);
-    Widget_SetWidgetFlag08(g_setupScreen->widget30D, 1);
-    Widget_SetWidgetFlag08(g_setupScreen->widget35D, 0);
+    Widget_SetWidgetFlag08(g_setupScreen->leftArrow, 0);
+    Widget_SetWidgetFlag08(g_setupScreen->rightArrow, 1);
+    Widget_SetWidgetFlag08(g_setupScreen->marker, 0);
     return 0;
 }
 
-#define SCR78C ((struct ScreenScenarioSetupSelectPreviousCatalogueCategory *)g_setupScreen)
 /**
  * Moves to the previous arena category.
  * @behavior Always consumes the event. In category 0, entries 5 to 10 instead jump to entry 21 - selection when it
@@ -1063,14 +1059,14 @@ s32 ScenarioSetup_SelectPreviousCatalogueCategory(void *element, void *eventId, 
         return 0;
     }
     changed = 0;
-    if (SCR78C->category != 0) {
+    if (g_setupScreen->category != 0) {
         changed = 1;
-        SCR78C->category = SCR78C->category - 1;
-    } else if ((u32)(SCR78C->selection - 5) < 6) {
-        mirror = 21 - SCR78C->selection;
+        g_setupScreen->category = g_setupScreen->category - 1;
+    } else if ((u32)(g_setupScreen->selection - 5) < 6) {
+        mirror = 21 - g_setupScreen->selection;
         if (mirror < ScenarioSetup_GetCategoryEntryCount(ScenarioSetup_CategoryToList(0))) {
             changed = 1;
-            SCR78C->selection = mirror;
+            g_setupScreen->selection = mirror;
         }
     }
     if (changed != 1) {
@@ -1078,25 +1074,22 @@ s32 ScenarioSetup_SelectPreviousCatalogueCategory(void *element, void *eventId, 
     }
     SoundElement_PlayFlatSound(3709);
     ScenarioSetup_ResetSelectionIndicators();
-    SCR78C->word45C = 0;
-    SCR78C->word464 = 0;
-    SCR78C->item->alpha = 65;
-    count = ScenarioSetup_GetCategoryEntryCount(ScenarioSetup_CategoryToList(SCR78C->category));
-    if (SCR78C->selection >= count) {
-        SCR78C->selection = count - 1;
+    g_setupScreen->pulsePhase = 0;
+    g_setupScreen->frames = 0;
+    g_setupScreen->item->alpha = 65;
+    count = ScenarioSetup_GetCategoryEntryCount(ScenarioSetup_CategoryToList(g_setupScreen->category));
+    if (g_setupScreen->selection >= count) {
+        g_setupScreen->selection = count - 1;
     }
     ScenarioSetup_RefreshSelectedArenaLabel();
-    if (SCR78C->selection == 0) {
-        Model_SetPreviewModel(SCR78C->view, SCR78C->category + 3750);
-        Widget_SetWidgetFlag08(SCR78C->marker, 1);
-        SCR78C->marker->x = SCR78C->category * 34 + 124;
+    if (g_setupScreen->selection == 0) {
+        Model_SetPreviewModel(&g_setupScreen->models[4].initial, g_setupScreen->category + 3750);
+        Widget_SetWidgetFlag08(g_setupScreen->marker, 1);
+        g_setupScreen->marker->x = g_setupScreen->category * 34 + 124;
     }
     return 0;
 }
 
-#undef SCR78C
-
-#define SCR904 ((struct ScreenScenarioSetupSelectPreviousCatalogueCategory *)g_setupScreen)
 /**
  * Moves to the next arena category.
  * @behavior Always consumes the event. Category 3 does not move; in category 0, entries 11 and above instead jump
@@ -1117,18 +1110,18 @@ s32 ScenarioSetup_SelectNextCatalogueCategory(void *element, void *eventId, void
         return 0;
     }
     changed = 0;
-    if (SCR904->category != 3) {
-        changed = SCR904->category == 0;
+    if (g_setupScreen->category != 3) {
+        changed = g_setupScreen->category == 0;
         if (changed) {
             changed = 1;
-            if (SCR904->selection >= 11) {
-                SCR904->selection = 21 - SCR904->selection;
+            if (g_setupScreen->selection >= 11) {
+                g_setupScreen->selection = 21 - g_setupScreen->selection;
             } else {
-                SCR904->category = changed;
+                g_setupScreen->category = changed;
             }
         } else {
             changed = 1;
-            SCR904->category = SCR904->category + changed;
+            g_setupScreen->category = g_setupScreen->category + changed;
         }
     }
     if (changed != 1) {
@@ -1136,23 +1129,21 @@ s32 ScenarioSetup_SelectNextCatalogueCategory(void *element, void *eventId, void
     }
     SoundElement_PlayFlatSound(3709);
     ScenarioSetup_ResetSelectionIndicators();
-    SCR904->word45C = 0;
-    SCR904->word464 = 0;
-    SCR904->item->alpha = 65;
-    count = ScenarioSetup_GetCategoryEntryCount(ScenarioSetup_CategoryToList(SCR904->category));
-    if (SCR904->selection >= count) {
-        SCR904->selection = count - 1;
+    g_setupScreen->pulsePhase = 0;
+    g_setupScreen->frames = 0;
+    g_setupScreen->item->alpha = 65;
+    count = ScenarioSetup_GetCategoryEntryCount(ScenarioSetup_CategoryToList(g_setupScreen->category));
+    if (g_setupScreen->selection >= count) {
+        g_setupScreen->selection = count - 1;
     }
     ScenarioSetup_RefreshSelectedArenaLabel();
-    if (SCR904->selection == 0) {
-        Model_SetPreviewModel(SCR904->view, SCR904->category + 3750);
-        Widget_SetWidgetFlag08(SCR904->marker, 1);
-        SCR904->marker->x = SCR904->category * 34 + 124;
+    if (g_setupScreen->selection == 0) {
+        Model_SetPreviewModel(&g_setupScreen->models[4].initial, g_setupScreen->category + 3750);
+        Widget_SetWidgetFlag08(g_setupScreen->marker, 1);
+        g_setupScreen->marker->x = g_setupScreen->category * 34 + 124;
     }
     return 0;
 }
-
-#undef SCR904
 
 /**
  * Starts leaving the setup screen.

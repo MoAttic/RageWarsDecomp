@@ -59,7 +59,6 @@ struct ControllerProfile {
 };
 typedef struct ControllerProfile ControllerProfile;
 
-
 struct ContPad;
 /**
  * List of actors captured for a snapshot.
@@ -88,75 +87,7 @@ struct ControllerProfile;
 
 void Control_UpdateControllerInput(struct ControllerProfile *state, s8 x, s8 y, u32 buttons);
 
-struct ScreenScenarioSetupSelectPreviousCatalogueCategory;
-/**
- * Scenario setup screen as the previous catalogue category step sees it.
- *
- * @behavior Holds the screen view, the current category and selection, and the item and marker widgets of the catalogue.
- */
-struct ScreenScenarioSetupSelectPreviousCatalogueCategory {
-    char pad0[0x308];
-    char view[0x434 - 0x308];
-    s32 category;
-    s32 selection;
-    struct MenuWidget *item;
-    char pad440[0x448 - 0x440];
-    struct MenuWidget *marker;
-    char pad44C[0x45C - 0x44C];
-    s32 word45C;
-    char pad460[0x464 - 0x460];
-    s32 word464;
-};
-
 extern void ScenarioSetup_ClearFlagBits(void);
-
-struct MenuWidget;
-
-
-struct VersusResultsScreen;
-/**
- * Versus results screen.
- *
- * @behavior Holds the four player panels, the tie area, the screen state, the winner slot and winner, the banner and its shadow, and the frame and blink counters of the banner.
- */
-struct VersusResultsScreen {
-    char pad0[0x8];
-    char panels[4][0xC0];
-    char tie[0x3DC - 0x308];
-    s32 state;
-    char pad3E0[0x434 - 0x3E0];
-    s32 winnerSlot;
-    s32 winner;
-    char pad43C[0x450 - 0x43C];
-    struct MenuWidget *bannerShadow;
-    struct MenuWidget *banner;
-    char pad458[0x464 - 0x458];
-    s32 frames;
-    s32 blinkDelay;
-    s32 blinking;
-};
-
-
-struct ScreenScenarioSetupSelectPreviousCatalogueItem;
-/**
- * Scenario setup screen as the previous catalogue item step sees it.
- *
- * @behavior Holds the screen view, the current category and selection, and the item, left, right and marker widgets of the catalogue.
- */
-struct ScreenScenarioSetupSelectPreviousCatalogueItem {
-    char pad0[0x308];
-    char view[0x434 - 0x308];
-    s32 category;
-    s32 selection;
-    struct MenuWidget *item;
-    struct MenuWidget *left;
-    struct MenuWidget *right;
-    struct MenuWidget *marker;
-    char pad44C[0x45C - 0x44C];
-    s32 word45C;
-    char pad460[0x464 - 0x460];
-    s32 word464;
-};
 
 struct Cup;
 /**
@@ -173,33 +104,6 @@ struct Cup {
 /* The cup being played. */
 extern struct Cup g_scenarioCupProgress;
 
-
-
-
-
-
-
-struct MenuWidget;
-struct ScreenScenarioSetupRefreshSelectedArenaLabel;
-/**
- * Scenario setup screen as the arena label refresh sees it.
- *
- * @behavior Holds the window, the arena label and its text, the current category and selection, and the item and companion widgets of the selected arena.
- */
-struct ScreenScenarioSetupRefreshSelectedArenaLabel {
-    void *window;
-    char pad4[0x3EC - 0x4];
-    struct MenuWidget *label;
-    void *widgetB;
-    char text[0x434 - 0x3F4];
-    s32 category;
-    s32 selection;
-    void *item;
-    void *widgetC;
-    void *widgetD;
-    void *widgetE;
-};
-
 extern void ScenarioSetup_ResetSelectionIndicators(void);
 
 struct MenuRenderFill;
@@ -212,7 +116,6 @@ struct MenuRenderFill {
     s32 mode;
     f32 color[4];
 };
-
 
 extern s32 ScenarioSetup_DispatchCatalogueEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra);
 extern s32 g_cupArenaControls[40];
