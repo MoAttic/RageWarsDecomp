@@ -3115,7 +3115,7 @@ s32 Particle_SpawnEffectGroup(EffectSystem *sys, void *source, void *owner, s32 
     s32 sourceType;
     s32 sound;
 
-    if (g_transientPlayerList.frozen != 0) {
+    if (g_transientPlayerList.game.simpleObjectsPaused != 0) {
         return 0;
     }
     count = 0;
