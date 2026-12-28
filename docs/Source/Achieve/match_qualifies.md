@@ -62,6 +62,6 @@ Returns: 1 when the match qualifies, otherwise 0.
 
 ## Related
 
-- Uses: [aiprofile](../../Include/Common/aiprofile.md)
+- Uses: [aiprofile](../../Include/Common/aiprofile.md), [player_settings](../../Include/Common/player_settings.md)
 - Used By: none
 - Related Blobs: none

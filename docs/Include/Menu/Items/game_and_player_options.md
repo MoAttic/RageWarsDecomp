@@ -29,6 +29,6 @@ Parameters:
 
 ## Related
 
-- Uses: [menu_item_views](../menu_item_views.md), [types](../../types.md)
+- Uses: [player_settings](../../Common/player_settings.md), [menu_item_views](../menu_item_views.md), [types](../../types.md)
 - Used By: [Source/Menu/Items/game](../../../Source/Menu/Items/game.md), [Source/Menu/Items/player](../../../Source/Menu/Items/player.md), [return](../../../Source/Menu/Items/return.md), [Source/Ovlgame/player](../../../Source/Ovlgame/player.md), [Source/Ovlgame/scene](../../../Source/Ovlgame/scene.md)
 - Related Blobs: none
