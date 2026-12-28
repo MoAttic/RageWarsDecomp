@@ -81,9 +81,9 @@ s32 Initial_OpenMatchSetupMenu(void *owner, void *menuOwner, void *menuContext) 
  * @param menu Pak menu whose owner names the port.
  * @behavior The pak of the owner's port is switched on and its status is read.
  */
-void Initial_ProbeMenuControllerPak(struct Shared_PakMenu *menu)
+void Initial_ProbeMenuControllerPak(struct MenuBuildState *menu)
 {
-    s32 kind = menu->owner->port;
+    s32 kind = menu->input->port;
 
     Control_EnableControllerPak(kind);
     Note_ProbeStatus(kind);
@@ -123,9 +123,9 @@ s32 Initial_OpenDialogWithControllerPak(void *owner, ControllerPakDialogContext 
  * @return Always 1.
  * @behavior The pending pak message is cleared and the pak ready dialog opens for the player.
  */
-s32 Initial_OpenDialogAfterTimerReset(void *owner, Arg1Struct *dialog) {
+s32 Initial_OpenDialogAfterTimerReset(void *owner, MenuBuildState *dialog) {
     Timer_ClearTimerFlag();
-    Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_controllerPakReadyDialogResource, dialog->player, dialog->controller, 0);
+    Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_controllerPakReadyDialogResource, dialog->player, dialog->input, 0);
     return 1;
 }
 

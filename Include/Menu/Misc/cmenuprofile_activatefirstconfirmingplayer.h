@@ -4,7 +4,7 @@ struct MenuBuildEntry;
 #include "Menu/playersettings.h"
 #include "Common/packed_callback_symbols.h"
 struct ControllerProfile;
-struct PlayerProfileMenuContext;
+struct MenuBuildState;
 /* Frame timer of the menu, in seconds. */
 
 extern void Confirming_SetMenuControllerPakEnabled(void *menu, s32 enabled);

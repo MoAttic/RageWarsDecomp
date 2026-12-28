@@ -238,9 +238,9 @@ void Onscrn_SetupSpriteMode(s32);
  * the local setting on), and draws both backing panels for flag 0x08000000 without a shadow. Sets up the text
  * pipeline when g_multiplayerItemRenderState differs, and may set g_creditsTextDrawingEnabled. Colours are scaled
  * by 1.25 if selected, else 0.9 with flag 0x01000000 or 0.25 without, then clamped to 255. Writes the text colours,
- * the HUD shadow offsets and text scale, and queues the text with alpha menu->alpha * menu->fade * 255.
+ * the HUD shadow offsets and text scale, and queues the text with alpha menu->openA * menu->openB * 255.
  */
-void Menu_DrawStyledMenuText(MenuBuildEntry *option, MenuBuildEntry *entry, s32 unusedDirection, StyledMenuTextPanel *menu, void *text, s32 forceTileMode) {
+void Menu_DrawStyledMenuText(MenuBuildEntry *option, MenuBuildEntry *entry, s32 unusedDirection, MenuBuildState *menu, void *text, s32 forceTileMode) {
     f32 colorScale;
     s32 scaledRed;
     s32 scaledGreen;
@@ -265,7 +265,7 @@ void Menu_DrawStyledMenuText(MenuBuildEntry *option, MenuBuildEntry *entry, s32 
         menu->shadowEnabled = 0;
     }
     if (option->flags & 0x08000000) {
-        if (menu->shadowClearRequest != 0) {
+        if (menu->shadowSuppressed != 0) {
             menu->shadowEnabled = 0;
         }
         Menu_DrawMenuPanel(menu, (TextBoundsText *)option, 1);
@@ -318,7 +318,7 @@ void Menu_DrawStyledMenuText(MenuBuildEntry *option, MenuBuildEntry *entry, s32 
         }
         g_multiplayerItemRenderState = renderMode;
     }
-    if (entry->index == menu->selectedIndex) {
+    if (entry->index == menu->selected) {
         colorScale = 1.25f;
     } else if (!(option->flags & 0x01000000)) {
         colorScale = 0.25f;
@@ -354,7 +354,7 @@ void Menu_DrawStyledMenuText(MenuBuildEntry *option, MenuBuildEntry *entry, s32 
     if (shadowOffset != 0) {
         shadowOffset = fontInfo->shadowOffset;
     }
-    Onscrn_DrawText(text, entry->resource, entry->selection, (s32) (menu->alpha * (menu->fade * 255.0f)), 0, (s32) shadowOffset, 1.0f, 1.0f);
+    Onscrn_DrawText(text, entry->resource, entry->selection, (s32) (menu->openA * (menu->openB * 255.0f)), 0, (s32) shadowOffset, 1.0f, 1.0f);
 }
 
 /**
@@ -364,14 +364,14 @@ void Menu_DrawStyledMenuText(MenuBuildEntry *option, MenuBuildEntry *entry, s32 
  * @param dir Not read.
  * @param fadeState Menu block that supplies fade and alpha and receives the highlight flag. MUST NOT be null.
  * @behavior In video mode 13 (flag 0x40000000) or on a 4 MB console (negative flags with the local setting on) it
- * sets fadeState->highlighted, which makes later panel text drop its shadow, switches to fill mode and draws a
+ * sets fadeState->shadowSuppressed, which makes later panel text drop its shadow, switches to fill mode and draws a
  * black box of alpha 128, 192 or 255. Otherwise it sets up sprite drawing when the render state changes and draws
  * image 0 of the resource at the box position with the box scale. Writes g_multiplayerItemRenderState and the
  * display list.
  * @note The sprite alpha (fade * alpha * g_menuSpriteAlphaScale) is applied only when the render state changes to
  * 3, so consecutive sprites reuse the first item's alpha.
  */
-void Menu_DrawMenuOptionSprite(MenuOption *option, MenuOptionBox *box, s32 dir, MenuOptionFade *fadeState) {
+void Menu_DrawMenuOptionSprite(MenuOption *option, MenuOptionBox *box, s32 dir, MenuBuildState *fadeState) {
     s32 boxAlpha;
     f32 right;
     f32 bottom;
@@ -380,7 +380,7 @@ void Menu_DrawMenuOptionSprite(MenuOption *option, MenuOptionBox *box, s32 dir, 
     s32 *active;
 
     if (((SetN64_IsModeThirteen() != 0) && (option->flags & 0x40000000)) || ((g_frontendScreenStatus.settings.local != 0) && (option->flags < 0) && (Defs_GetMemorySize() == 0x400000))) {
-        fadeState->highlighted = 1;
+        fadeState->shadowSuppressed = 1;
         if (g_multiplayerItemRenderState != 3) {
             g_multiplayerItemRenderState = 3;
         }
@@ -408,7 +408,7 @@ void Menu_DrawMenuOptionSprite(MenuOption *option, MenuOptionBox *box, s32 dir, 
     }
     if (g_multiplayerItemRenderState != 3) {
         g_multiplayerItemRenderState = 3;
-        Onscrn_SetupSpriteMode((s32) (fadeState->fade * (fadeState->alpha * g_menuSpriteAlphaScale)));
+        Onscrn_SetupSpriteMode((s32) (fadeState->openA * (fadeState->openB * g_menuSpriteAlphaScale)));
     }
     OnScreen_DrawSpriteResource(option->resource, 0, (s16)box->left, (s16)box->top, box->scaleX, box->scaleY, 1);
 }
@@ -717,9 +717,9 @@ void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefin
     u8 *extra;
     MenuBuildEntry *entry;
     s32 i, bank;
-    menu->selected = definition->x;
+    menu->selected = definition->selected;
+    menu->x = definition->x;
     menu->y = definition->y;
-    menu->kind = definition->kind;
     menu->allocation = allocation;
     menu->entries = (MenuBuildEntry *)(menu + 1);
     menu->count = definition->count;
@@ -742,8 +742,8 @@ void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefin
     menu->fade = 0;
     menu->openA = 0;
     menu->openB = 0;
-    menu->active = 1;
-    menu->clearedAfterActive = 0;
+    menu->shadowEnabled = 1;
+    menu->shadowSuppressed = 0;
     menu->context = Menu_GetListContext(owner);
     menu->owner = owner;
     for (bank = 0; bank < 2; bank++) {
@@ -970,14 +970,14 @@ s32 Menu_UpdateMenuEntries(MenuBuildState *menu, void *context) {
 /* Lay out visible menu entries and draw their callbacks with a pulsing selection highlight. */
 /**
  * Lays out the visible entries of a menu around the camera view centre and draws each through its draw callback.
- * @param menu Menu block viewed as MenuStyle; MUST NOT be null.
+ * @param menu Menu block; MUST NOT be null.
  * @param member Message list member of the camera that shows the menu.
  * @behavior Measures all entries with flag 0x800000 to find the block bounds, returning if they are empty. Each is
  * then placed relative to the block, except flag 0x20000000 entries which keep their own position at the view
  * origin, and flags 1, 2 and 4 centre, left-align or right-align it. The selected entry (unless kind 3 or flag 8)
  * gets a pulsing green box. Resets g_multiplayerItemRenderState and writes the display list.
  */
-void Menu_DrawMenuEntries(struct MenuStyle *menu, s8 *member) {
+void Menu_DrawMenuEntries(struct MenuBuildState *menu, s8 *member) {
     CItemInfo bounds, metrics, placed;
     GameplayCamera *data;
     TextBoundsText *entry;
@@ -996,7 +996,7 @@ void Menu_DrawMenuEntries(struct MenuStyle *menu, s8 *member) {
     metrics.m_Top = 0;
     metrics.m_Bottom = 0;
     for (i = 0; i < menu->count; i++) {
-        entry = &menu->entries[i];
+        entry = (TextBoundsText *)&menu->entries[i];
         if (entry->flags & 0x800000) {
             if (entry->flags & 0x20000000) {
                 metrics.left = 1024;
@@ -1033,7 +1033,7 @@ void Menu_DrawMenuEntries(struct MenuStyle *menu, s8 *member) {
     metrics.m_Bottom = 0;
     g_multiplayerItemRenderState = -1;
     for (i = 0; i < menu->count; i++) {
-        entry = &menu->entries[i];
+        entry = (TextBoundsText *)&menu->entries[i];
         if (entry->flags & 0x800000) {
             metrics.entryIndex = i;
             if (entry->flags & 0x20000000) {
@@ -1067,13 +1067,13 @@ void Menu_DrawMenuEntries(struct MenuStyle *menu, s8 *member) {
                 placed.left = placed.right - metrics.width;
             }
             if (entry->flags & 0x800000) {
-                if (menu->state == i && entry->mode != 3 && !(entry->flags & 8)) {
+                if (menu->selected == i && entry->mode != 3 && !(entry->flags & 8)) {
                     top = placed.m_Top;
                     bottom = placed.m_Bottom;
                     /* Preserve the highlight extent calculation and its float rounding. */
                     bottom = top + (bottom - top);
                     OnScreen_SetupFillMode();
-                    alpha = menu->alpha * menu->fade *
+                    alpha = menu->openA * menu->openB *
                         ((Gu_Sinf((f32)(u32)(g_gameLoopFrameCount * 10) * 0.017453294f) + 1.0f) * 50.0f + 50.0f);
                     if (entry->flags & 0x10) {
                         OnScreen_DrawBevelBox(placed.left - 4, top, placed.right + 4, bottom, 0, 0, 255, 0, 10, (u8)alpha);
@@ -1120,10 +1120,10 @@ static __inline__ TextBoundsFont *textBoundsFont_pakMenuEntries(TextBoundsText *
  * @param relative Nonzero places the band at the bottom of the view, zero at the top.
  * @behavior Measures every entry and returns when the combined extent is negative. Otherwise it draws a box as wide
  * as the reference viewport, centred on the view plus menu->x, with a height of about 21.6 percent of the viewport
- * less 13 pixels (9 below 223 lines) and alpha menu->alpha * 192. Writes the display list.
+ * less 13 pixels (9 below 223 lines) and alpha menu->openA * 192. Writes the display list.
  */
-void Menu_DrawMenuPanel(StyledMenuTextPanel *menu, TextBoundsText *text, s32 relative) {
-    GameplayCamera *data = (GameplayCamera *)menu->data;
+void Menu_DrawMenuPanel(MenuBuildState *menu, TextBoundsText *text, s32 relative) {
+    GameplayCamera *data = (GameplayCamera *)menu->context;
     TextBoundsFont *font = textBoundsFont_pakMenuEntries(text);
     CItemInfo panel;
     CItemInfo bounds;
@@ -1142,7 +1142,7 @@ void Menu_DrawMenuPanel(StyledMenuTextPanel *menu, TextBoundsText *text, s32 rel
     bounds.m_Top = 0;
     bounds.m_Bottom = 0;
     for (i = 0; i < menu->count; i++) {
-        Menu_MeasureMenuText(&menu->entries[i], &bounds);
+        Menu_MeasureMenuText((TextBoundsText *)&menu->entries[i], &bounds);
         panel.left = panel.left < bounds.left ? panel.left : bounds.left;
         panel.right = panel.right > bounds.right ? panel.right : bounds.right;
         panel.m_Top = panel.m_Top < bounds.m_Top ? panel.m_Top : bounds.m_Top;
@@ -1172,7 +1172,7 @@ void Menu_DrawMenuPanel(StyledMenuTextPanel *menu, TextBoundsText *text, s32 rel
     panel.m_Bottom = top + height;
     panel.height = panel.m_Bottom - panel.m_Top;
     OnScreen_SetupFillMode();
-    OnScreen_DrawBevelBox(panel.left, panel.m_Top, panel.right, panel.m_Bottom, 1, 0, 0, 0, 0, (u8)(u32)(menu->alpha * 192.0f));
+    OnScreen_DrawBevelBox(panel.left, panel.m_Top, panel.right, panel.m_Bottom, 1, 0, 0, 0, 0, (u8)(u32)(menu->openA * 192.0f));
 }
 
 const char g_menuText[5] =
@@ -1744,11 +1744,11 @@ void Menu_UpdateDialogList(MessageList *list) {
  * each menu's definition (the draw callback) with the menu and the list. The callback MUST be non-null.
  */
 void Menu_DispatchMenuListCallback(struct MenuCallbackListOwner *owner) {
-    struct PakMenuVirtualNode *node = owner->head;
+    struct MenuBuildState *node = owner->head;
 
     while (node != 0) {
-        ((void (*)(struct PakMenuVirtualNode *, struct MenuCallbackListOwner *))node->definition->drawCallback)(node, owner);
-        node = node->next;
+        ((void (*)(struct MenuBuildState *, struct MenuCallbackListOwner *))node->definition->drawCallback)(node, owner);
+        node = node->previous;
     }
 }
 

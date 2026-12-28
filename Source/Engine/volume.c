@@ -1123,9 +1123,9 @@ s32 Pak_FormatSoundEffectsVolume(struct Field *field) {
  * @param pThis Menu entry whose owner supplies the pressed buttons.
  * @return 0 always.
  */
-s32 Pak_SelectMusicPreview(s32 unusedEvent, Shared_PakMenu *pThis) {
+s32 Pak_SelectMusicPreview(s32 unusedEvent, MenuBuildState *pThis) {
     s32 selection = g_menuMusicPreviewSelection;
-    if (pThis->owner->buttons & 0x20202) {
+    if (pThis->input->buttons & 0x20202) {
         selection--;
         if (selection < 0) {
             selection = 22;
@@ -1133,7 +1133,7 @@ s32 Pak_SelectMusicPreview(s32 unusedEvent, Shared_PakMenu *pThis) {
             selection = 11;
         }
     }
-    if (pThis->owner->buttons & 0x4D101) {
+    if (pThis->input->buttons & 0x4D101) {
         selection++;
         if (selection >= 23) {
             selection = 0;
@@ -1453,7 +1453,7 @@ void Pak_RestoreControllerSetup(void) {
  * @param menu Menu style.
  * @param member List member that the menu belongs to.
  */
-void Pak_RenderMenuEntryCallback(struct MenuStyle *menu, s8 *member) {
+void Pak_RenderMenuEntryCallback(struct MenuBuildState *menu, s8 *member) {
     Menu_DrawMenuEntries(menu, member);
 }
 

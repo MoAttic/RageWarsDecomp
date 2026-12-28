@@ -13,8 +13,6 @@ extern const char g_playerMenuValueFormat[];
 struct CMenu_t;
 typedef struct CMenu_t Node_Pak_CountLiveNodes;
 
-struct StyledMenuTextPanel;
-typedef struct StyledMenuTextPanel StyledMenuTextPanel;
 
 struct TextLayerMetrics;
 
@@ -56,51 +54,6 @@ struct LayeredText {
     struct MenuBuildState *menu;
 };
 
-struct StyledMenuTextPanel;
-/**
- * A live menu block as the text drawing code reads it.
- * @behavior Text drawing MUST take selection, position, fade and shadow choices from this block.
- */
-struct StyledMenuTextPanel {
-    /** Index of the selected entry. @behavior The selected entry MUST be drawn brighter. */
-    s16 selectedIndex;
-    /** Horizontal draw offset. @behavior The panel MUST be centred on the view plus this. */
-    s16 x;
-    /** Vertical draw offset. @behavior Entry layout MUST add it to the block centre. */
-    s16 y;
-    /** Allocation handle of the block. @behavior Drawing MUST NOT change it. */
-    void **allocation;
-    /** First menu entry. @behavior Measuring MUST walk it up to count. */
-    struct TextBoundsText *entries;
-    /** Number of entries. @behavior Entry loops MUST stop at it. */
-    s32 count;
-    /** Definition the menu was built from. @behavior Drawing MAY read it. */
-    struct MenuBuildDefinition *definition;
-    /** Dialog to return to, or null. @behavior Drawing MUST NOT change it. */
-    struct MenuBuildDefinition *returnDialog;
-    /** Player the menu belongs to. @behavior Drawing MUST NOT change it. */
-    struct Player *player;
-    /** Controller of the menu. @behavior Drawing MUST NOT read input. */
-    struct ControllerProfile *input;
-    /** Extra argument of the menu. @behavior Drawing MAY ignore it. */
-    void *extraArgument;
-    /** Open and close state. @behavior Drawing MUST NOT change it. */
-    s16 state;
-    /** Slot of the owning list. @behavior Drawing MUST NOT change it. */
-    u16 ownerSlot;
-    /** Fade of the whole menu. @behavior Drawing MAY ignore it. */
-    f32 openFade;
-    /** Opening alpha fraction. @behavior Draw alpha MUST be scaled by it. */
-    f32 alpha;
-    /** Second opening fraction. @behavior Draw alpha MUST be scaled by it. */
-    f32 fade;
-    /** Nonzero while text shadows are drawn. @behavior Drawing MUST skip shadows when it is zero. */
-    s32 shadowEnabled;
-    /** Request to turn shadows off behind a panel. @behavior A backing panel MUST honour it. */
-    s32 shadowClearRequest;
-    /** View of the menu. @behavior MUST NOT be null while the menu is drawn. */
-    struct TextBoundsData *data;
-};
 
 struct CMenu_t;
 struct TablePakUpdateDialogList;
@@ -161,62 +114,6 @@ struct MenuCharacterPreviewState {
 
 struct MenuCharacterPreviewState;
 
-struct PakMenuVirtualNode;
-/**
- * A live menu block as the list draw dispatcher walks it.
- * @behavior Dispatch MUST call the draw callback of each menu, following the previous links.
- */
-struct PakMenuVirtualNode {
-    /** Index of the selected entry. @behavior Dispatch MUST NOT change it. */
-    s16 selected;
-    /** Vertical offset of the menu. @behavior Dispatch MUST NOT change it. */
-    s16 y;
-    /** Menu kind. @behavior Dispatch MUST NOT change it. */
-    s16 kind;
-    /** Allocation handle of the block. @behavior Dispatch MUST NOT release it. */
-    void **allocation;
-    /** First menu entry. @behavior Dispatch MUST NOT change it. */
-    struct MenuBuildEntry *entries;
-    /** Number of entries. @behavior Dispatch MUST NOT change it. */
-    s32 count;
-    /** Definition the menu was built from. @behavior Its draw callback MUST NOT be null. */
-    struct MenuBuildDefinition *definition;
-    /** Dialog to return to, or null. @behavior Dispatch MUST NOT change it. */
-    struct MenuBuildDefinition *returnDialog;
-    /** Player the menu belongs to. @behavior Dispatch MUST NOT change it. */
-    struct Player *player;
-    /** Controller of the menu. @behavior Dispatch MUST NOT read input. */
-    struct ControllerProfile *input;
-    /** Extra argument of the menu. @behavior Dispatch MAY ignore it. */
-    void *extraArgument;
-    /** Open and close state. @behavior Dispatch MUST NOT change it. */
-    s16 state;
-    /** Slot of the owning list. @behavior Dispatch MUST NOT change it. */
-    u16 ownerSlot;
-    /** Fade of the menu. @behavior Draw callbacks MAY read it. */
-    f32 fade;
-    /** First opening fraction. @behavior Draw callbacks MAY read it. */
-    f32 openA;
-    /** Second opening fraction. @behavior Draw callbacks MAY read it. */
-    f32 openB;
-    /** Nonzero while the menu is active. @behavior Draw callbacks MAY read it. */
-    s32 active;
-    /** Word cleared after the active flag. @behavior Dispatch MUST NOT depend on it. */
-    s32 clearedAfterActive;
-    /** Context of the menu. @behavior Draw callbacks MAY read it. */
-    void *context;
-    /** List that owns the menu. @behavior MUST match the dispatched list. */
-    struct MessageList *owner;
-    /** Highlight vertex buffers, two of eight vertices. @behavior Only draw code MUST write them. */
-    Vtx_t vertices[2][8];
-    char padAfterVertices[0x1C8 - 0x148];
-    /** Frame of the selection pulse. @behavior The menu update MUST step it. */
-    s32 pulseFrame;
-    /** Nonzero while the pulse runs. @behavior The menu update MUST honour it. */
-    s32 pulseActive;
-    /** Previous menu of the list. @behavior Dispatch MUST stop when it is null. */
-    struct PakMenuVirtualNode *next;
-};
 
 struct MenuCallbackListOwner;
 

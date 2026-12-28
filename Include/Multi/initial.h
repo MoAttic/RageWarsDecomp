@@ -6,7 +6,6 @@
 typedef struct ControllerPakDialogContext ControllerPakDialogContext;
 typedef struct MultiplayerAvailabilityItem MultiplayerAvailabilityItem;
 
-struct Arg1Struct;
 struct ControllerPakDialogContext;
 struct ControllerProfile;
 
@@ -34,8 +33,8 @@ struct ControllerPakDialogContext {
     struct MenuBuildState menu; /* player and input profile are read */
 };
 extern s32 Initial_RequestTransitionWithPakDisabled(void *owner, struct MenuBuildState *dialog);
-extern s32 Initial_OpenDialogAfterTimerReset(void *owner, struct Arg1Struct *dialog);
-extern void Initial_ProbeMenuControllerPak(struct Shared_PakMenu *menu);
+extern s32 Initial_OpenDialogAfterTimerReset(void *owner, struct MenuBuildState *dialog);
+extern void Initial_ProbeMenuControllerPak(struct MenuBuildState *menu);
 extern s32 Initial_OpenDialogWithControllerPak(void *owner, struct ControllerPakDialogContext *dialog);
 extern void Initial_EnableMenuControllerPak(void *menu);
 

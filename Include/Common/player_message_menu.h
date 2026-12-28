@@ -10,8 +10,6 @@ extern struct MenuBuildDefinition g_pakNoteDeleteSucceededDialogResource[];
 
 extern char *g_pakRankScoreTitles[12];
 
-struct PakPromptContext;
-
 extern s32 g_pakProfileLoadActive;
 
 extern s32 g_pakMenuPromptAccepted;
@@ -20,23 +18,11 @@ extern s32 g_pakSaveMenuActiveDe;
 
 extern s32 g_pakRequestLatched;
 
-struct PakPromptContext;
-
-struct PakPromptContext;
-
 struct PakNoteTextEntry;
-
-struct PakNoteBrowserContext;
 
 extern char *g_pakSnapshotGameNameFixed;
 
-struct PakPromptContext;
-
-struct PakPromptContext;
-
 extern s32 g_pakProfileLoadMode_de;
-
-struct PakNoteBrowserContext;
 
 extern int g_pakAlternatePromptEnabled;
 

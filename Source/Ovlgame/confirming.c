@@ -132,9 +132,9 @@ void Confirming_SelectConfirmingController(struct MenuBuildEntry *menuOwner) {
  */
 void Confirming_SetMenuControllerPakEnabled(void *menuStorage, s32 enabled) {
     s32 val;
-    PlayerProfileMenuContext *menu = menuStorage;
+    MenuBuildState *menu = menuStorage;
 
-    val = menu->widget->port;
+    val = menu->input->port;
     if (enabled != 0) {
         Control_EnableControllerPak(val);
     } else {

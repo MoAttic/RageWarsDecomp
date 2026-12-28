@@ -40,7 +40,7 @@ char *Multi_FormatTypedMenuVariable(Shared_DebugWidget *widget) {
  * @return Always 0.
  * @behavior Left and right presses change the debug variable by its step within its limits.
  */
-s32 Multi_AdjustTypedMenuVariable(struct MenuBuildEntry *widget, Shared_MenuInput *menuInput) {
+s32 Multi_AdjustTypedMenuVariable(struct MenuBuildEntry *widget, MenuBuildState *menuInput) {
     void *writeValue;
     void *readValue;
     f32 unusedFloatValue;
@@ -84,10 +84,10 @@ s32 Multi_AdjustTypedMenuVariable(struct MenuBuildEntry *widget, Shared_MenuInpu
         adjustedValue = (float)*(unsigned int *)readValue;
         break;
     }
-    if (((s32 (*)(s32))Control_IsLeftPressed)(menuInput->buttons) != 0) {
+    if (Control_IsLeftPressed(menuInput->input) != 0) {
         adjustedValue -= readDescriptor->step;
         if (adjustedValue < readDescriptor->minimum) adjustedValue = readDescriptor->minimum;
-    } else if (((s32 (*)(s32))Control_IsRightPressed)(menuInput->buttons) != 0) {
+    } else if (Control_IsRightPressed(menuInput->input) != 0) {
         adjustedValue += readDescriptor->step;
         if (adjustedValue > readDescriptor->maximum) adjustedValue = readDescriptor->maximum;
     }

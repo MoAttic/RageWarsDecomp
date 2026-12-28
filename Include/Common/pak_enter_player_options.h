@@ -6,8 +6,6 @@
 typedef struct ActorPakEnterPlayerOptions ActorPakEnterPlayerOptions;
 extern const float g_multiplayerNameEntryTimingLimits;
 
-struct NameSpinnerMenu;
-
 struct ActorPakEnterPlayerOptions;
 /**
  * The menu entries of the player options screen, read for the flags of entries 3 and 4.
@@ -41,8 +39,6 @@ struct PlayerNameTextEntry;
 typedef struct PlayerNameTextEntry PlayerNameTextEntry;
 
 struct Spinner;
-
-struct NameSpinnerMenu;
 
 struct PlayerNameTextEntry;
 

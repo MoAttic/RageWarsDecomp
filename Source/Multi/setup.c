@@ -18,7 +18,7 @@
  * @param menu Name spinner menu whose model parts and entry state are updated.
  * @behavior The name editor shows the player's current name, without trailing blanks or the default name, with the player's model part highlighted.
  */
-void Setup_LoadNameEditBuffer(NameSpinnerMenu *menu) {
+void Setup_LoadNameEditBuffer(MenuBuildState *menu) {
     s32 index;
     s32 trailing;
     s32 i;
@@ -29,32 +29,32 @@ void Setup_LoadNameEditBuffer(NameSpinnerMenu *menu) {
     u8 defaultChar;
     s32 remaining;
     s32 nameChar;
-    index = Player_GetPlayerIndex(&g_playerViewRenderContext, menu->player);
+    index = Player_GetPlayerIndex(&g_playerViewRenderContext, (unsigned int)menu->player);
     switch (index) {
         default:
         case 0:
-            menu->head.entries[1].flags |= 0x1800000;
-            menu->head.entries[2].flags &= ~0x1800000;
-            menu->head.entries[3].flags &= ~0x1800000;
-            menu->head.entries[4].flags &= ~0x1800000;
+            menu->entries[1].flags |= 0x1800000;
+            menu->entries[2].flags &= ~0x1800000;
+            menu->entries[3].flags &= ~0x1800000;
+            menu->entries[4].flags &= ~0x1800000;
             break;
         case 1:
-            menu->head.entries[2].flags |= 0x1800000;
-            menu->head.entries[1].flags &= ~0x1800000;
-            menu->head.entries[3].flags &= ~0x1800000;
-            menu->head.entries[4].flags &= ~0x1800000;
+            menu->entries[2].flags |= 0x1800000;
+            menu->entries[1].flags &= ~0x1800000;
+            menu->entries[3].flags &= ~0x1800000;
+            menu->entries[4].flags &= ~0x1800000;
             break;
         case 2:
-            menu->head.entries[3].flags |= 0x1800000;
-            menu->head.entries[1].flags &= ~0x1800000;
-            menu->head.entries[2].flags &= ~0x1800000;
-            menu->head.entries[4].flags &= ~0x1800000;
+            menu->entries[3].flags |= 0x1800000;
+            menu->entries[1].flags &= ~0x1800000;
+            menu->entries[2].flags &= ~0x1800000;
+            menu->entries[4].flags &= ~0x1800000;
             break;
         case 3:
-            menu->head.entries[4].flags |= 0x1800000;
-            menu->head.entries[1].flags &= ~0x1800000;
-            menu->head.entries[2].flags &= ~0x1800000;
-            menu->head.entries[3].flags &= ~0x1800000;
+            menu->entries[4].flags |= 0x1800000;
+            menu->entries[1].flags &= ~0x1800000;
+            menu->entries[2].flags &= ~0x1800000;
+            menu->entries[3].flags &= ~0x1800000;
             break;
     }
     g_multiplayerNameEntryStates[index].timer = 0;
@@ -102,7 +102,7 @@ void Setup_LoadNameEditBuffer(NameSpinnerMenu *menu) {
  * @param menu Name spinner menu whose model parts and entry state are updated.
  * @behavior The name editor shows the player's current name, without trailing blanks or the default name, with the player's model part highlighted.
  */
-void Setup_SetupNameSpinner(NameSpinnerMenu *menu) {
+void Setup_SetupNameSpinner(MenuBuildState *menu) {
     s32 index;
     s32 trailing;
     s32 i;
@@ -113,32 +113,32 @@ void Setup_SetupNameSpinner(NameSpinnerMenu *menu) {
     u8 defaultChar;
     s32 remaining;
     s32 nameChar;
-    index = Player_GetPlayerIndex(&g_playerViewRenderContext, menu->player);
+    index = Player_GetPlayerIndex(&g_playerViewRenderContext, (unsigned int)menu->player);
     switch (index) {
         default:
         case 0:
-            menu->head.entries[1].flags |= 0x1800000;
-            menu->head.entries[2].flags &= ~0x1800000;
-            menu->head.entries[3].flags &= ~0x1800000;
-            menu->head.entries[4].flags &= ~0x1800000;
+            menu->entries[1].flags |= 0x1800000;
+            menu->entries[2].flags &= ~0x1800000;
+            menu->entries[3].flags &= ~0x1800000;
+            menu->entries[4].flags &= ~0x1800000;
             break;
         case 1:
-            menu->head.entries[2].flags |= 0x1800000;
-            menu->head.entries[1].flags &= ~0x1800000;
-            menu->head.entries[3].flags &= ~0x1800000;
-            menu->head.entries[4].flags &= ~0x1800000;
+            menu->entries[2].flags |= 0x1800000;
+            menu->entries[1].flags &= ~0x1800000;
+            menu->entries[3].flags &= ~0x1800000;
+            menu->entries[4].flags &= ~0x1800000;
             break;
         case 2:
-            menu->head.entries[3].flags |= 0x1800000;
-            menu->head.entries[1].flags &= ~0x1800000;
-            menu->head.entries[2].flags &= ~0x1800000;
-            menu->head.entries[4].flags &= ~0x1800000;
+            menu->entries[3].flags |= 0x1800000;
+            menu->entries[1].flags &= ~0x1800000;
+            menu->entries[2].flags &= ~0x1800000;
+            menu->entries[4].flags &= ~0x1800000;
             break;
         case 3:
-            menu->head.entries[4].flags |= 0x1800000;
-            menu->head.entries[1].flags &= ~0x1800000;
-            menu->head.entries[2].flags &= ~0x1800000;
-            menu->head.entries[3].flags &= ~0x1800000;
+            menu->entries[4].flags |= 0x1800000;
+            menu->entries[1].flags &= ~0x1800000;
+            menu->entries[2].flags &= ~0x1800000;
+            menu->entries[3].flags &= ~0x1800000;
             break;
     }
     g_multiplayerNameEntryStates[index].timer = 0;
@@ -190,17 +190,17 @@ void Setup_SetupNameSpinner(NameSpinnerMenu *menu) {
  * @return Always 0.
  * @behavior The cursor blinks and a left or right press moves it within the entered name.
  */
-s32 Setup_UpdateNameCursor(void *owner, NameSpinnerMenu *menu) {
+s32 Setup_UpdateNameCursor(void *owner, MenuBuildState *menu) {
     s32 i;
     f32 t;
 
-    i = Player_GetPlayerIndex(&g_playerViewRenderContext, menu->player);
+    i = Player_GetPlayerIndex(&g_playerViewRenderContext, (unsigned int)menu->player);
     t = g_multiplayerNameEntryStates[i].timer + g_frameElapsedTime;
     g_multiplayerNameEntryStates[i].timer = t;
     if (t >= (15.0f)) {
         g_multiplayerNameEntryStates[i].timer = t - (15.0f);
     }
-    if (menu->head.selected == 1) {
+    if (menu->selected == 1) {
         if (Control_IsLeftPressed(menu->input) != 0 && g_multiplayerNameEntryStates[i].value > 0) {
             g_multiplayerNameEntryStates[i].value--;
             g_multiplayerNameEntryStates[i].timer = 0.0f;
@@ -221,17 +221,17 @@ s32 Setup_UpdateNameCursor(void *owner, NameSpinnerMenu *menu) {
  * @param menu Name spinner menu with the input and player id.
  * @return Always 0.
  */
-s32 Setup_UpdateNameCursor(void *owner, NameSpinnerMenu *menu) {
+s32 Setup_UpdateNameCursor(void *owner, MenuBuildState *menu) {
     s32 i;
     f32 t;
 
-    i = Player_GetPlayerIndex(&g_playerViewRenderContext, menu->player);
+    i = Player_GetPlayerIndex(&g_playerViewRenderContext, (unsigned int)menu->player);
     t = g_multiplayerNameEntryStates[i].timer + g_frameElapsedTime;
     g_multiplayerNameEntryStates[i].timer = t;
     if (t >= (*(float *)&g_multiplayerNameEntryTimingLimits)) {
         g_multiplayerNameEntryStates[i].timer = t - (*(float *)&g_multiplayerNameEntryTimingLimits);
     }
-    if (menu->head.selected == 1) {
+    if (menu->selected == 1) {
         if (Control_IsLeftPressed(menu->input) != 0 && g_multiplayerNameEntryStates[i].value > 0) {
             g_multiplayerNameEntryStates[i].value--;
             g_multiplayerNameEntryStates[i].timer = 0;
@@ -304,14 +304,14 @@ s32 Setup_CompareByteSequence(u8 *a, u8 *b, s32 count) {
  * @param style Draw style with the player and opening factors.
  * @behavior A bar blinks under the selected character of the name, followed by the item text.
  */
-void Setup_DrawNameCursor(void *menu, SetupScreenModel *item, void *third, NameSpinnerMenu *style) {
+void Setup_DrawNameCursor(void *menu, SetupScreenModel *item, void *third, MenuBuildState *style) {
     s32 i;
     f32 width;
     f32 alpha;
     s32 x;
     unsigned int bits;
 
-    i = Player_GetPlayerIndex(&g_playerViewRenderContext, style->player);
+    i = Player_GetPlayerIndex(&g_playerViewRenderContext, (unsigned int)style->player);
     if (g_multiplayerNameEntryStates[i].timer <= *(&(*(float *)&g_multiplayerNameEntryTimingLimits) + 1)) {
         width = Menu_GetWidgetStyle(menu, 0)->characterWidth * (f32)g_hudReferenceViewportWidth * g_multiplayerNameCursorWidthScale;
         x = (f32)item->initial.second.y + (f32)g_multiplayerNameEntryStates[i].value * width;
@@ -336,11 +336,11 @@ void Setup_DrawNameCursor(void *menu, SetupScreenModel *item, void *third, NameS
  * @return Always 0.
  * @behavior The last character of the player's name is removed, and the cursor stops blinking.
  */
-s32 Setup_DeleteNameCharacter(s32 owner, NameSpinnerMenu *menuEntry) {
+s32 Setup_DeleteNameCharacter(s32 owner, MenuBuildState *menuEntry) {
     s32 i;
     s32 count;
 
-    i = Player_GetPlayerIndex(&g_playerViewRenderContext, menuEntry->player);
+    i = Player_GetPlayerIndex(&g_playerViewRenderContext, (unsigned int)menuEntry->player);
     count = g_multiplayerNameEntryStates[i].count;
     g_multiplayerNameEntryStates[i].timer = 0;
     if (count == 0) {
@@ -360,7 +360,7 @@ s32 Setup_DeleteNameCharacter(s32 owner, NameSpinnerMenu *menuEntry) {
  * @return Always 1.
  * @behavior The edited name becomes the player's name with blanks for empty places, or the default name when it is empty.
  */
-s32 Setup_CommitPlayerName(s32 first, NameSpinnerMenu *second, s32 third) {
+s32 Setup_CommitPlayerName(s32 first, MenuBuildState *second, s32 third) {
     s32 playerIndexResult;
     s32 characterIndex;
     s32 nonemptyCharacters;
@@ -369,7 +369,7 @@ s32 Setup_CommitPlayerName(s32 first, NameSpinnerMenu *second, s32 third) {
     u8 character;
     Player *player;
 
-    player = second->profileOwner;
+    player = second->player;
     playerIndexResult = Player_GetPlayerIndex(&g_playerViewRenderContext, player);
     sourceName = (playerIndexResult * sizeof(SavedPlayerName)) + g_multiplayerSavedPlayerNames;
     destinationName = (u8 *)((Shared_MenuData *)&g_playerViewRenderContext)->game.playerSettings[playerIndexResult].name;

@@ -144,7 +144,7 @@ s32 Player_RestoreControlsOrCreateMenu(void *first, void *second, void *third) {
  * @note A partnerStatus outside 0 to 6 leaves the text unchanged, except in the own-partner case. No output length
  * is checked.
  */
-s32 Player_FormatPlayerPartnerStatus(MenuBuildEntry *item, MenuPlayerContext *owner) {
+s32 Player_FormatPlayerPartnerStatus(MenuBuildEntry *item, MenuBuildState *owner) {
     Player *player = owner->player;
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
     char *text = ((char **)item->definition->resource)[g_languageIndex];
@@ -337,7 +337,7 @@ s32 Player_OpenPlayerDialog(void *entry, struct MenuBuildEntry *holder) {
  * @return Always 1.
  * @behavior Sets root->player->profile->roundFlags[1] to 1.
  */
-s32 Player_SetNestedItemFlag(void *entry, MenuPlayerContext *root) {
+s32 Player_SetNestedItemFlag(void *entry, MenuBuildState *root) {
     root->player->profile->roundFlags[1] = 1;
     return 1;
 }
@@ -349,7 +349,7 @@ s32 Player_SetNestedItemFlag(void *entry, MenuPlayerContext *root) {
  * @return Always 1.
  * @behavior Calls Player_PlacePlayerForRound, which resets and spawns the player.
  */
-s32 Player_RespawnItemPlayer(void *entry, MenuPlayerContext *menuState) {
+s32 Player_RespawnItemPlayer(void *entry, MenuBuildState *menuState) {
     Player_PlacePlayerForRound(menuState->player);
     return 1;
 }
@@ -364,7 +364,7 @@ s32 Player_RespawnItemPlayer(void *entry, MenuPlayerContext *menuState) {
  * and draws the sprite at caption->left minus 8 times half the caption width. It sits 45 units below caption->m_Top in
  * video mode index 0 and 80 units below in other modes.
  */
-void Player_DrawPulsingMenuSprite(MenuBuildEntry *spriteState, CItemInfo *caption, s32 unusedEventKind, MenuStyle *menuStyle) {
+void Player_DrawPulsingMenuSprite(MenuBuildEntry *spriteState, CItemInfo *caption, s32 unusedEventKind, MenuBuildState *menuStyle) {
     s32 phase;
     s32 amount;
     s32 half;
@@ -373,9 +373,9 @@ void Player_DrawPulsingMenuSprite(MenuBuildEntry *spriteState, CItemInfo *captio
     f32 sx;
     phase = spriteState->selection = (spriteState->selection + 20) % 512;
     if (phase >= 256) {
-        amount = (s32) ((f32) (512 - phase) * menuStyle->alpha * menuStyle->fade);
+        amount = (s32) ((f32) (512 - phase) * menuStyle->openA * menuStyle->openB);
     } else {
-        amount = (s32) ((f32) phase * menuStyle->alpha * menuStyle->fade);
+        amount = (s32) ((f32) phase * menuStyle->openA * menuStyle->openB);
     }
     Onscrn_SetupSpriteMode(amount);
     drop = 80;
@@ -398,7 +398,7 @@ void Player_DrawPulsingMenuSprite(MenuBuildEntry *spriteState, CItemInfo *captio
  * if g_sessionOptionResetMode is 1, resets the match controller state of g_gameSession; otherwise clears the
  * player's actorState.
  */
-int Player_ResumePlayerFromMenu(int entry, MenuPlayerContext *player) {
+int Player_ResumePlayerFromMenu(int entry, MenuBuildState *player) {
     CGameStatus *sync = &g_gameSettings.counters;
     int team;
 
@@ -425,7 +425,7 @@ int Player_ResumePlayerFromMenu(int entry, MenuPlayerContext *player) {
  * Player_PlacePlayerForRound.
  * @note This function does not reset resetState.
  */
-s32 Player_UpdatePlayerRespawnDelay(MenuPlayerContext *menuState) {
+s32 Player_UpdatePlayerRespawnDelay(MenuBuildState *menuState) {
     CGameStatus *state;
     s32 respawnFrames;
     s32 roundFinished;
@@ -603,8 +603,8 @@ s32 Player_FormatPlayerResultHalfword(LayeredText *field, struct MenuRules *hold
  * digits.
  * @note Neither the player index nor the line length is checked.
  */
-s32 Player_FormatPlayerFirstHalfword(Shared_DebugWidget *field, Shared_MenuHandle *holder) {
-    s32 player = Player_GetPlayerIndex(&g_playerViewRenderContext, holder->owner);
+s32 Player_FormatPlayerFirstHalfword(Shared_DebugWidget *field, MenuBuildState *holder) {
+    s32 player = Player_GetPlayerIndex(&g_playerViewRenderContext, holder->player);
     /* The field shows the player's total from the selection screen's per-player settings. */
     s32 value = ((CPlayerOptions *)g_playerSettings)[player].totalSuicide;
     char *text;
@@ -647,7 +647,7 @@ void Player_SetFragTagItemFlag(struct MenuBuildState *record) {
  * 0x01000000 keeps it lit: entry 11 gets drawn but dimmed, entry 2 drawn and lit, entries 13 to 15 lose both, and
  * entry 7 is lit only while frag tag is on.
  */
-void Player_ConfigurePlayerMenuFlags(MenuPlayerContext *object) {
+void Player_ConfigurePlayerMenuFlags(MenuBuildState *object) {
  if(object->player) object->player->playerStateDirty=1;
  object->entries[11].flags |= 0x01800000;
  object->entries[11].flags &= 0xFEFFFFFF;
@@ -668,7 +668,7 @@ void Player_ConfigurePlayerMenuFlags(MenuPlayerContext *object) {
  * player) and calls Note_ProbeStatus on it.
  * @note The player index is used as the controller port number without a range check.
  */
-void Player_ConfigureAndProbeControllerPak(MenuPlayerContext *menuContext) {
+void Player_ConfigureAndProbeControllerPak(MenuBuildState *menuContext) {
     s32 playerId;
     s32 controllerIndex;
     MenuBuildEntry *pakUnavailableWidgets;
@@ -714,7 +714,7 @@ void Player_ConfigureAndProbeControllerPak(MenuPlayerContext *menuContext) {
  * lights entries 14 and 15, removes entries 11, 2 and 13, and lights entry 7 only with frag tag on.
  * @note The player index is used as the controller port number without a range check.
  */
-void Player_ConfigureControllerPakMenu(MenuPlayerContext *menuContext) {
+void Player_ConfigureControllerPakMenu(MenuBuildState *menuContext) {
     s32 playerId;
     s32 controllerIndex;
     MenuBuildEntry *pakUnavailableWidgets;

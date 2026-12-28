@@ -16,15 +16,15 @@
 
 /**
  * Returns the controller channel that the pak menu currently operates on.
- * @param record Pak menu. When no scanned channel is in use, record and record->owner MUST be valid.
- * @return g_introSelectedItem when g_pakUseScannedChannel is nonzero, otherwise record->owner->port.
+ * @param record Pak menu. When no scanned channel is in use, record and record->input MUST be valid.
+ * @return g_introSelectedItem when g_pakUseScannedChannel is nonzero, otherwise record->input->port.
  * @behavior Reads g_pakUseScannedChannel and g_introSelectedItem; changes nothing.
  */
-static inline s32 Pak_GetMenuChannel_profile(struct Shared_PakMenu *record) {
+static inline s32 Pak_GetMenuChannel_profile(struct MenuBuildState *record) {
     if (g_pakUseScannedChannel != 0) {
         return g_introSelectedItem;
     }
-    return record->owner->port;
+    return record->input->port;
 }
 
 /**
@@ -619,13 +619,13 @@ s32 Pak_SelectModalPromptLabel(struct MenuBuildEntry *field) {
 
 /**
  * Watches for a controller pak change while an operation prompt is open and reports when the prompt was handled.
- * @param record Pak menu. record->owner MUST be valid when g_pakUseScannedChannel is zero.
+ * @param record Pak menu. record->input MUST be valid when g_pakUseScannedChannel is zero.
  * @return g_pakNamePromptAccepted: 1 once a status check has reported a problem, otherwise 0.
  * @behavior While g_pakNamePromptAccepted is 0 and the menu channel is not -1, peeks the channel's pak change
  * state. On a change it calls Snapshot_CheckStatusPrompt (not quiet, so it may open a status dialog) and latches
  * g_pakNamePromptAccepted to 1 if that returns nonzero.
  */
-s32 Pak_CheckOperationPakChange(struct Shared_PakMenu *record) {
+s32 Pak_CheckOperationPakChange(struct MenuBuildState *record) {
     if (g_pakNamePromptAccepted == 0) {
         if (Pak_GetMenuChannel_profile(record) != -1) {
             if (Control_PeekPakChange(Pak_GetMenuChannel_profile(record)) != 0) {
@@ -700,14 +700,14 @@ s32 Pak_SelectOperationDescription(struct MenuBuildEntry *field) {
  * and writes channel + 1 over the last two characters of its line for g_gameSettings.language.
  * @note The number is written into the shared label text in place.
  */
-s32 Pak_FormatOperationChannelLabel(struct Field *field, Shared_PakMenu *pThis) {
+s32 Pak_FormatOperationChannelLabel(struct Field *field, MenuBuildState *pThis) {
     char *text;
     char **strings;
     s32 value;
     if (g_pakUseScannedChannel != 0) {
         value = g_introSelectedItem;
     } else {
-        value = pThis->owner->port;
+        value = pThis->input->port;
     }
     if (g_pakAlternateNameSelected != 0) {
         field->text = g_pakAlternateChannelLabelTexts;
@@ -733,7 +733,7 @@ s32 Pak_FormatOperationChannelLabel(struct Field *field, Shared_PakMenu *pThis) 
  * and writes channel + 1 over the last two characters of its line.
  * @note The number is written into the shared label text in place.
  */
-s32 Pak_FormatOperationChannelLabel(LayeredText *field, struct Shared_PakMenu *holder) {
+s32 Pak_FormatOperationChannelLabel(LayeredText *field, struct MenuBuildState *holder) {
     char *text;
     s32 value;
 
@@ -745,7 +745,7 @@ s32 Pak_FormatOperationChannelLabel(LayeredText *field, struct Shared_PakMenu *h
     if (g_pakUseScannedChannel != 0) {
         value = g_introSelectedItem;
     } else {
-        value = holder->owner->port;
+        value = holder->input->port;
     }
     if (g_pakAlternateNameSelected != 0) {
         field->text = g_pakAlternateChannelLabelTexts;

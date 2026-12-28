@@ -19,13 +19,12 @@ struct PakPreview;
 
 struct Player;
 
-struct Shared_PakMenu;
+struct MenuBuildState;
 
-struct Shared_PakMenu;
 
 
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
-s32 Timer_UpdateOwnerChannelLabel(struct LayeredText *field, struct Shared_PakMenu *holder);
+s32 Timer_UpdateOwnerChannelLabel(struct LayeredText *field, struct MenuBuildState *holder);
 #endif
 
 extern s32 Control_PeekPakChange(s32);

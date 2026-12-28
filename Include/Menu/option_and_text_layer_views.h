@@ -21,38 +21,6 @@ typedef struct MenuOption {
     s32 resource;
 } MenuOption;
 /**
- * A live menu block as the option sprite drawing reads its fade.
- * @behavior Tells the drawing code how faded an option is and records that it was highlighted.
- */
-typedef struct MenuOptionFade {
-    /** Cursor, placement and entries of the menu block. @behavior MUST stay the first member. */
-    MenuBlockHead head;
-    /** Definition the menu was built from. @behavior Handlers MAY read it. */
-    struct MenuBuildDefinition *definition;
-    /** Dialog to return to, or null. @behavior The builder MUST set it. */
-    struct MenuBuildDefinition *returnDialog;
-    /** Player of the menu. @behavior Drawing MUST NOT change it. */
-    struct Player *player;
-    /** Controller of the menu. @behavior Drawing MUST NOT read input. */
-    struct ControllerProfile *input;
-    /** Extra word of the menu. @behavior Drawing MAY ignore it. */
-    void *extraArgument;
-    /** Open and close state. @behavior Drawing MUST NOT change it. */
-    s16 state;
-    /** Rotation slot of the owning list. @behavior Drawing MUST NOT change it. */
-    u16 ownerSlot;
-    /** Fade level of the menu. @behavior The update MUST drive it. */
-    f32 menuFade;
-    /** First opening factor. @behavior The sprite alpha MUST use it. */
-    f32 fade;
-    /** Second opening factor. @behavior The sprite alpha MUST use it. */
-    f32 alpha;
-    /** Activity flag of the menu. @behavior Drawing MUST NOT change it. */
-    s32 active;
-    /** Set when a box was drawn instead of a sprite. @behavior Drawing MUST write 1 in that case. */
-    s32 highlighted;
-} MenuOptionFade;
-/**
  * The measured size of one text layer entry.
  * @behavior Reports the entry index, width and height that text layout measured for a layer.
  */
@@ -112,9 +80,9 @@ struct Outer {
  */
 struct MenuCallbackListOwner {
     /** Newest menu of the list. @behavior The walk MUST NOT start here. */
-    struct PakMenuVirtualNode *newest;
+    struct MenuBuildState *newest;
     /** Oldest menu of the list. @behavior The draw walk MUST start here. */
-    struct PakMenuVirtualNode *head;
+    struct MenuBuildState *head;
 };
 /**
  * A menu entry whose resource word ends in the character it shows.

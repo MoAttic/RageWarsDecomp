@@ -5,11 +5,6 @@
 #include "Common/textlayermetrics.h"
 #include "Menu/player_settings_text.h"
 
-/**
- * The menu context of the Controller Pak menu setup: the menu block and its player.
- * @behavior The pak menu setup MUST reach the entries and the player through this layout.
- */
-typedef struct MenuPlayerContext ControllerPakMenuContext;
 struct MenuBuildEntry;
 
 struct Player;

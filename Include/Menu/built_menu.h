@@ -116,8 +116,8 @@ typedef struct MenuBuildDefinition {
     u32 drawCallback; /* encoded cartridge callback */
     /** Hold callback that may request closing. @behavior It MAY be null. */
     MenuBuildHoldCallback hold;
-    /** Position and kind of the menu. @behavior The menu MUST copy them. */
-    s16 x, y, kind;
+    /** First selected entry and the offset of the menu. @behavior The menu MUST copy them. */
+    s16 selected, x, y;
     /** Dialog that menus opened from this word return to, or null. @behavior The opened menu MUST copy it. */
     struct MenuBuildDefinition *returnDialog;
 } MenuBuildDefinition;
@@ -164,26 +164,14 @@ struct MenuBuildEntry {
     struct MenuBuildState *menu;
 };
 /**
- * The first 0x14 bytes shared by a live menu block and the parameter views of it.
- * @behavior Callbacks that receive a menu block MUST reach its cursor, placement and entries through these fields.
- */
-typedef struct MenuBlockHead {
-    /** Cursor, vertical offset and kind of the menu. @behavior Cursor code MUST keep the cursor within the entry count. */
-    s16 selected, y, kind;
-    /** Allocation handle of the block. @behavior Destroying the menu MUST release it. */
-    void **allocation;
-    /** First menu entry. @behavior It MUST be indexed within the entry count. */
-    struct MenuBuildEntry *entries;
-    /** Number of entries. @behavior Entry loops MUST stop at it. */
-    s32 count;
-} MenuBlockHead;
-/**
  * The menu block: this header, then `count` entries, then the private blocks of the entries that need one.
  * @behavior Holds the whole state of a live menu, its entries, selection, fade, input and draw vertices, which the menu code steps each frame.
  */
 struct MenuBuildState {
-    /** Cursor, vertical offset and kind of the menu. @behavior Cursor code MUST keep the cursor within the entry count. */
-    s16 selected, y, kind;
+    /** Selected entry. @behavior Cursor code MUST keep it within the entry count. */
+    s16 selected;
+    /** Offset of the menu from the view centre or top. @behavior Drawing MUST add it. */
+    s16 x, y;
     /** Allocation handle of the block. @behavior Destroying the menu MUST release it. */
     void **allocation;
     /** First menu entry. @behavior It MUST be indexed within the entry count. */
@@ -206,8 +194,8 @@ struct MenuBuildState {
     u16 ownerSlot;
     /** Fade level and the two opening factors. @behavior Drawing MUST apply them. */
     f32 fade, openA, openB;
-    /** Activity flag and the word cleared with it. @behavior Creation MUST set active and clear the second. */
-    s32 active, clearedAfterActive;
+    /** Text shadow switches. @behavior Creation MUST set the first and clear the second; a set second turns shadows off. */
+    s32 shadowEnabled, shadowSuppressed;
     /** Drawing context of the owning list. @behavior MUST be fetched from the list at creation. */
     void *context;
     /** List that holds the menu. @behavior MUST match the list it was added to. */

@@ -22,7 +22,7 @@
 #include "Menu/Pak/prompt.h"
 #include "Control/control.h"
 
-/* Value of menu->prompt while the pak ready dialog is still awaiting its confirmation (a marker, not a text pointer). */
+/* Value of menu->extraArgument while the pak ready dialog is still awaiting its confirmation (a marker, not a text pointer). */
 #define PAK_PROMPT_PENDING ((struct MenuBuildDefinition *)1)
 
 struct GameSession;
@@ -38,7 +38,7 @@ struct GameSession;
  * g_controllerPakOverwriteNoteIndex and opens the result dialog.
  * @hazard The player found for the controller is dereferenced without a null check.
  */
-s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuPakConfirmProfileOrDeleteNote *menu) {
+s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuBuildState *menu) {
 
     s32 ch;
     Player *player;
@@ -48,14 +48,14 @@ s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuPakConfirmProfileOrDeleteNot
     if (g_pakUseScannedChannel != 0) {
         ch = g_introSelectedItem;
     } else {
-        ch = menu->slot->port;
+        ch = menu->input->port;
     }
     if (Snapshot_CheckStatusPrompt(menu, ch, 0) != 0) {
         g_pakMenuPromptAccepted = 1;
         return 1;
     }
     if (g_pakProfileLoaded != 0) {
-        player = Playerai_FindPlayerByController(&g_playerViewRenderContext, menu->slot);
+        player = Playerai_FindPlayerByController(&g_playerViewRenderContext, menu->input);
         menu->player = player;
         profile = player->profile5D8B;
         profile->character = g_controllerPakPreviewProfileFlags[0];
@@ -71,9 +71,9 @@ s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuPakConfirmProfileOrDeleteNot
         return 1;
     }
     if (Note_DeleteNote(ch, g_controllerPakOverwriteNoteIndex) == 0) {
-        Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakNoteDeleteSucceededDialogResource, menu->player, menu->slot, menu->prompt);
+        Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakNoteDeleteSucceededDialogResource, menu->player, menu->input, menu->extraArgument);
     } else {
-        Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakNoteDeleteFailedDialogResource, menu->player, menu->slot, menu->prompt);
+        Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakNoteDeleteFailedDialogResource, menu->player, menu->input, menu->extraArgument);
     }
     return 1;
 }
@@ -90,7 +90,7 @@ s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuPakConfirmProfileOrDeleteNot
  * follow-up dialog, if any.
  * @note Kind 3 opens nothing when its pak condition fails.
  */
-s32 Pak_ClosePromptByKind(void *owner, PakPromptContext *menu) {
+s32 Pak_ClosePromptByKind(void *owner, MenuBuildState *menu) {
 
     s32 ch;
     s32 status;
@@ -100,15 +100,15 @@ s32 Pak_ClosePromptByKind(void *owner, PakPromptContext *menu) {
         return 0;
     }
     if (g_controllerPakPromptKind == 9 || g_controllerPakPromptKind == 5) {
-        Control_ResetControllerPak(menu->slot);
-        Control_SetProfileMode(menu->slot, 1);
+        Control_ResetControllerPak(menu->input);
+        Control_SetProfileMode(menu->input, 1);
     }
     if (g_controllerPakPromptKind == 9) {
         if (g_pakProfileLoadActive != 0 && g_pakProfileLoadMode_de == 0 && g_pakProfileSavePending == 0) {
             if (g_pakUseScannedChannel != 0) {
                 ch = g_introSelectedItem;
             } else {
-                ch = menu->slot->port;
+                ch = menu->input->port;
             }
             Control_DisableControllerPak(ch);
             Scene_SetSelection(&g_world, menu->player->model, 2);
@@ -120,7 +120,7 @@ s32 Pak_ClosePromptByKind(void *owner, PakPromptContext *menu) {
     if (g_pakUseScannedChannel != 0) {
         ch = g_introSelectedItem;
     } else {
-        ch = menu->slot->port;
+        ch = menu->input->port;
     }
     if (g_controllerPakPromptKind == 5) {
         Control_DisableControllerPak(ch);
@@ -133,26 +133,26 @@ s32 Pak_ClosePromptByKind(void *owner, PakPromptContext *menu) {
         Note_ProbeStatus(ch);
         status = Note_GetStatus(ch);
         connected = Control_TakePakChange(ch);
-        if ((status == 0 || connected != 0) && status != -2 && menu->prompt == PAK_PROMPT_PENDING) {
-            Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_controllerPakReadyDialogResource, menu->player, menu->slot, 0);
+        if ((status == 0 || connected != 0) && status != -2 && menu->extraArgument == PAK_PROMPT_PENDING) {
+            Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_controllerPakReadyDialogResource, menu->player, menu->input, 0);
         } else {
-            Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_controllerPakNotReadyDialogResource, menu->player, menu->slot, 0);
+            Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_controllerPakNotReadyDialogResource, menu->player, menu->input, 0);
         }
     } else if (g_controllerPakPromptKind == 3 && g_pakAlternatePromptEnabled != 0) {
         Note_ProbeStatus(ch);
         status = Note_GetStatus(ch);
         connected = Control_TakePakChange(ch);
-        if ((status == 0 || connected != 0) && status != -2 && menu->prompt == PAK_PROMPT_PENDING) {
-            Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakAlternateReadyDialogResource, menu->player, menu->slot, 0);
+        if ((status == 0 || connected != 0) && status != -2 && menu->extraArgument == PAK_PROMPT_PENDING) {
+            Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakAlternateReadyDialogResource, menu->player, menu->input, 0);
         }
     } else {
-        if (menu->prompt == PAK_PROMPT_PENDING) {
-            menu->prompt = 0;
+        if (menu->extraArgument == PAK_PROMPT_PENDING) {
+            menu->extraArgument = 0;
         }
-        if (menu->prompt != 0) {
-            Menu_OpenDialog(menu->prompt != g_playerMenuDialogRomResource && menu->player != 0 ?
+        if (menu->extraArgument != 0) {
+            Menu_OpenDialog(menu->extraArgument != g_playerMenuDialogRomResource && menu->player != 0 ?
                               MESSAGE_LIST_OF(menu->player->camera) :&g_matchEndingTeamWheelClose,
-                          menu->prompt, menu->player, menu->slot, (void *)ch);
+                          menu->extraArgument, menu->player, menu->input, (void *)ch);
         }
     }
     return 1;
@@ -165,10 +165,10 @@ s32 Pak_ClosePromptByKind(void *owner, PakPromptContext *menu) {
  * @param arg Event value, forwarded to the snapshot save.
  * @return Always 1.
  * @behavior Stage 0 repairs the pak ID area, 4 deletes the selected note, 3 deletes the overwrite note and then
- * saves the snapshot, each after a quiet status check that reopens menu->prompt on failure; results open success or
- * failure dialogs. Stages 1 and 2 request a probe in scan mode and reopen menu->prompt. Other stages do nothing.
+ * saves the snapshot, each after a quiet status check that reopens menu->extraArgument on failure; results open success or
+ * failure dialogs. Stages 1 and 2 request a probe in scan mode and reopen menu->extraArgument. Other stages do nothing.
  */
-s32 Pak_ConfirmPendingOperation(void *owner, PakPromptContext *menu, void *arg) {
+s32 Pak_ConfirmPendingOperation(void *owner, MenuBuildState *menu, void *arg) {
 
     s32 ch;
 
@@ -177,54 +177,54 @@ s32 Pak_ConfirmPendingOperation(void *owner, PakPromptContext *menu, void *arg) 
             if (g_pakUseScannedChannel != 0) {
                 ch = g_introSelectedItem;
             } else {
-                ch = menu->slot->port;
+                ch = menu->input->port;
             }
             if (Snapshot_CheckStatusPrompt(menu, ch, 1) != 0) {
                 g_pakMenuPromptAccepted = 1;
-                Menu_OpenDialog(&g_matchEndingTeamWheelClose, menu->prompt, menu->player, menu->slot, 0);
+                Menu_OpenDialog(&g_matchEndingTeamWheelClose, menu->extraArgument, menu->player, menu->input, 0);
                 break;
             }
             Note_ProbeStatus(ch);
             if (Note_DeleteNote(ch, g_controllerPakSelectedNoteIndex) == 0) {
-                Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakNoteDeleteSucceededDialogResource, menu->player, menu->slot, menu->prompt);
+                Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakNoteDeleteSucceededDialogResource, menu->player, menu->input, menu->extraArgument);
             } else {
-                Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakNoteDeleteFailedDialogResource, menu->player, menu->slot, menu->prompt);
+                Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakNoteDeleteFailedDialogResource, menu->player, menu->input, menu->extraArgument);
             }
             break;
         case 3:
             if (g_pakUseScannedChannel != 0) {
                 ch = g_introSelectedItem;
             } else {
-                ch = menu->slot->port;
+                ch = menu->input->port;
             }
             if (Snapshot_CheckStatusPrompt(menu, ch, 1) != 0) {
                 g_pakMenuPromptAccepted = 1;
-                Menu_OpenDialog(&g_matchEndingTeamWheelClose, menu->prompt, menu->player, menu->slot, 0);
+                Menu_OpenDialog(&g_matchEndingTeamWheelClose, menu->extraArgument, menu->player, menu->input, 0);
                 break;
             }
             Note_ProbeStatus(ch);
             if (Note_DeleteNote(ch, g_controllerPakOverwriteNoteIndex) == 0) {
-                Snapshot_SaveSnapshotAndClose(owner, (struct Shared_PakMenu *)menu, arg);
+                Snapshot_SaveSnapshotAndClose(owner, menu, arg);
                 return 1;
             }
-            Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakNoteDeleteFailedDialogResource, menu->player, menu->slot, menu->prompt);
+            Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakNoteDeleteFailedDialogResource, menu->player, menu->input, menu->extraArgument);
             break;
         case 0:
             if (g_pakUseScannedChannel != 0) {
                 ch = g_introSelectedItem;
             } else {
-                ch = menu->slot->port;
+                ch = menu->input->port;
             }
             if (Snapshot_CheckStatusPrompt(menu, ch, 1) != 0) {
                 g_pakMenuPromptAccepted = 1;
-                Menu_OpenDialog(&g_matchEndingTeamWheelClose, menu->prompt, menu->player, menu->slot, 0);
+                Menu_OpenDialog(&g_matchEndingTeamWheelClose, menu->extraArgument, menu->player, menu->input, 0);
                 break;
             }
             Note_ProbeStatus(ch);
             if (Note_RepairIdIfNeeded(ch) == 0) {
-                Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakNoteIdRepairSucceededDialogResource, menu->player, menu->slot, menu->prompt);
+                Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakNoteIdRepairSucceededDialogResource, menu->player, menu->input, menu->extraArgument);
             } else {
-                Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakNoteIdRepairFailedDialogResource, menu->player, menu->slot, menu->prompt);
+                Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakNoteIdRepairFailedDialogResource, menu->player, menu->input, menu->extraArgument);
             }
             break;
         case 1:
@@ -232,7 +232,7 @@ s32 Pak_ConfirmPendingOperation(void *owner, PakPromptContext *menu, void *arg) 
             if (g_pakUseScannedChannel != 0) {
                 g_pakProbeRequested = 1;
             }
-            Menu_OpenDialog(&g_matchEndingTeamWheelClose, menu->prompt, menu->player, menu->slot, 0);
+            Menu_OpenDialog(&g_matchEndingTeamWheelClose, menu->extraArgument, menu->player, menu->input, 0);
             break;
     }
     return 1;

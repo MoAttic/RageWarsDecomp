@@ -1,6 +1,7 @@
 #ifndef COMMON_SHARED_DEBUGFIELD_H
 #define COMMON_SHARED_DEBUGFIELD_H
-#include "Common/shared_menuselection.h"
+#include "Menu/built_menu.h"
+#include "Common/runtime_declarations.h"
 #include "types.h"
 struct Shared_DebugField;
 typedef struct Shared_DebugField Shared_DebugField;

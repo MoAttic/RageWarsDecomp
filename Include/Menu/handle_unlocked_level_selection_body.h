@@ -1,7 +1,8 @@
-struct Shared_MenuInput;
+struct MenuBuildState;
 struct Shared_Game;
 /* Encoded_HandleUnlockedLevelSelection, shared by the DE and the other versions' units; the includer defines levelBit() first. */
-#include "Common/shared_menuselection.h"
+#include "types.h"
+#include "Menu/built_menu.h"
 #include "Common/runtime_declarations.h"
 #include "Common/game_session.h"
 #include "Ovlgame/confirming_controller.h"
@@ -43,7 +44,7 @@ static inline s32 findUnlocked(s32 level, s32 step) {
  * @return 1 when a session was started, else 0.
  * @behavior Moves the level choice between unlocked levels on left and right and starts the chosen level when the player presses A.
  */
-s32 Encoded_HandleUnlockedLevelSelection(s32 levelId, struct Shared_MenuInput *pad) {
+s32 Encoded_HandleUnlockedLevelSelection(s32 levelId, struct MenuBuildState *pad) {
     s32 target;
     struct Shared_Game *rules;
 
@@ -84,7 +85,7 @@ s32 Encoded_HandleUnlockedLevelSelection(s32 levelId, struct Shared_MenuInput *p
         break;
     }
 
-    if (Control_IsAButtonPressed(pad->buttons) != 0) {
+    if (Control_IsAButtonPressed(pad->input) != 0) {
         if (target == 8000) {
             g_gameSettings.mode1E = 1;
             Confirming_SelectConfirmingController(pad);
@@ -103,9 +104,9 @@ s32 Encoded_HandleUnlockedLevelSelection(s32 levelId, struct Shared_MenuInput *p
         return 1;
     }
 
-    if (((s32 (*)(s32))Control_IsLeftPressed)(pad->buttons) != 0) {
+    if (Control_IsLeftPressed(pad->input) != 0) {
         g_encodedSelectedLevelIndex = findUnlocked(g_encodedSelectedLevelIndex, -1);
-    } else if (((s32 (*)(s32))Control_IsRightPressed)(pad->buttons) != 0) {
+    } else if (Control_IsRightPressed(pad->input) != 0) {
         g_encodedSelectedLevelIndex = findUnlocked(g_encodedSelectedLevelIndex, 1);
     }
     return 0;

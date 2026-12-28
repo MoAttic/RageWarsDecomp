@@ -14,9 +14,6 @@ struct Shared_Voice;
 struct TeamInfo;
 struct GameplayCamera;
 
-struct MenuPakBeginProfileLoad;
-
-
 struct DialogPlayerState;
 struct RenderBufferResources;
 
@@ -36,11 +33,7 @@ struct OwnerPakBeginProfileLoad {
     /** Flags of entry 20. @behavior MUST control whether it is lit. */
     s32 flags;
 };
-struct MenuPakBeginProfileLoad;
 struct OwnerPakBeginProfileLoad;
-
-
-struct MenuPakConfirmProfileOrDeleteNote;
 
 struct RenderBufferResources;
 
@@ -66,9 +59,6 @@ struct PakRecord {
     /** Controller Pak file system handle. @behavior MUST be passed to the motor functions. */
     char pak[104];
 };
-
-
-struct MenuPakConfirmProfileOrDeleteNote;
 
 struct PakRecord;
 typedef struct PakRecord PakRecord;

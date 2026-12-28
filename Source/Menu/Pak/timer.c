@@ -42,18 +42,18 @@
  * channel is in use.
  * @behavior Calls Snapshot_CheckStatusPrompt in quiet mode on the scanned channel (when g_pakUseScannedChannel is
  * set) or the slot's port, which probes the pak and may open a pak dialog. A nonzero result sets
- * g_pakMenuPromptAccepted. In both cases menu->prompt is then opened on the shared dialog owner of
+ * g_pakMenuPromptAccepted. In both cases menu->extraArgument is then opened on the shared dialog owner of
  * g_playerViewRenderContext.
  */
-static __inline__ void pakShow_timerCancelpendingoperation(MenuPakBeginProfileLoad *menu) {
+static __inline__ void pakShow_timerCancelpendingoperation(MenuBuildState *menu) {
     s32 channel;
     if (g_pakUseScannedChannel) channel = g_introSelectedItem;
-    else channel = menu->slot->port;
+    else channel = menu->input->port;
     if (Snapshot_CheckStatusPrompt(menu, channel, 1)) {
         g_pakMenuPromptAccepted = 1;
-        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, menu->prompt, menu->player, menu->slot, 0);
+        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, menu->extraArgument, menu->player, menu->input, 0);
     } else {
-        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, menu->prompt, menu->player, menu->slot, 0);
+        Menu_OpenDialog(&g_playerViewRenderContext.dialogOwner, menu->extraArgument, menu->player, menu->input, 0);
     }
 }
 
@@ -83,13 +83,13 @@ static __inline__ struct MenuBuildDefinition *pakPrompt_timerCancelpendingoperat
  * Null when neither mode is active.
  * @behavior Reads the mode flags only.
  */
-static __inline__ void *menuPrompt_timerCancelpendingoperation(MenuPakBeginProfileLoad *menu) {
+static __inline__ void *menuPrompt_timerCancelpendingoperation(MenuBuildState *menu) {
     s32 channel;
     struct MenuBuildDefinition *prompt;
         prompt = 0;
         if (g_pakSaveMenuActiveDe) {
             if (g_pakProfileLoadMode_de) {
-                channel = menu->slot->port;
+                channel = menu->input->port;
                 prompt = pakPrompt_timerCancelpendingoperation(&channel);
             }
         } else if (g_pakProfileLoadActive) {
@@ -106,13 +106,13 @@ static __inline__ void *menuPrompt_timerCancelpendingoperation(MenuPakBeginProfi
  * @param menuOwner Not used.
  * @param menu Pak menu holding the prompt, player and slot. MUST be non-null.
  * @return Always 1.
- * @behavior Stages 0, 3 and 4 of g_frontendResourceLoadStage check the pak and reopen menu->prompt on the shared
+ * @behavior Stages 0, 3 and 4 of g_frontendResourceLoadStage check the pak and reopen menu->extraArgument on the shared
  * owner. Stages 1 and 2 set g_pakMenuPromptAccepted and clear g_pakCancelStateWord; with a scanned channel they
- * only set g_pakRecheckRequested, otherwise they open the mode prompt (or menu->prompt) in the player's camera
+ * only set g_pakRecheckRequested, otherwise they open the mode prompt (or menu->extraArgument) in the player's camera
  * message list, or the shared owner when there is no player. Any other stage does nothing.
  * @note The dialog call after the switch is unreachable: every case returns. Its locals are never assigned.
  */
-s32 Timer_CancelPendingOperation(void *menuOwner, MenuPakBeginProfileLoad *menu) {
+s32 Timer_CancelPendingOperation(void *menuOwner, MenuBuildState *menu) {
     s32 channel;
     void *prompt;
     void *owner;
@@ -131,10 +131,10 @@ s32 Timer_CancelPendingOperation(void *menuOwner, MenuPakBeginProfileLoad *menu)
             return 1;
         }
         prompt = menuPrompt_timerCancelpendingoperation(menu);
-        if (!prompt) prompt = menu->prompt;
+        if (!prompt) prompt = menu->extraArgument;
         if (menu->player) owner = (char *)&((GameplayCamera *)menu->player->camera)->messageList;
         else owner = &g_playerViewRenderContext.dialogOwner;
-        Menu_OpenDialog(owner, prompt, menu->player, menu->slot, 0);
+        Menu_OpenDialog(owner, prompt, menu->player, menu->input, 0);
         return 1;
     default: return 1;
     }
@@ -458,30 +458,30 @@ void Pak_RestoreSavedSession(Player *player) {
 
 /**
  * Gives the controller port that a pak menu works with.
- * @param record Pak menu. record->owner MUST be valid unless a scanned channel is in use.
+ * @param record Pak menu. record->input MUST be valid unless a scanned channel is in use.
  * @return g_introSelectedItem (possibly -1) while g_pakUseScannedChannel is set, otherwise the controller port of
  * the menu's owner.
  * @behavior Reads only.
  */
-s32 Pak_GetMenuChannel(struct Shared_PakMenu *record) {
+s32 Pak_GetMenuChannel(struct MenuBuildState *record) {
     if (g_pakUseScannedChannel != 0) {
         return g_introSelectedItem;
     }
-    return record->owner->port;
+    return record->input->port;
 }
 
 /**
  * Gives the controller port used by the menu pak change check.
- * @param record Pak menu. record->owner MUST be valid unless a scanned channel is in use.
+ * @param record Pak menu. record->input MUST be valid unless a scanned channel is in use.
  * @return g_introSelectedItem (possibly -1) while g_pakUseScannedChannel is set, otherwise the owner's controller
  * port.
  * @behavior Reads only.
  */
-static inline s32 Pak_GetMenuChannel_timerCheckmenupakchange(struct Shared_PakMenu *record) {
+static inline s32 Pak_GetMenuChannel_timerCheckmenupakchange(struct MenuBuildState *record) {
     if (g_pakUseScannedChannel != 0) {
         return g_introSelectedItem;
     }
-    return record->owner->port;
+    return record->input->port;
 }
 
 /**
@@ -492,7 +492,7 @@ static inline s32 Pak_GetMenuChannel_timerCheckmenupakchange(struct Shared_PakMe
  * a change, runs Snapshot_CheckStatusPrompt (which probes the pak, consumes the change and may open a dialog) and
  * sets g_pakMenuPromptAccepted on a nonzero result.
  */
-s32 Timer_CheckMenuPakChange(struct Shared_PakMenu *record) {
+s32 Timer_CheckMenuPakChange(struct MenuBuildState *record) {
     if (g_pakMenuPromptAccepted == 0) {
         if (Pak_GetMenuChannel_timerCheckmenupakchange(record) != -1) {
             if (Control_PeekPakChange(Pak_GetMenuChannel_timerCheckmenupakchange(record)) != 0) {
@@ -507,16 +507,16 @@ s32 Timer_CheckMenuPakChange(struct Shared_PakMenu *record) {
 
 /**
  * Gives the controller port used by the changed channel check.
- * @param record Pak menu. record->owner MUST be valid unless a scanned channel is in use.
+ * @param record Pak menu. record->input MUST be valid unless a scanned channel is in use.
  * @return g_introSelectedItem (possibly -1) while g_pakUseScannedChannel is set, otherwise the owner's controller
  * port.
  * @behavior Reads only.
  */
-static inline s32 Pak_GetMenuChannel_timerGetprompttext(struct Shared_PakMenu *record) {
+static inline s32 Pak_GetMenuChannel_timerGetprompttext(struct MenuBuildState *record) {
     if (g_pakUseScannedChannel != 0) {
         return g_introSelectedItem;
     }
-    return record->owner->port;
+    return record->input->port;
 }
 
 /**
@@ -528,7 +528,7 @@ static inline s32 Pak_GetMenuChannel_timerGetprompttext(struct Shared_PakMenu *r
  * a change, runs Snapshot_CheckStatusPrompt (which probes the pak, consumes the change and may open a dialog) and
  * sets g_pakMenuPromptAccepted on a nonzero result.
  */
-s32 Timer_CheckChangedMenuChannel(struct Shared_PakMenu *record) {
+s32 Timer_CheckChangedMenuChannel(struct MenuBuildState *record) {
     if (g_pakMenuPromptAccepted == 0) {
         if (Pak_GetMenuChannel_timerGetprompttext(record) != -1) {
             if (Control_PeekPakChange(Pak_GetMenuChannel_timerGetprompttext(record)) != 0) {
@@ -610,18 +610,18 @@ s32 Timer_GetChannelAndResult(struct MenuBuildEntry *record, s32 *out) {
 
 /**
  * Refreshes the cached pak state of the port a pak menu works with.
- * @param record Pak menu. record->owner MUST be valid unless a scanned channel is in use.
+ * @param record Pak menu. record->input MUST be valid unless a scanned channel is in use.
  * @behavior Calls Note_ProbeStatus on g_introSelectedItem while g_pakUseScannedChannel is set, otherwise on the
  * owner's port.
  * @hazard A scanned channel of -1 is passed through unchecked and indexes before the per port tables.
  */
-void Timer_ProbeMenuChannel(struct Shared_PakMenu *record) {
+void Timer_ProbeMenuChannel(struct MenuBuildState *record) {
     s32 value;
 
     if (g_pakUseScannedChannel != 0) {
         value = g_introSelectedItem;
     } else {
-        value = record->owner->port;
+        value = record->input->port;
     }
     Note_ProbeStatus(value);
 }
@@ -688,15 +688,15 @@ struct MenuBuildDefinition *Timer_GetPromptByKind(int promptOwner, int kind) {
 
 /**
  * Gets the controller port whose prompt is shown.
- * @param menu Pak menu. menu->owner MUST be valid unless a scanned channel is in use.
+ * @param menu Pak menu. menu->input MUST be valid unless a scanned channel is in use.
  * @param channel Receives g_introSelectedItem while g_pakUseScannedChannel is set, otherwise the owner's port.
  * @behavior Writes *channel only.
  */
-static inline void Pak_GetPromptChannel_timerGetprompttext(struct Shared_PakMenu *menu, s32 *channel) {
+static inline void Pak_GetPromptChannel_timerGetprompttext(struct MenuBuildState *menu, s32 *channel) {
     if (g_pakUseScannedChannel != 0) {
         *channel = g_introSelectedItem;
     } else {
-        *channel = menu->owner->port;
+        *channel = menu->input->port;
     }
 }
 
@@ -734,7 +734,7 @@ static inline struct MenuBuildDefinition *Pak_GetChannelPrompt_timerGetprompttex
  * g_pakDialogPromptScannedChannel with a scanned channel, else null.
  * @behavior Reads the mode flags only; the pak itself is not accessed.
  */
-struct MenuBuildDefinition *Timer_GetPromptText(struct Shared_PakMenu *menu) {
+struct MenuBuildDefinition *Timer_GetPromptText(struct MenuBuildState *menu) {
     s32 channel;
     struct MenuBuildDefinition *text;
 
@@ -869,14 +869,14 @@ done:
  * g_pakOwnerChannelLabels, takes the entry for the game's language and overwrites the last character of the line
  * with the port number plus one, editing the string in place.
  */
-s32 Timer_UpdateOwnerChannelLabel(struct Field *field, Shared_PakMenu *pThis) {
+s32 Timer_UpdateOwnerChannelLabel(struct Field *field, MenuBuildState *pThis) {
     char *text;
     char **strings;
     s32 value;
     if (g_pakUseScannedChannel != 0) {
         field->text = g_unlockedLevelResultLabel;
     } else {
-        value = pThis->owner->port;
+        value = pThis->input->port;
         strings = g_pakOwnerChannelLabels;
         field->text = strings;
         text = strings[g_gameSettings.language];
@@ -897,14 +897,14 @@ s32 Timer_UpdateOwnerChannelLabel(struct Field *field, Shared_PakMenu *pThis) {
  * g_pakOwnerChannelLabelFixed and overwrites the last character of the line with the port number plus one, editing
  * the string in place.
  */
-s32 Timer_UpdateOwnerChannelLabel(LayeredText *field, struct Shared_PakMenu *holder) {
+s32 Timer_UpdateOwnerChannelLabel(LayeredText *field, struct MenuBuildState *holder) {
     char *text;
     char **strings;
     s32 value;
     if (g_pakUseScannedChannel != 0) {
         field->text = g_unlockedLevelResultLabel;
     } else {
-        value = holder->owner->port;
+        value = holder->input->port;
         strings = (char **)g_pakOwnerChannelLabelFixed;
         field->text = strings;
         text = *strings;

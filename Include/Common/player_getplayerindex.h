@@ -3,7 +3,7 @@
 #include "Common/selectionscreenstate.h"
 #include "Common/shared_debugfield.h"
 #include "Common/shared_optionsscreen.h"
-#include "Common/shared_menuselection.h"
+#include "Menu/built_menu.h"
 #include "Common/runtime_declarations.h"
 #include "types.h"
 

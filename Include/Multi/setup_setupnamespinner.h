@@ -4,41 +4,11 @@
 #include "Common/aiprofile.h"
 typedef struct NameSpinnerEntry NameSpinnerEntry;
 typedef struct PlayerOptionsEntry PlayerOptionsEntry;
-typedef struct NameSpinnerMenu NameSpinnerMenu;
+struct MenuBuildState;
 struct ControllerProfile;
 struct MenuBuildDefinition;
 struct NameSpinnerEntry;
-struct NameSpinnerMenu;
 struct Player;
-/**
- * The front of a live menu block as the name entry callbacks use it, up to the second opening factor.
- * @behavior The name editors read the cursor row, entries, player, input and fade of their menu through this record.
- */
-struct NameSpinnerMenu {
-    /** Cursor, placement and entries of the menu. @behavior The name entry row is active while it is selected. */
-    MenuBlockHead head;
-    /** Definition the menu was built from. @behavior The name editors leave it unchanged. */
-    struct MenuBuildDefinition *definition;
-    /** Dialog to return to, or null. @behavior The name editors leave it unchanged. */
-    struct MenuBuildDefinition *returnDialog;
-    /** Player the menu belongs to. @behavior It selects the name entry and settings record that are edited. */
-    union {
-        /** The player as a word. @behavior It is the argument of the player index lookup. */
-        s32 player;
-        /** The player record. @behavior Committing an empty name reads its settings record. */
-        struct Player *profileOwner;
-    };
-    /** Controller that drives the menu. @behavior Its left and right presses move the name cursor. */
-    struct ControllerProfile *input;
-    /** Extra word given to the menu. @behavior The name editors leave it unchanged. */
-    s32 extraArgument;
-    /** Open and close state. @behavior The name editors leave it unchanged. */
-    s16 state;
-    /** Rotation slot of the owning list. @behavior The name editors leave it unchanged. */
-    u16 ownerSlot;
-    /** Fade level and the two opening factors. @behavior The cursor alpha is scaled by openA and openB. */
-    f32 fade, openA, openB;
-};
 /**
  * The front of the player options menu block: cursor, placement and entries.
  * @behavior Opening the menu selects a cursor row and changes the flags of two entries.
@@ -69,5 +39,5 @@ struct NameSpinnerEntry {
 };
 /* The eight name entry states: cursor position, blink timer, character count and the text being typed. */
 extern struct NameSpinnerEntry g_multiplayerNameEntryStates[8];
-extern void Setup_SetupNameSpinner(struct NameSpinnerMenu *menu);
+extern void Setup_SetupNameSpinner(struct MenuBuildState *menu);
 #endif

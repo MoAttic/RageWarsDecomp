@@ -11,11 +11,11 @@
  * @param record pak menu record; its owner MUST be valid when no scanned channel is in use.
  * @return the controller channel.
  */
-static inline s32 Pak_GetMenuChannel(struct Shared_PakMenu *record) {
+static inline s32 Pak_GetMenuChannel(struct MenuBuildState *record) {
     if (g_pakUseScannedChannel != 0) {
         return g_introSelectedItem;
     }
-    return record->owner->port;
+    return record->input->port;
 }
 
 /**
@@ -25,20 +25,20 @@ static inline s32 Pak_GetMenuChannel(struct Shared_PakMenu *record) {
  * @param menu pak menu; its owner MUST be valid when no scanned channel is in use.
  * @return always 1.
  */
-s32 Pak_OpenPakChannel(s32 entry, Shared_PakMenu *menu) {
+s32 Pak_OpenPakChannel(s32 entry, MenuBuildState *menu) {
     s32 channel;
 
     if (g_pakUseScannedChannel != 0) {
         channel = g_introSelectedItem;
     } else {
-        channel = menu->owner->port;
+        channel = menu->input->port;
     }
     if (Snapshot_CheckStatusPrompt(menu, channel, 1) != 0) {
         g_pakMenuPromptAccepted = 1;
-        Menu_OpenDialog(&g_matchEndingTeamWheelClose, menu->dialogText, menu->player, menu->owner, 0);
+        Menu_OpenDialog(&g_matchEndingTeamWheelClose, menu->extraArgument, menu->player, menu->input, 0);
         return 1;
     }
-    Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakChannelFallbackDialogText, menu->player, menu->owner, menu->dialogText);
+    Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakChannelFallbackDialogText, menu->player, menu->input, menu->extraArgument);
     return 1;
 }
 
@@ -49,14 +49,14 @@ s32 Pak_OpenPakChannel(s32 entry, Shared_PakMenu *menu) {
  * @param menu pak menu; its owner MUST be valid when no scanned channel is in use.
  * @return always 1.
  */
-s32 Pak_OpenPakStatusPrompt(void *menuContext, Shared_PakMenu *menu) {
+s32 Pak_OpenPakStatusPrompt(void *menuContext, MenuBuildState *menu) {
     void *buffer;
     Player *player;
     s32 channel;
     if (g_pakUseScannedChannel != 0) {
         channel = g_introSelectedItem;
     } else {
-        channel = menu->owner->port;
+        channel = menu->input->port;
     }
     g_pakMenuPromptAccepted = 1;
     if (Snapshot_CheckStatusPrompt(menu, channel, 1) != 0) {
@@ -66,10 +66,10 @@ s32 Pak_OpenPakStatusPrompt(void *menuContext, Shared_PakMenu *menu) {
         } else {
             buffer = &g_matchEndingTeamWheelClose;
         }
-        Menu_OpenDialog(buffer, menu->dialogText, menu->player, menu->owner, 0);
+        Menu_OpenDialog(buffer, menu->extraArgument, menu->player, menu->input, 0);
         return 1;
     }
-    Menu_OpenDialog(&g_matchEndingTeamWheelClose, menu->dialogText, menu->player, menu->owner, 0);
+    Menu_OpenDialog(&g_matchEndingTeamWheelClose, menu->extraArgument, menu->player, menu->input, 0);
     return 1;
 }
 
@@ -120,7 +120,7 @@ s32 Pak_SelectPakLoadHeading(struct MenuBuildEntry *field) {
  * @param record pak menu; its owner MUST be valid when no scanned channel is in use.
  * @return the g_frontendPakPromptAccepted flag.
  */
-s32 Pak_CheckPakActionChange(struct Shared_PakMenu *record) {
+s32 Pak_CheckPakActionChange(struct MenuBuildState *record) {
     if (g_frontendPakPromptAccepted == 0) {
         if (Pak_GetMenuChannel(record) != -1) {
             if (Control_PeekPakChange(Pak_GetMenuChannel(record)) != 0) {

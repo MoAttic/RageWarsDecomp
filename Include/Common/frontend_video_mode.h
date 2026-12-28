@@ -1,7 +1,7 @@
 #ifndef COMMON_FRONTEND_VIDEO_MODE_H
 #define COMMON_FRONTEND_VIDEO_MODE_H
 struct LayeredText;
-struct Shared_PakMenu;
+struct MenuBuildState;
 struct Player;
 struct Player;
 #include "types.h"
@@ -14,10 +14,8 @@ extern int g_geometryTexturePerspectiveOverride;
 
 extern int g_frontendViDitherFilterEnabled;
 
-struct Shared_PakMenu;
 
 
-struct Shared_PakMenu;
 
 
 struct FrontendScreenViewport;
@@ -56,7 +54,6 @@ struct FrontendVideoDimensions {
 
 extern int g_geometryTextureFilterOverride;
 
-struct Shared_PakMenu;
 
 struct FrontendScreenViewport;
 
@@ -88,7 +85,6 @@ struct VideoViewList {
 
 extern int g_frontendStartupState;
 
-struct Shared_PakMenu;
 
 
 struct FrontendVideoDimensions;
@@ -98,8 +94,7 @@ typedef struct FrontendVideoDimensions FrontendVideoDimensions;
 
 
 
-struct Shared_PakMenu;
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
-s32 Pak_FormatOperationChannelLabel(struct LayeredText *field, struct Shared_PakMenu *holder);
+s32 Pak_FormatOperationChannelLabel(struct LayeredText *field, struct MenuBuildState *holder);
 #endif
 #endif

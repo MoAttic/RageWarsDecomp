@@ -126,7 +126,7 @@ void Encoded_UpdateLevelSelectionAvailability(LevelSelectOwner *owner) {
  * @behavior While the blink timer is at most 6, draws a white bar one character wide at the cursor column and sets
  * g_multiplayerItemRenderState to -1. Always draws the item text.
  */
-void Encoded_DrawTextEntryCursor(void *menu, SetupScreenModel *item, void *third, MenuStyle *style) {
+void Encoded_DrawTextEntryCursor(void *menu, SetupScreenModel *item, void *third, MenuBuildState *style) {
     f32 width;
     f32 alpha;
     s32 x;
@@ -136,7 +136,7 @@ void Encoded_DrawTextEntryCursor(void *menu, SetupScreenModel *item, void *third
         width = Menu_GetWidgetStyle(menu, 0)->characterWidth * (f32)g_hudReferenceViewportWidth * (0.0035211266949772835f);
         x = (f32)item->initial.second.y + (f32)g_encodedTextEntryState.value * width;
         g_multiplayerItemRenderState = -1;
-        alpha = style->alpha * (style->fade * (128.0f));
+        alpha = style->openA * (style->openB * (128.0f));
         OnScreen_SetupFillMode();
         OnScreen_DrawBevelBox(x, item->initial.rotation.y, (f32)x + width, item->initial.rotation.y + 2, 0, 0, 0xFF, 0xFF, 0xFF,
                       (u8)(bits = !((2147483648.0f) <= alpha) ? (s32)alpha : (bits = (s32)(alpha - (2147483648.0f))) | 0x80000000U));
@@ -153,7 +153,7 @@ void Encoded_DrawTextEntryCursor(void *menu, SetupScreenModel *item, void *third
  * reached. While cursor row 2 is selected, left moves the cursor down to no less than 0 and right up to no more than the text
  * length; a move restarts the blink.
  */
-s32 Encoded_UpdateTextEntryCursor(void *entry, NameSpinnerMenu *menu) {
+s32 Encoded_UpdateTextEntryCursor(void *entry, MenuBuildState *menu) {
     f32 t;
 
     t = g_encodedTextEntryState.timer + g_frameElapsedTime;
@@ -161,7 +161,7 @@ s32 Encoded_UpdateTextEntryCursor(void *entry, NameSpinnerMenu *menu) {
     if (t >= g_encodedTextCursorTiming[1]) {
         g_encodedTextEntryState.timer = t - g_encodedTextCursorTiming[1];
     }
-    if (menu->head.selected == 2) {
+    if (menu->selected == 2) {
         if (Control_IsLeftPressed(menu->input) != 0 && g_encodedTextEntryState.value > 0) {
             g_encodedTextEntryState.value--;
             g_encodedTextEntryState.timer = 0.0f;

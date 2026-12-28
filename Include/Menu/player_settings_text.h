@@ -35,35 +35,6 @@ typedef struct PlayerOptions {
 } PlayerOptions;
 extern struct PlayerOptions g_playerPartnerNameFallback;
 struct Player;
-/**
- * The head of a live menu block, up to the player the menu belongs to.
- * @behavior Menu callbacks MUST reach the menu entries and the owning player through this layout.
- */
-typedef struct MenuPlayerContext {
-    /** Index of the selected entry. @behavior Cursor code MUST keep it within the entry count. */
-    s16 selected;
-    /** Vertical offset of the menu. @behavior Drawing MUST add it to the entry positions. */
-    s16 y;
-    /** Menu kind. @behavior The menu builder MUST copy it from the definition. */
-    s16 kind;
-    /** Allocation handle of the block. @behavior Destroying the menu MUST release it. */
-    void **allocation;
-    /** First menu entry. @behavior Callbacks MUST index it within the entry count. */
-    struct MenuBuildEntry *entries;
-    /** Number of entries. @behavior Entry loops MUST stop at it. */
-    s32 count;
-    /** Definition the menu was built from. @behavior Callbacks MAY read it. */
-    struct MenuBuildDefinition *definition;
-    /** Dialog to return to, or null. @behavior The menu builder MUST set it. */
-    struct MenuBuildDefinition *returnDialog;
-    /** Owner of the menu. @behavior MUST be stored when the menu is created. */
-    union {
-        /** Player the menu belongs to. @behavior MUST be checked for null where a menu can open without a player. */
-        struct Player *player;
-        /** The same player as the profile mode label reads it. @behavior MUST alias player. */
-        struct OwnerCMenuProfileUpdateProfileModeLabel *modeOwner;
-    };
-} MenuPlayerContext;
 
 
 

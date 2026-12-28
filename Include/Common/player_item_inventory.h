@@ -34,8 +34,6 @@ struct ControllerPakDialogContext;
 
 struct MultiplayerAvailabilityItem;
 
-struct Shared_PakMenu;
-
 extern const f32 g_playerItemAlphaScale[2];
 extern const f32 g_playerItemDisabledAlphaScale;
 

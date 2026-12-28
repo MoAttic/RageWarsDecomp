@@ -35,7 +35,7 @@ struct MenuPointerEntry {
 
 typedef signed int ( *MenuChoiceEventHandler)(void *, signed int, signed int, signed int, signed int);
 
-struct NameSpinnerMenu;
+struct MenuBuildState;
 
 extern int g_persistedOptionUnlockFlags[];
 
@@ -62,5 +62,4 @@ typedef struct CheatCode CheatCode;
 
 extern void Preview_DrawMenuModelItem_Setupresults(char *);
 
-struct NameSpinnerMenu;
 #endif

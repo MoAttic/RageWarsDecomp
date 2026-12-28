@@ -9,7 +9,7 @@ extern int g_modelEditorApplyToAllRecords;
 #include "Menu/optioneditstate.h"
 #include "Multi/setup_setupnamespinner.h"
 struct Field;
-struct MenuStyle;
+struct MenuBuildState;
 
 
 struct PlayerOptionsEntry;
@@ -27,7 +27,7 @@ extern void Pak_EnterPlayerOptions(struct PlayerOptionsEntry *player);
 
 extern void Pak_RestoreControllerSetup(void);
 
-extern void Pak_RenderMenuEntryCallback(struct MenuStyle *menu, s8 *member);
+extern void Pak_RenderMenuEntryCallback(struct MenuBuildState *menu, s8 *member);
 extern char g_modelEditorApplyToAllDisabledText[];
 extern char g_modelEditorApplyToAllEnabledText[];
 extern char g_musicPreviewValueFormat_eu[];

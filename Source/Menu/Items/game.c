@@ -345,7 +345,7 @@ void Items_ResetScreenModeFadeCooldown(void) {
  * player or no record. Never null.
  * @behavior Reads only.
  */
-char *Items_GetPlayerSettingsText(MenuPlayerContext *actor) {
+char *Items_GetPlayerSettingsText(MenuBuildState *actor) {
     char *name = g_playerPartnerNameFallback.text;
 
     if (actor->player != 0 && actor->player->options != 0) {
@@ -415,7 +415,7 @@ s32 Items_SelectSceneMaskText(MenuBuildEntry *item) {
  * @behavior Left, right or A moves controlType between 0 and 1 with wrap. The record is the player's options, or
  * g_playerPartnerNameFallback when there is no player or record.
  */
-s32 Items_AdjustPlayerOptionControlType(void *first, MenuPlayerContext *holder) {
+s32 Items_AdjustPlayerOptionControlType(void *first, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
     if (holder->player != 0 && holder->player->options != 0) {
@@ -434,7 +434,7 @@ s32 Items_AdjustPlayerOptionControlType(void *first, MenuPlayerContext *holder) 
  * or record, and shows g_playerOptionControlTypeExpertText for 0 or g_playerOptionControlTypeArcadeText for 1.
  * Other values leave the text unchanged.
  */
-s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, MenuPlayerContext *holder) {
+s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
     if (holder->player != 0 && holder->player->options != 0) {
@@ -459,7 +459,7 @@ s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, MenuPlayerConte
  * @behavior Left, right or A moves controlSide between 0 and 1 with wrap. The record is the player's options, or
  * g_playerPartnerNameFallback when there is no player or record.
  */
-s32 Items_AdjustPlayerOptionControlSide(void *first, MenuPlayerContext *holder) {
+s32 Items_AdjustPlayerOptionControlSide(void *first, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
     if (holder->player != 0 && holder->player->options != 0) {
@@ -478,7 +478,7 @@ s32 Items_AdjustPlayerOptionControlSide(void *first, MenuPlayerContext *holder) 
  * or record, and shows g_playerOptionControlSideRightText for 0 or g_playerOptionControlSideLeftText for 1. Other
  * values leave the text unchanged.
  */
-s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, MenuPlayerContext *holder) {
+s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, MenuBuildState *holder) {
     s32 result = 0;
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
@@ -503,7 +503,7 @@ s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, MenuPl
  * @behavior Left, right or A moves lookSpring between 0 and 1 with wrap. The record is the player's options, or
  * g_playerPartnerNameFallback when there is no player or record.
  */
-s32 Items_AdjustPlayerOptionLookSpring(void *first, MenuPlayerContext *holder) {
+s32 Items_AdjustPlayerOptionLookSpring(void *first, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
     if (holder->player != 0 && holder->player->options != 0) {
@@ -522,7 +522,7 @@ s32 Items_AdjustPlayerOptionLookSpring(void *first, MenuPlayerContext *holder) {
  * or record, and shows g_playerOptionLookSpringOffText for 0 or g_playerOptionLookSpringOnText for 1. Other values
  * leave the text unchanged.
  */
-s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, MenuPlayerContext *holder) {
+s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
     if (holder->player != 0 && holder->player->options != 0) {
@@ -547,7 +547,7 @@ s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, MenuPlayerContex
  * @behavior Left, right or A moves autoAim between 0 and 1 with wrap. The record is the player's options, or
  * g_playerPartnerNameFallback when there is no player or record.
  */
-s32 Items_AdjustPlayerOptionAutoAim(void *first, MenuPlayerContext *holder) {
+s32 Items_AdjustPlayerOptionAutoAim(void *first, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
     if (holder->player != 0 && holder->player->options != 0) {
@@ -566,7 +566,7 @@ s32 Items_AdjustPlayerOptionAutoAim(void *first, MenuPlayerContext *holder) {
  * or record, and shows g_playerOptionAutoAimOffText for 0 or g_playerOptionAutoAimOnText for 1. Other values leave
  * the text unchanged.
  */
-s32 Items_SelectPlayerOptionAutoAimText(struct Field *field, MenuPlayerContext *holder) {
+s32 Items_SelectPlayerOptionAutoAimText(struct Field *field, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
     if (holder->player != 0 && holder->player->options != 0) {
@@ -752,7 +752,7 @@ s32 Items_AdjustPackedGameOption(void *first, void *second) {
  * @behavior Moves horizAnalog by 8 within 8 to 248 without wrap, in the player's options or in
  * g_playerPartnerNameFallback when there is no player or record.
  */
-s32 Items_AdjustPlayerOptionStickHorizontal(void *first, MenuPlayerContext *holder) {
+s32 Items_AdjustPlayerOptionStickHorizontal(void *first, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
     if (holder->player != 0 && holder->player->options != 0) {
@@ -773,7 +773,7 @@ s32 Items_AdjustPlayerOptionStickHorizontal(void *first, MenuPlayerContext *hold
  * @note The formatted number is written into the shared label text in place. Values 121 to 135 all show the normal
  * label.
  */
-s32 Items_FormatPlayerOptionStickHorizontalStep(struct Field *field, MenuPlayerContext *holder) {
+s32 Items_FormatPlayerOptionStickHorizontalStep(struct Field *field, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
     s32 step;
     char *text;
@@ -832,7 +832,7 @@ field->text[g_gameSettings.language]
  * @behavior Moves vertAnalog by 8 within 8 to 248 without wrap, in the player's options or in
  * g_playerPartnerNameFallback when there is no player or record.
  */
-s32 Items_AdjustPlayerOptionStickVertical(void *first, MenuPlayerContext *holder) {
+s32 Items_AdjustPlayerOptionStickVertical(void *first, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
     if (holder->player != 0 && holder->player->options != 0) {
@@ -853,7 +853,7 @@ s32 Items_AdjustPlayerOptionStickVertical(void *first, MenuPlayerContext *holder
  * @note The formatted number is written into the shared label text in place. Values 121 to 135 all show the normal
  * label.
  */
-s32 Items_FormatPlayerOptionStickVerticalStep(struct Field *field, MenuPlayerContext *holder) {
+s32 Items_FormatPlayerOptionStickVerticalStep(struct Field *field, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
     s32 step;
     char *text;
@@ -913,7 +913,7 @@ field->text[g_gameSettings.language]
  * player, g_playerPartnerNameFallback is read.
  * @hazard When there is a player, its options pointer is used without a null check.
  */
-s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, MenuPlayerContext *holder) {
+s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, MenuBuildState *holder) {
     s32 result = 0;
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
@@ -937,7 +937,7 @@ s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, MenuPlayerCo
  * g_playerPartnerNameFallback when there is no player.
  * @hazard When there is a player, its options pointer is used without a null check.
  */
-s32 Items_ToggleQuickWeaponSelect(void *entry, MenuPlayerContext *holder) {
+s32 Items_ToggleQuickWeaponSelect(void *entry, MenuBuildState *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
     if (holder->player != 0) {

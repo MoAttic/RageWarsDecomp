@@ -190,15 +190,15 @@ s32 CMenuProfile_HasRoundProgress(void) {
  * @behavior Clears m_FragTagMode, disables the pak on the controller's port, resets that controller's pak state,
  * sets its profile mode to 1 and clears the owner's playerStateDirty.
  */
-s32 CMenuProfile_ResetPlayerControllerProfile(s32 entry, PlayerProfileMenuContext *menu) {
+s32 CMenuProfile_ResetPlayerControllerProfile(s32 entry, MenuBuildState *menu) {
     ControllerProfile **slot;
 
     g_gameSettings.counters.m_FragTagMode = 0;
-    slot = &menu->widget;
+    slot = &menu->input;
     Control_DisableControllerPak((*slot)->port);
     Control_ResetControllerPak(*slot);
     Control_SetProfileMode(*slot, 1);
-    menu->owner->playerStateDirty = 0;
+    menu->player->playerStateDirty = 0;
     return 1;
 }
 
@@ -222,7 +222,7 @@ s32 CMenuProfile_HasSavedRoundProgress(void) {
 /**
  * Row callback that steps the menu selection stored in the player's profile from controller input.
  * @param menuItem Not used.
- * @param menuContext Menu (PlayerProfileMenuContext view) whose owner player and profile MUST be valid; also
+ * @param menuContext Menu whose player and profile MUST be valid; also
  * supplies the controller.
  * @return Always 0.
  * @behavior Left lowers and right or A raises the profile's menuSelection byte by 1, clamped to 0 to 10, and stores
@@ -233,7 +233,7 @@ s32 CMenuProfile_AdjustControllerSelection(void *menuItem, void *menuContext) {
     u8 *bytep;
     s32 result;
 
-    p = (void *)((PlayerProfileMenuContext *)menuContext)->owner;
+    p = (void *)((MenuBuildState *)menuContext)->player;
     bytep = &p->profile->menuSelection;
     result = Menu_AdjustValue(menuContext, *bytep, 1, 0, 10, 0);
     *bytep = (u8)result;
@@ -277,10 +277,10 @@ s32 CMenuProfile_HasDialogRoundProgress(void) {
  * @behavior Clears the player's alternate dialog flag, sets its character to 0 and opens g_playerMenuDialogTable on
  * the parent's message list.
  */
-s32 CMenuProfile_OpenPrimaryPlayerDialog(void *entry, PlayerDialogMenuContext *menuContext) {
+s32 CMenuProfile_OpenPrimaryPlayerDialog(void *entry, MenuBuildState *menuContext) {
     Obj1C *selectionPlayer;
 
-    selectionPlayer = menuContext->selectionPlayer;
+    selectionPlayer = (Obj1C *)menuContext->player;
     selectionPlayer->alternateDialogFlag = 0;
     selectionPlayer->player.profile->character = 0;
     Menu_OpenDialog((char *)&selectionPlayer->player.camera->messageList, g_playerMenuDialogTable, &selectionPlayer->player, selectionPlayer->player.controllerProfile, (void *)selectionPlayer->player.slot);
@@ -295,10 +295,10 @@ s32 CMenuProfile_OpenPrimaryPlayerDialog(void *entry, PlayerDialogMenuContext *m
  * @behavior Sets the player's alternate dialog flag, sets its character to 0 and opens g_playerMenuDialogTable on
  * the parent's message list.
  */
-s32 CMenuProfile_OpenAlternatePlayerDialog(void *entry, PlayerDialogMenuContext *menuContext) {
+s32 CMenuProfile_OpenAlternatePlayerDialog(void *entry, MenuBuildState *menuContext) {
     Obj1C *selectionPlayer;
 
-    selectionPlayer = menuContext->selectionPlayer;
+    selectionPlayer = (Obj1C *)menuContext->player;
     selectionPlayer->alternateDialogFlag = 1;
     selectionPlayer->player.profile->character = 0;
     Menu_OpenDialog((char *)&selectionPlayer->player.camera->messageList, g_playerMenuDialogTable, &selectionPlayer->player, selectionPlayer->player.controllerProfile, (void *)selectionPlayer->player.slot);
@@ -316,12 +316,12 @@ s32 CMenuProfile_OpenAlternatePlayerDialog(void *entry, PlayerDialogMenuContext 
  * @bug When right or A is pressed a second Menu_AdjustValue call is made but its result is discarded, so the
  * selection still moves by only one step.
  */
-s32 CMenuProfile_AdjustGameSpeedFactor(void *menuItem, struct GameSpeedMenuValue *obj)
+s32 CMenuProfile_AdjustGameSpeedFactor(void *menuItem, struct MenuBuildState *obj)
 {
     f32 scale;
 
     g_profileGameSpeedSelection = Menu_AdjustValue(obj, g_profileGameSpeedSelection, 1, 0, 15, 0);
-    if (((s32 (*)(s32))Control_IsRightPressed)(obj->controllerIndex) != 0 || Control_IsAButtonPressed(obj->controllerIndex) != 0) {
+    if (Control_IsRightPressed(obj->input) != 0 || Control_IsAButtonPressed(obj->input) != 0) {
         Menu_AdjustValue(obj, g_profileGameSpeedSelection, 1, 0, 15, 0);
     }
     scale = k_gameSpeedSelectionOffsets[g_profileGameSpeedSelection] + g_profileGameSpeedPreview.scale;
@@ -391,8 +391,8 @@ struct Field;
  * selection index 1 to 3 picks a choice label and any other index the default, and the quantity is formatted into
  * the last two characters of that shared text.
  */
-s32 CMenuProfile_FormatProfileQuantityLabel(struct Field *field, Shared_MenuHandle *holder) {
-    s32 value = holder->owner->profile5D8->quantity;
+s32 CMenuProfile_FormatProfileQuantityLabel(struct Field *field, MenuBuildState *holder) {
+    s32 value = holder->player->profile5D8->quantity;
     char *text;
 
     if (value == 0) {
@@ -400,7 +400,7 @@ s32 CMenuProfile_FormatProfileQuantityLabel(struct Field *field, Shared_MenuHand
     } else if (value == 10) {
         field->text = g_profileHandicapMaxLabels;
     } else {
-        switch (holder->selection->port) {
+        switch (holder->input->port) {
         case 0:
         default:
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -439,10 +439,10 @@ s32 CMenuProfile_FormatProfileQuantityLabel(struct Field *field, Shared_MenuHand
  * @return Always 0.
  * @behavior Steps controlMode with Menu_AdjustValue over 0 to 1 with wrapping and stores the result.
  */
-s32 CMenuProfile_ToggleProfileMode(void *menuItem, ProfileModeMenuContext *menuContext) {
+s32 CMenuProfile_ToggleProfileMode(void *menuItem, MenuBuildState *menuContext) {
     AiProfile *profileOptions;
 
-    profileOptions = menuContext->selectionPlayer->profile;
+    profileOptions = menuContext->player->profile;
     profileOptions->controlMode = Menu_AdjustValue(menuContext, profileOptions->controlMode, 1, 0, 1, 1);
     return 0;
 }
@@ -467,8 +467,8 @@ s32 CMenuProfile_OpenPrimaryProfileMenu(void *entry, void *menuOwner, void *menu
  * @return Always 0.
  * @behavior Sets widget->field from g_profileSelectionResources at that index.
  */
-s32 CMenuProfile_BindSelectedDebugField(Shared_DebugWidget *widget, Shared_MenuHandle *handle) {
-    widget->field = g_profileSelectionResources[handle->selection->port];
+s32 CMenuProfile_BindSelectedDebugField(Shared_DebugWidget *widget, MenuBuildState *handle) {
+    widget->field = g_profileSelectionResources[handle->input->port];
     return 0;
 }
 
@@ -493,8 +493,8 @@ s32 CMenuProfile_OpenSecondaryProfileMenu(void *entry, void *menuOwner, void *me
  * @behavior Sets modeLabel->resource to the mode zero label for mode 0 or g_profileMenuLabelWords for mode 1; other
  * modes leave it unchanged.
  */
-s32 CMenuProfile_UpdateProfileModeLabel(MenuBuildEntry *modeLabel, MenuPlayerContext *menu) {
-    switch (menu->modeOwner->record->mode) {
+s32 CMenuProfile_UpdateProfileModeLabel(MenuBuildEntry *modeLabel, MenuBuildState *menu) {
+    switch (((struct OwnerCMenuProfileUpdateProfileModeLabel *)menu->player)->record->mode) {
     case 0:
         modeLabel->resource = (s32)(&g_profileModeZeroLabel);
         break;
@@ -519,8 +519,8 @@ void CMenuProfile_EnableOwnerControllerPak(MenuBuildState *menuOwner) {
  * @param pakMenu Pak menu whose owner MUST be valid.
  * @behavior Enables the pak on the owner's controller port and clears g_pakPlayerMessagePending.
  */
-void CMenuProfile_EnableControllerPakAndClearState(struct Shared_PakMenu *pakMenu) {
-    Control_EnableControllerPak(pakMenu->owner->port);
+void CMenuProfile_EnableControllerPakAndClearState(struct MenuBuildState *pakMenu) {
+    Control_EnableControllerPak(pakMenu->input->port);
     g_pakPlayerMessagePending = 0;
 }
 
@@ -543,13 +543,13 @@ s32 CMenuProfile_HasProfileRoundProgress(void) {
  * @behavior Clears the pending player message flag, calls SoundElement_StopAudioExceptKey with key -1 and opens
  * g_pakProfileActionDialogResource on g_matchEndingTeamWheelClose.
  */
-s32 CMenuProfile_OpenTimedPlayerDialog(void *entry, Arg1Struct *menuContext) {
+s32 CMenuProfile_OpenTimedPlayerDialog(void *entry, MenuBuildState *menuContext) {
     struct Player *player;
 
     player = menuContext->player;
     Timer_ClearTimerFlag();
     ((s32 (*)(s32))SoundElement_StopAudioExceptKey)(-1);
-    Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakProfileActionDialogResource, player, menuContext->controller, 0);
+    Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakProfileActionDialogResource, player, menuContext->input, 0);
     return 1;
 }
 
@@ -573,7 +573,7 @@ s32 CMenuProfile_ProfileModeReturnZero(void) {
  * character preview menu. Otherwise it steps the player's character setting within 0 to 18 with wrapping, animates
  * the player and selects preview model kind 11.
  */
-s32 CMenuProfile_UpdatePlayerAnimationChoice(void *previewWidget, MenuCMenuProfileUpdatePlayerAnimationChoice *menu, void *menuContext) {
+s32 CMenuProfile_UpdatePlayerAnimationChoice(void *previewWidget, MenuBuildState *menu, void *menuContext) {
     Player *player = menu->player;
     struct AiProfile *settings = player->profile;
 
