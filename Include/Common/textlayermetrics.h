@@ -104,10 +104,6 @@ struct StyledMenuTextPanel {
 
 struct CMenu_t;
 struct TablePakUpdateDialogList;
-struct ParamsPakAllocateMenu;
-
-struct MenuTemplateParameters;
-
 struct CMenuFontInfo_t;
 
 struct MenuRules;
@@ -233,8 +229,6 @@ struct ObjectPakDrawMenuCharacter;
 struct CMenuFontInfo_t;
 typedef struct CMenuFontInfo_t CMenuFontInfo;
 
-
-struct MenuCreationParameters;
 
 struct MenuBuildEntry;
 

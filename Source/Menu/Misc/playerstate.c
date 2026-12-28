@@ -450,7 +450,7 @@ s32 CMenuProfile_ToggleProfileMode(void *menuItem, ProfileModeMenuContext *menuC
 /**
  * Menu handler that opens the primary profile menu.
  * @param entry Not used.
- * @param menuOwner Creation parameters (struct ParamsPakAllocateMenu *) for the new menu.
+ * @param menuOwner Parent menu (struct MenuBuildState *) of the new menu.
  * @param menuContext Message list that will own the new menu.
  * @return Always 1, even when allocation fails.
  * @behavior Calls Menu_AllocateMenu with g_profilePrimaryMenuResource.
@@ -475,7 +475,7 @@ s32 CMenuProfile_BindSelectedDebugField(Shared_DebugWidget *widget, Shared_MenuH
 /**
  * Menu handler that opens the secondary profile menu.
  * @param entry Not used.
- * @param menuOwner Creation parameters (struct ParamsPakAllocateMenu *) for the new menu.
+ * @param menuOwner Parent menu (struct MenuBuildState *) of the new menu.
  * @param menuContext Message list that will own the new menu.
  * @return Always 1, even when allocation fails.
  * @behavior Calls Menu_AllocateMenu with g_profileSecondaryMenuResource.

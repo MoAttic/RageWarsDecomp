@@ -5,7 +5,7 @@ struct Field;
 struct MenuBuildItem;
 struct LayeredText;
 int Menu_CountLineChars(struct LayeredText *item);
-struct MenuCreationParameters;
+struct MenuBuildState;
 struct MenuBuildEntry;
 struct MenuBuildEntry;
 struct StyledMenuTextPanel;
@@ -13,7 +13,7 @@ extern void Menu_DrawStyledMenuText(struct MenuBuildEntry *option, struct MenuBu
 extern void Menu_DrawLocalizedMenuItemText(struct Field *object, s32 second, s32 third, s32 fourth);
 extern struct PreviewWidget *Menu_SelectPreviewModel(struct MenuBuildEntry *widget,int selection,int kind);
 
-void *Menu_CreateMenuFromParameters(struct MessageList *owner, struct MenuCreationParameters *params);
+void *Menu_CreateMenuFromParameters(struct MessageList *owner, struct MenuBuildState *source);
 /**
  * A live menu entry whose text is chosen from a text slot.
  *

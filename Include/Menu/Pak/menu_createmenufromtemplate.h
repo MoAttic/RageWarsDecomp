@@ -10,9 +10,8 @@ extern float Menu_GetGlyphAdvance(int c, unsigned char next, float sx, float sy)
 extern char *Menu_GetObjectDetailData(struct MenuBuildEntry *object);
 struct MenuBuildState;
 s32 Menu_AdjustValue(struct MenuBuildState *menu,s32 value,s32 step,s32 minimum,s32 maximum,s32 wrap);
-struct ParamsPakAllocateMenu;
 struct MenuBuildDefinition;
-struct MenuBuildState *Menu_AllocateMenu(struct MessageList *owner, struct ParamsPakAllocateMenu *params, struct MenuBuildDefinition *list);
+struct MenuBuildState *Menu_AllocateMenu(struct MessageList *owner, struct MenuBuildState *source, struct MenuBuildDefinition *list);
 struct MenuBuildState *Menu_OpenDialog(void *parent, struct MenuBuildDefinition *list, struct Player *player, struct ControllerProfile *controller, void *extraArgument);
 s32 Menu_TryCreateMenu(void *first, void *second, void *third);
 

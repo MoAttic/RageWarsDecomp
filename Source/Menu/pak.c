@@ -1186,30 +1186,30 @@ const char g_menuText[5] =
 
 
 /**
- * Opens the dialog recorded in a parameter block, typically a menu's way back to its parent.
+ * Opens the dialog recorded in a menu, typically a menu's way back to its parent.
  * @param owner Message list that receives the menu; MUST NOT be null.
- * @param params Block with the dialog at offset 0x18 and player, input and extra argument after it; MUST NOT be
- * null.
+ * @param source Menu whose openMode holds the dialog and whose player, input and extra argument are passed on; MUST
+ * NOT be null.
  * @return The new menu, or null when the dialog is null or the allocation fails.
  * @behavior Allocates a cache block sized for the dialog's entries, builds the menu with the dialog value as
  * openMode, prepends it to the list and advances the list rotation modulo 4.
  */
-void *Menu_CreateMenuFromParameters(struct MessageList *owner, struct MenuCreationParameters *params) {
-    MenuBuildDefinition *list = params->list;
-    s32 a;
-    struct Player *b;
-    struct ControllerProfile *c;
-    void *d;
+void *Menu_CreateMenuFromParameters(struct MessageList *owner, MenuBuildState *source) {
+    MenuBuildDefinition *list = (MenuBuildDefinition *)source->openMode;
+    s32 openMode;
+    struct Player *player;
+    struct ControllerProfile *input;
+    void *extraArgument;
     s32 size;
     s32 i;
     struct CacheResourceNode *block;
     void *first;
 
     if (list != 0) {
-        a = list->value;
-        b = params->b;
-        c = params->c;
-        d = params->d;
+        openMode = list->value;
+        player = source->player;
+        input = source->input;
+        extraArgument = source->extraArgument;
         size = list->count * 40 + 472;
         for (i = 0; i < list->count; i++) {
             s32 extra = 0;
@@ -1224,7 +1224,7 @@ void *Menu_CreateMenuFromParameters(struct MessageList *owner, struct MenuCreati
         }
         first = block->data;
         if (first != 0) {
-            Menu_InitializeMenu(first, (void **)block, list, a, b, c, d, owner);
+            Menu_InitializeMenu(first, (void **)block, list, openMode, player, input, extraArgument, owner);
             List_PrependIntrusive(owner, first);
             if (++owner->rotation >= 4) {
                 owner->rotation = 0;
@@ -1463,10 +1463,10 @@ f32 Menu_MeasureLine(u8 *p, f32 sx, f32 sy) {
 /**
  * Activate callback that opens the dialog a menu has recorded and reports whether it did.
  * @param first Not read.
- * @param second Parameter block, normally the current menu.
+ * @param second Current menu, holding the recorded dialog.
  * @param third Message list that receives the new menu.
  * @return 1 when a menu was created (which closes the caller's menu), otherwise 0.
- * @behavior Calls Menu_CreateMenuFromParameters with the list and the block.
+ * @behavior Calls Menu_CreateMenuFromParameters with the list and the menu.
  */
 s32 Menu_TryCreateMenu(void *first, void *second, void *third) {
     return Menu_CreateMenuFromParameters(third, second) != 0;
@@ -1617,17 +1617,17 @@ MenuBuildState *Menu_OpenDialog(void *parent, MenuBuildDefinition *list, struct 
 /**
  * Creates a menu that inherits open mode, player, controller and extra argument from another menu.
  * @param owner Message list that receives the menu; MUST NOT be null.
- * @param params Block read at offsets 0x18 to 0x24 (normally the current menu); MUST NOT be null.
+ * @param source Menu whose open mode, player, input and extra argument are inherited; MUST NOT be null.
  * @param list Menu definition; MUST NOT be null.
  * @return The new menu, or null when the allocation fails.
  * @behavior Allocates a cache block sized for the entries, builds the menu, prepends it to the list and advances
  * the list rotation modulo 4.
  */
-MenuBuildState *Menu_CreateMenuFromTemplate(struct MessageList *owner, struct MenuTemplateParameters *params, MenuBuildDefinition *list) {
-    s32 a = params->a;
-    struct Player *b = params->b;
-    struct ControllerProfile *c = params->c;
-    void *d = params->d;
+MenuBuildState *Menu_CreateMenuFromTemplate(struct MessageList *owner, MenuBuildState *source, MenuBuildDefinition *list) {
+    s32 openMode = source->openMode;
+    struct Player *player = source->player;
+    struct ControllerProfile *input = source->input;
+    void *extraArgument = source->extraArgument;
     s32 size = list->count * sizeof(MenuBuildEntry) + sizeof(MenuBuildState);
     s32 i;
     struct CacheResourceNode *block;
@@ -1648,7 +1648,7 @@ MenuBuildState *Menu_CreateMenuFromTemplate(struct MessageList *owner, struct Me
     if (first == 0) {
         return 0;
     }
-    Menu_InitializeMenu(first, (void **)block, list, a, b, c, d, owner);
+    Menu_InitializeMenu(first, (void **)block, list, openMode, player, input, extraArgument, owner);
     List_PrependIntrusive(owner, first);
     if (++owner->rotation >= 4) {
         owner->rotation = 0;
@@ -1656,23 +1656,22 @@ MenuBuildState *Menu_CreateMenuFromTemplate(struct MessageList *owner, struct Me
     return first;
 }
 
-/* Allocates a block sized for the entries of a list through Cache_AllocateResource, builds it with Menu_InitializeMenu from four parameters, registers it with List_PrependIntrusive and advances the owner's rotating counter below four, returning the block or zero. Adapted from Menu_CreateMenuFromTemplate with the first parameter read from offset 0x14 instead of 0x18. */
+/* Allocates a block sized for the entries of a list through Cache_AllocateResource, builds it with Menu_InitializeMenu from four parameters, registers it with List_PrependIntrusive and advances the owner's rotating counter below four, returning the block or zero. Adapted from Menu_CreateMenuFromTemplate with the open mode taken from the source menu's definition. */
 
 /**
  * Creates a child menu that records the parent's definition as its open mode, so it can reopen the parent.
  * @param owner Message list that receives the menu; MUST NOT be null.
- * @param params Block read at offsets 0x14 (definition), 0x1C (player), 0x20 (input) and 0x24 (extra argument),
- * normally the parent menu.
+ * @param source Parent menu, whose definition, player, input and extra argument are read; MUST NOT be null.
  * @param list Menu definition; MUST NOT be null.
  * @return The new menu, or null when the allocation fails.
  * @behavior Allocates a cache block sized for the entries, builds the menu, prepends it to the list and advances
  * the list rotation modulo 4.
  */
-MenuBuildState *Menu_AllocateMenu(struct MessageList *owner, struct ParamsPakAllocateMenu *params, MenuBuildDefinition *list) {
-    s32 a = params->a;
-    struct Player *b = params->b;
-    struct ControllerProfile *c = params->c;
-    void *d = params->d;
+MenuBuildState *Menu_AllocateMenu(struct MessageList *owner, MenuBuildState *source, MenuBuildDefinition *list) {
+    s32 openMode = (s32)source->definition;
+    struct Player *player = source->player;
+    struct ControllerProfile *input = source->input;
+    void *extraArgument = source->extraArgument;
     s32 size = list->count * sizeof(MenuBuildEntry) + sizeof(MenuBuildState);
     s32 i;
     struct CacheResourceNode *block;
@@ -1693,7 +1692,7 @@ MenuBuildState *Menu_AllocateMenu(struct MessageList *owner, struct ParamsPakAll
     if (first == 0) {
         return 0;
     }
-    Menu_InitializeMenu(first, (void **)block, list, a, b, c, d, owner);
+    Menu_InitializeMenu(first, (void **)block, list, openMode, player, input, extraArgument, owner);
     List_PrependIntrusive(owner, first);
     if (++owner->rotation >= 4) {
         owner->rotation = 0;

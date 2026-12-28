@@ -12,8 +12,6 @@
 #include "Engine/Audio/T2soundelement/sound_context_control.h"
 #include "Engine/Audio/T2SoundElement.h"
 
-struct ParamsPakAllocateMenu;
-
 void Timer_ClearTimerFlag(void);
 
 #include "Common/game_session.h"
@@ -165,7 +163,6 @@ s32 Initial_RequestTransitionWithPakDisabled(void *owner, MenuBuildState *dialog
    the second and the resource g_localPlayerSetupMenuResource, and returns one. */
 
 
-struct ParamsPakAllocateMenu;
 
 /* Calls Menu_AllocateMenu with the third argument, the second argument and the resource g_initialDialogBottomRowResource,
    and returns one. */

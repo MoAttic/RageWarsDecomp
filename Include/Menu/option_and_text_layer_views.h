@@ -68,42 +68,6 @@ struct TextLayerMetrics {
 };
 typedef struct TextLayerMetrics TextLayerMetrics;
 /**
- * A live menu as the source of the four words of a child menu.
- * @behavior Passes the parent definition, player, controller and extra word to a new menu.
- */
-struct ParamsPakAllocateMenu {
-    /** Cursor, placement and entries of the menu block. @behavior MUST stay the first member. */
-    MenuBlockHead head;
-    /** Definition of the parent, as a word. @behavior MUST become the open mode of the child. */
-    s32 a;
-    /** How the parent opened. @behavior The child MUST NOT copy it. */
-    s32 openMode;
-    /** Player of the new menu. @behavior MUST be stored on it. */
-    struct Player *b;
-    /** Controller of the new menu. @behavior MUST be stored on it. */
-    struct ControllerProfile *c;
-    /** Extra word of the new menu. @behavior MUST be stored on it. */
-    void *d;
-};
-/**
- * A live menu as the source of a menu built from a template.
- * @behavior Passes the open mode, player, controller and extra word to a new menu.
- */
-struct MenuTemplateParameters {
-    /** Cursor, placement and entries of the menu block. @behavior MUST stay the first member. */
-    MenuBlockHead head;
-    /** Definition the menu was built from. @behavior Handlers MAY read it. */
-    struct MenuBuildDefinition *definition;
-    /** Open mode of the source menu. @behavior MUST become the open mode of the new menu. */
-    s32 a;
-    /** Player of the new menu. @behavior MUST be stored on it. */
-    struct Player *b;
-    /** Controller of the new menu. @behavior MUST be stored on it. */
-    struct ControllerProfile *c;
-    /** Extra word of the new menu. @behavior MUST be stored on it. */
-    void *d;
-};
-/**
  * Font settings of a menu text style, with its kind, cell size, scale, shadow offset and six colour entries.
  * @behavior Tells the menu text drawing which font kind, size and colours a style uses.
  */
@@ -173,24 +137,6 @@ struct ObjectPakDrawMenuCharacter {
     u8 resourceMiddle;
     /** Low byte of the resource word. @behavior It MUST be drawn as one character. */
     u8 character;
-};
-/**
- * A live menu as the source of a menu made from a dialog.
- * @behavior Passes the dialog, player, controller and extra word that a menu is created from.
- */
-struct MenuCreationParameters {
-    /** Cursor, placement and entries of the menu block. @behavior MUST stay the first member. */
-    MenuBlockHead head;
-    /** Definition the menu was built from. @behavior Handlers MAY read it. */
-    struct MenuBuildDefinition *definition;
-    /** Dialog the new menu is built from. @behavior A null dialog MUST create nothing. */
-    struct MenuBuildDefinition *list;
-    /** Player of the new menu. @behavior MUST be stored on it. */
-    struct Player *b;
-    /** Controller of the new menu. @behavior MUST be stored on it. */
-    struct ControllerProfile *c;
-    /** Extra word of the new menu. @behavior MUST be stored on it. */
-    void *d;
 };
 typedef struct TextBoundsData TextBoundsData;
 /**

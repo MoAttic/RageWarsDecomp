@@ -112,7 +112,7 @@ struct SoundVoicePool;
 /**
  * Ends the audio pause state, then either creates the pending menu or restores the saved controller setup.
  * @param first Not used by the menu creation it is forwarded to.
- * @param second Creation parameters (struct MenuCreationParameters *) for the new menu; read only when
+ * @param second Menu (struct MenuBuildState *) whose recorded dialog is opened; read only when
  * g_controllerReturnPending is nonzero.
  * @param third Message list (struct MessageList *) that will own the new menu; read only when
  * g_controllerReturnPending is nonzero.
