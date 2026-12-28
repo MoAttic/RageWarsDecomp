@@ -485,7 +485,7 @@ void Weapon_UpdateTriggerReleaseState(void *actor, void *attack) {
         state->controllerTimer = 0;
     } else if ((state->selectedAction == 12) &&
                ((state->inputFlags & 0x4000) != 0)) {
-        Player_ReleasePlayerParticleEmitters((s32)state);
+        Player_ReleasePlayerParticleEmitters(state);
     }
 }
 

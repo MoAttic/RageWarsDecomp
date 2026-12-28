@@ -762,7 +762,7 @@ Parameters:
 ### Particle_SpawnEffectGroup
 
 ```c
-s32 Particle_SpawnEffectGroup(EffectSystem *sys, void *source, void *owner, s32 *refCount, s32 followTarget, s32 kind, CVector3 inheritedVelocity, CQuatern rotation, CVector3 pos, CVector3 *aim, s32 requestedMode, s32 spawnFlags);
+s32 Particle_SpawnEffectGroup(EffectSystem *sys, void *source, void *owner, s32 *refCount, struct LevelActor *followTarget, s32 kind, CVector3 inheritedVelocity, CQuatern rotation, CVector3 pos, CVector3 *aim, s32 requestedMode, s32 spawnFlags);
 ```
 
 Original bug: With an aim point and spawn mode -8 the velocity uses a direction that this particle never set.
@@ -862,7 +862,7 @@ Parameters:
 ### Particle_ReleaseOwnerEmitters
 
 ```c
-void Particle_ReleaseOwnerEmitters(EffectSystem *world, s32 owner);
+void Particle_ReleaseOwnerEmitters(EffectSystem *world, void *owner);
 ```
 
 Makes all of an owner's placed type 1054 particles go off.
@@ -1004,7 +1004,7 @@ Returns: The particle address, or 0 when that spawn created none. A spawn skippe
 ### Particle_ReleaseOwnerListOneEffects
 
 ```c
-void Particle_ReleaseOwnerListOneEffects(struct EffectSystem *effectSystem, s32 ownerAddress);
+void Particle_ReleaseOwnerListOneEffects(struct EffectSystem *effectSystem, void *ownerAddress);
 ```
 
 Releases an owner's list 1 effects.
@@ -1021,7 +1021,7 @@ Parameters:
 ### Particle_CountOwnerListOneEffects
 
 ```c
-s32 Particle_CountOwnerListOneEffects(struct EffectSystem *effectSystem, s32 ownerAddress);
+s32 Particle_CountOwnerListOneEffects(struct EffectSystem *effectSystem, void *ownerAddress);
 ```
 
 Counts an owner's list 1 effects.
@@ -1040,7 +1040,7 @@ Returns: The number of effects found.
 ### Particle_ReleaseOwnerListTwoEffects
 
 ```c
-void Particle_ReleaseOwnerListTwoEffects(struct EffectSystem *effectSystem, s32 ownerAddress);
+void Particle_ReleaseOwnerListTwoEffects(struct EffectSystem *effectSystem, void *ownerAddress);
 ```
 
 Releases an owner's list 2 effects.
@@ -1057,20 +1057,20 @@ Parameters:
 ### Particle_GetEffectResource
 
 ```c
-int Particle_GetEffectResource(void *particle);
+void *Particle_GetEffectResource(void *particle);
 ```
 
 Returns the owner of an effect particle.
 
 Behavior:
 
-- Returns the owner word of the particle.
+- Returns the owner of the particle.
 
 Parameters:
 
 - `particle`: Effect particle.
 
-Returns: The owner address.
+Returns: The owner, or null.
 
 ### Particle_GetRenderLayer
 
@@ -1529,7 +1529,7 @@ Parameters:
 ### Particle_FindOwnerEntry
 
 ```c
-void *Particle_FindOwnerEntry(EffectSystem *effectSystem, s32 ownerId, Shared_ParticleDesc *effectEntry);
+void *Particle_FindOwnerEntry(EffectSystem *effectSystem, void *ownerId, Shared_ParticleDesc *effectEntry);
 ```
 
 Original bug: The body has a null-description branch, but the description is dereferenced before it.
@@ -1801,7 +1801,7 @@ Parameters:
 ### Particle_AverageOwnerEffectPositions
 
 ```c
-void Particle_AverageOwnerEffectPositions(EffectSystem *effectSystem, s32 ownerId, CVector3 *averagePositionOut);
+void Particle_AverageOwnerEffectPositions(EffectSystem *effectSystem, void *ownerId, CVector3 *averagePositionOut);
 ```
 
 Averages the positions of an owner's active list 1 effects.

@@ -358,7 +358,7 @@ Parameters:
 ### Fx_DetachEffectOwner
 
 ```c
-void Fx_DetachEffectOwner(RibbonWorld *owner, int object);
+void Fx_DetachEffectOwner(RibbonWorld *owner, void *object);
 ```
 
 Detaches every ribbon of an owner.
@@ -479,7 +479,7 @@ Parameters:
 ### Fx_SpawnImpactMark
 
 ```c
-ProjectedMark *Fx_SpawnImpactMark(RibbonWorld *scene, CVector3 position, CVector3 normal, s32 surface, s32 owner);
+ProjectedMark *Fx_SpawnImpactMark(RibbonWorld *scene, CVector3 position, CVector3 normal, s32 surface, void *owner);
 ```
 
 Places an impact mark on a surface cell.
@@ -501,7 +501,7 @@ Returns: The mark, or 0 when the frame's mark limit was already used.
 ### Fx_RecycleOwnerParticles
 
 ```c
-void Fx_RecycleOwnerParticles(RibbonWorld *particlePool, s32 ownerId);
+void Fx_RecycleOwnerParticles(RibbonWorld *particlePool, void *ownerId);
 ```
 
 Frees every projected mark of an owner.

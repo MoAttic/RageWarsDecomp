@@ -173,7 +173,7 @@ Parameters:
 ### MovingAI_SpawnConfiguredSceneEffect
 
 ```c
-void MovingAI_SpawnConfiguredSceneEffect(LevelActor *actor, ActorMotionState *spawnState, Triple spawnPosition, Triple spawnColor, struct Node75 *spawnOwner, s32 spawnId, s32 spawnCount);
+void MovingAI_SpawnConfiguredSceneEffect(LevelActor *actor, ActorMotionState *spawnState, Triple spawnPosition, Triple spawnColor, struct Node75 *spawnOwner, s32 spawnId, struct ActorDefinitionHeader *definition);
 ```
 
 Spawns one scene effect for a spawner and charges it against the spawner's budget.
@@ -190,7 +190,7 @@ Parameters:
 - `spawnColor`: Color (velocity) vector of the effect.
 - `spawnOwner`: Owner word of the effect.
 - `spawnId`: Effect model id.
-- `spawnCount`: Value passed as the count argument; 0 spawns nothing.
+- `definition`: Actor definition of the effect; null spawns nothing.
 
 ### MovingAI_SpawnSceneEffectAtPosition
 

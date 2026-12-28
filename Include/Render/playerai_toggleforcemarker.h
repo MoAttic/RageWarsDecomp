@@ -1,7 +1,7 @@
 #ifndef RENDER_PLAYERAI_TOGGLEFORCEMARKER_H
 #define RENDER_PLAYERAI_TOGGLEFORCEMARKER_H
 #include "Weapons/weapon_switch_actions.h"
-extern void Player_ReleasePlayerParticleEmitters(s32);
+extern void Player_ReleasePlayerParticleEmitters(void *);
 
 void Player_GetPlayerViewTranslation(void *player, f32 *origin);
 struct CVector3_t;

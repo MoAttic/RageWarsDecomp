@@ -34,21 +34,21 @@ Returns: The effect, or null when none may be used.
 ### spawn_effect
 
 ```c
-static inline SceneEffect *spawn_effect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, struct Node75 *owner, CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
+static inline SceneEffect *spawn_effect(struct CAnimPool *scene, s32 id, s32 variant, struct ActorDefinitionHeader *definition, struct Node75 *owner, CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
 ```
 
 Spawns a scene effect from explicit values for the animation object path.
 
 Behavior:
 
-- Returns null when g_screenImageResourcesEnabled is 0, count is 0 or the id cannot be resolved. A variant of -1 or 0 becomes the id's model id. Takes a pool node, initialises it as an actor and runs its type update.
+- Returns null when g_screenImageResourcesEnabled is 0, definition is null or the id cannot be resolved. A variant of -1 or 0 becomes the id's model id. Takes a pool node, initialises it as an actor and runs its type update.
 
 Parameters:
 
 - `scene`: Effect pool.
 - `id`: Model index, or -1 to find it by the variant.
 - `variant`: Model id.
-- `count`: Number of effects asked for. Zero spawns nothing.
+- `definition`: Actor definition of the effect. Null spawns nothing.
 - `owner`: Owner of the effect.
 - `position`: World position.
 - `scale`: Size of the effect.
@@ -68,7 +68,7 @@ Spawns the effect of an animation object variant.
 
 Behavior:
 
-- Resolves the variant's effect id and requests its pack directory entry and first record. Takes the effect count from the record, scales the color vector by the record's packed float factor, and spawns the effect. Both requested resources are unlocked afterwards.
+- Resolves the variant's effect id and requests its pack directory entry and first record. Takes the actor definition from the record, scales the color vector by the record's packed float factor, and spawns the effect. Both requested resources are unlocked afterwards.
 
 Parameters:
 
@@ -105,21 +105,21 @@ Returns: The effect, or null when none may be used.
 ### spawn_effect_animpool_spawndescribedsceneeffect
 
 ```c
-static inline SceneEffect *spawn_effect_animpool_spawndescribedsceneeffect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, struct Node75 *owner,CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
+static inline SceneEffect *spawn_effect_animpool_spawndescribedsceneeffect(struct CAnimPool *scene, s32 id, s32 variant, struct ActorDefinitionHeader *definition, struct Node75 *owner,CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
 ```
 
 Spawns a scene effect for a description record.
 
 Behavior:
 
-- Returns null when g_screenImageResourcesEnabled is 0, count is 0 or the id cannot be resolved. A variant of -1 or 0 becomes the id's model id. Takes a pool node, initialises it as an actor and runs its type update.
+- Returns null when g_screenImageResourcesEnabled is 0, definition is null or the id cannot be resolved. A variant of -1 or 0 becomes the id's model id. Takes a pool node, initialises it as an actor and runs its type update.
 
 Parameters:
 
 - `scene`: Effect pool.
 - `id`: Model index, or -1 to find it by the variant.
 - `variant`: Model id.
-- `count`: Number of effects asked for. Zero spawns nothing.
+- `definition`: Actor definition of the effect. Null spawns nothing.
 - `owner`: Owner of the effect.
 - `position`: World position.
 - `scale`: Size of the effect.
@@ -139,14 +139,14 @@ Spawns the effect a description record asks for.
 
 Behavior:
 
-- Spawns the effect as Animpool_SpawnSceneEffect does, taking the id, variant, count, owner, position, scale, direction and color from the description and attaching no counted reference.
+- Spawns the effect as Animpool_SpawnSceneEffect does, taking the id, variant, definition, owner, position, scale, direction and color from the description and attaching no counted reference.
 
 Parameters:
 
 - `scene`: Animation pool.
 - `desc`: Effect description record; only read.
 
-Returns: The effect, or 0 when resources are off, the count is 0, the id is unresolved or no node is free.
+Returns: The effect, or 0 when resources are off, the definition is null, the id is unresolved or no node is free.
 
 ### Animpool_ReleaseSceneEffect
 
@@ -209,21 +209,21 @@ Returns: 1 when they overlap, otherwise 0.
 ### Animpool_SpawnSceneEffect
 
 ```c
-SceneEffect *Animpool_SpawnSceneEffect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, struct Node75 *owner,CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
+SceneEffect *Animpool_SpawnSceneEffect(struct CAnimPool *scene, s32 id, s32 variant, struct ActorDefinitionHeader *definition, struct Node75 *owner,CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
 ```
 
 Spawns an effect in a scene.
 
 Behavior:
 
-- Returns 0 when screen image resources are off or the count is 0. A missing effect id is resolved from the variant, and a default variant from the id. It takes a node from the free list, always when visibility is on and otherwise while fewer than three effects are active, then initialises it as an actor with the given vectors and starts it.
+- Returns 0 when screen image resources are off or the definition is null. A missing effect id is resolved from the variant, and a default variant from the id. It takes a node from the free list, always when visibility is on and otherwise while fewer than three effects are active, then initialises it as an actor with the given vectors and starts it.
 
 Parameters:
 
 - `scene`: Animation pool.
 - `id`: Effect model index, or -1 to resolve it from the variant.
 - `variant`: Model variant, or -1 or 0 to take the default of the id.
-- `count`: Number of effect instances, 0 spawns nothing.
+- `definition`: Actor definition of the effect, null spawns nothing.
 - `owner`: Owner of the effect.
 - `position`: Spawn position.
 - `scale`: Effect scale.
@@ -236,7 +236,7 @@ Returns: The effect, or 0.
 ### Animpool_UpdateSceneEffects
 
 ```c
-void Animpool_UpdateSceneEffects(struct CAnimPool *scene, s32 world);
+void Animpool_UpdateSceneEffects(struct CAnimPool *scene, struct Shared_World *world);
 ```
 
 Culls the active scene effects against the camera volume.
@@ -248,14 +248,14 @@ Behavior:
 Parameters:
 
 - `scene`: Animation pool holding the used list.
-- `world`: Address of the world that receives the registered effects.
+- `world`: World that receives the registered effects.
 
 Note: A culled effect keeps its ref pointer until the node is taken again.
 
 ### Animpool_AcquireSceneEffect
 
 ```c
-void *Animpool_AcquireSceneEffect(s32 effectPool, s32 *referenceCount);
+void *Animpool_AcquireSceneEffect(struct CAnimPool *pool, s32 *referenceCount);
 ```
 
 Takes a scene effect node from a pool without initialising it.
@@ -266,7 +266,7 @@ Behavior:
 
 Parameters:
 
-- `effectPool`: Address of the animation pool.
+- `pool`: Animation pool.
 - `referenceCount`: Counted reference to attach, or 0.
 
 Returns: The effect, or 0 when none is available.

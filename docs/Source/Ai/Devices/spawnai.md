@@ -237,7 +237,7 @@ Parameters:
 - `position`: Spawn position.
 - `velocity`: Passed as the effect's color vector.
 - `type`: Effect model id.
-- `entry`: Actor definition pointer, passed as the count argument.
+- `entry`: Actor definition of the effect.
 - `world`: Passed as the effect owner word.
 
 ### spawnGroup

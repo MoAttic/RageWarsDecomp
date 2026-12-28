@@ -4745,9 +4745,9 @@ int Playerai_IsAlternateFireHeld(struct Player *object) {
 /**
  * Ends the particle emitters that belong to an actor.
  * @behavior Calls Particle_ReleaseOwnerEmitters on g_actorParticleEffectSystem.
- * @param actor Address of the owning actor.
+ * @param actor Owning actor.
  */
-void Player_ReleasePlayerParticleEmitters(s32 actor) {
+void Player_ReleasePlayerParticleEmitters(void *actor) {
     Particle_ReleaseOwnerEmitters(&g_actorParticleEffectSystem[0], actor);
 }
 
