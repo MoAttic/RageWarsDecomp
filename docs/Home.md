@@ -141,7 +141,7 @@
   - [match_settings](Include/Common/match_settings.md): 3 types, 0 functions
   - [material_tree](Include/Common/material_tree.md): 3 types, 0 functions
   - [memory_stream_buffer](Include/Common/memory_stream_buffer.md): 1 type, 0 functions
-  - [menu_match_globals](Include/Common/menu_match_globals.md): 2 types, 0 functions
+  - [menu_match_globals](Include/Common/menu_match_globals.md): 1 type, 0 functions
   - [menu_model_preview](Include/Common/menu_model_preview.md): 3 types, 0 functions
   - [menu_options_and_results](Include/Common/menu_options_and_results.md): 3 types, 0 functions
   - [menu_screen_elements](Include/Common/menu_screen_elements.md): 6 types, 0 functions
@@ -200,13 +200,13 @@
   - [round_state_variants](Include/Common/round_state_variants.md): 0 types, 8 functions
   - [route_chase_records](Include/Common/route_chase_records.md): 2 types, 0 functions
   - [route_cursor](Include/Common/route_cursor.md): 1 type, 0 functions
-  - [runtime_declarations](Include/Common/runtime_declarations.md): 60 types, 0 functions
+  - [runtime_declarations](Include/Common/runtime_declarations.md): 58 types, 0 functions
   - [scene_switch](Include/Common/scene_switch.md): 4 types, 0 functions
   - [selectionscreenstate](Include/Common/selectionscreenstate.md): 6 types, 0 functions
   - [self](Include/Common/self.md): 5 types, 0 functions
-  - [session_state](Include/Common/session_state.md): 4 types, 0 functions
+  - [session_state](Include/Common/session_state.md): 2 types, 0 functions
   - [shared_debugfield](Include/Common/shared_debugfield.md): 2 types, 0 functions
-  - [shared_gameslot](Include/Common/shared_gameslot.md): 3 types, 0 functions
+  - [shared_gameslot](Include/Common/shared_gameslot.md): 2 types, 0 functions
   - [shared_optionsscreen](Include/Common/shared_optionsscreen.md): 4 types, 0 functions
   - [shared_particleinstance](Include/Common/shared_particleinstance.md): 15 types, 0 functions
   - [shared_scratch](Include/Common/shared_scratch.md): 1 type, 0 functions
@@ -294,7 +294,6 @@
   - [us_screen_message_data](Include/Fx/us_screen_message_data.md): 1 type, 0 functions
 - Game
   - [attack_selectweightedattackbehavior](Include/Game/attack_selectweightedattackbehavior.md): 1 type, 0 functions
-  - [player_rules](Include/Game/player_rules.md): 1 type, 0 functions
   - [soundinfo](Include/Game/soundinfo.md): 9 types, 0 functions
   - [weaponselect](Include/Game/weaponselect.md): 1 type, 0 functions
 - Gfx
@@ -335,7 +334,7 @@
     - [definition_data](Include/Menu/Build/definition_data.md): 3 types, 0 functions
     - [earlier_menu](Include/Menu/Build/earlier_menu.md): 4 types, 0 functions
   - Items
-    - [game_and_player_options](Include/Menu/Items/game_and_player_options.md): 2 types, 1 function
+    - [game_and_player_options](Include/Menu/Items/game_and_player_options.md): 0 types, 1 function
     - Batch
       - [batch_symbols](Include/Menu/Items/Batch/batch_symbols.md): 1 type, 0 functions
   - Misc
@@ -369,7 +368,6 @@
   - [player_controller_reset_views](Include/Render/player_controller_reset_views.md): 3 types, 0 functions
   - [rangenode](Include/Render/rangenode.md): 5 types, 0 functions
   - [resident_texture_menu_views](Include/Render/resident_texture_menu_views.md): 6 types, 0 functions
-  - [sequence_prompt_state_views](Include/Render/sequence_prompt_state_views.md): 1 type, 0 functions
   - [shared_reactioninteraction](Include/Render/shared_reactioninteraction.md): 1 type, 0 functions
   - [weapon_initializechargeandstartupcues_data](Include/Render/weapon_initializechargeandstartupcues_data.md): 1 type, 0 functions
 - Resmgr
@@ -433,7 +431,7 @@
   - [nav](Source/Ai/nav.md): 0 types, 76 functions
   - [player](Source/Ai/player.md): 2 types, 204 functions
   - [player_updateplayercamera](Source/Ai/player_updateplayercamera.md): 4 types, 17 functions
-  - [playerai](Source/Ai/playerai.md): 1 type, 37 functions
+  - [playerai](Source/Ai/playerai.md): 1 type, 38 functions
   - [weapon](Source/Ai/weapon.md): 0 types, 37 functions
   - [weaponai](Source/Ai/weaponai.md): 0 types, 40 functions
   - [weaponshake](Source/Ai/weaponshake.md): 0 types, 1 function

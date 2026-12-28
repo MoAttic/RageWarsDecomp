@@ -44,7 +44,7 @@ Shows the enabled or disabled label of a weapon toggle row (German build).
 
 Behavior:
 
-- Reads g_gameSettings.menuToggles[0..6] for rows 2 to 8 and menuToggles[8] for row 9 (other rows act as row 2) and points the row text at that weapon's enabled or disabled label.
+- Reads g_gameSettings.multiWeapon[1..7] for rows 2 to 8 and multiWeapon[9] for row 9 (other rows act as row 2) and points the row text at that weapon's enabled or disabled label.
 
 Parameters:
 

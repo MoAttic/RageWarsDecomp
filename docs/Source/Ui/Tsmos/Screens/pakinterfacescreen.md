@@ -783,7 +783,7 @@ Points a weapon toggle row at the enabled or disabled text that matches its sett
 
 Behavior:
 
-- Row values 2 to 8 use menuToggles 0 to 6 (charge dart rifle, firestorm, assault rifle, plasma rifle, cerebral bore, grenade launcher, scorpion launcher) and 9 uses menuToggles 8 (torpedo launcher). Any other value is treated as 2. Writes textRow->text.
+- Row values 2 to 8 use multiWeapon 1 to 7 (charge dart rifle, firestorm, assault rifle, plasma rifle, cerebral bore, grenade launcher, scorpion launcher) and 9 uses multiWeapon 9 (torpedo launcher). Any other value is treated as 2. Writes textRow->text.
 
 Parameters:
 

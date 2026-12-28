@@ -8,18 +8,6 @@ Source: `Include/Common/menu_match_globals.h`
 
 ## Data
 
-### struct MatchModes
-
-```c
-struct MatchModes
-```
-
-No docblock yet.
-
-Behavior:
-
-- Match game-mode switches for tag, capture the flag and remote session, which the reaction messages use to pick their text.
-
 ### struct MenuMatchGlobals
 
 ```c
@@ -30,7 +18,7 @@ No docblock yet.
 
 Behavior:
 
-- Resident root of the frontend match state, with the camera list, fallback camera, menu settings, status words and match modes.
+- Resident root of the frontend match state, with the camera list, fallback camera, menu settings, status words and match counters.
 
 ## Functions
 

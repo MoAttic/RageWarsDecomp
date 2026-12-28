@@ -8,36 +8,14 @@ Source: `Include/Menu/Items/game_and_player_options.h`
 
 ## Data
 
-### struct CPlayerOptions
-
-```c
-struct CPlayerOptions
-```
-
-The SN debug records name the options record g_gameSettings COptions_t and its 0x96-byte player records CPlayerOptions_t; these are views of them with the debug member names and types.
-
-Behavior:
-
-- Holds one player's saved options, kill and death statistics, controls, character, bot settings and name, which the options screens edit and matches read.
-
-### struct COptions
-
-```c
-struct COptions
-```
-
-The saved game options record with its cheat flags, difficulty, display, audio and control settings and its player records.
-
-Behavior:
-
-- Holds every option the player can change, which the options screens edit and the game reads when it starts a match.
+None.
 
 ## Functions
 
 ### PlayerOptions_Reset
 
 ```c
-static __inline__ void PlayerOptions_Reset(struct CPlayerOptions *player, s8 controller);
+static __inline__ void PlayerOptions_Reset(Shared_PlayerSettingsRecord *player, s8 controller);
 ```
 
 Resets a player's options to defaults: controls back to their default values, the controller index kept, and the default name set.

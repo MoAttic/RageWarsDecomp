@@ -29,5 +29,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [menu_match_globals](menu_match_globals.md), [shared_gameslot](shared_gameslot.md), [geometry](../../Source/Engine/geometry.md)
+- Used By: [frag_tag_scores](frag_tag_scores.md), [menu_match_globals](menu_match_globals.md), [shared_gameslot](shared_gameslot.md), [resident_texture_menu_views](../Render/resident_texture_menu_views.md), [geometry](../../Source/Engine/geometry.md)
 - Related Blobs: none

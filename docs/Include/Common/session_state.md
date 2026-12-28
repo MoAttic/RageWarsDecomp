@@ -20,30 +20,6 @@ Behavior:
 
 - Head of the on-screen menu list, with its link offsets, live node count and list rotation.
 
-### struct Settings580
-
-```c
-struct Settings580
-```
-
-The option bytes and eight player roster at the start of the game settings record.
-
-Behavior:
-
-- Session settings block that holds the trial kind, an allowed flag and a roster of eight player entries.
-
-### struct GameRules
-
-```c
-struct GameRules
-```
-
-The match clock, limits, scores and frag tag and capture the flag state, laid out as CGameStatus.
-
-Behavior:
-
-- Rules and running match state inside the owning GameSession, including time and score limits, team points, rounds and the human won flag.
-
 ### struct GameSessionState
 
 ```c
@@ -64,6 +40,6 @@ None.
 
 ## Related
 
-- Uses: [gameplay_settings](gameplay_settings.md), [types](../types.md)
-- Used By: [game_session](game_session.md), [gameplay_camera](gameplay_camera.md), [runtime_declarations](runtime_declarations.md), [shared_optionsscreen](shared_optionsscreen.md), [textlayermetrics](textlayermetrics.md), [player_rules](../Game/player_rules.md), [spawnai](../../Source/Ai/Devices/spawnai.md), [nav](../../Source/Ai/nav.md)
+- Uses: [shared_gameslot](shared_gameslot.md), [types](../types.md)
+- Used By: [game_session](game_session.md), [gameplay_camera](gameplay_camera.md), [runtime_declarations](runtime_declarations.md), [shared_optionsscreen](shared_optionsscreen.md), [textlayermetrics](textlayermetrics.md), [spawnai](../../Source/Ai/Devices/spawnai.md), [nav](../../Source/Ai/nav.md)
 - Related Blobs: none

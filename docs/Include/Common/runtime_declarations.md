@@ -248,18 +248,6 @@ Behavior:
 
 - Slot of the particle effect relocation table that holds the item pointer to relocate.
 
-### struct GameLocalizationState
-
-```c
-struct GameLocalizationState
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial game settings view that exposes the language byte at offset 0x581.
-
 ### struct GlobalsMenuSetOptionsSceneSelection
 
 ```c
@@ -512,18 +500,6 @@ Behavior:
 
 - Animation state view that exposes the active flag byte at offset 0xB.
 
-### struct Shared_GlobalFlowState
-
-```c
-struct Shared_GlobalFlowState
-```
-
-No docblock yet.
-
-Behavior:
-
-- Global flow state that holds the scene transition and reset words, an active flag and a count.
-
 ### struct Shared_GlobalRuntimeState
 
 ```c
@@ -534,7 +510,7 @@ No docblock yet.
 
 Behavior:
 
-- Global runtime state that exposes the actor list, message context, localization, frozen flag and flow state.
+- Global runtime state that exposes the actor list, message context and game settings record.
 
 ### struct Shared_PosePartEntry
 

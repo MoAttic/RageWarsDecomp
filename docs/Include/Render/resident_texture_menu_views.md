@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](rangenode.md) | [Up](../../Home.md) | [Next](sequence_prompt_state_views.md)
+[Prev](rangenode.md) | [Up](../../Home.md) | [Next](shared_reactioninteraction.md)
 
 # resident_texture_menu_views
 
@@ -88,6 +88,6 @@ None.
 
 ## Related
 
-- Uses: [residentstate](../Common/residentstate.md), [round_session](../Common/round_session.md), [sequence_prompt_state_views](sequence_prompt_state_views.md)
+- Uses: [rendercounters](../Common/rendercounters.md), [residentstate](../Common/residentstate.md), [round_session](../Common/round_session.md)
 - Used By: [Source/Engine/session](../../Source/Engine/session.md), [simppool](../../Source/Engine/simppool.md), [tengine](../../Source/Engine/tengine.md), [textload](../../Source/Engine/textload.md)
 - Related Blobs: none

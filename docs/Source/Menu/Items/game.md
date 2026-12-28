@@ -33,7 +33,7 @@ Parameters:
 ### Items_ResetGameOptions
 
 ```c
-void Items_ResetGameOptions(COptions *options);
+void Items_ResetGameOptions(Shared_Game *options);
 ```
 
 Restores the whole game options record to its factory values.
@@ -46,12 +46,10 @@ Parameters:
 
 - `options`: Game settings record to reset. MUST be valid.
 
-Note: This definition is the German build one.
-
 ### Items_ResetPlayerSettings
 
 ```c
-void Items_ResetPlayerSettings(CPlayerOptions *player, s8 controller);
+void Items_ResetPlayerSettings(Shared_PlayerSettingsRecord *player, s8 controller);
 ```
 
 Restores one player's options to their defaults (out-of-line copy of PlayerOptions_Reset).

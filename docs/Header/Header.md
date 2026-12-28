@@ -951,7 +951,6 @@ Page: [memory_stream_buffer](../Include/Common/memory_stream_buffer.md)
 
 Page: [menu_match_globals](../Include/Common/menu_match_globals.md)
 
-- [menu_match_globals struct MatchModes](../Include/Common/menu_match_globals.md#struct-matchmodes): No docblock yet.
 - [menu_match_globals struct MenuMatchGlobals](../Include/Common/menu_match_globals.md#struct-menumatchglobals): No docblock yet.
 
 ## Include/Common/menu_model_preview.h
@@ -1464,7 +1463,6 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 - [runtime_declarations struct EffectEventsSpawnAttachedEffect](../Include/Common/runtime_declarations.md#struct-effecteventsspawnattachedeffect): No docblock yet.
 - [runtime_declarations struct EntryOvlSceneDispatchAndRecycleQueuedTriggers](../Include/Common/runtime_declarations.md#struct-entryovlscenedispatchandrecyclequeuedtriggers): No docblock yet.
 - [runtime_declarations struct ParticleEffectRelocationSlot](../Include/Common/runtime_declarations.md#struct-particleeffectrelocationslot): No docblock yet.
-- [runtime_declarations struct GameLocalizationState](../Include/Common/runtime_declarations.md#struct-gamelocalizationstate): No docblock yet.
 - [runtime_declarations struct GlobalsMenuSetOptionsSceneSelection](../Include/Common/runtime_declarations.md#struct-globalsmenusetoptionssceneselection): No docblock yet.
 - [runtime_declarations struct Piece](../Include/Common/runtime_declarations.md#struct-piece): No docblock yet.
 - [runtime_declarations struct HudCue](../Include/Common/runtime_declarations.md#struct-hudcue): No docblock yet.
@@ -1486,7 +1484,6 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 - [runtime_declarations struct ResultsHeadingStage](../Include/Common/runtime_declarations.md#struct-resultsheadingstage): No docblock yet.
 - [runtime_declarations struct Selection](../Include/Common/runtime_declarations.md#struct-selection): No docblock yet.
 - [runtime_declarations struct Shared_AnimState](../Include/Common/runtime_declarations.md#struct-shared_animstate): No docblock yet.
-- [runtime_declarations struct Shared_GlobalFlowState](../Include/Common/runtime_declarations.md#struct-shared_globalflowstate): No docblock yet.
 - [runtime_declarations struct Shared_GlobalRuntimeState](../Include/Common/runtime_declarations.md#struct-shared_globalruntimestate): No docblock yet.
 - [runtime_declarations struct Shared_PosePartEntry](../Include/Common/runtime_declarations.md#struct-shared_posepartentry): No docblock yet.
 - [runtime_declarations struct Shared_PosePartTable](../Include/Common/runtime_declarations.md#struct-shared_poseparttable): No docblock yet.
@@ -1540,8 +1537,6 @@ Page: [self](../Include/Common/self.md)
 Page: [session_state](../Include/Common/session_state.md)
 
 - [session_state struct MessageList](../Include/Common/session_state.md#struct-messagelist): The open menus of one owner: an intrusive list of menu nodes and the slot the next menu takes.
-- [session_state struct Settings580](../Include/Common/session_state.md#struct-settings580): The option bytes and eight player roster at the start of the game settings record.
-- [session_state struct GameRules](../Include/Common/session_state.md#struct-gamerules): The match clock, limits, scores and frag tag and capture the flag state, laid out as CGameStatus.
 - [session_state struct GameSessionState](../Include/Common/session_state.md#struct-gamesessionstate): The fallback camera message list, the globals up to the game settings and the settings record, as one run of memory.
 
 ## Include/Common/shared_debugfield.h
@@ -1555,7 +1550,6 @@ Page: [shared_debugfield](../Include/Common/shared_debugfield.md)
 
 Page: [shared_gameslot](../Include/Common/shared_gameslot.md)
 
-- [shared_gameslot struct Shared_GameSlot](../Include/Common/shared_gameslot.md#struct-shared_gameslot): No docblock yet.
 - [shared_gameslot struct SceneVisibilitySettings](../Include/Common/shared_gameslot.md#struct-scenevisibilitysettings): No docblock yet.
 - [shared_gameslot struct Shared_Game](../Include/Common/shared_gameslot.md#struct-shared_game): No docblock yet.
 
@@ -2592,12 +2586,6 @@ Page: [attack_selectweightedattackbehavior](../Include/Game/attack_selectweighte
 
 - [attack_selectweightedattackbehavior struct WeightSource](../Include/Game/attack_selectweightedattackbehavior.md#struct-weightsource): The character intelligence read to choose an attack.
 
-## Include/Game/player_rules.h
-
-Page: [player_rules](../Include/Game/player_rules.md)
-
-- [player_rules struct Rules](../Include/Game/player_rules.md#struct-rules): The match rules.
-
 ## Include/Game/soundinfo.h
 
 Page: [Include/Game/soundinfo](../Include/Game/soundinfo.md)
@@ -2684,8 +2672,6 @@ Page: [batch_symbols](../Include/Menu/Items/Batch/batch_symbols.md)
 
 Page: [game_and_player_options](../Include/Menu/Items/game_and_player_options.md)
 
-- [game_and_player_options struct CPlayerOptions](../Include/Menu/Items/game_and_player_options.md#struct-cplayeroptions): The SN debug records name the options record g_gameSettings COptions_t and its 0x96-byte player records CPlayerOptions_t; these are views of them with the debug member names and types.
-- [game_and_player_options struct COptions](../Include/Menu/Items/game_and_player_options.md#struct-coptions): The saved game options record with its cheat flags, difficulty, display, audio and control settings and its player records.
 - [game_and_player_options PlayerOptions_Reset](../Include/Menu/Items/game_and_player_options.md#playeroptions_reset): Resets a player's options to defaults: controls back to their default values, the controller index kept, and the default name set.
 
 ## Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.h
@@ -3073,12 +3059,6 @@ Page: [resident_texture_menu_views](../Include/Render/resident_texture_menu_view
 - [resident_texture_menu_views struct FrontendInputSelector](../Include/Render/resident_texture_menu_views.md#struct-frontendinputselector): Frontend action mapping selected by g_artsendActionMappingSelection.
 - [resident_texture_menu_views struct ArtsendTextureMenuState](../Include/Render/resident_texture_menu_views.md#struct-artsendtexturemenustate): The us-rev1 resident texture menu state, 0x21BC bytes.
 - [resident_texture_menu_views struct ArtsendTextureSelection](../Include/Render/resident_texture_menu_views.md#struct-artsendtextureselection): Selection of the texture viewer.
-
-## Include/Render/sequence_prompt_state_views.h
-
-Page: [sequence_prompt_state_views](../Include/Render/sequence_prompt_state_views.md)
-
-- [sequence_prompt_state_views struct Prompt](../Include/Render/sequence_prompt_state_views.md#struct-prompt): Prompt with its opened flag.
 
 ## Include/Render/shared_reactioninteraction.h
 

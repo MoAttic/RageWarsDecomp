@@ -305,14 +305,14 @@ Arms a spawner with its first random delay and its spawn budget.
 
 Behavior:
 
-- When definition flag 0x10 is set and `g_gameSettings.local` is 0 or `mode1E` is not 1, only clears actor flag 0x100. Otherwise sets the delay to a random value between `k_spawnActionMinimumDelay` and `k_spawnActionMaximumDelay`, zeroes the live count (`ai.modeTime`), sets the remaining spawn count (`finiteTotal`) from the definition, clears actor flag 0x2000 for type 1604 or definition flag 8, and requests state 0.
+- When definition flag 0x10 is set and `g_gameSettings.local` is 0 or `maxPlayers` is not 1, only clears actor flag 0x100. Otherwise sets the delay to a random value between `k_spawnActionMinimumDelay` and `k_spawnActionMaximumDelay`, zeroes the live count (`ai.modeTime`), sets the remaining spawn count (`finiteTotal`) from the definition, clears actor flag 0x2000 for type 1604 or definition flag 8, and requests state 0.
 
 Parameters:
 
 - `actor`: Spawner actor.
 - `action`: The actor's state record.
 
-Note: The final clear of flag 0x100 after the state request cannot be reached with unchanged settings, because every flag 0x10 spawner that gets that far has `mode1E` equal to 1.
+Note: The final clear of flag 0x100 after the state request cannot be reached with unchanged settings, because every flag 0x10 spawner that gets that far has `maxPlayers` equal to 1.
 
 ### SpawnAI_InvokeActiveActorCallback
 

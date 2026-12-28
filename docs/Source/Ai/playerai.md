@@ -511,13 +511,13 @@ Returns: 1 when a qualifying player reaches the target, otherwise 0.
 s32 Player_CheckTeamPointWin(struct Shared_World *world);
 ```
 
-Pointer hazard: The search for an enabled roster entry is unbounded.
+Pointer hazard: The search for an enabled player record is unbounded.
 
 Reports whether a team has reached the point target, recording whether it is the human team.
 
 Behavior:
 
-- Returns 0 when the match rules pointTarget is 0. With a trial kind set, the human team is that of the first enabled roster entry. Scans five team point totals: a human team win sets humanWon to 1; another team's win clears it and counts only when no trial kind is set.
+- Returns 0 when the match rules pointTarget is 0. With a trial kind set, the human team is that of the first enabled player record. Scans five team point totals: a human team win sets humanWon to 1; another team's win clears it and counts only when no trial kind is set.
 
 Parameters:
 
@@ -535,7 +535,7 @@ Runs the round clock and ends the round on time, score limit or elimination.
 
 Behavior:
 
-- Does nothing during cinema, after the round ended, or when settings.allowed is 0. With no live menu messages it subtracts g_frameElapsedTime from timeLimit while players are active and the clock is not paused; expiry ends the round (humanWon = 0 in trial kind 3). A positive score limit ends it outside frag tag. In last standing matches it ends when every displayed player has 0 health and sets humanWon to 1; if a character 14 is displayed this waits for rounds to reach 3.
+- Does nothing during cinema, after the round ended, or when settings.local is 0. With no live menu messages it subtracts g_frameElapsedTime from timeLimit while players are active and the clock is not paused; expiry ends the round (humanWon = 0 in trial kind 3). A positive score limit ends it outside frag tag. In last standing matches it ends when every displayed player has 0 health and sets humanWon to 1; if a character 14 is displayed this waits for rounds to reach 3.
 
 Parameters:
 
@@ -573,6 +573,20 @@ Parameters:
 
 - `game`: Menu data block holding the transient player list.
 - `view`: Camera being drawn.
+
+### sessionStatus
+
+```c
+static inline CGameStatus *sessionStatus(void);
+```
+
+Gives access to the status counters of the running session.
+
+Behavior:
+
+- Returns the address of g_gameSession.match.settings.counters.
+
+Returns: Pointer to the counters.
 
 ### Playerai_DrawPlayerModelsForCamera
 

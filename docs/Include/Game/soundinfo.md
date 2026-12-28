@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](player_rules.md) | [Up](../../Home.md) | [Next](weaponselect.md)
+[Prev](attack_selectweightedattackbehavior.md) | [Up](../../Home.md) | [Next](weaponselect.md)
 
 # soundinfo
 

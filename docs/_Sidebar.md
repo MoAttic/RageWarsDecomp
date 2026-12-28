@@ -289,7 +289,6 @@
     - [us_screen_message_data](Include/Fx/us_screen_message_data.md)
   - Game
     - [attack_selectweightedattackbehavior](Include/Game/attack_selectweightedattackbehavior.md)
-    - [player_rules](Include/Game/player_rules.md)
     - [soundinfo](Include/Game/soundinfo.md)
     - [weaponselect](Include/Game/weaponselect.md)
   - Gfx
@@ -364,7 +363,6 @@
     - [player_controller_reset_views](Include/Render/player_controller_reset_views.md)
     - [rangenode](Include/Render/rangenode.md)
     - [resident_texture_menu_views](Include/Render/resident_texture_menu_views.md)
-    - [sequence_prompt_state_views](Include/Render/sequence_prompt_state_views.md)
     - [shared_reactioninteraction](Include/Render/shared_reactioninteraction.md)
     - [weapon_initializechargeandstartupcues_data](Include/Render/weapon_initializechargeandstartupcues_data.md)
   - Resmgr

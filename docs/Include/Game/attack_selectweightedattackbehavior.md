@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Fx/us_screen_message_data.md) | [Up](../../Home.md) | [Next](player_rules.md)
+[Prev](../Fx/us_screen_message_data.md) | [Up](../../Home.md) | [Next](soundinfo.md)
 
 # attack_selectweightedattackbehavior
 

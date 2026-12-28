@@ -8,18 +8,6 @@ Source: `Include/Common/shared_gameslot.h`
 
 ## Data
 
-### struct Shared_GameSlot
-
-```c
-struct Shared_GameSlot
-```
-
-No docblock yet.
-
-Behavior:
-
-- Per-slot player setup that stores the enabled flag, slot index, kind, controller, team, bot skill and escort settings.
-
 ### struct SceneVisibilitySettings
 
 ```c
@@ -42,7 +30,7 @@ No docblock yet.
 
 Behavior:
 
-- The 0xCAC-byte game settings record that holds option bytes, unlocked levels, multiplayer rules, eight player slots and match counters.
+- The 0xCAC-byte game settings record that holds option bytes, unlocked levels, multiplayer rules, eight player records and match counters.
 
 ## Functions
 
@@ -53,5 +41,5 @@ None.
 ## Related
 
 - Uses: [gameplay_settings](gameplay_settings.md), [rendercounters](rendercounters.md), [types](../types.md)
-- Used By: [menu_ui_providers](menu_ui_providers.md), [pak_save_text](pak_save_text.md), [results_text](results_text.md), [shared_optionsscreen](shared_optionsscreen.md), [results_setup_text](../Frontend/results_setup_text.md), [instcol](../../Source/Engine/Unicol/instcol.md), [geometry](../../Source/Engine/geometry.md), [playerstate](../../Source/Menu/Misc/playerstate.md), [confirming](../../Source/Ovlgame/confirming.md)
+- Used By: [menu_ui_providers](menu_ui_providers.md), [pak_save_text](pak_save_text.md), [results_text](results_text.md), [session_state](session_state.md), [shared_optionsscreen](shared_optionsscreen.md), [results_setup_text](../Frontend/results_setup_text.md), [instcol](../../Source/Engine/Unicol/instcol.md), [geometry](../../Source/Engine/geometry.md), [playerstate](../../Source/Menu/Misc/playerstate.md), [confirming](../../Source/Ovlgame/confirming.md)
 - Related Blobs: none

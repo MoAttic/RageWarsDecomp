@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](sequence_prompt_state_views.md) | [Up](../../Home.md) | [Next](weapon_initializechargeandstartupcues_data.md)
+[Prev](resident_texture_menu_views.md) | [Up](../../Home.md) | [Next](weapon_initializechargeandstartupcues_data.md)
 
 # shared_reactioninteraction
 

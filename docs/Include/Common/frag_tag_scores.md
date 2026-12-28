@@ -160,6 +160,6 @@ None.
 
 ## Related
 
-- Uses: [player_updatefragtagselection](../Ai/player_updatefragtagselection.md), [gameplay_camera](gameplay_camera.md), [multiplayeroptions](multiplayeroptions.md), [particle_lighting](particle_lighting.md), [resident_event_handler](resident_event_handler.md), [sharedplayer](sharedplayer.md), [vector4f](vector4f.md), [player_rules](../Game/player_rules.md), [types](../types.md), [mutex](../../Source/Engine/Cache/mutex.md)
+- Uses: [player_updatefragtagselection](../Ai/player_updatefragtagselection.md), [gameplay_camera](gameplay_camera.md), [multiplayeroptions](multiplayeroptions.md), [particle_lighting](particle_lighting.md), [rendercounters](rendercounters.md), [resident_event_handler](resident_event_handler.md), [sharedplayer](sharedplayer.md), [vector4f](vector4f.md), [types](../types.md), [mutex](../../Source/Engine/Cache/mutex.md)
 - Used By: none
 - Related Blobs: none

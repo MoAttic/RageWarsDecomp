@@ -80,7 +80,7 @@ Refreshes the text of a weapon toggle row from its setting.
 
 Behavior:
 
-- Sets row->table to the enabled or disabled text of g_gameSettings.menuToggles 0 to 6 for indices 2 to 8, or toggle 8 for index 9. Any other index is treated as 2.
+- Sets row->table to the enabled or disabled text of g_gameSettings.multiWeapon 1 to 7 for indices 2 to 8, or toggle 8 for index 9. Any other index is treated as 2.
 
 Parameters:
 
