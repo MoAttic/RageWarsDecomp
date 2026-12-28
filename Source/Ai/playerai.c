@@ -2305,6 +2305,15 @@ generic:
 }
 
 /**
+ * Gives access to the status counters of the running session.
+ * @behavior Returns the address of g_gameSession.match.settings.counters.
+ * @return Pointer to the counters.
+ */
+static inline CGameStatus *sessionStatus(void) {
+    return &g_gameSession.match.settings.counters;
+}
+
+/**
  * Draws the per-view player markers: force markers, the red marker quad and teammate aim markers.
  * @behavior For every player with zoom above 0, queues model 3204 (zoomMode set) or 3205 at its transform1600.
  * The view's own player with an overlay gets Weaponai_DrawRedMarkerQuad. In team or capture the flag matches,
@@ -2347,7 +2356,7 @@ void Playerai_DrawPlayerModelsForCamera(Shared_MenuData *game, s32 view) {
             Weaponai_DrawRedMarkerQuad((char *)&((Player *)player)->actorParts[1],
                 (char *)&((Player *)player)->actorParts[1].behaviorFlags);
         }
-        if ((g_gameSession.match.settings.counters.teams != 0 || g_gameSession.match.settings.counters.m_bCTFOn != 0)
+        if ((sessionStatus()->teams != 0 || sessionStatus()->m_bCTFOn != 0)
             && ((AiProfile *) ((Player *) player)->profile)->team == team && Gsky_FindScreenMessage(view) != player) {
             Playerai_DrawAimMarker(player);
         }

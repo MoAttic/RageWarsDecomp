@@ -292,6 +292,7 @@ void SpawnAI_DispatchSpawnChoice(LevelActor *object, SpawnDispatchOwner *owner) 
     s32 id;
     s32 context;
     f32 height;
+    Shared_Game *settings;
 
     definition = &((ActorActionDescriptor *)object->definition)->info;
     position = object->position0;
@@ -329,7 +330,8 @@ void SpawnAI_DispatchSpawnChoice(LevelActor *object, SpawnDispatchOwner *owner) 
         first = -1;
         second = -1;
         third = -1;
-        if (g_gameSettings.local) {
+        settings = &g_gameSettings;
+        if (settings->local) {
             if (definition->flags & 0x20) {
                 first = (s16)Lists_ChooseWeightedEntry((s16 *)spawnTable1());
             }
