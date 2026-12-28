@@ -204,7 +204,7 @@ Parameters:
 ### Menu_InitializeMenu
 
 ```c
-void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefinition *definition, s32 openMode, struct Player *player, struct ControllerProfile *input, void *extraArgument, MessageList *owner);
+void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefinition *definition, MenuBuildDefinition *returnDialog, struct Player *player, struct ControllerProfile *input, void *extraArgument, MessageList *owner);
 ```
 
 Builds a menu in a preallocated block from its definition.
@@ -218,7 +218,7 @@ Parameters:
 - `menu`: Block to fill; MUST hold the header, one entry per item and 1152 bytes per type 3 item.
 - `allocation`: Cache node of the block, kept so the menu can be released.
 - `definition`: Menu definition; MUST NOT be null and SHOULD outlive the menu.
-- `openMode`: Value stored in openMode; menu creators use it to record the dialog to reopen.
+- `returnDialog`: Dialog the menu returns to, stored in returnDialog; MAY be null.
 - `player`: Player stored on the menu.
 - `input`: Controller profile that drives the menu. MUST NOT be null; its button words are cleared.
 - `extraArgument`: Value stored in extraArgument.
@@ -327,12 +327,12 @@ Opens the dialog recorded in a menu, typically a menu's way back to its parent.
 
 Behavior:
 
-- Allocates a cache block sized for the dialog's entries, builds the menu with the dialog value as openMode, prepends it to the list and advances the list rotation modulo 4.
+- Allocates a cache block sized for the dialog's entries, builds the menu with the dialog's returnDialog, prepends it to the list and advances the list rotation modulo 4.
 
 Parameters:
 
 - `owner`: Message list that receives the menu; MUST NOT be null.
-- `source`: Menu whose openMode holds the dialog and whose player, input and extra argument are passed on; MUST NOT be null.
+- `source`: Menu whose returnDialog is the dialog and whose player, input and extra argument are passed on; MUST NOT be null.
 
 Returns: The new menu, or null when the dialog is null or the allocation fails.
 
@@ -633,7 +633,7 @@ Creates a menu from a definition and adds it to a message list.
 
 Behavior:
 
-- Allocates a cache block sized for the entries, builds the menu with openMode 0, prepends it to the list and advances the list rotation modulo 4.
+- Allocates a cache block sized for the entries, builds the menu with no return dialog, prepends it to the list and advances the list rotation modulo 4.
 
 Parameters:
 
@@ -651,7 +651,7 @@ Returns: The new menu, or null when the allocation fails.
 MenuBuildState *Menu_CreateMenuFromTemplate(struct MessageList *owner, MenuBuildState *source, MenuBuildDefinition *list);
 ```
 
-Creates a menu that inherits open mode, player, controller and extra argument from another menu.
+Creates a menu that inherits the return dialog, player, controller and extra argument from another menu.
 
 Behavior:
 
@@ -660,7 +660,7 @@ Behavior:
 Parameters:
 
 - `owner`: Message list that receives the menu; MUST NOT be null.
-- `source`: Menu whose open mode, player, input and extra argument are inherited; MUST NOT be null.
+- `source`: Menu whose return dialog, player, input and extra argument are inherited; MUST NOT be null.
 - `list`: Menu definition; MUST NOT be null.
 
 Returns: The new menu, or null when the allocation fails.
@@ -671,7 +671,7 @@ Returns: The new menu, or null when the allocation fails.
 MenuBuildState *Menu_AllocateMenu(struct MessageList *owner, MenuBuildState *source, MenuBuildDefinition *list);
 ```
 
-Creates a child menu that records the parent's definition as its open mode, so it can reopen the parent.
+Creates a child menu that records the parent's definition as its return dialog, so it can reopen the parent.
 
 Behavior:
 

@@ -104,7 +104,7 @@ Parameters:
 ### Items_CreateMenu
 
 ```c
-void *Items_CreateMenu(struct MessageList *owner, MenuBuildDefinition *list, s32 a, struct Player *b, struct ControllerProfile *c, void *d);
+void *Items_CreateMenu(struct MessageList *owner, MenuBuildDefinition *list, MenuBuildDefinition *returnDialog, struct Player *b, struct ControllerProfile *c, void *d);
 ```
 
 Allocates a menu sized for a definition, initializes it and prepends it to a message list.
@@ -117,7 +117,7 @@ Parameters:
 
 - `owner`: Message list that will own the menu.
 - `list`: Dialog definition giving the entry count and entry types.
-- `a`: Open mode stored in the menu.
+- `returnDialog`: Dialog the menu returns to; MAY be null.
 - `b`: Player value stored in the menu.
 - `c`: Controller profile address stored as the menu's input.
 - `d`: Extra argument stored in the menu.
