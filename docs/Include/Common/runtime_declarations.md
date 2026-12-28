@@ -320,18 +320,6 @@ Behavior:
 
 - Keyframe of a track opacity curve that holds an opacity value and its time.
 
-### struct ListScreenItem
-
-```c
-struct ListScreenItem
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial list screen widget view that exposes its alpha, X position and width.
-
 ### struct ListScreenModel
 
 ```c
@@ -427,18 +415,6 @@ No docblock yet.
 Behavior:
 
 - Pickup goal node that holds an id and a kind byte used to test availability.
-
-### struct OptionsOpenItem
-
-```c
-struct OptionsOpenItem
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial options menu item view that exposes its color halfword at offset 0x1A.
 
 ### struct OptionsOpenScreen
 

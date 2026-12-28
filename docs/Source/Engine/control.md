@@ -56,18 +56,6 @@ Behavior:
 
 - Holds the curve type, its period and the minimum and maximum of the value. A type 1 curve chooses a new random value each period.
 
-### struct MenuMarker
-
-```c
-struct MenuMarker
-```
-
-Marker widget of a menu.
-
-Behavior:
-
-- Holds the marker alpha and its x position.
-
 ### struct ScreenScenarioSetupSelectPreviousCatalogueCategory
 
 ```c

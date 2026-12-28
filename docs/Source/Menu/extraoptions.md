@@ -82,7 +82,7 @@ Builds the extra options screen: its state, the four option toggles seeded from 
 
 Behavior:
 
-- Allocates 60 bytes into g_extraOptionsScreen (not freed here), recolours one title widget, creates the title fade widget, wraps two plain buttons, creates four two-entry list buttons selected from flag bits 0x08000000, 0x10000000, 0x8 and 0x20000000 of g_gameSettings, creates a flicker widget, marks the option panel open and calls Menu_RefreshExtraOptionLocks.
+- Allocates 60 bytes into g_extraOptionsScreen (not freed here), sets the height of one title widget, creates the title fade widget, wraps two plain buttons, creates four two-entry list buttons selected from flag bits 0x08000000, 0x10000000, 0x8 and 0x20000000 of g_gameSettings, creates a flicker widget, marks the option panel open and calls Menu_RefreshExtraOptionLocks.
 
 Parameters:
 

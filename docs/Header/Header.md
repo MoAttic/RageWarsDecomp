@@ -1470,7 +1470,6 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 - [runtime_declarations struct HudCue](../Include/Common/runtime_declarations.md#struct-hudcue): No docblock yet.
 - [runtime_declarations struct Init](../Include/Common/runtime_declarations.md#struct-init): No docblock yet.
 - [runtime_declarations struct TrackOpacityKey](../Include/Common/runtime_declarations.md#struct-trackopacitykey): No docblock yet.
-- [runtime_declarations struct ListScreenItem](../Include/Common/runtime_declarations.md#struct-listscreenitem): No docblock yet.
 - [runtime_declarations struct ListScreenModel](../Include/Common/runtime_declarations.md#struct-listscreenmodel): No docblock yet.
 - [runtime_declarations struct ListScreenScreen](../Include/Common/runtime_declarations.md#struct-listscreenscreen): No docblock yet.
 - [runtime_declarations struct Variable](../Include/Common/runtime_declarations.md#struct-variable): No docblock yet.
@@ -1479,7 +1478,6 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 - [runtime_declarations struct VoicePitchMotion](../Include/Common/runtime_declarations.md#struct-voicepitchmotion): No docblock yet.
 - [runtime_declarations struct CacheEvictionNode](../Include/Common/runtime_declarations.md#struct-cacheevictionnode): No docblock yet.
 - [runtime_declarations struct PickupGoalAvailabilityNode](../Include/Common/runtime_declarations.md#struct-pickupgoalavailabilitynode): No docblock yet.
-- [runtime_declarations struct OptionsOpenItem](../Include/Common/runtime_declarations.md#struct-optionsopenitem): No docblock yet.
 - [runtime_declarations struct OptionsOpenScreen](../Include/Common/runtime_declarations.md#struct-optionsopenscreen): No docblock yet.
 - [runtime_declarations struct VoiceVolumeParameters](../Include/Common/runtime_declarations.md#struct-voicevolumeparameters): No docblock yet.
 - [runtime_declarations struct Plan](../Include/Common/runtime_declarations.md#struct-plan): No docblock yet.
@@ -2279,7 +2277,6 @@ Page: [control](../Source/Engine/control.md)
 - [control struct ControllerProfile](../Source/Engine/control.md#struct-controllerprofile): State of one controller.
 - [control struct ActorList](../Source/Engine/control.md#struct-actorlist): List of actors captured for a snapshot.
 - [control struct RandomCurve](../Source/Engine/control.md#struct-randomcurve): Curve that picks a random value.
-- [control struct MenuMarker](../Source/Engine/control.md#struct-menumarker): Marker widget of a menu.
 - [control struct ScreenScenarioSetupSelectPreviousCatalogueCategory](../Source/Engine/control.md#struct-screenscenariosetupselectpreviouscataloguecategory): Scenario setup screen as the previous catalogue category step sees it.
 - [control struct VersusResultsScreen](../Source/Engine/control.md#struct-versusresultsscreen): Versus results screen.
 - [control struct ScreenScenarioSetupSelectPreviousCatalogueItem](../Source/Engine/control.md#struct-screenscenariosetupselectpreviouscatalogueitem): Scenario setup screen as the previous catalogue item step sees it.
@@ -2885,7 +2882,6 @@ Page: [smp_records](../Include/Menu/smp_records.md)
 - [smp_records struct Key](../Include/Menu/smp_records.md#struct-key): A 20 byte key label text.
 - [smp_records struct Access_s32_5C](../Include/Menu/smp_records.md#struct-access_s32_5c): Partial view of a record whose word at offset 0x5C is read.
 - [smp_records struct StateBlock](../Include/Menu/smp_records.md#struct-stateblock): Partial view of a state block whose flicker pending flag sits at offset 0x84.
-- [smp_records struct ResourceSmpFlickerCreateFlickerWidget](../Include/Menu/smp_records.md#struct-resourcesmpflickercreateflickerwidget): Partial view of a flicker resource with its value byte at offset 0x10 and frame at 0x2C.
 
 ## Include/Menu/teammenu.h
 

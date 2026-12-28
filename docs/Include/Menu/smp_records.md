@@ -44,18 +44,6 @@ Behavior:
 
 - Tells the flicker widget whether a flicker still has to start.
 
-### struct ResourceSmpFlickerCreateFlickerWidget
-
-```c
-struct ResourceSmpFlickerCreateFlickerWidget
-```
-
-Partial view of a flicker resource with its value byte at offset 0x10 and frame at 0x2C.
-
-Behavior:
-
-- Gives flicker creation the value and frame that it copies into the new widget.
-
 ## Functions
 
 None.
