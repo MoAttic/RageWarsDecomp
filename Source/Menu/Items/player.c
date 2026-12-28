@@ -576,7 +576,7 @@ s32 Player_FormatPlayerResultHalfword(MenuBuildEntry *field, struct MenuRules *h
     s32 player = Player_GetPlayerIndex(&g_playerViewRenderContext, holder->locked);
 #endif
 
-    s32 value = g_gameSettings.playerSettings[player].unknown02;
+    s32 value = g_gameSettings.playerSettings[player].totalDeaths;
     char *text =
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -606,7 +606,7 @@ s32 Player_FormatPlayerResultHalfword(MenuBuildEntry *field, struct MenuRules *h
 s32 Player_FormatPlayerFirstHalfword(Shared_DebugWidget *field, MenuBuildState *holder) {
     s32 player = Player_GetPlayerIndex(&g_playerViewRenderContext, holder->player);
     /* The field shows the player's total from the selection screen's per-player settings. */
-    s32 value = ((CPlayerOptions *)g_playerSettings)[player].totalSuicide;
+    s32 value = g_playerSettings[player].totalSuicide;
     char *text;
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)

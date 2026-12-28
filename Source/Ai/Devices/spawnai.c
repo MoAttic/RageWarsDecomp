@@ -329,7 +329,7 @@ void SpawnAI_DispatchSpawnChoice(LevelActor *object, SpawnDispatchOwner *owner) 
         first = -1;
         second = -1;
         third = -1;
-        if (((Settings580 *)&g_gameSettings)->allowed) {
+        if (g_gameSettings.local) {
             if (definition->flags & 0x20) {
                 first = (s16)Lists_ChooseWeightedEntry((s16 *)spawnTable1());
             }
@@ -423,18 +423,18 @@ void SpawnAI_InitializeActorDispatch(void *levelActor, void *actorMotionState) {
 
 /**
  * Arms a spawner with its first random delay and its spawn budget.
- * @behavior When definition flag 0x10 is set and `g_gameSettings.local` is 0 or `mode1E` is not 1, only clears
+ * @behavior When definition flag 0x10 is set and `g_gameSettings.local` is 0 or `maxPlayers` is not 1, only clears
  * actor flag 0x100. Otherwise sets the delay to a random value between `k_spawnActionMinimumDelay` and
  * `k_spawnActionMaximumDelay`, zeroes the live count (`ai.modeTime`), sets the remaining spawn count (`finiteTotal`) from
  * the definition, clears actor flag 0x2000 for type 1604 or definition flag 8, and requests state 0.
  * @param actor Spawner actor.
  * @param action The actor's state record.
  * @note The final clear of flag 0x100 after the state request cannot be reached with unchanged settings, because
- * every flag 0x10 spawner that gets that far has `mode1E` equal to 1.
+ * every flag 0x10 spawner that gets that far has `maxPlayers` equal to 1.
  */
 void SpawnAI_InitializeActionDelay(LevelActor *actor, Action *action) {
     SpawnDefinition *info = &((ActorActionDescriptor *)actor->definition)->info;
-    if ((info->flags & 0x10) && (g_gameSettings.local == 0 || g_gameSettings.mode1E != 1)) {
+    if ((info->flags & 0x10) && (g_gameSettings.local == 0 || g_gameSettings.maxPlayers != 1)) {
         actor->flags &= ~0x100;
         return;
     }
@@ -443,7 +443,7 @@ void SpawnAI_InitializeActionDelay(LevelActor *actor, Action *action) {
     action->motion.remainingCount = info->finiteTotal;
     if (actor->type == 1604 || (info->flags & 8)) actor->flags &= ~0x2000;
     Actor_RequestActorState(actor, action, 0);
-    if (!(info->flags & 0x10) || g_gameSettings.mode1E == 1) return;
+    if (!(info->flags & 0x10) || g_gameSettings.maxPlayers == 1) return;
     actor->flags &= ~0x100;
 }
 

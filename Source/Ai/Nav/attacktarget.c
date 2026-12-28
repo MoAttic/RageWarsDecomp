@@ -18,7 +18,7 @@ s32 Nav_CollectEnemyTargets(AiController *brain) {
     s32 count;
     Player *other;
     Shared_MenuData *world;
-    Rules *rules;
+    CGameStatus *rules;
 
     for (i = 0; i < 10; i++) {
         brain->candidates[i] = NULL;
@@ -28,11 +28,11 @@ s32 Nav_CollectEnemyTargets(AiController *brain) {
     count = 0;
     i = count;
     world = &g_playerViewRenderContext;
-    rules = (Rules *)&world->game.counters;
+    rules = &world->game.counters;
     for (; i < 8; i++) {
         other = Playerai_GetPlayerByIndex(world, i);
         if (other != NULL && other != (Player *)brain->player
-            && (rules->match.teams == 0 || other->profile->team != ((Player *)brain->player)->profile->team)
+            && (rules->teams == 0 || other->profile->team != ((Player *)brain->player)->profile->team)
             && (other->health >> 8) > 0) {
             brain->candidates[count] = (AiTarget *)other;
             brain->candidateDistances[count] = Graphu64_GetPointDistance(&((Player *)brain->player)->pos, &other->pos);

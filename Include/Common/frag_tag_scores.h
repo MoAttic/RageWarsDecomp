@@ -14,8 +14,7 @@ extern float g_playerTargetFacingTurnThreshold;
 
 extern float g_playerTargetFacingBodyYawPeriod;
 
-struct Rules;
-#include "Game/player_rules.h"
+#include "Common/rendercounters.h"
 #include "Ai/Player/playerai_entermovingsequencestate_data.h"
 extern const char s_playersText[];
 #include "Engine/Cache/mutex.h"
@@ -131,7 +130,7 @@ struct Game {
     s32 state;
     char pad4[0x24 - 0x4];
     /** Rules of the round. */
-    Rules rules;
+    CGameStatus rules;
 };
 
 typedef struct Receiver Receiver;

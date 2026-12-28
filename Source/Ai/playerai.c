@@ -305,12 +305,12 @@ static inline void nextMessage(s32 *next) {
  */
 void Player_PostKillMessages(Shared_ReactionPlayer *killer, Shared_ReactionPlayer *victim, Shared_ReactionInteraction *interaction) {
     MenuSettings *settings = &g_frontendScreenStatus.settings;
-    MatchModes *modes;
+    CGameStatus *modes;
     if (!settings->local) return;
     if (killer != victim) {
         if (!killer->statistics->bonus) return;
-        modes = &g_frontendScreenStatus.modes;
-        if (modes->tag) {
+        modes = &g_frontendScreenStatus.counters;
+        if (modes->m_bFragTagOn) {
             SetN64_CopyString(killer->messages[killer->messageNext], reactionText(&g_tagKillerMessage, settings));
             SetN64_CopyString(killer->messages[killer->messageNext]+10, victim->statistics->name);
             if (killer->owner) Gsky_PostScaledScreenMessage(&g_frontendScreenStatus, killer->owner, killer->messages[killer->messageNext], 1.5f);
@@ -319,7 +319,7 @@ void Player_PostKillMessages(Shared_ReactionPlayer *killer, Shared_ReactionPlaye
             SetN64_CopyString(victim->messages[victim->messageNext]+11, killer->statistics->name);
             if (victim->owner) Gsky_PostScaledScreenMessage(&g_frontendScreenStatus, victim->owner, victim->messages[victim->messageNext], 1.5f);
         } else {
-            if (!modes->captureFlag) return;
+            if (!modes->m_bCTFOn) return;
             SetN64_CopyString(killer->messages[killer->messageNext], reactionText(&g_captureFlagKillerMessage, settings));
             SetN64_CopyString(killer->messages[killer->messageNext]+10, victim->statistics->name);
             if (killer->owner) Gsky_PostScaledScreenMessage(&g_frontendScreenStatus, killer->owner, killer->messages[killer->messageNext], 1.5f);
@@ -800,7 +800,7 @@ void Player_DrawPlayerBodyAndWeapon(LevelActor *actor, s32 animationContext, Dra
         if (temporaryFlag) player->flags &= ~0x8000;
         if ((u32)(player->state - 17) < 2) return;
     if (player->state == 15) return;
-    if (player->profile->bonus && g_frontendScreenStatus.modes.tag) return;
+    if (player->profile->bonus && g_frontendScreenStatus.counters.m_bFragTagOn) return;
     if (player->health == 0) return;
     if (player->objectId == g_fragTagModelId) return;
     if (player->flags & 0x20) return;
@@ -810,7 +810,7 @@ void Player_DrawPlayerBodyAndWeapon(LevelActor *actor, s32 animationContext, Dra
         goto weapon;
     } else {
         if (g_frontendScreenStatus.settings.local) {
-            if (player->profile->bonus && g_frontendScreenStatus.modes.tag && player->health == 0) return;
+            if (player->profile->bonus && g_frontendScreenStatus.counters.m_bFragTagOn && player->health == 0) return;
             if (g_frontendScreenStatus.settings.local && (player->overkill || player->objectId == g_playerDeathEffectModelIds[0]) &&
                 player->health == 0) return;
         }
@@ -830,7 +830,7 @@ void Player_DrawPlayerBodyAndWeapon(LevelActor *actor, s32 animationContext, Dra
     }
     if ((u32)(player->state - 17) < 2) return;
     if (player->state == 15) return;
-    if (player->profile->bonus && g_frontendScreenStatus.modes.tag) return;
+    if (player->profile->bonus && g_frontendScreenStatus.counters.m_bFragTagOn) return;
     if (player->health == 0) return;
     if (player->objectId == g_fragTagModelId) return;
     if (player->flags & 0x20) return;
@@ -1913,10 +1913,10 @@ s32 Player_CheckScoreLimit(Round *round) {
         game = currentGame();
         if (game->controllerMode != 0) {
             slot = 0;
-            while (game->slots[slot].enabled == 0) {
+            while (game->playerSettings[slot].enabled == 0) {
                 slot++;
             }
-            team = g_gameSettings.slots[slot].team;
+            team = g_gameSettings.playerSettings[slot].rank;
         }
         for (i = 0; (s32)i < 5; i++) {
             if (gameStatus()->mode <= gameStatus()->scores[i]) {
@@ -2012,10 +2012,10 @@ static inline Player *player_at(PlayerWorldActorTables *world, u32 index) {
  * @return 1 when a qualifying player reaches the target, otherwise 0.
  */
 s32 Player_CheckTotalScoreWin(Root *root) {
-    GameRules *initial = g_gameSession.match.rules; GameRules *state;
- Settings580 *settings;
+    CGameStatus *initial = &g_gameSession.match.settings.counters; CGameStatus *state;
+ Shared_Game *settings;
  Player *node; int i, sum, skip;
- if (initial->totalScoreTarget == 0) return 0;
+ if (initial->m_FragTagLimit == 0) return 0;
  node = ((Shared_MenuData *)root)->transientPlayers; state = initial;
  for (;node;node = node->next) {
   settings = &g_gameSession.match.settings;
@@ -2024,8 +2024,8 @@ s32 Player_CheckTotalScoreWin(Root *root) {
   for (i = 0;i<8;i++) {
    if (i != skip) {
     sum += node->profile->roundCounts[1][i];
-    if (sum >= state->totalScoreTarget) {
-     { unsigned char controllerMode = settings->trialKind; if (controllerMode) {
+    if (sum >= state->m_FragTagLimit) {
+     { unsigned char controllerMode = settings->controllerMode; if (controllerMode) {
       if (node->slot<4) {state->humanWon = 1;return 1;}
       state->humanWon = 0;
       if (controllerMode == 1) continue;
@@ -2041,43 +2041,43 @@ s32 Player_CheckTotalScoreWin(Root *root) {
 /**
  * Reports whether a team has reached the point target, recording whether it is the human team.
  * @behavior Returns 0 when the match rules pointTarget is 0. With a trial kind set, the human team is that of
- * the first enabled roster entry. Scans five team point totals: a human team win sets humanWon to 1; another
+ * the first enabled player record. Scans five team point totals: a human team win sets humanWon to 1; another
  * team's win clears it and counts only when no trial kind is set.
  * @param world World, unused.
  * @return 1 for a counted win, otherwise 0.
- * @hazard The search for an enabled roster entry is unbounded.
+ * @hazard The search for an enabled player record is unbounded.
  */
 s32 Player_CheckTeamPointWin(struct Shared_World *world) {
-    GameRules *target;
-    GameRules *rules;
-    Settings580 *settings;
-    Settings580 *trial;
+    CGameStatus *target;
+    CGameStatus *rules;
+    Shared_Game *settings;
+    Shared_Game *trial;
     s32 humanTeam;
     s32 i;
     s32 team;
     s32 kind;
 
-    target = g_gameSession.match.rules;
-    if (target->pointTarget == 0) {
+    target = &g_gameSession.match.settings.counters;
+    if (target->otherLimit == 0) {
         return 0;
     }
     i = 0;
     settings = &g_gameSession.match.settings;
     humanTeam = 0xFF;
-    if (settings->trialKind != 0) {
-        for (; settings->roster[i].enabled == 0; i++) {
+    if (settings->controllerMode != 0) {
+        for (; settings->playerSettings[i].enabled == 0; i++) {
         }
-        humanTeam = g_gameSession.match.settings.roster[i].rank;
+        humanTeam = g_gameSession.match.settings.playerSettings[i].rank;
     }
     for (team = 0; team < 5; team++) {
-        rules = g_gameSession.match.rules;
-        if (rules->teamPoints[team] >= rules->pointTarget) {
+        rules = &g_gameSession.match.settings.counters;
+        if (rules->counts[team] >= rules->otherLimit) {
             if (team == humanTeam) {
                 rules->humanWon = 1;
                 return 1;
             }
             trial = &g_gameSession.match.settings;
-            kind = trial->trialKind;
+            kind = trial->controllerMode;
             rules->humanWon = 0;
             if (kind == 0) {
                 return 1;
@@ -2089,7 +2089,7 @@ s32 Player_CheckTeamPointWin(struct Shared_World *world) {
 
 /**
  * Runs the round clock and ends the round on time, score limit or elimination.
- * @behavior Does nothing during cinema, after the round ended, or when settings.allowed is 0. With no live menu
+ * @behavior Does nothing during cinema, after the round ended, or when settings.local is 0. With no live menu
  * messages it subtracts g_frameElapsedTime from timeLimit while players are active and the clock is not paused;
  * expiry ends the round (humanWon = 0 in trial kind 3). A positive score limit ends it outside frag tag. In last
  * standing matches it ends when every displayed player has 0 health and sets humanWon to 1; if a character 14
@@ -2098,26 +2098,26 @@ s32 Player_CheckTeamPointWin(struct Shared_World *world) {
  */
 void Playerai_UpdateRoundLimits(PlayerWorldActorTables *world) {
     Player *player;
-    GameRules *rules;
+    CGameStatus *rules;
     GameSessionState *game;
-    GameRules *limits;
+    CGameStatus *limits;
     s32 i;
     s32 active;
     s32 out;
     s32 special;
 
     if (Cinema_IsSequenceActive() == 0 && Cinema_IsSequenceInWindow() == 0) {
-        rules = g_gameSession.match.rules;
-        if (rules->locked != 0 || g_gameSession.match.settings.allowed == 0) {
+        rules = &g_gameSession.match.settings.counters;
+        if (rules->elapsed != 0 || g_gameSession.match.settings.local == 0) {
             return;
         }
         if (Menu_CountLiveNodes(&g_gameSession.match.messages.head) == 0 && rules->timeLimit > 0.0f && g_gameSession.clockPaused == 0) {
             if (Playerai_CountActivePlayers(world) != 0) {
                 rules->timeLimit -= g_frameElapsedTime;
             }
-            if (rules->timeLimit <= 0.0f && rules->locked == 0) {
+            if (rules->timeLimit <= 0.0f && rules->elapsed == 0) {
                 rules->timeLimit = 0.0f;
-                if (g_gameSession.match.settings.trialKind == 3) {
+                if (g_gameSession.match.settings.controllerMode == 3) {
                     rules->humanWon = 0;
                 }
                 Playerai_EndRound(world);
@@ -2125,8 +2125,8 @@ void Playerai_UpdateRoundLimits(PlayerWorldActorTables *world) {
         }
         game = &g_gameSession.match;
         if (Menu_CountLiveNodes(&game->messages.head) == 0 && Player_CheckScoreLimit(world) != 0) {
-            limits = game->rules;
-            if (limits->locked == 0 && g_gameSession.clockPaused == 0 && limits->scoreLimit > 0 && limits->sudden == 0) {
+            limits = &game->settings.counters;
+            if (limits->elapsed == 0 && g_gameSession.clockPaused == 0 && limits->mode > 0 && limits->m_bFragTagOn == 0) {
                 Playerai_EndRound(world);
             }
         }
@@ -2148,8 +2148,8 @@ void Playerai_UpdateRoundLimits(PlayerWorldActorTables *world) {
             }
             if (out == active) {
                 if (special) {
-                    limits = g_gameSession.match.rules;
-                    if (limits->rounds >= 3) {
+                    limits = &g_gameSession.match.settings.counters;
+                    if (limits->m_nTalsetLives >= 3) {
                         limits->humanWon = 1;
                         Playerai_EndRound(world);
                     }
@@ -2315,14 +2315,14 @@ generic:
  */
 void Playerai_DrawPlayerModelsForCamera(Shared_MenuData *game, s32 view) {
     char *player;
-    GameRules *match;
+    CGameStatus *match;
     s32 team;
     s32 zoomed;
     s32 model;
 
-    match = g_gameSession.match.rules;
+    match = &g_gameSession.match.settings.counters;
     team = -1;
-    if (match->teams != 0 || match->teamRule != 0) {
+    if (match->teams != 0 || match->m_bCTFOn != 0) {
         team = ((struct Player *) Gsky_FindScreenMessage(view))->profile->team;
     }
     Geometry_BeginModelBatch();
@@ -2347,7 +2347,7 @@ void Playerai_DrawPlayerModelsForCamera(Shared_MenuData *game, s32 view) {
             Weaponai_DrawRedMarkerQuad((char *)&((Player *)player)->actorParts[1],
                 (char *)&((Player *)player)->actorParts[1].behaviorFlags);
         }
-        if ((g_gameSession.match.rules->teams != 0 || g_gameSession.match.rules->teamRule != 0)
+        if ((g_gameSession.match.settings.counters.teams != 0 || g_gameSession.match.settings.counters.m_bCTFOn != 0)
             && ((AiProfile *) ((Player *) player)->profile)->team == team && Gsky_FindScreenMessage(view) != player) {
             Playerai_DrawAimMarker(player);
         }

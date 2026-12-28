@@ -541,7 +541,7 @@ s32 Menu_OpenLocalizedGameOptions(void *node) {
         SmpButton_AppendListText(g_optionsShortcutScreen->secondList, g_optionsResolutionHiRezChoiceLabels[settings->language]);
         SmpButton_AppendListText(g_optionsShortcutScreen->secondList, g_optionsResolutionLetterboxChoiceLabels[settings->language]);
     }
-    SmpButton_SelectListEntry(g_optionsShortcutScreen->secondList, settings->slots[7].secondListMode);
+    SmpButton_SelectListEntry(g_optionsShortcutScreen->secondList, settings->resolution);
     slider = SmpSlider_CreateSliderWidget(MENU_RESOURCE_ID(890), MENU_RESOURCE_ID(891), 128);
     g_optionsShortcutScreen->slider = slider;
 
@@ -554,7 +554,7 @@ s32 Menu_OpenLocalizedGameOptions(void *node) {
         handle = Node_FindWidgetByResourceId(node, MENU_RESOURCE_ID(896));
         Widget_SetWidgetFlag100(handle, 1);
         for (i = 0; i < 8; i++) {
-            if (settings->slots[i].enabled == 1 && settings->slots[i].controller == 1) {
+            if (settings->playerSettings[i].enabled == 1 && settings->playerSettings[i].locked == 1) {
                 Widget_SetWidgetFlag100(handle, 0);
                 break;
             }

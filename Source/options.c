@@ -131,7 +131,7 @@ s32 Options_OpenOptionsScreen(void *node) {
         SmpButton_AppendListText(g_optionsShortcutScreen->secondList, g_optionsResolutionHiRezChoiceLabels[0]);
         SmpButton_AppendListText(g_optionsShortcutScreen->secondList, g_optionsResolutionLetterboxChoiceLabels[0]);
     }
-    SmpButton_SelectListEntry(g_optionsShortcutScreen->secondList, settings->slots[7].secondListMode);
+    SmpButton_SelectListEntry(g_optionsShortcutScreen->secondList, settings->resolution);
     slider = SmpSlider_CreateSliderWidget(890, 891, 128);
     g_optionsShortcutScreen->slider = slider;
 
@@ -144,7 +144,7 @@ s32 Options_OpenOptionsScreen(void *node) {
         handle = Node_FindWidgetByResourceId(node, 896);
         Widget_SetWidgetFlag100(handle, 1);
         for (i = 0; i < 8; i++) {
-            if (settings->slots[i].enabled == 1 && settings->slots[i].controller == 1) {
+            if (settings->playerSettings[i].enabled == 1 && settings->playerSettings[i].locked == 1) {
                 Widget_SetWidgetFlag100(handle, 0);
                 break;
             }

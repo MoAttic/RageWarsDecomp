@@ -8,9 +8,9 @@
 #include "Menu/menu_item_views.h"
 #include "Menu/Items/return.h"
 
-struct CPlayerOptions;
+struct Shared_PlayerSettingsRecord;
 
-extern void Items_ResetPlayerSettings(struct CPlayerOptions *player, s8 controller);
+extern void Items_ResetPlayerSettings(struct Shared_PlayerSettingsRecord *player, s8 controller);
 extern void Items_ResetGameOverTimer(MenuBuildState *menuContext);
 
 #endif

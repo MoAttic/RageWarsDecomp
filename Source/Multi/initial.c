@@ -194,7 +194,7 @@ void Initial_SelectInitialController(void *owner, struct MenuBuildState *menu) {
 
     globals = &g_gameSettings;
     globals->local = 0;
-    globals->mode1E = 1;
+    globals->maxPlayers = 1;
     for (i = 7; i >= 0; i--) {
         globals->playerSettings[i].enabled = 0;
     }
@@ -246,7 +246,7 @@ s32 Initial_OpenLocalPlayerSetup(void *first, void *second, void *third) {
     s32 i;
 
     options->local = 1;
-    options->mode1E = 4;
+    options->maxPlayers = 4;
     for (i = 0; i < 8; i++) {
         options->playerSettings[i].enabled = 0;
     }

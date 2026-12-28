@@ -1308,7 +1308,7 @@ void Results_SelectSuggestedTrial(void) {
             config = &g_gameSettings;
             switch (config->controllerMode) {
             case 1:
-                preset = Achieve_CopyPreset(g_trialCatalogueScreen->selection, 0, config->slots[g_trialCatalogueScreen->player].kind);
+                preset = Achieve_CopyPreset(g_trialCatalogueScreen->selection, 0, config->playerSettings[g_trialCatalogueScreen->player].character);
                 break;
             case 2:
                 preset = Achieve_CopyPreset(g_trialCatalogueScreen->selection, 1, 0);

@@ -21,7 +21,7 @@ void Frontend_AccumulatePlayerStatistics(void) {
             } else {
                 g_playerStatisticsAccumulatedKills[playerIndex][0] = accumulatedCount;
             }
-            accumulatedCount = g_playerStatisticsAccumulatedDeaths[playerIndex][0] + playerOptions->unknown02 /* deaths */;
+            accumulatedCount = g_playerStatisticsAccumulatedDeaths[playerIndex][0] + playerOptions->totalDeaths;
             if (accumulatedCount > 99999) {
                 g_playerStatisticsAccumulatedDeaths[playerIndex][0] = 99999;
             } else {

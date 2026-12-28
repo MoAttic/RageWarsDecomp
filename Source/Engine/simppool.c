@@ -17,14 +17,14 @@
  */
 s32 Simppool_CheckSequencePromptRequest(struct GameSession *request) {
     s32 unusedInteger1;
-    Prompt *prompt;
+    CGameStatus *prompt;
 
     if ((Menu_CountLiveNodes(&g_gameSession.match.messages.head) == 0) && (Cinema_IsSequenceInWindow() != 0)) {
         if (Cinema_GetSequenceRequest() == 120) {
-            prompt = (Prompt *)g_gameSession.match.rules;
-            if (prompt->opened == 0) {
+            prompt = &g_gameSession.match.settings.counters;
+            if (prompt->first == 0) {
                 if (request->clockPaused == 0) {
-                    prompt->opened = 1;
+                    prompt->first = 1;
                     Track_RequestCameraRefresh();
                 }
                 goto checkCountedPlayback;

@@ -1273,28 +1273,28 @@ void Camera_UpdateViewportLayoutAndBounds(ScreenMessageOwner *state) {
             layout = &g_gameSettings.counters;
             if (layout->transitionActive == 0) {
             settings = &g_gameSettings;
-            if (settings->slots[0].enabled == 1) {
+            if (settings->playerSettings[0].enabled == 1) {
                 view->viewWidth = halfWidth;
                 view->viewHeight = halfHeight;
                 view->viewLeft = left;
                 view->viewTop = top;
                 view = view->next;
             }
-            if (settings->slots[1].enabled == 1) {
+            if (settings->playerSettings[1].enabled == 1) {
                 view->viewWidth = halfWidth;
                 view->viewHeight = halfHeight;
                     view->viewTop = top;
                 view->viewLeft = (f32) (left + halfWidth);
                 view = view->next;
             }
-            if (settings->slots[2].enabled == 1) {
+            if (settings->playerSettings[2].enabled == 1) {
                 view->viewWidth = halfWidth;
                 view->viewHeight = halfHeight;
                 view->viewLeft = left;
                 view->viewTop = (f32) (top + halfHeight);
                 view = view->next;
             }
-            if (settings->slots[3].enabled == 1) {
+            if (settings->playerSettings[3].enabled == 1) {
                 splitX = left + halfWidth;
                 splitY = top + halfHeight;
                 view->viewWidth = halfWidth;

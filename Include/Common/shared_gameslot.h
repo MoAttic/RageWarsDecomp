@@ -4,23 +4,6 @@
 #include "Common/gameplay_settings.h"
 #include "Common/rendercounters.h"
 struct Shared_Game;
-typedef struct Shared_GameSlot Shared_GameSlot;
-/**
- * @behavior Per-slot player setup that stores the enabled flag, slot index, kind, controller, team, bot skill and escort settings.
- */
-struct Shared_GameSlot {
-    u8 enabled;
-    u8 controlOptionBytes[6];
-    u8 slot;
-    s8 kind;
-    u8 appearanceAndMatchBytes[16];
-    u8 controller;
-    u8 team; u8 botSkill;
-    u8 role;
-    u8 escort;
-    u8 secondListMode;
-    u8 slotStridePadding[119];
-};
 typedef struct Shared_Game Shared_Game;
 /**
  * @behavior The run of game settings from the scene mask to the local view byte, as the actor visibility scan addresses it.
@@ -39,7 +22,7 @@ typedef struct SceneVisibilitySettings {
     u8 local;
 } SceneVisibilitySettings;
 /**
- * @behavior The 0xCAC-byte game settings record that holds option bytes, unlocked levels, multiplayer rules, eight player slots and match counters.
+ * @behavior The 0xCAC-byte game settings record that holds option bytes, unlocked levels, multiplayer rules, eight player records and match counters.
  */
 struct Shared_Game {
     u32 flags;
@@ -55,41 +38,28 @@ struct Shared_Game {
     u8 bloodMode;
     u8 debugMode;
     u8 local;
-    u8 mode1E;
+    u8 maxPlayers;
     u8 twoPlayerScreenPreference;
-    /* The ROM addresses these overlapping arrays from Game+0xD0 and +0x148.
-     * Each 0x96-byte settings record's +0x78/+0x7F fields are the same
-     * enabled/slot bytes used by the existing slots array. */
-    union {
-        struct {
-            f32 speedFactor; /* 0x20 */
-            s8 laps; /* +0x24 */
-            s8 players; /* +0x25 */
-            s8 trialOther; /* +0x26: Random_StartFragTagMatch */
-            s8 trialScore; /* +0x27 */
-            u8 multiplayerRuleBytes[3];
-            u8 bonusIcon; /* +0x2B: shows the 0x2DA HUD icon */
-            u8 firstMultiplayerWeaponEnabled;
-            u8 menuToggles[9]; /* +0x2D: on/off rows 2..9 of the options list (+0x34 unused) */
-            u8 trainingLevelAndLapOptions[4];
-            Shared_PlayerSettingsRecord defaults; /* +0x3A: the record a new player starts from */
-            u8 firstPlayerCountersAndWeapons[0x148 - 0xD0];
-            Shared_GameSlot slots[8];
-        };
-        struct {
-            u8 padBeforePlayerSettings[0xB0];
-            Shared_PlayerSettingsRecord playerSettings[8];
-            u8 resolution;
-            u8 language;
-            u8 padBeforeState[0x32];
-            s32 state;
-            u8 padBeforeSimpleObjectsPaused[0x14];
-            s32 simpleObjectsPaused; /* +0x5CC: g_simpleObjectPauseState */
-            s32 playerSpawnSelector; /* +0x5D0: g_playerSpawnSelector */
-            s32 unusedSpawnWord; /* +0x5D4: no function reads it */
-            CGameStatus counters; /* +0x5D8 */
-        };
-    };
+    f32 speedFactor; /* 0x20 */
+    s8 laps; /* +0x24 */
+    s8 players; /* +0x25 */
+    s8 trialOther; /* +0x26: Random_StartFragTagMatch */
+    s8 trialScore; /* +0x27 */
+    u8 multiplayerRuleBytes[3];
+    u8 bonusIcon; /* +0x2B: shows the 0x2DA HUD icon */
+    u8 multiWeapon[10]; /* +0x2C: one on/off byte per multiplayer weapon; rows 2..9 of the options list are [1..9] */
+    u8 trainingLevelAndLapOptions[4];
+    Shared_PlayerSettingsRecord defaults; /* +0x3A: the record a new player starts from */
+    Shared_PlayerSettingsRecord playerSettings[8]; /* +0xD0 */
+    u8 resolution; /* +0x580 */
+    u8 language;
+    u8 padBeforeState[0x32];
+    s32 state;
+    u8 padBeforeSimpleObjectsPaused[0x14];
+    s32 simpleObjectsPaused; /* +0x5CC: g_simpleObjectPauseState */
+    s32 playerSpawnSelector; /* +0x5D0: g_playerSpawnSelector */
+    s32 unusedSpawnWord; /* +0x5D4: no function reads it */
+    CGameStatus counters; /* +0x5D8 */
     /* No field lives here: other globals start at +0x690. The 0xCAC stride stays because
      * Player_UpdatePlayerCamera reads (game - 1)->flags. */
     u8 padToRecordEnd[0xCAC - 0x688];

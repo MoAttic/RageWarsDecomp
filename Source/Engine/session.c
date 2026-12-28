@@ -3004,7 +3004,7 @@ void SetN64_StartRound(GameSession *session) {
     counters->m_FragTagSelectionType = 3;
     game = &g_gameSettings;
     game->local = 1;
-    game->mode1E = 8;
+    game->maxPlayers = 8;
     SetN64_ResetSessionPlayerPools(session, session->arena, 0);
     if (Control_IsSnapshotActive() != 0) {
         Control_RestoreActorSnapshot();
@@ -3409,14 +3409,14 @@ void SetN64_EmptyVideoModeHookSecondUs(void) {
  */
 s32 Simppool_CheckSequencePromptRequest(struct GameSession *request) {
     s32 unusedInteger1;
-    struct Prompt *prompt;
+    CGameStatus *prompt;
 
     if ((Menu_CountLiveNodes(&g_matchEndingTeamWheelClose) == 0) && (Cinema_IsSequenceInWindow() != 0)) {
         if (Cinema_GetSequenceRequest() == 120) {
-            prompt = (struct Prompt *)((char *)&g_matchEndingTeamWheelClose + 0x1284);
-            if (prompt->opened == 0) {
+            prompt = (CGameStatus *)((char *)&g_matchEndingTeamWheelClose + 0x1284);
+            if (prompt->first == 0) {
                 if (request->clockPaused == 0) {
-                    prompt->opened = 1;
+                    prompt->first = 1;
                     Track_RequestCameraRefresh();
                 }
                 goto block_6;

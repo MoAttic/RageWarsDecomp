@@ -682,7 +682,7 @@ void Player_UpdateHealthRegeneration(Player *player) {
     if (regenValue < g_movementHealthRegenerationSpeedThreshold) return;
     currentValue = player->health;
     if (currentValue == 0.0f) return;
-    if (player->profile->bonus != 0 && g_frontendScreenStatus.modes.tag != 0) return;
+    if (player->profile->bonus != 0 && g_frontendScreenStatus.counters.m_bFragTagOn != 0) return;
     regenValue = currentValue + (s32)(regenValue * g_movementHealthRegenerationSpeedScale) * (g_frameElapsedTime * g_movementHealthRegenerationTuning.first);
     player->health = RW_MIN_LT(regenValue, Player_GetMaxHealth(player));
 }

@@ -22,9 +22,7 @@ typedef struct SessionInitializeHandler SessionInitializeHandler;
 
 
 
-struct Prompt;
 
-struct Prompt;
 
 
 

@@ -2386,8 +2386,6 @@ typedef struct EntryOvlSceneDispatchAndRecycleQueuedTriggers EntryOvlSceneDispat
 struct ParticleEffectRelocationFrame;
 
 
-struct GameLocalizationState;
-typedef struct GameLocalizationState GameLocalizationState;
 
 
 struct GlobalsMenuSetOptionsSceneSelection;
@@ -2484,8 +2482,6 @@ typedef struct Selection Selection;
 struct Shared_AnimState;
 typedef struct Shared_AnimState Shared_AnimState;
 
-struct Shared_GlobalFlowState;
-typedef struct Shared_GlobalFlowState Shared_GlobalFlowState;
 
 struct Shared_GlobalRuntimeState;
 typedef struct Shared_GlobalRuntimeState Shared_GlobalRuntimeState;
@@ -2969,14 +2965,6 @@ struct ParticleEffectRelocationSlot {
 struct ParticleEffectRelocationFrame;
 
 
-struct GameLocalizationState;
-/**
- * @behavior Partial game settings view that exposes the language byte at offset 0x581.
- */
-struct GameLocalizationState {
-    u8 reserved[0x581];
-    u8 language;
-};
 struct GlobalsMenuSetOptionsSceneSelection;
 struct GameplayCamera;
 /**
@@ -3262,33 +3250,16 @@ struct Shared_AnimState {
     s8 activeFlag;
     char padC[0x8];
 };
-struct Shared_GlobalFlowState;
-/**
- * @behavior Global flow state that holds the scene transition and reset words, an active flag and a count.
- */
-struct Shared_GlobalFlowState {
-    char pad0[0x78];
-    s32 transition;
-    char pad7C[0x4];
-    s32 reset;
-    char pad84[0x14];
-    s32 active;
-    s32 count;
-};
 struct Shared_GlobalRuntimeState;
 /**
- * @behavior Global runtime state that exposes the actor list, message context, localization, frozen flag and flow state.
+ * @behavior Global runtime state that exposes the actor list, message context and game settings record.
  */
 struct Shared_GlobalRuntimeState {
     void * actorList;
     char pad4[0x28 - 0x4];
     s32 messageContext; /* g_frontendScreenStatus, +0x28 */
     char pad2C[0x1268 - 0x2C];
-    struct GameLocalizationState localization; /* g_gameSettings, +0x1268 */
-    char pad17EA[0x1834 - 0x17EA];
-    s32 frozen;
-    char pad1838[0x8];
-    Shared_GlobalFlowState flow;
+    Shared_Game game; /* g_gameSettings, +0x1268 */
 };
 struct Shared_PosePartEntry;
 /**

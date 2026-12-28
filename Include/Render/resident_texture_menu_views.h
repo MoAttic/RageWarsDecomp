@@ -1,7 +1,7 @@
 #ifndef RENDER_RESIDENT_TEXTURE_MENU_VIEWS_H
 #define RENDER_RESIDENT_TEXTURE_MENU_VIEWS_H
 #include "Common/round_session.h"
-#include "Render/sequence_prompt_state_views.h"
+#include "Common/rendercounters.h"
 #include "Common/residentstate.h"
 #include "Engine/simppool.h"
 typedef struct SelectionTextLoadApplyArtsendTextureOverride SelectionTextLoadApplyArtsendTextureOverride;

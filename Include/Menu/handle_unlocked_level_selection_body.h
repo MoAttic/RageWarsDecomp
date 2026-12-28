@@ -87,7 +87,7 @@ s32 Encoded_HandleUnlockedLevelSelection(s32 levelId, struct MenuBuildState *pad
 
     if (Control_IsAButtonPressed(pad->input) != 0) {
         if (target == 8000) {
-            g_gameSettings.mode1E = 1;
+            g_gameSettings.maxPlayers = 1;
             Confirming_SelectConfirmingController(pad);
             SetN64_SetTransitionTarget(&g_gameSession, 17);
             return 1;
@@ -98,7 +98,7 @@ s32 Encoded_HandleUnlockedLevelSelection(s32 levelId, struct MenuBuildState *pad
         }
         rules = &g_gameSettings;
         rules->local = 0;
-        rules->mode1E = 1;
+        rules->maxPlayers = 1;
         Confirming_SelectConfirmingController(pad);
         SetN64_SelectSpawnAndStartSession(&g_gameSession, target);
         return 1;

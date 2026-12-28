@@ -50,7 +50,7 @@ s32 Items_HandleCharacterPreviewSelectionGerman(s32 widget, MenuBuildState *menu
  * Shows the enabled or disabled label of a weapon toggle row (German build).
  * @param textRow Row whose entry index (value) names the toggle: 2 to 9. MUST be valid.
  * @return Always 0.
- * @behavior Reads g_gameSettings.menuToggles[0..6] for rows 2 to 8 and menuToggles[8] for row 9 (other rows act as
+ * @behavior Reads g_gameSettings.multiWeapon[1..7] for rows 2 to 8 and multiWeapon[9] for row 9 (other rows act as
  * row 2) and points the row text at that weapon's enabled or disabled label.
  */
 s32 Items_SelectToggleRowTextGerman(MenuBuildEntry *textRow) {
@@ -60,56 +60,56 @@ s32 Items_SelectToggleRowTextGerman(MenuBuildEntry *textRow) {
     switch (toggleRow) {
     case 2:
     default:
-        if (g_gameSettings.menuToggles[0] != 0) {
+        if (g_gameSettings.multiWeapon[1] != 0) {
             textRow->table = &g_menuToggleChargeDartRifleEnabledText;
         } else {
             textRow->table = &g_menuToggleChargeDartRifleDisabledText;
         }
         break;
     case 3:
-        if (g_gameSettings.menuToggles[1] != 0) {
+        if (g_gameSettings.multiWeapon[2] != 0) {
             textRow->table = &g_menuToggleFirestormEnabledText;
         } else {
             textRow->table = &g_menuToggleFirestormDisabledText;
         }
         break;
     case 4:
-        if (g_gameSettings.menuToggles[2] != 0) {
+        if (g_gameSettings.multiWeapon[3] != 0) {
             textRow->table = &g_menuToggleAssaultRifleEnabledText;
         } else {
             textRow->table = &g_menuToggleAssaultRifleDisabledText;
         }
         break;
     case 5:
-        if (g_gameSettings.menuToggles[3] != 0) {
+        if (g_gameSettings.multiWeapon[4] != 0) {
             textRow->table = &g_menuTogglePlasmaRifleEnabledText;
         } else {
             textRow->table = &g_menuTogglePlasmaRifleDisabledText;
         }
         break;
     case 6:
-        if (g_gameSettings.menuToggles[4] != 0) {
+        if (g_gameSettings.multiWeapon[5] != 0) {
             textRow->table = &g_menuToggleCerebralBoreEnabledText;
         } else {
             textRow->table = &g_menuToggleCerebralBoreDisabledText;
         }
         break;
     case 7:
-        if (g_gameSettings.menuToggles[5] != 0) {
+        if (g_gameSettings.multiWeapon[6] != 0) {
             textRow->table = &g_menuToggleGrenadeLauncherEnabledText;
         } else {
             textRow->table = &g_menuToggleGrenadeLauncherDisabledText;
         }
         break;
     case 8:
-        if (g_gameSettings.menuToggles[6] != 0) {
+        if (g_gameSettings.multiWeapon[7] != 0) {
             textRow->table = &g_menuToggleScorpionLauncherEnabledText;
         } else {
             textRow->table = &g_menuToggleScorpionLauncherDisabledText;
         }
         break;
     case 9:
-        if (g_gameSettings.menuToggles[8] != 0) {
+        if (g_gameSettings.multiWeapon[9] != 0) {
             textRow->table = &g_menuToggleTorpedoLauncherEnabledText;
         } else {
             textRow->table = &g_menuToggleTorpedoLauncherDisabledText;

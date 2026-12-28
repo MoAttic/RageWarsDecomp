@@ -157,7 +157,7 @@ void Player_ResetPlayerForRound(void *actor, s32 character, s32 force_active) {
     ((Player *)actor)->state = character;
     if (((Player *)actor)->computer == 0) {
         ((Player *)actor)->camera = Pools_RecycleModel(&g_frontendScreenStatus);
-        if (g_frontendScreenStatus.modes.remoteSession != 0) {
+        if (g_frontendScreenStatus.counters.transitionActive != 0) {
             ((Player *)actor)->computer = 1;
         }
     } else {
@@ -562,8 +562,8 @@ void Player_InitializePlayerPool(CPlayerPool *pool, s32 count, s32 force_active)
 
     for (i = 0; i < pool->count; i++) {
         entry = (char *)&((Shared_Game *)global)->playerSettings[i];
-        if (((CPlayerOptions *)(entry))->talsetPosse != 0) {
-            ((CPlayerOptions *)(entry))->active = 0;
+        if (((Shared_PlayerSettingsRecord *)(entry))->active != 0) {
+            ((Shared_PlayerSettingsRecord *)(entry))->enabled = 0;
         }
     }
 
@@ -580,18 +580,18 @@ void Player_InitializePlayerPool(CPlayerPool *pool, s32 count, s32 force_active)
 initialize_object:
             entry = global + entry_offset;
             object = pool->m_Players + object_offset;
-            ((struct Player *)(object))->computer = ((CPlayerOptions *)(entry))->isBot;
+            ((struct Player *)(object))->computer = ((Shared_PlayerSettingsRecord *)(entry))->locked;
             ((struct Player *)(object))->actorState = 0;
             if (((struct Player *)(object))->computer != 0) {
                 ContPad_InitControllerInput((char *)&((Player *)object)->tuning, g_botControllerProfile);
-                ((struct Player *)(object))->slot = ((CPlayerOptions *)(entry))->controller;
+                ((struct Player *)(object))->slot = (s8)((Shared_PlayerSettingsRecord *)(entry))->slot;
             } else {
                 ContPad_InitControllerInput((char *)&((Player *)object)->tuning, (u8 *)g_controllerProfiles + attribute_offset);
                 ((struct Player *)(object))->slot = i;
             }
             owner = ((struct Player *)(object))->controller;
             ((struct Player *)(object))->profile = (AiProfile *)entry;
-            object_id = ((CPlayerOptions *)(entry))->characterSkin;
+            object_id = (s8)((Shared_PlayerSettingsRecord *)(entry))->variant;
             ((struct Player *)(object))->firstHandle = 0;
             ((struct Player *)(object))->secondHandle = 0;
             ((struct Player *)(object))->model = 0;
@@ -621,8 +621,8 @@ initialize_object:
             ((struct Player *)(object))->pickupEffectToggle = 0;
             ((struct Player *)(object))->pendingBonus = 0;
             ItemMenu_ResetEntries(&((Player *)object)->itemMenu);
-            if (((CPlayerOptions *)(entry))->active != 0) {
-                Player_ResetPlayerForRound(object, ((CPlayerOptions *)(entry))->character, 1);
+            if (((Shared_PlayerSettingsRecord *)(entry))->enabled != 0) {
+                Player_ResetPlayerForRound(object, ((Shared_PlayerSettingsRecord *)(entry))->character, 1);
                 List_RemoveIntrusive(&pool->m_FreeList, object);
                 List_PrependIntrusive(&pool->m_ActiveList, object);
             }
@@ -635,19 +635,19 @@ initialize_object:
             }
     } else {
         object = pool->m_Players;
-        roster_index = ((CPlayerOptions *)(entry))->controller;
-        ((struct Player *)(object))->computer = ((CPlayerOptions *)(entry))->isBot;
+        roster_index = (s8)((Shared_PlayerSettingsRecord *)(entry))->slot;
+        ((struct Player *)(object))->computer = ((Shared_PlayerSettingsRecord *)(entry))->locked;
         ((struct Player *)(object))->actorState = 0;
         if (((struct Player *)(object))->computer != 0) {
             ContPad_InitControllerInput((char *)&((Player *)object)->tuning, g_botControllerProfile);
-            ((struct Player *)(object))->slot = ((CPlayerOptions *)(entry))->controller;
+            ((struct Player *)(object))->slot = (s8)((Shared_PlayerSettingsRecord *)(entry))->slot;
         } else {
             ContPad_InitControllerInput((char *)&((Player *)object)->tuning, &g_controllerProfiles[roster_index]);
             ((struct Player *)(object))->slot = roster_index;
         }
         owner = ((struct Player *)(object))->controller;
         ((struct Player *)(object))->profile = (AiProfile *)entry;
-        object_id = ((CPlayerOptions *)(entry))->characterSkin;
+        object_id = (s8)((Shared_PlayerSettingsRecord *)(entry))->variant;
         ((struct Player *)(object))->firstHandle = 0;
         ((struct Player *)(object))->secondHandle = 0;
         ((struct Player *)(object))->model = 0;
@@ -677,7 +677,7 @@ initialize_object:
         ((struct Player *)(object))->pickupEffectToggle = 0;
         ((struct Player *)(object))->pendingBonus = 0;
         ItemMenu_ResetEntries(&((Player *)object)->itemMenu);
-        Player_ResetPlayerForRound(object, ((CPlayerOptions *)(entry))->character, force_active);
+        Player_ResetPlayerForRound(object, ((Shared_PlayerSettingsRecord *)(entry))->character, force_active);
         List_RemoveIntrusive(&pool->m_FreeList, object);
         List_PrependIntrusive(&pool->m_ActiveList, object);
     }

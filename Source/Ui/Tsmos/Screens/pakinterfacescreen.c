@@ -2005,7 +2005,7 @@ void PAKInterface_LoadNoteList(s32 player)
     s32 note_status;
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-    GameLocalizationState *settings;
+    Shared_Game *settings;
 
 #else
 #endif
@@ -2014,7 +2014,7 @@ void PAKInterface_LoadNoteList(s32 player)
         note_status = Note_ReadNoteInfo(player, i, &status, name, ext, &size, extra1, extra2);
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        settings = (GameLocalizationState *)&g_gameSettings;
+        settings = &g_gameSettings;
 
 #else
 #endif
@@ -2405,8 +2405,8 @@ EventHandlerRecord g_alternatePlayerSettingsEventHandlerRecords[9] = {
 #if defined(VERSION_US)
 /**
  * Points a weapon toggle row at the enabled or disabled text that matches its setting.
- * @behavior Row values 2 to 8 use menuToggles 0 to 6 (charge dart rifle, firestorm, assault rifle, plasma rifle,
- *     cerebral bore, grenade launcher, scorpion launcher) and 9 uses menuToggles 8 (torpedo launcher). Any other
+ * @behavior Row values 2 to 8 use multiWeapon 1 to 7 (charge dart rifle, firestorm, assault rifle, plasma rifle,
+ *     cerebral bore, grenade launcher, scorpion launcher) and 9 uses multiWeapon 9 (torpedo launcher). Any other
  *     value is treated as 2. Writes textRow->text.
  * @param textRow Option row; value selects the toggle and text is overwritten.
  * @return Always 0.
@@ -2419,56 +2419,56 @@ s32 Items_SelectToggleRowTextGerman(MenuBuildEntry *textRow) {
     switch (toggleRow) {
     case 2:
     default:
-        if (g_gameSettings.menuToggles[0] != 0) {
+        if (g_gameSettings.multiWeapon[1] != 0) {
             textRow->table = &g_menuToggleChargeDartRifleEnabledText;
         } else {
             textRow->table = &g_menuToggleChargeDartRifleDisabledText;
         }
         break;
     case 3:
-        if (g_gameSettings.menuToggles[1] != 0) {
+        if (g_gameSettings.multiWeapon[2] != 0) {
             textRow->table = &g_menuToggleFirestormEnabledText;
         } else {
             textRow->table = &g_menuToggleFirestormDisabledText;
         }
         break;
     case 4:
-        if (g_gameSettings.menuToggles[2] != 0) {
+        if (g_gameSettings.multiWeapon[3] != 0) {
             textRow->table = &g_menuToggleAssaultRifleEnabledText;
         } else {
             textRow->table = &g_menuToggleAssaultRifleDisabledText;
         }
         break;
     case 5:
-        if (g_gameSettings.menuToggles[3] != 0) {
+        if (g_gameSettings.multiWeapon[4] != 0) {
             textRow->table = &g_menuTogglePlasmaRifleEnabledText;
         } else {
             textRow->table = &g_menuTogglePlasmaRifleDisabledText;
         }
         break;
     case 6:
-        if (g_gameSettings.menuToggles[4] != 0) {
+        if (g_gameSettings.multiWeapon[5] != 0) {
             textRow->table = &g_menuToggleCerebralBoreEnabledText;
         } else {
             textRow->table = &g_menuToggleCerebralBoreDisabledText;
         }
         break;
     case 7:
-        if (g_gameSettings.menuToggles[5] != 0) {
+        if (g_gameSettings.multiWeapon[6] != 0) {
             textRow->table = &g_menuToggleGrenadeLauncherEnabledText;
         } else {
             textRow->table = &g_menuToggleGrenadeLauncherDisabledText;
         }
         break;
     case 8:
-        if (g_gameSettings.menuToggles[6] != 0) {
+        if (g_gameSettings.multiWeapon[7] != 0) {
             textRow->table = &g_menuToggleScorpionLauncherEnabledText;
         } else {
             textRow->table = &g_menuToggleScorpionLauncherDisabledText;
         }
         break;
     case 9:
-        if (g_gameSettings.menuToggles[8] != 0) {
+        if (g_gameSettings.multiWeapon[9] != 0) {
             textRow->table = &g_menuToggleTorpedoLauncherEnabledText;
         } else {
             textRow->table = &g_menuToggleTorpedoLauncherDisabledText;
@@ -4817,7 +4817,7 @@ void PAKInterface_CopyActiveProfilesToPakSlots(s32 player) {
     globals = &g_gameSettings;
     for (i = 0; i < 4; i++) {
         if (g_profileSlotEnabledFlags[i * 400] == 0 && g_profileSlotIndices[i][0] == player &&
-            globals->slots[i].enabled == 1 && globals->slots[i].controller == 0) {
+            globals->playerSettings[i].enabled == 1 && globals->playerSettings[i].locked == 0) {
             XPlus_CopyBytes(g_pakProfileScreenState->players[player].slots[g_profileSlotResetFlags[i * 400]],
                           &g_localPlayerProfiles[i], size);
         }
@@ -4877,7 +4877,7 @@ void PAKInterface_LabelActiveProfileRows(s32 player) {
             break;
         }
         if (g_profileSlotEnabledFlags[i * 400] == 0 && g_profileSlotIndices[i][0] == player &&
-            globals->slots[i].enabled == 1 && globals->slots[i].controller == 0) {
+            globals->playerSettings[i].enabled == 1 && globals->playerSettings[i].locked == 0) {
             Node_FindWidgetByResourceId(g_pakProfileScreenState->players[player].menuWidget, id)->text = &g_localPlayerProfiles[i];
             row++;
         }

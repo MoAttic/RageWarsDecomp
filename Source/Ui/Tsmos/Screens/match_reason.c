@@ -89,8 +89,8 @@ void Frontend_OpenControllerModeResults(void) {
  */
 s32 Frontend_GetMatchEndReason(void) {
     Shared_Game *settings;
-    settings = (Shared_Game *)&g_gameSession.match.settings;
-    if (settings->laps > 0 && g_gameSession.match.rules[0].timeLimit == 0.0f) {
+    settings = &g_gameSession.match.settings;
+    if (settings->laps > 0 && g_gameSession.match.settings.counters.timeLimit == 0.0f) {
         return MATCH_END_TIME_UP;
     }
     if (Player_CheckScoreLimit((struct Round *)&g_playerViewRenderContext) != 0) {
@@ -108,7 +108,7 @@ s32 Frontend_GetMatchEndReason(void) {
         }
         break;
     }
-    return g_gameSession.match.rules[0].lastStanding == 1;
+    return g_gameSession.match.settings.counters.enabled == 1;
 }
 
 /**

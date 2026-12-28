@@ -127,9 +127,9 @@ void Playerai_HandlePlayerDeath(struct Player *player, void *attacker, s32 damag
     struct CVector3_t spawnVector;
     struct CVector3_t motionVector;
     struct Shared_GlobalPlayers *playersGlobal;
-    struct Shared_GlobalFlowState *flow;
-    struct Shared_GlobalFlowState *laterFlow;
-    struct GameLocalizationState *localization;
+    CGameStatus *flow;
+    CGameStatus *laterFlow;
+    Shared_Game *localization;
     s32 *messageContext;
     CQuatern motionOutput;
     struct Node75 *spawnProbeResult;
@@ -197,11 +197,11 @@ void Playerai_HandlePlayerDeath(struct Player *player, void *attacker, s32 damag
     ((struct Player *)player)->cooldown = 0;
     ((struct Player *)player)->zoom = 0;
     Particle_ReleaseOwnerListTwoEffects(&g_actorParticleEffectSystem, (s32)player);
-    flow = &g_transientPlayerList.flow;
-    if ((flow->active != 0)
+    flow = &g_transientPlayerList.game.counters;
+    if ((flow->enabled != 0)
         && gameplayTransitionEnabled(player->profile->enabled)
         && (i = 0, (((struct Player *)player)->profile->character == 14))) {
-        flow->count = (s32) (flow->count + 1);
+        flow->m_nTalsetLives = (s32) (flow->m_nTalsetLives + 1);
         playersGlobal = (struct Shared_GlobalPlayers *)&g_playerViewRenderContext;
         if (playersGlobal->count > 0) {
             settingsBase = (s8 *)&g_playerSettings;
@@ -382,16 +382,16 @@ case 7:
                 }
                 ((struct Player *)player)->projectileIndex = (s32) (((struct Player *)player)->projectileIndex == 0);
             }
-            if ((((struct Player *)player)->profile->bonus != 0) && (laterFlow = &g_transientPlayerList.flow, laterFlow->transition != 0)) {
+            if ((((struct Player *)player)->profile->bonus != 0) && (laterFlow = &g_transientPlayerList.game.counters, laterFlow->m_bCTFOn != 0)) {
                 if (g_fragTagObjectiveActor != 0) {
                     Actor_RequestActorState(g_fragTagObjectiveActor, &g_fragTagObjectiveActor->behaviorFlags, 1);
                     g_fragTagObjectiveActor->holdTime = 0;
-                    laterFlow->reset = 0;
+                    laterFlow->m_CTFPlayerWithFlag = 0;
                     SoundElement_PlayFlatSound(720);
                     resetMessageActor = g_transientPlayerList.actorList;
                     if (resetMessageActor != 0) {
                         messageContext = &g_transientPlayerList.messageContext;
-                        localization = &g_transientPlayerList.localization;
+                        localization = &g_transientPlayerList.game;
                         do {
                             resetMessageTarget = ((struct Player *)resetMessageActor)->camera;
                             if (resetMessageTarget != 0) {
@@ -408,7 +408,7 @@ case 7:
             childActor = g_transientPlayerList.actorList;
             if (childActor != 0) {
                 messageContext = &g_transientPlayerList.messageContext;
-                localization = &g_transientPlayerList.localization;
+                localization = &g_transientPlayerList.game;
                 do {
                     if ((childActor != player) && (((struct Player *)childActor)->effectSource == player)) {
                         releaseMessageTarget = ((struct Player *)childActor)->camera;
@@ -3156,7 +3156,7 @@ void Player_AllocPlayerList(PlayerList *list, int count) {
 void Player_UpdateWorldPlayers(struct WorldWeaponsUpdateWorldPlayers *world) {
     f32 frameTime;
     Player *player;
-    Rules *rules;
+    CGameStatus *rules;
 
     if (g_gameplayRoundState.state != 11 && g_gameplayRoundState.state != 8) {
         frameTime = g_frameElapsedTime;
@@ -3168,7 +3168,7 @@ void Player_UpdateWorldPlayers(struct WorldWeaponsUpdateWorldPlayers *world) {
         for (player = ((Shared_MenuData *)world)->transientPlayers; player != 0; player = player->next) {
             ContPad_BuildControllerState((struct ControllerInput *)player->tuning, (Player *)player);
             g_frameElapsedTime = frameTime;
-            if (rules->match.teams != 0 || rules->match.teamRule != 0) {
+            if (rules->teams != 0 || rules->m_bCTFOn != 0) {
                 Playerai_BuildEyeMarkerTransform(player);
             }
             if (g_gameSession.clockPaused == 0) {

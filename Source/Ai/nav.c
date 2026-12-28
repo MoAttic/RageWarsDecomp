@@ -906,7 +906,7 @@ s32 Nav_ShouldSeekUnclaimedTeamMarker(void **controller) {
     f32 seekThreshold;
 
     base = (char *)&g_gameSettings.counters;
-    if (((GameRules *)base)->teamRule == 0) {
+    if (((CGameStatus *)base)->m_bCTFOn == 0) {
         return 0;
     }
     if (((Player *)*controller)->profile->bonus != 0) {

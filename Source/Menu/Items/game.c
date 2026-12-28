@@ -150,7 +150,6 @@ const char s_ammoCountFormat[8] =
 #endif
 #endif
 
-#if defined(VERSION_DE)
 /**
  * Restores the whole game options record to its factory values.
  * @param options Game settings record to reset. MUST be valid.
@@ -159,118 +158,55 @@ const char s_ammoCountFormat[8] =
  * friendly fire and crosshairs on, speed scale 1.0, all ten multiplayer weapons on, training levels 0 with 3 laps,
  * and all eight multiplayer and the single player options (active). Ends with a single player session of one
  * player.
- * @note This definition is the German build one.
  */
-void Items_ResetGameOptions(COptions *options) {
+void Items_ResetGameOptions(Shared_Game *options) {
     s32 i;
     options->stereo = 1;
-    options->musicVolume = 128;
-    options->sfxVolume = 250;
-    options->speechVolume = 0xFF;
-    options->realOpacity = 128;
-    options->opacity = options->realOpacity;
+    options->volume[0] = 128;
+    options->volume[1] = 250;
+    options->volume[2] = 0xFF;
+    options->packedOptions = 128;
+    options->hudFade = options->packedOptions;
     options->lightingGamma = 0;
-    options->difficulty = 16;
-    options->cheatFlags = 0;
-    options->cheatEnabledFlags = 0;
-    options->cheatFlags = 0x04000000;
-    options->cheatEnabledFlags = 0x04000000;
+    options->sceneMask = 16;
+    options->flags = 0;
+    options->unlockedLevels = 0;
+    options->flags = 0x04000000;
+    options->unlockedLevels = 0x04000000;
 #if defined(VERSION_DE)
-    options->blood = 0;
+    options->bloodMode = 0;
 #else
-    options->blood = 1;
+    options->bloodMode = 1;
 #endif
-    options->debug = 0;
-    options->cheatEnabledFlags = 0xFFFFFFFF;
-    options->twoPlayerScreenPref = 0;
+    options->debugMode = 0;
+    options->unlockedLevels = 0xFFFFFFFF;
+    options->twoPlayerScreenPreference = 0;
     options->resolution = 0;
-    options->blTimedGame = 10;
-    options->blFragLimit = 10;
-    options->blFlagLimit = 10;
-    options->blTagLimit = 10;
-    options->blFriendlyFire = 1;
-    options->blLevel = 0;
-    options->blLevelTextureSet = 0;
-    options->blCrosshairs = 1;
-    options->multiplayerSpeedScaler = 1.0f;
+    options->laps = 10;
+    options->players = 10;
+    options->trialOther = 10;
+    options->trialScore = 10;
+    options->multiplayerRuleBytes[0] = 1;
+    options->multiplayerRuleBytes[1] = 0;
+    options->multiplayerRuleBytes[2] = 0;
+    options->bonusIcon = 1;
+    options->speedFactor = 1.0f;
     for (i = 0; i < 10; i++) {
         options->multiWeapon[i] = 1;
     }
-    options->singleTrainingLevel = 0;
-    options->singleTrainingNoOfLaps = 3;
-    options->multiTrainingLevel = 0;
-    options->multiTrainingNoOfLaps = 3;
+    options->trainingLevelAndLapOptions[0] = 0;
+    options->trainingLevelAndLapOptions[1] = 3;
+    options->trainingLevelAndLapOptions[2] = 0;
+    options->trainingLevelAndLapOptions[3] = 3;
     for (i = 0; i < 8; i++) {
-        PlayerOptions_Reset(&options->multiPlayerOptions[i], i);
+        PlayerOptions_Reset(&options->playerSettings[i], i);
     }
-    PlayerOptions_Reset(&options->singlePlayerOptions, 0);
-    options->singlePlayerOptions.active = 1;
-    options->multiPlayer = 0;
+    PlayerOptions_Reset(&options->defaults, 0);
+    options->defaults.enabled = 1;
+    options->local = 0;
     options->maxPlayers = 1;
-    options->overallGameType = 0;
+    options->controllerMode = 0;
 }
-#endif
-
-#if !(defined(VERSION_DE))
-/**
- * Restores the whole game options record to its factory values.
- * @param options Game settings record to reset. MUST be valid.
- * @behavior Sets stereo, volumes (music 128, sfx 250, speech 255), opacity 128, gamma 0, difficulty 16, cheatFlags
- * 0x04000000, cheatEnabledFlags all ones, blood 1, debug, split preference and resolution 0, match limits 10,
- * friendly fire and crosshairs on, speed scale 1.0, all ten multiplayer weapons on, training levels 0 with 3 laps,
- * and all eight multiplayer and the single player options (active). Ends with a single player session of one
- * player.
- * @note This definition is used by every build except the German one.
- */
-void Items_ResetGameOptions(COptions *options) {
-    s32 i;
-    options->stereo = 1;
-    options->musicVolume = 128;
-    options->sfxVolume = 250;
-    options->speechVolume = 0xFF;
-    options->realOpacity = 128;
-    options->opacity = options->realOpacity;
-    options->lightingGamma = 0;
-    options->difficulty = 16;
-    options->cheatFlags = 0;
-    options->cheatEnabledFlags = 0;
-    options->cheatFlags = 0x04000000;
-    options->cheatEnabledFlags = 0x04000000;
-#if defined(VERSION_DE)
-    options->blood = 0;
-#else
-    options->blood = 1;
-#endif
-    options->debug = 0;
-    options->cheatEnabledFlags = 0xFFFFFFFF;
-    options->twoPlayerScreenPref = 0;
-    options->resolution = 0;
-    options->blTimedGame = 10;
-    options->blFragLimit = 10;
-    options->blFlagLimit = 10;
-    options->blTagLimit = 10;
-    options->blFriendlyFire = 1;
-    options->blLevel = 0;
-    options->blLevelTextureSet = 0;
-    options->blCrosshairs = 1;
-    options->multiplayerSpeedScaler = 1.0f;
-    for (i = 0; i < 10; i++) {
-        options->multiWeapon[i] = 1;
-    }
-    options->singleTrainingLevel = 0;
-    options->singleTrainingNoOfLaps = 3;
-    options->multiTrainingLevel = 0;
-    options->multiTrainingNoOfLaps = 3;
-    for (i = 0; i < 8; i++) {
-        PlayerOptions_Reset(&options->multiPlayerOptions[i], i);
-    }
-    PlayerOptions_Reset(&options->singlePlayerOptions, 0);
-    options->singlePlayerOptions.active = 1;
-    options->multiPlayer = 0;
-    options->maxPlayers = 1;
-    options->overallGameType = 0;
-}
-#endif
 
 /**
  * Restores one player's options to their defaults (out-of-line copy of PlayerOptions_Reset).
@@ -281,7 +217,7 @@ void Items_ResetGameOptions(COptions *options) {
  * controller, and zeroes character, weaponSelect, handicap, characterSkin, isBoss and talsetPosse, then sets the
  * default name.
  */
-void Items_ResetPlayerSettings(CPlayerOptions *player, s8 controller) {
+void Items_ResetPlayerSettings(Shared_PlayerSettingsRecord *player, s8 controller) {
     PlayerOptions_Reset(player, controller);
 }
 

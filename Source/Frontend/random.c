@@ -134,7 +134,7 @@ void Random_SetupRandomTeams(void) {
     }
     g_gameSettings.counters.transitionActive = 1;
     game->local = 1;
-    game->mode1E = 8;
+    game->maxPlayers = 8;
     game->controllerMode = 0;
     game->laps = 0;
     game->players = 0;
