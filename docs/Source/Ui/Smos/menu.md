@@ -417,6 +417,6 @@ Parameters:
 
 ## Related
 
-- Uses: [player_join_requests](../../../Include/Common/player_join_requests.md), [Include/Frontend/frontend](../../../Include/Frontend/frontend.md), [N64_Eng](../Quag/N64_Eng.md), [SM_SMngr](SM_SMngr.md), [Source/menu](../../menu.md)
+- Uses: [player_join_requests](../../../Include/Common/player_join_requests.md), [widget_tree](../../../Include/Common/widget_tree.md), [Include/Frontend/frontend](../../../Include/Frontend/frontend.md), [text_render](../../../Include/Frontend/text_render.md), [N64_Eng](../Quag/N64_Eng.md), [SM_SMngr](SM_SMngr.md), [Source/menu](../../menu.md)
 - Used By: none
 - Related Blobs: none

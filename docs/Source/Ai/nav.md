@@ -1363,6 +1363,6 @@ Note: With fewer than two nodes the goal is set to node index 1.
 
 ## Related
 
-- Uses: [farthest](../../Include/Ai/Nav/farthest.md), [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [navigation_node_and_route_views](../../Include/Common/navigation_node_and_route_views.md), [output](../../Include/Common/output.md), [session_state](../../Include/Common/session_state.md), [small_records](../../Include/Common/small_records.md), [weaponselect](../../Include/Game/weaponselect.md), [doublebits](../../Include/Math/doublebits.md), [rangenode](../../Include/Render/rangenode.md), [events](../Engine/events.md), [Source/Engine/session](../Engine/session.md)
+- Uses: [farthest](../../Include/Ai/Nav/farthest.md), [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [navigation_actor_search_views](../../Include/Common/navigation_actor_search_views.md), [navigation_node_and_route_views](../../Include/Common/navigation_node_and_route_views.md), [output](../../Include/Common/output.md), [session_state](../../Include/Common/session_state.md), [small_records](../../Include/Common/small_records.md), [weaponselect](../../Include/Game/weaponselect.md), [doublebits](../../Include/Math/doublebits.md), [rangenode](../../Include/Render/rangenode.md), [types](../../Include/types.md), [events](../Engine/events.md), [Source/Engine/session](../Engine/session.md)
 - Used By: none
 - Related Blobs: none

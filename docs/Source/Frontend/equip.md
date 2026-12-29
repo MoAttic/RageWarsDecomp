@@ -160,6 +160,6 @@ Note: In other controller modes the next screen value is left unchanged.
 
 ## Related
 
-- Uses: [player_join_requests](../../Include/Common/player_join_requests.md), [frontend_drawmodelpreview](../../Include/Frontend/frontend_drawmodelpreview.md), [ovl1_j](../../Include/Pakinterfacescreen/ovl1_j.md), [types](../../Include/types.md)
+- Uses: [player_join_requests](../../Include/Common/player_join_requests.md), [frontend_drawmodelpreview](../../Include/Frontend/frontend_drawmodelpreview.md), [results_player_panels](../../Include/Frontend/results_player_panels.md), [ovl1_j](../../Include/Pakinterfacescreen/ovl1_j.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

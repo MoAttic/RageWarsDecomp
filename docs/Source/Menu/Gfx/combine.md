@@ -372,6 +372,6 @@ Parameters:
 
 ## Related
 
-- Uses: [argb_color](../../../Include/Common/argb_color.md), [rectangle_draw](../../../Include/Common/rectangle_draw.md), [resident_event_handler](../../../Include/Common/resident_event_handler.md), [texture](../../../Include/Common/texture.md), [text_render](../../../Include/Frontend/text_render.md), [image_and_display_command_views](../../../Include/Menu/image_and_display_command_views.md), [types](../../../Include/types.md)
+- Uses: [argb_color](../../../Include/Common/argb_color.md), [rectangle_draw](../../../Include/Common/rectangle_draw.md), [resident_event_handler](../../../Include/Common/resident_event_handler.md), [texture](../../../Include/Common/texture.md), [layout](../../../Include/Frontend/layout.md), [text_render](../../../Include/Frontend/text_render.md), [image_and_display_command_views](../../../Include/Menu/image_and_display_command_views.md), [types](../../../Include/types.md)
 - Used By: none
 - Related Blobs: none

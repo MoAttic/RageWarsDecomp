@@ -1455,6 +1455,6 @@ Returns: always 0.
 
 ## Related
 
-- Uses: [type_text_event_table](../../Include/Data/Ui/type_text_event_table.md), [archivedata](../../Include/Frontend/archivedata.md), [node_layouts](../../Include/Frontend/node_layouts.md), [widget_layouts](../../Include/Frontend/widget_layouts.md), [resmgr_string_memory](../../Include/Resmgr/resmgr_string_memory.md), [types](../../Include/types.md), [N64_Eng](../Ui/Quag/N64_Eng.md)
+- Uses: [widget_tree](../../Include/Common/widget_tree.md), [type_text_event_table](../../Include/Data/Ui/type_text_event_table.md), [archivedata](../../Include/Frontend/archivedata.md), [layout](../../Include/Frontend/layout.md), [node_layouts](../../Include/Frontend/node_layouts.md), [text_render](../../Include/Frontend/text_render.md), [widget_layouts](../../Include/Frontend/widget_layouts.md), [resmgr_string_memory](../../Include/Resmgr/resmgr_string_memory.md), [types](../../Include/types.md), [N64_Eng](../Ui/Quag/N64_Eng.md)
 - Used By: none
 - Related Blobs: none

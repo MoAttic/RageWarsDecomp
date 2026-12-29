@@ -53,6 +53,6 @@ Parameters:
 
 ## Related
 
-- Uses: [teammenu](../../Include/Menu/teammenu.md), [fx](../fx.md)
+- Uses: [layout](../../Include/Frontend/layout.md), [teammenu](../../Include/Menu/teammenu.md), [types](../../Include/types.md), [fx](../fx.md)
 - Used By: none
 - Related Blobs: none

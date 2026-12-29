@@ -65,5 +65,5 @@ None.
 ## Related
 
 - Uses: [actor_definition](actor_definition.md), [ai_behaviour_types](ai_behaviour_types.md), [aiprofile](aiprofile.md), [navigation_graph](navigation_graph.md), [sharedplayer](sharedplayer.md), [types](../types.md)
-- Used By: [Source/Ai/Nav/player](../../Source/Ai/Nav/player.md), [playerai](../../Source/Ai/playerai.md)
+- Used By: [Source/Ai/Nav/player](../../Source/Ai/Nav/player.md), [portal](../../Source/Ai/Nav/portal.md), [playerai](../../Source/Ai/playerai.md), [Source/Engine/scene](../../Source/Engine/scene.md)
 - Related Blobs: none

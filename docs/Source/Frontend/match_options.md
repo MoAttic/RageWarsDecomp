@@ -265,6 +265,6 @@ Note: Rule widgets range 0 to 100 and wrap. The count widget ranges from its def
 
 ## Related
 
-- Uses: [level_goal](../../Include/Common/level_goal.md), [menulistscreen](../../Include/Common/menulistscreen.md), [widget_tree](../../Include/Common/widget_tree.md), [archivedata](../../Include/Frontend/archivedata.md), [scroll](../../Include/Menu/scroll.md), [types](../../Include/types.md), [menuimage](menuimage.md)
+- Uses: [level_goal](../../Include/Common/level_goal.md), [menu_options_and_results](../../Include/Common/menu_options_and_results.md), [menulistscreen](../../Include/Common/menulistscreen.md), [widget_tree](../../Include/Common/widget_tree.md), [archivedata](../../Include/Frontend/archivedata.md), [scroll](../../Include/Menu/scroll.md), [types](../../Include/types.md), [menuimage](menuimage.md), [options](../options.md)
 - Used By: none
 - Related Blobs: none

@@ -62,6 +62,6 @@ Returns: 1 when the match qualifies, otherwise 0.
 
 ## Related
 
-- Uses: [aiprofile](../../Include/Common/aiprofile.md), [player_settings](../../Include/Common/player_settings.md)
+- Uses: [aiprofile](../../Include/Common/aiprofile.md), [characterselectionroot](../../Include/Common/characterselectionroot.md), [menulistscreen](../../Include/Common/menulistscreen.md), [player_settings](../../Include/Common/player_settings.md), [resident_event_handler](../../Include/Common/resident_event_handler.md), [weapon_unlock_presets](../../Include/Common/weapon_unlock_presets.md), [player_inventory](../../Include/Weapons/player_inventory.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

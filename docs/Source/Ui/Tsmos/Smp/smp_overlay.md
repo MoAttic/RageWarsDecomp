@@ -621,6 +621,6 @@ Returns: The handler's result, or 0 when no entry matches.
 
 ## Related
 
-- Uses: [game_session](../../../../Include/Common/game_session.md), [pakqueuestate](../../../../Include/Common/pakqueuestate.md), [archivedata](../../../../Include/Frontend/archivedata.md), [Include/Frontend/frontend](../../../../Include/Frontend/frontend.md), [resmgr_string_memory](../../../../Include/Resmgr/resmgr_string_memory.md), [cteamselect](../../../Ai/cteamselect.md), [Source/Engine/session](../../../Engine/session.md), [N64_Eng](../../Quag/N64_Eng.md), [Source/menu](../../../menu.md)
+- Uses: [game_session](../../../../Include/Common/game_session.md), [pakqueuestate](../../../../Include/Common/pakqueuestate.md), [widget_tree](../../../../Include/Common/widget_tree.md), [archivedata](../../../../Include/Frontend/archivedata.md), [Include/Frontend/frontend](../../../../Include/Frontend/frontend.md), [text_render](../../../../Include/Frontend/text_render.md), [resmgr_string_memory](../../../../Include/Resmgr/resmgr_string_memory.md), [cteamselect](../../../Ai/cteamselect.md), [Source/Engine/session](../../../Engine/session.md), [N64_Eng](../../Quag/N64_Eng.md), [Source/menu](../../../menu.md)
 - Used By: none
 - Related Blobs: none

@@ -40,6 +40,6 @@ Behavior:
 
 ## Related
 
-- Uses: [Include/Frontend/frontend](../../../Include/Frontend/frontend.md), [N64_Eng](../Quag/N64_Eng.md), [TSMOS](TSMOS.md), [Source/menu](../../menu.md)
+- Uses: [archive_chunk_images](../../../Include/Common/archive_chunk_images.md), [record](../../../Include/Common/record.md), [Include/Frontend/frontend](../../../Include/Frontend/frontend.md), [N64_Eng](../Quag/N64_Eng.md), [TSMOS](TSMOS.md), [Source/menu](../../menu.md)
 - Used By: none
 - Related Blobs: none

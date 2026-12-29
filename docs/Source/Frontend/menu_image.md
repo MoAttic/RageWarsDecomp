@@ -240,6 +240,6 @@ Note: The 9 by 4 sprite scale is widened for video modes 1 and 2.
 
 ## Related
 
-- Uses: [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [archivedata](../../Include/Frontend/archivedata.md), [rangenode](../../Include/Render/rangenode.md), [menuimage](menuimage.md)
+- Uses: [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [archivedata](../../Include/Frontend/archivedata.md), [results_player_panels](../../Include/Frontend/results_player_panels.md), [rangenode](../../Include/Render/rangenode.md), [menuimage](menuimage.md)
 - Used By: none
 - Related Blobs: none

@@ -29,5 +29,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [N64_Eng](../../Source/Ui/Quag/N64_Eng.md), [TSMOS](../../Source/Ui/Tsmos/TSMOS.md), [n64eng](../../Source/Ui/n64eng.md)
+- Used By: [E_SMem](../../Source/Ui/Quag/E_SMem.md), [N64_Eng](../../Source/Ui/Quag/N64_Eng.md), [TSMOS](../../Source/Ui/Tsmos/TSMOS.md), [initfrontendmenus](../../Source/Ui/Tsmos/initfrontendmenus.md), [tsmos_initializeeuropeanfrontend](../../Source/Ui/Tsmos/tsmos_initializeeuropeanfrontend.md), [tsmos_scalewidgettree](../../Source/Ui/Tsmos/tsmos_scalewidgettree.md), [tsmos_updatefrontend](../../Source/Ui/Tsmos/tsmos_updatefrontend.md), [n64eng](../../Source/Ui/n64eng.md)
 - Related Blobs: none

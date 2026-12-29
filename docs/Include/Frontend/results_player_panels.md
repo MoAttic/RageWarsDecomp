@@ -41,5 +41,5 @@ None.
 ## Related
 
 - Uses: [label](../Common/label.md), [resident_event_handler](../Common/resident_event_handler.md), [Include/Frontend/frontend](frontend.md), [types](../types.md)
-- Used By: [archivedata](archivedata.md), [menuimage](../../Source/Frontend/menuimage.md)
+- Used By: [archivedata](archivedata.md), [equip](../../Source/Frontend/equip.md), [menu_image](../../Source/Frontend/menu_image.md), [menuimage](../../Source/Frontend/menuimage.md), [Source/Frontend/player](../../Source/Frontend/player.md)
 - Related Blobs: none

@@ -83,6 +83,6 @@ Parameters:
 
 ## Related
 
-- Uses: [text_render](../../../Include/Frontend/text_render.md), [image_and_display_command_views](../../../Include/Menu/image_and_display_command_views.md), [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md)
+- Uses: [layout](../../../Include/Frontend/layout.md), [text_render](../../../Include/Frontend/text_render.md), [image_and_display_command_views](../../../Include/Menu/image_and_display_command_views.md), [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md)
 - Used By: none
 - Related Blobs: none

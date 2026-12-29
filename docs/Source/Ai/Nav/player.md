@@ -512,6 +512,6 @@ Returns: The new aim offset in radians.
 
 ## Related
 
-- Uses: [farthest](../../../Include/Ai/Nav/farthest.md), [game_session](../../../Include/Common/game_session.md), [integerstate2c](../../../Include/Common/integerstate2c.md), [output](../../../Include/Common/output.md), [instcol](../../Engine/Unicol/instcol.md), [contpad](../../Engine/contpad.md)
+- Uses: [farthest](../../../Include/Ai/Nav/farthest.md), [game_session](../../../Include/Common/game_session.md), [integerstate2c](../../../Include/Common/integerstate2c.md), [navigation_node_and_route_views](../../../Include/Common/navigation_node_and_route_views.md), [output](../../../Include/Common/output.md), [types](../../../Include/types.md), [instcol](../../Engine/Unicol/instcol.md), [contpad](../../Engine/contpad.md)
 - Used By: none
 - Related Blobs: none

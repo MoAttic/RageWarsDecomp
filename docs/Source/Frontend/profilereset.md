@@ -177,6 +177,6 @@ Note: The EU build reads its event ids from g_profileResetEventIdsEu.
 
 ## Related
 
-- Uses: none
+- Uses: [menu_model_preview](../../Include/Common/menu_model_preview.md)
 - Used By: none
 - Related Blobs: none

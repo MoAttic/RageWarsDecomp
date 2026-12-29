@@ -51,6 +51,6 @@ Parameters:
 
 ## Related
 
-- Uses: [N64_Eng](../../Ui/Quag/N64_Eng.md), [Source/menu](../../menu.md)
+- Uses: [widget_tree](../../../Include/Common/widget_tree.md), [text_render](../../../Include/Frontend/text_render.md), [N64_Eng](../../Ui/Quag/N64_Eng.md), [Source/menu](../../menu.md)
 - Used By: none
 - Related Blobs: none

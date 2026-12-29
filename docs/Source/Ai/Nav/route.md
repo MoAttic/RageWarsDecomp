@@ -113,6 +113,6 @@ Parameters:
 
 ## Related
 
-- Uses: none
+- Uses: [navigation_node_and_route_views](../../../Include/Common/navigation_node_and_route_views.md), [types](../../../Include/types.md)
 - Used By: none
 - Related Blobs: none

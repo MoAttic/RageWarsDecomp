@@ -158,6 +158,6 @@ Behavior:
 
 ## Related
 
-- Uses: [runtime_declarations](../../../Include/Common/runtime_declarations.md)
+- Uses: [record](../../../Include/Common/record.md), [runtime_declarations](../../../Include/Common/runtime_declarations.md)
 - Used By: none
 - Related Blobs: none

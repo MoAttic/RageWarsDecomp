@@ -860,6 +860,6 @@ Behavior:
 
 ## Related
 
-- Uses: [resmgr_string_memory](../../Include/Resmgr/resmgr_string_memory.md)
+- Uses: [layout](../../Include/Frontend/layout.md), [resmgr_string_memory](../../Include/Resmgr/resmgr_string_memory.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

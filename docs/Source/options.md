@@ -59,5 +59,5 @@ Returns: Result of the open.
 ## Related
 
 - Uses: [game_session](../Include/Common/game_session.md), [osviscale](../Include/Common/osviscale.md), [game_options_labels](../Include/Frontend/game_options_labels.md), [scroll](../Include/Menu/scroll.md), [types](../Include/types.md), [menuimage](Frontend/menuimage.md)
-- Used By: none
+- Used By: [match_options](Frontend/match_options.md)
 - Related Blobs: none

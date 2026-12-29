@@ -316,6 +316,6 @@ Returns: Always 0.
 
 ## Related
 
-- Uses: [rangenode](../../../../Include/Render/rangenode.md), [resmgr_string_memory](../../../../Include/Resmgr/resmgr_string_memory.md), [N64_Eng](../../Quag/N64_Eng.md)
+- Uses: [widget_tree](../../../../Include/Common/widget_tree.md), [text_render](../../../../Include/Frontend/text_render.md), [rangenode](../../../../Include/Render/rangenode.md), [resmgr_string_memory](../../../../Include/Resmgr/resmgr_string_memory.md), [N64_Eng](../../Quag/N64_Eng.md)
 - Used By: none
 - Related Blobs: none

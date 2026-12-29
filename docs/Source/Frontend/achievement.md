@@ -38,6 +38,6 @@ Note: Unlocks after the second are still saved in the flags, only not reported.
 
 ## Related
 
-- Uses: [types](../../Include/types.md)
+- Uses: [characterselectionroot](../../Include/Common/characterselectionroot.md), [menulistscreen](../../Include/Common/menulistscreen.md), [resident_event_handler](../../Include/Common/resident_event_handler.md), [weapon_unlock_presets](../../Include/Common/weapon_unlock_presets.md), [player_inventory](../../Include/Weapons/player_inventory.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

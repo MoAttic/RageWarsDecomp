@@ -136,6 +136,6 @@ Returns: always 0.
 
 ## Related
 
-- Uses: [Include/Achieve/achieve](../../Include/Achieve/achieve.md), [runtime_declarations](../../Include/Common/runtime_declarations.md)
+- Uses: [Include/Achieve/achieve](../../Include/Achieve/achieve.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none
