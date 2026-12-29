@@ -9,6 +9,7 @@
 #include "Snapshot/snapshot_checkstatusprompt.h"
 #include "Menu/Pak/Profile/profile_symbols.h"
 #include "Menu/menu_address_symbols.h"
+#include "Menu/Pak/snapshot.h"
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))
 #endif
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))

@@ -6,6 +6,11 @@
 #include "Rsp/random_direction_and_affine_math.h"
 #include "Engine/Audio/T2SoundElement.h"
 #include "Ui/XFiles/x_plus.h"
+#include "Frontend/join.h"
+#include "Frontend/node.h"
+#include "Frontend/random.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /* unit JOIN_CYCLEJOINREQUESTRANK.CPP */
 #if defined(VERSION_DE)

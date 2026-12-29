@@ -6,6 +6,10 @@
 #include "Smp/smp_slider.h"
 #include "Engine/Audio/T2soundelement/sound_context_control.h"
 #include "Engine/Audio/T2SoundElement.h"
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/Smp/smp_fade.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
 #include "Menu/scroll.h"

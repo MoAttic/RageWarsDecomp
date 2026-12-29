@@ -6,9 +6,6 @@
 #include "Common/pickup_entry_tables.h"
 struct Selection;
 struct SelectionNavAppendDirectionalRouteStage;
-extern s32 Nav_AdvancePickupRouteSelection(struct Selection *sel);
-extern s32 Nav_AppendDirectionalRouteStage(struct SelectionNavAppendDirectionalRouteStage *sel);
-extern s32 Nav_InsertPickupRouteNode(struct SelectionNavAppendDirectionalRouteStage *sel);
 
 extern int Pickup_HandleItemUpdate(void);
 

@@ -1,8 +1,12 @@
 #include "Common/playerprofiles.h"
-#include "Frontend/frontend_dispatchprofileresetevent.h"
+#include "Common/menu_model_preview.h"
+struct MenuWidget;
 #include "Scene/cache_allocateresourceat.h"
 #include "Resmgr/stream.h"
 #include "Common/frontend_clock_state.h"
+#include "Frontend/profilereset.h"
+#include "Frontend/node.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 #if defined(VERSION_EU_X)
 #include "Ai/playerprofile.h"

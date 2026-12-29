@@ -11,6 +11,8 @@
 #include "World/playerprofile.h"
 #include "Menu/character_unlocks.h"
 #include "Data/data_address_symbols.h"
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
 
 
 #if defined(VERSION_DE)

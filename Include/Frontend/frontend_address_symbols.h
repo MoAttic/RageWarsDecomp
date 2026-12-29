@@ -144,7 +144,6 @@ extern struct ManagerFrontendReleaseAllChunkImages g_frontendResourceScreenCount
 extern struct ArchiveTextureEntry *g_frontendResourceTextures;
 extern struct FrontendTextureTimerEntry *g_frontendResourceTextureTimers;
 extern char s_frontendResourceOpenMode;
-extern void Frontend_ConfigureOwnedImage(struct Config *out, int type, short x, short y, int a, int b, int enable1, int d, int e, int enable2, int f, int g, int last);
 extern void *g_frontendResourceFonts;
 extern s32 g_pakUseScannedChannel;
 extern s32 g_pakPlayerMessagePending;
@@ -159,7 +158,6 @@ extern f32 g_fourPlayerBadgeUpperY;
 extern f32 g_fourPlayerBadgeLowerY;
 extern Gfx *g_displayListCursor;
 extern PlayerCountEventHandler g_playerCountEventHandlers;
-extern void Random_InitGameStatus(f32,s32,s32,s32,s32,s32,s32);
 extern TrialCatalogueEventHandlerFn g_trialCatalogueEventHandlers;
 extern TrialOptionsEventHandlerFn g_trialOptionsEventHandlers;
 extern struct MatchScoreScreen *g_matchResultBadgeScreen;

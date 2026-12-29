@@ -9,10 +9,14 @@
 #include "Ai/ai_functions.h"
 #include "Common/integerstate2c.h"
 #include "Render/playerai_toggleforcemarker.h"
-#include "Ai/portal_isnodemovementblocked.h"
+#include "Ai/shared_pickupgoalnode.h"
+#include "types.h"
+#include "Common/navigation_node_and_route_views.h"
 #include "Engine/Unicol/instcol.h"
 #include "Ai/Nav/farthest.h"
 #include "Rsp/random_direction_and_affine_math.h"
+#include "Ai/Nav/player.h"
+#include "Ai/Nav/portal.h"
 
 /* Resets a player controller: marks the active, requested and committed selections empty, sets the
    request kind to 0xB, clears the four link words to -1, resets the stage counters

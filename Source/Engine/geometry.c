@@ -318,6 +318,7 @@ void Geometry_DrawIntensityMask(void *matrix, s32 pass, u32 alpha) {
 }
 
 #include "Engine/geometry_layouts.h"
+#include "Engine/mattable.h"
 
 
 /**

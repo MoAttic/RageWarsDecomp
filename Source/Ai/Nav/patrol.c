@@ -7,6 +7,8 @@
 #include "Engine/Scene/scene_findtrackedactors.h"
 #include "Behaviour/behaviour.h"
 #include "Ai/nav_symbols.h"
+#include "Ai/Nav/player.h"
+#include "Ai/Nav/portal.h"
 
 /* Runs a computer player's patrol step: starts its route on the first route of g_world_AchieveUpdateresultsscreen,
    or random roaming (-2) when there are none; once within g_patrolGoalArrivalDistance of its goal node it advances the

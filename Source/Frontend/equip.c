@@ -1,5 +1,5 @@
 #include "Frontend/menu_image.h"
-#include "Frontend/equip_activateequipmentpanel.h"
+#include "Frontend/results_player_panels.h"
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "Common/playerprofiles.h"
 #include "World/playerprofile.h"
@@ -8,6 +8,10 @@
 #include "Common/player_join_requests.h"
 #include "types.h"
 #include "Frontend/frontend_drawmodelpreview.h"
+#include "Frontend/equip.h"
+#include "Frontend/model.h"
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
 
 /* unit EQUIP_ACTIVATEEQUIPMENTPANEL.CPP */
 

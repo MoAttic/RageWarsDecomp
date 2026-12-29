@@ -16,11 +16,12 @@
 #include "Common/pak_preview_selection.h"
 #include "types.h"
 #include "Menu/Pak/note.h"
-#include "Menu/snapshot_savecontrollerrecord.h"
+struct MenuBuildState;
 #include "Menu/Pak/profile.h"
 #include "Menu/menu_address_symbols.h"
 #include "Menu/Pak/prompt.h"
 #include "Control/control.h"
+#include "Menu/Pak/snapshot.h"
 
 /* Value of menu->extraArgument while the pak ready dialog is still awaiting its confirmation (a marker, not a text pointer). */
 #define PAK_PROMPT_PENDING ((struct MenuBuildDefinition *)1)

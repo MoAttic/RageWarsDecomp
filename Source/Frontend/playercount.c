@@ -7,6 +7,10 @@
 #include "Scene/cache_allocateresourceat.h"
 #include "Menu/menu_advancefademeter.h"
 #include "Engine/Audio/T2SoundElement.h"
+#include "Frontend/playercount.h"
+#include "Frontend/node.h"
+#include "Ui/Tsmos/Smp/smp_fade.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /* unit FRONTEND_INCREASEPLAYERCOUNT_DATA.CPP */
 const unsigned char s_playerCountFormatStorage[] = {

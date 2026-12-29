@@ -11,7 +11,13 @@
 #include "types.h"
 #include "Achieve/achieve.h"
 #include "Ai/player_drawtintedplayer.h"
-#include "Achieve/achieve_match_setup.h"
+#include "Common/resident_event_handler.h"
+#include "Common/frontend_clock_state.h"
+#include "Common/menulistscreen.h"
+#include "Common/characterselectionroot.h"
+#include "Common/weapon_unlock_presets.h"
+#include "Weapons/player_inventory.h"
+struct Player;
 #include "Ai/Player/player_getammocapacity.h"
 #include "Ai/Player/player_resetplayerforround.h"
 #include "Ai/Player/player_startplayeranimation.h"
@@ -48,6 +54,8 @@
 #include "Engine/contpad.h"
 #include "Engine/Audio/T2soundelement/sound_context_control.h"
 #include "Ai/player_ammo_gift.h"
+#include "Achieve/match_qualifies.h"
+#include "Ai/Nav/portal.h"
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 #include "Render/rangenode.h"
 #endif

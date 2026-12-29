@@ -1,7 +1,13 @@
 #include "Frontend/player.h"
 #include "types.h"
 #include "Common/cache_allocateresource.h"
-#include "Achieve/achieve_match_setup.h"
+#include "Common/resident_event_handler.h"
+#include "Common/frontend_clock_state.h"
+#include "Common/menulistscreen.h"
+#include "Common/characterselectionroot.h"
+#include "Common/weapon_unlock_presets.h"
+#include "Weapons/player_inventory.h"
+struct Player;
 #include "Common/world.h"
 #include "Common/scene_frame_and_effect_updates.h"
 #include "Menu/Items/Scene/scene_loadlevelresources.h"
@@ -17,7 +23,8 @@
 #include "Engine/Instance/simpinst.h"
 #include "LIBC.H"
 #include "Common/packed_callback_symbols.h"
-#include "Ai/Nav/portal_linknavigationobjects.h"
+#include "Common/integerstate2c.h"
+struct Shared_Arg0;
 #include "Ai/Nav/farthest.h"
 #include "Ovlgame/scene_dispatchandrecyclequeuedtriggers.h"
 #include "Engine/Unicol/collide.h"
@@ -83,6 +90,10 @@
 #include "Engine/cache.h"
 #include "Render/timed_session_transitions.h"
 #include "Onscrn/onscreen_drawscaledmaskedtilegrid.h"
+#include "Achieve/results.h"
+#include "Ai/Nav/player.h"
+#include "Ai/Nav/portal.h"
+#include "Ovlgame/dynlight.h"
 #if defined(VERSION_US)
 #endif
 #if defined(VERSION_US)

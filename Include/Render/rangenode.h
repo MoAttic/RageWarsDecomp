@@ -23,15 +23,12 @@ typedef struct Blast Blast;
 
 extern float k_teamClipPrimaryFlagScale;
 
-
-
 struct Limit;
 
 extern void Events_IgnoreEvent(int unusedActor, int unusedEvent, int unusedValue, int unusedContext, ...);
 
 struct EventCounterParameters;
 typedef struct EventCounterParameters EventCounterParameters;
-
 
 struct Blast;
 /**
@@ -65,14 +62,11 @@ struct ParamsEventsStartActorEmitter {
     u8 scale;
 };
 
-
-
 extern float k_eventUpperHeightRange;
 
 extern float k_eventLowerHeightRange;
 
 extern float k_teamClipSecondaryFlagScale;
-
 
 struct ContextEventsStartActorEmitter;
 typedef struct ContextEventsStartActorEmitter ContextEventsStartActorEmitter;
@@ -91,8 +85,6 @@ struct EventCounterParameters {
     /** Team number. @behavior The handler MUST compare it with the actors. */
     s32 team;
 };
-
-
 
 struct Filter;
 /**
@@ -136,9 +128,6 @@ extern struct SceneEffect *Animpool_SpawnAnimationObject(struct CAnimPool *scene
                       CVector3 color, s32 *ref);
 
 #endif
-
-extern void Rumble_ExpandMeshMaterial(struct MeshMaterial *, struct CROMSection *);
-
 
 extern void SetN64_OnWorldViewDraw(void);
 

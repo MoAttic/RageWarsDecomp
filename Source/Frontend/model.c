@@ -1,4 +1,5 @@
 #include "Engine/scene_drawopaqueactors.h"
+#include "Frontend/model.h"
 
 /* unit MODEL.CPP */
 /**

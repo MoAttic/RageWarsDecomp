@@ -3,18 +3,9 @@
 #include "types.h"
 #include "Common/runtime_declarations.h"
 #include "Common/resident_event_handler.h"
-#include "Join/join_cyclejoinrequestrank.h"
 struct RequestDrawPair;
-extern s32 Join_CountOpenPlayerSlots(void);
-
-
 
 extern s32 Key_FindKeyIndex(s32 key);
-
-extern void Join_SeatJoinRequests(void);
-
-
-extern s32 Join_ScoreJoinRequestEntries(void);
 
 struct PlayerJoinRequestEntry;
 /**
@@ -36,10 +27,6 @@ struct PlayerJoinRequestEntry {
 /* g_joinRequestEntries: the three join requests the request menus edit and Join_SeatJoinRequests seats. */
 extern struct PlayerJoinRequestEntry g_joinRequestEntries[3];
 
-
-
-
-
 /**
  * A pair of image values that the join request rows show for one rank.
  * @behavior Gives the two images of a request row, looked up by the request's rank.
@@ -50,7 +37,6 @@ typedef struct RequestDrawPair {
     /** Image of the second value widget. @behavior The request row MUST show it for its rank. */
     s32 second; /* +0x4 */
 } RequestDrawPair;
-extern s32 Join_FindJoinModelIndex(s32, s32);
 extern struct RequestDrawPair g_joinRequestDrawPairs[];
 
 /**
@@ -73,5 +59,4 @@ struct CourseOptionsScreen {
 };
 extern struct CourseOptionsScreen *g_courseOptionsScreen;
 extern s32 Menu_GetPreviousScreenOwner(s32);
-extern void Join_UpdateJoinRequestDisplay(s32);
 #endif

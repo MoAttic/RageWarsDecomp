@@ -1,5 +1,6 @@
 #include "Multi/initial.h"
 #include "../../Sdk/Include/Audio/sprintf.H"
+#include "Multi/variable.h"
 
 /**
  * Reads the variable's value by its runtime type, scales it and formats it with the optional name.

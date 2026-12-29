@@ -10,7 +10,8 @@
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Common/player_action_and_pose_views.h"
 #include "Engine/scene_drawopaqueactors.h"
-#include "Ai/Nav/nav_updatecomputerplayerstatus.h"
+#include "types.h"
+struct Brain;
 #include "Ai/playerai_updatedelayeddamage__player.h"
 #include "Ai/player_motion_state_transitions.h"
 #include "Pickup/pickup_applypowerup.h"
@@ -51,6 +52,8 @@
 #include "Ai/ai_functions.h"
 #include "Rsp/random_direction_and_affine_math.h"
 #include "Engine/Instance/insthdr.h"
+#include "Ai/Nav/player.h"
+#include "Ai/Nav/portal.h"
 
 /* Draws a player's HUD for one frame unless the game state is 8 or 11: ticks the HUD animations,
    draws the health counter and its hurt flash (four corner sprites in an environment colour that

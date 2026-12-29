@@ -22,7 +22,9 @@
 #endif
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))
 #endif
-#include "Menu/Pak/snapshot_closenotebrowser.h"
+#include "Common/player_message_menu.h"
+#include "Menu/pak_profile_prompt_views.h"
+struct MenuBuildState;
 #include "Ai/Player/player_getammocapacity.h"
 #include "Menu/menu_createmenufromparameters.h"
 #include "Menu/Pak/profile.h"
@@ -30,6 +32,7 @@
 #include "Menu/Pak/Snapshot/snapshot_checkeuropeansaveavailability_symbols.h"
 #include "Menu/built_menu.h"
 #include "Cache/cache_allocateresourceat.h"
+#include "Menu/Pak/snapshot.h"
 
 const char g_pakSingleSaveBlockName[18] = "Single Save Block";
 

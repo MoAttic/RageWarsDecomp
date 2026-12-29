@@ -68,7 +68,6 @@ struct WidgetTreeNode {
     s32 scaled;
 };
 
-
 struct t_dldc;
 typedef struct t_dldc sm_dldc;
 
@@ -86,7 +85,6 @@ struct NodeFrontendReplaceWidgetLinks {
     /** First child. @behavior MAY be null. */
     struct NodeFrontendReplaceWidgetLinks *firstChild;
 };
-
 
 /**
  * A widget seen as a link of its parent chain, with its resource id, flags and position.
@@ -112,10 +110,6 @@ typedef struct WidgetNode {
     /** Vertical position inside the parent, in pixels. @behavior Layout MUST add the parent position. */
     s16 y;
 } WidgetNode;
-
-
-
-
 
 struct WidgetFrontendDrawImageWidget;
 /**
@@ -170,7 +164,6 @@ struct Tree;
 
 struct BatchRec;
 typedef struct BatchRec BatchRec;
-
 
 struct NodeFrontendReplaceWidgetLinks;
 typedef struct NodeFrontendReplaceWidgetLinks NodeFrontendReplaceWidgetLinks;
@@ -246,7 +239,6 @@ struct Tree {
 };
 typedef struct Tree Tree;
 
-
 struct t_dldc;
 /**
  * A draw context: origin, flags, scale, alpha and clip region.
@@ -268,7 +260,6 @@ struct t_dldc {
     /** Clip region. @behavior Drawing MUST stay inside it. */
     struct WidgetRect Rgn;
 };
-
 
 struct MenuWidget;
 
@@ -373,19 +364,10 @@ struct Slider {
 struct Slider;
 typedef struct Slider Slider;
 
-
 struct WidgetLayout;
 typedef struct WidgetLayout WidgetLayout;
 
-
-
-
 extern int g_textBatchFontId;
-
-
-
-
-
 
 struct MenuWidget;
 
@@ -403,6 +385,5 @@ struct BatchRec {
     s32 count;
 };
 
-char *Node_GetStringByIndex(s32);
 s32 Node_CompareRecordShortValuesRomEntry(char *, char *);
 #endif

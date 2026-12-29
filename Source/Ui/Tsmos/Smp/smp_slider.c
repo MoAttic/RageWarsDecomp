@@ -6,9 +6,13 @@
 #include "Scene/cache_allocateresourceat.h"
 #include "Resmgr/resmgr_string_memory.h"
 #include "Ui/ui_address_symbols.h"
-#include "Frontend/widget_drawtextwidget.h"
+#include "Common/widget_tree.h"
+#include "Frontend/text_render.h"
+struct TextWidget;
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "Engine/Audio/T2SoundElement.h"
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
 
 /**
  * Sets the zoom phase of a fade controller and plays the sound of opening or closing.

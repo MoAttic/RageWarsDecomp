@@ -1,5 +1,9 @@
 #include "Common/player_join_requests.h"
 #include "Menu/course.h"
+#include "Frontend/join.h"
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 #if defined(VERSION_DE)
 

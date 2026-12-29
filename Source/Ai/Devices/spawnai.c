@@ -14,6 +14,7 @@
 #include "Engine/actor_state_bits.h"
 #include "Engine/session.h"
 #include "Engine/Animpool/animpool_spawnsceneeffect.h"
+#include "Ai/Devices/spawnai.h"
 
 /* Dispatch configured object, particle, or weighted-choice spawns and update the owner count. */
 

@@ -1,7 +1,8 @@
 #include "Common/menulistscreen.h"
 #include "Frontend/archivedata.h"
 #include "Frontend/join_randomizejoinrequestentries.h"
-#include "Frontend/frontend_activatematchoptionaction.h"
+#include "Common/menu_options_and_results.h"
+#include "options.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Ui/Tsmos/Smp/smp_button.h"
 #include "types.h"
@@ -12,6 +13,11 @@
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "Common/widget_tree.h"
 #include "Frontend/options_list_declarations.h"
+#include "Frontend/match_options.h"
+#include "Frontend/join.h"
+#include "Frontend/node.h"
+#include "Frontend/random.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /* unit FRONTEND_ACTIVATEMATCHOPTIONACTION.CPP */
 /**

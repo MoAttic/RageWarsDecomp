@@ -8,6 +8,8 @@
 #include "Common/menuselectionmessage.h"
 #include "Data/g_titlebuttonscreen.h"
 #include "Menu/unlocklist.h"
+#include "Frontend/node.h"
+#include "Ui/Tsmos/Smp/smp_fade.h"
 #if ((defined(VERSION_EU_X)))
 #endif
 

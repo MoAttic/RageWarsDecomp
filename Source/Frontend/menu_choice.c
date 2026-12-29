@@ -18,6 +18,13 @@
 #include "Common/frontend_clock_state.h"
 #include "Frontend/archivedata.h"
 #include "Menu/menu_advancefademeter.h"
+#include "Frontend/menu_choice.h"
+#include "Frontend/focus.h"
+#include "Frontend/node.h"
+#include "Frontend/random.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/Smp/smp_fade.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /* unit FRONTEND_INITPLAYMODEMENU.CPP */
 #if defined(VERSION_EU_X)

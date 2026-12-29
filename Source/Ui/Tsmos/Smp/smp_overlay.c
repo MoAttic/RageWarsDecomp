@@ -15,9 +15,14 @@
 #include "Ui/XFiles/x_stdio.h"
 #include "Menu/Pak/profile.h"
 #include "Frontend/frontend.h"
-#include "Frontend/widget_drawtextwidget.h"
+#include "Common/widget_tree.h"
+#include "Frontend/text_render.h"
+struct TextWidget;
 #include "Common/frontend_clock_state.h"
 #include "Engine/session.h"
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /**
  * Widget record of a multi user overlay.

@@ -1,16 +1,18 @@
 #include "Data/ActorStateCallbacks/actor_state_callback_labels.h"
 #include "Ai/Nav/targetfollow.h"
-#include "Ai/Nav/roam.h"
+#include "types.h"
+#include "Common/small_records.h"
+struct LevelActor;
 #include "Ai/Nav/combat.h"
 #include "Ai/Nav/farthest.h"
-#include "Ai/Nav/combatinit.h"
-#include "Ai/Nav/nav_updaterangedcombat.h"
-#include "Ai/Nav/nav_updateclosecombat.h"
-#include "Ai/Nav/objectchase.h"
-#include "Ai/Nav/carrier.h"
+#include "Common/self.h"
+struct CloseAttackActor;
+struct RouteChaseActor;
+#include "Ai/source.h"
 #include "Ai/Nav/jumproute.h"
 #include "Data/data_address_symbols.h"
 #include "Ai/Nav/nav_controller_states.h"
+#include "Ai/nav.h"
 
 /* G_NAVREFINEBALLISTICAIMCALLBACKREFINEBALLISTICAIM.CPP */
 

@@ -9,6 +9,10 @@
 #endif
 #include "Frontend/frontend.h"
 #include "types.h"
+#include "Frontend/join.h"
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 #if ((defined(VERSION_EU_X)))
 #endif
 #if ((defined(VERSION_EU_X)))

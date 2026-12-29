@@ -4,6 +4,7 @@
 #include "Frontend/frontend.h"
 #include "XFiles/x_plus.h"
 #include "Rsp/random_direction_and_affine_math.h"
+#include "Frontend/random.h"
 
 /* unit RANDOM_SETUPRANDOMTEAMS.CPP */
 /**

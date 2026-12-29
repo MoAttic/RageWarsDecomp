@@ -7,24 +7,13 @@
 struct Format;
 struct MenuWidget;
 
-extern s32 Node_DispatchTypedWidgetEvent(void *element, s32 event, s32 source, s32 parameter, s32 value);
-
-
-
-
 struct TextWidget;
 struct Layout;
 typedef struct Layout Layout;
 
-
-
-
 struct IntPair;
 
 struct OwnedImage;
-
-
-
 
 struct Layout;
 /**
@@ -65,7 +54,6 @@ struct Layout {
     /** Nonzero applies the scale. @behavior Zero MUST draw at natural size. */
     s32 scaled;
 };
-
 
 struct MenuWidget;
 
@@ -134,13 +122,6 @@ struct t_dltext {
     s32 pString;
 };
 
-
-
-
-
-
-
-
 struct sm_dllistbox;
 /**
  * A list box widget with its cell contents, selection, scroll offsets, header sizes, colours and per column widths and heights.
@@ -201,15 +182,11 @@ struct sm_dllistbox {
     s32 *heights;
 };
 
-
 struct OwnedImage;
 typedef struct OwnedImage OwnedImage;
 
-
-
 struct sm_dllistbox;
 typedef struct sm_dllistbox sm_dllistbox;
-
 
 /**
  * Descriptor of an image with its pixel format, size, stride and buffers, in the layout of OwnedImage.

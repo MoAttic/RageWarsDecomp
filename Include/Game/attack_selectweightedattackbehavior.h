@@ -14,5 +14,4 @@ typedef struct WeightSource WeightSource;
 struct WeightSource {
     PlayerIntelligence intelligence; /**< Intelligence block of the character definition. */
 };
-extern void Attack_SelectWeightedAttackBehavior(void *brainAddress);
 #endif

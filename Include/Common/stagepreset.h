@@ -44,5 +44,4 @@ typedef struct LevelChallenge {
 
 extern struct StagePreset *g_currentStagePreset;
 
-extern s32 Random_GetStageTransitionResource(void);
 #endif

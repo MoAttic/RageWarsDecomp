@@ -13,5 +13,4 @@
 struct SelectionMessageScreen {
     union ModelPreviewScreen preview; /* the whole results preview allocation */
 };
-extern void Achieve_AdvanceResultModelPreview(void);
 #endif

@@ -16,6 +16,9 @@
 #include "types.h"
 #include "Menu/scroll.h"
 #include "Ui/Tsmos/Smp/smp_button.h"
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/Smp/smp_fade.h"
 
 #if defined(VERSION_DE)
 /**

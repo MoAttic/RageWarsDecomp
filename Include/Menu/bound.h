@@ -12,6 +12,4 @@ struct ObjectItemsDrawActorWithRedMenuEffect {
     Shared_ParticleLighting view[1];
 };
 typedef struct ObjectItemsDrawActorWithRedMenuEffect ObjectItemsDrawActorWithRedMenuEffect;
-extern void Bound_DrawActorWithMenuLighting(void *first, void *second, void *third);
-extern void Bound_DrawActorWithRedMenuEffect(struct ObjectItemsDrawActorWithRedMenuEffect *object, void *context, void *lookup);
 #endif

@@ -11,7 +11,11 @@
 #include "menu.h"
 #include "Frontend/frontend.h"
 #include "Ui/smsmngr_initializescreenmanager.h"
-#include "Frontend/widget_drawtextwidget.h"
+#include "Common/widget_tree.h"
+#include "Frontend/text_render.h"
+struct TextWidget;
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
 
 /**
  * Delivers an event to an element of the current screen; the inline counterpart of Menu_RouteElementEvent.

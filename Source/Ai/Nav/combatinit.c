@@ -1,4 +1,5 @@
-#include "Ai/Nav/combatinit.h"
+#include "Common/self.h"
+#include "Ai/Nav/player.h"
 
 #if defined(VERSION_DE)
 

@@ -11,6 +11,7 @@
 #include "Math/math_controller_events.h"
 #include "Resmgr/resmgr_string_memory.h"
 #include "menu.h"
+#include "Frontend/node.h"
 
 const float k_SmSmngrEncodedWords[2] = {
     4.4765625f, 0.0f,

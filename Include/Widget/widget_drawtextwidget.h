@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Common/menu_screen_elements.h"
 #include "Common/widget_tree.h"
-#include "Frontend/widget_drawtextwidget.h"
+#include "Frontend/text_render.h"
+struct TextWidget;
 struct DraftWidget;
-void Widget_DrawWidget(struct DraftWidget *widget, sm_dldc args);
 #endif

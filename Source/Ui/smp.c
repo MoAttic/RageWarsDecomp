@@ -1,9 +1,11 @@
-#include "Frontend/frontend_configureimageconversion.h"
-#include "Frontend/frontend_configureownedimage.h"
+#include "Frontend/layout.h"
+struct OwnedImage;
+#include "types.h"
 #include "Menu/teammenu.h"
 #include "fx.h"
 #include "Image/frontend_configureownedimage.h"
 #include "Ui/smp.h"
+#include "Frontend/image.h"
 
 /**
  * Copies an image and reorders its pixel rows for a block load when it is too large to be loaded otherwise.

@@ -9,7 +9,9 @@
 #include "Render/rangenode.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Frontend/frontend_openresourcearchive.h"
-#include "Frontend/widget_drawtextwidget.h"
+#include "Common/widget_tree.h"
+#include "Frontend/text_render.h"
+struct TextWidget;
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "Ui/ui_address_symbols.h"
 #include "Data/Ui/numeric_widget_event_table.h"
@@ -17,6 +19,9 @@
 #include "System/engine_data_source.h"
 #include "N64eng/n64eng.h"
 #include "Engine/Audio/T2SoundElement.h"
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
+#include "Ui/smos.h"
 
 /**
  * Sets the clip rectangle used by interface drawing.

@@ -6,6 +6,7 @@
 #include "Ai/Player/playerai_findtransientplayer.h"
 #include "Engine/scene_drawopaqueactors.h"
 #include "Control/control.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /* render_controller_input.CPP */
 

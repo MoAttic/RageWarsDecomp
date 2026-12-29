@@ -6,16 +6,22 @@
 #include "Frontend/frontend_openresourcearchive.h"
 #include "Ui/Quag/N64_Eng.h"
 #include "Resmgr/resmgr_string_memory.h"
-#include "Frontend/frontend_configureimageconversion.h"
+#include "Frontend/layout.h"
+struct OwnedImage;
 #include "Image/frontend_configureownedimage.h"
 #include "Ui/smp.h"
 #include "types.h"
 #include "Ui/XFiles/x_stdio.h"
 #include "Common/widget_texture_retention.h"
 #include "Node/node_configurescrolledtablecell.h"
-#include "Frontend/widget_drawtextwidget.h"
+#include "Common/widget_tree.h"
+#include "Frontend/text_render.h"
+struct TextWidget;
 #include "Frontend/widget_layouts.h"
 #include "Preview/preview.h"
+#include "Frontend/node.h"
+#include "Frontend/image.h"
+#include "Frontend/widget.h"
 
 struct DraftWidget;
 void Widget_DrawWidget(struct DraftWidget *widget, sm_dldc args);
@@ -529,7 +535,7 @@ void Node_DrawClippedChildren(WidgetLayout *widget, sm_dldc args) {
                           transformed.right, transformed.bottom);
             changed = 1;
         }
-        Widget_DrawVisibleSiblings(window->children, args);
+        Widget_DrawVisibleSiblings((Widget *)window->children, args);
         if (changed != 0) {
             N64Eng_SetClipBounds(value.left, value.top, value.right, value.bottom);
         }

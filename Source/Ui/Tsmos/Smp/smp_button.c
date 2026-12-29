@@ -6,11 +6,15 @@
 #include "Scene/cache_allocateresourceat.h"
 #include "Ui/ui_address_symbols.h"
 #include "Ui/XFiles/x_plus.h"
-#include "Frontend/widget_drawtextwidget.h"
+#include "Common/widget_tree.h"
+#include "Frontend/text_render.h"
+struct TextWidget;
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "Engine/Audio/T2SoundElement.h"
 #include "Resmgr/resmgr_string_memory.h"
 #include "Ui/Tsmos/Smp/smp_button.h"
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
 
 /**
  * Button controller widget that wraps another widget of a screen.

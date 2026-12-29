@@ -8,36 +8,16 @@
 #include "Common/menu_model_preview.h"
 struct MenuWidget;
 
-
-
-
-
 struct ModelPreview;
 
 struct ProfileStatisticsScreen;
 typedef struct ProfileStatisticsScreen ProfileStatisticsScreen;
 
-extern void Focus_RefreshUnlockedFocusLabel(void);
-
-extern void Focus_RefreshProfileStatistics(void);
-
 struct ModelPreview;
 
 struct ModelPreview;
 
-
-
-
 struct ModelPreview;
-
-
-
-
-
-
-
-
-
 
 struct StridedTable;
 
@@ -101,21 +81,10 @@ struct ProfileStatisticsScreen {
     char count[50]; /* +0x1D8 */
 };
 
-
-
 struct StridedTable;
-
-
-
-
-
-
-extern void Focus_UpdateFocusCaption(void);
 
 struct Object6C;
 extern void SmpOverlay_SetObjectValue(struct Object6C *object, s32 value);
-extern void Focus_ShowUnlockedEntries(s32 style);
 
 struct MenuModelItem;
-extern void Model_SetPreviewRenderFlags(struct MenuModelItem *, s32);
 #endif

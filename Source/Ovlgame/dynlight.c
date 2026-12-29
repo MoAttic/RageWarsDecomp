@@ -4,6 +4,7 @@
 #include "Common/particle_lighting.h"
 #include "Ovlgame/ovlgame_initializedynamiclightpool.h"
 #include "Engine/Cache/list.h"
+#include "Ovlgame/dynlight.h"
 
 /**
  * Initializes the active and free lists and puts the eight dynamic lights on the free list with default state.

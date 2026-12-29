@@ -20,6 +20,11 @@
 #include "Frontend/scenario_cup_catalogue.h"
 #include "Engine/Audio/T2soundelement/sound_context_control.h"
 #include "Engine/Audio/T2SoundElement.h"
+#include "Frontend/focus.h"
+#include "Frontend/node.h"
+#include "Frontend/random.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /* unit SLOT.CPP */
 #if defined(VERSION_US_REV1) || defined(VERSION_US) || defined(VERSION_EU) || defined(VERSION_DE) || defined(VERSION_EU_X)

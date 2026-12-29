@@ -1,10 +1,14 @@
 #include "Ui/ui_address_symbols.h"
-#include "Frontend/node_getimagetexture.h"
+#include "Common/archive_chunk_images.h"
 #include "Common/texture.h"
 #include "types.h"
 #include "Common/resident_event_handler.h"
 #include "Menu/Gfx/init.h"
-#include "Resmgr/frame_heap_lifetime.h"
+#include "Common/record.h"
+#include "Ui/Tsmos/tsmos_scalewidgettree.h"
+#include "Frontend/node.h"
+#include "Ui/Quag/E_SMem.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /**
  * Shuts the frontend down and releases its resources.

@@ -1,6 +1,8 @@
 #include "Ui/Quag/N64_Eng.h"
 #include "Frontend/frontend_openresourcearchive.h"
-#include "Frontend/widget_drawtextwidget.h"
+#include "Common/widget_tree.h"
+#include "Frontend/text_render.h"
+struct TextWidget;
 #include "Menu/localized_game_option_choices.h"
 #include "Common/frontend_clock_state.h"
 #include "types.h"
@@ -57,6 +59,11 @@
 #include "Ui/ui_address_symbols.h"
 #include "menu.h"
 #include "Menu/built_menu.h"
+#include "Frontend/join.h"
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/Smp/smp_fade.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 #if ((defined(VERSION_DE)))
 #endif
 #if ((defined(VERSION_DE)))

@@ -119,12 +119,10 @@ extern float g_teamMenuFloatConstantDe;
 
 struct Player;
 
-
 extern float g_weaponWheelNegativeAnglePeriod;
 
 struct Item;
 typedef struct Item Item;
-
 
 struct Entry;
 typedef struct Entry Entry;
@@ -134,7 +132,6 @@ typedef struct MenuCteamselectDrawTeamWheel MenuCteamselectDrawTeamWheel;
 
 struct TeamMenuIcon;
 typedef struct TeamMenuIcon TeamMenuIcon;
-
 
 struct Item;
 /**
@@ -158,13 +155,9 @@ struct Item {
 
 struct TeamMenuSlot;
 
-
-
 struct TeamMenu;
 
-
 struct TeamMenu;
-
 
 struct Entry;
 /**
@@ -190,7 +183,6 @@ struct Entry {
     /** Nonzero when the slot can be chosen. @behavior A zero slot MUST be skipped. */
     s32 enabled;
 };
-
 
 struct TeamMenuIcon;
 /**
@@ -230,7 +222,6 @@ extern float g_barrelApproachClearance;
 
 extern float g_teamWheelPlayerShieldDuration;
 
-
 struct MenuCteamselectDrawTeamWheel;
 /**
  * The wheel as drawing reads it.
@@ -256,7 +247,6 @@ struct MenuCteamselectDrawTeamWheel {
     s32 cursor;
 };
 
-
 struct Player;
 extern void TeamSelect_InitWeaponChoices(CBarrel *barrel, s32 buttonAWheel, struct Player *player);
 
@@ -264,16 +254,10 @@ extern void SoundElement_StopAudioBySecondaryValue(s32);
 
 extern f32 g_trackCameraScaleAndYawOffset[];
 
-
 extern char *g_pakDefaultPreviewNameTexts_eu[], *g_pakPreviewNameTexts_eu[];
 
 struct MenuBuildState;
 extern s32 Menu_StepValue(struct MenuBuildState *menu, s32 value, s32 step, s32 minimum, s32 maximum, s32 wrap);
-
-
-extern void SmpFade_RegisterFadeClass(void);
-
-extern void SmpList_RegisterListClass(void);
 
 extern f32 Track_EvaluateTrackOpacity(f32);
 #endif

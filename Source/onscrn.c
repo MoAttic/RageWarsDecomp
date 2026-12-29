@@ -13,6 +13,7 @@
 #include "Render/setn64_updatefadetransition.h"
 #include "address_symbols.h"
 #include "Ai/ai_functions.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /**
  * Finds the glyph width of the selected font, which the advance and the kerning scale follow.

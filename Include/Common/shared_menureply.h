@@ -13,7 +13,6 @@ struct Shared_MenuReply;
 struct Shared_OptionsScreen;
 int Cinema_IsSequenceInWindow(void);
 void Menu_SetFocusedElement(s32);
-void Tsmos_ActivateControllerState(void);
 #include "Smp/smp_flicker.h"
 s32 Frontend_GetMenuImageState(s32 *record);
 struct CPlayerPool_t;

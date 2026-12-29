@@ -1,4 +1,5 @@
 #include "Common/menu_model_preview.h"
+#include "Frontend/nodepair.h"
 
 /* unit NODEPAIR.CPP */
 #if defined(VERSION_US_REV1)

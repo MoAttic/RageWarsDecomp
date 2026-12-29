@@ -88,7 +88,6 @@ extern void Frontend_DrawResultSelectionPreview(void);
 
 extern char g_resultsBestTimeFormat[];
 extern char g_resultsBestTimePlaceholder[];
-extern void Random_ReplaceTextOccurrences(char *, char *, char *);
 
 extern s32 Control_IsControllerConnected(s32);
 #include "Menu/optionscene.h"

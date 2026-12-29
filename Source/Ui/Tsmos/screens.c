@@ -6,6 +6,7 @@
 #include "Ui/pakinterface_refreshmiddlenamesforplayername.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Common/menu_screen_elements.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /* Checked here: the header also reaches SDK units whose compiler drops the anonymous members of Profile. */
 typedef char PAKGlobalPlayerSizeCheck[(sizeof(PAKGlobalPlayer) == PAK_PLAYER_RECORD_SIZE) ? 1 : -1];

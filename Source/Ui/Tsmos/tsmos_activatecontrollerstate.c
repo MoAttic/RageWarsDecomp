@@ -1,5 +1,6 @@
 #include "Common/menu_screen_elements.h"
 #include "Ui/ui_address_symbols.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /**
  * Turns frontend controller handling on.

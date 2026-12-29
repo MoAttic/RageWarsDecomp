@@ -34,6 +34,7 @@
 #include "Menu/Pak/profile_preview_and_line_text.h"
 #include "Menu/menu_event_handlers.h"
 #include "Cache/cache_allocateresourceat.h"
+#include "Menu/Pak/snapshot.h"
 
 /**
  * Reopens the menu's own prompt dialog for stages that need no special cancel path, after checking the pak on the

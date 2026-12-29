@@ -6,6 +6,7 @@
 #include "Menu/built_menu.h"
 #include "Common/shared_gameslot.h"
 #include "Engine/Audio/T2SoundElement.h"
+#include "Ovlgame/confirming.h"
 
 #if defined(VERSION_EU)
 unsigned int g_confirmationDialogCallbackAddressWordsEu[1] = {

@@ -4,6 +4,7 @@
 #include "Ui/Tsmos/Smp/smp_flicker.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Engine/Audio/T2SoundElement.h"
+#include "Frontend/node.h"
 
 #if defined(VERSION_US)
 #include "Render/rangenode.h"

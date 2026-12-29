@@ -1,6 +1,10 @@
-#include "Ai/portal_isnodemovementblocked.h"
+#include "Ai/shared_pickupgoalnode.h"
+#include "types.h"
+#include "Common/navigation_node_and_route_views.h"
 #include "Ai/Nav/Route/route.h"
 #include "Ai/ai_functions.h"
+#include "Ai/Nav/portal.h"
+#include "Ai/nav.h"
 
 struct CNavData_t;
 

@@ -8,17 +8,14 @@
 struct AiConfig;
 struct Brain;
 
-
 extern float g_actionBurstRestartRandomRange;
 
 extern float g_actionBurstRandomRange;
-
 
 extern float g_difficultyAimPositiveJitter;
 
 struct NavigationRawByteStorage;
 typedef struct NavigationRawByteStorage NavigationRawByteStorage;
-
 
 extern float g_difficultyEngagementOtherMultiplier;
 
@@ -27,15 +24,11 @@ extern float g_actionSettingsRandomRange;
 struct Shared_WeaponSlot;
 typedef struct Shared_WeaponSlot Shared_WeaponSlot;
 
-
 extern float g_aiCharacterSettingEasyScale;
-
 
 extern float g_actionBurstAlternateDelayRandomRange;
 
-
 extern float g_actionBurstPrimaryDelayRandomRange;
-
 
 extern float g_aiCharacterSettingHardScale;
 
@@ -47,23 +40,18 @@ extern float g_aiAttackRangeEasyScale;
 
 extern float g_aiAggressionEasyScale;
 
-
 extern float g_meterActionEffectDistanceLimit;
 
 extern float g_actionPulseChanceRandomRange;
 
 extern float g_aiAttackRangeHardScale;
 
-
 extern float g_difficultyEngagementDefaultMultiplier;
-
 
 extern float g_actionPulseChanceBase;
 
-
 struct Shared_Arg0;
 typedef struct Shared_Arg0 Shared_Arg0;
-
 
 struct Shared_Arg0;
 /**
@@ -75,19 +63,15 @@ struct Shared_Arg0 {
     CNavData graph;
 };
 
-
 extern float g_alternatingActionWaitRandomScale;
 
-
 extern float g_meterActionChanceBase;
-
 
 extern float g_meterActionChanceRandomRange;
 
 extern float g_timedActionWaitRandomScale;
 
 extern float g_aiAggressionBaseScale;
-
 
 struct NavigationRawByteStorage;
 /**
@@ -98,7 +82,6 @@ struct NavigationRawByteStorage {
     /** First byte of the storage. @behavior Readers MUST index from it within the loaded data. */
     char bytes[1];
 };
-
 
 extern float g_actionBurstAlternateChance;
 
@@ -114,48 +97,23 @@ struct Shared_WeaponSlot {
 
 struct Shared_WeaponSlot;
 
-
 struct AiController;
 struct AiConfig;
 struct Brain;
-extern void Portal_UpdateAlternatingActionBursts(struct AiController *controller, struct AiConfig *aiConfig);
-
-extern void Portal_InitializeRandomActionSettings(void *object, void *settings);
-
 
 extern float g_difficultyEngagementScale;
 
-
 extern float g_portalEngagementScale;
-
 
 extern float g_aiAggressionHardScale;
 
-
 extern float g_actionBurstAlternateAngleLimit;
-
 
 extern float g_aiAttackRangeBaseScale;
 
-
-extern void Portal_UpdateMeterGatedActionBurst(void *object, void *settings);
-
-
-extern void Portal_UpdateCountedEffectAction(struct Brain *controller, struct AiConfig *config);
-
 extern float g_alternatingActionTargetRange;
 
-
-extern void Portal_UpdateRandomActionPulse(void *controller, void *settings);
-
-
-extern void Portal_UpdateTimedActionBurst(void *controller, void *settings);
-
-
-extern void Portal_UpdateHeldActionBurst(void *controller, void *settings);
-
 extern float g_actionBurstPrimaryAngleLimit;
-
 
 #include "Common/ai_behaviour_types.h"
 /**

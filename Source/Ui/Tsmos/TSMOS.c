@@ -2,6 +2,8 @@
 #include "Ui/ui_address_symbols.h"
 #include "Common/record.h"
 #include "Ui/Tsmos/TSMOS.h"
+#include "Frontend/node.h"
+#include "Ui/Tsmos/tsmos_scalewidgettree.h"
 
 s32 GetMenuScreenOwner(void);
 

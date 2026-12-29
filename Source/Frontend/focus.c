@@ -3,6 +3,11 @@
 #include "Common/playerprofiles.h"
 #include "Common/runtime_declarations.h"
 #include "Ui/XFiles/x_stdio.h"
+#include "Frontend/focus.h"
+#include "Achieve/match.h"
+#include "Frontend/model.h"
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
 
 /* unit FOCUS.CPP */
 /**
@@ -33,7 +38,7 @@ enum { PROFILE_RESOURCE_498 = 498, PROFILE_RESOURCE_499 = 499, PROFILE_RESOURCE_
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
 #elif defined(VERSION_EU) || defined(VERSION_EU_X)
 #include "Achieve/achieve.h"
-#include "Achieve/match_updateranktext.h"
+#include "types.h"
 #include "Achieve/modelpreviewscreen.h"
 #endif
 

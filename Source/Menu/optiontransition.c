@@ -13,6 +13,7 @@ struct MenuWidget;
 #include "Menu/Optiontransition/optiontransition_symbols.h"
 #include "Menu/optiontransition.h"
 #include "Control/control_cycleactorsnapshotmode.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /**
  * Allocates the image transition that leads from the options menu into a match.

@@ -4,6 +4,7 @@
 #include "Resmgr/resmgr_string_memory.h"
 #include "Ui/XFiles/x_stdio.h"
 #include "N64eng/n64eng.h"
+#include "Frontend/node.h"
 
 void N64Eng_SetNumericWidgetValue(RecordN64EngCreateNumericWidget *widget, s32 value);
 

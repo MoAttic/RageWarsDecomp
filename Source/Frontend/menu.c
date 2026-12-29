@@ -3,6 +3,9 @@
 #include "Render/rangenode.h"
 #include "Frontend/controllerpak_message_pool.h"
 #include "Engine/Audio/T2SoundElement.h"
+#include "Frontend/focus.h"
+#include "Frontend/model.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /* unit MENU.CPP */
 /* Enables mode 1 through Tsmos_SetMenuModelFlag, places the menu model at (17, -10, -50) with uniform scale 0.14, zero rotation and a (0, 5, 0) offset, then issues request 0xE78 through SoundElement_PlayFlatSound; returns zero. */

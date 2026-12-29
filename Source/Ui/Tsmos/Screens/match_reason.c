@@ -7,13 +7,15 @@
 #include "Frontend/menu_image.h"
 #include "Frontend/frontend.h"
 #include "Common/player_settings.h"
-#include "MenuChoice/frontend_initplaymodemenu.h"
 #include "types.h"
 #include "Common/statepair.h"
 #include "Frontend/controllerpak_message_pool.h"
 #include "Game/game.h"
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "MatchReason/match_reason.h"
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /* ITEM0 to ITEM3: award badge widget ids of result rows 0 to 3 in each version's menu resources. */
 #if defined(VERSION_DE)

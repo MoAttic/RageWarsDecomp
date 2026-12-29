@@ -15,6 +15,9 @@
 #include "Ui/Tsmos/Smp/smp_button.h"
 #include "Smp/smp_slider.h"
 #include "Engine/Audio/T2SoundElement.h"
+#include "Frontend/node.h"
+#include "Frontend/random.h"
+#include "Ui/Tsmos/Smp/smp_fade.h"
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))
 #endif
 

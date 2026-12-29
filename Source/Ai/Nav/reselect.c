@@ -2,6 +2,7 @@
 #include "Common/actorrec.h"
 #include "Game/attack_selectweightedattackbehavior.h"
 #include "Reselect/reselect.h"
+#include "Ai/Nav/player.h"
 
 /**
  * Now and then changes which combat style the computer player is using.

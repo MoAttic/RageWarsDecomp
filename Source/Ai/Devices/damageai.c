@@ -5,6 +5,7 @@
 #include "types.h"
 #include "Common/world.h"
 #include "Engine/actor_state_bits.h"
+#include "Ai/Devices/damageai.h"
 #if !(defined(VERSION_DE) || defined(VERSION_EU))
 #endif
 #if !(defined(VERSION_DE) || defined(VERSION_EU))

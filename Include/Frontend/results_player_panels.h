@@ -6,13 +6,6 @@
 #include "Common/menu_overlay.h"
 #include "Common/label.h"
 
-
-
-
-
-
-
-
 struct FourPlayerResultsScreen;
 struct ResultsPlayerPanel;
 /**
@@ -73,20 +66,9 @@ typedef struct FourPlayerResultsScreen FourPlayerResultsScreen;
 /* The equipment and results screen: four player panels followed by the shared arrows, state and badge models. */
 extern struct FourPlayerResultsScreen *g_equipmentAndResultsScreen;
 
-
-
-
-
 struct ResultsPlayerPanel;
 struct FourPlayerResultsScreen;
 
-
 struct FourPlayerResultsScreen;
-
-
-
-
-
-extern void Equip_ApplySelectedPlayerLoadouts(void);
 
 #endif

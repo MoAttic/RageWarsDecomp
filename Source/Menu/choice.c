@@ -5,6 +5,9 @@
 #include "Menu/Choice/menu_advancefademeter_symbols.h"
 #include "Menu/choice.h"
 #include "Smp/smp_slider.h"
+#include "Frontend/node.h"
+#include "Ui/Tsmos/Smp/smp_fade.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 #if defined(VERSION_DE)
 #define ID_SCREEN 920

@@ -1,12 +1,16 @@
 #include "Ui/Tsmos/TSMOS.h"
-#include "Frontend/node_getimagetexture.h"
+#include "Common/archive_chunk_images.h"
 #include "Frontend/frontend.h"
 #include "Resmgr/stream.h"
 #include "Ui/Quag/N64_Eng.h"
-#include "Resmgr/frame_heap_marks.h"
+#include "Common/record.h"
 #include "menu.h"
 #include "Ui/ui_address_symbols.h"
 #include "Resmgr/tsmos_updatefrontend.h"
+#include "Frontend/node.h"
+#include "Frontend/random.h"
+#include "Ui/Quag/E_SMem.h"
+#include "Ui/Tsmos/tsmos_scalewidgettree.h"
 
 /**
  * Runs one frame of the frontend, including the idle attract match and a requested shutdown.

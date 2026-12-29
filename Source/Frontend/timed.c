@@ -11,6 +11,8 @@
 #include "Common/packed_callback_symbols.h"
 #include "Common/frontend_clock_state.h"
 #include "Engine/Audio/T2soundelement/sound_context_control.h"
+#include "Frontend/timed.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /* unit TIMED.CPP */
 #if defined(VERSION_EU_X)

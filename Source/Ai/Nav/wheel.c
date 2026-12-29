@@ -6,6 +6,7 @@
 #include "Engine/Instance/insthdr.h"
 #include "Ai/ai_address_labels.h"
 #include "Ai/Nav/wheel.h"
+#include "Ai/Nav/player.h"
 #if defined(VERSION_US_REV1)
 #endif
 

@@ -10,6 +10,7 @@
 #include "Engine/gregion.h"
 #include "Engine/scene_drawopaqueactors.h"
 #include "Engine/engine_address_symbols.h"
+#include "Ai/Nav/portal.h"
 
 /* INSTHDR.CPP */
 

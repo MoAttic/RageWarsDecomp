@@ -6,6 +6,8 @@
 #include "Scene/cache_allocateresourceat.h"
 #include "Ui/smp_slider.h"
 #include "Engine/Audio/T2SoundElement.h"
+#include "Ui/Tsmos/Smp/smp_list.h"
+#include "Ui/smos.h"
 
 /**
  * Stops held scrolling of a slider, plays a sound and dims the slider's children.

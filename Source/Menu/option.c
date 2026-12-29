@@ -2,6 +2,7 @@
 #include "Common/rg.h"
 #include "Menu/built_menu.h"
 #include "types.h"
+#include "Menu/option.h"
 
 /**
  * Refreshes the label of an option that has to be unlocked before it can be chosen.

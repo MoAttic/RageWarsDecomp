@@ -1,6 +1,7 @@
 #include "Common/ai_behaviour_types.h"
 #include "Behaviour/behaviour.h"
 #include "Ai/Nav/targetfollow.h"
+#include "Ai/Nav/player.h"
 #if defined(VERSION_DE)
 #include "Common/self.h"
 #include "Ai/Player/scaled_updatetargetpitch.h"

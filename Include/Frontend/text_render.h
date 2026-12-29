@@ -77,6 +77,4 @@ typedef struct TextSprite {
     /** Glyph index. @behavior MUST select the tile to draw. */
     u16 glyph; /* +0x14 */
 } TextSprite;
-/* Arena allocator, also used as a pointer-returning API by Image_EmitMatrix. */
-extern s32 ESmem_AllocateFrameHeapHigh(s32 byteCount);
 #endif

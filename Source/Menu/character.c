@@ -5,6 +5,10 @@
 #include "Menu/Items/character.h"
 #include "Engine/Audio/T2SoundElement.h"
 #include "Frontend/widget_findwidgetatpoint.h"
+#include "Frontend/node.h"
+#include "Frontend/random.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 #if ((defined(VERSION_DE)))
 #endif
 

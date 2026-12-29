@@ -11,6 +11,7 @@
 #include "Texture/textload_loadtextureframe.h"
 #include "Texture/cartridge_dma_and_audio_timing_views.h"
 #include "Rsp/random_direction_and_affine_math.h"
+#include "Ui/Tsmos/Smp/linked.h"
 
 /**
  * Grows a ribbon by one segment at the pose of a matrix and keeps the ribbon length and texture fractions consistent.

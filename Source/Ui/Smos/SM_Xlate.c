@@ -3,6 +3,7 @@
 
 typedef struct Shared_MenuDefinition Shared_MenuDefinition;
 #include "Ui/Smos/SM_Xlate_layouts.h"
+#include "Frontend/node.h"
 void SmSmngr_InitializeCurrentScreen(void);
 void Menu_PopScreen(void);
 void StreamBufferFree(StreamBuffer *);

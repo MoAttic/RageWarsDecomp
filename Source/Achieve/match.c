@@ -4,6 +4,7 @@
 #include "Achieve/match_getresulttext.h"
 #include "World/playerprofile.h"
 #include "ai.h"
+#include "Achieve/match.h"
 
 /**
  * Increments the capped player match count and, for a qualifying match, the eligible level counter.

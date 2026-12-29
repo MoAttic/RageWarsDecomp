@@ -3,7 +3,7 @@
 #include "Render/material_color_and_fog_views.h"
 #include "Render/rangenode.h"
 #include "Frontend/menu_image.h"
-#include "Frontend/equip_activateequipmentpanel.h"
+#include "Frontend/results_player_panels.h"
 #include "Frontend/player.h"
 #include "Common/player_join_requests.h"
 #include "Frontend/controllerpak_message_pool.h"
@@ -18,6 +18,11 @@
 #include "menu.h"
 #include "Menu/menu.h"
 #include "Common/self.h"
+#include "Frontend/equip.h"
+#include "Frontend/model.h"
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US_REV1)
 

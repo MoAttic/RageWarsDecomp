@@ -4,6 +4,7 @@
 #include "Multi/initial.h"
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Menu/Pak/menu_createmenufromtemplate.h"
+#include "Multi/item.h"
 
 /**
  * Reports whether the player holds the item, checking type 4350 indices 0-2 against count64D, 3-5 against count64E and type 4500 by its flag.

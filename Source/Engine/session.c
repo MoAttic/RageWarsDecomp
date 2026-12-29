@@ -162,6 +162,7 @@
 #include "Engine/engine_address_symbols.h"
 #include "Graphu64/graphu64_buildlookatmatrix.h"
 #include "Menu/track_angles.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /* SETN64.CPP */
 

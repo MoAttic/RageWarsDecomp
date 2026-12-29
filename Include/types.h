@@ -50,16 +50,6 @@ struct IntrusiveList;
 
 struct ControllerProfile;
 
-
-
-
-
-
-
-
-
-
-
 typedef struct IntrusiveList IntrusiveList;
 
 /**
@@ -78,22 +68,12 @@ struct IntrusiveList;
 
 extern s32 Libsn_ReadPortWord(s32 portAddress);
 
-extern void Scaled_ResetBehaviorState(void *object);
-
 struct CloseAttackBrain;
-
-extern s32 Nav_SelectCloseAttackPickupGoal(struct CloseAttackBrain *closeAttackBrain);
-
-extern s32 Nav_SelectChaseObjectGoal(void *actor);
 
 struct AiController;
 
-extern s32 Nav_SelectStationaryObjectGoal(struct AiController *controller);
-
 struct RouteChaseActor;
 extern void Nav_ResetPatrolRouteSelection(struct RouteChaseActor *actor);
-
-extern void Nav_SelectFlaggedRoamingGoal(void *actor);
 
 struct AimPlayer;
 
@@ -121,10 +101,6 @@ extern void Player_ResetObjectVelocity(void *ownerActor, void *object);
 
 extern void Player_InitializeProfileSlot(s32 profileIndex);
 
-
-
-
-
 extern s32 Gobjinst_RequestAnimationIndex(void *levelActor, s32 animationIndex, s32 allowDuringBlend);
 
 extern s32 Cache_EvictResource(s32 cacheContext, s32 evictionMode, s32 keep_recent);
@@ -134,12 +110,6 @@ extern void *Cache_AllocateHeapWithEviction(s32 unusedCache, u32 byteCount, s32 
 extern void Cache_ClearResourceSlotProtection(s32, s32);
 
 extern void List_DropIntrusiveHead(struct IntrusiveList *list);
-
-
-
-
-
-
 
 extern int Control_IsLeftPressed(struct ControllerProfile *object);
 
@@ -188,7 +158,6 @@ extern struct Node75 *Scene_GetModelSectionTwoRecord(struct Shared_World *world,
 
 extern void Sched_HandleRspCompletion(void *object);
 
-
 extern void __scAppendList(OSSched *scheduler, void *task);
 
 extern void __scYield(void *scheduler);
@@ -221,11 +190,7 @@ extern void XMath_EvaluateCosine(f32 angle);
 
 extern f32 XMath_EvaluateArcSine(f32 x);
 
-
 extern void N64Eng_GetScreenSize(int *widthOut, int *heightOut);
-
-extern void Tsmos_SetMenuModelFlag(s32 enabled);
-extern int Tsmos_GetMenuModelFlag(void);
 
 extern void OnScreen_DrawTextGlyphs(u8 *text, f32 x, f32 y, f32 width, f32 height, s32 shadow, s32 alpha, s32 language);
 
@@ -248,29 +213,15 @@ struct AmmoBundleDefinition;
 struct Player;
 s32 Pickup_ApplyAmmoBundle(struct Player *player, struct AmmoBundleDefinition *ammoBundle);
 
-
 #include "Libultra/Audio/seqp.h"
 
-
 extern void __setUsptFromTempo(void *sequencePlayer, f32 tempo);
-
-
-
-
-
-
-
 
 extern float Math_Cosf(float x);
 
 extern float Gu_Sinf(float x);
 
 extern unsigned int Control_StopMotorEu(void *motorContext);
-
-
-
-
-
 
 typedef struct Block40 Block40;
 
@@ -281,7 +232,6 @@ typedef struct Block40 Block40;
 struct Block40 {
     u8 bytes[40];
 };
-
 
 struct Block40;
 
@@ -305,12 +255,7 @@ struct __OSContRamReadFormat {
 
 struct __OSContRamReadFormat;
 
-
-
-
-
 struct Triple;
-
 
 extern u32 Control_StopMotorDe(struct Triple *);
 

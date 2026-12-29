@@ -1,4 +1,5 @@
 #include "Math/shared_widgetide.h"
+#include "Ui/smos.h"
 
 /**
  * Runs the draw handler registered for a widget's kind.

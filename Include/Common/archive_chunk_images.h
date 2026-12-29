@@ -5,8 +5,6 @@
 #include "Common/runtime_declarations.h"
 typedef struct TimerFrontendUpdateImageReleaseTimers TimerFrontendUpdateImageReleaseTimers;
 
-extern void Node_SkipResourceOperation(void);
-
 struct ArchiveTextureEntry;
 typedef struct ArchiveTextureEntry ArchiveTextureEntry;
 
@@ -39,10 +37,6 @@ struct ArchiveImageReleasePool {
 struct TextSprite;
 
 struct UiWidget;
-
-extern s32 Node_GetFirstResourceScreen(void);
-
-extern s16 Node_GetTextureEntryHeight(s32 index);
 
 struct _sm_font;
 struct ArchiveFontRecord;
@@ -120,8 +114,6 @@ struct UiWidget {
     s32 extra;
 };
 
-extern s16 Node_GetResourceScreenCount(void);
-
 struct ArchiveTextureEntry;
 /**
  * @behavior Texture entry of an archive. Holds the image handle, flags, bit depth, width, height, palette count and pixel and palette offsets.
@@ -173,8 +165,6 @@ struct FileHeader {
 
 struct Pair2C;
 
-extern s16 Node_GetTextureEntryWidth(s32 index);
-
 struct Style;
 typedef struct Style Style;
 
@@ -187,8 +177,6 @@ struct PoolFrontendReleaseActiveChunkImages;
 typedef struct PoolFrontendReleaseActiveChunkImages PoolFrontendReleaseActiveChunkImages;
 
 struct UiWidget;
-
-extern s32 Node_GetTextureChromaKey(s32 index);
 
 struct ArchiveFontRecord;
 struct FrontendTextureTimerEntry;

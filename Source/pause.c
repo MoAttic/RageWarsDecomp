@@ -4,6 +4,8 @@
 #include "Scene/cache_allocateresourceat.h"
 #include "pause.h"
 #include "Engine/Audio/T2SoundElement.h"
+#include "Frontend/node.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /**
  * Calls InitFrontendMenus and then SmXlate_SwitchScreen with 1.

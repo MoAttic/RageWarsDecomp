@@ -1,6 +1,8 @@
 #include "Frontend/match_menu_message_ids.h"
 #include "Common/player_join_requests.h"
 #include "Common/menulistscreen.h"
+#include "Frontend/match.h"
+#include "Frontend/random.h"
 
 
 

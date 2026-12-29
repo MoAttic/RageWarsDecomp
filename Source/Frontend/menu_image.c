@@ -1,11 +1,15 @@
 #include "Frontend/menuimage.h"
 #include "Frontend/archivedata.h"
-#include "Frontend/equip_activateequipmentpanel.h"
+#include "Frontend/results_player_panels.h"
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "Render/rangenode.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Engine/Audio/T2SoundElement.h"
 #include "Frontend/menu_image.h"
+#include "Frontend/equip.h"
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /* unit MENU_IMAGE.CPP */
 /**

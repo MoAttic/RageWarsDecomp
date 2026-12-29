@@ -9,6 +9,7 @@
 #include "Menu/menu.h"
 #include "Menu/pak_load.h"
 #include "Cache/cache_allocateresourceat.h"
+#include "Menu/items.h"
 
 #if defined(VERSION_DE) || defined(VERSION_US)
 /**

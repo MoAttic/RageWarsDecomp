@@ -355,6 +355,7 @@ void Player_InitActorHudState(Player *actor) {
 }
 #include "Ai/Devices/Movingai/movingai.h"
 #include "Ovlgame/player_layouts.h"
+#include "Ai/Nav/player.h"
 /**
  * Reports whether the session runs in local mode.
  * @return The local flag of the frontend screen status.

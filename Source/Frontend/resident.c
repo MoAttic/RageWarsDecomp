@@ -10,6 +10,8 @@
 #include "Common/game_session.h"
 #include "Game/game.h"
 #include "Common/frontend_clock_state.h"
+#include "Frontend/resident.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /* unit FRONTEND_FREEPAGE67SCREEN.CPP */
 /**

@@ -1,6 +1,7 @@
 #include "Common/menu_screen_elements.h"
 #include "Common/statepair.h"
 #include "Ui/Tsmos/TSMOS.h"
+#include "types.h"
 
 /**
  * Selects the frontend timer state and restarts the transition countdown.

@@ -1,10 +1,14 @@
 #include "Common/menu_overlay.h"
 #include "Ui/Quag/N64_Eng.h"
 #include "Frontend/frontend_openresourcearchive.h"
-#include "Frontend/widget_drawtextwidget.h"
+#include "Common/widget_tree.h"
+#include "Frontend/text_render.h"
+struct TextWidget;
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "menu.h"
 #include "Menu/Event/widget.h"
+#include "Frontend/node.h"
+#include "Frontend/widget.h"
 
 #if defined(VERSION_US)
 

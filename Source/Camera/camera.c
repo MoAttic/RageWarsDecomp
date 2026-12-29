@@ -405,6 +405,7 @@ found:
 
 /* Actor transform and camera-effect subobjects. */
 #include "Camera/camera_layouts.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /**
  * Builds the view orientation and matrix with floor and effect shake.

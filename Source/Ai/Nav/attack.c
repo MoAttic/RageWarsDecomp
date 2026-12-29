@@ -1,6 +1,8 @@
 #include "Common/ai_behaviour_types.h"
 #include "Game/attack_selectweightedattackbehavior.h"
 #include "Reselect/reselect.h"
+#include "Ai/Nav/attack.h"
+#include "Ai/Nav/player.h"
 
 /**
  * Rethinks the combat style of a computer player that has a target.

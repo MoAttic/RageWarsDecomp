@@ -9,6 +9,7 @@
 #include "Ai/weaponai.h"
 #include "Data/initialized_runtime_buffers.h"
 #include "Data/data_address_symbols.h"
+#include "Frontend/menu_choice.h"
 
 /* PLAYER_DISPATCHPLAYERSETTINGSEVENT_DATA.CPP */
 #if !(defined(VERSION_US) || defined(VERSION_US_REV1))

@@ -105,8 +105,6 @@ typedef struct StateMenuSelectPlayerSettingsEntry {
 extern s32 g_playerSettingsSlotNumberFormat;
 extern s32 g_playerSettingsSlotNumberTranslations[];
 
-extern void Random_SetMenuChoiceResult(s32);
-
 extern struct ResidentEventHandlerEntry g_scrollingChoiceEventIds[];
 extern s32 g_scrollingChoiceEventKinds[][3];
 #endif

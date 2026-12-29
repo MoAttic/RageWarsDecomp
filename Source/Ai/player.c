@@ -1,5 +1,8 @@
 #include "Ai/player_updateplayercamera.h"
-#include "Ai/Nav/roam.h"
+#include "types.h"
+#include "Common/small_records.h"
+#include "Ai/source.h"
+struct LevelActor;
 #include "Common/output.h"
 #include "Render/player_spawn_placement.h"
 #include "Ai/Player/playerai_buildforcemarkertransform.h"
@@ -78,6 +81,8 @@
 #include "Engine/trigger_links.h"
 #include "Rsp/random_direction_and_affine_math.h"
 #include "ai.h"
+#include "Ai/Nav/portal.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 /* Player state, projectiles, effects and linked-actor transitions. */
 /* Apply player transitions, regional control gates, and localized linked-actor notifications. */

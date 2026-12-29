@@ -26,5 +26,4 @@ extern void Menu_GetScreenDrawOrigin(s32 *leftOut, s32 *topOut);
 
 extern u8*g_settingsPagePrimaryLocalizedLabels[1];
 extern u8*g_settingsPageSecondaryLocalizedLabels;
-extern s32 Model_GetModelRecordCount(s32 *record);
 #endif

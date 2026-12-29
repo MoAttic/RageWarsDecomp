@@ -3,7 +3,8 @@
 #include "Particle/particle_releaseownerlistoneeffects.h"
 #include "Portal/portal__player.h"
 #include "Render/particle_spawninterpolatedtrail.h"
-#include "Ai/Nav/portal_linknavigationobjects.h"
+#include "Common/integerstate2c.h"
+struct Shared_Arg0;
 #include "Common/listheader.h"
 #include "Render/movingai.h"
 #include "Ai/Player/scaled_updatetargetpitch.h"
@@ -15,6 +16,9 @@
 #include "Scene/scene_findtrackedactors.h"
 #include "Engine/session.h"
 #include "Ai/ai_functions.h"
+#include "Ai/Nav/portal.h"
+#include "Ai/Nav/player.h"
+#include "Ai/nav.h"
 
 /* Runs a computer player's engagement timer: while the countdown is positive it rerolls the
    wait as the config's base at 8 plus a random share (scale g_timedActionWaitRandomScale) of its spread

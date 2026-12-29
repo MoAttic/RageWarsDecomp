@@ -1,6 +1,7 @@
 #include "Common/runtime_declarations.h"
 #include "Scene/cache_allocateresourceat.h"
-#include "Resmgr/frame_heap_marks.h"
+#include "Common/record.h"
+#include "Ui/Quag/E_SMem.h"
 
 /* Sets one heap usage stat {current, lowest, highest}: current = value clamped to +-1e8, then widens the range. */
 #define FRAMEHEAP_SET_STAT(stat, value) (stat)[0] = (value); if ((stat)[0] < -100000000.0f) (stat)[0] = -100000000.0f; if ((stat)[0] > 100000000.0f) (stat)[0] = 100000000.0f; if ((stat)[0] < (stat)[1]) (stat)[1] = (stat)[0]; if ((stat)[2] < (stat)[0]) (stat)[2] = (stat)[0];

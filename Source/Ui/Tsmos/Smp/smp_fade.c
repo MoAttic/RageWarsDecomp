@@ -4,6 +4,8 @@
 #include "Ui/smp_slider.h"
 #include "Frontend/frontend.h"
 #include "Smp/smp_slider.h"
+#include "Ui/Tsmos/Smp/smp_fade.h"
+#include "Frontend/node.h"
 
 /**
  * Animates the zoom of a fade controller's frame widget for one tick, opening it horizontally then vertically or closing it in the reverse order.

@@ -26,9 +26,7 @@ struct CommandListMenu {
     s32 mode; /* 0x54: 0 steps down, 1 steps up, 2 is idle */
 };
 
-
 struct Widget;
-void Tsmos_ScaleWidgetTree(struct Widget *, struct Widget *);
 
 extern void Stage_StartConfiguredMatch(void);
 #endif

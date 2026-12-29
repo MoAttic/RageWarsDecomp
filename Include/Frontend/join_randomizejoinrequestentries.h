@@ -5,5 +5,4 @@
 #include "Common/player_join_requests.h"
 extern struct TextEntry g_rewardItemTiers[][17];
 extern struct PlayerJoinRequestEntry g_joinRequestEntries[3];
-extern void Join_RandomizeJoinRequestEntries(s32, s32);
 #endif

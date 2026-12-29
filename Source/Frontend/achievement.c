@@ -1,7 +1,14 @@
-#include "Achieve/achieve_match_setup.h"
+#include "Common/resident_event_handler.h"
+#include "Common/frontend_clock_state.h"
+#include "Common/menulistscreen.h"
+#include "Common/characterselectionroot.h"
+#include "Common/weapon_unlock_presets.h"
+#include "Weapons/player_inventory.h"
+struct Player;
 #include "Common/playerprofiles.h"
 #include "types.h"
 #include "Engine/defs.h"
+#include "Achieve/match_qualifies.h"
 
 /* unit ACHIEVEMENT.CPP */
 /**

@@ -25,6 +25,7 @@
 #include "address_symbols.h"
 #include "Data/data_address_symbols.h"
 #include "Data/fx_impact_color_constants.h"
+#include "Ui/Tsmos/Smp/linked.h"
 
 /* Detaches an entity from linked effects while preserving their transforms and lifetimes; the unsigned offset-to-pointer cast preserves matrix-address scheduling and addition operand order. */
 

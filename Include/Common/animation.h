@@ -146,8 +146,6 @@ extern float g_fadeWidgetInitialScale;
 
 struct FrameSequence;
 
-
-
 extern float g_fadeWidgetInitialProgress;
 
 struct Animation;
@@ -217,14 +215,11 @@ struct FrameSequence;
 struct MenuFadeWidget;
 typedef struct MenuFadeWidget MenuFadeWidget;
 
-
 extern s32 SmpFlicker_IsFlickerIdle(struct FlickerUpdateState *object);
-
 
 struct Triple;
 
 struct FrameSequence;
-
 
 struct Triple;
 
@@ -237,12 +232,8 @@ typedef struct FlickerUpdateState FlickerUpdateState;
 
 struct FrameSequence;
 
-
-
 extern f32 g_fadeProgressRetreatStep;
 extern f32 g_fadeProgressHorizontalMaximum;
 extern f32 g_fadeProgressHorizontalAdvanceStep;
-
-struct MenuFadeWidget *SmpFade_CreateFadeWidget(s32 frameId, s32 itemId);
 
 #endif

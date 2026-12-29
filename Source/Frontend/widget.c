@@ -6,11 +6,14 @@
 #include "Common/resident_event_handler.h"
 #include "Menu/Gfx/combine.h"
 #include "Math/smos_invokewidgetcallback.h"
-#include "Frontend/node_getimagetexture.h"
+#include "Common/archive_chunk_images.h"
 #include "Common/rectangle_draw.h"
 #include "Node/node_configurescrolledtablecell.h"
 #include "Ui/XFiles/x_plus.h"
 #include "Widget/widget_drawtextwidget.h"
+#include "Frontend/widget.h"
+#include "Frontend/node.h"
+#include "Ui/Quag/E_SMem.h"
 
 void Widget_DrawVisibleSiblings(Widget *node, sm_dldc event);
 

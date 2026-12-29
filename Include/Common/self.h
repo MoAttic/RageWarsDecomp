@@ -7,8 +7,6 @@
 #include "Common/navigation_node_and_route_views.h"
 extern float g_wheelNegativeAngleWrap;
 
-
-
 struct Self;
 /**
  * A player record as the visible pursuit update receives it.
@@ -18,7 +16,6 @@ struct Self {
     /** The player. @behavior MUST be linked to a computer player brain. */
     Player record;
 };
-
 
 struct CloseAttackBrain;
 typedef struct CloseAttackBrain CloseAttackBrain;
@@ -30,7 +27,6 @@ struct CloseAttackBrain {
     /** The brain. @behavior Its current node MUST be valid. */
     Brain brain;
 };
-
 
 extern float g_wheelMinimumSectorAngle;
 
@@ -46,11 +42,6 @@ struct CloseAttackActor {
     Player record;
 };
 
-
-
-
-
-
 struct WheelProbeState;
 /**
  * The brain as the wheel probe reset sees it.
@@ -60,8 +51,6 @@ struct WheelProbeState {
     /** The brain. @behavior Its player MUST be non null for a reset. */
     Brain brain;
 };
-
-
 
 struct WheelProbeClipState;
 /**
@@ -76,55 +65,27 @@ struct WheelProbeClipState {
 struct WheelProbeClipState;
 typedef struct WheelProbeClipState WheelProbeClipState;
 
-
-
 extern float g_wheelSectorConversionLimits;
-
 
 extern float g_wheelPositiveAngleWrap;
 
 extern float g_wheelMaximumSectorAngle;
 
-
 struct LevelActor;
-
-
-
-
-
-
-
-
-
-
 
 extern float g_wheelAngleToSectorScale;
 
-
 struct Self;
 typedef struct Self Self;
-
 
 extern float g_wheelSectorAngleOffset;
 
 struct LevelActor;
 
-
-
-
-
-
-
 extern float g_behaviorInitialPlayerLevel;
 
 extern float g_behaviorInitialPlayerDistance;
 
-
-
-
-
-
 extern s32 Graphu64_NextRandom(void);
 
-extern s32 Portal_CollectIncidentLinks(CNavData *, s32, s32 *, s32 *);
 #endif

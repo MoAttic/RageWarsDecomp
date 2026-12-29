@@ -1,20 +1,24 @@
 #include "Ai/ai_functions.h"
-#include "Ai/Nav/carrier.h"
-#include "Ai/Nav/combatinit.h"
+#include "Ai/source.h"
+#include "Common/self.h"
 #include "Ai/Nav/farthest.h"
 #include "Ai/Nav/jumproute.h"
-#include "Ai/Nav/nav_selectpickupgoal.h"
-#include "Ai/Nav/nav_updateclosecombat.h"
-#include "Ai/Nav/nav_updaterangedcombat.h"
-#include "Ai/Nav/nav_updatevisiblepursuit.h"
-#include "Ai/Nav/roam.h"
+#include "Common/navigation_actor_search_views.h"
+struct AiController;
+struct CloseAttackActor;
+struct Self;
+#include "types.h"
+#include "Common/small_records.h"
+struct LevelActor;
 #include "Ai/Nav/targetfollow.h"
 #include "Ai/Nav/wheel.h"
-#include "Fx/target.h"
 #include "pickup.h"
 #include "Ai/nav_behavior_callback_rows.h"
 #include "Ai/Nav/combat.h"
 #include "Ai/Nav/Patrol/patrol.h"
+#include "Ai/Nav/attack.h"
+#include "Ai/Nav/attacktarget.h"
+#include "Ai/nav.h"
 
 #if defined(VERSION_DE)
 #define NAV_CALLBACK_ADDRESS_LOW(callback) ((unsigned int)(callback) - 0x80000000U)

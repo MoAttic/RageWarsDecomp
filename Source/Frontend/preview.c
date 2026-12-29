@@ -246,6 +246,7 @@ void Preview_SelectPreviewModel(ModelPreview *preview, s32 id, s32 extra, s32 ex
 #include "Menu/Items/Scene/scene_findactortriggerrange.h"
 #include "Graphu64/graphu64_buildlookatmatrix.h"
 #include "Preview/preview.h"
+#include "Frontend/model.h"
 
 /* Draws a menu model with screen-scaled translation, animated and fixed rotations, restoring the render-state flag afterward; the unsigned offset-to-pointer cast preserves matrix-address scheduling. */
 #if !(defined(VERSION_US_REV1))

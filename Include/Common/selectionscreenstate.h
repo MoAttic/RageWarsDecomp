@@ -2,7 +2,6 @@
 #define COMMON_SELECTIONSCREENSTATE_H
 #include "Frontend/frontend.h"
 #include "Common/player_settings.h"
-#include "MenuChoice/frontend_initplaymodemenu.h"
 #include "types.h"
 #include "Common/menu_overlay.h"
 #include "Common/sharedplayer.h"
@@ -77,7 +76,6 @@ struct SlotSelectionLayout {
 };
 typedef struct SlotSelectionLayout SlotSelectionLayout;
 
-
 /**
  * @behavior The 528-byte menu block at g_profileStatisticsScreen that Frontend_CreateSlotSelectionMenu allocates, with named widget slots, focus and active slot.
  */
@@ -107,28 +105,13 @@ struct SlotSelectionMenuBlock {
 };
 typedef struct SlotSelectionMenuBlock SlotSelectionMenuBlock;
 
-
-
-
-
-
-
-
-
 extern struct SelectionScreenState *g_characterSelectionMenu;
 extern struct SlotSelectionLayout g_characterSelectionMenuEntries[];
 
-
 /* Focus_AdvanceActiveSlot_Menu advances the cursor word it is handed, the menu block's slot at +0x10C. */
 extern struct SlotSelectionMenuBlock *g_profileStatisticsScreen;
-extern void Focus_AdvanceActiveSlot(int *cursor);
 extern struct Record *Cache_AllocateMemory(s32 size);
 
-
-extern void Random_SetSelectedStage(s32, s32);
 extern s32 Key_FindCharacterPreviewRow(s32);
-extern struct MenuWidget *Node_FindWidgetByResourceId(void *, s32);
-extern void Widget_SetWidgetFlag08(void *object, int enabled);
 extern void Menu_ShowPlayerCharacterSelection(s32);
-extern void Tsmos_DeactivateControllerState(void);
 #endif

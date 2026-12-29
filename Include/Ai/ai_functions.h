@@ -24,18 +24,7 @@ struct Result;
 struct TurretSetupState;
 struct LevelActor;
 struct WeaponFireState;
-/* AI functions referenced by address from dispatch tables in the AI slice. */
-int Nav_SelectSecondAmmoGroupVariantOne(void *controller);
-int Nav_SelectSecondAmmoGroupVariantTwo(void *controller);
-int Nav_SelectWeaponFromFirstAmmoGroup(void *controller);
-int Nav_SelectWeaponFromSecondAmmoGroup(void *controller);
-int Nav_SelectWeaponFromThirdAmmoGroup(void *controller);
-s32 Nav_CheckCloseAttackRoute(struct Brain *brain);
 struct AiController;
-s32 Nav_CollectEnemyTargets(struct AiController *brain);
-s32 Nav_RebuildRequestedGoalRoute(void *controller);
-s32 Nav_RefineBallisticAim(struct ActorRec *actor);
-s32 Nav_UpdateRouteIntermediateGoal(struct AiController *owner);
 void Playerai_BeginRoundEndWait(struct Player *widget);
 void Playerai_EnterMovingSequenceState(void *player, void *body);
 void Playerai_EnterStoppedSequenceState(void *player, void *body);
@@ -75,10 +64,6 @@ s32 XPlus_NextRandomInteger(void);
 /* Navigation functions defined in the AI slice and called across its files. */
 struct CNavData_t;
 struct NavigationSearchNode;
-void Portal_SearchPath(CNavData *graph, struct NavigationSearchNode *start);
 struct CNavData_t;
-int Portal_FindLinkIndex(struct CNavData_t *graph, int from, int to);
-
-s32 UpdateCloseAttack(void *brainAddress);
 
 #endif

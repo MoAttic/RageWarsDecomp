@@ -46,6 +46,4 @@ enum AcquiredItemText {
 extern char *g_acquiredItemTexts[ACQUIRED_TEXT_COUNT];
 extern char *g_acquiredItemTextsEu[ACQUIRED_TEXT_COUNT][4];
 extern char *g_acquiredItemTextsEuX[ACQUIRED_TEXT_COUNT][3];
-extern char *Match_GetResultText(s32 result);
-extern s32 Match_ApplyLevelCompletionReward(s32 index);
 #endif

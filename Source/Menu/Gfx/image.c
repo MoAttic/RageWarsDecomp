@@ -1,8 +1,10 @@
 #include "Resmgr/resmgr_string_memory.h"
 #include "Menu/image_and_display_command_views.h"
-#include "Frontend/frontend_configureimageconversion.h"
+#include "Frontend/layout.h"
 #include "Frontend/text_render.h"
 #include "Menu/Gfx/image.h"
+#include "Frontend/image.h"
+#include "Ui/Quag/E_SMem.h"
 
 /**
  * Converts a float matrix to the RSP fixed point layout and appends a G_MTX command for it to the display list.

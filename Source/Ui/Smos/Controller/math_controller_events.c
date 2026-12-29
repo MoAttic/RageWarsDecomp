@@ -3,6 +3,7 @@
 #include "Scene/cache_allocateresourceat.h"
 #include "Resmgr/resmgr_string_memory.h"
 #include "Common/menu_screen_elements.h"
+#include "Ui/smos.h"
 
 /**
  * Tests the held bit of a button on a device.

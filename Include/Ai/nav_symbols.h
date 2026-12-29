@@ -3,10 +3,8 @@
 #define AI_NAV_SYMBOLS_H
 #include "types.h"
 struct AiController;
-extern f32 Scaled_DistanceToNode(struct AiController *controller, s32 nodeId);
 #include "types.h"
 struct CNavData_t;
-extern void Nav_AddGoalNode(struct CNavData_t *obj, int id);
 #include "types.h"
 struct AiController;
 
@@ -43,13 +41,6 @@ struct Graph;
 struct NavigationSearchNode;
 struct Player;
 
-extern s32 Nav_SelectPlayerState(struct AiController *controller);
-extern void Nav_SteerAlongRoute(struct AiController *controller);
-extern f32 Nav_SteerTowardPoint(struct AiController *brain, struct CVector3_t *target, f32 rate, f32 offset);
-extern s32 Portal_FindNearestPointIndex(struct CNavData_t *pointSet, void *point);
-extern void Portal_UpdateActorCurrentNode(struct CNavData_t *graph, struct Player *actor);
-extern f32 Scaled_ScaleCharacterSettingByDifficulty(struct AiController *controller);
-extern s32 Scaled_SetBehaviourState(struct AiController *controller, s32 behaviourId);
 extern void Wheel_MeasureWheelClearance(struct Player *player, s32 wheel);
 extern char Nav_RebuildRequestedGoalRoute_label544[];
 extern char Nav_RefineBallisticAim_label336[];

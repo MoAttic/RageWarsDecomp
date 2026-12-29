@@ -5,6 +5,7 @@
 #include "Menu/smp_frameanim.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Frontend/frontend.h"
+#include "Frontend/node.h"
 
 /**
  * A frame animation widget of kind 2911.

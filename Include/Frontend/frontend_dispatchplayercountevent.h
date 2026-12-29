@@ -11,5 +11,4 @@ typedef struct SettingsScreenState {
     char text[12]; /* 0x14 */
     s32 count; /* 0x20, also the counter value */
 } SettingsScreenState;
-extern s32 Frontend_DispatchPlayerCountEvent(void *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount);
 #endif

@@ -4,6 +4,8 @@
 #include "Menu/Pak/menu_createmenufromtemplate.h"
 #include "Snapshot/snapshot_checkstatusprompt.h"
 #include "Menu/menu_event_handlers.h"
+#include "Frontend/pak.h"
+#include "Menu/Pak/snapshot.h"
 
 /**
  * Picks the controller channel a pak menu acts on.

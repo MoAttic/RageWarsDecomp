@@ -1,6 +1,7 @@
 #include "Common/animationtriggerdefinition.h"
 #include "Common/breakable_hits.h"
 #include "Common/listheader.h"
+#include "Ai/Devices/devicecallback.h"
 
 /**
  * Fires the links and effects of a device that has been activated.

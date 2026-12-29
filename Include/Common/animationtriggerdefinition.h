@@ -20,18 +20,13 @@ struct Player;
 #include "Common/breakable_hits.h"
 struct Shared_ReactionActor;
 
-extern unsigned int Device_GetHitStateBit(void *object);
-
 extern void MovingAI_ChooseTriggerDelay(void *levelActor, void *actorMotionState);
-
 
 struct Damage;
 typedef struct Damage Damage;
 
 struct Cell;
 typedef struct Cell Cell;
-
-
 
 /**
  * A sound word split in halves, 0x54E0 layout.
@@ -125,14 +120,11 @@ struct Health {
 };
 
 struct Trigger;
-extern void Device_EnableTriggerActor(struct Trigger *trigger);
 
 extern void Action_RaiseMotionSpeed(void *ownerActor, char *object, float value);
 
 struct CallbackHolder;
 typedef struct CallbackHolder CallbackHolder;
-
-extern int DamageAI_GetActivationSound(void *owner);
 
 struct Access_s32_40;
 typedef struct Access_s32_40 Access_s32_40;
@@ -161,30 +153,16 @@ typedef struct ActorLinkCallbackEvent ActorLinkCallbackEvent;
 
 struct BreakableHitContext;
 struct ActorMotionState;
-extern void DamageAI_ClearCollisionFlagsOnHit(struct BreakableHitContext *breakableHitContext, struct ActorMotionState *hitState);
-
-
-
-
 
 extern float k_spawnActionMaximumDelay;
-
-extern void Device_DrawSpawnedModel(void *levelActor, void *spawnDispatchOwner, void *modelLookup);
-
-extern void SpawnAI_InitializeActorDispatch(void *levelActor, void *actorMotionState);
 
 extern float k_triggerDelayPercentScale;
 
 struct Health;
 typedef struct Health Health;
 
-
-
-
 struct Action;
 typedef struct Action Action;
-
-
 
 struct Action;
 /**
@@ -216,7 +194,6 @@ struct ActorLinkCallbackEvent {
     ActorMotionState motion;
 };
 
-
 struct Descriptor;
 /**
  * An actor definition as damage handling reads it.
@@ -238,8 +215,6 @@ struct Damageable {
     LevelActor actor;
 };
 
-extern void Device_ClearCollisionFlagsOnHit(void *levelActor, void *hitState);
-
 struct Cell;
 /**
  * The motion state as trigger range tests see it.
@@ -250,20 +225,10 @@ struct Cell {
     ActorMotionState motion;
 };
 
-extern int Device_IsHitStateBitClear(struct Hit *hitRecord);
-
 struct Hit;
 typedef struct Hit Hit;
 
-extern int DamageAI_GetDefinitionValue(void *object);
-
-
-
-
 struct LevelActor;
-extern void DamageAI_InitializeDispatch(struct LevelActor *source, void *dest);
-
-extern int DamageAI_GetActivationMode(void *actor);
 
 /**
  * A sound word split in halves, 0x5324 layout.

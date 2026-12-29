@@ -1,6 +1,6 @@
 #include "Ai/Weapon/weapon.h"
 #include "Engine/events.h"
-#include "Ai/Nav/pickuptarget.h"
+#include "Common/navigation_actor_search_views.h"
 #include "Ai/portal_searchpath.h"
 #include "Ai/shared_pickupgoalnode.h"
 #include "pickup.h"
@@ -21,7 +21,6 @@
 #include "Ai/nav_symbols.h"
 #include "Common/small_records.h"
 #include "Common/navigation_node_and_route_views.h"
-#include "Fx/target.h"
 #include "Game/weaponselect.h"
 #include "Particle/particle_releaseownerlistoneeffects.h"
 #include "World/playerai_respawnfragtagplayer.h"
@@ -30,10 +29,16 @@
 #include "Frontend/player.h"
 #include "Ai/player_symbols.h"
 #include "Common/player_sequence_state.h"
-#include "Ai/Nav/roam.h"
+#include "types.h"
+#include "Ai/source.h"
+struct LevelActor;
 #include "Ai/weaponselect.h"
 #include "Rsp/random_direction_and_affine_math.h"
 #include "Ai/ai_address_labels.h"
+#include "Ai/nav.h"
+#include "Ai/Nav/attack.h"
+#include "Ai/Nav/player.h"
+#include "Ai/Nav/portal.h"
 
 /* Stores an id in the first free (-1) of the object's 64 id slots and flags the node with that
    id in the object's list as active. */

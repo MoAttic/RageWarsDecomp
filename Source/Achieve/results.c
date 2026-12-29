@@ -18,11 +18,24 @@
 #include "Engine/scene_findtrackedactors.h"
 #include "Frontend/menuimage.h"
 #include "Frontend/widget_findwidgetatpoint.h"
-#include "Achieve/achieve_createresultsscreen.h"
-#include "Achieve/achieve_match_setup.h"
+#include "types.h"
+#include "Common/resident_event_handler.h"
+#include "Common/frontend_clock_state.h"
+#include "Common/menulistscreen.h"
+#include "Common/characterselectionroot.h"
+#include "Common/weapon_unlock_presets.h"
+#include "Weapons/player_inventory.h"
+struct Player;
 #include "Common/player_join_requests.h"
 #include "Ui/XFiles/x_stdio.h"
 #include "Menu/menu.h"
+#include "Achieve/results.h"
+#include "Achieve/match.h"
+#include "Frontend/model.h"
+#include "Frontend/node.h"
+#include "Frontend/random.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 /**
  * Returns the shared game settings record.
  * @return Pointer to g_gameSettings.

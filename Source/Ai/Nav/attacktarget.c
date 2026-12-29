@@ -2,6 +2,8 @@
 #include "Ai/Player/scaled_updatetargetpitch.h"
 #include "Ai/Nav/Route/route.h"
 #include "Ai/shared_pickupgoalnode.h"
+#include "Ai/Nav/attacktarget.h"
+#include "Ai/Nav/player.h"
 
 s32 Nav_EvaluateAttackTarget(AiController *brain, s32 index);
 

@@ -163,17 +163,11 @@ typedef struct t_resource {
 
 extern struct t_resource g_frontendResourceState;
 
-extern void Equip_LoadEquipmentSelections(s32);
-
 extern void Frontend_AccumulatePlayerStatistics(void);
 
 extern s32 Frontend_CheckOwnedProfileIds(s32 player);
 
 extern void Frontend_SetPlayerProfileLink(s32 first, s32 second, s32 index);
-
-extern s32 Join_GetJoinRequestRank(void);
-
-extern void Node_ReleaseChunkImages(s32 index);
 
 extern int PAKInterface_FindReadyTransferPlayer(void);
 

@@ -1,5 +1,6 @@
 #include "Data/Ovltbl/actor_state_entry_labels_us_rev1_data.h"
-#include "Ai/Nav/nav_selectpickupgoal.h"
+#include "Common/navigation_actor_search_views.h"
+struct AiController;
 #include "Common/effectcontribution.h"
 #include "Data/Ovltbl/motion_open_rom_entries.h"
 #include "Data/Overlays/Debug/constants.h"
@@ -11,11 +12,14 @@
 #include "Engine/link.h"
 #include "Render/playermatrix.h"
 #include "Ai/ai_functions.h"
-#include "Fx/target.h"
+#include "types.h"
 #include "pickup.h"
 #include "Data/data_address_symbols.h"
 #include "Ai/Nav/Patrol/patrol.h"
 #include "Ai/Nav/nav_controller_states.h"
+#include "Ai/Nav/attack.h"
+#include "Ai/Nav/attacktarget.h"
+#include "Ai/nav.h"
 
 /* ITEMMENU_RESTOREBOOTMEMORY_DATA.CPP */
 #if defined(VERSION_DE)

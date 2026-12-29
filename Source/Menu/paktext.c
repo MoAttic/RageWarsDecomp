@@ -12,6 +12,7 @@
 #include "Menu/built_menu.h"
 #include "types.h"
 #include "Menu/built_menu.h"
+#include "Menu/paktext.h"
 
 #if defined(VERSION_DE)
 /* Shows the eight-character name g_pakDisplayNameBytes in the field 0xC bytes into the text (right aligned, blank padded after trimming trailing blanks), or points the text at g_pakDefaultPreviewNameLabel when g_pakUseDefaultPreviewLabels is set; returns zero. */

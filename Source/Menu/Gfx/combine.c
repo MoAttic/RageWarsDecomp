@@ -9,9 +9,12 @@
 #include "Common/rectangle_draw.h"
 #include "Frontend/text_render.h"
 #include "Ui/ui_address_symbols.h"
-#include "Frontend/frontend_configureimageconversion.h"
+#include "Frontend/layout.h"
+struct OwnedImage;
 #include "Menu/Gfx/Combine/gfx_drawclippedgradientquad_symbols.h"
 #include "Menu/Gfx/combine.h"
+#include "Frontend/image.h"
+#include "Ui/Quag/E_SMem.h"
 
 /**
  * Rewrites a loaded vertex's screen position, color and texture coordinates through G_MODIFYVTX.

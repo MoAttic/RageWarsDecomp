@@ -7,7 +7,9 @@ struct Node75;
 struct RegionSet;
 extern void *SetN64_SpawnModelEffect(char *container, s32 *referenceCounter, s32 modelId, CVector3 rotation, CVector3 position, struct Node75 *effectOwner, f32 initialLifetime);
 #include "Frontend/frontend.h"
-#include "Ai/portal_isnodemovementblocked.h"
+#include "Ai/shared_pickupgoalnode.h"
+#include "Common/navigation_node_and_route_views.h"
+struct CNavData_t;
 #include "Common/probe.h"
 #include "Common/objb.h"
 #include "types.h"

@@ -30,6 +30,11 @@
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "Engine/Audio/T2SoundElement.h"
 #include "Common/frontend_clock_state.h"
+#include "Frontend/node.h"
+#include "Frontend/random.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
+#include "Ui/smos.h"
 
 /**
  * Cursor-back handler for name entry: moves one player's name cursor back one character.

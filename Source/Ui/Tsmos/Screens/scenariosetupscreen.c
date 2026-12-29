@@ -6,7 +6,7 @@
 #include "Common/level_goal.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Frontend/results_setup_text.h"
-#include "Achieve/match_updateranktext.h"
+#include "types.h"
 #include "Achieve/achieve.h"
 #include "Common/player_join_requests.h"
 #include "Engine/scene_findtrackedactors.h"
@@ -19,6 +19,12 @@
 #include "Ui/XFiles/x_stdio.h"
 #include "Ui/match_reason.h"
 #include "Ui/ui_address_symbols.h"
+#include "Achieve/match.h"
+#include "Frontend/model.h"
+#include "Frontend/node.h"
+#include "Frontend/random.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 
 

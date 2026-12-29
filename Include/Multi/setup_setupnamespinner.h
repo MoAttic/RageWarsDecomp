@@ -39,5 +39,4 @@ struct NameSpinnerEntry {
 };
 /* The eight name entry states: cursor position, blink timer, character count and the text being typed. */
 extern struct NameSpinnerEntry g_multiplayerNameEntryStates[8];
-extern void Setup_SetupNameSpinner(struct MenuBuildState *menu);
 #endif

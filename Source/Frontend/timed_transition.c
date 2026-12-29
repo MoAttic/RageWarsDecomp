@@ -1,4 +1,6 @@
 #include "Common/menulistscreen.h"
+#include "Frontend/timed_transition.h"
+#include "Frontend/random.h"
 
 /* unit TIMED_TRANSITION.CPP */
 #if defined(VERSION_EU_X)

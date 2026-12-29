@@ -38,6 +38,7 @@
 #include "Engine/Audio/T2soundelement/sound_context_control.h"
 #include "Rsp/random_direction_and_affine_math.h"
 #include "Engine/ppdecom.h"
+#include "Ai/Nav/portal.h"
 
 /**
  * Resets the scene state, then requests every pack section and directory of the cartridge bank into the scene and loads the level resources.

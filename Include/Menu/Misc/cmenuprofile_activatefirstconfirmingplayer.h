@@ -7,6 +7,5 @@ struct ControllerProfile;
 struct MenuBuildState;
 /* Frame timer of the menu, in seconds. */
 
-extern void Confirming_SetMenuControllerPakEnabled(void *menu, s32 enabled);
 #include "Menu/Misc/playerstate.h"
 #endif

@@ -2,7 +2,6 @@
 #define MENU_ITEMS_GAME_AND_PLAYER_OPTIONS_H
 #include "Menu/player_settings_text.h"
 #include "Common/player_settings.h"
-#include "MenuChoice/frontend_initplaymodemenu.h"
 #include "Game/game.h"
 #include "types.h"
 #include "Menu/menu_item_views.h"

@@ -3,7 +3,6 @@
 
 #include "Common/player_settings.h"
 #include "Menu/player_settings_text.h"
-#include "MenuChoice/frontend_initplaymodemenu.h"
 #include "Game/game.h"
 #include "types.h"
 #include "Menu/menu_item_views.h"

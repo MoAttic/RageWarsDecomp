@@ -19,6 +19,10 @@
 #include "Frontend/resultsoptionsscreen.h"
 #include "Engine/scene_findtrackedactors.h"
 #include "Ai/playerprofile.h"
+#include "Frontend/node.h"
+#include "Frontend/random.h"
+#include "Frontend/widget.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 
 /**

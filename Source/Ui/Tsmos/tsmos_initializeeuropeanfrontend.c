@@ -7,11 +7,16 @@
 #include "Menu/smpframeanim_registerframeanimclass.h"
 #include "Menu/teammenu.h"
 #include "Menu/smp_slider.h"
-#include "Resmgr/frame_heap_lifetime.h"
+#include "Common/record.h"
 #include "Ui/Tsmos/Smp/smp_flicker.h"
 #include "Ui/Tsmos/TSMOS.h"
 #include "Engine/Cache/decmprsr.h"
 #include "Frontend/pakprofile.h"
+#include "Frontend/node.h"
+#include "Ui/Quag/E_SMem.h"
+#include "Ui/Tsmos/Smp/smp_fade.h"
+#include "Ui/Tsmos/Smp/smp_list.h"
+#include "Ui/Tsmos/tsmos_activatecontrollerstate.h"
 
 #if defined(VERSION_EU)
 #include "Resmgr/stream.h"

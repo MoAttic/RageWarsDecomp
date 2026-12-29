@@ -23,8 +23,6 @@ typedef struct {
 extern void Fx_ApplyEffectContribution(struct Animator *effectContribution);
 extern void Fx_SetAnimatorScript(void *animator, int scriptAddress);
 
-void Linked_BuildColoredRibbonVertices(struct RibbonActor *actor, struct RibbonSegment *clock, Vtx *vertices, struct Morph *morph);
-
 extern void Fx_ConfigureSpriteImage(struct GameImage * image, struct GameImage * texture, struct GameSprite * GameSprite);
 /**
  * Game image with its header and data.
