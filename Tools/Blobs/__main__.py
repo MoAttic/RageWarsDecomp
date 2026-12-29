@@ -2,7 +2,8 @@
 
     python3 -m Tools.Blobs [version ...]
 
-Each span is a byte range that a decoder read into fields and wrote back to the same bytes. A dump that is missing or
+Each span is a byte range that a decoder read into fields and wrote back to the same bytes. The code
+of earlier links is read with the functions of every version, so each run needs all dumps. A dump that is missing or
 does not hash to the hash of record stops the run, and so does a bank that does not decode.
 """
 
@@ -20,6 +21,7 @@ from typing import Any
 
 from .audio import Samples
 from .image import decode
+from .relink import Link
 from .spans import BlobError, Ledger, need
 
 HEADER = 0x1000
@@ -46,6 +48,12 @@ def function_ranges(path: Path, version: dict[str, Any]) -> list[tuple[int, int]
             need(len(homes) == 1, f"{path}: {row['name']} lies in {len(homes)} segments")
             out.append((homes[0], homes[0] + size))
     return out
+
+
+def read_dump(root: Path, version: dict[str, Any]) -> bytes:
+    rom = (root / version["dump"]).read_bytes()
+    need(hashlib.sha1(rom).hexdigest() == version["hash"], f"{version['name']}: the dump is not the one of record")
+    return rom
 
 
 def write(path: Path, ledger: Ledger) -> None:
@@ -77,15 +85,20 @@ def main(argv: list[str]) -> int:
     project = tomllib.loads((root / "cakeunbake.toml").read_text(encoding="utf-8"))
     versions = {v["name"]: v for v in project["version"]}
     samples = Samples()
+    names = argv or list(versions)
     try:
-        for name in argv or versions:
+        for name in names:
             need(name in versions, f"no version {name} in cakeunbake.toml")
-            out = root / project["project"]["build"] / name / "blobs-decoded.json"
+        outs = {name: root / project["project"]["build"] / name / "blobs-decoded.json" for name in names}
+        for out in outs.values():
             out.unlink(missing_ok=True)  # a failed run must not leave the spans of an earlier one
-            rom = (root / versions[name]["dump"]).read_bytes()
-            need(hashlib.sha1(rom).hexdigest() == versions[name]["hash"], f"{name}: the dump is not the one of record")
-            functions = function_ranges(root / "versions" / name / "symbols.tsv", versions[name])
-            ledger = decode(rom, owned_ranges(versions[name]), functions, samples)
+        roms = {name: read_dump(root, version) for name, version in versions.items()}
+        links = [
+            Link(roms[name], function_ranges(root / "versions" / name / "symbols.tsv", version))
+            for name, version in versions.items()
+        ]
+        for name, out in outs.items():
+            ledger = decode(roms[name], owned_ranges(versions[name]), links, samples)
             write(out, ledger)
             print(summary(name, ledger))
     except (BlobError, OSError) as error:

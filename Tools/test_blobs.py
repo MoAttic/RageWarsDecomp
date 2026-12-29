@@ -529,32 +529,66 @@ class RelinkTest(unittest.TestCase):
         rom = live + old
         ledger = Ledger(rom)
         functions = [(at, at + self.SIZE) for at in range(0, len(live), self.SIZE)]
-        relink.walk_link(ledger, len(live), len(rom), relink.Link(rom, functions))
-        return [(s.start - len(live), s.end - len(live)) for s in ledger.spans]
+        relink.walk_link(ledger, len(live), len(rom), [relink.Link(rom, functions)])
+        return [((s.start - len(live)) // self.SIZE, (s.end - len(live)) / self.SIZE) for s in ledger.spans]
 
-    def test_a_moved_function_is_written_back(self):
-        old = make_function(0x210800, 0x800B8000) + make_function(0x210800, 0x800B9000, 2)
-        self.assertEqual(self.walk(old), [(0, self.SIZE), (self.SIZE, 2 * self.SIZE)])
+    def moved(self, step=0):
+        """Four functions of one link, each `step` bytes past the addresses of the first link."""
+        base = 0x800B8000 + step
+        return b"".join(make_function(0x210800 + step, base + 0x1000 * (n % 2), 1 + n % 2) for n in range(4))
+
+    def test_moved_functions_are_written_back(self):
+        self.assertEqual(self.walk(self.moved()), [(n, n + 1) for n in range(4)])
+
+    def test_fewer_functions_than_a_link_has_stay_unread(self):
+        self.assertEqual(self.walk(self.moved()[: 3 * self.SIZE]), [])
 
     def test_an_address_that_disagrees_with_the_link_stays_unread(self):
-        old = [make_function(0x210800, 0x800B8000), make_function(0x210800, 0x800B8000), make_function(0x210800, 0x800B8004)]
-        self.assertEqual(self.walk(b"".join(old)), [(0, self.SIZE), (self.SIZE, 2 * self.SIZE)])
+        old = self.moved() + make_function(0x210800, 0x800B8004)
+        self.assertEqual(self.walk(old), [(n, n + 1) for n in range(4)])
+
+    def test_two_links_in_one_range_have_a_table_each(self):
+        self.assertEqual(sorted(self.walk(self.moved() + self.moved(8))), [(n, n + 1) for n in range(8)])
+
+    def test_pages_of_many_links_have_a_table_each(self):
+        """Every address has as many votes as there are pages, so only the runs give a table."""
+        old = b"\xff" * self.SIZE + (b"\xff" * self.SIZE).join(self.moved(8 * n) for n in range(5))
+        self.assertEqual(len(self.walk(old)), 20)
 
     def test_another_instruction_stays_unread(self):
         good = make_function(0x210800, 0x800B8000)
         for word in range(self.SIZE // 4):
             if word not in (2, 3, 4):  # the words that hold an address
-                self.assertEqual(self.walk(flip(good, 4 * word + 3, 4)), [], word)
+                spans = self.walk(self.moved() + flip(good, 4 * word + 3, 4))
+                self.assertEqual(spans, [(n, n + 1) for n in range(4)], word)
 
     def test_a_cut_function_stays_unread(self):
-        self.assertEqual(self.walk(make_function(0x210800, 0x800B8000)[:-4]), [])
+        self.assertEqual(self.walk(self.moved() + self.moved()[: self.SIZE - 4]), [(n, n + 1) for n in range(4)])
+
+    def test_the_version_that_writes_back_the_most_is_taken(self):
+        old = self.moved()
+        second = (self.SIZE, 2 * self.SIZE)
+        links = [relink.Link(self.LIVE, x) for x in ([second], [(0, self.SIZE), second])]
+        ledger = Ledger(old)
+        relink.walk_link(ledger, 0, len(old), links)
+        self.assertEqual(total(ledger.spans), len(old))
+
+    def test_a_short_function_counts_only_after_its_neighbor(self):
+        short = struct.pack(">2I", 0x03E00008, 0x24020001)  # jr ra; addiu v0, zero, 1
+        live = self.LIVE + short
+        link = relink.Link(live, [(0, self.SIZE), (self.SIZE, len(self.LIVE)), (len(self.LIVE), len(live))])
+        for old, extra in ((self.moved() + short, len(short)), (short + self.moved(), 0)):
+            ledger = Ledger(old)
+            relink.walk_link(ledger, 0, len(old), [link])
+            self.assertEqual(total(ledger.spans), 4 * self.SIZE + extra)
 
     def test_bytes_already_read_are_left_alone(self):
-        old = make_function(0x210800, 0x800B8000)
-        ledger = Ledger(self.LIVE + old)
-        ledger.credit(len(self.LIVE), old[:4], "a", "k")
-        relink.walk_link(ledger, len(self.LIVE), len(ledger.rom), relink.Link(ledger.rom, [(0, self.SIZE)]))
-        self.assertEqual(len(ledger.spans), 1)
+        ledger = Ledger(self.moved() + self.moved())
+        ledger.credit(0, ledger.rom[:4], "a", "k")
+        link = relink.Link(self.LIVE, [(0, self.SIZE), (self.SIZE, 2 * self.SIZE)])
+        relink.walk_link(ledger, 0, len(ledger.rom), [link])
+        check_disjoint(ledger.spans, [])
+        self.assertEqual(total(ledger.spans), 4 + 7 * self.SIZE)
 
 
 def make_image():

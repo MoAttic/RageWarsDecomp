@@ -45,7 +45,7 @@ def walk_leftovers(
     bank: tuple[int, int],
     waves: list[audio.Wave],
     samples: audio.Samples,
-    link: relink.Link,
+    links: list[relink.Link],
 ) -> None:
     for low, high in uncovered(owned, 0, end):
         stale.walk_sample_object(ledger, low, high, bank, waves, samples)
@@ -56,17 +56,15 @@ def walk_leftovers(
         taken = [(s.start, s.end) for s in ledger.spans + ledger.unread]
         for start, stop in uncovered(taken, low, high):
             sndebug.walk_fragment(ledger, start, stop)
-        relink.walk_link(ledger, low, high, link)
+        relink.walk_link(ledger, low, high, links)
         stale.walk_archives(ledger, low, high)
         stale.walk_models(ledger, low, high)
         stale.walk_directories(ledger, low, high)
 
 
-def decode(
-    rom: bytes, owned: list[tuple[int, int]], functions: list[tuple[int, int]], samples: audio.Samples
-) -> Ledger:
+def decode(rom: bytes, owned: list[tuple[int, int]], links: list[relink.Link], samples: audio.Samples) -> Ledger:
     """Every verified span of the image outside the `owned` ranges: the header, the code and the data segments. The
-    `functions` are the ranges of the live functions inside the code."""
+    `links` hold the live functions of each version."""
     ledger = Ledger(rom)
     table = archive.walk_archive(ledger, ARCHIVE)
     need(table + BANKS.size <= len(rom), "banks: no room for the table")
@@ -79,7 +77,7 @@ def decode(
     parts = tree.children(ledger, *resources, "resources", len(RESOURCES))
     for name, (start, end) in zip(RESOURCES, parts, strict=True):
         tree.walk(ledger, start, end, name, name)
-    walk_leftovers(ledger, owned, ARCHIVE, waves, wave_list, samples, relink.Link(rom, functions))
+    walk_leftovers(ledger, owned, ARCHIVE, waves, wave_list, samples, links)
     skip_gaps(ledger, owned)
     check_disjoint(ledger.spans, owned)
     return ledger
