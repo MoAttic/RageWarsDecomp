@@ -8,6 +8,7 @@ does not hash to the hash of record stops the run, and so does a bank that does 
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import sys
@@ -27,6 +28,24 @@ HEADER = 0x1000
 def owned_ranges(version: dict[str, Any]) -> list[tuple[int, int]]:
     """The cartridge header and the code and data segments, which the report counts elsewhere."""
     return [(0, HEADER)] + [(s["rom"], s["end"]) for s in version["segment"]]
+
+
+def function_ranges(path: Path, version: dict[str, Any]) -> list[tuple[int, int]]:
+    """The image ranges of the functions that the symbol table at `path` names. Each lies in one segment."""
+    out = []
+    with path.open(encoding="utf-8", newline="") as table:
+        for row in csv.DictReader(table, delimiter="\t"):
+            if row["kind"] != "func":
+                continue
+            address, size = int(row["address"], 16), int(row["size"])
+            homes = [
+                s["rom"] + address - s["vram"]
+                for s in version["segment"]
+                if 0 <= address - s["vram"] <= s["end"] - s["rom"] - size
+            ]
+            need(len(homes) == 1, f"{path}: {row['name']} lies in {len(homes)} segments")
+            out.append((homes[0], homes[0] + size))
+    return out
 
 
 def write(path: Path, ledger: Ledger) -> None:
@@ -65,7 +84,8 @@ def main(argv: list[str]) -> int:
             out.unlink(missing_ok=True)  # a failed run must not leave the spans of an earlier one
             rom = (root / versions[name]["dump"]).read_bytes()
             need(hashlib.sha1(rom).hexdigest() == versions[name]["hash"], f"{name}: the dump is not the one of record")
-            ledger = decode(rom, owned_ranges(versions[name]), samples)
+            functions = function_ranges(root / "versions" / name / "symbols.tsv", versions[name])
+            ledger = decode(rom, owned_ranges(versions[name]), functions, samples)
             write(out, ledger)
             print(summary(name, ledger))
     except (BlobError, OSError) as error:

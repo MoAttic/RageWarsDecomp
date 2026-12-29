@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 
 from Tools.Blobs import __main__ as command
-from Tools.Blobs import archive, audio, image, records, rnc, sndebug, stale, tree
+from Tools.Blobs import archive, audio, image, records, relink, rnc, sndebug, stale, tree
 from Tools.Blobs.spans import BlobError, Ledger, Span, aligned, check_disjoint, skip_gaps, uncovered
 
 FLAT = [4] * 16
@@ -505,6 +505,58 @@ class StaleTest(unittest.TestCase):
         self.assertEqual(ledger.spans, [])
 
 
+def make_function(call, data, constant=1):
+    """A function that calls `call`, loads the word at `data` through a high and a low half and ends."""
+    return struct.pack(
+        ">9I",
+        0x27BDFFE8,  # addiu sp, sp, -24
+        0xAFBF0010,  # sw ra, 16(sp)
+        0x3C040000 | data + 0x8000 >> 16,  # lui a0, %hi(data)
+        0x0C000000 | call >> 2 & 0x3FFFFFF,  # jal call
+        0x8C840000 | data & 0xFFFF,  # lw a0, %lo(data)(a0)
+        0x24020000 | constant,  # addiu v0, zero, constant
+        0x8FBF0010,  # lw ra, 16(sp)
+        0x03E00008,  # jr ra
+        0x27BD0018,  # addiu sp, sp, 24
+    )
+
+
+class RelinkTest(unittest.TestCase):
+    LIVE = make_function(0x200400, 0x800C9000) + make_function(0x200400, 0x800CA000, 2)
+    SIZE = len(LIVE) // 2
+
+    def walk(self, old, live=LIVE):
+        rom = live + old
+        ledger = Ledger(rom)
+        functions = [(at, at + self.SIZE) for at in range(0, len(live), self.SIZE)]
+        relink.walk_link(ledger, len(live), len(rom), relink.Link(rom, functions))
+        return [(s.start - len(live), s.end - len(live)) for s in ledger.spans]
+
+    def test_a_moved_function_is_written_back(self):
+        old = make_function(0x210800, 0x800B8000) + make_function(0x210800, 0x800B9000, 2)
+        self.assertEqual(self.walk(old), [(0, self.SIZE), (self.SIZE, 2 * self.SIZE)])
+
+    def test_an_address_that_disagrees_with_the_link_stays_unread(self):
+        old = [make_function(0x210800, 0x800B8000), make_function(0x210800, 0x800B8000), make_function(0x210800, 0x800B8004)]
+        self.assertEqual(self.walk(b"".join(old)), [(0, self.SIZE), (self.SIZE, 2 * self.SIZE)])
+
+    def test_another_instruction_stays_unread(self):
+        good = make_function(0x210800, 0x800B8000)
+        for word in range(self.SIZE // 4):
+            if word not in (2, 3, 4):  # the words that hold an address
+                self.assertEqual(self.walk(flip(good, 4 * word + 3, 4)), [], word)
+
+    def test_a_cut_function_stays_unread(self):
+        self.assertEqual(self.walk(make_function(0x210800, 0x800B8000)[:-4]), [])
+
+    def test_bytes_already_read_are_left_alone(self):
+        old = make_function(0x210800, 0x800B8000)
+        ledger = Ledger(self.LIVE + old)
+        ledger.credit(len(self.LIVE), old[:4], "a", "k")
+        relink.walk_link(ledger, len(self.LIVE), len(ledger.rom), relink.Link(ledger.rom, [(0, self.SIZE)]))
+        self.assertEqual(len(ledger.spans), 1)
+
+
 def make_image():
     """A whole image: a header, one code segment, a leftover stream, the archive and the four banks."""
     menu, _words = make_archive()
@@ -532,7 +584,7 @@ class ImageTest(unittest.TestCase):
 
     def test_every_byte_is_verified_or_unread(self):
         rom = make_image()
-        ledger = image.decode(rom, self.OWNED, audio.Samples())
+        ledger = image.decode(rom, self.OWNED, [], audio.Samples())
         self.assertEqual(total(ledger.spans) + total(ledger.unread), len(rom) - 0x1100)
         self.assertIn(Span(0x1104, 0x1104 + len(stream1()), "stream.1104", "stream"), ledger.spans)
         reasons = {s.name: s.end - s.start for s in ledger.unread}
@@ -541,26 +593,29 @@ class ImageTest(unittest.TestCase):
 
     def test_a_damaged_leftover_stream_earns_nothing(self):
         rom = flip(make_image(), 0x1104 + 20)
-        names = [s.name for s in image.decode(rom, self.OWNED, audio.Samples()).spans]
+        names = [s.name for s in image.decode(rom, self.OWNED, [], audio.Samples()).spans]
         self.assertNotIn("stream.1104", names)
 
     def test_a_damaged_bank_stops_the_run(self):
         rom = make_image()
         at = rom.index(SAMPLE)
         with self.assertRaises(BlobError):
-            image.decode(flip(rom, at, 0x0F), self.OWNED, audio.Samples())
+            image.decode(flip(rom, at, 0x0F), self.OWNED, [], audio.Samples())
 
 
 class CommandTest(unittest.TestCase):
-    def run_in(self, rom, digest, argv=()):
+    def run_in(self, rom, digest, argv=(), function=0x80000400):
         """The exit code, the spans written and the messages of a run on a project of one version."""
         with tempfile.TemporaryDirectory() as folder:
             if rom is not None:
                 Path(folder, "dump.z64").write_bytes(rom)
             Path(folder, "cakeunbake.toml").write_text(
                 f'[project]\nbuild = "build"\n[[version]]\nname = "v"\ndump = "dump.z64"\nhash = "{digest}"\n'
-                "[[version.segment]]\nrom = 0x1000\nend = 0x1100\n"
+                "[[version.segment]]\nrom = 0x1000\nend = 0x1100\nvram = 0x80000400\n"
             )
+            symbols = Path(folder, "versions", "v", "symbols.tsv")
+            symbols.parent.mkdir(parents=True)
+            symbols.write_text(f"name\taddress\tsize\tkind\tunit\nmain\t{function:#x}\t32\tfunc\ta.c\n")
             out = Path(folder, "build", "v", "blobs-decoded.json")
             out.parent.mkdir(parents=True)
             out.write_text("[[0, 1]]")
@@ -587,6 +642,12 @@ class CommandTest(unittest.TestCase):
         code, rows, messages = self.run_in(flip(rom, 0), hashlib.sha1(rom).hexdigest())
         self.assertEqual((code, rows), (1, None))
         self.assertIn("not the one of record", messages)
+
+    def test_a_function_outside_the_segments_is_refused(self):
+        rom = make_image()
+        code, rows, messages = self.run_in(rom, hashlib.sha1(rom).hexdigest(), function=0x800004F0)
+        self.assertEqual((code, rows), (1, None))
+        self.assertIn("main lies in 0 segments", messages)
 
     def test_an_unknown_version_is_refused(self):
         self.assertEqual(self.run_in(b"", "", ["w"])[0], 1)

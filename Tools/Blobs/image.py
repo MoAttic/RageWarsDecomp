@@ -2,14 +2,15 @@
 
 The menu archive sits at 0x200000. The bank table follows it: a start and an end for the audio control file, the
 sample file, the cues and the resource tree. What the linker and earlier builds left between the code segments
-and the archive is searched for debug records, whole compressed streams and the old files that `stale` reads.
+and the archive is searched for debug records, whole compressed streams, the code of an earlier link and the old files
+that `stale` reads.
 """
 
 from __future__ import annotations
 
 import struct
 
-from . import archive, audio, rnc, sndebug, stale, tree
+from . import archive, audio, relink, rnc, sndebug, stale, tree
 from .spans import BlobError, Ledger, check_disjoint, need, skip_gaps, uncovered
 
 ARCHIVE = 0x200000
@@ -44,6 +45,7 @@ def walk_leftovers(
     bank: tuple[int, int],
     waves: list[audio.Wave],
     samples: audio.Samples,
+    link: relink.Link,
 ) -> None:
     for low, high in uncovered(owned, 0, end):
         stale.walk_sample_object(ledger, low, high, bank, waves, samples)
@@ -54,13 +56,17 @@ def walk_leftovers(
         taken = [(s.start, s.end) for s in ledger.spans + ledger.unread]
         for start, stop in uncovered(taken, low, high):
             sndebug.walk_fragment(ledger, start, stop)
+        relink.walk_link(ledger, low, high, link)
         stale.walk_archives(ledger, low, high)
         stale.walk_models(ledger, low, high)
         stale.walk_directories(ledger, low, high)
 
 
-def decode(rom: bytes, owned: list[tuple[int, int]], samples: audio.Samples) -> Ledger:
-    """Every verified span of the image outside the `owned` ranges: the header, the code and the data segments."""
+def decode(
+    rom: bytes, owned: list[tuple[int, int]], functions: list[tuple[int, int]], samples: audio.Samples
+) -> Ledger:
+    """Every verified span of the image outside the `owned` ranges: the header, the code and the data segments. The
+    `functions` are the ranges of the live functions inside the code."""
     ledger = Ledger(rom)
     table = archive.walk_archive(ledger, ARCHIVE)
     need(table + BANKS.size <= len(rom), "banks: no room for the table")
@@ -73,7 +79,7 @@ def decode(rom: bytes, owned: list[tuple[int, int]], samples: audio.Samples) -> 
     parts = tree.children(ledger, *resources, "resources", len(RESOURCES))
     for name, (start, end) in zip(RESOURCES, parts, strict=True):
         tree.walk(ledger, start, end, name, name)
-    walk_leftovers(ledger, owned, ARCHIVE, waves, wave_list, samples)
+    walk_leftovers(ledger, owned, ARCHIVE, waves, wave_list, samples, relink.Link(rom, functions))
     skip_gaps(ledger, owned)
     check_disjoint(ledger.spans, owned)
     return ledger
