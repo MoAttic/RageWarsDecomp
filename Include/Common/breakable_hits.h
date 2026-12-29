@@ -63,7 +63,7 @@ struct BreakableHitContext {
     s32 alternateAnimationMatrices;
     /** Shadow object. @behavior Hit handling MUST NOT change it. */
     void *shadow;
-    u8 padBeforeResource[4];
+    u8 padBeforeResource[4]; /* @unread */
     /** Model resource. @behavior Hit handling MUST NOT change it. */
     s32 resource;
     /** Resource key. @behavior Hit handling MUST NOT change it. */
@@ -100,13 +100,13 @@ struct BreakableHitContext {
     s8 animationPending;
     /** Animation changed byte. @behavior Hit handling MUST NOT change it. */
     s8 animationChanged;
-    u8 padBeforeAnimationReference[8];
+    u8 padBeforeAnimationReference[8]; /* @unread */
     /** Animation reference. @behavior Hit handling MUST NOT change it. */
     s32 animationReference;
     u8 padBeforeFlaggedHitCount[0x10];
     /** Hits taken from flagged damage. @behavior Each flagged hit MUST raise it. */
     s16 flaggedHitCount; /* 0x12C */
-    u8 padBeforeFlaggedHitLimit[6];
+    u8 padBeforeFlaggedHitLimit[6]; /* @unread */
     /** Flagged hit count that destroys the actor. @behavior Flagged damage past it MUST destroy the actor. */
     f32 flaggedHitLimit; /* 0x134 */
 };

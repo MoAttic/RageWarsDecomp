@@ -40,7 +40,7 @@ struct Ent {
     f32 standardHeight;
     /** Vertical base offset. @behavior Scaling MUST NOT change it. */
     f32 baseOffset;
-    char pad24[0x4];
+    char pad24[0x4]; /* @unread */
     /** Body radius of kind 1. @behavior Loading MUST scale it once. */
     f32 bodyRadius;
     /** Shadow radius. @behavior Scaling MUST NOT change it. */
@@ -49,10 +49,10 @@ struct Ent {
     f32 bodyHeight;
     /** Inactive height of kind 1. @behavior Loading MUST scale it once. */
     f32 inactiveHeight;
-    char pad38[0x4];
+    char pad38[0x4]; /* @unread */
     /** Territory radius. @behavior Scaling MUST NOT change it. */
     f32 territoryRadius;
-    char pad40[0xC];
+    char pad40[0xC]; /* @unread */
     /** Definition flags. @behavior Scaling MUST NOT change them. */
     s32 collisionFlags;
     /** First extent of kind 1. @behavior Loading MUST scale it once. */
@@ -61,7 +61,7 @@ struct Ent {
     f32 typeOneExtentB;
     /** Third extent of kind 1. @behavior Loading MUST scale it once. */
     f32 typeOneExtentC;
-    char pad5C[0x90];
+    char pad5C[0x90]; /* @unread */
     /** Collision reach of kind 11. @behavior Loading MUST scale it once. */
     f32 kind11CollisionReach;
     /** Collision extent of kind 11. @behavior Loading MUST scale it once. */

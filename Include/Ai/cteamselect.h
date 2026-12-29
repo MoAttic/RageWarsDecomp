@@ -31,7 +31,7 @@ struct GameplayCamera;
  * @behavior A menu closes after its close delay, and the chosen slot says what the player picked.
  */
 typedef struct {
-    u8 padding_0[4];
+    u8 padding_0[4]; /* @unread */
     f32 closeDelay;
     u8 padding_8[884];
     s32 selectedIndex;

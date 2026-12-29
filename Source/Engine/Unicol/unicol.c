@@ -151,7 +151,7 @@ s32 Unicol_MoveActorWithCollision(UnicolActor *actor, CVector3 position, u32 *mo
         if (*motionSettings & loopMask) {
             frame.surface = Scene_ResolveFloorPolygon(frame.surface, &frame.targetX);
         }
-        collisionFound = CCollision_TraceActorMotion((s8 *) &frame.actor);
+        collisionFound = CCollision_TraceActorMotion((struct ActorMotion *) &frame);
         motionContinuation = 0;
         if (collisionFound != 0) {
             if (frame.hitType != collisionOne) {
@@ -205,7 +205,7 @@ s32 Unicol_MoveActorWithCollision(UnicolActor *actor, CVector3 position, u32 *mo
             actor->contactBits = k_collisionUpNormalY_de;
             actor->groundY = (f32) (actor->y - dropDistance);
             probeFloor:
-            if (CCollision_TraceActorMotion((s8 *) &frame.actor) != 0) {
+            if (CCollision_TraceActorMotion((struct ActorMotion *) &frame) != 0) {
                 if (frame.probeHitType == 7) {
                     frame.groundFollowEnabled = 0;
                 }
@@ -274,7 +274,7 @@ s32 Unicol_MoveActorWithCollision(UnicolActor *actor, CVector3 position, u32 *mo
             frame.targetX -= headingSine * k_collisionWallProbeReach_de;
             frame.targetZ -= headingCosine * k_collisionWallProbeReach_de;
             CCollision_ResetContactNormal(&frame.actor);
-            if ((CCollision_TraceActorMotion((s8 *) &frame.actor) != 0) && (frame.hitType == 4)) {
+            if ((CCollision_TraceActorMotion((struct ActorMotion *) &frame) != 0) && (frame.hitType == 4)) {
                 if (frame.motionSettingsBit1 != 0) {
                     CCollision_ApplyMotionResponse(&frame.actor);
                     actor->x = frame.resultX;

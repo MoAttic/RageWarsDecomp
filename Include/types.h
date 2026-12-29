@@ -244,7 +244,7 @@ typedef struct __OSContRamReadFormat __OSContRamReadFormat;
  * @behavior A read of the pak memory is sent as this frame with the address, and the reply holds 32 data bytes and their check byte.
  */
 struct __OSContRamReadFormat {
-    u8 dummy;
+    u8 dummy; /* @unread */
     u8 txsize;
     u8 rxsize;
     u8 cmd;

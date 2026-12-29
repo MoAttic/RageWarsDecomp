@@ -34,7 +34,7 @@ struct MenuBuildItemData {
 struct MenuBuildDefinitionData {
     unsigned int items;
     short count;
-    unsigned short unusedAfterCount;
+    unsigned short unusedAfterCount; /* @unread */
     unsigned int initializeCallback;
     unsigned int callback1;
     unsigned int callback2;
@@ -42,7 +42,7 @@ struct MenuBuildDefinitionData {
     short x;
     short y;
     short kind;
-    unsigned short unusedAfterKind;
+    unsigned short unusedAfterKind; /* @unread */
     int value;
 };
 

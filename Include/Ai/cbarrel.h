@@ -51,7 +51,7 @@ typedef struct Tracker {
     f32 targetTimer; /* 0x7C */
     /** Target picked by sight. @behavior MAY be null. */
     struct LevelActor *anchor; /* 0x80 */
-    u8 padBeforeTarget[4];
+    u8 padBeforeTarget[4]; /* @unread */
     /** Target given to the tracker. @behavior MAY be null. */
     struct LevelActor *target; /* 0x88 */
     /** Steering angle. @behavior Goal resolving MUST update it. */
@@ -75,12 +75,12 @@ typedef struct Tracker {
     CVector3 homePos; /* 0xB0 */
     /** Room of the home position. @behavior Visibility tests MUST use it. */
     struct Node75 *homeRoom; /* 0xBC */
-    u8 padBeforeContactTeam[0xa];
+    u8 padBeforeContactTeam[0xa]; /* @unread */
     /** Team of the last contact. @behavior Aiming MUST NOT change it. */
     s8 contactTeam;
     /** Nonzero while an action waits. @behavior Aiming MUST NOT change it. */
     s8 actionPending;
-    u8 padBeforeTeam[2];
+    u8 padBeforeTeam[2]; /* @unread */
     /** Team the tracker serves. @behavior Anchor selection MUST only run on the matching turn. */
     s8 team; /* 0xCE */
 } Tracker;

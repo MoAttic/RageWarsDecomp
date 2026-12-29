@@ -51,7 +51,7 @@ typedef struct NavigationPlatform {
     u16 objectId;
     u8 padE6[0x8A];
     ActorMotionState motion;
-    u8 pad2E0[8];
+    u8 pad2E0[8]; /* @unread */
 } NavigationPlatform;
 /**
  * @behavior Holds the header of a platform route with a reserved halfword and the route entry count.

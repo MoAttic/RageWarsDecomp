@@ -89,7 +89,7 @@ typedef struct StateMenuSelectPlayerSettingsEntry {
     void *controlTypeList;
     /** Weapon selection list. @behavior MUST hold the setting of the current player. */
     void *weaponSelectList;
-    char pad1C[0x20 - 0x1C];
+    char pad1C[0x20 - 0x1C]; /* @unread */
     /** Screen to switch to, or -1. @behavior MUST be -1 to go back. */
     s32 nextScreen;
     /** Transition phase set when the screen opens. @behavior MUST start at 3. */

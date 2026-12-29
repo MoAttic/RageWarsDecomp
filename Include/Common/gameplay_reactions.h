@@ -195,7 +195,7 @@ struct Shared_ReactionFlags {
     char pad24[0x44 - 0x24];
     /** Attribute flags. */
     u32 flags; 
-    char pad48[0x52 - 0x48];
+    char pad48[0x52 - 0x48]; /* @unread */
     /** Second attribute flags; 0x40 marks a damaging surface. */
     u16 flags52;
     char pad54[2];
