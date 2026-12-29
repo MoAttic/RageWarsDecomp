@@ -46,7 +46,6 @@ struct Shared_PickupAmmoDefinition {
     s16 firstAmmoDrop; /**< First ammo drop amount. */
     s16 secondAmmoDrop; /**< Second ammo drop amount. */
     s16 thirdAmmoDrop; /**< Third ammo drop amount. */
-    s16 unusedAfterAmmoDrops;
     void *applyEntry; /**< Apply entry of the pickup. */
 };
 extern struct Shared_PickupAmmoDefinition g_pickupAmmoDefinitions[16]; /* item records, looked up by id */

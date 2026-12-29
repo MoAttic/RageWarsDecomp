@@ -1,3 +1,4 @@
+#include <Pr/os.h>
 #include "Io/debug_memory.h"
 #include "Io/libsn_readportbufferwithdma.h"
 #include "Io/controller_request.h"
@@ -194,7 +195,7 @@ void Libsn_InitializeHostMemoryAccess(void) {
     Libsn_InstallDebuggerExceptionHooks();
     Libsn_WritePortWord(0xB1FFFFF0, 0);
     Libsn_WritePortWord(0xB1FFFFFC, 0);
-    size = *(u32 *)0x80000318;
+    size = osMemSize;
     g_libsnMonitorEnabled = 1;
     g_libsnMonitorResumeMask = 0xFF;
     if (size > 0x3FFFFFU) {

@@ -69,7 +69,6 @@ struct MenuCharacterPreviewState {
     /** Copy of the actor definition. @behavior MUST be refreshed when the selection changes. */
     PreviewWidget model;
     /** Word before the actor. @behavior Code MUST NOT depend on it. */
-    s32 unusedBeforeActor;
     /** Actor drawn for the preview. @behavior MUST be initialised from model before it is drawn. */
     LevelActor actor;
     /** Nonzero when a definition was found. @behavior Drawing MUST skip the preview when it is zero. */

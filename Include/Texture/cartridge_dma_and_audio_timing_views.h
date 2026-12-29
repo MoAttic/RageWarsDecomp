@@ -56,7 +56,6 @@ struct Window;
  */
 struct AudioDmaState {
     u8 initialized;
-    unsigned char padding_1[3];
     struct Window *firstUsed;
     struct Window *firstFree;
 };

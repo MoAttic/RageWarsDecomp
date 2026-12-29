@@ -117,7 +117,6 @@ typedef struct HealthPickupDefinition {
 typedef struct AmmoBundleDefinition {
     PowerupIdEntry effect;
     s16 thirdAmmo;
-    s16 unusedAfterThirdAmmo; /* +0x12: table slot not consumed by the bundle handler */
     s32 (*apply)(void *actor, struct AmmoBundleDefinition *definition);
 } AmmoBundleDefinition;
 

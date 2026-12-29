@@ -1,6 +1,8 @@
 
+#include <Pr/rcp.h>
+
 /* aigetlen.CPP */
-/** Read the hardware register at 0xA450000C. */
+/** Read the audio interface status register. */
 unsigned int osAiGetStatus(void) {
-    return *(volatile unsigned int *)0xA450000C;
+    return IO_READ(AI_STATUS_REG);
 }
