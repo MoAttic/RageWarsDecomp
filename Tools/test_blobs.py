@@ -556,6 +556,24 @@ class RelinkTest(unittest.TestCase):
         old = b"\xff" * self.SIZE + (b"\xff" * self.SIZE).join(self.moved(8 * n) for n in range(5))
         self.assertEqual(len(self.walk(old)), 20)
 
+    def test_a_page_whose_shared_functions_went_to_its_neighbor_is_read(self):
+        """Two pages of two links agree on three functions. Alone, the two others of the second page show no link."""
+        live = b"".join(make_function(0x200400, 0x800C9000 + 0x1000 * n, n + 1) for n in range(5))
+        first, second = (
+            b"".join(
+                make_function(0x210800, 0x800B8000 + 0x1000 * n + (step if n > 2 else 0), n + 1) for n in range(5)
+            )
+            for step in (0, 8)
+        )
+        link = relink.Link(live, [(n, n + self.SIZE) for n in range(0, len(live), self.SIZE)])
+        rom = first.rjust(relink.PAGE, b"\xff") + second
+        ledger = Ledger(rom)
+        relink.walk_link(ledger, 0, len(rom), [link])
+        self.assertEqual(total(ledger.spans), 2 * len(live))
+        few = Ledger(rom[: -2 * self.SIZE])
+        relink.walk_link(few, 0, len(few.rom), [link])
+        self.assertEqual(total(few.spans), len(live) + 3 * self.SIZE)
+
     def test_another_instruction_stays_unread(self):
         good = make_function(0x210800, 0x800B8000)
         for word in range(self.SIZE // 4):

@@ -18,6 +18,10 @@ is tried, the one whose table writes back the most bytes is taken, and the rest 
 table writes back `MINIMUM` functions. Pages of many links outvote each other, so then each unbroken run of functions
 gets a table of its own. A function too short to be found by its words counts where it follows, in the
 image as in the link order of that version, one that was written back.
+
+Neighboring pages can come from links that put some functions at the same addresses. The table of one page then reads
+those functions of the other page too, and leaves too few there to show its link. So at the end each page gets a table
+from all of its functions, also the ones already read, and what that table writes back in the unread rest counts.
 """
 
 from __future__ import annotations
@@ -305,6 +309,14 @@ def split_runs(found: Found) -> list[Found]:
     return runs
 
 
+def split_pages(found: Found) -> dict[int, Found]:
+    """The candidates that start in each page, by the page."""
+    pages: dict[int, Found] = defaultdict(dict)
+    for at, options in found.items():
+        pages[at // PAGE][at] = options
+    return pages
+
+
 def best(rom: bytes, tries: list[tuple[Link, Found]]) -> tuple[Link, dict[int, int], Written] | None:
     """The link whose table writes back the most bytes, with that table and its functions, or None."""
     results = [(link, *verify(rom, found)) for link, found in tries if len(found) >= MINIMUM]
@@ -312,15 +324,27 @@ def best(rom: bytes, tries: list[tuple[Link, Found]]) -> tuple[Link, dict[int, i
     return max(results, key=lambda x: sum(part.size for part, _again in x[2].values()), default=None)
 
 
+def walk_pages(ledger: Ledger, gaps: list[tuple[int, int]], links: list[Link], founds: list[Found]) -> None:
+    """Credit what the table of each page writes back in the `gaps`. All candidates of the page vote for its table."""
+    by_link = [split_pages(found) for found in founds]
+    for page in sorted({a // PAGE for a, _b in gaps} | {(b - 1) // PAGE for _a, b in gaps}):
+        result = best(ledger.rom, [(link, pages.get(page, {})) for link, pages in zip(links, by_link, strict=True)])
+        for at, (_part, again) in sorted(result[2].items()) if result else ():
+            if any(a <= at and at + len(again) <= b for a, b in gaps):
+                ledger.credit(at, again, f"stale.code.{at:x}", "stale-code")
+
+
 def walk_link(ledger: Ledger, low: int, high: int, links: list[Link]) -> None:
     """Credit each function of the earlier links in [low, high) that the table of its link writes back."""
     rom = ledger.rom
     gaps = uncovered([(s.start, s.end) for s in ledger.spans + ledger.unread], low, high)
     founds = [{at: x for a, b in gaps for at, x in link.candidates(rom, a, b).items()} for link in links]
+    every = founds
     while True:
         tries = list(zip(links, founds, strict=True))
         result = best(rom, tries) or best(rom, [(link, run) for link, found in tries for run in split_runs(found)])
         if result is None:
+            walk_pages(ledger, gaps, links, every)
             return
         link, table, done = result
         add_followers(rom, link, table, done, gaps)
