@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 
 from Tools.Blobs import __main__ as command
-from Tools.Blobs import archive, audio, image, records, relink, rnc, sndebug, stale, tree
+from Tools.Blobs import archive, audio, image, moved, objectfile, pool, records, relink, rnc, sndebug, stale, tree
 from Tools.Blobs.spans import BlobError, Ledger, Span, aligned, check_disjoint, skip_gaps, uncovered
 
 FLAT = [4] * 16
@@ -484,8 +484,8 @@ class StaleTest(unittest.TestCase):
         body = bank[first : first + size]
         lead = 100
         out = body[:lead]
-        for at in range(lead, len(body), stale.CHUNK):
-            out += stale.CHUNK_HEAD + body[at : at + stale.CHUNK]
+        for at in range(lead, len(body), objectfile.CHUNK):
+            out += objectfile.HEAD + body[at : at + objectfile.CHUNK]
         return bank, out, waves
 
     def test_an_object_file_of_samples_counts_its_heads_and_whole_frames(self):
@@ -591,6 +591,130 @@ class RelinkTest(unittest.TestCase):
         self.assertEqual(total(ledger.spans), 4 + 7 * self.SIZE)
 
 
+class ObjectTest(unittest.TestCase):
+    """Streams in an object file whose heads cut them."""
+
+    STREAM = stream1()
+    HEADS = (100, 100 + objectfile.STEP)
+
+    def make(self):
+        """A joined section with a stream over each head, and the image of its records."""
+        body = bytearray(b"\xee" * (100 + objectfile.CHUNK + 60))
+        for at in (90, 90 + objectfile.CHUNK):
+            body[at : at + len(self.STREAM)] = self.STREAM
+        rom = body[:100] + objectfile.HEAD + body[100 : 100 + objectfile.CHUNK] + objectfile.HEAD
+        return bytes(rom + body[100 + objectfile.CHUNK :])
+
+    def test_a_stream_that_a_head_cuts_is_read_from_the_joined_bytes(self):
+        rom = self.make()
+        ledger = Ledger(rom)
+        image.walk_object(ledger, 0, len(rom))
+        check_disjoint(ledger.spans, [])
+        self.assertEqual(total(ledger.spans), 2 * (len(self.STREAM) + len(objectfile.HEAD)))
+        alone = Ledger(rom)
+        image.walk_streams(alone, 0, len(rom))
+        self.assertEqual(alone.spans, [])
+
+    def test_a_damaged_stream_and_its_head_earn_nothing(self):
+        rom = self.make()
+        for at in (90, 90 + objectfile.STEP):
+            rom = flip(rom, at + 25)
+        ledger = Ledger(rom)
+        image.walk_object(ledger, 0, len(rom))
+        self.assertEqual(ledger.spans, [])
+
+    def test_one_head_shows_no_object_file(self):
+        self.assertIsNone(objectfile.find(self.make()[: self.HEADS[1] + 2], 0, self.HEADS[1] + 2))
+
+
+def words_of(*values):
+    return struct.pack(f">{len(values)}I", *values)
+
+
+class MovedTest(unittest.TestCase):
+    CONSTANTS = (0x3F800000, 7, 0x40490FDB, 0, 9, 0x42C80000, 11, 12)
+
+    def walk(self, live, old):
+        ledger = Ledger(old)
+        moved.walk_data(ledger, 0, len(old), moved.Segments([("v", live)]))
+        return spans_of(ledger)
+
+    def test_live_data_at_another_place_is_written_back(self):
+        live = words_of(1, 2, 3, *self.CONSTANTS, 4)
+        old = words_of(0xFFFFFFFF, *self.CONSTANTS, 0xFFFFFFFF)
+        self.assertEqual(self.walk(live, old), [(4, 36)])
+
+    def test_a_short_run_or_one_of_few_values_earns_nothing(self):
+        self.assertEqual(self.walk(words_of(*self.CONSTANTS), words_of(*self.CONSTANTS[:7])), [])
+        self.assertEqual(self.walk(words_of(*[1, 2, 3] * 5), words_of(*[1, 2, 3] * 5)), [])
+
+    def test_addresses_that_moved_together_are_written_back(self):
+        live = [0x80210000 + 8 * n * n for n in range(8)]
+        old = [x - 0x1230 for x in live]
+        self.assertEqual(self.walk(words_of(*live), words_of(*old)), [(0, 32)])
+
+    def test_an_address_that_nothing_confirms_stays_unread(self):
+        live = words_of(*self.CONSTANTS, 0x80210000, *self.CONSTANTS[::-1])
+        old = words_of(*self.CONSTANTS, 0x00442F6C, *self.CONSTANTS[::-1])
+        self.assertEqual(self.walk(live, old), [(0, 32), (36, 68)])
+        self.assertEqual(self.walk(live * 2, old * 2), [(0, 136)])  # two places give the pair
+
+    def test_a_place_that_disagrees_with_the_table_stays_unread(self):
+        live = words_of(*self.CONSTANTS, 0x80210000)
+        old = words_of(*self.CONSTANTS, 0x00442F6C)
+        other = words_of(*self.CONSTANTS, 0x00442F70)
+        self.assertEqual(self.walk(live * 3, old * 2 + other), [(0, 104)])
+
+
+class PoolTest(unittest.TestCase):
+    BASE = 0x80150000
+
+    def make(self, count=80):
+        """A section of numbered strings with accents, the table of their addresses and a string that none names."""
+        body, table = bytearray(), []
+        for n in range(count):
+            table.append(self.BASE + len(body))
+            body += pool.write_string(f"\xe9tat secret {n * n}")
+        body += pool.write_string("alone here")
+        return bytes(body), table
+
+    def walk(self, rom):
+        ledger = Ledger(rom)
+        pool.walk_pool(ledger, 0, len(rom))
+        check_disjoint(ledger.spans, [])
+        return ledger
+
+    def test_strings_and_their_table_are_written_back(self):
+        body, table = self.make()
+        rom = body + words_of(*table[:40], 0, 0, *table[40:])
+        self.assertEqual(total(self.walk(rom).spans), len(rom))
+
+    def test_an_address_off_a_string_stays_unread(self):
+        body, table = self.make()
+        rom = body + words_of(*table, table[5] + 4)
+        self.assertEqual(total(self.walk(rom).spans), len(rom) - 4)
+
+    def test_a_short_string_that_no_address_names_stays_unread(self):
+        body, table = self.make()
+        rom = body + words_of(0x3F333333, 0, *table)
+        self.assertEqual(total(self.walk(rom).spans), len(rom) - 8)
+
+    def test_garbage_before_a_file_name_stays_unread(self):
+        body, table = self.make()
+        rom = body + b"ECT_" + pool.write_string("C:/src/heap.cpp") + words_of(*table)
+        self.assertEqual(total(self.walk(rom).spans), len(rom) - 4)
+
+    def test_a_string_with_bytes_in_its_padding_stays_unread(self):
+        body, table = self.make()
+        at = body.index(b"\0\0") + 1
+        rom = body[:at] + b"x" + body[at + 1 :] + words_of(*table)
+        self.assertLess(total(self.walk(rom).spans), len(rom) - 8)
+
+    def test_few_addresses_show_no_section(self):
+        body, table = self.make(pool.MINIMUM - 1)
+        self.assertEqual(self.walk(body + words_of(*table)).spans, [])
+
+
 def make_image():
     """A whole image: a header, one code segment, a leftover stream, the archive and the four banks."""
     menu, _words = make_archive()
@@ -618,7 +742,7 @@ class ImageTest(unittest.TestCase):
 
     def test_every_byte_is_verified_or_unread(self):
         rom = make_image()
-        ledger = image.decode(rom, self.OWNED, [], audio.Samples())
+        ledger = image.decode(rom, self.OWNED, [], moved.Segments([]), audio.Samples())
         self.assertEqual(total(ledger.spans) + total(ledger.unread), len(rom) - 0x1100)
         self.assertIn(Span(0x1104, 0x1104 + len(stream1()), "stream.1104", "stream"), ledger.spans)
         reasons = {s.name: s.end - s.start for s in ledger.unread}
@@ -627,14 +751,14 @@ class ImageTest(unittest.TestCase):
 
     def test_a_damaged_leftover_stream_earns_nothing(self):
         rom = flip(make_image(), 0x1104 + 20)
-        names = [s.name for s in image.decode(rom, self.OWNED, [], audio.Samples()).spans]
+        names = [s.name for s in image.decode(rom, self.OWNED, [], moved.Segments([]), audio.Samples()).spans]
         self.assertNotIn("stream.1104", names)
 
     def test_a_damaged_bank_stops_the_run(self):
         rom = make_image()
         at = rom.index(SAMPLE)
         with self.assertRaises(BlobError):
-            image.decode(flip(rom, at, 0x0F), self.OWNED, [], audio.Samples())
+            image.decode(flip(rom, at, 0x0F), self.OWNED, [], moved.Segments([]), audio.Samples())
 
 
 class CommandTest(unittest.TestCase):
@@ -645,7 +769,7 @@ class CommandTest(unittest.TestCase):
                 Path(folder, "dump.z64").write_bytes(rom)
             Path(folder, "cakeunbake.toml").write_text(
                 f'[project]\nbuild = "build"\n[[version]]\nname = "v"\ndump = "dump.z64"\nhash = "{digest}"\n'
-                "[[version.segment]]\nrom = 0x1000\nend = 0x1100\nvram = 0x80000400\n"
+                '[[version.segment]]\nname = "code"\nrom = 0x1000\nend = 0x1100\nvram = 0x80000400\n'
             )
             symbols = Path(folder, "versions", "v", "symbols.tsv")
             symbols.parent.mkdir(parents=True)
@@ -682,6 +806,14 @@ class CommandTest(unittest.TestCase):
         code, rows, messages = self.run_in(rom, hashlib.sha1(rom).hexdigest(), function=0x800004F0)
         self.assertEqual((code, rows), (1, None))
         self.assertIn("main lies in 0 segments", messages)
+
+    def test_a_segment_with_a_leftover_tail_gives_no_live_data(self):
+        rows = [("code", 0, True), (command.TAILED, 4, False), ("menu", 8, False)]
+        segments = [{"name": name, "rom": at, "end": at + 4, "code": code} for name, at, code in rows]
+        rom = b"codemainmenu"
+        for name, parts in (("other", [b"menu"]), (command.WHOLE, [b"main", b"menu"])):
+            found = command.data_segments(rom, {"name": name, "segment": segments})
+            self.assertEqual(found, [(name, part) for part in parts])
 
     def test_an_unknown_version_is_refused(self):
         self.assertEqual(self.run_in(b"", "", ["w"])[0], 1)

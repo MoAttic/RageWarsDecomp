@@ -3,7 +3,7 @@
     python3 -m Tools.Blobs [version ...]
 
 Each span is a byte range that a decoder read into fields and wrote back to the same bytes. The code
-of earlier links is read with the functions of every version, so each run needs all dumps. A dump that is missing or
+and data of earlier links are read with the live ones of every version, so each run needs all dumps. A dump that is missing or
 does not hash to the hash of record stops the run, and so does a bank that does not decode.
 """
 
@@ -21,10 +21,15 @@ from typing import Any
 
 from .audio import Samples
 from .image import decode
+from .moved import Segments
 from .relink import Link
 from .spans import BlobError, Ledger, need
 
 HEADER = 0x1000
+# The main data segment ends in what earlier builds left, in every version but one. A match there shows nothing, because
+# both sides are leftovers, so only the version without that tail gives the live data of this segment.
+TAILED = "game_data"
+WHOLE = "us-rev1"
 
 
 def owned_ranges(version: dict[str, Any]) -> list[tuple[int, int]]:
@@ -48,6 +53,15 @@ def function_ranges(path: Path, version: dict[str, Any]) -> list[tuple[int, int]
             need(len(homes) == 1, f"{path}: {row['name']} lies in {len(homes)} segments")
             out.append((homes[0], homes[0] + size))
     return out
+
+
+def data_segments(rom: bytes, version: dict[str, Any]) -> list[tuple[str, bytes]]:
+    """The live data segments of a version that hold nothing but live data, each with the name of the version."""
+    return [
+        (version["name"], rom[s["rom"] : s["end"]])
+        for s in version["segment"]
+        if not s.get("code", True) and (s["name"] != TAILED or version["name"] == WHOLE)
+    ]
 
 
 def read_dump(root: Path, version: dict[str, Any]) -> bytes:
@@ -97,8 +111,9 @@ def main(argv: list[str]) -> int:
             Link(roms[name], function_ranges(root / "versions" / name / "symbols.tsv", version))
             for name, version in versions.items()
         ]
+        data = Segments([x for name, version in versions.items() for x in data_segments(roms[name], version)])
         for name, out in outs.items():
-            ledger = decode(roms[name], owned_ranges(versions[name]), links, samples)
+            ledger = decode(roms[name], owned_ranges(versions[name]), links, data, samples)
             write(out, ledger)
             print(summary(name, ledger))
     except (BlobError, OSError) as error:

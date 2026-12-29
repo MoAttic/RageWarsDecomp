@@ -10,9 +10,8 @@ kinds. Its children are read as the live ones are. A child that was written over
 
 The head of any other old directory counts when its first child is a stream that reads, or such a directory.
 
-A linker object file holds a section in code records: the byte 2, a 16 bit little endian length and that many bytes.
-Where the bytes of the records, joined, are one run of the sample file, the frames of each wave are decoded with the
-book of the live wave.
+Where the joined records of a linker object file are one run of the sample file, the frames of each wave are decoded
+with the book of the live wave.
 """
 
 from __future__ import annotations
@@ -21,12 +20,10 @@ import struct
 from collections.abc import Iterable
 from itertools import pairwise
 
-from . import archive, audio, tree
+from . import archive, audio, objectfile, tree
 from .spans import BlobError, Ledger, Span, need, uncovered
 
 CHILD_LIMIT = 0x1000  # more children than any directory of the game has
-CHUNK = 0x4000  # the length of a full code record of the object file
-CHUNK_HEAD = struct.pack("<BH", 2, CHUNK)
 
 
 def free(ledger: Ledger, start: int, end: int) -> list[tuple[int, int]]:
@@ -153,52 +150,19 @@ def walk_directories(ledger: Ledger, low: int, high: int) -> None:
             known.add(at)
 
 
-def chunks(rom: bytes, low: int, high: int) -> tuple[list[int], list[tuple[int, int]]] | None:
-    """The heads of the code records in [low, high) and the ranges of the bytes they hold, or None. The first range is
-    the rest of a record whose head is gone, and the last record may be cut off."""
-    at = rom.find(CHUNK_HEAD, low, high)
-    step = len(CHUNK_HEAD) + CHUNK
-    while at >= 0 and rom[at + step : at + step + len(CHUNK_HEAD)] != CHUNK_HEAD:
-        at = rom.find(CHUNK_HEAD, at + 1, high)
-    if at < 0 or at - low > CHUNK:
-        return None
-    heads, ranges = [], [(low, at)]
-    while at + len(CHUNK_HEAD) <= high and rom[at : at + len(CHUNK_HEAD)] == CHUNK_HEAD:
-        heads.append(at)
-        ranges.append((at + len(CHUNK_HEAD), min(at + step, high)))
-        at += step
-    return heads, ranges
-
-
 def walk_sample_object(
     ledger: Ledger, low: int, high: int, bank: tuple[int, int], waves: Iterable[audio.Wave], reader: audio.Samples
 ) -> None:
     """Credit the object file in [low, high) whose code records hold one run of the sample file at `bank`."""
     rom = ledger.rom
-    found = chunks(rom, low, high)
-    if found is None:
+    section = objectfile.find(rom, low, high)
+    if section is None or free(ledger, section.start, section.end) != [(section.start, section.end)]:
         return
-    heads, ranges = found
-    stop = ranges[-1][1]
-    if free(ledger, low, stop) != [(low, stop)]:
-        return
-    body = b"".join(rom[a:b] for a, b in ranges)
+    body = section.body
     first = rom.find(body, *bank) - bank[0]
     if first < 0:
         return
-
-    def credit(offset: int, again: bytes, name: str) -> None:
-        """Credit `again`, which sits at `offset` of the joined bytes, in the records that hold it."""
-        for a, b in ranges:
-            size = b - a
-            if offset < size and again:
-                part, again = again[: size - offset], again[size - offset :]
-                ledger.credit(a + offset, part, name, "stale-samples")
-                offset = size
-            offset -= size
-
-    for at in heads:
-        ledger.credit(at, CHUNK_HEAD, f"stale.object.{at:x}", "stale-samples")
+    section.credit_heads(ledger, "stale-samples")
     for wave in sorted(set(waves), key=lambda w: w.start):
         skip = max(0, -((wave.start - first) // audio.FRAME))  # frames before the run starts
         start = wave.start + skip * audio.FRAME - first
@@ -212,8 +176,8 @@ def walk_sample_object(
             again = reader.read(data, wave, name)
         else:
             again = audio.encode_samples(audio.decode_samples(data, wave.book), wave.book)
-        credit(start, again, name)
+        section.credit(ledger, start, again, name, "stale-samples")
         pad = -(wave.start + wave.size) % 8
         padding = bytes(min(pad, len(body) - end))
         if end == wave.start + wave.size - first and body[end : end + pad] == padding:
-            credit(end, padding, name)
+            section.credit(ledger, end, padding, name, "stale-samples")

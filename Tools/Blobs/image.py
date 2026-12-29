@@ -2,15 +2,15 @@
 
 The menu archive sits at 0x200000. The bank table follows it: a start and an end for the audio control file, the
 sample file, the cues and the resource tree. What the linker and earlier builds left between the code segments
-and the archive is searched for debug records, whole compressed streams, the code of an earlier link and the old files
-that `stale` reads.
+and the archive is searched for object files, debug records, whole compressed streams, the code and data of an earlier
+link, its string pool and the old files that `stale` reads.
 """
 
 from __future__ import annotations
 
 import struct
 
-from . import archive, audio, relink, rnc, sndebug, stale, tree
+from . import archive, audio, moved, objectfile, pool, relink, rnc, sndebug, stale, tree
 from .spans import BlobError, Ledger, check_disjoint, need, skip_gaps, uncovered
 
 ARCHIVE = 0x200000
@@ -38,6 +38,27 @@ def walk_streams(ledger: Ledger, start: int, end: int) -> None:
         at = ledger.rom.find(b"RNC", at + size, end)
 
 
+def walk_files(ledger: Ledger, low: int, high: int) -> None:
+    """Credit the streams and model resources in [low, high), and the heads of old directories that hold them."""
+    for start, end in stale.free(ledger, low, high):
+        walk_streams(ledger, start, end)
+    stale.walk_models(ledger, low, high)
+    stale.walk_directories(ledger, low, high)
+
+
+def walk_object(ledger: Ledger, low: int, high: int) -> None:
+    """Credit what the joined code records of the object file in [low, high) hold, and their heads when they hold any."""
+    section = objectfile.find(ledger.rom, low, high)
+    if section is None or stale.free(ledger, section.start, section.end) != [(section.start, section.end)]:
+        return
+    joined = Ledger(section.body)
+    walk_files(joined, 0, len(section.body))
+    if joined.spans:
+        section.credit_heads(ledger, "stale-object")
+    for span in joined.spans:
+        section.credit(ledger, span.start, section.body[span.start : span.end], f"object.{span.name}", span.kind)
+
+
 def walk_leftovers(
     ledger: Ledger,
     owned: list[tuple[int, int]],
@@ -46,10 +67,13 @@ def walk_leftovers(
     waves: list[audio.Wave],
     samples: audio.Samples,
     links: list[relink.Link],
+    data: moved.Segments,
 ) -> None:
     for low, high in uncovered(owned, 0, end):
         stale.walk_sample_object(ledger, low, high, bank, waves, samples)
-        walk_streams(ledger, low, high)
+        walk_object(ledger, low, high)
+        for start, stop in stale.free(ledger, low, high):
+            walk_streams(ledger, start, stop)
         taken = [(s.start, s.end) for s in ledger.spans]
         for start, stop in uncovered(taken, low, high):
             sndebug.walk_debug(ledger, start, stop)
@@ -58,13 +82,20 @@ def walk_leftovers(
             sndebug.walk_fragment(ledger, start, stop)
         relink.walk_link(ledger, low, high, links)
         stale.walk_archives(ledger, low, high)
-        stale.walk_models(ledger, low, high)
-        stale.walk_directories(ledger, low, high)
+        walk_files(ledger, low, high)
+        moved.walk_data(ledger, low, high, data)
+        pool.walk_pool(ledger, low, high)
 
 
-def decode(rom: bytes, owned: list[tuple[int, int]], links: list[relink.Link], samples: audio.Samples) -> Ledger:
+def decode(
+    rom: bytes,
+    owned: list[tuple[int, int]],
+    links: list[relink.Link],
+    data: moved.Segments,
+    samples: audio.Samples,
+) -> Ledger:
     """Every verified span of the image outside the `owned` ranges: the header, the code and the data segments. The
-    `links` hold the live functions of each version."""
+    `links` hold the live functions of each version, and `data` its live data."""
     ledger = Ledger(rom)
     table = archive.walk_archive(ledger, ARCHIVE)
     need(table + BANKS.size <= len(rom), "banks: no room for the table")
@@ -77,7 +108,7 @@ def decode(rom: bytes, owned: list[tuple[int, int]], links: list[relink.Link], s
     parts = tree.children(ledger, *resources, "resources", len(RESOURCES))
     for name, (start, end) in zip(RESOURCES, parts, strict=True):
         tree.walk(ledger, start, end, name, name)
-    walk_leftovers(ledger, owned, ARCHIVE, waves, wave_list, samples, links)
+    walk_leftovers(ledger, owned, ARCHIVE, waves, wave_list, samples, links, data)
     skip_gaps(ledger, owned)
     check_disjoint(ledger.spans, owned)
     return ledger
