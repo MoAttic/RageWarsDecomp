@@ -8,6 +8,7 @@ VERSIONS := de eu eu-x us us-rev1
 TOOLCHAIN := gcc_2_8_1_sn64
 NM_DEFINE := NON_MATCHING
 LABEL := [A-Za-z_.]*auto_
+comma := ,
 ASFLAGS := -march=vr4300 -mabi=32 -EB --no-pad-sections -mips3
 AS_CPPFLAGS := -D_LANGUAGE_ASSEMBLY -Dmips -D_MIPS_SIM_ABI32=1 -D_MIPS_SIM=1 -D_LANGUAGE_C -DF3DEX_GBI_2 -I$(LAYOUT_SDK)/Libgcc -I$(LAYOUT_SDK_HEADER)
 # The tools and toolchains: a variable local.mk sets wins.
@@ -52,12 +53,12 @@ define PREPROCESS_gcc_2_7_2_sn64
 $(Q)$(N64) preprocess --build $(LAYOUT_BUILD) --flags $(call shq,$(PP_FLAGS)) --hdrkey $(HDRKEY) --preprocessor $(CPP) $@ $(CPPFLAGS) -MMD -MP -MF $(@:.i.ok=.d) -MT $@ $(DEFINES) $(INCLUDES) $<
 endef
 COMPILE_gcc_2_7_2_sn64 = $(PROGRAM_gcc_2_7_2_sn64)
-PROGRAM_gcc_2_7_2_sn64 = @rotate $(@:.o=.s) $(@:.o=.s.prev) '&&' $(CC_gcc_2_7_2_sn64) -quiet $(CFLAGS) $(@:.o=.i) -o $(@:.o=.s) '&&' @nonempty $(@:.o=.s) $(if $(NOALIGN),'&&' $(STRIP_ALIGN)) $(if $(HILO),'&&' $(N64) hilo-hazard $(@:.o=.s)) '&&' @jumptable $(@:.o=.s) 80000000 '&&' @settle $(@:.o=.s) $(@:.o=.s.prev) '&&' $(ABUMAS) asn64 --as $(AS_gcc_2_7_2_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.s) -o $@ $(if $(UNRELOC),'&&' $(N64) unreloc $@) $(if $(TEXTCUT),'&&' $(N64) textcut $@ $(TEXTCUT))
+PROGRAM_gcc_2_7_2_sn64 = @rotate $(@:.o=.s) $(@:.o=.s.prev) '&&' $(CC_gcc_2_7_2_sn64) -quiet $(CFLAGS) $(@:.o=.i) -o $(@:.o=.s) '&&' @nonempty $(@:.o=.s) $(if $(NOALIGN),'&&' $(STRIP_ALIGN)) $(if $(HILO),'&&' $(N64) hilo-hazard $(@:.o=.s)) '&&' @jumptable $(@:.o=.s) 80000000 '&&' @settle $(@:.o=.s) $(@:.o=.s.prev) '&&' $(ABUMAS) asn64 --as $(AS_gcc_2_7_2_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.s) -o $@ $(if $(UNRELOC),'&&' $(N64) unreloc $@) $(if $(TEXTCUT),'&&' $(N64) textcut $@ $(TEXTCUT)) $(if $(DATATEXT),'&&' $(OBJCOPY) $(foreach f,$(DATATEXT),--rename-section .text.$(f)=.data.$(f)$(comma)alloc$(comma)load$(comma)readonly$(comma)data$(comma)contents) $@)
 define PREPROCESS_gcc_2_8_1_sn64
 $(Q)$(N64) preprocess --build $(LAYOUT_BUILD) --flags $(call shq,$(PP_FLAGS)) --hdrkey $(HDRKEY) --preprocessor $(CPP) $@ $(CPPFLAGS) -MMD -MP -MF $(@:.i.ok=.d) -MT $@ $(DEFINES) $(INCLUDES) $<
 endef
 COMPILE_gcc_2_8_1_sn64 = $(PROGRAM_gcc_2_8_1_sn64)
-PROGRAM_gcc_2_8_1_sn64 = @rotate $(@:.o=.s) $(@:.o=.s.prev) '&&' $(CC_gcc_2_8_1_sn64) -quiet $(CFLAGS) $(if $(FSPLIT),-ffunction-sections) $(@:.o=.i) -o $(@:.o=.s) '&&' @nonempty $(@:.o=.s) $(if $(NOALIGN),'&&' $(STRIP_ALIGN)) $(if $(HILO),'&&' $(N64) hilo-hazard $(@:.o=.s)) '&&' @jumptable $(@:.o=.s) 80000000 '&&' @settle $(@:.o=.s) $(@:.o=.s.prev) '&&' $(if $(FSPLIT),@out $(@:.o=.n.s) $(ABUMAS) asn64 $(@:.o=.s) '&&' $(N64) fsplit $(@:.o=.n.s) $(@:.o=.f.s) $(addprefix --phase ,$(POOLPHASE)) '&&' $(AS_gcc_2_8_1_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.f.s) -o $@,$(ABUMAS) asn64 --as $(AS_gcc_2_8_1_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.s) -o $@) '&&' $(OBJCOPY) --set-section-flags .rdata=alloc,load,readonly,data,contents $@ $(if $(UNRELOC),'&&' $(N64) unreloc $@) $(if $(TEXTCUT),'&&' $(N64) textcut $@ $(TEXTCUT))
+PROGRAM_gcc_2_8_1_sn64 = @rotate $(@:.o=.s) $(@:.o=.s.prev) '&&' $(CC_gcc_2_8_1_sn64) -quiet $(CFLAGS) $(if $(FSPLIT),-ffunction-sections) $(@:.o=.i) -o $(@:.o=.s) '&&' @nonempty $(@:.o=.s) $(if $(NOALIGN),'&&' $(STRIP_ALIGN)) $(if $(HILO),'&&' $(N64) hilo-hazard $(@:.o=.s)) '&&' @jumptable $(@:.o=.s) 80000000 '&&' @settle $(@:.o=.s) $(@:.o=.s.prev) '&&' $(if $(FSPLIT),@out $(@:.o=.n.s) $(ABUMAS) asn64 $(@:.o=.s) '&&' $(N64) fsplit $(@:.o=.n.s) $(@:.o=.f.s) $(addprefix --phase ,$(POOLPHASE)) '&&' $(AS_gcc_2_8_1_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.f.s) -o $@,$(ABUMAS) asn64 --as $(AS_gcc_2_8_1_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.s) -o $@) '&&' $(OBJCOPY) --set-section-flags .rdata=alloc,load,readonly,data,contents $@ $(if $(UNRELOC),'&&' $(N64) unreloc $@) $(if $(TEXTCUT),'&&' $(N64) textcut $@ $(TEXTCUT)) $(if $(DATATEXT),'&&' $(OBJCOPY) $(foreach f,$(DATATEXT),--rename-section .text.$(f)=.data.$(f)$(comma)alloc$(comma)load$(comma)readonly$(comma)data$(comma)contents) $@)
 # The [file] rows of config.toml.
 FILE.Source/Ui/Tsmos/screens.c := gcc_2_8_1_sn64
 CFLAGS.Source/Ui/Tsmos/screens.c := -O0 -fno-builtin
@@ -305,10 +306,10 @@ $(LAYOUT_BUILD)/hdrkey $(LAYOUT_BUILD)/stamprec: $(LAYOUT_BUILD)/%: $(MKTOOLS)/%
 	$(Q)mkdir -p build
 	$(Q)$(HOSTCC) -O2 -o $@ $<
 shq = '$(subst ','\'',$(1))'
-# Every per-row switch of the object's passes (hilo, unreloc, noalign, textcut) is part of its flags, so a row that
+# Every per-row switch of the object's passes (hilo, unreloc, noalign, textcut, datatext) is part of its flags, so a row that
 # gains or loses a pass remakes the object (and keys the object store) like a compiler flag does.
 CC_FLAGS = $(TC) $(CC_$(TC)) $(CFLAGS) $(ASFLAGS) $(DEFINES) $(FSPLIT) $(if $(HILO),pass=hilo) \
-	$(if $(UNRELOC),pass=unreloc) $(addprefix noalign=,$(NOALIGN)) $(addprefix textcut=,$(TEXTCUT))
+	$(if $(UNRELOC),pass=unreloc) $(addprefix noalign=,$(NOALIGN)) $(addprefix textcut=,$(TEXTCUT)) $(addprefix datatext=,$(DATATEXT))
 PP_FLAGS = $(TC) $(CPPFLAGS) $(DEFINES)
 same_flags = $(and $(findstring $(1),$(2)),$(findstring $(2),$(1)))
 flags_changed = $(if $(wildcard $@.flags),$(if $(call same_flags,$(CC_FLAGS),$(file <$@.flags)),,flags-changed))
