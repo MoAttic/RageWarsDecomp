@@ -9,6 +9,7 @@ link, its string pool and the old files that `stale` reads.
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
 from . import archive, audio, moved, objectfile, pool, relink, rnc, sndebug, stale, tree
 from .spans import BlobError, Ledger, check_disjoint, need, skip_gaps, uncovered
@@ -21,6 +22,15 @@ RESOURCES = (
     "rumble-curve-pairs", "rumble-event-keys", "sprite", "graphic-set-types", "cinema", "link-group-types", "unused",
     "bloodlust-level", "resource-names", "bloodlust-weapons",
 )  # fmt: skip
+
+
+@dataclass(frozen=True)
+class LiveTail:
+    """Live data past the end of the recorded data segment, and the live data of the other versions that shows it."""
+
+    start: int
+    end: int
+    others: moved.Segments
 
 
 def walk_streams(ledger: Ledger, start: int, end: int) -> None:
@@ -93,9 +103,10 @@ def decode(
     links: list[relink.Link],
     data: moved.Segments,
     samples: audio.Samples,
+    tail: LiveTail | None = None,
 ) -> Ledger:
     """Every verified span of the image outside the `owned` ranges: the header, the code and the data segments. The
-    `links` hold the live functions of each version, and `data` its live data."""
+    `links` hold the live functions of each version, and `data` its live data. The `tail` is live and not left over."""
     ledger = Ledger(rom)
     table = archive.walk_archive(ledger, ARCHIVE)
     need(table + BANKS.size <= len(rom), "banks: no room for the table")
@@ -108,7 +119,11 @@ def decode(
     parts = tree.children(ledger, *resources, "resources", len(RESOURCES))
     for name, (start, end) in zip(RESOURCES, parts, strict=True):
         tree.walk(ledger, start, end, name, name)
-    walk_leftovers(ledger, owned, ARCHIVE, waves, wave_list, samples, links, data)
+    live = []
+    if tail is not None:
+        moved.walk_data(ledger, tail.start, tail.end, tail.others, "live-data")
+        live = [(tail.start, tail.end)]
+    walk_leftovers(ledger, owned + live, ARCHIVE, waves, wave_list, samples, links, data)
     skip_gaps(ledger, owned)
     check_disjoint(ledger.spans, owned)
     return ledger

@@ -1,13 +1,15 @@
 """The data of an earlier link, left between the segments, read as the live data at other addresses.
 
 Most tables, constants and strings of an earlier build are the live ones of some version. The caller gives
-only segments without leftovers of their own, because two leftovers that agree show nothing. A run of words is read here
+only live data, because two leftovers that agree show nothing. A run of words is read here
 as a run of live data words, and each live word that is an address may differ. A live word and the old one in its place
 give a pair, and one earlier link gives one live address one old address, so the pairs make a table for each version.
 
 A pair counts when two places give it, or when `AGREE` addresses moved by the same distance. The run is written back as
 the live words with the addresses of the table. Only the words that then equal the image count, and only in runs that
 hold `RUN` bytes and `DISTINCT` different words. A word that disagrees stays unread.
+
+The live data that a version has past the end of its recorded segment is read in the same way from the other versions.
 """
 
 from __future__ import annotations
@@ -151,7 +153,7 @@ def verified(rom: bytes, at: int, words: list[int | None]) -> Iterator[tuple[int
         stretch = []
 
 
-def walk_data(ledger: Ledger, low: int, high: int, segments: Segments) -> None:
+def walk_data(ledger: Ledger, low: int, high: int, segments: Segments, kind: str = "stale-data") -> None:
     """Credit the live data that lies at other addresses in the parts of [low, high) that nothing has read."""
     rom = ledger.rom
     runs = []
@@ -162,4 +164,4 @@ def walk_data(ledger: Ledger, low: int, high: int, segments: Segments) -> None:
     table = settle(rom, segments, runs)
     for run in runs:
         for at, again in verified(rom, run.at, write_run(segments, run, table)):
-            ledger.credit(at, again, f"stale.data.{at:x}", "stale-data")
+            ledger.credit(at, again, f"{kind.replace('-', '.')}.{at:x}", kind)

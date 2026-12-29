@@ -12,6 +12,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import struct
 import sys
 import tomllib
 from collections import Counter
@@ -20,16 +21,22 @@ from tempfile import NamedTemporaryFile
 from typing import Any
 
 from .audio import Samples
-from .image import decode
+from .image import LiveTail, decode
 from .moved import Segments
 from .relink import Link
-from .spans import BlobError, Ledger, need
+from .spans import BlobError, Ledger, need, uncovered
 
 HEADER = 0x1000
-# The main data segment ends in what earlier builds left, in every version but one. A match there shows nothing, because
-# both sides are leftovers, so only the version without that tail gives the live data of this segment.
-TAILED = "game_data"
-WHOLE = "us-rev1"
+# Where the live data of the main data segment ends in each image. The recorded segment runs on into what earlier builds
+# left, or in us-rev1 stops before the RSP programs. A match with a leftover shows nothing, because both are leftovers.
+# The last live words are the `NAMES` addresses of the strings before them, and `live_end` checks them.
+MAIN_DATA = "game_data"
+LIVE_END = {"us": 0xE1A20, "us-rev1": 0xE7090, "eu": 0xF3760, "eu-x": 0xEE940, "de": 0xE2D70}
+NAMES = 4
+NAMES_REACH = 0x100  # the strings lie at most this far before the end
+# A code segment holds tables between its functions. A shorter range can be fill that an earlier build left there.
+TABLE = 0x100
+TABLE_ALIGNMENT = 16  # the bytes before a table, up to this, are such fill too
 
 
 def owned_ranges(version: dict[str, Any]) -> list[tuple[int, int]]:
@@ -55,13 +62,38 @@ def function_ranges(path: Path, version: dict[str, Any]) -> list[tuple[int, int]
     return out
 
 
-def data_segments(rom: bytes, version: dict[str, Any]) -> list[tuple[str, bytes]]:
-    """The live data segments of a version that hold nothing but live data, each with the name of the version."""
-    return [
-        (version["name"], rom[s["rom"] : s["end"]])
-        for s in version["segment"]
-        if not s.get("code", True) and (s["name"] != TAILED or version["name"] == WHOLE)
-    ]
+def live_end(rom: bytes, version: dict[str, Any], segment: dict[str, Any]) -> int:
+    """Where the live data of the main data segment ends. The words before it must name strings just before them."""
+    end = LIVE_END[version["name"]]
+    address = segment["vram"] + end - segment["rom"]
+    names = struct.unpack_from(f">{NAMES}I", rom, end - 4 * NAMES)
+    good = all(address - NAMES_REACH <= x < address - 4 * NAMES for x in names)
+    need(good, f"{version['name']}: the live data does not end at {end:#x}")
+    return end
+
+
+def data_segments(rom: bytes, version: dict[str, Any], functions: list[tuple[int, int]]) -> list[tuple[str, bytes]]:
+    """The live data of a version, with its name: each data segment, and the tables between the `functions`."""
+    ranges = []
+    for segment in version["segment"]:
+        start, end = segment["rom"], segment["end"]
+        if segment["name"] == MAIN_DATA:
+            ranges.append((start, live_end(rom, version, segment)))
+        elif not segment.get("code", True):
+            ranges.append((start, end))
+        else:
+            tables = [(low + -low % TABLE_ALIGNMENT, high) for low, high in uncovered(functions, start, end)]
+            ranges += [(low, high) for low, high in tables if high - low >= TABLE]
+    return [(version["name"], rom[low:high]) for low, high in ranges]
+
+
+def live_tail(rom: bytes, version: dict[str, Any], data: list[tuple[str, bytes]]) -> LiveTail | None:
+    """The live data past the end of the recorded main data segment, or None. Only the other versions can show it."""
+    for segment in version["segment"]:
+        if segment["name"] == MAIN_DATA and live_end(rom, version, segment) > segment["end"]:
+            others = Segments([x for x in data if x[0] != version["name"]])
+            return LiveTail(segment["end"], live_end(rom, version, segment), others)
+    return None
 
 
 def read_dump(root: Path, version: dict[str, Any]) -> bytes:
@@ -107,13 +139,15 @@ def main(argv: list[str]) -> int:
         for out in outs.values():
             out.unlink(missing_ok=True)  # a failed run must not leave the spans of an earlier one
         roms = {name: read_dump(root, version) for name, version in versions.items()}
-        links = [
-            Link(roms[name], function_ranges(root / "versions" / name / "symbols.tsv", version))
-            for name, version in versions.items()
-        ]
-        data = Segments([x for name, version in versions.items() for x in data_segments(roms[name], version)])
+        functions = {
+            name: function_ranges(root / "versions" / name / "symbols.tsv", version) for name, version in versions.items()
+        }
+        links = [Link(roms[name], functions[name]) for name in versions]
+        live = [x for name, version in versions.items() for x in data_segments(roms[name], version, functions[name])]
+        data = Segments(live)
         for name, out in outs.items():
-            ledger = decode(roms[name], owned_ranges(versions[name]), links, data, samples)
+            tail = live_tail(roms[name], versions[name], live)
+            ledger = decode(roms[name], owned_ranges(versions[name]), links, data, samples, tail)
             write(out, ledger)
             print(summary(name, ledger))
     except (BlobError, OSError) as error:

@@ -11,6 +11,7 @@ import os
 import struct
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 from Tools.Blobs import __main__ as command
@@ -565,6 +566,58 @@ class RelinkTest(unittest.TestCase):
     def test_a_cut_function_stays_unread(self):
         self.assertEqual(self.walk(self.moved() + self.moved()[: self.SIZE - 4]), [(n, n + 1) for n in range(4)])
 
+    def cut_link(self):
+        """Three live functions and a long one, and where the long one starts."""
+        long = make_function(0x200400, 0x800C9000, 3)[:-12] + b"".join(
+            struct.pack(">I", 0x24420000 | n) for n in range(1, 20)
+        ) + make_function(0x200400, 0x800CA000)[8:]  # fmt: skip
+        live = self.LIVE + make_function(0x200400, 0x800C9000, 4) + long
+        at = 3 * self.SIZE
+        return relink.Link(live, [(n, n + self.SIZE) for n in range(0, at, self.SIZE)] + [(at, len(live))]), live, at
+
+    def cut_old(self, live):
+        """The bytes of the live functions in a link that put the code and the data elsewhere."""
+        return live.replace(struct.pack(">I", 0x0C080100), struct.pack(">I", 0x0C084200)).replace(
+            struct.pack(">I", 0x3C04800D), struct.pack(">I", 0x3C04800C)
+        )
+
+    def test_what_is_left_of_a_function_cut_at_its_end_is_written_back(self):
+        link, live, at = self.cut_link()
+        old = self.cut_old(live)
+        for words, extra in ((relink.CUT, 4 * relink.CUT), (relink.CUT - 1, 0)):
+            ledger = Ledger(self.cut_old(live[:at]) + old[: at + 4 * words])
+            relink.walk_link(ledger, 0, len(ledger.rom), [link])
+            self.assertEqual(total(ledger.spans), 2 * at + extra)
+
+    def test_what_is_left_of_a_function_cut_at_its_start_is_written_back(self):
+        link, live, at = self.cut_link()
+        old = self.cut_old(live)
+        self.assertNotEqual(old, live)
+        ledger = Ledger(old[at + 28 :] + old[:at])
+        relink.walk_link(ledger, 0, len(ledger.rom), [link])
+        self.assertEqual(total(ledger.spans), len(ledger.rom))
+
+    def test_a_cut_function_with_an_unknown_address_stays_unread(self):
+        link, live, at = self.cut_link()
+        old = self.cut_old(live)
+        tail = old[at + 28 :].replace(struct.pack(">I", 0x8C84A000), struct.pack(">I", 0x8C84A004))
+        ledger = Ledger(tail + old + b"\xff" * 4 + old)
+        relink.walk_link(ledger, 0, len(ledger.rom), [link])
+        self.assertNotIn(0, [s.start for s in ledger.spans])
+
+    def test_look_alikes_are_told_apart_by_the_link_order(self):
+        """Two live functions differ in their addresses only, and each has a neighbor of its own."""
+        shared = [make_function(0x200400, 0x800C9000 + 0x100 * n) for n in range(2)]
+        others = [make_function(0x200400, 0x800CA000, n) for n in range(2, 6)]
+        live = b"".join([others[0], shared[0], others[1], others[2], shared[1], others[3]])
+        link = relink.Link(live, [(n, n + self.SIZE) for n in range(0, len(live), self.SIZE)])
+        ledger = Ledger(self.cut_old(live))
+        relink.walk_link(ledger, 0, len(live), [link])
+        self.assertEqual(total(ledger.spans), len(live))
+        apart = Ledger((b"\xff" * self.SIZE).join([self.cut_old(x) for x in (*others, *shared)]))
+        relink.walk_link(apart, 0, len(apart.rom), [link])
+        self.assertEqual(total(apart.spans), 4 * self.SIZE)
+
     def test_the_version_that_writes_back_the_most_is_taken(self):
         old = self.moved()
         second = (self.SIZE, 2 * self.SIZE)
@@ -666,6 +719,54 @@ class MovedTest(unittest.TestCase):
         self.assertEqual(self.walk(live * 3, old * 2 + other), [(0, 104)])
 
 
+class LiveTailTest(unittest.TestCase):
+    """The live data that the recorded main data segment leaves out or runs past."""
+
+    BASE = 0x800C0000
+    END = 0x40
+
+    def version(self, name, end):
+        rows = [(command.MAIN_DATA, 0, end, False), ("menu", 0x48, 0x4C, False)]
+        return {
+            "name": name,
+            "segment": [{"name": n, "rom": a, "end": b, "vram": self.BASE, "code": c} for n, a, b, c in rows],
+        }
+
+    def setUp(self):
+        live_end = dict.fromkeys(("a", "b"), self.END)
+        patch = unittest.mock.patch.object(command, "LIVE_END", live_end)
+        patch.start()
+        self.addCleanup(patch.stop)
+        body = words_of(*MovedTest.CONSTANTS, 21, 22, 23, 24)
+        self.rom = body + words_of(*[self.BASE + 0x10] * 4) + b"leftovermenu"
+
+    def test_live_data_ends_at_its_last_names(self):
+        found = command.data_segments(self.rom, self.version("a", 0x48), [])
+        self.assertEqual(found, [("a", self.rom[: self.END]), ("a", b"menu")])
+
+    def test_an_end_that_names_no_strings_is_refused(self):
+        rom = self.rom[:0x34] + words_of(self.BASE + self.END) + self.rom[0x38:]
+        with self.assertRaises(BlobError):
+            command.data_segments(rom, self.version("a", 0x48), [])
+
+    def test_a_table_between_functions_counts_without_the_fill_before_it(self):
+        size = 0x40 + command.TABLE
+        rom = bytes(range(1, 256)) * 3
+        version = {"name": "a", "segment": [{"name": "code", "rom": 0, "end": size + 0x44, "vram": self.BASE}]}
+        found = command.data_segments(rom, version, [(0, 0x38), (size, size + 0x20)])
+        self.assertEqual(found, [("a", rom[0x40:size])])
+        self.assertEqual(command.data_segments(rom, version, [(0, 0x44), (size, size + 0x20)]), [])
+
+    def test_only_other_versions_show_a_live_tail(self):
+        short = self.version("a", 0x10)
+        own = command.data_segments(self.rom, short, [])
+        self.assertEqual(command.live_tail(self.rom, short, own).others.names, [])
+        both = own + command.data_segments(self.rom, self.version("b", 0x48), [])
+        tail = command.live_tail(self.rom, short, both)
+        self.assertEqual((tail.start, tail.end, set(tail.others.names)), (0x10, self.END, {"b"}))
+        self.assertIsNone(command.live_tail(self.rom, self.version("b", 0x48), both))
+
+
 class PoolTest(unittest.TestCase):
     BASE = 0x80150000
 
@@ -754,6 +855,19 @@ class ImageTest(unittest.TestCase):
         names = [s.name for s in image.decode(rom, self.OWNED, [], moved.Segments([]), audio.Samples()).spans]
         self.assertNotIn("stream.1104", names)
 
+    def test_a_live_tail_is_read_from_the_other_versions_and_not_as_a_leftover(self):
+        at = 0x1200
+        data = words_of(*MovedTest.CONSTANTS)
+        rom = make_image()
+        rom = rom[:at] + data + rom[at + len(data) :]
+        others = moved.Segments([("w", data)])
+        for tail, kind in ((None, "stale-data"), (image.LiveTail(at, at + len(data), others), "live-data")):
+            spans = image.decode(rom, self.OWNED, [], others, audio.Samples(), tail).spans
+            self.assertEqual([(s.start, s.end) for s in spans if s.kind == kind], [(at, at + len(data))])
+        empty = image.LiveTail(at, at + len(data), moved.Segments([]))
+        spans = image.decode(rom, self.OWNED, [], others, audio.Samples(), empty).spans
+        self.assertFalse([s for s in spans if at <= s.start < at + len(data)])
+
     def test_a_damaged_bank_stops_the_run(self):
         rom = make_image()
         at = rom.index(SAMPLE)
@@ -806,14 +920,6 @@ class CommandTest(unittest.TestCase):
         code, rows, messages = self.run_in(rom, hashlib.sha1(rom).hexdigest(), function=0x800004F0)
         self.assertEqual((code, rows), (1, None))
         self.assertIn("main lies in 0 segments", messages)
-
-    def test_a_segment_with_a_leftover_tail_gives_no_live_data(self):
-        rows = [("code", 0, True), (command.TAILED, 4, False), ("menu", 8, False)]
-        segments = [{"name": name, "rom": at, "end": at + 4, "code": code} for name, at, code in rows]
-        rom = b"codemainmenu"
-        for name, parts in (("other", [b"menu"]), (command.WHOLE, [b"main", b"menu"])):
-            found = command.data_segments(rom, {"name": name, "segment": segments})
-            self.assertEqual(found, [(name, part) for part in parts])
 
     def test_an_unknown_version_is_refused(self):
         self.assertEqual(self.run_in(b"", "", ["w"])[0], 1)
