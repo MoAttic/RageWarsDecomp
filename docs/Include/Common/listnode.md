@@ -56,18 +56,6 @@ Behavior:
 
 - Holds the list links and a copy of the 204 byte voice record with its delay, priority, handle and world position.
 
-### struct AudioPendingSoundLinks
-
-```c
-struct AudioPendingSoundLinks
-```
-
-No docblock yet.
-
-Behavior:
-
-- Link pair holding the prev and next pointers of the prioritized pending sound list.
-
 ### struct NodeAudioWorldRecyclePendingSoundsExceptKey
 
 ```c
@@ -139,18 +127,6 @@ Queued sound voice node.
 Behavior:
 
 - Holds the list links and the voice record of a sound queued by priority.
-
-### struct LinkAudioWorldQueuePrioritizedSound
-
-```c
-struct LinkAudioWorldQueuePrioritizedSound
-```
-
-No docblock yet.
-
-Behavior:
-
-- Link pair holding the prev and next queued sound node pointers of the prioritized sound queue.
 
 ### struct ListHead
 

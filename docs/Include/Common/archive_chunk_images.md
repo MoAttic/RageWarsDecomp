@@ -44,18 +44,6 @@ Behavior:
 
 - The font part of the open menu resource: font count, font table records and open fonts.
 
-### struct Style
-
-```c
-struct Style
-```
-
-No docblock yet.
-
-Behavior:
-
-- Widget style. Holds horizontal and vertical scale factors and five style values.
-
 ### struct UiWidget
 
 ```c

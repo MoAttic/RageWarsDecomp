@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](osthread_s.md) | [Up](../../Home.md) | [Next](output.md)
+[Prev](os_timer_nodes.md) | [Up](../../Home.md) | [Next](output.md)
 
 # osviscale
 

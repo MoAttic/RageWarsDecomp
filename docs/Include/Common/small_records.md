@@ -116,18 +116,6 @@ Behavior:
 
 - Sixteen-word matrix stored as signed integers.
 
-### struct Block24
-
-```c
-struct Block24
-```
-
-No docblock yet.
-
-Behavior:
-
-- Opaque 24 byte block stored as six signed words.
-
 ### struct FixedPointMatrix
 
 ```c
@@ -139,30 +127,6 @@ No docblock yet.
 Behavior:
 
 - Fixed point matrix split into eight upper integer words and eight lower fraction words.
-
-### struct ObjectLinks4_3
-
-```c
-struct ObjectLinks4_3
-```
-
-No docblock yet.
-
-Behavior:
-
-- Link slot read either as a generic pointer or as a byte pointer.
-
-### struct WordOrFloat
-
-```c
-struct WordOrFloat
-```
-
-No docblock yet.
-
-Behavior:
-
-- Four byte value read either as a signed word or as a float.
 
 ### struct ALFilter_s14
 

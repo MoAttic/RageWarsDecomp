@@ -20,18 +20,6 @@ Behavior:
 
 - Names the widget of an arena entry so the setup screen can show, hide and select it.
 
-### struct MenuTransitionSignal
-
-```c
-struct MenuTransitionSignal
-```
-
-Selection and trigger words of a menu transition event.
-
-Behavior:
-
-- Carries which entry was chosen and what triggered the change, so a screen transition handler can react.
-
 ## Functions
 
 ### previewModelImage

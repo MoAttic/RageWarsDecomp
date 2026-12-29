@@ -104,18 +104,6 @@ Behavior:
 
 - Entries MUST be indexed by node.
 
-### struct KeyIndex
-
-```c
-struct KeyIndex
-```
-
-Track index section seen from one entry.
-
-Behavior:
-
-- Callers MUST advance the base by the entry stride before reading an index.
-
 ## Functions
 
 None.

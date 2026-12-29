@@ -8,18 +8,6 @@ Source: `Include/Common/model_tree_region_operations.h`
 
 ## Data
 
-### struct RegionVertexReference
-
-```c
-struct RegionVertexReference
-```
-
-Region vertex reference read as a plain pointer or as a model tree node pointer.
-
-Behavior:
-
-- Lets the region code use one word for both views.
-
 ### struct ModelTreeNode
 
 ```c

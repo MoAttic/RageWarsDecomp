@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](pickup_entry_tables.md) | [Up](../../Home.md) | [Next](player_item_inventory.md)
+[Prev](pickup_entry_tables.md) | [Up](../../Home.md) | [Next](player_join_requests.md)
 
 # player_action_and_pose_views
 

@@ -8,18 +8,6 @@ Source: `Include/Common/gameplay_movement.h`
 
 ## Data
 
-### struct Shared_Model
-
-```c
-struct Shared_Model
-```
-
-The head of a level region as body movement reads it.
-
-Behavior:
-
-- The flags MUST select how movement treats the region.
-
 ### struct Shared_StateInfo
 
 ```c

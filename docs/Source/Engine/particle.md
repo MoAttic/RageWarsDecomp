@@ -20,18 +20,6 @@ Behavior:
 
 - Holds the pair as two words or as two signed halfword controls followed by a word; effect arguments use the same two word ABI.
 
-### struct EmitterActionTable
-
-```c
-struct EmitterActionTable
-```
-
-Per surface action table of an emitter model.
-
-Behavior:
-
-- Holds, for each of 14 surface kinds, the action parameters and the animation, effect and sound numbers.
-
 ## Functions
 
 ### particleCameraScale

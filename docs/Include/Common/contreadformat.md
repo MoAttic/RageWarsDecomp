@@ -20,18 +20,6 @@ Behavior:
 
 - Holds the synthesizer driver state used by the sound player, reduced to the head of its player list.
 
-### struct ALSndPlayeralSndpNew
-
-```c
-struct ALSndPlayeralSndpNew
-```
-
-No docblock yet.
-
-Behavior:
-
-- Holds a sound player with its player node, event queue, next event, synthesizer driver, sound state table and timing counters.
-
 ### struct ALGlobalsalSndpNew
 
 ```c

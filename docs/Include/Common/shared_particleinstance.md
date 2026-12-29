@@ -172,18 +172,6 @@ enum ParticleAlignment
 
 No docblock yet.
 
-### struct SteeringSound
-
-```c
-struct SteeringSound
-```
-
-No docblock yet.
-
-Behavior:
-
-- Sound view used by particle steering that holds a handle and an id.
-
 ## Functions
 
 None.

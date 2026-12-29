@@ -275,7 +275,6 @@ Page: [fade_and_color_blend_views](../Include/Camera/fade_and_color_blend_views.
 - [fade_and_color_blend_views struct LensFlareEffectState](../Include/Camera/fade_and_color_blend_views.md#struct-lensflareeffectstate): State of a lens flare effect.
 - [fade_and_color_blend_views struct ThreeChannels](../Include/Camera/fade_and_color_blend_views.md#struct-threechannels): Camera read for its clear color.
 - [fade_and_color_blend_views struct Rotation](../Include/Camera/fade_and_color_blend_views.md#struct-rotation): Rotation usable as floats or raw words.
-- [fade_and_color_blend_views struct TransformVector](../Include/Camera/fade_and_color_blend_views.md#struct-transformvector): Vector usable as floats or raw words.
 
 ## Include/Common/actor_definition.h
 
@@ -432,7 +431,6 @@ Page: [archive_chunk_images](../Include/Common/archive_chunk_images.md)
 - [archive_chunk_images struct TimerFrontendUpdateImageReleaseTimers](../Include/Common/archive_chunk_images.md#struct-timerfrontendupdateimagereleasetimers): No docblock yet.
 - [archive_chunk_images struct ArchiveImageReleasePool](../Include/Common/archive_chunk_images.md#struct-archiveimagereleasepool): No docblock yet.
 - [archive_chunk_images struct PoolFrontendReleaseActiveChunkImages](../Include/Common/archive_chunk_images.md#struct-poolfrontendreleaseactivechunkimages): No docblock yet.
-- [archive_chunk_images struct Style](../Include/Common/archive_chunk_images.md#struct-style): No docblock yet.
 - [archive_chunk_images struct UiWidget](../Include/Common/archive_chunk_images.md#struct-uiwidget): No docblock yet.
 - [archive_chunk_images struct ArchiveTextureEntry](../Include/Common/archive_chunk_images.md#struct-archivetextureentry): No docblock yet.
 - [archive_chunk_images struct FileHeader](../Include/Common/archive_chunk_images.md#struct-fileheader): No docblock yet.
@@ -605,7 +603,6 @@ Page: [compressed_sequence_and_event_views](../Include/Common/compressed_sequenc
 Page: [contreadformat](../Include/Common/contreadformat.md)
 
 - [contreadformat struct ALSynthalSndpNew](../Include/Common/contreadformat.md#struct-alsynthalsndpnew): No docblock yet.
-- [contreadformat struct ALSndPlayeralSndpNew](../Include/Common/contreadformat.md#struct-alsndplayeralsndpnew): No docblock yet.
 - [contreadformat struct ALGlobalsalSndpNew](../Include/Common/contreadformat.md#struct-alglobalsalsndpnew): No docblock yet.
 - [contreadformat struct ContReadFormat](../Include/Common/contreadformat.md#struct-contreadformat): No docblock yet.
 - [contreadformat struct ContPad](../Include/Common/contreadformat.md#struct-contpad): No docblock yet.
@@ -705,7 +702,6 @@ Page: [gameplay_camera](../Include/Common/gameplay_camera.md)
 
 Page: [gameplay_movement](../Include/Common/gameplay_movement.md)
 
-- [gameplay_movement struct Shared_Model](../Include/Common/gameplay_movement.md#struct-shared_model): The head of a level region as body movement reads it.
 - [gameplay_movement struct Shared_StateInfo](../Include/Common/gameplay_movement.md#struct-shared_stateinfo): One movement state of a player: its handlers, flag word and animation.
 - [gameplay_movement struct RegionDamageWord](../Include/Common/gameplay_movement.md#struct-regiondamageword): The death damage and second flag set of a level region, as one word.
 - [gameplay_movement struct Shared_PickupDef](../Include/Common/gameplay_movement.md#struct-shared_pickupdef): Definition of a placed warp entrance: the intelligence record head and its warp settings.
@@ -876,14 +872,12 @@ Page: [listnode](../Include/Common/listnode.md)
 - [listnode struct VoiceMixState](../Include/Common/listnode.md#struct-voicemixstate): Front of a voice record through its delay, held by the flag recycle.
 - [listnode struct AudioPendingFlagsNode](../Include/Common/listnode.md#struct-audiopendingflagsnode): Pending sound list node seen by the flag recycle.
 - [listnode struct AudioPrioritizedSoundNode](../Include/Common/listnode.md#struct-audioprioritizedsoundnode): List node of a sound waiting by priority.
-- [listnode struct AudioPendingSoundLinks](../Include/Common/listnode.md#struct-audiopendingsoundlinks): No docblock yet.
 - [listnode struct NodeAudioWorldRecyclePendingSoundsExceptKey](../Include/Common/listnode.md#struct-nodeaudioworldrecyclependingsoundsexceptkey): Pending sound list node seen by the sound id recycles.
 - [listnode struct AudioPendingSoundListOwner](../Include/Common/listnode.md#struct-audiopendingsoundlistowner): Owner of the pending sound lists.
 - [listnode struct NodeAudioWorldRecyclePendingSoundsByIdentifier](../Include/Common/listnode.md#struct-nodeaudioworldrecyclependingsoundsbyidentifier): No docblock yet.
 - [listnode struct AudioInstanceLimitOwner](../Include/Common/listnode.md#struct-audioinstancelimitowner): Audio context seen by the sound instance limit test.
 - [listnode struct EntryAudioWorldDispatchPendingSounds](../Include/Common/listnode.md#struct-entryaudioworlddispatchpendingsounds): Pending sound entry waiting for dispatch.
 - [listnode struct AudioQueuedSoundNode](../Include/Common/listnode.md#struct-audioqueuedsoundnode): Queued sound voice node.
-- [listnode struct LinkAudioWorldQueuePrioritizedSound](../Include/Common/listnode.md#struct-linkaudioworldqueueprioritizedsound): No docblock yet.
 - [listnode struct ListHead](../Include/Common/listnode.md#struct-listhead): No docblock yet.
 - [listnode struct Cache](../Include/Common/listnode.md#struct-cache): Sound dispatch cache.
 
@@ -1018,7 +1012,6 @@ Page: [model_preview_transform](../Include/Common/model_preview_transform.md)
 
 Page: [model_tree_region_operations](../Include/Common/model_tree_region_operations.md)
 
-- [model_tree_region_operations struct RegionVertexReference](../Include/Common/model_tree_region_operations.md#struct-regionvertexreference): Region vertex reference read as a plain pointer or as a model tree node pointer.
 - [model_tree_region_operations struct ModelTreeNode](../Include/Common/model_tree_region_operations.md#struct-modeltreenode): Node of a model tree with a model id, flags, three corners and three neighbour branches.
 
 ## Include/Common/motion_step.h
@@ -1148,14 +1141,7 @@ Page: [object_instance_transform_and_render_views](../Include/Common/object_inst
 
 Page: [os_timer_nodes](../Include/Common/os_timer_nodes.md)
 
-- [os_timer_nodes struct OsTimerNode](../Include/Common/os_timer_nodes.md#struct-ostimernode): No docblock yet.
 - [os_timer_nodes struct ThreadNode](../Include/Common/os_timer_nodes.md#struct-threadnode): No docblock yet.
-
-## Include/Common/osthread_s.h
-
-Page: [osthread_s](../Include/Common/osthread_s.md)
-
-- [osthread_s struct OSThreadContext](../Include/Common/osthread_s.md#struct-osthreadcontext): No docblock yet.
 
 ## Include/Common/osviscale.h
 
@@ -1209,7 +1195,6 @@ Page: [pak_player_panel](../Include/Common/pak_player_panel.md)
 
 Page: [pak_profile_load](../Include/Common/pak_profile_load.md)
 
-- [pak_profile_load struct OwnerPakBeginProfileLoad](../Include/Common/pak_profile_load.md#struct-ownerpakbeginprofileload): The entries of the profile load menu, up to the flags of entry 20.
 - [pak_profile_load struct PakRecord](../Include/Common/pak_profile_load.md#struct-pakrecord): One pak slot record with its present flag and motor file system handle.
 
 ## Include/Common/pak_save_text.h
@@ -1257,12 +1242,6 @@ Page: [player_action_and_pose_views](../Include/Common/player_action_and_pose_vi
 - [player_action_and_pose_views struct PlayerRangedPitchLimits](../Include/Common/player_action_and_pose_views.md#struct-playerrangedpitchlimits): Pose definition that pitches the body by the player's aim.
 - [player_action_and_pose_views struct Actor126](../Include/Common/player_action_and_pose_views.md#struct-actor126): Player drawn with a force marker.
 - [player_action_and_pose_views struct Object126](../Include/Common/player_action_and_pose_views.md#struct-object126): Actor used as the force marker object.
-
-## Include/Common/player_item_inventory.h
-
-Page: [player_item_inventory](../Include/Common/player_item_inventory.md)
-
-- [player_item_inventory struct Flagged](../Include/Common/player_item_inventory.md#struct-flagged): The third entry of a built menu, counted from its first entry.
 
 ## Include/Common/player_join_requests.h
 
@@ -1318,7 +1297,6 @@ Page: [propgeometry](../Include/Common/propgeometry.md)
 
 Page: [rec](../Include/Common/rec.md)
 
-- [rec struct TriggeredPathActorPositionWords](../Include/Common/rec.md#struct-triggeredpathactorpositionwords): No docblock yet.
 - [rec struct WaypointFlags](../Include/Common/rec.md#struct-waypointflags): No docblock yet.
 - [rec struct InteractionModeInfo](../Include/Common/rec.md#struct-interactionmodeinfo): Entry of an AI mode.
 - [rec struct CPlatformIntelligence](../Include/Common/rec.md#struct-cplatformintelligence): Platform intelligence settings, the type settings of a platform or door definition.
@@ -1442,12 +1420,10 @@ Page: [route_cursor](../Include/Common/route_cursor.md)
 Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 
 - [runtime_declarations struct PackedGameOptions](../Include/Common/runtime_declarations.md#struct-packedgameoptions): No docblock yet.
-- [runtime_declarations struct ALDelayAudioSetEffectParameter](../Include/Common/runtime_declarations.md#struct-aldelayaudioseteffectparameter): No docblock yet.
 - [runtime_declarations struct ALEnvMixer_s](../Include/Common/runtime_declarations.md#struct-alenvmixer_s): No docblock yet.
 - [runtime_declarations struct ALSeqPlayer88](../Include/Common/runtime_declarations.md#struct-alseqplayer88): No docblock yet.
 - [runtime_declarations struct ALSoundStatehandleEvent](../Include/Common/runtime_declarations.md#struct-alsoundstatehandleevent): No docblock yet.
 - [runtime_declarations struct ALSndpEventhandleEvent](../Include/Common/runtime_declarations.md#struct-alsndpeventhandleevent): No docblock yet.
-- [runtime_declarations struct Angles](../Include/Common/runtime_declarations.md#struct-angles): No docblock yet.
 - [runtime_declarations struct VoicePitchAngles](../Include/Common/runtime_declarations.md#struct-voicepitchangles): No docblock yet.
 - [runtime_declarations struct Attachment](../Include/Common/runtime_declarations.md#struct-attachment): No docblock yet.
 - [runtime_declarations struct Binding](../Include/Common/runtime_declarations.md#struct-binding): No docblock yet.
@@ -1493,12 +1469,10 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 - [runtime_declarations struct SlotDialog](../Include/Common/runtime_declarations.md#struct-slotdialog): No docblock yet.
 - [runtime_declarations struct StateMenuSetOptionsSceneSelection](../Include/Common/runtime_declarations.md#struct-statemenusetoptionssceneselection): No docblock yet.
 - [runtime_declarations struct PlayerCountScreenState](../Include/Common/runtime_declarations.md#struct-playercountscreenstate): No docblock yet.
-- [runtime_declarations struct StyleNextState](../Include/Common/runtime_declarations.md#struct-stylenextstate): No docblock yet.
 - [runtime_declarations struct TargetSelectionObj](../Include/Common/runtime_declarations.md#struct-targetselectionobj): No docblock yet.
 - [runtime_declarations struct CItemInfo_t](../Include/Common/runtime_declarations.md#struct-citeminfo_t): No docblock yet.
 - [runtime_declarations struct _Pft](../Include/Common/runtime_declarations.md#struct-_pft): No docblock yet.
 - [runtime_declarations struct du](../Include/Common/runtime_declarations.md#struct-du): No docblock yet.
-- [runtime_declarations struct fu](../Include/Common/runtime_declarations.md#struct-fu): No docblock yet.
 
 ## Include/Common/scene_switch.h
 
@@ -1577,7 +1551,6 @@ Page: [shared_particleinstance](../Include/Common/shared_particleinstance.md)
 - [shared_particleinstance struct Shared_Particle](../Include/Common/shared_particleinstance.md#struct-shared_particle): No docblock yet.
 - [shared_particleinstance struct EffectSystem](../Include/Common/shared_particleinstance.md#struct-effectsystem): No docblock yet.
 - [shared_particleinstance enum ParticleAlignment](../Include/Common/shared_particleinstance.md#enum-particlealignment): No docblock yet.
-- [shared_particleinstance struct SteeringSound](../Include/Common/shared_particleinstance.md#struct-steeringsound): No docblock yet.
 
 ## Include/Common/shared_scratch.h
 
@@ -1620,10 +1593,7 @@ Page: [small_records](../Include/Common/small_records.md)
 - [small_records struct IntPair](../Include/Common/small_records.md#struct-intpair): No docblock yet.
 - [small_records struct ImageTableEntry](../Include/Common/small_records.md#struct-imagetableentry): No docblock yet.
 - [small_records struct UnitMtx](../Include/Common/small_records.md#struct-unitmtx): No docblock yet.
-- [small_records struct Block24](../Include/Common/small_records.md#struct-block24): No docblock yet.
 - [small_records struct FixedPointMatrix](../Include/Common/small_records.md#struct-fixedpointmatrix): No docblock yet.
-- [small_records struct ObjectLinks4_3](../Include/Common/small_records.md#struct-objectlinks4_3): No docblock yet.
-- [small_records struct WordOrFloat](../Include/Common/small_records.md#struct-wordorfloat): No docblock yet.
 - [small_records struct ALFilter_s14](../Include/Common/small_records.md#struct-alfilter_s14): No docblock yet.
 - [small_records struct Triple](../Include/Common/small_records.md#struct-triple): No docblock yet.
 - [small_records struct ScalarFloat](../Include/Common/small_records.md#struct-scalarfloat): No docblock yet.
@@ -1748,7 +1718,6 @@ Page: [vector](../Include/Common/vector.md)
 Page: [vector4f](../Include/Common/vector4f.md)
 
 - [vector4f struct CQuatern_t](../Include/Common/vector4f.md#struct-cquatern_t): No docblock yet.
-- [vector4f struct FloatOrWord](../Include/Common/vector4f.md#struct-floatorword): No docblock yet.
 - [vector4f struct Info](../Include/Common/vector4f.md#struct-info): No docblock yet.
 - [vector4f struct WeaponActionRecord](../Include/Common/vector4f.md#struct-weaponactionrecord): No docblock yet.
 
@@ -2142,12 +2111,6 @@ Page: [insthdr_layouts](../Include/Engine/Instance/insthdr_layouts.md)
 - [insthdr_layouts struct MeasureModel](../Include/Engine/Instance/insthdr_layouts.md#struct-measuremodel): Model record of a kind 2 actor.
 - [insthdr_layouts struct MeasureObject](../Include/Engine/Instance/insthdr_layouts.md#struct-measureobject): Actor whose reach is measured.
 
-## Include/Engine/Unicol/PLTFMCOL.h
-
-Page: [PLTFMCOL](../Source/Engine/Unicol/PLTFMCOL.md)
-
-- [PLTFMCOL struct Shape](../Source/Engine/Unicol/PLTFMCOL.md#struct-shape): Collision shape flags.
-
 ## Include/Engine/Unicol/Polycol/polycol_tracegeometry.h
 
 Page: [polycol_tracegeometry](../Include/Engine/Unicol/Polycol/polycol_tracegeometry.md)
@@ -2304,7 +2267,6 @@ Page: [particle](../Source/Engine/particle.md)
 
 - [particle struct ParticleActionPair](../Source/Engine/particle.md#struct-particleactionpair): Effect action arguments.
 - [particle particleCameraScale](../Source/Engine/particle.md#particlecamerascale): Returns the size scale of a particle seen through a camera. A descriptor with flag 4 scales with distance, ramping between PARTICLE_DEPTH_RAMP_START and PARTICLE_DEPTH_RAMP_END (others use 1), then the result is corrected for the camera's vertical field of view against the 47.5 degree default.
-- [particle struct EmitterActionTable](../Source/Engine/particle.md#struct-emitteractiontable): Per surface action table of an emitter model.
 
 ## Include/Engine/rumble.h
 
@@ -2530,7 +2492,6 @@ Page: [Include/Game/soundinfo](../Include/Game/soundinfo.md)
 - [Include/Game/soundinfo struct AnimRef](../Include/Game/soundinfo.md#struct-animref): Playback reference to an animation resource.
 - [Include/Game/soundinfo struct AnimKeyEntry](../Include/Game/soundinfo.md#struct-animkeyentry): Track indices of one node.
 - [Include/Game/soundinfo struct AnimKeyTable](../Include/Game/soundinfo.md#struct-animkeytable): Per node track index section of an animation.
-- [Include/Game/soundinfo struct KeyIndex](../Include/Game/soundinfo.md#struct-keyindex): Track index section seen from one entry.
 
 ## Include/Game/weaponselect.h
 
@@ -3148,7 +3109,6 @@ Page: [pakinterfacescreen](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md)
 Page: [scenariosetupscreen](../Source/Ui/Tsmos/Screens/scenariosetupscreen.md)
 
 - [scenariosetupscreen struct ArenaCatalogueEntry](../Source/Ui/Tsmos/Screens/scenariosetupscreen.md#struct-arenacatalogueentry): One arena of the scenario setup catalogue.
-- [scenariosetupscreen struct MenuTransitionSignal](../Source/Ui/Tsmos/Screens/scenariosetupscreen.md#struct-menutransitionsignal): Selection and trigger words of a menu transition event.
 - [scenariosetupscreen previewModelImage](../Source/Ui/Tsmos/Screens/scenariosetupscreen.md#previewmodelimage): Returns the image word of the cooperative talisman acquired item text, localized by language in the PAL builds.
 - [scenariosetupscreen resultsNumberFormat](../Source/Ui/Tsmos/Screens/scenariosetupscreen.md#resultsnumberformat): Returns the format string for a result number.
 - [scenariosetupscreen resultsPercentFormat](../Source/Ui/Tsmos/Screens/scenariosetupscreen.md#resultspercentformat): Returns the format string for a result percentage.
@@ -3199,7 +3159,6 @@ Page: [weapon_switch_actions](../Include/Weapons/weapon_switch_actions.md)
 Page: [collision_records](../Include/World/collision_records.md)
 
 - [collision_records struct Block70](../Include/World/collision_records.md#struct-block70): A 112 byte block of words.
-- [collision_records struct CollisionSegmentLimit](../Include/World/collision_records.md#struct-collisionsegmentlimit): Limit record of a collision segment.
 
 ## Include/data_overlay_layouts.h
 

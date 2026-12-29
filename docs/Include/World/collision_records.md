@@ -20,18 +20,6 @@ Behavior:
 
 - Snapshot code MUST copy it as a whole.
 
-### struct CollisionSegmentLimit
-
-```c
-struct CollisionSegmentLimit
-```
-
-Limit record of a collision segment.
-
-Behavior:
-
-- The projection MUST fade the segment by one minus the limit.
-
 ## Functions
 
 None.

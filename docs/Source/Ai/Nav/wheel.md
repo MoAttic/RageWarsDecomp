@@ -161,6 +161,6 @@ Returns: The previous sector.
 
 ## Related
 
-- Uses: [insthdr](../../Engine/Instance/insthdr.md), [PLTFMCOL](../../Engine/Unicol/PLTFMCOL.md), [instcol](../../Engine/Unicol/instcol.md)
+- Uses: [insthdr](../../Engine/Instance/insthdr.md), [instcol](../../Engine/Unicol/instcol.md)
 - Used By: none
 - Related Blobs: none

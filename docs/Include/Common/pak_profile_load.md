@@ -8,18 +8,6 @@ Source: `Include/Common/pak_profile_load.h`
 
 ## Data
 
-### struct OwnerPakBeginProfileLoad
-
-```c
-struct OwnerPakBeginProfileLoad
-```
-
-The entries of the profile load menu, up to the flags of entry 20.
-
-Behavior:
-
-- The load handlers MUST treat the owner of the menu as its entry array.
-
 ### struct PakRecord
 
 ```c

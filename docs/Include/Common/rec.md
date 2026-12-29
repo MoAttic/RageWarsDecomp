@@ -8,18 +8,6 @@ Source: `Include/Common/rec.h`
 
 ## Data
 
-### struct TriggeredPathActorPositionWords
-
-```c
-struct TriggeredPathActorPositionWords
-```
-
-No docblock yet.
-
-Behavior:
-
-- Reads the same position word of a triggered path actor either as a leading byte or as a float coordinate.
-
 ### struct WaypointFlags
 
 ```c

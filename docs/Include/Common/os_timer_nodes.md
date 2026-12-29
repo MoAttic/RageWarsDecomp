@@ -1,24 +1,12 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](object_instance_transform_and_render_views.md) | [Up](../../Home.md) | [Next](osthread_s.md)
+[Prev](object_instance_transform_and_render_views.md) | [Up](../../Home.md) | [Next](osviscale.md)
 
 # os_timer_nodes
 
 Source: `Include/Common/os_timer_nodes.h`
 
 ## Data
-
-### struct OsTimerNode
-
-```c
-struct OsTimerNode
-```
-
-No docblock yet.
-
-Behavior:
-
-- Holds one libultra timer queue node with next and previous links, interval, remaining value and the message queue and message to post.
 
 ### struct ThreadNode
 

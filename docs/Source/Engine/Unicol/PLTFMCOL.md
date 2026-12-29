@@ -4,21 +4,11 @@
 
 # PLTFMCOL
 
-Source: `Include/Engine/Unicol/PLTFMCOL.h`, `Source/Engine/Unicol/PLTFMCOL.c`
+Source: `Source/Engine/Unicol/PLTFMCOL.c`
 
 ## Data
 
-### struct Shape
-
-```c
-struct Shape
-```
-
-Collision shape flags.
-
-Behavior:
-
-- Holds the flag word and an enabled byte.
+None.
 
 ## Functions
 
@@ -174,6 +164,6 @@ Parameters:
 
 ## Related
 
-- Uses: [collision_ray](../../../Include/Anim/collision_ray.md), [obj](../../../Include/Common/obj.md), [runtime_declarations](../../../Include/Common/runtime_declarations.md), [insthdr](../Instance/insthdr.md), [instcol](instcol.md)
-- Used By: [wheel](../../Ai/Nav/wheel.md), [player_updateplayercamera](../../Ai/player_updateplayercamera.md), [ai](../../ai.md)
+- Uses: [obj](../../../Include/Common/obj.md), [insthdr](../Instance/insthdr.md), [instcol](instcol.md)
+- Used By: none
 - Related Blobs: none

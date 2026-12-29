@@ -20,18 +20,6 @@ Behavior:
 
 - Quaternion with x, y, z and w float components.
 
-### struct FloatOrWord
-
-```c
-struct FloatOrWord
-```
-
-No docblock yet.
-
-Behavior:
-
-- Four byte value read either as a float or as a signed word.
-
 ### struct Info
 
 ```c

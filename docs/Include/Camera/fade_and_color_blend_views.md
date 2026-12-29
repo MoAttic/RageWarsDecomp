@@ -80,18 +80,6 @@ Behavior:
 
 - Copies MAY use the words to avoid floating point moves.
 
-### struct TransformVector
-
-```c
-struct TransformVector
-```
-
-Vector usable as floats or raw words.
-
-Behavior:
-
-- Copies MAY use the words to avoid floating point moves.
-
 ## Functions
 
 None.
