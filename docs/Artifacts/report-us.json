@@ -3,20 +3,20 @@
   "measures": {
     "fuzzy_match_percent": 99.995,
     "total_code": "1107572",
-    "matched_code": "556120",
-    "matched_code_percent": 50.2107,
+    "matched_code": "556148",
+    "matched_code_percent": 50.2133,
     "total_data": "273120",
     "matched_data": "203847",
     "matched_data_percent": 74.6364,
     "total_functions": 4253,
-    "matched_functions": 2769,
-    "matched_functions_percent": 65.107,
-    "complete_code": "194108",
-    "complete_code_percent": 17.5255,
+    "matched_functions": 2756,
+    "matched_functions_percent": 64.8013,
+    "complete_code": "213628",
+    "complete_code_percent": 19.288,
     "complete_data": "0",
     "complete_data_percent": 0.0,
     "total_units": 402,
-    "complete_units": 243
+    "complete_units": 253
   },
   "units": [
     {
@@ -896,16 +896,16 @@
     {
       "name": "Source/Ai/Devices/actionai.c",
       "measures": {
-        "fuzzy_match_percent": 99.9903,
+        "fuzzy_match_percent": 99.9907,
         "total_code": "2104",
-        "matched_code": "56",
-        "matched_code_percent": 2.6616,
+        "matched_code": "152",
+        "matched_code_percent": 7.2243,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 16,
-        "matched_functions": 2,
-        "matched_functions_percent": 12.5,
+        "matched_functions": 4,
+        "matched_functions_percent": 25.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -1013,7 +1013,7 @@
         {
           "name": "Actionai_EnableTrigger",
           "size": "48",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149599116"
           }
@@ -1029,7 +1029,7 @@
         {
           "name": "Actionai_DisableTrigger",
           "size": "48",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149599192"
           }
@@ -1054,16 +1054,16 @@
     {
       "name": "Source/Ai/Devices/actionhit.c",
       "measures": {
-        "fuzzy_match_percent": 99.991,
+        "fuzzy_match_percent": 99.9914,
         "total_code": "2084",
-        "matched_code": "204",
-        "matched_code_percent": 9.7889,
+        "matched_code": "300",
+        "matched_code_percent": 14.3954,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 16,
-        "matched_functions": 4,
-        "matched_functions_percent": 25.0,
+        "matched_functions": 6,
+        "matched_functions_percent": 37.5,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -1139,7 +1139,7 @@
         {
           "name": "Action_EnableTriggerActor",
           "size": "48",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149600764"
           }
@@ -1155,7 +1155,7 @@
         {
           "name": "Action_DisableTriggerActor",
           "size": "48",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149600840"
           }
@@ -1314,16 +1314,16 @@
     {
       "name": "Source/Ai/Devices/devicecallback.c",
       "measures": {
-        "fuzzy_match_percent": 99.9916,
+        "fuzzy_match_percent": 99.9924,
         "total_code": "576",
-        "matched_code": "92",
-        "matched_code_percent": 15.9722,
+        "matched_code": "140",
+        "matched_code_percent": 24.3056,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 7,
-        "matched_functions": 3,
-        "matched_functions_percent": 42.8571,
+        "matched_functions": 4,
+        "matched_functions_percent": 57.1429,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -1367,7 +1367,7 @@
         {
           "name": "Device_EnableTriggerActor",
           "size": "48",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149603024"
           }
@@ -1462,16 +1462,16 @@
     {
       "name": "Source/Ai/Devices/movingai.c",
       "measures": {
-        "fuzzy_match_percent": 99.9907,
+        "fuzzy_match_percent": 99.991,
         "total_code": "6288",
-        "matched_code": "464",
-        "matched_code_percent": 7.3791,
+        "matched_code": "656",
+        "matched_code_percent": 10.4326,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 35,
-        "matched_functions": 9,
-        "matched_functions_percent": 25.7143,
+        "matched_functions": 13,
+        "matched_functions_percent": 37.1429,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -1523,7 +1523,7 @@
         {
           "name": "MovingAI_EnableTriggerActor",
           "size": "48",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149605976"
           }
@@ -1539,7 +1539,7 @@
         {
           "name": "MovingAI_DisableTriggerActor",
           "size": "48",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149606064"
           }
@@ -1643,7 +1643,7 @@
         {
           "name": "Triggered_EnableTriggeredActorState",
           "size": "48",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149607420"
           }
@@ -1659,7 +1659,7 @@
         {
           "name": "Triggered_DisableTriggeredActorState",
           "size": "48",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149607576"
           }
@@ -1772,16 +1772,16 @@
     {
       "name": "Source/Ai/Devices/playermatrix.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 99.9905,
         "total_code": "1768",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "96",
+        "matched_code_percent": 5.4299,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 20,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
+        "matched_functions": 2,
+        "matched_functions_percent": 10.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -1897,7 +1897,7 @@
         {
           "name": "PlayerMatrix_EnableEventActor",
           "size": "48",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149613292"
           }
@@ -1913,7 +1913,7 @@
         {
           "name": "PlayerMatrix_DisableEventActor",
           "size": "48",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149613408"
           }
@@ -6048,16 +6048,16 @@
     {
       "name": "Source/ai.c",
       "measures": {
-        "fuzzy_match_percent": 99.9932,
+        "fuzzy_match_percent": 99.9935,
         "total_code": "8048",
-        "matched_code": "2564",
-        "matched_code_percent": 31.8588,
+        "matched_code": "2836",
+        "matched_code_percent": 35.2386,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 85,
-        "matched_functions": 58,
-        "matched_functions_percent": 68.2353,
+        "matched_functions": 59,
+        "matched_functions_percent": 69.4118,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -6565,7 +6565,7 @@
         {
           "name": "Player_InitializeProfileSlot",
           "size": "272",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149773796"
           }
@@ -14188,28 +14188,28 @@
     {
       "name": "Source/Engine/animpool.c",
       "measures": {
-        "fuzzy_match_percent": 100.0,
+        "fuzzy_match_percent": 99.9934,
         "total_code": "2364",
-        "matched_code": "2364",
-        "matched_code_percent": 100.0,
+        "matched_code": "808",
+        "matched_code_percent": 34.1794,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 7,
-        "matched_functions": 7,
-        "matched_functions_percent": 100.0,
-        "complete_code": "2364",
-        "complete_code_percent": 100.0,
+        "matched_functions": 4,
+        "matched_functions_percent": 57.1429,
+        "complete_code": "0",
+        "complete_code_percent": 0.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 1
+        "complete_units": 0
       },
       "functions": [
         {
           "name": "Animpool_SpawnAnimationObject",
           "size": "764",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2149984064"
           }
@@ -14233,7 +14233,7 @@
         {
           "name": "Animpool_SpawnSceneEffect",
           "size": "424",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2149985408"
           }
@@ -14241,7 +14241,7 @@
         {
           "name": "Animpool_UpdateSceneEffects",
           "size": "368",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2149985832"
           }
@@ -14264,7 +14264,7 @@
         }
       ],
       "metadata": {
-        "complete": true,
+        "complete": false,
         "source_path": "Source/Engine/animpool.c",
         "progress_categories": [
           "game"
@@ -17296,16 +17296,16 @@
     {
       "name": "Source/Engine/trigger_links.c",
       "measures": {
-        "fuzzy_match_percent": 99.9914,
+        "fuzzy_match_percent": 99.9933,
         "total_code": "2196",
-        "matched_code": "316",
-        "matched_code_percent": 14.3898,
+        "matched_code": "732",
+        "matched_code_percent": 33.3333,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 21,
-        "matched_functions": 5,
-        "matched_functions_percent": 23.8095,
+        "matched_functions": 11,
+        "matched_functions_percent": 52.381,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -17333,7 +17333,7 @@
         {
           "name": "Link_DispatchObjectLinks",
           "size": "120",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150075892"
           }
@@ -17341,7 +17341,7 @@
         {
           "name": "Link_ActivateTrigger",
           "size": "132",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150076012"
           }
@@ -17397,7 +17397,7 @@
         {
           "name": "Link_DispatchTriggerAudio",
           "size": "68",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150076524"
           }
@@ -17421,7 +17421,7 @@
         {
           "name": "Link_SelectTriggerMusic",
           "size": "32",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150076744"
           }
@@ -17437,7 +17437,7 @@
         {
           "name": "Link_SetTriggerTrackCallback",
           "size": "32",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150076808"
           }
@@ -17445,7 +17445,7 @@
         {
           "name": "Link_SetTriggerTrack",
           "size": "32",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150076840"
           }
@@ -33080,16 +33080,16 @@
     {
       "name": "Source/Menu/Pak/snapshot.c",
       "measures": {
-        "fuzzy_match_percent": 99.9943,
+        "fuzzy_match_percent": 99.9907,
         "total_code": "11960",
-        "matched_code": "5088",
-        "matched_code_percent": 42.5418,
+        "matched_code": "848",
+        "matched_code_percent": 7.0903,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 18,
-        "matched_functions": 8,
-        "matched_functions_percent": 44.4444,
+        "matched_functions": 2,
+        "matched_functions_percent": 11.1111,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -33109,7 +33109,7 @@
         {
           "name": "Snapshot_MarkSaveNotes",
           "size": "560",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151702344"
           }
@@ -33117,7 +33117,7 @@
         {
           "name": "Snapshot_CheckStatusPrompt",
           "size": "700",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151702904"
           }
@@ -33133,7 +33133,7 @@
         {
           "name": "Snapshot_BeginProfileLoad",
           "size": "412",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151704252"
           }
@@ -33149,7 +33149,7 @@
         {
           "name": "Snapshot_CheckControllerPak",
           "size": "1416",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151705076"
           }
@@ -33165,7 +33165,7 @@
         {
           "name": "Snapshot_BeginBlockLoad",
           "size": "412",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151706868"
           }
@@ -33213,7 +33213,7 @@
         {
           "name": "Snapshot_HandleMenuAction",
           "size": "740",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151711484"
           }
@@ -33254,16 +33254,16 @@
     {
       "name": "Source/Menu/Pak/prompt.c",
       "measures": {
-        "fuzzy_match_percent": 99.9979,
+        "fuzzy_match_percent": 99.99,
         "total_code": "2044",
-        "matched_code": "1624",
-        "matched_code_percent": 79.4521,
+        "matched_code": "0",
+        "matched_code_percent": 0.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 3,
-        "matched_functions": 2,
-        "matched_functions_percent": 66.6667,
+        "matched_functions": 0,
+        "matched_functions_percent": 0.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -33283,7 +33283,7 @@
         {
           "name": "Pak_ClosePromptByKind",
           "size": "852",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151714332"
           }
@@ -33291,7 +33291,7 @@
         {
           "name": "Pak_ConfirmPendingOperation",
           "size": "772",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151715184"
           }
@@ -33308,16 +33308,16 @@
     {
       "name": "Source/Menu/Pak/timer.c",
       "measures": {
-        "fuzzy_match_percent": 99.997,
+        "fuzzy_match_percent": 99.9951,
         "total_code": "5172",
-        "matched_code": "3600",
-        "matched_code_percent": 69.6056,
+        "matched_code": "2640",
+        "matched_code_percent": 51.0441,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 44,
-        "matched_functions": 37,
-        "matched_functions_percent": 84.0909,
+        "matched_functions": 31,
+        "matched_functions_percent": 70.4545,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -33433,7 +33433,7 @@
         {
           "name": "Pak_GetMenuChannel",
           "size": "48",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151717896"
           }
@@ -33441,7 +33441,7 @@
         {
           "name": "Timer_CheckMenuPakChange",
           "size": "224",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151717944"
           }
@@ -33449,7 +33449,7 @@
         {
           "name": "Timer_CheckChangedMenuChannel",
           "size": "224",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151718168"
           }
@@ -33481,7 +33481,7 @@
         {
           "name": "Timer_ProbeMenuChannel",
           "size": "64",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151718744"
           }
@@ -33513,7 +33513,7 @@
         {
           "name": "Timer_GetPromptText",
           "size": "276",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151719112"
           }
@@ -33537,7 +33537,7 @@
         {
           "name": "Timer_UpdateOwnerChannelLabel",
           "size": "124",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151719724"
           }
@@ -33736,16 +33736,16 @@
     {
       "name": "Source/Menu/Pak/profile.c",
       "measures": {
-        "fuzzy_match_percent": 99.9994,
+        "fuzzy_match_percent": 99.998,
         "total_code": "2880",
-        "matched_code": "2696",
-        "matched_code_percent": 93.6111,
+        "matched_code": "2316",
+        "matched_code_percent": 80.4167,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 33,
-        "matched_functions": 31,
-        "matched_functions_percent": 93.9394,
+        "matched_functions": 29,
+        "matched_functions_percent": 87.8788,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -33973,7 +33973,7 @@
         {
           "name": "Pak_CheckOperationPakChange",
           "size": "224",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151723848"
           }
@@ -34013,7 +34013,7 @@
         {
           "name": "Pak_FormatOperationChannelLabel",
           "size": "156",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151724228"
           }
@@ -34030,16 +34030,16 @@
     {
       "name": "Source/Frontend/pak.c",
       "measures": {
-        "fuzzy_match_percent": 99.998,
+        "fuzzy_match_percent": 99.9956,
         "total_code": "1632",
-        "matched_code": "1312",
-        "matched_code_percent": 80.3922,
+        "matched_code": "916",
+        "matched_code_percent": 56.1275,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 16,
-        "matched_functions": 14,
-        "matched_functions_percent": 87.5,
+        "matched_functions": 12,
+        "matched_functions_percent": 75.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -34051,7 +34051,7 @@
         {
           "name": "Pak_OpenPakChannel",
           "size": "172",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151724384"
           }
@@ -34083,7 +34083,7 @@
         {
           "name": "Pak_CheckPakActionChange",
           "size": "224",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151724928"
           }
@@ -34188,16 +34188,16 @@
     {
       "name": "Source/frontend.c",
       "measures": {
-        "fuzzy_match_percent": 99.9941,
+        "fuzzy_match_percent": 99.9949,
         "total_code": "8628",
-        "matched_code": "3560",
-        "matched_code_percent": 41.261,
+        "matched_code": "4264",
+        "matched_code_percent": 49.4205,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 21,
-        "matched_functions": 14,
-        "matched_functions_percent": 66.6667,
+        "matched_functions": 15,
+        "matched_functions_percent": 71.4286,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -34345,7 +34345,7 @@
         {
           "name": "Frontend_DrawSetupResultPanels",
           "size": "704",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151850448"
           }
@@ -36344,16 +36344,16 @@
     {
       "name": "Source/Ui/Tsmos/Smp/smp_flicker.c",
       "measures": {
-        "fuzzy_match_percent": 99.9983,
+        "fuzzy_match_percent": 99.9999,
         "total_code": "1356",
-        "matched_code": "1128",
-        "matched_code_percent": 83.1858,
+        "matched_code": "1344",
+        "matched_code_percent": 99.115,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 11,
-        "matched_functions": 8,
-        "matched_functions_percent": 72.7273,
+        "matched_functions": 10,
+        "matched_functions_percent": 90.9091,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -36389,7 +36389,7 @@
         {
           "name": "SmpFlicker_CreateFlickerWidget",
           "size": "196",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151784148"
           }
@@ -36405,7 +36405,7 @@
         {
           "name": "SmpFlicker_RestoreFlickerValue",
           "size": "20",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151784356"
           }
@@ -37542,16 +37542,16 @@
     {
       "name": "Source/Frontend/join.c",
       "measures": {
-        "fuzzy_match_percent": 99.9964,
+        "fuzzy_match_percent": 99.9967,
         "total_code": "4584",
-        "matched_code": "2912",
-        "matched_code_percent": 63.5253,
+        "matched_code": "3052",
+        "matched_code_percent": 66.5794,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 21,
-        "matched_functions": 16,
-        "matched_functions_percent": 76.1905,
+        "matched_functions": 17,
+        "matched_functions_percent": 80.9524,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -37627,7 +37627,7 @@
         {
           "name": "Join_CountOpenPlayerSlots",
           "size": "140",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151803700"
           }
@@ -37740,28 +37740,28 @@
     {
       "name": "Source/Menu/character.c",
       "measures": {
-        "fuzzy_match_percent": 99.9955,
+        "fuzzy_match_percent": 100.0,
         "total_code": "2592",
-        "matched_code": "1416",
-        "matched_code_percent": 54.6296,
+        "matched_code": "2592",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 2,
-        "matched_functions": 1,
-        "matched_functions_percent": 50.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 2,
+        "matched_functions_percent": 100.0,
+        "complete_code": "2592",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "Character_CreateSelectionMenuUs",
           "size": "1176",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151805600"
           }
@@ -37776,7 +37776,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Source/Menu/character.c",
         "progress_categories": [
           "game"
@@ -37786,22 +37786,22 @@
     {
       "name": "Source/Menu/character_unlocks.c",
       "measures": {
-        "fuzzy_match_percent": 99.9985,
+        "fuzzy_match_percent": 100.0,
         "total_code": "3776",
-        "matched_code": "3208",
-        "matched_code_percent": 84.9576,
+        "matched_code": "3776",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 8,
-        "matched_functions": 7,
-        "matched_functions_percent": 87.5,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 8,
+        "matched_functions_percent": 100.0,
+        "complete_code": "3776",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
@@ -37847,7 +37847,7 @@
         {
           "name": "Menu_ApplySlotValueGfx",
           "size": "568",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151810696"
           }
@@ -37870,7 +37870,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Source/Menu/character_unlocks.c",
         "progress_categories": [
           "game"
@@ -38172,22 +38172,22 @@
     {
       "name": "Source/Menu/choice.c",
       "measures": {
-        "fuzzy_match_percent": 99.9975,
+        "fuzzy_match_percent": 100.0,
         "total_code": "1324",
-        "matched_code": "988",
-        "matched_code_percent": 74.6224,
+        "matched_code": "1324",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 10,
-        "matched_functions": 9,
-        "matched_functions_percent": 90.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 10,
+        "matched_functions_percent": 100.0,
+        "complete_code": "1324",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
@@ -38257,7 +38257,7 @@
         {
           "name": "Menu_AdvanceFadeMeter",
           "size": "336",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151816908"
           }
@@ -38272,7 +38272,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Source/Menu/choice.c",
         "progress_categories": [
           "game"
@@ -38642,16 +38642,16 @@
     {
       "name": "Source/Frontend/menu_choice.c",
       "measures": {
-        "fuzzy_match_percent": 99.9921,
+        "fuzzy_match_percent": 99.9973,
         "total_code": "2456",
-        "matched_code": "504",
-        "matched_code_percent": 20.5212,
+        "matched_code": "1792",
+        "matched_code_percent": 72.9642,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 7,
-        "matched_functions": 4,
-        "matched_functions_percent": 57.1429,
+        "matched_functions": 5,
+        "matched_functions_percent": 71.4286,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -38663,7 +38663,7 @@
         {
           "name": "Frontend_InitPlayModeMenu",
           "size": "1288",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151824416"
           }
@@ -38766,35 +38766,35 @@
     {
       "name": "Source/Frontend/stats.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "192",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "192",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "192",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "Frontend_AccumulatePlayerStatistics",
           "size": "192",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151828848"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Source/Frontend/stats.c",
         "progress_categories": [
           "game"
@@ -38866,16 +38866,16 @@
     {
       "name": "Source/achieve.c",
       "measures": {
-        "fuzzy_match_percent": 99.9945,
+        "fuzzy_match_percent": 99.9955,
         "total_code": "2816",
-        "matched_code": "1260",
-        "matched_code_percent": 44.7443,
+        "matched_code": "1548",
+        "matched_code_percent": 54.9716,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 8,
-        "matched_functions": 4,
-        "matched_functions_percent": 50.0,
+        "matched_functions": 5,
+        "matched_functions_percent": 62.5,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -38927,7 +38927,7 @@
         {
           "name": "Achieve_AwardAllMilestoneAchievement",
           "size": "288",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151833796"
           }
@@ -39014,16 +39014,16 @@
     {
       "name": "Source/Frontend/results.c",
       "measures": {
-        "fuzzy_match_percent": 99.9954,
+        "fuzzy_match_percent": 99.9967,
         "total_code": "12008",
-        "matched_code": "6540",
-        "matched_code_percent": 54.4637,
+        "matched_code": "8084",
+        "matched_code_percent": 67.3218,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 38,
-        "matched_functions": 27,
-        "matched_functions_percent": 71.0526,
+        "matched_functions": 29,
+        "matched_functions_percent": 76.3158,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -39035,7 +39035,7 @@
         {
           "name": "Results_CreateResultsOptionsScreen",
           "size": "1144",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151834864"
           }
@@ -39043,7 +39043,7 @@
         {
           "name": "Results_ShowResultsPlayerModels",
           "size": "400",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151836008"
           }
@@ -39536,16 +39536,16 @@
     {
       "name": "Source/Ui/Tsmos/Screens/scenariosetupscreen.c",
       "measures": {
-        "fuzzy_match_percent": 99.9956,
+        "fuzzy_match_percent": 99.9976,
         "total_code": "11520",
-        "matched_code": "6464",
-        "matched_code_percent": 56.1111,
+        "matched_code": "8700",
+        "matched_code_percent": 75.5208,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 34,
-        "matched_functions": 29,
-        "matched_functions_percent": 85.2941,
+        "matched_functions": 31,
+        "matched_functions_percent": 91.1765,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -39581,7 +39581,7 @@
         {
           "name": "ScenarioSetup_StartSelectedScenario",
           "size": "520",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151853232"
           }
@@ -39797,7 +39797,7 @@
         {
           "name": "ScenarioSetup_FillResultRows",
           "size": "1716",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151858680"
           }
@@ -39838,16 +39838,16 @@
     {
       "name": "Source/Ui/Tsmos/Screens/match_reason.c",
       "measures": {
-        "fuzzy_match_percent": 99.9938,
+        "fuzzy_match_percent": 99.9971,
         "total_code": "2008",
-        "matched_code": "772",
-        "matched_code_percent": 38.4462,
+        "matched_code": "1420",
+        "matched_code_percent": 70.7171,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 12,
-        "matched_functions": 7,
-        "matched_functions_percent": 58.3333,
+        "matched_functions": 10,
+        "matched_functions_percent": 83.3333,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -39891,7 +39891,7 @@
         {
           "name": "Frontend_AwardResultAchievements",
           "size": "176",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151863032"
           }
@@ -39899,7 +39899,7 @@
         {
           "name": "Frontend_AwardResultMilestones",
           "size": "196",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151863208"
           }
@@ -39915,7 +39915,7 @@
         {
           "name": "Frontend_ShowResultRankBadge",
           "size": "276",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151863524"
           }
@@ -39964,22 +39964,22 @@
     {
       "name": "Source/Frontend/playercount.c",
       "measures": {
-        "fuzzy_match_percent": 99.9984,
+        "fuzzy_match_percent": 100.0,
         "total_code": "1200",
-        "matched_code": "1008",
-        "matched_code_percent": 84.0,
+        "matched_code": "1200",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 8,
-        "matched_functions": 7,
-        "matched_functions_percent": 87.5,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 8,
+        "matched_functions_percent": 100.0,
+        "complete_code": "1200",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
@@ -40009,7 +40009,7 @@
         {
           "name": "Frontend_ConfirmPlayerCount",
           "size": "192",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151865828"
           }
@@ -40048,7 +40048,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Source/Frontend/playercount.c",
         "progress_categories": [
           "game"
@@ -40302,16 +40302,16 @@
     {
       "name": "Source/Ui/Tsmos/Screens/pakinterfacescreen.c",
       "measures": {
-        "fuzzy_match_percent": 99.9988,
+        "fuzzy_match_percent": 99.9992,
         "total_code": "23240",
-        "matched_code": "20380",
-        "matched_code_percent": 87.6936,
+        "matched_code": "21440",
+        "matched_code_percent": 92.2547,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 47,
-        "matched_functions": 41,
-        "matched_functions_percent": 87.234,
+        "matched_functions": 43,
+        "matched_functions_percent": 91.4894,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -40379,7 +40379,7 @@
         {
           "name": "PAKInterface_UpdatePlayerPanelAnimations",
           "size": "632",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151888244"
           }
@@ -40691,7 +40691,7 @@
         {
           "name": "Items_SelectToggleRowTextGerman",
           "size": "428",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151931184"
           }
@@ -41220,28 +41220,28 @@
     {
       "name": "Source/Menu/unlocklist.c",
       "measures": {
-        "fuzzy_match_percent": 99.9971,
+        "fuzzy_match_percent": 100.0,
         "total_code": "1280",
-        "matched_code": "908",
-        "matched_code_percent": 70.9375,
+        "matched_code": "1280",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 10,
-        "matched_functions": 8,
-        "matched_functions_percent": 80.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 10,
+        "matched_functions_percent": 100.0,
+        "complete_code": "1280",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "Menu_CreateUnlockGatedListScreen",
           "size": "212",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151904496"
           }
@@ -41297,7 +41297,7 @@
         {
           "name": "Menu_CreateTitleButtonScreen",
           "size": "160",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151905528"
           }
@@ -41320,7 +41320,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Source/Menu/unlocklist.c",
         "progress_categories": [
           "game"
@@ -41924,28 +41924,28 @@
     {
       "name": "Source/Frontend/player.c",
       "measures": {
-        "fuzzy_match_percent": 99.9942,
+        "fuzzy_match_percent": 100.0,
         "total_code": "3184",
-        "matched_code": "1352",
-        "matched_code_percent": 42.4623,
+        "matched_code": "3184",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 4,
-        "matched_functions": 2,
-        "matched_functions_percent": 50.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 4,
+        "matched_functions_percent": 100.0,
+        "complete_code": "3184",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "Player_CreateFourPlayerResults",
           "size": "1120",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151915696"
           }
@@ -41953,7 +41953,7 @@
         {
           "name": "Player_StartFourPlayerResults",
           "size": "712",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151916816"
           }
@@ -41976,7 +41976,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Source/Frontend/player.c",
         "progress_categories": [
           "game"
@@ -41986,22 +41986,22 @@
     {
       "name": "Source/Frontend/equip.c",
       "measures": {
-        "fuzzy_match_percent": 99.9982,
+        "fuzzy_match_percent": 100.0,
         "total_code": "3628",
-        "matched_code": "2984",
-        "matched_code_percent": 82.2492,
+        "matched_code": "3628",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 7,
-        "matched_functions": 5,
-        "matched_functions_percent": 71.4286,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 7,
+        "matched_functions_percent": 100.0,
+        "complete_code": "3628",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
@@ -42047,7 +42047,7 @@
         {
           "name": "Equip_LoadEquipmentSelections",
           "size": "364",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151921864"
           }
@@ -42055,14 +42055,14 @@
         {
           "name": "Equip_ApplySelectedPlayerLoadouts",
           "size": "280",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151922228"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Source/Frontend/equip.c",
         "progress_categories": [
           "game"
@@ -42072,28 +42072,28 @@
     {
       "name": "Source/Frontend/menu_image.c",
       "measures": {
-        "fuzzy_match_percent": 99.9979,
+        "fuzzy_match_percent": 100.0,
         "total_code": "2212",
-        "matched_code": "1752",
-        "matched_code_percent": 79.2043,
+        "matched_code": "2212",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 12,
-        "matched_functions": 10,
-        "matched_functions_percent": 83.3333,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 12,
+        "matched_functions_percent": 100.0,
+        "complete_code": "2212",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "Frontend_ResetEquipmentFromCharacter",
           "size": "184",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151922508"
           }
@@ -42109,7 +42109,7 @@
         {
           "name": "Frontend_SelectEquipmentColumn",
           "size": "276",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151922748"
           }
@@ -42188,7 +42188,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Source/Frontend/menu_image.c",
         "progress_categories": [
           "game"
@@ -42330,16 +42330,16 @@
     {
       "name": "Source/Menu/encoded.c",
       "measures": {
-        "fuzzy_match_percent": 99.9976,
+        "fuzzy_match_percent": 99.9969,
         "total_code": "2992",
-        "matched_code": "2272",
-        "matched_code_percent": 75.9358,
+        "matched_code": "2056",
+        "matched_code_percent": 68.7166,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 13,
-        "matched_functions": 11,
-        "matched_functions_percent": 84.6154,
+        "matched_functions": 10,
+        "matched_functions_percent": 76.9231,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -42383,7 +42383,7 @@
         {
           "name": "Encoded_UpdateTextEntryCursor",
           "size": "216",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151927056"
           }
@@ -42464,22 +42464,22 @@
     {
       "name": "Source/Menu/option.c",
       "measures": {
-        "fuzzy_match_percent": 99.9932,
+        "fuzzy_match_percent": 100.0,
         "total_code": "348",
-        "matched_code": "112",
-        "matched_code_percent": 32.1839,
+        "matched_code": "348",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 3,
-        "matched_functions": 2,
-        "matched_functions_percent": 66.6667,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 3,
+        "matched_functions_percent": 100.0,
+        "complete_code": "348",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
@@ -42501,14 +42501,14 @@
         {
           "name": "Menu_SetSelectedLevelLabel",
           "size": "236",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151928528"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Source/Menu/option.c",
         "progress_categories": [
           "game"
@@ -42518,28 +42518,28 @@
     {
       "name": "Source/Menu/Items/option.c",
       "measures": {
-        "fuzzy_match_percent": 99.999,
+        "fuzzy_match_percent": 100.0,
         "total_code": "2148",
-        "matched_code": "1932",
-        "matched_code_percent": 89.9441,
+        "matched_code": "2148",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 31,
-        "matched_functions": 29,
-        "matched_functions_percent": 93.5484,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 31,
+        "matched_functions_percent": 100.0,
+        "complete_code": "2148",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "Option_UpdateOptionInvincibilityItem",
           "size": "108",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151928920"
           }
@@ -42555,7 +42555,7 @@
         {
           "name": "Option_UpdateOptionInfiniteLivesItem",
           "size": "108",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151929056"
           }
@@ -42786,7 +42786,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Source/Menu/Items/option.c",
         "progress_categories": [
           "game"
@@ -42842,16 +42842,16 @@
     {
       "name": "Source/Ovlgame/confirming.c",
       "measures": {
-        "fuzzy_match_percent": 99.9955,
+        "fuzzy_match_percent": 99.9939,
         "total_code": "376",
-        "matched_code": "208",
-        "matched_code_percent": 55.3191,
+        "matched_code": "148",
+        "matched_code_percent": 39.3617,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 3,
-        "matched_functions": 2,
-        "matched_functions_percent": 66.6667,
+        "matched_functions": 1,
+        "matched_functions_percent": 33.3333,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -42871,7 +42871,7 @@
         {
           "name": "Confirming_SetMenuControllerPakEnabled",
           "size": "60",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151931780"
           }
@@ -42896,16 +42896,16 @@
     {
       "name": "Source/Menu/Misc/playerstate.c",
       "measures": {
-        "fuzzy_match_percent": 99.9957,
+        "fuzzy_match_percent": 99.9921,
         "total_code": "2388",
-        "matched_code": "1356",
-        "matched_code_percent": 56.7839,
+        "matched_code": "504",
+        "matched_code_percent": 21.1055,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 30,
-        "matched_functions": 20,
-        "matched_functions_percent": 66.6667,
+        "matched_functions": 13,
+        "matched_functions_percent": 43.3333,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -42989,7 +42989,7 @@
         {
           "name": "CMenuProfile_ResetPlayerControllerProfile",
           "size": "92",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151932548"
           }
@@ -43013,7 +43013,7 @@
         {
           "name": "CMenuProfile_FormatProfileQuantityLabel",
           "size": "244",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151932772"
           }
@@ -43037,7 +43037,7 @@
         {
           "name": "CMenuProfile_BindSelectedDebugField",
           "size": "36",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151933136"
           }
@@ -43053,7 +43053,7 @@
         {
           "name": "CMenuProfile_UpdateProfileModeLabel",
           "size": "76",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151933216"
           }
@@ -43069,7 +43069,7 @@
         {
           "name": "CMenuProfile_EnableControllerPakAndClearState",
           "size": "44",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151933328"
           }
@@ -43085,7 +43085,7 @@
         {
           "name": "CMenuProfile_OpenTimedPlayerDialog",
           "size": "96",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151933428"
           }
@@ -43141,7 +43141,7 @@
         {
           "name": "CMenuProfile_AdjustGameSpeedFactor",
           "size": "264",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151933980"
           }
@@ -43166,16 +43166,16 @@
     {
       "name": "Source/Multi/initial.c",
       "measures": {
-        "fuzzy_match_percent": 99.9956,
+        "fuzzy_match_percent": 99.9929,
         "total_code": "1396",
-        "matched_code": "776",
-        "matched_code_percent": 55.5874,
+        "matched_code": "400",
+        "matched_code_percent": 28.6533,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 17,
-        "matched_functions": 13,
-        "matched_functions_percent": 76.4706,
+        "matched_functions": 8,
+        "matched_functions_percent": 47.0588,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -43203,7 +43203,7 @@
         {
           "name": "Initial_ProbeMenuControllerPak",
           "size": "52",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151934656"
           }
@@ -43211,7 +43211,7 @@
         {
           "name": "Initial_EnableMenuControllerPak",
           "size": "44",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151934708"
           }
@@ -43219,7 +43219,7 @@
         {
           "name": "Initial_OpenDialogWithControllerPak",
           "size": "88",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151934752"
           }
@@ -43227,7 +43227,7 @@
         {
           "name": "Initial_OpenDialogAfterTimerReset",
           "size": "76",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151934840"
           }
@@ -43251,7 +43251,7 @@
         {
           "name": "Initial_UpdateMultiplayerAvailability",
           "size": "116",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151935208"
           }
@@ -43486,16 +43486,16 @@
     {
       "name": "Source/Menu/pak.c",
       "measures": {
-        "fuzzy_match_percent": 99.991,
+        "fuzzy_match_percent": 99.9908,
         "total_code": "14740",
-        "matched_code": "1468",
-        "matched_code_percent": 9.9593,
+        "matched_code": "1156",
+        "matched_code_percent": 7.8426,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 44,
-        "matched_functions": 15,
-        "matched_functions_percent": 34.0909,
+        "matched_functions": 14,
+        "matched_functions_percent": 31.8182,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -43587,7 +43587,7 @@
         {
           "name": "Menu_CreateMenuFromParameters",
           "size": "312",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151948320"
           }
@@ -43868,16 +43868,16 @@
     {
       "name": "Source/Menu/items.c",
       "measures": {
-        "fuzzy_match_percent": 99.9925,
+        "fuzzy_match_percent": 99.9903,
         "total_code": "1272",
-        "matched_code": "324",
-        "matched_code_percent": 25.4717,
+        "matched_code": "36",
+        "matched_code_percent": 2.8302,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 7,
-        "matched_functions": 2,
-        "matched_functions_percent": 28.5714,
+        "matched_functions": 1,
+        "matched_functions_percent": 14.2857,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -43929,7 +43929,7 @@
         {
           "name": "Items_CreateMenu",
           "size": "288",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151953308"
           }
@@ -44000,16 +44000,16 @@
     {
       "name": "Source/Menu/Items/player.c",
       "measures": {
-        "fuzzy_match_percent": 99.9941,
+        "fuzzy_match_percent": 99.9909,
         "total_code": "2696",
-        "matched_code": "1092",
-        "matched_code_percent": 40.5045,
+        "matched_code": "240",
+        "matched_code_percent": 8.9021,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 25,
-        "matched_functions": 16,
-        "matched_functions_percent": 64.0,
+        "matched_functions": 10,
+        "matched_functions_percent": 40.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -44101,7 +44101,7 @@
         {
           "name": "Player_SetNestedItemFlag",
           "size": "24",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151954536"
           }
@@ -44109,7 +44109,7 @@
         {
           "name": "Player_RespawnItemPlayer",
           "size": "36",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151954560"
           }
@@ -44125,7 +44125,7 @@
         {
           "name": "Player_ResumePlayerFromMenu",
           "size": "120",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151954868"
           }
@@ -44197,7 +44197,7 @@
         {
           "name": "Player_ConfigurePlayerMenuFlags",
           "size": "192",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151955844"
           }
@@ -44205,7 +44205,7 @@
         {
           "name": "Player_ConfigureAndProbeControllerPak",
           "size": "252",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151956036"
           }
@@ -44213,7 +44213,7 @@
         {
           "name": "Player_ConfigureControllerPakMenu",
           "size": "228",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151956288"
           }
@@ -44230,16 +44230,16 @@
     {
       "name": "Source/Menu/Items/game.c",
       "measures": {
-        "fuzzy_match_percent": 99.9991,
+        "fuzzy_match_percent": 99.9945,
         "total_code": "3728",
-        "matched_code": "3392",
-        "matched_code_percent": 90.9871,
+        "matched_code": "1692",
+        "matched_code_percent": 45.3863,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 29,
-        "matched_functions": 27,
-        "matched_functions_percent": 93.1034,
+        "matched_functions": 13,
+        "matched_functions_percent": 44.8276,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -44251,7 +44251,7 @@
         {
           "name": "Items_ResetGameOptions",
           "size": "468",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151956528"
           }
@@ -44259,7 +44259,7 @@
         {
           "name": "Items_ResetPlayerSettings",
           "size": "92",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151956996"
           }
@@ -44267,7 +44267,7 @@
         {
           "name": "Items_SetDefaultPlayerName",
           "size": "244",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151957088"
           }
@@ -44283,7 +44283,7 @@
         {
           "name": "Items_GetPlayerSettingsText",
           "size": "40",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151957348"
           }
@@ -44307,7 +44307,7 @@
         {
           "name": "Items_AdjustPlayerOptionControlType",
           "size": "100",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151957808"
           }
@@ -44315,7 +44315,7 @@
         {
           "name": "Items_SelectPlayerOptionControlTypeText",
           "size": "100",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151957908"
           }
@@ -44323,7 +44323,7 @@
         {
           "name": "Items_AdjustPlayerOptionControlSide",
           "size": "100",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151958008"
           }
@@ -44331,7 +44331,7 @@
         {
           "name": "Items_SelectPlayerOptionControlSideText",
           "size": "92",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151958108"
           }
@@ -44339,7 +44339,7 @@
         {
           "name": "Items_AdjustPlayerOptionLookSpring",
           "size": "100",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151958200"
           }
@@ -44347,7 +44347,7 @@
         {
           "name": "Items_SelectPlayerOptionLookSpringText",
           "size": "100",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151958300"
           }
@@ -44355,7 +44355,7 @@
         {
           "name": "Items_AdjustPlayerOptionAutoAim",
           "size": "100",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151958400"
           }
@@ -44363,7 +44363,7 @@
         {
           "name": "Items_SelectPlayerOptionAutoAimText",
           "size": "100",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151958500"
           }
@@ -44419,7 +44419,7 @@
         {
           "name": "Items_AdjustPlayerOptionStickHorizontal",
           "size": "100",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151959288"
           }
@@ -44427,7 +44427,7 @@
         {
           "name": "Items_FormatPlayerOptionStickHorizontalStep",
           "size": "204",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151959388"
           }
@@ -44435,7 +44435,7 @@
         {
           "name": "Items_AdjustPlayerOptionStickVertical",
           "size": "100",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151959592"
           }
@@ -44443,7 +44443,7 @@
         {
           "name": "Items_FormatPlayerOptionStickVerticalStep",
           "size": "204",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151959692"
           }
@@ -44451,7 +44451,7 @@
         {
           "name": "Items_SelectQuickWeaponSelectText",
           "size": "76",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151959896"
           }
@@ -44459,7 +44459,7 @@
         {
           "name": "Items_ToggleQuickWeaponSelect",
           "size": "52",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151959972"
           }
@@ -44538,16 +44538,16 @@
     {
       "name": "Source/Engine/volume.c",
       "measures": {
-        "fuzzy_match_percent": 99.9999,
+        "fuzzy_match_percent": 99.9991,
         "total_code": "2212",
-        "matched_code": "2184",
-        "matched_code_percent": 98.7342,
+        "matched_code": "2020",
+        "matched_code_percent": 91.3201,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 24,
-        "matched_functions": 23,
-        "matched_functions_percent": 95.8333,
+        "matched_functions": 22,
+        "matched_functions_percent": 91.6667,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -44687,7 +44687,7 @@
         {
           "name": "Pak_SelectMusicPreview",
           "size": "164",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151961952"
           }
@@ -44760,16 +44760,16 @@
     {
       "name": "Source/Multi/setup.c",
       "measures": {
-        "fuzzy_match_percent": 99.9989,
+        "fuzzy_match_percent": 99.9915,
         "total_code": "2124",
-        "matched_code": "1884",
-        "matched_code_percent": 88.7006,
+        "matched_code": "324",
+        "matched_code_percent": 15.2542,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 8,
-        "matched_functions": 7,
-        "matched_functions_percent": 87.5,
+        "matched_functions": 3,
+        "matched_functions_percent": 37.5,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -44781,7 +44781,7 @@
         {
           "name": "Setup_SetupNameSpinner",
           "size": "644",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151962704"
           }
@@ -44789,7 +44789,7 @@
         {
           "name": "Setup_UpdateNameCursor",
           "size": "336",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151963348"
           }
@@ -44813,7 +44813,7 @@
         {
           "name": "Setup_DrawNameCursor",
           "size": "428",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151963952"
           }
@@ -44821,7 +44821,7 @@
         {
           "name": "Setup_DeleteNameCharacter",
           "size": "152",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151964380"
           }
@@ -46111,20 +46111,20 @@
       "measures": {
         "fuzzy_match_percent": 99.995,
         "total_code": "1107572",
-        "matched_code": "556120",
-        "matched_code_percent": 50.2107,
+        "matched_code": "556148",
+        "matched_code_percent": 50.2133,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 4253,
-        "matched_functions": 2769,
-        "matched_functions_percent": 65.107,
-        "complete_code": "194108",
-        "complete_code_percent": 17.5255,
+        "matched_functions": 2756,
+        "matched_functions_percent": 64.8013,
+        "complete_code": "213628",
+        "complete_code_percent": 19.288,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 402,
-        "complete_units": 243
+        "complete_units": 253
       }
     }
   ]
