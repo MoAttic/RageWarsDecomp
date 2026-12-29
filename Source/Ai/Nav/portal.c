@@ -661,7 +661,7 @@ void Portal_LinkNavigationObjects(Shared_Arg0 *graph)
               }
 
               advance:
-              actorByteOffset += 744;
+              actorByteOffset += sizeof(LevelActor);
 
             }
             while ((++actorIndex) < ww->actorCapacity);

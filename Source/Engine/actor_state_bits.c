@@ -33,10 +33,10 @@ void Rumble_SetActorStateBit(Shared_World *world, LevelActor *actor, s32 enabled
         first = (u32)world->actors;
         index = -1;
         if ((u32) actor >= first) {
-            lastOffset = world->actorCapacity * 744;
-            lastOffset -= 744;
+            lastOffset = world->actorCapacity * sizeof(LevelActor);
+            lastOffset -= sizeof(LevelActor);
             if (first + lastOffset >= (u32) actor) {
-                index = ((u32) actor - first) / 744;
+                index = ((u32) actor - first) / sizeof(LevelActor);
             }
         }
     } else {
@@ -103,10 +103,10 @@ s32 Rumble_TestActorStateBit(Shared_World *worldState, void *actorPointer) {
         first = ((u32)worldState->actors);
         index = -1;
         if ((u32) actorPointer >= first) {
-            lastOffset = worldState->actorCapacity * 744;
-            lastOffset -= 744;
+            lastOffset = worldState->actorCapacity * sizeof(LevelActor);
+            lastOffset -= sizeof(LevelActor);
             if (first + lastOffset >= (u32) actorPointer) {
-                index = ((u32) actorPointer - first) / 744;
+                index = ((u32) actorPointer - first) / sizeof(LevelActor);
             }
         }
     } else {

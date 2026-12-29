@@ -3612,10 +3612,10 @@ void Scene_FindActorTriggerRange(Shared_World *world, LevelActor *levelActor, Tr
         first = (u32)(world)->actors;
         index = -1;
         if ((u32)levelActor >= first) {
-            lastOffset = ((Shared_World *)world)->actorCapacity * 744;
-            lastOffset -= 744;
+            lastOffset = ((Shared_World *)world)->actorCapacity * sizeof(LevelActor);
+            lastOffset -= sizeof(LevelActor);
             if (first + lastOffset >= (u32)levelActor) {
-                index = ((u32)levelActor - first) / 744;
+                index = ((u32)levelActor - first) / sizeof(LevelActor);
             }
         }
     } else {
@@ -4209,7 +4209,7 @@ void Scene_SetTypeThreeActorStateBits(Shared_World *world) {
                 Rumble_SetActorStateBit(world, entry, 1);
                 i += 1;
             }
-            offset += 744;
+            offset += sizeof(LevelActor);
         } while (i < count);
     }
 }
@@ -4241,7 +4241,7 @@ void Scene_ClearTypeThreeActorStateBits(Shared_World *world) {
                 Rumble_SetActorStateBit(world, entry, 0);
                 i += 1;
             }
-            offset += 744;
+            offset += sizeof(LevelActor);
         } while (i < count);
     }
 }
@@ -4694,7 +4694,7 @@ s32 Scene_GetLevelActorIndex(void *container, void *actorStorage) {
     base = scene->actors;
     if (actorStorage >= base &&
         (char *)actorStorage <= (char *)base + ((u32)scene->actorCapacity * sizeof(LevelActor) - sizeof(LevelActor))) {
-        return ((u32)actorStorage - (u32)base) / 744;
+        return ((u32)actorStorage - (u32)base) / sizeof(LevelActor);
     }
     return -1;
 }
