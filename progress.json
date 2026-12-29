@@ -13,9 +13,9 @@
     "total": 1111972
    },
    "data": {
-    "exact": 203847,
+    "exact": 272379,
     "fuzzy": 0,
-    "matched": 203847,
+    "matched": 272379,
     "total": 273120
    },
    "description": "First NTSC release (black cartridge).",
@@ -55,7 +55,7 @@
    "rom_size": 8388608,
    "sha256": "0433043aaba2649bdd1fe717c4020550ac663c0362527aa082490f5977a3e46b",
    "units": {
-    "total": 919,
+    "total": 965,
     "unmapped": 0
    },
    "version": "us"

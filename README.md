@@ -19,13 +19,13 @@ A matching decompilation of *Turok: Rage Wars* for the Nintendo 64.
 ## Progress
 
 <!-- progress -->
-<pre><code>all      [█████████████████▒░░]  87.37% (~93.94%)  36,648,150 of 41,943,040 bytes</code><br><code>us       [█████████████████▒░░]  87.77% (~94.34%)  7,363,028 of 8,388,608 bytes</code><br><code>us-rev1  [█████████████████▒▒░]  88.63% (~95.22%)  7,435,179 of 8,388,608 bytes</code><br><code>eu       [█████████████████▒░░]  85.83% (~92.39%)  7,200,025 of 8,388,608 bytes</code><br><code>eu-x     [█████████████████▒░░]  86.10% (~92.66%)  7,222,703 of 8,388,608 bytes</code><br><code>de       [█████████████████▒▒░]  88.53% (~95.08%)  7,427,215 of 8,388,608 bytes</code></pre>
+<pre><code>all      [█████████████████▒░░]  87.53% (~94.10%)  36,716,682 of 41,943,040 bytes</code><br><code>us       [█████████████████▒▒░]  88.59% (~95.16%)  7,431,560 of 8,388,608 bytes</code><br><code>us-rev1  [█████████████████▒▒░]  88.63% (~95.22%)  7,435,179 of 8,388,608 bytes</code><br><code>eu       [█████████████████▒░░]  85.83% (~92.39%)  7,200,025 of 8,388,608 bytes</code><br><code>eu-x     [█████████████████▒░░]  86.10% (~92.66%)  7,222,703 of 8,388,608 bytes</code><br><code>de       [█████████████████▒▒░]  88.53% (~95.08%)  7,427,215 of 8,388,608 bytes</code></pre>
 
 <a href="https://itsmo.me/attic/cake-unbake/nrw/"><img src="docs/Artifacts/overview-us-rev1.svg" width="720"></a>
 
 | us (NUS-NRWE-0, North America). First NTSC release (black cartridge). SHA256 `0433043aaba2649bdd1fe717c4020550ac663c0362527aa082490f5977a3e46b` |
 |---|
-| <pre><code>code      [██████████▒▒▒▒▒▒▒▒▒░]  50.01% (~99.60%)  556,148 of 1,111,972</code><br><code>data      [██████████████░░░░░░]  74.63%  203,847 of 273,120</code><br><code>functions [████████████▒▒▒▒▒▒▒▒]  64.80% (~100.00%)  2,756 of 4,253</code><br><code>blobs     [██████████████████░░]  94.27%  6,598,937 of 6,999,420</code></pre> |
+| <pre><code>code      [██████████▒▒▒▒▒▒▒▒▒░]  50.01% (~99.60%)  556,148 of 1,111,972</code><br><code>data      [███████████████████░]  99.72%  272,379 of 273,120</code><br><code>functions [████████████▒▒▒▒▒▒▒▒]  64.80% (~100.00%)  2,756 of 4,253</code><br><code>blobs     [██████████████████░░]  94.27%  6,598,937 of 6,999,420</code></pre> |
 
 | us-rev1 (NUS-NRWE-1, North America). Revised NTSC release (grey cartridge). SHA256 `5dfbae59e4a3860b740ccbb28f33aad624315e30bfca6d60abd62d12a89e0089` |
 |---|
