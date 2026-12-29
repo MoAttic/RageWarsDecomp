@@ -5718,36 +5718,14 @@ segments:
       - [0xDBC6C, data, game_data/g_huffmanLongZeroRuns]
       - [0xDCBE4, data, game_data/g_huffmanDeltaLongZeroRunNodes]
       - [0xDD430, data, game_data/g_huffmanSignedSmallNodes]
-  - name: rsp_alignment
-    type: bin
-    start: 0xDD834
-  - name: game_data_DD83C
-    type: code
-    start: 0xDD83C
-    vram: 0x800DCC3C
-    subsegments:
-      - [0xDD83C, data, game_data/fill_DD83C]
-  - name: rsp_boot
-    type: bin
-    start: 0xDD840
-  - name: rsp_graphics_f3dex2_code
-    type: bin
-    start: 0xDD910
-  - name: rsp_graphics_l3dex2_code
-    type: bin
-    start: 0xDECA0
-  - name: rsp_audio_code
-    type: bin
-    start: 0xDFE30
-  - name: rsp_graphics_f3dex2_data
-    type: bin
-    start: 0xE0C50
-  - name: rsp_graphics_l3dex2_data
-    type: bin
-    start: 0xE1070
-  - name: rsp_audio_data
-    type: bin
-    start: 0xE1460
+      - [0xDD834, data, game_data/fill_DD834]
+      - [0xDD840, data, game_data/g_rspBootTextImage]
+      - [0xDD910, data, game_data/g_graphicsMicrocodeText]
+      - [0xDECA0, data, game_data/g_alternateGraphicsMicrocodeText]
+      - [0xDFE30, data, game_data/g_audioMicrocodeText]
+      - [0xE0C50, data, game_data/g_graphicsMicrocodeData]
+      - [0xE1070, data, game_data/g_alternateGraphicsMicrocodeData]
+      - [0xE1460, data, game_data/g_audioMicrocodeData]
   - name: game_data_E1720
     type: code
     start: 0xE1720

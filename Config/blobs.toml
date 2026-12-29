@@ -10503,15 +10503,6 @@ stored_size = 1
 rom."us-rev1" = [[0x7a09af, 0x7a09b0]]
 evidence = [{ artifact = "blobs-boundary-proof.json", sha256 = "db8b0c22d7041ee8795869649fbb8aeea23fc85262a6d6ee5762c6616f1891cb", pointer = "/rows/265" }]
 
-[blob."fill.segment.us-rev1.rsp_alignment"]
-type = "fill"
-format = "segment-fill"
-codec = "none"
-state = "decoded"
-stored_size = 8
-rom."us-rev1" = [[0xdd834, 0xdd83c]]
-evidence = [{ artifact = "blobs-boundary-proof.json", sha256 = "db8b0c22d7041ee8795869649fbb8aeea23fc85262a6d6ee5762c6616f1891cb", pointer = "/rows/342" }]
-
 [blob."fill.texture-allocation.de.104"]
 type = "fill"
 format = "rnc-slack"

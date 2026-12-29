@@ -21,14 +21,14 @@ from tempfile import NamedTemporaryFile
 from typing import Any
 
 from .audio import Samples
-from .image import LiveTail, decode
+from .image import decode
 from .moved import Segments
 from .relink import Link
 from .spans import BlobError, Ledger, need, uncovered
 
 HEADER = 0x1000
-# Where the live data of the main data segment ends in each image. The recorded segment runs on into what earlier builds
-# left, or in us-rev1 stops before the RSP programs. A match with a leftover shows nothing, because both are leftovers.
+# Where the live data of the main data segment ends in each image. In every version but us-rev1 the recorded segment
+# runs on into what earlier builds left. A match with a leftover shows nothing, because both are leftovers.
 # The last live words are the `NAMES` addresses of the strings before them, and `live_end` checks them.
 MAIN_DATA = "game_data"
 LIVE_END = {"us": 0xE1A20, "us-rev1": 0xE7090, "eu": 0xF3760, "eu-x": 0xEE940, "de": 0xE2D70}
@@ -87,15 +87,6 @@ def data_segments(rom: bytes, version: dict[str, Any], functions: list[tuple[int
     return [(version["name"], rom[low:high]) for low, high in ranges]
 
 
-def live_tail(rom: bytes, version: dict[str, Any], data: list[tuple[str, bytes]]) -> LiveTail | None:
-    """The live data past the end of the recorded main data segment, or None. Only the other versions can show it."""
-    for segment in version["segment"]:
-        if segment["name"] == MAIN_DATA and live_end(rom, version, segment) > segment["end"]:
-            others = Segments([x for x in data if x[0] != version["name"]])
-            return LiveTail(segment["end"], live_end(rom, version, segment), others)
-    return None
-
-
 def read_dump(root: Path, version: dict[str, Any]) -> bytes:
     rom = (root / version["dump"]).read_bytes()
     need(hashlib.sha1(rom).hexdigest() == version["hash"], f"{version['name']}: the dump is not the one of record")
@@ -143,11 +134,11 @@ def main(argv: list[str]) -> int:
             name: function_ranges(root / "versions" / name / "symbols.tsv", version) for name, version in versions.items()
         }
         links = [Link(roms[name], functions[name]) for name in versions]
-        live = [x for name, version in versions.items() for x in data_segments(roms[name], version, functions[name])]
-        data = Segments(live)
+        data = Segments(
+            [x for name, version in versions.items() for x in data_segments(roms[name], version, functions[name])]
+        )
         for name, out in outs.items():
-            tail = live_tail(roms[name], versions[name], live)
-            ledger = decode(roms[name], owned_ranges(versions[name]), links, data, samples, tail)
+            ledger = decode(roms[name], owned_ranges(versions[name]), links, data, samples)
             write(out, ledger)
             print(summary(name, ledger))
     except (BlobError, OSError) as error:

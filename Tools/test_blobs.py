@@ -732,8 +732,8 @@ class MovedTest(unittest.TestCase):
         self.assertEqual(self.walk(live * 3, old * 2 + other), [(0, 104)])
 
 
-class LiveTailTest(unittest.TestCase):
-    """The live data that the recorded main data segment leaves out or runs past."""
+class LiveDataTest(unittest.TestCase):
+    """The live data of a version, where the recorded main data segment runs past it."""
 
     BASE = 0x800C0000
     END = 0x40
@@ -769,15 +769,6 @@ class LiveTailTest(unittest.TestCase):
         found = command.data_segments(rom, version, [(0, 0x38), (size, size + 0x20)])
         self.assertEqual(found, [("a", rom[0x40:size])])
         self.assertEqual(command.data_segments(rom, version, [(0, 0x44), (size, size + 0x20)]), [])
-
-    def test_only_other_versions_show_a_live_tail(self):
-        short = self.version("a", 0x10)
-        own = command.data_segments(self.rom, short, [])
-        self.assertEqual(command.live_tail(self.rom, short, own).others.names, [])
-        both = own + command.data_segments(self.rom, self.version("b", 0x48), [])
-        tail = command.live_tail(self.rom, short, both)
-        self.assertEqual((tail.start, tail.end, set(tail.others.names)), (0x10, self.END, {"b"}))
-        self.assertIsNone(command.live_tail(self.rom, self.version("b", 0x48), both))
 
 
 class PoolTest(unittest.TestCase):
@@ -867,19 +858,6 @@ class ImageTest(unittest.TestCase):
         rom = flip(make_image(), 0x1104 + 20)
         names = [s.name for s in image.decode(rom, self.OWNED, [], moved.Segments([]), audio.Samples()).spans]
         self.assertNotIn("stream.1104", names)
-
-    def test_a_live_tail_is_read_from_the_other_versions_and_not_as_a_leftover(self):
-        at = 0x1200
-        data = words_of(*MovedTest.CONSTANTS)
-        rom = make_image()
-        rom = rom[:at] + data + rom[at + len(data) :]
-        others = moved.Segments([("w", data)])
-        for tail, kind in ((None, "stale-data"), (image.LiveTail(at, at + len(data), others), "live-data")):
-            spans = image.decode(rom, self.OWNED, [], others, audio.Samples(), tail).spans
-            self.assertEqual([(s.start, s.end) for s in spans if s.kind == kind], [(at, at + len(data))])
-        empty = image.LiveTail(at, at + len(data), moved.Segments([]))
-        spans = image.decode(rom, self.OWNED, [], others, audio.Samples(), empty).spans
-        self.assertFalse([s for s in spans if at <= s.start < at + len(data)])
 
     def test_a_damaged_bank_stops_the_run(self):
         rom = make_image()

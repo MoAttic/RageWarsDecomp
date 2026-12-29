@@ -70881,6 +70881,28 @@ SECTIONS
         . = MAX(., 0x44F0);
         . = DEFINED(__align8_g_huffmanSignedSmallNodes) ? ALIGN(8) : .;
         Source/Engine/Audio/decoder.c.o(.data.g_huffmanSignedSmallNodes);
+        . = 0x48F4; BYTE(0x00); BYTE(0x00); BYTE(0x00); BYTE(0x00); BYTE(0x00); BYTE(0x00); BYTE(0x00); BYTE(0x00); BYTE(0x20); BYTE(0x0C); BYTE(0x10); BYTE(0x00);
+        . = MAX(., 0x4900);
+        . = DEFINED(__align8_g_rspBootTextImage) ? ALIGN(8) : .;
+        Source/Engine/Audio/decoder.c.o(.data.g_rspBootTextImage);
+        . = MAX(., 0x49D0);
+        . = DEFINED(__align8_g_graphicsMicrocodeText) ? ALIGN(8) : .;
+        Source/Engine/Audio/decoder.c.o(.data.g_graphicsMicrocodeText);
+        . = MAX(., 0x5D60);
+        . = DEFINED(__align8_g_alternateGraphicsMicrocodeText) ? ALIGN(8) : .;
+        Source/Engine/Audio/decoder.c.o(.data.g_alternateGraphicsMicrocodeText);
+        . = MAX(., 0x6EF0);
+        . = DEFINED(__align8_g_audioMicrocodeText) ? ALIGN(8) : .;
+        Source/Engine/Audio/decoder.c.o(.data.g_audioMicrocodeText);
+        . = MAX(., 0x7D10);
+        . = DEFINED(__align8_g_graphicsMicrocodeData) ? ALIGN(8) : .;
+        Source/Engine/Audio/decoder.c.o(.data.g_graphicsMicrocodeData);
+        . = MAX(., 0x8130);
+        . = DEFINED(__align8_g_alternateGraphicsMicrocodeData) ? ALIGN(8) : .;
+        Source/Engine/Audio/decoder.c.o(.data.g_alternateGraphicsMicrocodeData);
+        . = MAX(., 0x8520);
+        . = DEFINED(__align8_g_audioMicrocodeData) ? ALIGN(8) : .;
+        Source/Engine/Audio/decoder.c.o(.data.g_audioMicrocodeData);
     }
     .game_data_D8F40.bss (NOLOAD) :
     {
@@ -72283,33 +72305,6 @@ SECTIONS
         Source/Frontend/join.c.o(.bss .sbss COMMON);
     }
 #endif
-#if defined(VERSION_US_REV1)
-    .rsp_alignment 0x000DD834 : AT(0xDD834) SUBALIGN(1)
-    {
-        assets/rsp_alignment.bin.o(.data);
-    }
-#endif
-#if defined(VERSION_US_REV1)
-    .game_data_DD83C 0x800DCC3C : AT(0xDD83C) SUBALIGN(1)
-    {
-        . = 0x0; BYTE(0x20); BYTE(0x0C); BYTE(0x10); BYTE(0x00);
-    }
-    .game_data_DD83C.bss (NOLOAD) :
-    {
-    }
-#endif
-#if defined(VERSION_US_REV1)
-    .rsp_boot 0x000DD840 : AT(0xDD840) SUBALIGN(1)
-    {
-        assets/rsp_boot.bin.o(.data);
-    }
-#endif
-#if defined(VERSION_US_REV1)
-    .rsp_graphics_f3dex2_code 0x000DD910 : AT(0xDD910) SUBALIGN(1)
-    {
-        assets/rsp_graphics_f3dex2_code.bin.o(.data);
-    }
-#endif
 #if defined(VERSION_DE)
     .setup_preview_start 0x800DDA68 : AT(0xDE668) SUBALIGN(1)
     {
@@ -73169,12 +73164,6 @@ SECTIONS
         Source/Multi/Setup/multi_drawnamecursor.c.o(.bss .sbss COMMON);
     }
 #endif
-#if defined(VERSION_US_REV1)
-    .rsp_graphics_l3dex2_code 0x000DECA0 : AT(0xDECA0) SUBALIGN(1)
-    {
-        assets/rsp_graphics_l3dex2_code.bin.o(.data);
-    }
-#endif
 #if defined(VERSION_DE)
     .cinema_setplaybackflag 0x800DE7E8 : AT(0xDF3E8) SUBALIGN(1)
     {
@@ -73767,12 +73756,6 @@ SECTIONS
         Source/Data/overlay_code_image.c.o(.bss .sbss COMMON);
     }
 #endif
-#if defined(VERSION_US_REV1)
-    .rsp_audio_code 0x000DFE30 : AT(0xDFE30) SUBALIGN(1)
-    {
-        assets/rsp_audio_code.bin.o(.data);
-    }
-#endif
 #if defined(VERSION_DE)
     .smp_controller_state_and_event_words 0x800DF254 : AT(0xDFE54) SUBALIGN(1)
     {
@@ -73879,12 +73862,6 @@ SECTIONS
     {
         Source/Data/video_device_manager.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Weaponslot/linktables.c.o(.bss .sbss COMMON);
-    }
-#endif
-#if defined(VERSION_US_REV1)
-    .rsp_graphics_f3dex2_data 0x000E0C50 : AT(0xE0C50) SUBALIGN(1)
-    {
-        assets/rsp_graphics_f3dex2_data.bin.o(.data);
     }
 #endif
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -74060,18 +74037,6 @@ SECTIONS
         Source/Data/ammo.c.o(.bss .sbss COMMON);
         Source/linkdata.c.o(.bss .sbss COMMON);
         Sdk/Libsn/G_LIBSNDELAYITERATION.c.o(.bss .sbss COMMON);
-    }
-#endif
-#if defined(VERSION_US_REV1)
-    .rsp_graphics_l3dex2_data 0x000E1070 : AT(0xE1070) SUBALIGN(1)
-    {
-        assets/rsp_graphics_l3dex2_data.bin.o(.data);
-    }
-#endif
-#if defined(VERSION_US_REV1)
-    .rsp_audio_data 0x000E1460 : AT(0xE1460) SUBALIGN(1)
-    {
-        assets/rsp_audio_data.bin.o(.data);
     }
 #endif
 #if defined(VERSION_EU_X)

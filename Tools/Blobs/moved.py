@@ -8,8 +8,6 @@ give a pair, and one earlier link gives one live address one old address, so the
 A pair counts when two places give it, or when `AGREE` addresses moved by the same distance. The run is written back as
 the live words with the addresses of the table. Only the words that then equal the image count, and only in runs that
 hold `RUN` bytes and `DISTINCT` different words. A word that disagrees stays unread.
-
-The live data that a version has past the end of its recorded segment is read in the same way from the other versions.
 """
 
 from __future__ import annotations
@@ -153,7 +151,7 @@ def verified(rom: bytes, at: int, words: list[int | None]) -> Iterator[tuple[int
         stretch = []
 
 
-def walk_data(ledger: Ledger, low: int, high: int, segments: Segments, kind: str = "stale-data") -> None:
+def walk_data(ledger: Ledger, low: int, high: int, segments: Segments) -> None:
     """Credit the live data that lies at other addresses in the parts of [low, high) that nothing has read."""
     rom = ledger.rom
     runs = []
@@ -164,4 +162,4 @@ def walk_data(ledger: Ledger, low: int, high: int, segments: Segments, kind: str
     table = settle(rom, segments, runs)
     for run in runs:
         for at, again in verified(rom, run.at, write_run(segments, run, table)):
-            ledger.credit(at, again, f"{kind.replace('-', '.')}.{at:x}", kind)
+            ledger.credit(at, again, f"stale.data.{at:x}", "stale-data")

@@ -2280,11 +2280,11 @@ provenance = "unattributed"
 
 [[fill]]
 object = "0"
-section = ".game_data_DD83C"
-rom = 0xDD83C
-address = 0x800DCC3C
-size = 4
-bytes = "200c1000"
+section = ".game_data_D8F40"
+rom = 0xDD834
+address = 0x800DCC34
+size = 12
+bytes = "0000000000000000200c1000"
 provenance = "unattributed"
 
 [[fill]]

@@ -83,7 +83,7 @@ vram = 0x80200400
 [[version.segment]]
 name = "game_data"
 rom = 0xc76b0
-end = 0xdd834
+end = 0xe7090
 vram = 0x800c6ab0
 code = false
 
