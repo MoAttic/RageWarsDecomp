@@ -62,7 +62,12 @@ jobs:
       - name: Install the framework
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install git+https://github.com/MoAttic/CakeUnbake@f604127837619ce89c91bab5186c4769c0532332
+          repo=git+https://github.com/MoAttic/CakeUnbake@78b8cc99b76143973a01122633c6534754a52146
+          "$RUNNER_TEMP/venv/bin/pip" install \
+            "cakeunbake @ $repo" \
+            "cakeunbake-n64 @ $repo#subdirectory=plugins/consoles/n64" \
+            "cakeunbake-c @ $repo#subdirectory=plugins/languages/c" \
+            "cakeunbake-asm @ $repo#subdirectory=plugins/languages/asm"
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
       - name: Check
         run: cakeunbake --project . check

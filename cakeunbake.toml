@@ -1,7 +1,8 @@
 [project]
 name = "RageWars"
 title = "Turok: Rage Wars"
-plugin = "n64"
+console = "n64"
+languages = ["c", "asm"]
 src = "Source"
 include = ["Include", "Leftover/Include", "Sdk/Include"]
 asm = "asm"
