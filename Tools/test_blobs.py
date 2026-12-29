@@ -597,6 +597,19 @@ class RelinkTest(unittest.TestCase):
         relink.walk_link(ledger, 0, len(ledger.rom), [link])
         self.assertEqual(total(ledger.spans), len(ledger.rom))
 
+    def test_a_function_cut_between_two_pages_is_written_back(self):
+        """A page ends inside the long function, and the next one starts inside it or with a function."""
+        link, live, at = self.cut_link()
+        old = self.cut_old(live)
+        end = at + 4 * relink.CUT
+        for following in (old[at + 28 :] + old[:at], old[:at]):
+            for shift, extra in ((0, 4 * relink.CUT), (4, 0)):
+                rom = b"\xff" * (relink.PAGE - end + shift) + old[:end] + following
+                ledger = Ledger(rom)
+                relink.walk_link(ledger, 0, len(rom), [link])
+                tail = len(following) - at if not shift else 0
+                self.assertEqual(total(ledger.spans), 2 * at + extra + tail)
+
     def test_a_cut_function_with_an_unknown_address_stays_unread(self):
         link, live, at = self.cut_link()
         old = self.cut_old(live)

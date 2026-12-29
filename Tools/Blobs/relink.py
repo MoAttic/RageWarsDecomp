@@ -11,7 +11,7 @@ is taken. A function counts only when the live function, written with the addres
 image. One that differs in an instruction or disagrees with the table stays unread.
 
 A later build can write over the end or the start of a function. The part that survives is read in the same way when it
-has `CUT` words or more, at the end or at the start of a range that nothing else read.
+has `CUT` words or more and the cut lies at an end of a range that nothing else read, or between two pages.
 
 A range can hold parts of several links, and an old link can be closer to another version of the game. So each version
 is tried, the one whose table writes back the most bytes is taken, and the rest of the range is read again, until no
@@ -33,6 +33,7 @@ from .spans import Ledger, uncovered
 
 KEY_WORDS = 6  # the opening words that find a candidate, and the shortest function they find
 CUT = 16  # the fewest words of a function that was written over in part
+PAGE = 0x1000  # old builds survive in pieces of whole pages
 MINIMUM = 4  # fewer functions than this do not show a link
 ALIGNMENT = 16  # the most bytes between two functions of a run
 JUMPS = (2, 3)
@@ -185,23 +186,26 @@ class Link:
 
     def candidates(self, rom: bytes, start: int, end: int) -> Found:
         """The live functions that each offset of [start, end) may hold, with their address pairs. One can be cut at the
-        end, and at the start when no function begins there."""
+        end or before the next page, and at the start or after a page boundary when no function begins there."""
         start = min(end, start + -start % 4)
         words = read_words(rom, start, end - (end - start) % 4)
         shapes = [shape(w) for w in words]
         out: Found = {}
         for at in range(len(words) - KEY_WORDS + 1):
-            tries = [
-                Part(live, 0, min(len(live.words), len(words) - at))
-                for live in self.by_shape.get(tuple(shapes[at : at + KEY_WORDS]), ())
-            ]
-            if at == 0 and not tries:
-                tries = list(self.tails(words))
-            for part in tries:
-                fits = part.whole or part.last - part.first >= CUT
-                addresses = pairs(part, words[at : at + part.last - part.first]) if fits else None
-                if addresses is not None:
-                    out.setdefault(start + 4 * at, []).append((part, addresses))
+            place = start + 4 * at
+            left = len(words) - at
+            page = min(left, (PAGE - place % PAGE) // 4)
+            lives = self.by_shape.get(tuple(shapes[at : at + KEY_WORDS]), ())
+            tries = [[Part(live, 0, min(len(live.words), size)) for size in (left, page)] for live in lives]
+            if not tries and (at == 0 or place % PAGE == 0):
+                tries = [[part] for part in self.tails(words[at:])]
+            for parts in tries:
+                for part in parts:
+                    fits = part.whole or part.last - part.first >= CUT
+                    addresses = pairs(part, words[at : at + part.last - part.first]) if fits else None
+                    if addresses is not None:
+                        out.setdefault(place, []).append((part, addresses))
+                        break
         return out
 
 
