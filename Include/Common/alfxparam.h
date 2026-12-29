@@ -2,7 +2,6 @@
 #define COMMON_ALFXPARAM_H
 #include "types.h"
 
-#include "Common/osthread_s.h"
 
 #if defined(VERSION_US_REV1)
 extern const unsigned char g_audioResamplerSourceText[];

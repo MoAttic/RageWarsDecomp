@@ -116,8 +116,6 @@ struct Matrix {
 struct Shared_Quad;
 typedef struct Shared_Quad Shared_Quad;
 
-struct Shared_Model;
-
 struct Shared_Shadow;
 
 struct Shared_Slot;
@@ -200,7 +198,6 @@ struct Character {
 };
 typedef struct Character Character;
 struct Shared_Hud;
-struct Shared_Model;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct TeamInfo;

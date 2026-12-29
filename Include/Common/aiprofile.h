@@ -91,7 +91,6 @@ typedef struct PlayerHudEffect {
     s32 count;
 } PlayerHudEffect;
 
-
 struct CDLight_t;
 /**
  * Resource load bookkeeping.
@@ -738,26 +737,14 @@ struct Player {
     struct Player *next; /* +0x16E0: g_transientPlayerList link */
 };
 
-
-
 typedef struct Player Player;
 
 extern struct Player *g_playerSequenceActor;
 
-
-
 #include "Common/screenmessagesubstitution.h"
-
-
-
-
 
 struct CollisionQuery;
 typedef struct CollisionQuery CollisionQuery;
-
-
-
-
 
 /**
  * Camera text message node.
@@ -799,38 +786,17 @@ typedef struct CCameraText_t {
     f32 m_YScale;
 } CCameraText_t;
 
-
-
-
 struct Character;
 struct Profile;
 struct Shared_Hud;
-struct Shared_Model;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct TeamInfo;
 struct GameplayCamera;
 
-
 extern int g_fragTagModelId;
 
-
 typedef struct CCameraText_t CCameraText;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 struct AnimationEventHeader;
 /**
@@ -844,18 +810,7 @@ struct AnimationEventHeader {
     s32 eventCount; /* 0x4 */
 };
 
-
-
-
-
-
-
-
 extern int g_characterModelIds[];
-
-
-
-
 
 struct CollisionQuery;
 /**
@@ -866,6 +821,5 @@ struct CollisionQuery {
     /** Seven query words. @behavior Copies MUST move all of them. */
     s32 w[7];
 };
-
 
 #endif

@@ -15,37 +15,15 @@ struct ALSynthalSndpNew {
     struct ALPlayer_s14 *head;
 };
 
-struct ALSndPlayeralSndpNew;
 struct ALSynthalSndpNew;
-/**
- * @behavior Holds a sound player with its player node, event queue, next event, synthesizer driver, sound state table and timing counters.
- */
-struct ALSndPlayeralSndpNew {
-    ALPlayer_s14 node;
-    ALEventQueue evtq;
-    ALEvent nextEvent;
-    struct ALSynthalSndpNew *drvr;
-    s32 target;
-    void *sndState;
-    s32 maxSounds;
-    s32 frameTime;
-    s32 nextDelta;
-    s32 curTime;
-};
 
 struct ALGlobalsalSndpNew;
 typedef struct ALGlobalsalSndpNew ALGlobalsalSndpNew;
 
 extern int g_controllerInitialized;
 
-
-
 struct ALSoundState;
 typedef struct ALSoundState ALSoundState;
-
-struct ALSndPlayeralSndpNew;
-typedef struct ALSndPlayeralSndpNew ALSndPlayeralSndpNew;
-
 
 struct ALSynthalSndpNew;
 typedef struct ALSynthalSndpNew ALSynthalSndpNew;
@@ -91,7 +69,6 @@ struct ContPad {
     u8 error;
 };
 
-
 struct ALSoundState;
 /**
  * @behavior Tracks one playing sound with its voice, sound pointer, priority, pitch, state, volume, pan and effects mix.
@@ -106,7 +83,6 @@ struct ALSoundState {
     u8 pan;
     u8 fxMix;
 };
-
 
 struct ContPad;
 typedef struct ContPad ContPad;

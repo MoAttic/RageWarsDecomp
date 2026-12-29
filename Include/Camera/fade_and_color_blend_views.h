@@ -189,14 +189,4 @@ typedef union Rotation {
     u32 word[4];
 } Rotation;
 
-/**
- * Vector usable as floats or raw words.
- * @behavior Copies MAY use the words to avoid floating point moves.
- */
-typedef union TransformVector {
-    /** The vector. @behavior MUST alias the words. */
-    CVector3 value;
-    /** The same bits. @behavior MUST alias the floats. */
-    u32 word[3];
-} TransformVector;
 #endif

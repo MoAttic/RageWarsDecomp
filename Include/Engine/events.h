@@ -16,8 +16,6 @@ extern float k_eventEmitterAngleConstants;
 #include "Menu/Items/Scene/scene_registeractorinscenelists.h"
 typedef struct Spawn Spawn;
 
-
-
 /**
  * Effect id and scale pair.
  *
@@ -39,7 +37,6 @@ struct Shield {
     ModelBoneRecord node; /* model node found nearest to the hit */
 };
 typedef struct Shield Shield;
-
 
 struct Shield;
 struct LevelActor;
@@ -78,31 +75,17 @@ extern float k_damageSpecialScale;
 
 struct Player;
 
-
 struct Character;
-
-
-
-
-
-
-
 
 struct Profile;
 
 struct Record;
 
-
-
 struct Shared_Hud;
-
-struct Shared_Model;
-
 
 struct Shared_StateInfo;
 
 struct Shared_Voice;
-
 
 struct TeamInfo;
 
@@ -130,7 +113,6 @@ extern float k_weaponHitHeightScale;
 
 typedef struct Target Target;
 
-
 extern void Weapon_SpawnTargetPlayerFireEffect(void *aiTarget, s32 behaviorFlags, s32 effect);
 
 /**
@@ -144,8 +126,6 @@ struct TripleEventsFireWithinHeightRange {
     s32 z; /* z word of the position */
 };
 
-
-
 /**
  * Request to spawn an effect.
  *
@@ -156,7 +136,6 @@ struct Spawn {
     s32 kind; /* effect kind */
     f32 size; /* effect size */
 };
-
 
 /**
  * Damage packet passed by value to the area-hit callbacks.

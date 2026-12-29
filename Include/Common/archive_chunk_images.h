@@ -54,19 +54,6 @@ struct PoolFrontendReleaseActiveChunkImages {
 };
 extern struct PoolFrontendReleaseActiveChunkImages g_frontendResourceFontCount;
 
-struct Style;
-/**
- * @behavior Widget style. Holds horizontal and vertical scale factors and five style values.
- */
-struct Style {
-    /** Horizontal scale. @behavior Offsets drawn with the style MUST be multiplied by it. */
-    f32 scaleX;
-    /** Vertical scale. @behavior Offsets drawn with the style MUST be multiplied by it. */
-    f32 scaleY;
-    /** Style values. @behavior Draw code MUST receive them unchanged. */
-    s32 v[5];
-};
-
 struct UiWidget;
 /**
  * @behavior A widget as the resource loader and relocation code see it: links, id, type, transform and data words.
@@ -164,9 +151,6 @@ struct FileHeader {
 };
 
 struct Pair2C;
-
-struct Style;
-typedef struct Style Style;
 
 struct ArchiveImageReleasePool;
 typedef struct ArchiveImageReleasePool ArchiveImageReleasePool;

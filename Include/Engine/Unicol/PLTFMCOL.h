@@ -7,18 +7,6 @@
 #include "Common/runtime_declarations.h"
 #include "Anim/collision_ray.h"
 
-/**
- * Collision shape flags.
- *
- * @behavior Holds the flag word and an enabled byte.
- */
-struct Shape {
-    s32 flags;
-    s8 enabled;
-};
-typedef struct Shape Shape;
-
-
 struct ActorCPlatformCollisionPushActorFromBox;
 struct CollisionProbe;
 struct InputCPlatformCollisionLiftActorToSurface;
@@ -32,7 +20,6 @@ extern void CPlatformCollision_ApplyMovement(void *platformMotion, void *levelAc
 extern void CPlatformCollision_BuildWorldBounds(char *obj, CVector3 *corners, char *floor, s32 attachment);
 extern void CPlatformCollision_PushActorFromBox(struct ActorCPlatformCollisionPushActorFromBox *actor, struct PlatformCollisionEntryOwner *owner, struct RayCornerBounds *bounds, struct SurfaceHit *query, struct CollisionProbe *input);
 extern void CPlatformCollision_PushActorFromCylinder(struct ActorCPlatformCollisionPushActorFromBox *actor, struct PlatformCollisionEntryOwner *owner, struct RayCornerBounds *bounds, struct SurfaceHit *query, struct CollisionProbe *input);
-
 
 extern void CPlatformCollision_LiftActorToSurface(struct ActorCPlatformCollisionPushActorFromBox *actor, void *owner, struct InputCPlatformCollisionLiftActorToSurface *input, struct SurfaceHit *query);
 struct ActorCPlatformCollisionProcessRiderMotion;

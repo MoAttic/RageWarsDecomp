@@ -14,7 +14,6 @@
 #define RW_LOCALIZED_TEXT(fixed, eu_table, eu_x_table, language) (fixed)
 #endif
 
-
 struct CQuatern_t;
 typedef struct CQuatern_t CQuatern;
 
@@ -29,29 +28,14 @@ struct CQuatern_t {
     float w;
 };
 
-
 struct Character;
 struct Profile;
 struct Record;
 struct Shared_Hud;
-struct Shared_Model;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct TeamInfo;
 struct GameplayCamera;
-
-union FloatOrWord;
-typedef union FloatOrWord FloatOrWord;
-
-union FloatOrWord;
-/**
- * @behavior Four byte value read either as a float or as a signed word.
- */
-union FloatOrWord {
-    f32 value;
-    s32 word;
-};
-
 
 struct WeaponActionRecord;
 typedef struct WeaponActionRecord WeaponActionRecord;
@@ -72,7 +56,6 @@ struct Info {
     f32 scale; /* 0x14: waypoint response scale */
 };
 
-
 struct WeaponActionRecord;
 /**
  * @behavior Weapon action record holding a 16-bit action code and padding to 0x18 bytes.
@@ -81,7 +64,6 @@ struct WeaponActionRecord {
     s16 action;
     char pad2[0x16];
 };
-
 
 struct Shared_PoseContext;
 
@@ -94,7 +76,6 @@ struct Shared_PoseContext;
 #else
 #define RW_LOCALIZED_TEXT(fixed, eu_table, eu_x_table, language) (fixed)
 #endif
-
 
 struct Shared_PoseContext;
 

@@ -22,11 +22,6 @@ typedef s32 (*ScenarioCatalogueEventHandler)(void *, s32, s32, s32, s32);
 struct ResourceBank;
 extern struct ResourceBank g_scenarioResultRowWidgetIds[];
 
-/**
- * Selection and trigger words of a menu transition event.
- * @behavior Carries which entry was chosen and what triggered the change, so a screen transition handler can react.
- */
-typedef struct { s32 selection; s32 trigger; } MenuTransitionSignal;
 
 /**
  * Returns the image word of the cooperative talisman acquired item text, localized by language in the PAL builds.

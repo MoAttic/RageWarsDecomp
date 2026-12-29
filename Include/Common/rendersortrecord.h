@@ -17,18 +17,7 @@ typedef struct RenderSortRecord {
 struct Plane;
 typedef struct Plane Plane;
 
-
-
-
-
-struct Shape;
-
-
-
 extern float g_planeInitialContactDistance;
-
-
-
 
 struct Quad;
 /**
@@ -46,8 +35,6 @@ struct Quad {
     CVector3 corner[4]; /* 0x18: corner points */
     CVector3 normal; /* 0x48: face normal */
 };
-
-
 
 struct IntPair;
 
@@ -67,8 +54,6 @@ struct Plane {
     CVector3 vertices[4]; /* 0x18: polygon points */
     CVector3 normal; /* 0x48: face normal */
 };
-
-
 
 int InstHdr_UsesDefaultDefinitionHandling(struct LevelActor *source);
 #endif

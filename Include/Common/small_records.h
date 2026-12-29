@@ -80,14 +80,6 @@ struct UnitMtx {
 typedef struct UnitMtx UnitMtx;
 
 /**
- * @behavior Opaque 24 byte block stored as six signed words.
- */
-struct Block24 {
-    s32 words[6];
-};
-typedef struct Block24 Block24;
-
-/**
  * @behavior Fixed point matrix split into eight upper integer words and eight lower fraction words.
  */
 struct FixedPointMatrix {
@@ -95,23 +87,7 @@ struct FixedPointMatrix {
     u32 lower[8];
 };
 typedef struct FixedPointMatrix FixedPointMatrix;
-/**
- * @behavior Link slot read either as a generic pointer or as a byte pointer.
- */
-union ObjectLinks4_3 {
-    void * pointer;
-    char * bytes;
-};
-typedef union ObjectLinks4_3 ObjectLinks4_3;
 
-/**
- * @behavior Four byte value read either as a signed word or as a float.
- */
-union WordOrFloat {
-    s32 word;
-    f32 value;
-};
-typedef union WordOrFloat WordOrFloat;
 /**
  * @behavior Audio filter node with a source filter link, command handler, parameter setter, input and output ids and a type.
  */

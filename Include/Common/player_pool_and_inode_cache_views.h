@@ -6,7 +6,6 @@
 #include "Pfs/INODE.H"
 #include "Ovlgame/ovlgame_initializeplayerpool.h"
 
-
 struct ControllerInitStatusBytes;
 struct __OSInodeCache;
 /**
@@ -31,9 +30,7 @@ struct CPlayerPool_t {
     s32 m_bEnteredAdonSaveLocation, m_bAdonSaveLocationMenuEnabled, m_TeamTriangleTimer, m_TriangleSpin;
 };
 
-
 extern void __osContGetInitData_pfs(u8 *valid, struct ControllerInitStatusBytes *data);
-
 
 struct __OSPackId;
 /**
@@ -51,17 +48,13 @@ struct __OSPackId {
     u16 inverted_checksum;
 };
 
-
 struct __OSInodeCache;
 typedef struct __OSInodeCache __OSInodeCache;
-
-
 
 struct Character;
 struct Profile;
 struct TurretSetupState;
 struct Shared_Hud;
-struct Shared_Model;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct TeamInfo;
@@ -69,39 +62,28 @@ struct GameplayCamera;
 
 extern u16 Pfs_SumBytes(u8 *bytes, s32 count);
 
-
 struct __OSPackId;
 typedef struct __OSPackId __OSPackId;
-
-
-
 
 struct Character;
 struct Profile;
 struct TurretSetupState;
 struct Shared_Hud;
-struct Shared_Model;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct TeamInfo;
 struct GameplayCamera;
 
-
 struct CPlayerPool_t;
-
 
 struct IntPair;
 
 struct PlayerSpawnActivationActor;
 struct Part;
 
-
-
-
 struct MenuPlayerPoolRecord;
 
 extern short g_playerStateDialogGroups[];
-
 
 extern s32 Pfs_ComputeIdChecksums(u16 *ptr, u16 *csum, u16 *icsum);
 extern s32 __osGetId(OSPfs *pfs);

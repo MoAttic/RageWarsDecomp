@@ -106,14 +106,4 @@ typedef struct AnimKeyTable {
     AnimKeyEntry entries[1]; /* one entry per node */
 } AnimKeyTable;
 
-/**
- * Track index section seen from one entry.
- * @behavior Callers MUST advance the base by the entry stride before reading an index.
- */
-typedef struct KeyIndex {
-    s32 entrySize; /* byte size of one entry */
-    s32 entryCount; /* number of entries */
-    s16 position; /* translation track index */
-    s16 rotation; /* rotation track index */
-} KeyIndex;
 #endif

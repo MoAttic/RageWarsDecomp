@@ -45,7 +45,6 @@ extern s32 Cache_RequestWordCountedResourcePinned(s32 unusedCache, void **handle
 #include "Pr/ultralog.h"
 #include <Pr/os_internal_reg.h>
 #include <Pr/os_internal_si.h>
-#include "Common/osthread_s.h"
 #include "Common/resourcelockstate.h"
 #include "Common/small_records.h"
 

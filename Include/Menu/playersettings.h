@@ -11,30 +11,16 @@ struct Profile;
 struct Record;
 struct TurretSetupState;
 struct Shared_Hud;
-struct Shared_Model;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct TeamInfo;
 struct GameplayCamera;
 
-
-
-
-
-
 struct Player;
-
-
-
-
-
 
 extern float g_profileGameSpeedWrapLimit;
 
 struct Ovldat10EncodedWordsBlock14RestLayout;
-
-
-
 
 struct Ovldat10EncodedWordsBlock14RestLayout;
 

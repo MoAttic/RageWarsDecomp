@@ -79,17 +79,11 @@ struct AudioPendingFlagsNode {
 
 struct Lists;
 
-
 extern void Audio_ResolveInstrumentSectionOne(void *instrument, s16 index);
-
-
 
 struct AudioVoiceListLinks;
 
 struct Lists;
-
-struct AudioPendingSoundLinks;
-typedef struct AudioPendingSoundLinks AudioPendingSoundLinks;
 
 struct AudioPrioritizedSoundNode;
 /**
@@ -104,18 +98,9 @@ struct AudioPrioritizedSoundNode {
     Voice voice; /* copied voice record */
 };
 
-struct AudioPendingSoundLinks;
 struct AudioPrioritizedSoundNode;
-/**
- * @behavior Link pair holding the prev and next pointers of the prioritized pending sound list.
- */
-struct AudioPendingSoundLinks {
-    struct AudioPrioritizedSoundNode *prev; /* previous link */
-    struct AudioPrioritizedSoundNode *next; /* next link */
-};
 
 struct AudioVoiceListLinks;
-
 
 extern float g_listenerPanCenterAndRange;
 
@@ -162,7 +147,6 @@ struct NodeAudioWorldRecyclePendingSoundsByIdentifier {
     s32 value; /* play id of the queued sound */
 };
 
-
 struct AudioInstanceLimitOwner;
 /**
  * Audio context seen by the sound instance limit test.
@@ -173,7 +157,6 @@ struct AudioInstanceLimitOwner {
     struct GameAudioContext context; /* audio context */
 };
 
-
 struct GameAudioContext;
 
 struct AudioSoundCell;
@@ -182,7 +165,6 @@ struct NodeAudioWorldRecyclePendingSoundsByIdentifier;
 typedef struct NodeAudioWorldRecyclePendingSoundsByIdentifier NodeAudioWorldRecyclePendingSoundsByIdentifier;
 
 struct NodeAudioWorldRecyclePendingSoundsByIdentifier;
-
 
 struct EntryAudioWorldDispatchPendingSounds;
 /**
@@ -209,35 +191,15 @@ struct AudioQueuedSoundNode {
     Voice voice; /* queued voice record */
 };
 
-struct LinkAudioWorldQueuePrioritizedSound;
 struct AudioQueuedSoundNode;
-/**
- * @behavior Link pair holding the prev and next queued sound node pointers of the prioritized sound queue.
- */
-struct LinkAudioWorldQueuePrioritizedSound {
-    struct AudioQueuedSoundNode *prev; /* previous link */
-    struct AudioQueuedSoundNode *next; /* next link */
-};
-
-
 
 struct AudioSoundCell;
 
 struct AudioInstanceLimitOwner;
 typedef struct AudioInstanceLimitOwner AudioInstanceLimitOwner;
 
-
-
-struct LinkAudioWorldQueuePrioritizedSound;
-typedef struct LinkAudioWorldQueuePrioritizedSound LinkAudioWorldQueuePrioritizedSound;
-
-
 struct NodeAudioWorldRecyclePendingSoundsExceptKey;
 typedef struct NodeAudioWorldRecyclePendingSoundsExceptKey NodeAudioWorldRecyclePendingSoundsExceptKey;
-
-
-
-
 
 struct AudioQueuedSoundNode;
 typedef struct AudioQueuedSoundNode AudioQueuedSoundNode;
@@ -269,19 +231,14 @@ struct Cache {
     ListHead done; /* recycled entries */
 };
 
-
-
 struct AudioPendingSoundListOwner;
 typedef struct AudioPendingSoundListOwner AudioPendingSoundListOwner;
-
 
 struct EntryAudioWorldDispatchPendingSounds;
 typedef struct EntryAudioWorldDispatchPendingSounds EntryAudioWorldDispatchPendingSounds;
 
-
 struct AudioPrioritizedSoundNode;
 typedef struct AudioPrioritizedSoundNode AudioPrioritizedSoundNode;
-
 
 struct LinkPair;
 

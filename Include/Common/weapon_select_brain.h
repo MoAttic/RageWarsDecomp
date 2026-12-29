@@ -5,19 +5,14 @@
 #include "Common/sharedplayer.h"
 #include "Common/aiprofile.h"
 
-
-
-
 struct Character;
 struct Profile;
 struct TurretSetupState;
 struct Shared_Hud;
-struct Shared_Model;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct TeamInfo;
 struct GameplayCamera;
-
 
 struct WeaponSelectBrain;
 

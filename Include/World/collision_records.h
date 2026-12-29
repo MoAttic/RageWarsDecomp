@@ -13,17 +13,4 @@ struct Block70 {
 
 typedef struct Block70 Block70;
 
-/**
- * Limit record of a collision segment.
- * @behavior The projection MUST fade the segment by one minus the limit.
- */
-struct CollisionSegmentLimit {
-    /** Words the projection does not read. @behavior Readers MUST NOT depend on them. */
-    s32 unusedBeforeValue[4];
-    /** Fade limit. @behavior A limit above one MUST remove the motion. */
-    f32 value;
-};
-
-typedef struct CollisionSegmentLimit CollisionSegmentLimit;
-
 #endif

@@ -17,15 +17,6 @@ struct CCollisionInfo2_t;
 
 extern float k_deviceInitialCharge;
 
-/**
- * @behavior Reads the same position word of a triggered path actor either as a leading byte or as a float coordinate.
- */
-typedef union TriggeredPathActorPositionWords {
-    /** Leading byte of the word. @behavior MUST alias coordinate. */
-    u8 firstByte;
-    /** The word as a coordinate. @behavior MUST alias firstByte. */
-    f32 coordinate;
-} TriggeredPathActorPositionWords;
 
 /**
  * @behavior Reads the flag value of a path waypoint either as a halfword or as a full word.

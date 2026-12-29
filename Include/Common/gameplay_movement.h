@@ -5,24 +5,9 @@
 #include "Common/level_actor.h"
 /* Shared records retained from origin/legacy include/shared and Player_UpdateBodyMovementAndActions_GameplayMovement.c. */
 
-typedef struct Shared_Model Shared_Model;
-/**
- * The head of a level region as body movement reads it.
- * @behavior The flags MUST select how movement treats the region.
- */
-struct Shared_Model {
-    /** Region set of the region. @behavior MUST select the region attributes. */
-    u16 kind;
-    /** Region flag bits. @behavior Movement MUST test them for the standing region. */
-    u16 flags;
-};
-
-
 #include "Common/level_placement.h"
 
-
 #include "Common/shared_scratch.h"
-
 
 typedef struct Shared_StateInfo Shared_StateInfo;
 /**
@@ -48,7 +33,6 @@ struct Shared_StateInfo {
     s32 pad14;
 };
 
-
 /**
  * The death damage and second flag set of a level region, as one word.
  * @behavior The word test MUST see the second flag set in its low half.
@@ -64,7 +48,6 @@ typedef union RegionDamageWord {
         u16 flags2;
     } fields;
 } RegionDamageWord;
-
 
 typedef struct Shared_PickupDef Shared_PickupDef;
 /**
@@ -100,7 +83,6 @@ struct Shared_PickupDef {
     s32 item;
 };
 
-
 typedef struct Shared_Pickup Shared_Pickup;
 /**
  * A placed warp entrance actor.
@@ -110,11 +92,6 @@ struct Shared_Pickup {
     /** The level actor. @behavior Its position MUST be compared with the player. */
     LevelActor actor;
 };
-
-
-
-
-
 
 /* Each version links the start of the word table. The sound occupies the low half. */
 extern const s32 k_Ovldat6EncodedWords[];

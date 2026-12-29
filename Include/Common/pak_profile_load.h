@@ -7,7 +7,6 @@ struct Character;
 struct Record;
 struct TurretSetupState;
 struct Shared_Hud;
-struct Shared_Model;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct TeamInfo;
@@ -16,33 +15,13 @@ struct GameplayCamera;
 struct DialogPlayerState;
 struct RenderBufferResources;
 
-
-struct OwnerPakBeginProfileLoad;
-/**
- * The entries of the profile load menu, up to the flags of entry 20.
- * @behavior The load handlers MUST treat the owner of the menu as its entry array.
- */
-struct OwnerPakBeginProfileLoad {
-    /** Entries 0 to 19. @behavior Handlers MAY change their flags. */
-    MenuBuildEntry precedingEntries[20];
-    /** Index of the entry. @behavior The menu builder MUST set it. */
-    s32 index;
-    /** Entry type. @behavior Builders MUST copy it from the item. */
-    s16 type;
-    /** Flags of entry 20. @behavior MUST control whether it is lit. */
-    s32 flags;
-};
-struct OwnerPakBeginProfileLoad;
-
 struct RenderBufferResources;
 
 struct RenderBufferResources;
 
 struct ControllerProfile;
 
-
 struct DialogPlayerState;
-
 
 struct DialogPlayerState;
 
@@ -63,5 +42,4 @@ struct PakRecord;
 typedef struct PakRecord PakRecord;
 
 #include "Menu/Pak/note.h"
-typedef struct OwnerPakBeginProfileLoad OwnerPakBeginProfileLoad;
 #endif

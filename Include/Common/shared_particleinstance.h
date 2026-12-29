@@ -372,10 +372,6 @@ typedef struct ParticleKindEntrySets ParticleKindEntrySets;
 
 
 
-/**
- * @behavior Sound view used by particle steering that holds a handle and an id.
- */
-typedef struct SteeringSound {u32 header[2];s32 handle,id;} SteeringSound;
 extern void *SoundVoicePool_PlaySpatialSound(void *,s32,CVector3 *,void *,s32);
 
 void Particle_SteerToward(struct Shared_Particle *, CVector3 *);

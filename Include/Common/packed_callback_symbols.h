@@ -306,7 +306,6 @@ extern char addrLow_Player_EmptySettingsConfirmHook_eu[];
 #include "Pr/ultralog.h"
 #include <Pr/os_internal_reg.h>
 #include <Pr/os_internal_si.h>
-#include "Common/osthread_s.h"
 #include <Pr/abi.h>
 #include "Common/sharedplayer.h"
 extern char g_Player_FreeAlternatePlayerSettingsScreenPackedAddress[];

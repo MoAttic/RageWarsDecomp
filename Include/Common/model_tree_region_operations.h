@@ -12,9 +12,6 @@ extern void Gregion_NoOperation(void);
 
 extern void Region_ClearNodeGroupFlag(struct ModelTreeNode *modelTreeNode);
 
-
-
-
 extern void Region_SetNodeGroupFlag(struct ModelTreeNode *modelTreeNode);
 
 extern float g_lightVolumeSphereDistanceLookup[];
@@ -23,37 +20,7 @@ extern float g_regionVerticalPolygonMeanScale;
 
 extern float g_lightVolumeConeLookupScale;
 
-
-
-
-union RegionVertexReference;
-typedef union RegionVertexReference RegionVertexReference;
-
-
-
-
 extern float g_lightVolumeUnitIntensity;
-
-
-
-
-
-union RegionVertexReference;
-/**
- * Region vertex reference read as a plain pointer or as a model tree node pointer.
- *
- * @behavior Lets the region code use one word for both views.
- */
-union RegionVertexReference {
-    /** Plain pointer view. @behavior MUST name the same address. */
-    void * pointer;
-    /** Model tree node view. @behavior Readers MUST treat its first halfword as the model id. */
-    u16 * modelTreeNode;
-};
-
-
-
-
 
 extern float g_lightVolumeSphereLookupScale;
 
@@ -65,10 +32,7 @@ extern void Region_ExpandPointBounds(f32 *bounds, s32 pointCount, CVector3 *poin
 
 #include "Engine/light_volume_lookup.h"
 
-
-
 extern void Region_MarkMatchingNodes(struct ModelTreeNode *modelTreeNode, u16 nodeId);
-
 
 /**
  * Node of a model tree with a model id, flags, three corners and three neighbour branches.

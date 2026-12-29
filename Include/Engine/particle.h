@@ -215,21 +215,6 @@ extern void Particle_DispatchSpatialContactEvents(struct Shared_Particle *partic
 extern void Particle_DispatchParticleContactEvents(struct Shared_Particle *particle);
 void Particle_SpawnInterpolatedTrail(struct Shared_Particle *actor);
 
-/**
- * Per surface action table of an emitter model.
- *
- * @behavior Holds, for each of 14 surface kinds, the action parameters and the animation, effect and sound numbers.
- */
-typedef struct EmitterActionTable {
-    /** Action parameters per surface. @behavior MUST be indexed by surface kind. */
-    struct IntPair params[14];
-    /** Animation number per surface. @behavior MUST be indexed by surface kind. */
-    u16 animation[14];
-    /** Effect number per surface. @behavior MUST be indexed by surface kind. */
-    u16 effect[14];
-    /** Sound number per surface. @behavior MUST be indexed by surface kind. */
-    u16 sound[14];
-} EmitterActionTable;
 
 /* The position of the last particle contact: g_currentActorInstance.vec8 under its own linker symbol. */
 extern CVector3 g_particleContactState;
