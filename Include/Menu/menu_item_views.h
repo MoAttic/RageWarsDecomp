@@ -11,6 +11,7 @@ struct WidgetDescriptor;
  */
 struct WidgetDescriptor {
     short type;
+    short pad;
     int flags;
     unsigned short x;
     unsigned short y;
@@ -31,6 +32,7 @@ struct CMenuItem_t;
 struct CMenuItem_t {
     int id;
     unsigned short type;
+    unsigned short pad;
     int flags;
     unsigned short x;
     unsigned short y;
