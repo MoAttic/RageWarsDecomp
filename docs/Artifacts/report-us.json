@@ -3,20 +3,20 @@
   "measures": {
     "fuzzy_match_percent": 99.995,
     "total_code": "1107572",
-    "matched_code": "556148",
-    "matched_code_percent": 50.2133,
+    "matched_code": "556248",
+    "matched_code_percent": 50.2223,
     "total_data": "273120",
     "matched_data": "272379",
     "matched_data_percent": 99.7287,
     "total_functions": 4253,
-    "matched_functions": 2756,
-    "matched_functions_percent": 64.8013,
-    "complete_code": "213628",
-    "complete_code_percent": 19.288,
+    "matched_functions": 2759,
+    "matched_functions_percent": 64.8719,
+    "complete_code": "213648",
+    "complete_code_percent": 19.2898,
     "complete_data": "0",
     "complete_data_percent": 0.0,
     "total_units": 402,
-    "complete_units": 253
+    "complete_units": 254
   },
   "units": [
     {
@@ -24774,16 +24774,16 @@
     {
       "name": "Source/pickup.c",
       "measures": {
-        "fuzzy_match_percent": 99.9901,
+        "fuzzy_match_percent": 99.9902,
         "total_code": "7788",
-        "matched_code": "112",
-        "matched_code_percent": 1.4381,
+        "matched_code": "164",
+        "matched_code_percent": 2.1058,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 21,
-        "matched_functions": 3,
-        "matched_functions_percent": 14.2857,
+        "matched_functions": 4,
+        "matched_functions_percent": 19.0476,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -24931,7 +24931,7 @@
         {
           "name": "Pickup_FindBonusEntry",
           "size": "52",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150289376"
           }
@@ -28208,35 +28208,35 @@
     {
       "name": "Sdk/MATH2.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "20",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "20",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "osAiGetStatus",
           "size": "20",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150330864"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/MATH2.c",
         "progress_categories": [
           "game"
@@ -43488,14 +43488,14 @@
       "measures": {
         "fuzzy_match_percent": 99.9908,
         "total_code": "14740",
-        "matched_code": "1156",
-        "matched_code_percent": 7.8426,
+        "matched_code": "1184",
+        "matched_code_percent": 8.0326,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 44,
-        "matched_functions": 14,
-        "matched_functions_percent": 31.8182,
+        "matched_functions": 15,
+        "matched_functions_percent": 34.0909,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -43835,7 +43835,7 @@
         {
           "name": "Menu_EnableMenuItemExtra",
           "size": "28",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151951972"
           }
@@ -46111,20 +46111,20 @@
       "measures": {
         "fuzzy_match_percent": 99.995,
         "total_code": "1107572",
-        "matched_code": "556148",
-        "matched_code_percent": 50.2133,
+        "matched_code": "556248",
+        "matched_code_percent": 50.2223,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 4253,
-        "matched_functions": 2756,
-        "matched_functions_percent": 64.8013,
-        "complete_code": "213628",
-        "complete_code_percent": 19.288,
+        "matched_functions": 2759,
+        "matched_functions_percent": 64.8719,
+        "complete_code": "213648",
+        "complete_code_percent": 19.2898,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 402,
-        "complete_units": 253
+        "complete_units": 254
       }
     }
   ]

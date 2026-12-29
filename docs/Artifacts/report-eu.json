@@ -3,20 +3,20 @@
   "measures": {
     "fuzzy_match_percent": 99.9951,
     "total_code": "1113012",
-    "matched_code": "562444",
-    "matched_code_percent": 50.5335,
+    "matched_code": "562544",
+    "matched_code_percent": 50.5425,
     "total_data": "270204",
     "matched_data": "269399",
     "matched_data_percent": 99.7021,
     "total_functions": 4257,
-    "matched_functions": 2761,
-    "matched_functions_percent": 64.8579,
-    "complete_code": "213840",
-    "complete_code_percent": 19.2127,
+    "matched_functions": 2764,
+    "matched_functions_percent": 64.9284,
+    "complete_code": "213860",
+    "complete_code_percent": 19.2145,
     "complete_data": "0",
     "complete_data_percent": 0.0,
     "total_units": 400,
-    "complete_units": 252
+    "complete_units": 253
   },
   "units": [
     {
@@ -24774,16 +24774,16 @@
     {
       "name": "Source/pickup.c",
       "measures": {
-        "fuzzy_match_percent": 99.9901,
+        "fuzzy_match_percent": 99.9902,
         "total_code": "8180",
-        "matched_code": "112",
-        "matched_code_percent": 1.3692,
+        "matched_code": "164",
+        "matched_code_percent": 2.0049,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 21,
-        "matched_functions": 3,
-        "matched_functions_percent": 14.2857,
+        "matched_functions": 4,
+        "matched_functions_percent": 19.0476,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -24931,7 +24931,7 @@
         {
           "name": "Pickup_FindBonusEntry",
           "size": "52",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150290236"
           }
@@ -28200,35 +28200,35 @@
     {
       "name": "Sdk/MATH2.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "20",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "20",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "osAiGetStatus",
           "size": "20",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150331744"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Sdk/MATH2.c",
         "progress_categories": [
           "game"
@@ -43436,16 +43436,16 @@
     {
       "name": "Source/Menu/pak.c",
       "measures": {
-        "fuzzy_match_percent": 99.9908,
+        "fuzzy_match_percent": 99.9909,
         "total_code": "14912",
-        "matched_code": "1240",
-        "matched_code_percent": 8.3155,
+        "matched_code": "1268",
+        "matched_code_percent": 8.5032,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 44,
-        "matched_functions": 14,
-        "matched_functions_percent": 31.8182,
+        "matched_functions": 15,
+        "matched_functions_percent": 34.0909,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -43785,7 +43785,7 @@
         {
           "name": "Menu_EnableMenuItemExtra",
           "size": "28",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151955500"
           }
@@ -46083,20 +46083,20 @@
       "measures": {
         "fuzzy_match_percent": 99.9951,
         "total_code": "1113012",
-        "matched_code": "562444",
-        "matched_code_percent": 50.5335,
+        "matched_code": "562544",
+        "matched_code_percent": 50.5425,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 4257,
-        "matched_functions": 2761,
-        "matched_functions_percent": 64.8579,
-        "complete_code": "213840",
-        "complete_code_percent": 19.2127,
+        "matched_functions": 2764,
+        "matched_functions_percent": 64.9284,
+        "complete_code": "213860",
+        "complete_code_percent": 19.2145,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 400,
-        "complete_units": 252
+        "complete_units": 253
       }
     }
   ]
