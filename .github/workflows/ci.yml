@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   commits:
+    if: github.server_url == 'https://github.com'
     runs-on: ubuntu-24.04
     container: debian:trixie
     timeout-minutes: 5
@@ -52,6 +53,7 @@ jobs:
             fi
           done < <(git rev-list --no-merges "${range[@]}")
   check:
+    if: github.server_url == 'https://github.com'
     runs-on: ubuntu-latest
     container: debian:trixie
     timeout-minutes: 15
