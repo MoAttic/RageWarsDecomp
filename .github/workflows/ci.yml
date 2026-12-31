@@ -74,6 +74,5 @@ jobs:
       - name: Check
         run: cakeunbake --project . check
   report:
-    needs: check
     if: github.server_url == 'https://github.com'
     uses: MoAttic/CakeUnbake/.github/workflows/report.yml@dc59bafe90766fb0abb601430c82614b09cbb2ff
