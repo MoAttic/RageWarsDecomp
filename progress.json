@@ -8,8 +8,8 @@
    },
    "cartridge_id": "NUS-NRWE-0",
    "code": {
-    "exact": 557456,
-    "fuzzy": 550116,
+    "exact": 557660,
+    "fuzzy": 549912,
     "matched": 1107572,
     "packed": {
      "exact": 0,
@@ -42,8 +42,8 @@
    },
    "description": "First NTSC release (black cartridge).",
    "functions": {
-    "exact": 2774,
-    "fuzzy": 1479,
+    "exact": 2775,
+    "fuzzy": 1478,
     "matched": 4253,
     "total": 4253
    },
@@ -95,8 +95,8 @@
    },
    "cartridge_id": "NUS-NRWE-1",
    "code": {
-    "exact": 579880,
-    "fuzzy": 551440,
+    "exact": 580084,
+    "fuzzy": 551236,
     "matched": 1131320,
     "packed": {
      "exact": 0,
@@ -129,8 +129,8 @@
    },
    "description": "Revised NTSC release (grey cartridge).",
    "functions": {
-    "exact": 2876,
-    "fuzzy": 1482,
+    "exact": 2877,
+    "fuzzy": 1481,
     "matched": 4358,
     "total": 4358
    },
@@ -182,8 +182,8 @@
    },
    "cartridge_id": "NUS-NRWP-0",
    "code": {
-    "exact": 563852,
-    "fuzzy": 549160,
+    "exact": 564056,
+    "fuzzy": 548956,
     "matched": 1113012,
     "packed": {
      "exact": 0,
@@ -216,8 +216,8 @@
    },
    "description": "PAL release.",
    "functions": {
-    "exact": 2779,
-    "fuzzy": 1478,
+    "exact": 2780,
+    "fuzzy": 1477,
     "matched": 4257,
     "total": 4257
    },
@@ -269,8 +269,8 @@
    },
    "cartridge_id": "NUS-NRWX-0",
    "code": {
-    "exact": 564136,
-    "fuzzy": 549260,
+    "exact": 564340,
+    "fuzzy": 549056,
     "matched": 1113396,
     "packed": {
      "exact": 0,
@@ -303,8 +303,8 @@
    },
    "description": "PAL multi-language release.",
    "functions": {
-    "exact": 2780,
-    "fuzzy": 1478,
+    "exact": 2781,
+    "fuzzy": 1477,
     "matched": 4258,
     "total": 4258
    },
@@ -356,8 +356,8 @@
    },
    "cartridge_id": "NUS-NRWD-0",
    "code": {
-    "exact": 559640,
-    "fuzzy": 547704,
+    "exact": 559844,
+    "fuzzy": 547500,
     "matched": 1107344,
     "packed": {
      "exact": 0,
@@ -390,8 +390,8 @@
    },
    "description": "Censored German release.",
    "functions": {
-    "exact": 2776,
-    "fuzzy": 1477,
+    "exact": 2777,
+    "fuzzy": 1476,
     "matched": 4253,
     "total": 4253
    },
