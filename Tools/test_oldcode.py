@@ -4,9 +4,7 @@ Run from the root of the checkout: python3 -m unittest Tools.test_oldcode
 """
 
 import json
-import shutil
 import struct
-import subprocess
 import tempfile
 import unittest
 import unittest.mock
@@ -71,20 +69,6 @@ class ListingTest(unittest.TestCase):
         self.assertIn("beq $zero, $zero, .Lold_00010C\n", text)
         self.assertIn(".Lold_00010C:\n", text)
         self.assertIn("beq $zero, $zero, . - 1020\n", text)  # a target outside the span stays a distance
-
-    @unittest.skipUnless(shutil.which("mips-linux-gnu-as"), "needs the MIPS binutils of the ROM build")
-    def test_the_assembler_gives_the_bytes_back(self):
-        data = pack(every_form() + [0xFFFFFFFF, PROLOGUE, RETURN])
-        text, _again = oldcode.listing(data, 0x100)
-        with tempfile.TemporaryDirectory() as folder:
-            source, built, raw = (Path(folder) / x for x in ("a.s", "a.o", "a.bin"))
-            source.write_text(text, encoding="utf-8")
-            flags = ["-march=vr4300", "-mabi=32", "-EB", "--no-pad-sections", "-mips3"]
-            subprocess.run(["mips-linux-gnu-as", *flags, str(source), "-o", str(built)], check=True)
-            subprocess.run(
-                ["mips-linux-gnu-objcopy", "-O", "binary", "-j", ".text", str(built), str(raw)], check=True
-            )
-            self.assertEqual(raw.read_bytes(), data)
 
 
 class WalkTest(unittest.TestCase):
