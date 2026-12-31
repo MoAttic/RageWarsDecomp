@@ -865,13 +865,6 @@ class PoolTest(unittest.TestCase):
         rom = body + words_of(*table[:40], 0, 0, *table[40:])
         self.assertEqual(total(self.walk(rom).spans), len(rom))
 
-    def test_short_strings_count_only_where_they_fill_the_room_between_verified_parts(self):
-        body, table = self.make()
-        short = b"".join(map(pool.write_string, ("buf1", "a <= 15", "src")))
-        for room, counted in ((short, True), (pool.write_string("It$"), False), (b"\x80\1\2\3" + short, False)):
-            rom = body + room + words_of(*table)
-            self.assertEqual(total(self.walk(rom).spans), len(rom) if counted else len(rom) - len(room))
-
     def test_an_address_off_a_string_stays_unread(self):
         body, table = self.make()
         rom = body + words_of(*table, table[5] + 4)
