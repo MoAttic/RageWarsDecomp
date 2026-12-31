@@ -19,7 +19,7 @@ A matching decompilation of *Turok: Rage Wars* for the Nintendo 64.
 ## Progress
 
 <!-- progress -->
-<pre><code>all      [████████████▒▒▒▒▒▒▒░]  60.42% (~99.97%)</code><br><code>us       [████████████▒▒▒▒▒▒▒░]  60.25% (~99.98%)</code><br><code>us-rev1  [████████████▒▒▒▒▒▒▒░]  60.98% (~99.98%)</code><br><code>eu       [████████████▒▒▒▒▒▒▒░]  60.23% (~99.95%)</code><br><code>eu-x     [████████████▒▒▒▒▒▒▒░]  60.24% (~99.95%)</code><br><code>de       [████████████▒▒▒▒▒▒▒░]  60.42% (~99.99%)</code></pre>
+<pre><code>all      [████████████▒▒▒▒▒▒▒░]  60.43% (~99.97%)</code><br><code>us       [████████████▒▒▒▒▒▒▒░]  60.25% (~99.98%)</code><br><code>us-rev1  [████████████▒▒▒▒▒▒▒░]  60.99% (~99.99%)</code><br><code>eu       [████████████▒▒▒▒▒▒▒░]  60.23% (~99.95%)</code><br><code>eu-x     [████████████▒▒▒▒▒▒▒░]  60.24% (~99.95%)</code><br><code>de       [████████████▒▒▒▒▒▒▒░]  60.42% (~99.99%)</code></pre>
 
 <a href="https://itsmo.me/attic/cake-unbake/nrw/"><img src="docs/Artifacts/overview-us-rev1.svg" width="720"></a>
 
@@ -29,7 +29,7 @@ A matching decompilation of *Turok: Rage Wars* for the Nintendo 64.
 
 | us-rev1 (NUS-NRWE-1, North America). Revised NTSC release (grey cartridge). SHA256 `5dfbae59e4a3860b740ccbb28f33aad624315e30bfca6d60abd62d12a89e0089` |
 |---|
-| <pre><code>code      [██████████▒▒▒▒▒▒▒▒▒░]  51.25% (~99.99%)  579,880 of 1,131,352</code><br><code>data      [███████████████████░]  99.91%  145,546 of 145,670</code><br><code>functions [█████████████▒▒▒▒▒▒▒]  65.99% (~100.00%)  2,876 of 4,358</code><br><code>blobs     [███████████████████░]  99.92%  6,709,009 of 6,713,736</code><br><code>linking   [░░░░░░░░░░░░░░░░░░░░]   4.74%  397,850 of 8,388,608</code></pre> |
+| <pre><code>code      [██████████▒▒▒▒▒▒▒▒▒░]  51.25% (~99.99%)  579,880 of 1,131,352</code><br><code>data      [███████████████████░]  99.98%  145,650 of 145,670</code><br><code>functions [█████████████▒▒▒▒▒▒▒]  65.99% (~100.00%)  2,876 of 4,358</code><br><code>blobs     [███████████████████░]  99.92%  6,709,009 of 6,713,736</code><br><code>linking   [░░░░░░░░░░░░░░░░░░░░]   4.74%  397,850 of 8,388,608</code></pre> |
 
 | eu (NUS-NRWP-0, Europe). PAL release. SHA256 `d763cbbe485a5f9e1b7be97d5ac16735087e23d0bb62c05dc844e01b7e1156d1` |
 |---|

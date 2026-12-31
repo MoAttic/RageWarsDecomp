@@ -514,6 +514,12 @@ struct {
     -45,
     -50
 };
+
+/* The 60 zero bytes up to g_videoConfigurations. No us-rev1 symbol or load names an address inside them.
+ * The section name keeps them behind g_videoArgumentsR1M2, where the link script already places that section. */
+s32 g_videoArgumentsR1M2TailWords[15] __attribute__((section(".data.g_videoArgumentsR1M2"), aligned(4))) = {
+    0
+};
 #endif
 
 /* FRONTEND_APPLYVIDEOMODE_DATA.CPP */

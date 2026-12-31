@@ -118,9 +118,9 @@
     "total": 397850
    },
    "data": {
-    "exact": 145546,
+    "exact": 145650,
     "fuzzy": 0,
-    "matched": 145546,
+    "matched": 145650,
     "packed": {
      "exact": 0,
      "total": 0
@@ -169,7 +169,7 @@
    "rom_size": 8388608,
    "sha256": "5dfbae59e4a3860b740ccbb28f33aad624315e30bfca6d60abd62d12a89e0089",
    "units": {
-    "total": 963,
+    "total": 962,
     "unmapped": 0
    },
    "version": "us-rev1"
