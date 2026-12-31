@@ -21,7 +21,7 @@ map_link = "https://itsmo.me/attic/cake-unbake/nrw/"
 docs_dir = "docs/Artifacts"
 
 [guard.budget]
-"style.javadoc" = 0
+"style.modoc" = 0
 "header.owner-include" = 12
 "header.unit-extern" = 0
 "header.duplicate" = 0
