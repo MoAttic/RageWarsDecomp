@@ -19,29 +19,29 @@ A matching decompilation of *Turok: Rage Wars* for the Nintendo 64.
 ## Progress
 
 <!-- progress -->
-<pre><code>all      [████████████▒▒▒▒▒▒▒░]  60.19% (~99.37%)</code><br><code>us       [████████████▒▒▒▒▒▒▒░]  60.02% (~99.48%)</code><br><code>us-rev1  [████████████▒▒▒▒▒▒▒░]  60.71% (~99.44%)</code><br><code>eu       [████████████▒▒▒▒▒▒▒░]  60.00% (~99.21%)</code><br><code>eu-x     [████████████▒▒▒▒▒▒▒░]  60.03% (~99.23%)</code><br><code>de       [████████████▒▒▒▒▒▒▒░]  60.17% (~99.47%)</code></pre>
+<pre><code>all      [████████████▒▒▒▒▒▒▒░]  60.42% (~99.97%)</code><br><code>us       [████████████▒▒▒▒▒▒▒░]  60.25% (~99.98%)</code><br><code>us-rev1  [████████████▒▒▒▒▒▒▒░]  60.98% (~99.98%)</code><br><code>eu       [████████████▒▒▒▒▒▒▒░]  60.23% (~99.95%)</code><br><code>eu-x     [████████████▒▒▒▒▒▒▒░]  60.24% (~99.95%)</code><br><code>de       [████████████▒▒▒▒▒▒▒░]  60.42% (~99.99%)</code></pre>
 
 <a href="https://itsmo.me/attic/cake-unbake/nrw/"><img src="docs/Artifacts/overview-us-rev1.svg" width="720"></a>
 
 | us (NUS-NRWE-0, North America). First NTSC release (black cartridge). SHA256 `0433043aaba2649bdd1fe717c4020550ac663c0362527aa082490f5977a3e46b` |
 |---|
-| <pre><code>code      [██████████▒▒▒▒▒▒▒▒▒░]  50.27% (~99.60%)  559,020 of 1,111,972</code><br><code>data      [███████████████████░]  99.72%  272,379 of 273,120</code><br><code>functions [█████████████▒▒▒▒▒▒▒]  65.34% (~100.00%)  2,779 of 4,253</code><br><code>blobs     [███████████████████░]  97.94%  6,598,937 of 6,737,268</code></pre> |
+| <pre><code>code      [██████████▒▒▒▒▒▒▒▒▒░]  50.32% (~99.99%)  557,456 of 1,107,648</code><br><code>data      [███████████████████░]  99.99%  274,423 of 274,427</code><br><code>functions [█████████████▒▒▒▒▒▒▒]  65.22% (~100.00%)  2,774 of 4,253</code><br><code>blobs     [███████████████████░]  99.85%  6,599,192 of 6,608,988</code><br><code>linking   [░░░░░░░░░░░░░░░░░░░░]   4.73%  397,545 of 8,388,608</code></pre> |
 
 | us-rev1 (NUS-NRWE-1, North America). Revised NTSC release (grey cartridge). SHA256 `5dfbae59e4a3860b740ccbb28f33aad624315e30bfca6d60abd62d12a89e0089` |
 |---|
-| <pre><code>code      [██████████▒▒▒▒▒▒▒▒▒░]  51.19% (~99.61%)  581,444 of 1,135,684</code><br><code>data      [███████████████████░]  99.27%  143,502 of 144,556</code><br><code>functions [█████████████▒▒▒▒▒▒▒]  66.10% (~100.00%)  2,881 of 4,358</code><br><code>blobs     [███████████████████░]  98.05%  6,709,009 of 6,842,016</code></pre> |
+| <pre><code>code      [██████████▒▒▒▒▒▒▒▒▒░]  51.25% (~99.99%)  579,880 of 1,131,352</code><br><code>data      [███████████████████░]  99.91%  145,546 of 145,670</code><br><code>functions [█████████████▒▒▒▒▒▒▒]  65.99% (~100.00%)  2,876 of 4,358</code><br><code>blobs     [███████████████████░]  99.92%  6,709,009 of 6,713,736</code><br><code>linking   [░░░░░░░░░░░░░░░░░░░░]   4.74%  397,850 of 8,388,608</code></pre> |
 
 | eu (NUS-NRWP-0, Europe). PAL release. SHA256 `d763cbbe485a5f9e1b7be97d5ac16735087e23d0bb62c05dc844e01b7e1156d1` |
 |---|
-| <pre><code>code      [██████████▒▒▒▒▒▒▒▒▒░]  50.60% (~99.61%)  565,416 of 1,117,300</code><br><code>data      [███████████████████░]  99.70%  269,399 of 270,204</code><br><code>functions [█████████████▒▒▒▒▒▒▒]  65.39% (~100.00%)  2,784 of 4,257</code><br><code>blobs     [██████████████████░░]  94.49%  6,364,086 of 6,734,672</code></pre> |
+| <pre><code>code      [██████████▒▒▒▒▒▒▒▒▒░]  50.65% (~99.99%)  563,852 of 1,113,036</code><br><code>data      [███████████████████░]  99.99%  271,395 of 271,399</code><br><code>functions [█████████████▒▒▒▒▒▒▒]  65.28% (~100.00%)  2,779 of 4,257</code><br><code>blobs     [███████████████████░]  96.33% (~99.44%)  6,364,086 of 6,606,416</code><br><code>linking   [░░░░░░░░░░░░░░░░░░░░]   4.74%  397,757 of 8,388,608</code></pre> |
 
 | eu-x (NUS-NRWX-0, Europe). PAL multi-language release. SHA256 `511f6c876586bf401faf01a270c67f26fcb7db55ed3f35759c71ab15a29de750` |
 |---|
-| <pre><code>code      [██████████▒▒▒▒▒▒▒▒▒░]  50.61% (~99.61%)  565,700 of 1,117,668</code><br><code>data      [███████████████████░]  99.61%  199,733 of 200,508</code><br><code>functions [█████████████▒▒▒▒▒▒▒]  65.40% (~100.00%)  2,785 of 4,258</code><br><code>blobs     [██████████████████░░]  94.88%  6,456,146 of 6,803,928</code></pre> |
+| <pre><code>code      [██████████▒▒▒▒▒▒▒▒▒░]  50.66% (~99.99%)  564,136 of 1,113,444</code><br><code>data      [███████████████████░]  99.99%  201,729 of 201,733</code><br><code>functions [█████████████▒▒▒▒▒▒▒]  65.28% (~100.00%)  2,780 of 4,258</code><br><code>blobs     [███████████████████░]  96.41% (~99.48%)  6,456,146 of 6,696,456</code><br><code>linking   [░░░░░░░░░░░░░░░░░░░░]   4.49%  376,975 of 8,388,608</code></pre> |
 
 | de (NUS-NRWD-0, Germany). Censored German release. SHA256 `9dc401252bacb2ad7412ef003f97f28cb225d76b3cc76f430fbc27fa05067ca8` |
 |---|
-| <pre><code>code      [██████████▒▒▒▒▒▒▒▒▒░]  50.47% (~99.59%)  561,204 of 1,111,812</code><br><code>data      [███████████████████░]  99.74%  270,116 of 270,796</code><br><code>functions [█████████████▒▒▒▒▒▒▒]  65.38% (~100.00%)  2,781 of 4,253</code><br><code>blobs     [███████████████████░]  97.84%  6,594,671 of 6,739,691</code></pre> |
+| <pre><code>code      [██████████▒▒▒▒▒▒▒▒▒░]  50.53% (~99.99%)  559,640 of 1,107,352</code><br><code>data      [███████████████████░]  99.99%  272,224 of 272,228</code><br><code>functions [█████████████▒▒▒▒▒▒▒]  65.27% (~100.00%)  2,776 of 4,253</code><br><code>blobs     [███████████████████░]  99.91%  6,597,143 of 6,602,850</code><br><code>linking   [░░░░░░░░░░░░░░░░░░░░]   4.84%  406,178 of 8,388,608</code></pre> |
 <!-- /progress -->
 
 ## License

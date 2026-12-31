@@ -3,14 +3,14 @@
   "measures": {
     "fuzzy_match_percent": 99.9951,
     "total_code": "1113396",
-    "matched_code": "565700",
-    "matched_code_percent": 50.8085,
-    "total_data": "200508",
-    "matched_data": "199733",
-    "matched_data_percent": 99.6135,
+    "matched_code": "564136",
+    "matched_code_percent": 50.668,
+    "total_data": "201733",
+    "matched_data": "201729",
+    "matched_data_percent": 99.998,
     "total_functions": 4258,
-    "matched_functions": 2785,
-    "matched_functions_percent": 65.4063,
+    "matched_functions": 2780,
+    "matched_functions_percent": 65.2889,
     "complete_code": "233360",
     "complete_code_percent": 20.9593,
     "complete_data": "0",
@@ -6980,16 +6980,16 @@
     {
       "name": "Source/Ai/weapon.c",
       "measures": {
-        "fuzzy_match_percent": 99.9911,
+        "fuzzy_match_percent": 99.9906,
         "total_code": "4352",
-        "matched_code": "480",
-        "matched_code_percent": 11.0294,
+        "matched_code": "256",
+        "matched_code_percent": 5.8824,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 36,
-        "matched_functions": 10,
-        "matched_functions_percent": 27.7778,
+        "matched_functions": 8,
+        "matched_functions_percent": 22.2222,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -7161,7 +7161,7 @@
         {
           "name": "Weapon_ApplyScaledSideYaw",
           "size": "108",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2149789644"
           }
@@ -7185,7 +7185,7 @@
         {
           "name": "Weapon_ApplySideDependentYaw",
           "size": "116",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2149790152"
           }
@@ -34638,16 +34638,16 @@
     {
       "name": "Source/Frontend/node.c",
       "measures": {
-        "fuzzy_match_percent": 99.9982,
+        "fuzzy_match_percent": 99.9973,
         "total_code": "16556",
-        "matched_code": "13504",
-        "matched_code_percent": 81.5656,
+        "matched_code": "12164",
+        "matched_code_percent": 73.4719,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 79,
-        "matched_functions": 77,
-        "matched_functions_percent": 97.4684,
+        "matched_functions": 74,
+        "matched_functions_percent": 93.6709,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -34803,7 +34803,7 @@
         {
           "name": "Node_ReleaseActiveChunkImages",
           "size": "348",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151741888"
           }
@@ -34843,7 +34843,7 @@
         {
           "name": "Node_EvictExpiredImages",
           "size": "556",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151745672"
           }
@@ -34883,7 +34883,7 @@
         {
           "name": "Node_ReleaseChunkImages",
           "size": "436",
-          "fuzzy_match_percent": 100.0,
+          "fuzzy_match_percent": 99.99,
           "metadata": {
             "virtual_address": "2151749976"
           }
@@ -46151,14 +46151,14 @@
       "measures": {
         "fuzzy_match_percent": 99.9951,
         "total_code": "1113396",
-        "matched_code": "565700",
-        "matched_code_percent": 50.8085,
+        "matched_code": "564136",
+        "matched_code_percent": 50.668,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 4258,
-        "matched_functions": 2785,
-        "matched_functions_percent": 65.4063,
+        "matched_functions": 2780,
+        "matched_functions_percent": 65.2889,
         "complete_code": "233360",
         "complete_code_percent": 20.9593,
         "complete_data": "0",

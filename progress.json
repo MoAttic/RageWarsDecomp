@@ -2,39 +2,48 @@
  "carts": [
   {
    "blobs": {
-    "decoded": 6598937,
+    "decoded": 6599192,
     "estimate": 0,
-    "total": 6737268
+    "total": 6608988
    },
    "cartridge_id": "NUS-NRWE-0",
    "code": {
-    "exact": 559020,
-    "fuzzy": 548552,
+    "exact": 557456,
+    "fuzzy": 550116,
     "matched": 1107572,
     "packed": {
      "exact": 0,
      "fuzzy": 0,
      "total": 0
     },
-    "total": 1111972
+    "total": 1107648
    },
    "container": {
-    "total": 266248
+    "alignment": {
+     "code": 24,
+     "data": 482
+    },
+    "image": 394528,
+    "slack": {
+     "code": 2256,
+     "data": 255
+    },
+    "total": 397545
    },
    "data": {
-    "exact": 272379,
+    "exact": 274423,
     "fuzzy": 0,
-    "matched": 272379,
+    "matched": 274423,
     "packed": {
      "exact": 0,
      "total": 0
     },
-    "total": 273120
+    "total": 274427
    },
    "description": "First NTSC release (black cartridge).",
    "functions": {
-    "exact": 2779,
-    "fuzzy": 1474,
+    "exact": 2774,
+    "fuzzy": 1479,
     "matched": 4253,
     "total": 4253
    },
@@ -73,7 +82,7 @@
    "rom_size": 8388608,
    "sha256": "0433043aaba2649bdd1fe717c4020550ac663c0362527aa082490f5977a3e46b",
    "units": {
-    "total": 965,
+    "total": 969,
     "unmapped": 0
    },
    "version": "us"
@@ -82,37 +91,46 @@
    "blobs": {
     "decoded": 6709009,
     "estimate": 0,
-    "total": 6842016
+    "total": 6713736
    },
    "cartridge_id": "NUS-NRWE-1",
    "code": {
-    "exact": 581444,
-    "fuzzy": 549876,
+    "exact": 579880,
+    "fuzzy": 551440,
     "matched": 1131320,
     "packed": {
      "exact": 0,
      "fuzzy": 0,
      "total": 0
     },
-    "total": 1135684
+    "total": 1131352
    },
    "container": {
-    "total": 266352
+    "alignment": {
+     "code": 20,
+     "data": 674
+    },
+    "image": 394632,
+    "slack": {
+     "code": 2268,
+     "data": 256
+    },
+    "total": 397850
    },
    "data": {
-    "exact": 143502,
+    "exact": 145546,
     "fuzzy": 0,
-    "matched": 143502,
+    "matched": 145546,
     "packed": {
      "exact": 0,
      "total": 0
     },
-    "total": 144556
+    "total": 145670
    },
    "description": "Revised NTSC release (grey cartridge).",
    "functions": {
-    "exact": 2881,
-    "fuzzy": 1477,
+    "exact": 2876,
+    "fuzzy": 1482,
     "matched": 4358,
     "total": 4358
    },
@@ -151,7 +169,7 @@
    "rom_size": 8388608,
    "sha256": "5dfbae59e4a3860b740ccbb28f33aad624315e30bfca6d60abd62d12a89e0089",
    "units": {
-    "total": 959,
+    "total": 963,
     "unmapped": 0
    },
    "version": "us-rev1"
@@ -159,38 +177,47 @@
   {
    "blobs": {
     "decoded": 6364086,
-    "estimate": 0,
-    "total": 6734672
+    "estimate": 205904,
+    "total": 6606416
    },
    "cartridge_id": "NUS-NRWP-0",
    "code": {
-    "exact": 565416,
-    "fuzzy": 547596,
+    "exact": 563852,
+    "fuzzy": 549160,
     "matched": 1113012,
     "packed": {
      "exact": 0,
      "fuzzy": 0,
      "total": 0
     },
-    "total": 1117300
+    "total": 1113036
    },
    "container": {
-    "total": 266432
+    "alignment": {
+     "code": 52,
+     "data": 497
+    },
+    "image": 394688,
+    "slack": {
+     "code": 2216,
+     "data": 304
+    },
+    "total": 397757
    },
    "data": {
-    "exact": 269399,
+    "exact": 271395,
     "fuzzy": 0,
-    "matched": 269399,
+    "matched": 271395,
     "packed": {
      "exact": 0,
      "total": 0
     },
-    "total": 270204
+    "total": 271399
    },
    "description": "PAL release.",
    "functions": {
-    "exact": 2784,
-    "fuzzy": 1473,
+    "exact": 2779,
+    "fuzzy": 1478,
     "matched": 4257,
     "total": 4257
    },
@@ -229,7 +256,7 @@
    "rom_size": 8388608,
    "sha256": "d763cbbe485a5f9e1b7be97d5ac16735087e23d0bb62c05dc844e01b7e1156d1",
    "units": {
-    "total": 865,
+    "total": 868,
     "unmapped": 0
    },
    "version": "eu"
@@ -237,38 +264,47 @@
   {
    "blobs": {
     "decoded": 6456146,
-    "estimate": 0,
-    "total": 6803928
+    "estimate": 205844,
+    "total": 6696456
    },
    "cartridge_id": "NUS-NRWX-0",
    "code": {
-    "exact": 565700,
-    "fuzzy": 547696,
+    "exact": 564136,
+    "fuzzy": 549260,
     "matched": 1113396,
     "packed": {
      "exact": 0,
      "fuzzy": 0,
      "total": 0
     },
-    "total": 1117668
+    "total": 1113444
    },
    "container": {
-    "total": 266504
+    "alignment": {
+     "code": 20,
+     "data": 601
+    },
+    "image": 373976,
+    "slack": {
+     "code": 2208,
+     "data": 170
+    },
+    "total": 376975
    },
    "data": {
-    "exact": 199733,
+    "exact": 201729,
     "fuzzy": 0,
-    "matched": 199733,
+    "matched": 201729,
     "packed": {
      "exact": 0,
      "total": 0
     },
-    "total": 200508
+    "total": 201733
    },
    "description": "PAL multi-language release.",
    "functions": {
-    "exact": 2785,
-    "fuzzy": 1473,
+    "exact": 2780,
+    "fuzzy": 1478,
     "matched": 4258,
     "total": 4258
    },
@@ -307,46 +343,55 @@
    "rom_size": 8388608,
    "sha256": "511f6c876586bf401faf01a270c67f26fcb7db55ed3f35759c71ab15a29de750",
    "units": {
-    "total": 895,
+    "total": 898,
     "unmapped": 0
    },
    "version": "eu-x"
   },
   {
    "blobs": {
-    "decoded": 6594671,
+    "decoded": 6597143,
     "estimate": 0,
-    "total": 6739691
+    "total": 6602850
    },
    "cartridge_id": "NUS-NRWD-0",
    "code": {
-    "exact": 561204,
-    "fuzzy": 546140,
+    "exact": 559640,
+    "fuzzy": 547704,
     "matched": 1107344,
     "packed": {
      "exact": 0,
      "fuzzy": 0,
      "total": 0
     },
-    "total": 1111812
+    "total": 1107352
    },
    "container": {
-    "total": 266309
+    "alignment": {
+     "code": 24,
+     "data": 499
+    },
+    "image": 403150,
+    "slack": {
+     "code": 2328,
+     "data": 177
+    },
+    "total": 406178
    },
    "data": {
-    "exact": 270116,
+    "exact": 272224,
     "fuzzy": 0,
-    "matched": 270116,
+    "matched": 272224,
     "packed": {
      "exact": 0,
      "total": 0
     },
-    "total": 270796
+    "total": 272228
    },
    "description": "Censored German release.",
    "functions": {
-    "exact": 2781,
-    "fuzzy": 1472,
+    "exact": 2776,
+    "fuzzy": 1477,
     "matched": 4253,
     "total": 4253
    },
@@ -385,7 +430,7 @@
    "rom_size": 8388608,
    "sha256": "9dc401252bacb2ad7412ef003f97f28cb225d76b3cc76f430fbc27fa05067ca8",
    "units": {
-    "total": 874,
+    "total": 878,
     "unmapped": 0
    },
    "version": "de"
