@@ -20,6 +20,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Any
 
+from . import oldcode
 from .audio import Samples
 from .image import decode
 from .moved import Segments
@@ -94,7 +95,10 @@ def read_dump(root: Path, version: dict[str, Any]) -> bytes:
 
 
 def write(path: Path, ledger: Ledger) -> None:
-    rows = [{"start": s.start, "end": s.end, "name": s.name, "kind": s.kind, "exact": True} for s in sorted(ledger.spans)]
+    rows = [
+        {"start": s.start, "end": s.end, "name": s.name, "kind": s.kind, "exact": s.kind != oldcode.KIND}
+        for s in sorted(ledger.spans)
+    ]
     path.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as output:
         pending = Path(output.name)
@@ -105,6 +109,16 @@ def write(path: Path, ledger: Ledger) -> None:
             pending.replace(path)
         finally:
             pending.unlink(missing_ok=True)
+
+
+def write_listings(folder: Path, listings: dict[int, str]) -> None:
+    """Replace the assembly of the old code in `folder`."""
+    for old in folder.glob("*.s"):
+        old.unlink()
+    if listings:
+        folder.mkdir(parents=True, exist_ok=True)
+    for start, text in listings.items():
+        (folder / f"{start:06x}.s").write_text(text, encoding="utf-8")
 
 
 def summary(name: str, ledger: Ledger) -> str:
@@ -129,6 +143,7 @@ def main(argv: list[str]) -> int:
         outs = {name: root / project["project"]["build"] / name / "blobs-decoded.json" for name in names}
         for out in outs.values():
             out.unlink(missing_ok=True)  # a failed run must not leave the spans of an earlier one
+            write_listings(out.parent / "oldcode", {})
         roms = {name: read_dump(root, version) for name, version in versions.items()}
         functions = {
             name: function_ranges(root / "versions" / name / "symbols.tsv", version) for name, version in versions.items()
@@ -139,6 +154,7 @@ def main(argv: list[str]) -> int:
         )
         for name, out in outs.items():
             ledger = decode(roms[name], owned_ranges(versions[name]), links, data, samples)
+            write_listings(out.parent / "oldcode", oldcode.walk(ledger, name))
             write(out, ledger)
             print(summary(name, ledger))
     except (BlobError, OSError) as error:
