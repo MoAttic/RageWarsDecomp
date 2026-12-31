@@ -7,7 +7,7 @@
  * @behavior Lets the results screen read which character a trial uses.
  */
 typedef struct PreviewRecord {
-    char pad0[2];       /* @unread +0x0 */
+    char unread0[2];       /* @unread +0x0 */
     /** Level the trial plays on. @behavior MUST select the level of the trial. */
     u16 levelId; /* +0x2 */
     /** Character the trial uses. @behavior The preview MUST show this character. */

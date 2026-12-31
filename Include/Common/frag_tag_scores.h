@@ -154,7 +154,7 @@ struct MenuWeaponsUpdateWorldPlayers {
     u8 padCCA[0x1278 - 0xCCA];
     /** Set when the frontend is opened during play. */
     s32 open;
-    u8 pad127C[0x1284 - 0x127C]; /* @unread */
+    u8 unread127C[0x1284 - 0x127C]; /* @unread */
     /** Menu rules of the match. */
     MenuRules rules;
 };

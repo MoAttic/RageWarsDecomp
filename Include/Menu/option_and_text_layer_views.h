@@ -52,7 +52,7 @@ struct CMenuFontInfo_t {
  * @behavior Lets menu code reach the rules object that an outer record wraps.
  */
 struct Outer {
-    u8 pad0[0x14]; /* @unread */
+    u8 unread0[0x14]; /* @unread */
     /** Wrapped rules object. @behavior MUST NOT be null. */
     struct MenuRules *inner;
 };

@@ -42,7 +42,7 @@ struct PakPreview {
     /** Saved previous weapon. @behavior MAY be empty. */
     s16 lastAction;
     /** Bytes no code reads. @behavior Readers MUST NOT depend on them. */
-    u8 unusedAfterLastAction[4]; /* @unread */
+    u8 unread6C[4]; /* @unread */
     /** Saved track event bits. @behavior MUST be restored with the player. */
     u32 trackEventBits;
     /** Saved round state word. @behavior SHOULD be restored unchanged. */

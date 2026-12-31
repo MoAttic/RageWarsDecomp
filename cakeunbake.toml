@@ -31,9 +31,9 @@ docs_dir = "docs/Artifacts"
 "style.pad-access" = 0
 # Byte ranges in header structs whose fields are not recovered yet, including SDK records that no code reads.
 # Naming them without evidence would be a guess, so the count may only go down as fields are found.
-# An @unread slot is cleared only where all five dumps are present, and then the count is 482. CI has no dumps and
-# counts every slot, so the budget holds the count without them.
-"structure.header-pad-struct" = 530
+# An @unread range drops out only while the C source of the whole tree proves that no code reaches it. The proof
+# reads no dump, so CI and a checkout with dumps share this count.
+"structure.header-pad-struct" = 527
 
 [[version]]
 name = "us"

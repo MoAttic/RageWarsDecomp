@@ -50,7 +50,7 @@ struct NumberPadScreen {
     u8 pad1C[4];
     /** Number pad widget. @behavior MUST be hidden while the options are shown. */
     struct MenuWidget *keypadWidget;
-    u8 pad24[4]; /* @unread */
+    u8 unread24[4]; /* @unread */
     /** Number of digits to enter. @behavior MUST bound the entry. */
     s32 length;
     /** Entry mode. @behavior MUST be 1 while the number pad is open. */

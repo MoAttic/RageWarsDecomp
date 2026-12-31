@@ -52,10 +52,10 @@ typedef struct EnemyCollisionDefinition {
     f32 bodyHeight; /* 0x30 */
     /** Height of an inactive actor. @behavior Inactive actors MUST use it. */
     f32 inactiveHeight; /* 0x34 */
-    u8 pad38[4]; /* @unread */
+    u8 unread38[4]; /* @unread */
     /** Territory radius. @behavior Territory queries MUST return it. */
     f32 territoryRadius; /* 0x3C */
-    u8 pad40[0xC]; /* @unread */
+    u8 unread40[0xC]; /* @unread */
     /** Collision option bits. @behavior Option queries MUST mask this word. */
     s32 optionFlags; /* 0x4C */
     /** Value read by InstHdr_GetTypeOneResourceValue50. @behavior Only kind 1 definitions MUST supply it. */
@@ -105,7 +105,7 @@ typedef struct CollisionShapeResource {
     f32 height; /* 0x1C */
     /** Width of the shape. @behavior Radius queries of mode 2 MUST compare it. */
     f32 width; /* 0x20 */
-    u8 pad24[4]; /* @unread */
+    u8 unread24[4]; /* @unread */
     /** Depth of the shape. @behavior Radius queries of mode 2 MUST compare it. */
     f32 depth; /* 0x28 */
 } CollisionShapeResource;

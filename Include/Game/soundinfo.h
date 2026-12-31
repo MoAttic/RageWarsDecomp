@@ -43,7 +43,7 @@ struct PackedCurveSegment {
  */
 struct ScalarSampleDecodeState {
     Polytrak2QuantizationRange quantization; /* bit width, range start and range delta */
-    s32 pad0C; /* @unread bytes with no known use */
+    s32 unreadC; /* @unread bytes with no known use */
     u32 stream; /* bit cursor */
     s32 first_bits; /* raw first range end */
     s32 second_bits; /* raw second range end */

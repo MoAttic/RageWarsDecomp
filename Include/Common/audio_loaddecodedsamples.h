@@ -84,7 +84,7 @@ extern float g_audioSamplePositiveRoundingBias;
  */
 typedef struct TransformAudioFrame {
     s16 bandScales[16];
-    u8 padBeforeCoefficients[0xA0 - 0x20]; /* @unread */
+    u8 unread20[0xA0 - 0x20]; /* @unread */
     s16 coefficients[256];
 } TransformAudioFrame;
 

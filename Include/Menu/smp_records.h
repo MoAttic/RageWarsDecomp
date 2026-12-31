@@ -17,7 +17,7 @@ typedef struct Key Key;
  * @behavior Lets Smp code read that one word of the record.
  */
 struct Access_s32_5C {
-    char padBeforeField[0x5C]; /* @unread */
+    char unread0[0x5C]; /* @unread */
     s32 field;
 };
 
@@ -28,7 +28,7 @@ typedef struct Access_s32_5C Access_s32_5C;
  * @behavior Tells the flicker widget whether a flicker still has to start.
  */
 struct StateBlock {
-    char pad0[0x84]; /* @unread */
+    char unread0[0x84]; /* @unread */
     s32 flickerPending;
 };
 

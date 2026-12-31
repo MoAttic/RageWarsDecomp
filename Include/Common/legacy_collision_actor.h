@@ -68,7 +68,7 @@ struct Shared_CollisionActor {
     s32 alternateAnimationMatrices;
     /** Shadow record of the actor (+0xBC). */
     void *shadow;
-    u8 padC0[4]; /* @unread */
+    u8 unreadC0[4]; /* @unread */
     /** Resource of the actor model (+0xC4). */
     s32 resource;
     /** Key of the model resource (+0xC8). */
@@ -297,7 +297,7 @@ struct Shared_CollisionMoveFrame {
     f32 groundTime;
     /** Point of the ground hit (+0x280). */
     CVector3 groundHit;
-    u8 pad28C[4]; /* @unread */
+    u8 unread28C[4]; /* @unread */
     /** Collision response flags of the probe settings (+0x290). */
     u32 probeFlags;
     /** Behaviour bytes of the probe settings (+0x294). */
@@ -312,7 +312,7 @@ struct Shared_CollisionMoveFrame {
     s32 probeWord5;
     /** Water friction bits of the probe settings (+0x2A8). */
     s32 probeWord6;
-    u8 pad2AC[4]; /* @unread */
+    u8 unread2AC[4]; /* @unread */
     /** Heading of the actor during the move (+0x2B0). */
     f32 heading;
 };

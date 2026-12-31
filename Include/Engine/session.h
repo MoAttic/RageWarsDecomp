@@ -81,7 +81,7 @@ typedef struct Draw Draw;
  */
 typedef struct SessionHandlerRow {
     void (*update)(void *);
-    char padAfterUpdate[8]; /* @unread */
+    char unread4[8]; /* @unread */
 } SessionHandlerRow;
 
 /**
@@ -129,7 +129,7 @@ extern void SetN64_EmptyVideoModeHookSecondUs(void);
 struct IntegerStateB0 {
     unsigned char padding_0[136];
     s32 first;
-    unsigned char padding_8C[32]; /* @unread */
+    unsigned char unread8C[32]; /* @unread */
     s32 transitionActive;
 };
 

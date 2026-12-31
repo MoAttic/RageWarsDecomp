@@ -2436,9 +2436,9 @@ struct Source110 {
     s16 counter;
     s8 state_changed;
     u8 animationChanged; /* 0x10F */
-    u8 pad110[0x13]; /* @unread */
+    u8 unread110[0x13]; /* @unread */
     u8 stateChanged; /* 0x123 */
-    u8 pad124[0x2E0 - 0x124]; /* @unread */
+    u8 unread124[0x2E0 - 0x124]; /* @unread */
     u32 renderFlags; /* 0x2E0 */
 };
 struct Dest;
@@ -2478,7 +2478,7 @@ struct Dest {
     f32 height90;
     u8 state94, state95;
     s16 state96;
-    u8 padBeforeHeight9C[4]; /* @unread */
+    u8 unread98[4]; /* @unread */
     f32 height9C;
     CVector3 positionA0;
     void *surfaceAC;
@@ -2491,7 +2491,7 @@ struct Dest {
     u8 count;
     s8 secondaryLevel; /* 0xCC */
     s32 clearedAfterLevels, reservedWordBeforeTail;
-    u8 padBeforeSound[0x24]; /* @unread */
+    u8 unreadD8[0x24]; /* @unread */
     struct CLoopingSoundData_t *sound; /* 0xFC */
     u8 pending; /* 0x100 */
     s16 channel; /* 0x102 */
@@ -2563,7 +2563,7 @@ struct EffectEventsSpawnAttachedEffect {
     f32 scale;
     char pad70[0x1D8 - 0x70];
     void *target;
-    char pad1DC[0x2A0 - 0x1DC]; /* @unread */
+    char unread1DC[0x2A0 - 0x1DC]; /* @unread */
     CVector3 offset;
     char pad2AC[0x11E8 - 0x2AC];
     struct EffectEventsSpawnAttachedEffect *child;
@@ -2630,7 +2630,7 @@ struct HudCue {
     s32 ambient;
     s32 cue0;
     s32 cue1;
-    char pad10[4]; /* @unread */
+    char unread10[4]; /* @unread */
     s32 resetAfterCues;
     s32 state;
 };
@@ -2733,10 +2733,10 @@ struct OptionsOpenScreen {
     void *buttons[4];
     char pad1C[0x20 - 0x1C];
     struct MenuWidget *cursor;
-    char pad24[0x28 - 0x24]; /* @unread */
+    char unread24[0x28 - 0x24]; /* @unread */
     s32 length;
     s32 mode;
-    char pad30[0x34 - 0x30]; /* @unread */
+    char unread30[0x34 - 0x30]; /* @unread */
     s32 open;
     s32 full;
 };
@@ -2829,7 +2829,7 @@ struct Selection {
     u8 pad0[0x1BC];
     s32 stage;
     s32 selection;
-    u8 pad1C4[4]; /* @unread */
+    u8 unread1C4[4]; /* @unread */
     s32 matches;
 };
 struct Record;

@@ -22,7 +22,7 @@ struct SoundOptionsScreen {
     void *music;
     /** Sound effects volume slider. @behavior Its item MUST become the effects volume. */
     void *effects;
-    char pad10[0x14 - 0x10]; /* @unread */
+    char unread10[0x14 - 0x10]; /* @unread */
     /** Screen to switch to, or -1. @behavior MUST be -1 to go back. */
     s32 target;
 };
