@@ -352,22 +352,22 @@ struct TargetedPickupData {
 /* G_PICKUPAMMODEFINITIONS.CPP */
 #if defined(VERSION_US_REV1)
 Shared_PickupAmmoDefinition g_pickupAmmoDefinitions[16] = {
-    { &g_pickupLabelDirectory[102], 0x0BD9, 0x0DFC, { 0, 0 }, 0, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
-    { &g_pickupLabelDirectory[102], 0x0BDA, 0x0DFC, { 0, 0 }, 0, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
-    { &g_pickupLabelDirectory[102], 0x0BDB, 0x0DFC, { 0, 0 }, 0, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
-    { &g_pickupLabelDirectory[102], 0x0BDC, 0x0DFC, { 0, 0 }, 0, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
-    { &g_pickupLabelDirectory[102], 0x0BDD, 0x0DFC, { 0, 0 }, 0, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
-    { &g_pickupLabelDirectory[102], 0x0BDE, 0x0DFC, { 0, 0 }, 0, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
-    { &g_pickupLabelDirectory[102], 0x0BDF, 0x0DFC, { 0, 0 }, 0, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
-    { &g_pickupLabelDirectory[102], 0x0BE0, 0x0DFC, { 0, 0 }, 0, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
-    { &g_pickupLabelDirectory[102], 0x0BE1, 0x0DFC, { 0, 0 }, 0, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
-    { &g_pickupLabelDirectory[102], 0x0BE2, 0x0DFC, { 0, 0 }, 0, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
-    { &g_pickupLabelDirectory[102], 0x0BE3, 0x0DFC, { 0, 0 }, 0, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
-    { &g_pickupLabelDirectory[102], 0x0BE4, 0x0DFC, { 0, 0 }, 0, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
-    { &g_pickupLabelDirectory[102], 0x0BE5, 0x0DFC, { 0, 0 }, 0, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
-    { &g_pickupLabelDirectory[102], 0x0BE6, 0x0DFC, { 0, 0 }, 0, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
-    { &g_pickupLabelDirectory[102], 0x0BE7, 0x0DFC, { 0, 0 }, 0, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
-    { &g_pickupLabelDirectory[102], 0x0BE8, 0x0DFC, { 0, 0 }, 0, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
+    { &g_pickupLabelDirectory[102], 0x0BD9, 0x0DFC, { 0, 0 }, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
+    { &g_pickupLabelDirectory[102], 0x0BDA, 0x0DFC, { 0, 0 }, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
+    { &g_pickupLabelDirectory[102], 0x0BDB, 0x0DFC, { 0, 0 }, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
+    { &g_pickupLabelDirectory[102], 0x0BDC, 0x0DFC, { 0, 0 }, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
+    { &g_pickupLabelDirectory[102], 0x0BDD, 0x0DFC, { 0, 0 }, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
+    { &g_pickupLabelDirectory[102], 0x0BDE, 0x0DFC, { 0, 0 }, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
+    { &g_pickupLabelDirectory[102], 0x0BDF, 0x0DFC, { 0, 0 }, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
+    { &g_pickupLabelDirectory[102], 0x0BE0, 0x0DFC, { 0, 0 }, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
+    { &g_pickupLabelDirectory[102], 0x0BE1, 0x0DFC, { 0, 0 }, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
+    { &g_pickupLabelDirectory[102], 0x0BE2, 0x0DFC, { 0, 0 }, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
+    { &g_pickupLabelDirectory[102], 0x0BE3, 0x0DFC, { 0, 0 }, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
+    { &g_pickupLabelDirectory[102], 0x0BE4, 0x0DFC, { 0, 0 }, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
+    { &g_pickupLabelDirectory[102], 0x0BE5, 0x0DFC, { 0, 0 }, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
+    { &g_pickupLabelDirectory[102], 0x0BE6, 0x0DFC, { 0, 0 }, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
+    { &g_pickupLabelDirectory[102], 0x0BE7, 0x0DFC, { 0, 0 }, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
+    { &g_pickupLabelDirectory[102], 0x0BE8, 0x0DFC, { 0, 0 }, 0, 0, 0, (void *)g_pickup_ApplyAmmoBundleEntry },
 };
 #endif
 

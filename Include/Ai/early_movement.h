@@ -23,7 +23,6 @@ typedef struct {
     u32 flags;
     s32 animation;
     u16 mode;
-    u16 reserved;
 } EarlyMovementSettings;
 
 /**

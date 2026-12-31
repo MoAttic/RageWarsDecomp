@@ -3,7 +3,7 @@
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 const EarlyMovementTargets g_earlyWadingTargets = { g_earlyEnterWading, g_earlyUpdateWadingState, g_earlyWadingCollision };
 
-const EarlyMovementSettings g_earlyWadingSettings = { 0x80, 2210, 2, 0 };
+const EarlyMovementSettings g_earlyWadingSettings = { 0x80, 2210, 2 };
 
 const EarlyMovementTargets g_earlyAlternateWadeTargets = { g_earlyEnterWading, g_earlyUpdateWadingState, g_earlyWadingCollision };
 
@@ -11,14 +11,14 @@ const struct {
     EarlyMovementSettings settings;
     EarlyMovementRow following[6];
 } g_earlyWaterMovement = {
-    { 0x80, 2210, 3, 0 },
+    { 0x80, 2210, 3 },
     {
-        { { g_earlyAbsorbImpact, g_earlyUpdateFloatingState, g_earlyFloatingCollision }, { 0x40, 2210, 2, 0 } },
-        { { g_earlyAbsorbImpact, g_earlyUpdateFloatingState, g_earlyFloatingCollision }, { 0x40, 2210, 3, 0 } },
-        { { g_earlyDampMotion, g_earlyResetMovementInput, g_earlyTravelCollision }, { 0, 2010, 2, 0 } },
-        { { g_earlyDampMotion, g_earlyResetMovementInput, g_earlyTravelCollision }, { 0, 2010, 2, 0 } },
-        { { g_earlyEnterSwimming, g_earlyUpdateSwimmingState, g_earlySwimmingCollision }, { 0x100, 2620, 2, 0 } },
-        { { g_earlyResetObjectVelocity, g_earlyResetStunAndMotion, g_earlyGroundCollision }, { 1u << 19, 1, 2, 0 } },
+        { { g_earlyAbsorbImpact, g_earlyUpdateFloatingState, g_earlyFloatingCollision }, { 0x40, 2210, 2 } },
+        { { g_earlyAbsorbImpact, g_earlyUpdateFloatingState, g_earlyFloatingCollision }, { 0x40, 2210, 3 } },
+        { { g_earlyDampMotion, g_earlyResetMovementInput, g_earlyTravelCollision }, { 0, 2010, 2 } },
+        { { g_earlyDampMotion, g_earlyResetMovementInput, g_earlyTravelCollision }, { 0, 2010, 2 } },
+        { { g_earlyEnterSwimming, g_earlyUpdateSwimmingState, g_earlySwimmingCollision }, { 0x100, 2620, 2 } },
+        { { g_earlyResetObjectVelocity, g_earlyResetStunAndMotion, g_earlyGroundCollision }, { 1u << 19, 1, 2 } },
     },
 };
 
@@ -28,9 +28,9 @@ const struct {
     EarlyMovementSettings settings;
     EarlyMovementRow following[1];
 } g_earlyResetViewSettings = {
-    { 1u << 20, 1, 2, 0 },
+    { 1u << 20, 1, 2 },
     {
-        { { g_earlyResetPlayerAfterDeath, g_earlyUpdateAfterReset, g_earlyDeathCollision }, { 0, 0, 1, 0 } },
+        { { g_earlyResetPlayerAfterDeath, g_earlyUpdateAfterReset, g_earlyDeathCollision }, { 0, 0, 1 } },
     },
 };
 
@@ -38,7 +38,7 @@ const struct {
 /* The second table shares callbacks and collision data but selects different animations. */
 const EarlyMovementTargets g_earlySecondWadingTargets = { g_earlyEnterWading, g_earlyUpdateWadingState, g_earlyWadingCollision };
 
-const EarlyMovementSettings g_earlySecondWadingSettings = { 0x80, 2210, 2, 0 };
+const EarlyMovementSettings g_earlySecondWadingSettings = { 0x80, 2210, 2 };
 
 const EarlyMovementTargets g_earlySecondAlternateWadeTargets = { g_earlyEnterWading, g_earlyUpdateWadingState, g_earlyWadingCollision };
 
@@ -46,14 +46,14 @@ const struct {
     EarlyMovementSettings settings;
     EarlyMovementRow following[6];
 } g_earlySecondWaterMovement = {
-    { 0x80, 2210, 3, 0 },
+    { 0x80, 2210, 3 },
     {
-        { { g_earlyAbsorbImpact, g_earlyUpdateFloatingState, g_earlyFloatingCollision }, { 0x40, 2210, 2, 0 } },
-        { { g_earlyAbsorbImpact, g_earlyUpdateFloatingState, g_earlyFloatingCollision }, { 0x40, 2210, 3, 0 } },
-        { { g_earlyDampMotion, g_earlyResetMovementInput, g_earlyTravelCollision }, { 0, 24105, 2, 0 } },
-        { { g_earlyDampMotion, g_earlyResetMovementInput, g_earlyTravelCollision }, { 0, 24105, 2, 0 } },
-        { { g_earlyEnterSwimming, g_earlyUpdateSwimmingState, g_earlySwimmingCollision }, { 0x100, 24104, 2, 0 } },
-        { { g_earlyResetObjectVelocity, g_earlyResetStunAndMotion, g_earlyGroundCollision }, { 1u << 19, 24100, 2, 0 } },
+        { { g_earlyAbsorbImpact, g_earlyUpdateFloatingState, g_earlyFloatingCollision }, { 0x40, 2210, 2 } },
+        { { g_earlyAbsorbImpact, g_earlyUpdateFloatingState, g_earlyFloatingCollision }, { 0x40, 2210, 3 } },
+        { { g_earlyDampMotion, g_earlyResetMovementInput, g_earlyTravelCollision }, { 0, 24105, 2 } },
+        { { g_earlyDampMotion, g_earlyResetMovementInput, g_earlyTravelCollision }, { 0, 24105, 2 } },
+        { { g_earlyEnterSwimming, g_earlyUpdateSwimmingState, g_earlySwimmingCollision }, { 0x100, 24104, 2 } },
+        { { g_earlyResetObjectVelocity, g_earlyResetStunAndMotion, g_earlyGroundCollision }, { 1u << 19, 24100, 2 } },
     },
 };
 
@@ -63,9 +63,9 @@ const struct {
     EarlyMovementSettings settings;
     EarlyMovementRow following[1];
 } g_earlySecondResetViewSettings = {
-    { 1u << 20, 24100, 2, 0 },
+    { 1u << 20, 24100, 2 },
     {
-        { { g_earlyResetPlayerAfterDeath, g_earlyUpdateAfterReset, g_earlyDeathCollision }, { 0, 0, 1, 0 } },
+        { { g_earlyResetPlayerAfterDeath, g_earlyUpdateAfterReset, g_earlyDeathCollision }, { 0, 0, 1 } },
     },
 };
 

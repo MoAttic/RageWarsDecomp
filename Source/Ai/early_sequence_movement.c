@@ -14,9 +14,9 @@ const struct {
     EarlyMovementRow following[1];
 } g_earlyStunAndReset = {
     0, g_earlyDefaultCollision,
-    { 0, 0, 1, 0 },
+    { 0, 0, 1 },
     {
-        { { g_earlyResetStunFlags, g_earlyEmptyAfterReset, g_earlyDefaultCollision }, { 0, 0, 1, 0 } },
+        { { g_earlyResetStunFlags, g_earlyEmptyAfterReset, g_earlyDefaultCollision }, { 0, 0, 1 } },
     },
 };
 
@@ -26,20 +26,20 @@ const struct {
     EarlyMovementSettings settings;
     EarlyMovementRow following[12];
 } g_earlyDeathStates = {
-    { 0, 0, 1, 0 },
+    { 0, 0, 1 },
     {
-        { { g_earlyStartGroundDeath, g_earlyWaitGroundDeath, g_earlyDeathCollision }, { 0, 7000, 1, 0 } },
-        { { g_earlyStartQuicksandDeath, g_earlyWaitQuicksandDeath, g_earlyDeathCollision }, { 0, 7100, 1, 0 } },
-        { { g_earlyStartPrimagenDeath, g_earlyWaitPrimagenDeath, g_earlyDeathCollision }, { 0, 7101, 1, 0 } },
-        { { g_earlyStartExplosiveDeath, g_earlyWaitExplosiveDeath, g_earlyDeathCollision }, { 0, 7200, 1, 0 } },
-        { { g_earlyStartImpalementDeath, g_earlyWaitImpalementDeath, g_earlyDeathCollision }, { 0, 7201, 1, 0 } },
-        { { g_earlyStartLavaDeath, g_earlyWaitLavaDeath, g_earlyDeathCollision }, { 0, 7400, 1, 0 } },
-        { { g_earlyStartCrawlDeath, g_earlyWaitCrawlDeath, g_earlyDeathCollision }, { 0, 7005, 1, 0 } },
-        { { g_earlyStartRunningDeath, g_earlyWaitRunningDeath, g_earlyDeathCollision }, { 0, 7500, 1, 0 } },
-        { { g_earlyStartBackwardDeath, g_earlyWaitBackwardDeath, g_earlyDeathCollision }, { 0, 7505, 1, 0 } },
-        { { g_earlyStartDrowningDeath, g_earlyWaitDrowningDeath, g_earlyDrowningAndFallingCollision }, { 0, 7020, 1, 0 } },
-        { { g_earlyStartFallingDeath, g_earlyWaitFallingDeath, g_earlyDrowningAndFallingCollision }, { 0, 7010, 1, 0 } },
-        { { g_earlyStartClimbingDeath, g_earlyWaitClimbingDeath, g_earlyDeathCollision }, { 0, 7004, 1, 0 } },
+        { { g_earlyStartGroundDeath, g_earlyWaitGroundDeath, g_earlyDeathCollision }, { 0, 7000, 1 } },
+        { { g_earlyStartQuicksandDeath, g_earlyWaitQuicksandDeath, g_earlyDeathCollision }, { 0, 7100, 1 } },
+        { { g_earlyStartPrimagenDeath, g_earlyWaitPrimagenDeath, g_earlyDeathCollision }, { 0, 7101, 1 } },
+        { { g_earlyStartExplosiveDeath, g_earlyWaitExplosiveDeath, g_earlyDeathCollision }, { 0, 7200, 1 } },
+        { { g_earlyStartImpalementDeath, g_earlyWaitImpalementDeath, g_earlyDeathCollision }, { 0, 7201, 1 } },
+        { { g_earlyStartLavaDeath, g_earlyWaitLavaDeath, g_earlyDeathCollision }, { 0, 7400, 1 } },
+        { { g_earlyStartCrawlDeath, g_earlyWaitCrawlDeath, g_earlyDeathCollision }, { 0, 7005, 1 } },
+        { { g_earlyStartRunningDeath, g_earlyWaitRunningDeath, g_earlyDeathCollision }, { 0, 7500, 1 } },
+        { { g_earlyStartBackwardDeath, g_earlyWaitBackwardDeath, g_earlyDeathCollision }, { 0, 7505, 1 } },
+        { { g_earlyStartDrowningDeath, g_earlyWaitDrowningDeath, g_earlyDrowningAndFallingCollision }, { 0, 7020, 1 } },
+        { { g_earlyStartFallingDeath, g_earlyWaitFallingDeath, g_earlyDrowningAndFallingCollision }, { 0, 7010, 1 } },
+        { { g_earlyStartClimbingDeath, g_earlyWaitClimbingDeath, g_earlyDeathCollision }, { 0, 7004, 1 } },
     },
 };
 
@@ -54,20 +54,20 @@ const struct {
     EarlyMovementRow following[12];
 } g_earlySequenceStates = {
     0, g_earlyDeathCollision,
-    { 0, 0, 1, 0 },
+    { 0, 0, 1 },
     {
-        { { g_earlyInitializeModelEffect, g_earlyUpdateTravel, g_earlyTravelCollision }, { 0, 2030, 1, 0 } },
-        { { g_earlyClearWeaponLock, g_earlyStartMovingSequence, g_earlySequenceCollision }, { 0x8000, 2010, 2, 0 } },
-        { { g_earlyResetWeaponLock, g_earlyStartStoppedSequence, g_earlySequenceCollision }, { 0x8000, 2010, 3, 0 } },
-        { { g_earlyOffsetForForceMarker, g_earlyHazardDamage, g_earlyGroundCollision }, { 0, 9200, 2, 0 } },
-        { { g_earlyStartFacing, g_earlyUpdateFacing, g_earlyGroundCollision }, { 0, 1, 2, 0 } },
-        { { g_earlyStartRoundView, g_earlyUpdateRoundView, g_earlyGroundCollision }, { 0, 1, 2, 0 } },
-        { { g_earlyStartChestburster, g_earlyWaitChestburster, g_earlyDeathCollision }, { 0, 7043, 1, 0 } },
-        { { g_earlyStartSwimmingChestburster, g_earlyWaitSwimmingChestburster, g_earlyDeathCollision }, { 0, 7044, 1, 0 } },
-        { { g_earlyStartRaptorChestburster, g_earlyWaitRaptorChestburster, g_earlyDeathCollision }, { 0, 7045, 1, 0 } },
-        { { g_earlyStartSwimmingRaptorChestburster, g_earlyWaitSwimmingRaptorChestburster, g_earlyDeathCollision }, { 0, 7046, 1, 0 } },
-        { { g_earlyStartTransitionBeforeRunEnd, g_earlyUpdateTransitionBeforeRunEnd, g_earlyGroundCollision }, { 0, 23300, 2, 0 } },
-        { { g_earlySetRunEndFlag, g_earlyUpdateRunEndTransition, g_earlyGroundCollision }, { 0, 23301, 2, 0 } },
+        { { g_earlyInitializeModelEffect, g_earlyUpdateTravel, g_earlyTravelCollision }, { 0, 2030, 1 } },
+        { { g_earlyClearWeaponLock, g_earlyStartMovingSequence, g_earlySequenceCollision }, { 0x8000, 2010, 2 } },
+        { { g_earlyResetWeaponLock, g_earlyStartStoppedSequence, g_earlySequenceCollision }, { 0x8000, 2010, 3 } },
+        { { g_earlyOffsetForForceMarker, g_earlyHazardDamage, g_earlyGroundCollision }, { 0, 9200, 2 } },
+        { { g_earlyStartFacing, g_earlyUpdateFacing, g_earlyGroundCollision }, { 0, 1, 2 } },
+        { { g_earlyStartRoundView, g_earlyUpdateRoundView, g_earlyGroundCollision }, { 0, 1, 2 } },
+        { { g_earlyStartChestburster, g_earlyWaitChestburster, g_earlyDeathCollision }, { 0, 7043, 1 } },
+        { { g_earlyStartSwimmingChestburster, g_earlyWaitSwimmingChestburster, g_earlyDeathCollision }, { 0, 7044, 1 } },
+        { { g_earlyStartRaptorChestburster, g_earlyWaitRaptorChestburster, g_earlyDeathCollision }, { 0, 7045, 1 } },
+        { { g_earlyStartSwimmingRaptorChestburster, g_earlyWaitSwimmingRaptorChestburster, g_earlyDeathCollision }, { 0, 7046, 1 } },
+        { { g_earlyStartTransitionBeforeRunEnd, g_earlyUpdateTransitionBeforeRunEnd, g_earlyGroundCollision }, { 0, 23300, 2 } },
+        { { g_earlySetRunEndFlag, g_earlyUpdateRunEndTransition, g_earlyGroundCollision }, { 0, 23301, 2 } },
     },
 };
 
@@ -82,9 +82,9 @@ const struct {
     EarlyMovementRow following[1];
 } g_earlySecondStunAndReset = {
     0, g_earlyDefaultCollision,
-    { 0, 0, 1, 0 },
+    { 0, 0, 1 },
     {
-        { { g_earlyResetStunFlags, g_earlyEmptyAfterReset, g_earlyDefaultCollision }, { 0, 0, 1, 0 } },
+        { { g_earlyResetStunFlags, g_earlyEmptyAfterReset, g_earlyDefaultCollision }, { 0, 0, 1 } },
     },
 };
 
@@ -94,20 +94,20 @@ const struct {
     EarlyMovementSettings settings;
     EarlyMovementRow following[12];
 } g_earlySecondDeathStates = {
-    { 0, 0, 1, 0 },
+    { 0, 0, 1 },
     {
-        { { g_earlyStartGroundDeath, g_earlyWaitGroundDeath, g_earlyDeathCollision }, { 0, 7000, 1, 0 } },
-        { { g_earlyStartQuicksandDeath, g_earlyWaitQuicksandDeath, g_earlyDeathCollision }, { 0, 7100, 1, 0 } },
-        { { g_earlyStartPrimagenDeath, g_earlyWaitPrimagenDeath, g_earlyDeathCollision }, { 0, 7101, 1, 0 } },
-        { { g_earlyStartExplosiveDeath, g_earlyWaitExplosiveDeath, g_earlyDeathCollision }, { 0, 7200, 1, 0 } },
-        { { g_earlyStartImpalementDeath, g_earlyWaitImpalementDeath, g_earlyDeathCollision }, { 0, 7201, 1, 0 } },
-        { { g_earlyStartLavaDeath, g_earlyWaitLavaDeath, g_earlyDeathCollision }, { 0, 7400, 1, 0 } },
-        { { g_earlyStartCrawlDeath, g_earlyWaitCrawlDeath, g_earlyDeathCollision }, { 0, 7005, 1, 0 } },
-        { { g_earlyStartRunningDeath, g_earlyWaitRunningDeath, g_earlyDeathCollision }, { 0, 7500, 1, 0 } },
-        { { g_earlyStartBackwardDeath, g_earlyWaitBackwardDeath, g_earlyDeathCollision }, { 0, 7505, 1, 0 } },
-        { { g_earlyStartDrowningDeath, g_earlyWaitDrowningDeath, g_earlyDrowningAndFallingCollision }, { 0, 7020, 1, 0 } },
-        { { g_earlyStartFallingDeath, g_earlyWaitFallingDeath, g_earlyDrowningAndFallingCollision }, { 0, 7010, 1, 0 } },
-        { { g_earlyStartClimbingDeath, g_earlyWaitClimbingDeath, g_earlyDeathCollision }, { 0, 7011, 1, 0 } },
+        { { g_earlyStartGroundDeath, g_earlyWaitGroundDeath, g_earlyDeathCollision }, { 0, 7000, 1 } },
+        { { g_earlyStartQuicksandDeath, g_earlyWaitQuicksandDeath, g_earlyDeathCollision }, { 0, 7100, 1 } },
+        { { g_earlyStartPrimagenDeath, g_earlyWaitPrimagenDeath, g_earlyDeathCollision }, { 0, 7101, 1 } },
+        { { g_earlyStartExplosiveDeath, g_earlyWaitExplosiveDeath, g_earlyDeathCollision }, { 0, 7200, 1 } },
+        { { g_earlyStartImpalementDeath, g_earlyWaitImpalementDeath, g_earlyDeathCollision }, { 0, 7201, 1 } },
+        { { g_earlyStartLavaDeath, g_earlyWaitLavaDeath, g_earlyDeathCollision }, { 0, 7400, 1 } },
+        { { g_earlyStartCrawlDeath, g_earlyWaitCrawlDeath, g_earlyDeathCollision }, { 0, 7005, 1 } },
+        { { g_earlyStartRunningDeath, g_earlyWaitRunningDeath, g_earlyDeathCollision }, { 0, 7500, 1 } },
+        { { g_earlyStartBackwardDeath, g_earlyWaitBackwardDeath, g_earlyDeathCollision }, { 0, 7505, 1 } },
+        { { g_earlyStartDrowningDeath, g_earlyWaitDrowningDeath, g_earlyDrowningAndFallingCollision }, { 0, 7020, 1 } },
+        { { g_earlyStartFallingDeath, g_earlyWaitFallingDeath, g_earlyDrowningAndFallingCollision }, { 0, 7010, 1 } },
+        { { g_earlyStartClimbingDeath, g_earlyWaitClimbingDeath, g_earlyDeathCollision }, { 0, 7011, 1 } },
     },
 };
 
@@ -127,20 +127,20 @@ const struct {
     char symbol[4];
 } g_earlySecondSequenceStates = {
     0, g_earlyDeathCollision,
-    { 0, 0, 1, 0 },
+    { 0, 0, 1 },
     {
-        { { g_earlyInitializeModelEffect, g_earlyUpdateTravel, g_earlyTravelCollision }, { 0, 24109, 1, 0 } },
-        { { g_earlyClearWeaponLock, g_earlyStartMovingSequence, g_earlySequenceCollision }, { 0x8000, 24105, 2, 0 } },
-        { { g_earlyResetWeaponLock, g_earlyStartStoppedSequence, g_earlySequenceCollision }, { 0x8000, 24105, 3, 0 } },
-        { { g_earlyOffsetForForceMarker, g_earlyHazardDamage, g_earlyGroundCollision }, { 0, 9200, 2, 0 } },
-        { { g_earlyStartFacing, g_earlyUpdateFacing, g_earlyGroundCollision }, { 0, 24100, 2, 0 } },
-        { { g_earlyStartRoundView, g_earlyUpdateRoundView, g_earlyGroundCollision }, { 0, 24100, 2, 0 } },
-        { { g_earlyStartRequestCinemaTrack, g_earlyRequestCinemaTrack, g_earlyGroundCollision }, { 0, 7043, 2, 0 } },
-        { { g_earlyStartSwimmingChestburster, g_earlyWaitSwimmingChestburster, g_earlyDeathCollision }, { 0, 7044, 1, 0 } },
-        { { g_earlyStartRaptorChestburster, g_earlyWaitRaptorChestburster, g_earlyDeathCollision }, { 0, 7045, 1, 0 } },
-        { { g_earlyStartSwimmingRaptorChestburster, g_earlyWaitSwimmingRaptorChestburster, g_earlyDeathCollision }, { 0, 7046, 1, 0 } },
-        { { g_earlyStartTransitionBeforeRunEnd, g_earlyUpdateTransitionBeforeRunEnd, g_earlyGroundCollision }, { 0, 23300, 2, 0 } },
-        { { g_earlySetRunEndFlag, g_earlyUpdateRunEndTransition, g_earlyGroundCollision }, { 0, 23301, 2, 0 } },
+        { { g_earlyInitializeModelEffect, g_earlyUpdateTravel, g_earlyTravelCollision }, { 0, 24109, 1 } },
+        { { g_earlyClearWeaponLock, g_earlyStartMovingSequence, g_earlySequenceCollision }, { 0x8000, 24105, 2 } },
+        { { g_earlyResetWeaponLock, g_earlyStartStoppedSequence, g_earlySequenceCollision }, { 0x8000, 24105, 3 } },
+        { { g_earlyOffsetForForceMarker, g_earlyHazardDamage, g_earlyGroundCollision }, { 0, 9200, 2 } },
+        { { g_earlyStartFacing, g_earlyUpdateFacing, g_earlyGroundCollision }, { 0, 24100, 2 } },
+        { { g_earlyStartRoundView, g_earlyUpdateRoundView, g_earlyGroundCollision }, { 0, 24100, 2 } },
+        { { g_earlyStartRequestCinemaTrack, g_earlyRequestCinemaTrack, g_earlyGroundCollision }, { 0, 7043, 2 } },
+        { { g_earlyStartSwimmingChestburster, g_earlyWaitSwimmingChestburster, g_earlyDeathCollision }, { 0, 7044, 1 } },
+        { { g_earlyStartRaptorChestburster, g_earlyWaitRaptorChestburster, g_earlyDeathCollision }, { 0, 7045, 1 } },
+        { { g_earlyStartSwimmingRaptorChestburster, g_earlyWaitSwimmingRaptorChestburster, g_earlyDeathCollision }, { 0, 7046, 1 } },
+        { { g_earlyStartTransitionBeforeRunEnd, g_earlyUpdateTransitionBeforeRunEnd, g_earlyGroundCollision }, { 0, 23300, 2 } },
+        { { g_earlySetRunEndFlag, g_earlyUpdateRunEndTransition, g_earlyGroundCollision }, { 0, 23301, 2 } },
     },
     { 0, 299, 299, 299, 299, 299, 299, 299, 299, 299, 299, 0 },
     {
