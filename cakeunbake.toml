@@ -46,8 +46,21 @@ description = "First NTSC release (black cartridge)."
 [[version.segment]]
 name = "game_code"
 rom = 0x1000
-end = 0xc24f0
+end = 0x3414
 vram = 0x80200400
+
+[[version.segment]]
+name = "game_code_maincode"
+rom = 0x3414
+end = 0x3438
+vram = 0x80202814
+code = false
+
+[[version.segment]]
+name = "game_code_3438"
+rom = 0x3438
+end = 0xc24f0
+vram = 0x80202838
 
 [[version.segment]]
 name = "game_data"
@@ -59,8 +72,47 @@ code = false
 [[version.segment]]
 name = "ovl_frontendMenu"
 rom = 0x164000
-end = 0x1b22b4
+end = 0x1a2f1c
 vram = 0x80400000
+
+[[version.segment]]
+name = "ovl_frontendMenu_sessionOptionPageLinkGapWords"
+rom = 0x1a2f1c
+end = 0x1a2f4c
+vram = 0x8043ef1c
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu_1A2F4C"
+rom = 0x1a2f4c
+end = 0x1ae9c0
+vram = 0x8043ef4c
+
+[[version.segment]]
+name = "ovl_frontendMenu_collisionSetupTable"
+rom = 0x1ae9c0
+end = 0x1aef60
+vram = 0x8044a9c0
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu_1AEF60"
+rom = 0x1aef60
+end = 0x1af2e8
+vram = 0x8044af60
+
+[[version.segment]]
+name = "ovl_frontendMenu_dynlightEncodedData"
+rom = 0x1af2e8
+end = 0x1af4f0
+vram = 0x8044b2e8
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu_1AF4F0"
+rom = 0x1af4f0
+end = 0x1b22b4
+vram = 0x8044b4f0
 
 [[version.segment]]
 name = "ovl_frontendMenuData"
@@ -80,8 +132,21 @@ description = "Revised NTSC release (grey cartridge)."
 [[version.segment]]
 name = "game_code"
 rom = 0x1000
-end = 0xc76b0
+end = 0x3414
 vram = 0x80200400
+
+[[version.segment]]
+name = "game_code_maincode"
+rom = 0x3414
+end = 0x3438
+vram = 0x80202814
+code = false
+
+[[version.segment]]
+name = "game_code_3438"
+rom = 0x3438
+end = 0xc76b0
+vram = 0x80202838
 
 [[version.segment]]
 name = "game_data"
@@ -93,8 +158,47 @@ code = false
 [[version.segment]]
 name = "ovl_frontendMenu"
 rom = 0x16e000
-end = 0x1bcd94
+end = 0x1acf1c
 vram = 0x80400000
+
+[[version.segment]]
+name = "ovl_frontendMenu_sessionOptionPageLinkGapWords"
+rom = 0x1acf1c
+end = 0x1acf4c
+vram = 0x8043ef1c
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu_1ACF4C"
+rom = 0x1acf4c
+end = 0x1b94a0
+vram = 0x8043ef4c
+
+[[version.segment]]
+name = "ovl_frontendMenu_collisionSetupTable"
+rom = 0x1b94a0
+end = 0x1b9a40
+vram = 0x8044b4a0
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu_1B9A40"
+rom = 0x1b9a40
+end = 0x1b9dc8
+vram = 0x8044ba40
+
+[[version.segment]]
+name = "ovl_frontendMenu_dynlightEncodedData"
+rom = 0x1b9dc8
+end = 0x1b9fd0
+vram = 0x8044bdc8
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu_1B9FD0"
+rom = 0x1b9fd0
+end = 0x1bcd94
+vram = 0x8044bfd0
 
 [[version.segment]]
 name = "ovl_frontendMenuData"
@@ -114,8 +218,21 @@ description = "PAL release."
 [[version.segment]]
 name = "game_code"
 rom = 0x1000
-end = 0xc2860
+end = 0x3414
 vram = 0x80200400
+
+[[version.segment]]
+name = "game_code_maincode"
+rom = 0x3414
+end = 0x3438
+vram = 0x80202814
+code = false
+
+[[version.segment]]
+name = "game_code_3438"
+rom = 0x3438
+end = 0xc2860
+vram = 0x80202838
 
 [[version.segment]]
 name = "game_data"
@@ -127,8 +244,34 @@ code = false
 [[version.segment]]
 name = "ovl_frontendMenu"
 rom = 0x176000
-end = 0x1c5414
+end = 0x1c1b20
 vram = 0x80400000
+
+[[version.segment]]
+name = "ovl_frontendMenu_collisionSetupTable"
+rom = 0x1c1b20
+end = 0x1c20c0
+vram = 0x8044bb20
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu_1C20C0"
+rom = 0x1c20c0
+end = 0x1c2448
+vram = 0x8044c0c0
+
+[[version.segment]]
+name = "ovl_frontendMenu_dynlightEncodedData"
+rom = 0x1c2448
+end = 0x1c2650
+vram = 0x8044c448
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu_1C2650"
+rom = 0x1c2650
+end = 0x1c5414
+vram = 0x8044c650
 
 [[version.segment]]
 name = "ovl_frontendMenuData"
@@ -148,8 +291,21 @@ description = "PAL multi-language release."
 [[version.segment]]
 name = "game_code"
 rom = 0x1000
-end = 0xc28a0
+end = 0x3414
 vram = 0x80200400
+
+[[version.segment]]
+name = "game_code_maincode"
+rom = 0x3414
+end = 0x3438
+vram = 0x80202814
+code = false
+
+[[version.segment]]
+name = "game_code_3438"
+rom = 0x3438
+end = 0xc28a0
+vram = 0x80202838
 
 [[version.segment]]
 name = "game_data"
@@ -161,8 +317,34 @@ code = false
 [[version.segment]]
 name = "ovl_frontendMenu"
 rom = 0xf0000
-end = 0x13f544
+end = 0x13bc50
 vram = 0x80400000
+
+[[version.segment]]
+name = "ovl_frontendMenu_collisionSetupTable"
+rom = 0x13bc50
+end = 0x13c1f0
+vram = 0x8044bc50
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu_13C1F0"
+rom = 0x13c1f0
+end = 0x13c578
+vram = 0x8044c1f0
+
+[[version.segment]]
+name = "ovl_frontendMenu_dynlightEncodedData"
+rom = 0x13c578
+end = 0x13c780
+vram = 0x8044c578
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu_13C780"
+rom = 0x13c780
+end = 0x13f544
+vram = 0x8044c780
 
 [[version.segment]]
 name = "ovl_frontendMenuData"
@@ -182,8 +364,34 @@ description = "Censored German release."
 [[version.segment]]
 name = "game_code"
 rom = 0x1000
-end = 0xc25c0
+end = 0x2e70
 vram = 0x80200400
+
+[[version.segment]]
+name = "game_code_libsnDebugVectorPatches"
+rom = 0x2e70
+end = 0x2ee0
+vram = 0x80202270
+code = false
+
+[[version.segment]]
+name = "game_code_2EE0"
+rom = 0x2ee0
+end = 0x3414
+vram = 0x802022e0
+
+[[version.segment]]
+name = "game_code_maincode"
+rom = 0x3414
+end = 0x3438
+vram = 0x80202814
+code = false
+
+[[version.segment]]
+name = "game_code_3438"
+rom = 0x3438
+end = 0xc25c0
+vram = 0x80202838
 
 [[version.segment]]
 name = "game_data"
@@ -195,8 +403,34 @@ code = false
 [[version.segment]]
 name = "ovl_frontendMenu"
 rom = 0x166000
-end = 0x1b4144
+end = 0x1b0850
 vram = 0x80400000
+
+[[version.segment]]
+name = "ovl_frontendMenu_collisionSetupTable"
+rom = 0x1b0850
+end = 0x1b0df0
+vram = 0x8044a850
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu_1B0DF0"
+rom = 0x1b0df0
+end = 0x1b1178
+vram = 0x8044adf0
+
+[[version.segment]]
+name = "ovl_frontendMenu_dynlightEncodedData"
+rom = 0x1b1178
+end = 0x1b1380
+vram = 0x8044b178
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu_1B1380"
+rom = 0x1b1380
+end = 0x1b4144
+vram = 0x8044b380
 
 [[version.segment]]
 name = "ovl_frontendMenuData"
