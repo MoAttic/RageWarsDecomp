@@ -1,0 +1,17 @@
+#!/bin/sh
+# The lint of this repository, which Tree Send runs and ci/build calls.
+# Its one argument lists the changed paths, or is - for all files; every check here reads the whole tree either way.
+# Runs the source lint, the generated page check and the wiki rules with the framework commit that the CI workflow pins.
+# The framework core ships no console and no language, so the core and the plugins of this tree are installed together.
+set -eu
+cd "$(dirname -- "$0")/.."
+work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
+pin=$(sed -n 's/.*repo=git+\(https:[^@]*\)@\([0-9a-f]\{40\}\).*/\1 \2/p' .github/workflows/ci.yml)
+git init -q "$work/src" && git -C "$work/src" fetch -q --depth 1 $pin && git -C "$work/src" checkout -q FETCH_HEAD
+python3 -m venv "$work/venv"
+"$work/venv/bin/pip" install -q --disable-pip-version-check "$work/src" "$work/src/plugins/consoles/n64" \
+    "$work/src/plugins/languages/c" "$work/src/plugins/languages/asm"
+export PYTHONDONTWRITEBYTECODE=1
+"$work/venv/bin/cakeunbake" --project . lint
+"$work/venv/bin/cakeunbake" --project . spec --check
+"$work/venv/bin/python" -c 'import sys; from pathlib import Path; from cakeunbake.guard import wiki; found = wiki.check(Path.cwd()); print(*found, sep="\n"); sys.exit(bool(found))'
