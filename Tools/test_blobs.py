@@ -44,6 +44,27 @@ def stream2():
     return pack_stream(2, bytes(payload + b"z"), stream), bytes(payload + b"z")
 
 
+def long_stream():
+    """A method 2 stream of runs, matches and a literal, long enough to be cut."""
+    tokens = []
+    for n in range(8):
+        tokens += [("run", bytes(range(n, n + 16))), ("match", 5, 7), ("literal", b"q"), ("match", 12, 300 if n else 9)]
+    tokens.append(("end", 0))
+    payload = bytearray()
+    for kind, *fields in tokens:
+        if kind == "match":
+            fields[1] = min(fields[1], len(payload))
+            rnc.extend(payload, fields[1], fields[0])
+        elif kind != "end":
+            payload += fields[0]
+    at = 0
+    for index, (kind, *fields) in enumerate(tokens):
+        at += fields[0] if kind == "match" else len(fields[0]) if kind != "end" else 0
+        if kind == "match" and fields[1] > at - fields[0]:
+            tokens[index] = (kind, fields[0], at - fields[0])
+    return pack_stream(2, bytes(payload), rnc.encode2(0, tokens))
+
+
 def flip(data, at, mask=1):
     out = bytearray(data)
     out[at] ^= mask
@@ -124,6 +145,22 @@ class RncTest(unittest.TestCase):
     def test_a_cut_stream_is_refused(self):
         with self.assertRaises(BlobError):
             rnc.read(stream1()[:-1])
+
+    def test_a_cut_stream_writes_back_what_survives(self):
+        block = long_stream()
+        self.assertEqual(rnc.read(block)[1], block)
+        for end in range(18 + rnc.CUT_MINIMUM, len(block)):
+            with self.subTest(end=end):
+                self.assertEqual(rnc.read_cut(block[:end]), block[:end])
+
+    def test_what_is_no_cut_stream_is_refused(self):
+        block = long_stream()
+        short = block[: 18 + rnc.CUT_MINIMUM - 1]
+        other = block[:3] + bytes([1]) + block[4:-1]
+        reach = stream2()[0][:18] + bytes([0b00111101, 0, 0xFF]) + bytes(80)  # a match before anything was unpacked
+        for data in (block, short, other, reach, b"XNC" + block[3:-1]):
+            with self.assertRaises(BlobError):
+                rnc.read_cut(data)
 
 
 class TreeTest(unittest.TestCase):
@@ -422,6 +459,22 @@ class DebugTest(unittest.TestCase):
         at = data.index(b"\x03\xe0\x00\x08")
         self.assertEqual(spans, [(0, at), (at + 4, len(data))])
         self.assertEqual([(s.start, s.end) for s in ledger.unread], [(at, at + 4)])
+
+    def test_a_string_section_is_read(self):
+        text = b"\0\0C:/a.c\0\0Screen != NULL\0"
+        section = sndebug.write_record((0, 0x02, [text]), False)
+        data = b"".join(self.objects[:30]) + section + b"".join(self.objects[30:])
+        spans, ledger = self.spans(data)
+        self.assertEqual(total(ledger.spans), len(data))
+        self.assertEqual([s.end - s.start for s in ledger.spans if s.kind == "debug-text"], [len(text)])
+        for other in (b"\x27\xbd\xff\xe0", b"abc", b"a\0"):
+            self.assertIsNone(sndebug.write_strings(other))
+
+    def test_nameless_records_count_when_the_end_of_the_file_follows(self):
+        run = b"".join(self.objects)
+        nameless = sndebug.write_record((0, 0x50, [2, 7, 9]), False) * 2
+        self.assertEqual(self.spans(run + nameless + b"\0" + b"\xee")[1].spans[-1].end, len(run + nameless) + 1)
+        self.assertEqual(total(self.spans(run + nameless + b"\xee")[1].spans), len(run))
 
     def test_bad_records_are_refused(self):
         good = linked(1, 0x94, "HHIs", 8, 4, 4, "ok")
@@ -812,6 +865,13 @@ class PoolTest(unittest.TestCase):
         rom = body + words_of(*table[:40], 0, 0, *table[40:])
         self.assertEqual(total(self.walk(rom).spans), len(rom))
 
+    def test_short_strings_count_only_where_they_fill_the_room_between_verified_parts(self):
+        body, table = self.make()
+        short = b"".join(map(pool.write_string, ("buf1", "a <= 15", "src")))
+        for room, counted in ((short, True), (pool.write_string("It$"), False), (b"\x80\1\2\3" + short, False)):
+            rom = body + room + words_of(*table)
+            self.assertEqual(total(self.walk(rom).spans), len(rom) if counted else len(rom) - len(room))
+
     def test_an_address_off_a_string_stays_unread(self):
         body, table = self.make()
         rom = body + words_of(*table, table[5] + 4)
@@ -876,6 +936,16 @@ class ImageTest(unittest.TestCase):
         rom = flip(make_image(), 0x1104 + 20)
         names = [s.name for s in image.decode(rom, self.OWNED, [], moved.Segments([]), audio.Samples()).spans]
         self.assertNotIn("stream.1104", names)
+
+    def test_a_stream_counts_as_cut_only_up_to_the_end_of_its_room(self):
+        block = long_stream()[:-20]
+        ledger = Ledger(b"\xee" * 4 + block)
+        image.walk_cut_stream(ledger, 0, len(ledger.rom))
+        self.assertEqual(ledger.spans, [Span(4, len(ledger.rom), "stream.cut.4", "cut-stream")])
+        taken = Ledger(ledger.rom)
+        taken.skip(len(ledger.rom) - 1, len(ledger.rom), "other", "read by another")
+        image.walk_cut_stream(taken, 0, len(taken.rom))
+        self.assertEqual(taken.spans, [])
 
     def test_a_damaged_bank_stops_the_run(self):
         rom = make_image()

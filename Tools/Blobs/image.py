@@ -2,7 +2,7 @@
 
 The menu archive sits at 0x200000. The bank table follows it: a start and an end for the audio control file, the
 sample file, the cues and the resource tree. What the linker and earlier builds left between the code segments
-and the archive is searched for object files, debug records, whole compressed streams, the code and data of an earlier
+and the archive is searched for object files, debug records, compressed streams, the code and data of an earlier
 link, its string pool and the old files that `stale` reads.
 """
 
@@ -36,6 +36,18 @@ def walk_streams(ledger: Ledger, start: int, end: int) -> None:
             size = len(again)
             ledger.credit(at, again, f"stream.{at:x}", "stream")
         at = ledger.rom.find(b"RNC", at + size, end)
+
+
+def walk_cut_stream(ledger: Ledger, low: int, high: int) -> None:
+    """Credit the compressed stream that the end of the leftover [low, high) cut off, when nothing else read its bytes."""
+    at = ledger.rom.rfind(b"RNC", low, high)
+    if at < 0 or stale.free(ledger, at, high) != [(at, high)]:
+        return
+    try:
+        again = rnc.read_cut(ledger.rom[at:high])
+    except BlobError:
+        return  # not a cut stream
+    ledger.credit(at, again, f"stream.cut.{at:x}", "cut-stream")
 
 
 def walk_files(ledger: Ledger, low: int, high: int) -> None:
@@ -74,6 +86,7 @@ def walk_leftovers(
         walk_object(ledger, low, high)
         for start, stop in stale.free(ledger, low, high):
             walk_streams(ledger, start, stop)
+        walk_cut_stream(ledger, low, high)
         taken = [(s.start, s.end) for s in ledger.spans]
         for start, stop in uncovered(taken, low, high):
             sndebug.walk_debug(ledger, start, stop)

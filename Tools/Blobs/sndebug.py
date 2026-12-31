@@ -3,7 +3,8 @@
 Fields are little endian and unaligned, and a name is a length byte and that many printable characters. A linked
 record is a value, a tag and the fields of the tag. An object record is the tag and its fields. The layouts below use
 the letters of `struct`, `s` for a name, `d` for a count and its dimensions, `p` for a patch expression and `c` for a
-counted run of machine code.
+counted run of machine code. A counted run that is nothing but C strings is a string section, and its strings are
+read.
 """
 
 from __future__ import annotations
@@ -29,6 +30,10 @@ LEAVES = {0x00: "<I", 0x02: "<H", 0x04: "<H", 0x0C: "<H", 0x16: "<H"}
 SIZE_LIMIT = 1 << 24
 MINIMUM = 50
 MAGIC = b"LNK\x02"  # opens an object file
+END = 0  # the tag that closes an object file
+# A string section: each string with its zeros. Zeros that align the first one can lead it.
+STRINGS = re.compile(rb"\0{0,3}(?:[\t\n\r\x20-\x7e]{3,}\0+)+")
+STRING = re.compile(rb"([^\0]*)(\0+)")
 ANCHORS = {True: re.compile(rb"[\x94\x96]"), False: re.compile(rb"[\x52\x54]|(?<=LNK\x02).", re.DOTALL)}
 
 
@@ -139,6 +144,28 @@ def read_run(data: bytes, start: int, end: int, linked: bool) -> list[tuple[int,
     return out
 
 
+def write_strings(body: bytes) -> bytes | None:
+    """The string section `body` written back from its strings, or None when it is something else."""
+    if not STRINGS.fullmatch(body):
+        return None
+    strings = [(text.decode("ascii"), len(zeros)) for text, zeros in STRING.findall(body)]
+    return b"".join(text.encode("ascii") + bytes(zeros) for text, zeros in strings)
+
+
+def closing_records(data: bytes, at: int, end: int) -> list[tuple[int, Record]]:
+    """The object records from `at` up to the tag that closes their file, or none when the tag does not follow them.
+    They may carry no name."""
+    out: list[tuple[int, Record]] = []
+    while at < end and data[at] != END:
+        try:
+            record, stop = read_record(data, at, end, False)
+        except BlobError:
+            return []
+        out.append((at, record))
+        at = stop
+    return out if at < end else []
+
+
 def credit_run(ledger: Ledger, run: list[tuple[int, Record]], linked: bool) -> int:
     """Credit a run, less the machine code its object records carry, and give its end."""
     start = at = run[0][0]
@@ -149,7 +176,11 @@ def credit_run(ledger: Ledger, run: list[tuple[int, Record]], linked: bool) -> i
         need(ledger.rom[where : where + len(again)] == again, f"{name}: a record does not write back at {where:#x}")
         if not linked and record[1] == 0x02:
             ledger.credit(at, bytes(pending) + again[:3], name, "debug")
-            ledger.skip(where + 3, where + len(again), f"{name}.code", "object code")
+            strings = write_strings(record[2][0])
+            if strings is None:
+                ledger.skip(where + 3, where + len(again), f"{name}.code", "object code")
+            else:
+                ledger.credit(where + 3, strings, f"{name}.strings", "debug-text")
             at, pending = where + len(again), bytearray()
         else:
             pending += again
@@ -189,4 +220,8 @@ def walk_debug(ledger: Ledger, start: int, end: int) -> None:
         first, run, linked = min(found, key=lambda x: x[0])
         if not linked and first - len(MAGIC) >= at and rom[first - len(MAGIC) : first] == MAGIC:
             ledger.credit(first - len(MAGIC), MAGIC, f"debug.{first - len(MAGIC):x}", "debug")
-        at = credit_run(ledger, run, linked)
+        closing = [] if linked else closing_records(rom, run[-1][0] + len(write_record(run[-1][1], linked)), end)
+        at = credit_run(ledger, run + closing, linked)
+        if closing:
+            ledger.credit(at, bytes([END]), f"debug.{at:x}", "debug")
+            at += 1

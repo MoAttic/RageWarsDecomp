@@ -8,6 +8,9 @@ distances, match lengths), a 16 bit pair count and the pairs: a byte run, then a
 Method 2 takes bits from single bytes, high bit first. Each token is a literal, a run or a match, and an end token
 closes a chunk. Both methods read a word or a byte only when a bit of it is needed, so byte runs sit between them.
 Two bits open the stream.
+
+A method 2 stream that was cut off has no CRC to check. The tokens that survive are read, with the token the cut
+fell in, and written back.
 """
 
 from __future__ import annotations
@@ -15,10 +18,11 @@ from __future__ import annotations
 import struct
 from typing import Any
 
-from .spans import need
+from .spans import BlobError, need
 
 HEADER = struct.Struct(">3sBIIHHBB")
 LIMIT = 16 << 20
+CUT_MINIMUM = 64  # fewer surviving bytes than this do not show a stream
 Chunk = tuple[list[list[int]], list[tuple[bytes, int, int]]]
 
 
@@ -192,20 +196,35 @@ HIGH_BITS = {value: bits for bits, value in HIGH.items()}
 OPEN_BITS = {value: bits for bits, value in OPEN.items()}
 
 
+class Cut(BlobError):
+    """The stream ends inside a token."""
+
+
 class Reader2:
     def __init__(self, data: bytes) -> None:
         self.data, self.at, self.window, self.count = data, 0, 0, 0
+        self.log: list[int | bytes] = []  # each bit and each run of bytes, in the order they were read
 
-    def run(self, size: int) -> bytes:
-        need(self.at + size <= len(self.data), "rnc: the stream ends inside a token")
+    def _take(self, size: int) -> bytes:
+        if self.at + size > len(self.data):
+            self.log.append(self.data[self.at :])
+            self.at = len(self.data)
+            raise Cut("rnc: the stream ends inside a token")
         self.at += size
         return self.data[self.at - size : self.at]
 
+    def run(self, size: int) -> bytes:
+        raw = self._take(size)
+        self.log.append(raw)
+        return raw
+
     def bit(self) -> int:
         if not self.count:
-            self.window, self.count = self.run(1)[0], 8
+            self.window, self.count = self._take(1)[0], 8
         self.count -= 1
-        return self.window >> self.count & 1
+        value = self.window >> self.count & 1
+        self.log.append(value)
+        return value
 
     def code(self, table: dict[str, Any]) -> Any:
         bits = ""
@@ -228,30 +247,45 @@ class Writer2:
             self.out[self.slot] |= int(bit) << self.free
 
 
-def decode2(data: bytes, size: int) -> tuple[int, list[tuple[Any, ...]], bytes]:
+def read_token(reader: Reader2, out: bytearray) -> tuple[Any, ...]:
+    """The next token of a method 2 stream, with what it unpacks added to `out`."""
+    kind = reader.code(OPEN)
+    if kind == "literal" or kind == "run":
+        count = 1 if kind == "literal" else 12 + 4 * int("".join(str(reader.bit()) for _ in range(4)), 2)
+        raw = reader.run(count)
+        out += raw
+        return kind, raw
+    length = kind if kind != "long" else reader.run(1)[0] + 8
+    if kind == "long" and length == 8:
+        return "end", reader.bit()
+    high = 0 if length == 2 else reader.code(HIGH)
+    distance = (high << 8 | reader.run(1)[0]) + 1
+    extend(out, distance, length)
+    return "match", length, distance
+
+
+def decode2(data: bytes, size: int, cut: bool = False) -> tuple[int, list[tuple[Any, ...]], bytes]:
+    """The lead bits, tokens and payload. With `cut` the data may end inside a token, and what was read of that token
+    becomes the last one."""
     reader = Reader2(data)
     lead = reader.bit() << 1 | reader.bit()
     out: bytearray = bytearray()
     tokens: list[tuple[Any, ...]] = []
     while True:
-        kind = reader.code(OPEN)
-        if kind == "literal" or kind == "run":
-            count = 1 if kind == "literal" else 12 + 4 * int("".join(str(reader.bit()) for _ in range(4)), 2)
-            tokens.append((kind, reader.run(count)))
-            out += tokens[-1][1]
-        else:
-            length = kind if kind != "long" else reader.run(1)[0] + 8
-            if kind == "long" and length == 8:
-                more = reader.bit()
-                tokens.append(("end", more))
-                if not more:
-                    break
-                continue
-            high = 0 if length == 2 else reader.code(HIGH)
-            distance = (high << 8 | reader.run(1)[0]) + 1
-            extend(out, distance, length)
-            tokens.append(("match", length, distance))
+        mark = len(reader.log)
+        try:
+            token = read_token(reader, out)
+        except Cut:
+            if not cut:
+                raise
+            while reader.count:  # the bits of the last byte that the cut token did not reach
+                reader.bit()
+            tokens.append(("cut", reader.log[mark:]))
+            break
+        tokens.append(token)
         need(len(out) <= size, "rnc: a token writes past the unpacked size")
+        if token == ("end", 0):
+            break
     return lead, tokens, bytes(out)
 
 
@@ -264,6 +298,12 @@ def encode2(lead: int, tokens: list[tuple[Any, ...]]) -> bytes:
             if kind == "run":
                 writer.bits(f"{(len(fields[0]) - 12) // 4:04b}")
             writer.out += fields[0]
+        elif kind == "cut":
+            for item in fields[0]:
+                if isinstance(item, bytes):
+                    writer.out += item
+                else:
+                    writer.bits(str(item))
         elif kind == "end":
             writer.bits(OPEN_BITS["long"])
             writer.out.append(0)
@@ -299,3 +339,18 @@ def read(data: bytes, start: int = 0) -> tuple[bytes, bytes]:
     need(count == chunks, f"rnc: {count} chunks where the header says {chunks}")
     need(again == stream, "rnc: the tokens do not write back to the stream")
     return payload, HEADER.pack(magic, method, size, packed, crc16(payload), crc16(again), leeway, count) + again
+
+
+def read_cut(data: bytes) -> bytes:
+    """The method 2 stream that starts `data` and runs past its end, written back from the tokens that survive. The two
+    CRCs cover bytes that are gone, so they are written back as the header gives them."""
+    need(len(data) >= HEADER.size + CUT_MINIMUM, "rnc: too little of a cut stream survives")
+    magic, method, size, packed, unpacked_crc, packed_crc, leeway, chunks = HEADER.unpack_from(data)
+    need(magic == b"RNC" and method == 2, "rnc: no method 2 stream header")
+    stream = data[HEADER.size :]
+    need(0 < size <= LIMIT and len(stream) < packed, "rnc: the stream is not cut")
+    lead, tokens, _payload = decode2(stream, size, cut=True)
+    need(sum(t[0] == "end" for t in tokens) < chunks, "rnc: a cut stream has every chunk")
+    again = encode2(lead, tokens)
+    need(again == stream, "rnc: the tokens do not write back to the cut stream")
+    return HEADER.pack(magic, method, size, packed, unpacked_crc, packed_crc, leeway, chunks) + again

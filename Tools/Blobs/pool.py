@@ -7,7 +7,8 @@ table is then a run of words that are each the address of a string or of an addr
 nothing of it counts.
 
 A table is written back from the places its words name, and a string from its text. A string that no table names counts
-only when it is plain text with a word of `LETTERS` in it, because a constant can look like a short string.
+only when it is plain text with a word of `LETTERS` in it, because a constant can look like a short string. A shorter one
+counts where such strings fill the whole room between two parts that were read this way.
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ import re
 import struct
 from collections import Counter
 from collections.abc import Iterator
-from itertools import islice
+from itertools import islice, pairwise
 
 from .spans import Ledger
 from .stale import adopt
@@ -29,6 +30,8 @@ SAMPLE = 512  # the addresses that vote for the load address
 CACHED = 0x80  # the top byte of an address in memory
 TEXT = re.compile(rb"[\t\n\r\x20-\x7e\xa0-\xff]*\0")
 PLAIN = re.compile(TEXT.pattern[:-3] + b"*[A-Za-z]{%d}" % LETTERS + TEXT.pattern)
+# A string of 3 characters or more. A float such as 1000000.0 looks like text with a `$`, so no `$` counts.
+SHORT = re.compile(rb"[\t\n\r\x20-\x23\x25-\x7e]{3,}\0")
 SOURCE = b"C:/"  # an assert names its file, and the word before it can be memory the linker never set
 
 
@@ -106,6 +109,19 @@ def named(rom: bytes, words: dict[int, int], distance: int, high: int) -> tuple[
     return places, strings
 
 
+def filling(rom: bytes, low: int, high: int) -> dict[int, str]:
+    """The strings by place that fill [low, high) end to end, or none when anything else is there."""
+    out = {}
+    at = low
+    while at < high:
+        text = read_string(rom, at, high, SHORT)
+        if text is None:
+            return {}
+        out[at] = text
+        at += len(write_string(text))
+    return out
+
+
 def walk_pool(ledger: Ledger, low: int, high: int) -> None:
     """Credit the strings and address tables of the old data section in [low, high) that nothing else has read."""
     rom = ledger.rom
@@ -136,4 +152,7 @@ def walk_pool(ledger: Ledger, low: int, high: int) -> None:
             continue  # inside another string, or an address that looks like text
         scratch.credit(at, again, f"stale.string.{at:x}", "stale-text")
         end = at + len(again)
+    for before, after in pairwise(sorted(scratch.spans)):
+        for at, text in filling(rom, before.end, after.start).items():
+            scratch.credit(at, write_string(text), f"stale.string.{at:x}", "stale-text")
     adopt(ledger, scratch)
